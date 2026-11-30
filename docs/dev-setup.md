@@ -25,7 +25,7 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 | `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate. Includes the parity suites (`tests/parity`): the committed sample always, the full golden set too where `tests/fixtures/golden/large/` exists (whole run ~20-25 s) |
-| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: 67 tests are red** (`NotImplementedYet`, in `tests/unit/{scan,season,web,image-check}` and one case of `tests/unit/fetch`) until the phases that own those modules (phase 05 onward) write them; everything else must pass |
+| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: the 8 ported tests of `tests/unit/image-check` are red** (`NotImplementedYet`, `lib/image-check/*`) until phase 09 writes that module; everything else must pass |
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
@@ -43,8 +43,11 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 | `tests/unit/ui/**` | 07 |
 | `tests/unit/fetch/parse-description-and-pdp.test.ts`, `tests/unit/sources/odoo-export-and-license.test.ts`, `tests/unit/{fetch-extra,sources-extra}/**` | 03 |
 | `tests/unit/{price,naming,description,checks-extra}/**`, `tests/parity/**` | 04 |
+| `tests/unit/fetch/storefront-polite-client.test.ts`, `tests/unit/{scan,season,jobs-extra,scan-extra,season-extra}/**` | 05 |
+| `tests/unit/{signoff-extra,views-extra,migrate-extra}/**`, `tests/unit/web/web-done-and-reviews.test.ts`, `tests/unit/web/web-filters-dashboard-export.test.ts` | 06 |
+| `tests/unit/pages/**`, `tests/unit/web/web-routes-and-pages.test.ts` | 08 |
 
-Not required yet (red until their phase): `tests/unit/{scan,season,web,image-check}` and `tests/unit/fetch/storefront-polite-client.test.ts` (its 13th test needs `lib/scan/members.ts`, phase 05). A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
+Not required yet (red until their phase): `tests/unit/image-check` (phase 09). A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
 
 ## Parity with Python
 
@@ -102,6 +105,17 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 - `products.price` / `compare_at_price` are always floats in Python (`19.0`); the fingerprint must format them as floats by field name. `odoo_products.data_types` records the Python type of every field as a path map (`int|float|str|bool|None`, keys like `retail_price` or `components[0].qty`, same as the fixtures' `python_types`) because JSON loses `19.0` vs `19`; phase 06 must derive it from Python's raw values before `JSON.parse` (see the comment in `lib/db/schema/odoo.ts`).
 - Before applying a pending migration to a database that already has data, `runMigrations` copies it to `<data dir>/backups/pre-migrate-<time>-<pid>.db` (`VACUUM INTO`). Drizzle is forward-only. To restore: stop the web app and the worker, delete `<db>-wal` and `<db>-shm` next to the database (stale WAL frames would be replayed onto the restored file), then copy the backup over the database file.
 - Until the first release there is no production database, so `0000_init` is edited in place (and regenerated) when the schema changes. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp) and refuses a mismatch with "created by an incompatible pre-release schema": back up and delete the database (and its `-wal` / `-shm`), then run `npm run db:migrate`. After the first release, schema changes are new numbered migrations only. Only lock/busy errors are retried during migration; every other migration error is thrown.
+
+## API guard (every route under `app/api`)
+
+No login: the app is bound to 127.0.0.1. `lib/jobs/request-guards.ts` answers 403 unless the request's `Host` header names
+a loopback host (`127.0.0.1`, `localhost`, `[::1]`; this blocks DNS rebinding, since a rebound page still sends its own
+host name), its `Origin`, when present, is that same host and port, and it is not labelled `Sec-Fetch-Site: cross-site`.
+Next 16 builds `request.url` from its bind address (always `localhost`), so the guard never trusts it. A page opened on
+`http://127.0.0.1:3000` therefore calls the API on `127.0.0.1` only (and `localhost` on `localhost`). curl and the CLI send no
+Origin and pass. Mutations require `application/json` (415 otherwise); bodies over the limit (16 KB for `POST /api/jobs`,
+1 MB elsewhere) are refused on `Content-Length` before anything is read, or as soon as a body without one passes it (413).
+The Odoo upload is multipart and requires `Content-Length`.
 
 ## Worker
 
