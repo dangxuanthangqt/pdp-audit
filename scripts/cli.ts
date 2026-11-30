@@ -10,11 +10,11 @@ import { makeCliContext, type CliCommand } from '@/lib/jobs/cli-runner';
 import { createWorker } from '@/worker/index';
 import { accessCommands } from './cli/commands-access';
 import { dataCommands } from './cli/commands-data';
+import { imageCommands } from './cli/image-commands';
 import { scanCommands } from './cli/commands-scan';
 import { seasonCommands } from './cli/commands-season';
 
-// Phase 09 appends the image commands here (image-status, image-batch, image-import).
-export const COMMANDS: CliCommand[] = [...dataCommands, ...scanCommands, ...seasonCommands, ...accessCommands];
+export const COMMANDS: CliCommand[] = [...dataCommands, ...scanCommands, ...seasonCommands, ...accessCommands, ...imageCommands];
 
 const print = (message: string): void => void process.stdout.write(`${message}\n`);
 
