@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { createElement as h } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FilterBar } from '@/components/data-table/filter-bar';
-import { CHECK_STATUSES, STATUS_META } from '@/lib/ui/status-meta';
+import { STATUSES } from '@/lib/checks/model';
+import { STATUS_META } from '@/lib/ui/status-meta';
 import type { FilterField } from '@/lib/ui/url-filters';
 import { renderUi, seriousViolations } from './helpers';
 
@@ -36,7 +37,7 @@ vi.mock('next/navigation', async () => {
 
 const fields: FilterField[] = [
   { key: 'q', label: 'Tìm kiếm', type: 'search', placeholder: 'SKU, handle hoặc tên' },
-  { key: 'status', label: 'Trạng thái', type: 'select', options: CHECK_STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label })) },
+  { key: 'status', label: 'Trạng thái', type: 'select', options: STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label })) },
 ];
 const current = () => new URL(nav.get(), 'http://local');
 

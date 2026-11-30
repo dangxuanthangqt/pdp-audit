@@ -1,8 +1,8 @@
 import { CheckCircle2, Wrench, Hammer, type LucideIcon } from 'lucide-react';
 
-/** Review values as stored by the Python tool (`reviews.review_status`); empty string = not reviewed. */
-export const REVIEW_STATUSES = ['OK', 'NEEDS_FIX', 'FIXED'] as const;
-export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+import type { ReviewStatus } from '@/lib/checks/model';
+
+// Review values (`ReviewStatus`, `REVIEW_STATUSES`) live in lib/checks/model.ts; this file only adds the UI meta.
 
 export interface ReviewMeta {
   label: string;

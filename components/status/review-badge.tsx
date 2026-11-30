@@ -1,6 +1,7 @@
 import { Circle, History } from 'lucide-react';
 import { cn } from '@/lib/ui/cn';
-import { NOT_REVIEWED_LABEL, REVIEW_META, type ReviewStatus } from '@/lib/ui/review-meta';
+import type { ReviewStatus } from '@/lib/checks/model';
+import { NOT_REVIEWED_LABEL, REVIEW_META } from '@/lib/ui/review-meta';
 
 const BASE = 'inline-flex items-center gap-1.5 rounded-button px-2 py-0.5 text-xs font-semibold whitespace-nowrap';
 

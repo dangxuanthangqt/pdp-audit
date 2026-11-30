@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHECK_STATUSES, STATUS_META } from '@/lib/ui/status-meta';
+import { STATUSES } from '@/lib/checks/model';
+import { STATUS_META } from '@/lib/ui/status-meta';
 import { contrast, readThemes, resolve } from './token-parser';
 
 const { light, darkMedia, darkAttr } = readThemes();
@@ -10,7 +11,7 @@ const themes = {
 };
 
 describe.each(Object.entries(themes))('colour contrast, %s theme (WCAG AA 4.5:1)', (_name, vars) => {
-  it.each(CHECK_STATUSES)('status %s: foreground on its tinted background', (status) => {
+  it.each(STATUSES)('status %s: foreground on its tinted background', (status) => {
     const { fgToken, bgToken } = STATUS_META[status];
     expect(contrast(resolve(fgToken, vars), resolve(bgToken, vars))).toBeGreaterThanOrEqual(4.5);
   });
@@ -48,8 +49,8 @@ describe('status colours stay distinct from the brand', () => {
     expect(resolve('--status-fail-fg', light)).not.toBe(resolve('--color-primary', light));
   });
   it('every status has its own foreground in light and dark', () => {
-    const fgs = (vars: Record<string, string>) => new Set(CHECK_STATUSES.map((s) => resolve(STATUS_META[s].fgToken, vars)));
-    expect(fgs(light).size).toBe(CHECK_STATUSES.length);
-    expect(fgs({ ...light, ...darkAttr }).size).toBe(CHECK_STATUSES.length);
+    const fgs = (vars: Record<string, string>) => new Set(STATUSES.map((s) => resolve(STATUS_META[s].fgToken, vars)));
+    expect(fgs(light).size).toBe(STATUSES.length);
+    expect(fgs({ ...light, ...darkAttr }).size).toBe(STATUSES.length);
   });
 });

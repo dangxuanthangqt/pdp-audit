@@ -1,17 +1,11 @@
-import { z } from 'zod';
+import type { JobStatus } from '@/lib/db/schema/jobs';
+import type { z } from 'zod';
+import { Job } from '@/lib/views/types';
 
-export const JOB_STATUSES = ['queued', 'running', 'done', 'failed'] as const;
-export type JobStatus = (typeof JOB_STATUSES)[number];
+export type { JobStatus };
 
-/** Shape of GET /api/jobs/:id as the UI uses it (mirrors the jobs table columns; extra fields are ignored). */
-export const jobSnapshotSchema = z.object({
-  id: z.union([z.number(), z.string()]),
-  status: z.enum(JOB_STATUSES),
-  progressCurrent: z.number().nullish(),
-  progressTotal: z.number().nullish(),
-  progressMessage: z.string().nullish(),
-  error: z.string().nullish(),
-});
+/** What the UI reads of a job: a pick of the `Job` contract (snake_case, see lib/views/types.ts). Extra columns are ignored. */
+export const jobSnapshotSchema = Job.pick({ id: true, status: true, progress_current: true, progress_total: true, progress_message: true, error: true });
 export type JobSnapshot = z.infer<typeof jobSnapshotSchema>;
 
 export const isTerminal = (status: JobStatus): boolean => status === 'done' || status === 'failed';
@@ -24,5 +18,10 @@ export const fetchJobSnapshot: JobFetcher = async (jobId, signal) => {
   if (!res.ok) throw new Error(`GET /api/jobs/${jobId} trả về ${res.status}`);
   const body: unknown = await res.json();
   const candidate = typeof body === 'object' && body !== null && 'job' in body ? (body as { job: unknown }).job : body;
-  return jobSnapshotSchema.parse(candidate);
+  const parsed = jobSnapshotSchema.safeParse(candidate);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    throw new Error(`GET /api/jobs/${jobId}: dữ liệu job sai dạng tại "${issue?.path.join('.') ?? ''}": ${issue?.message ?? 'không hợp lệ'}`);
+  }
+  return parsed.data;
 };

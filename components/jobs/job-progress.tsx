@@ -78,8 +78,8 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
 
   const view = STATUS_VIEW[job.status];
   const Icon = view.icon;
-  const total = job.progressTotal ?? null;
-  const current = job.progressCurrent ?? 0;
+  const total = job.progress_total;
+  const current = job.progress_current;
   const determinate = total !== null && total > 0;
   const percent = determinate ? Math.min(100, Math.round((current / total) * 100)) : null;
   const text = `${view.label}${determinate ? ` · ${current}/${total}` : ''}`;
@@ -106,7 +106,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           />
         </div>
       ) : null}
-      {job.progressMessage ? <p className="wrap-anywhere text-foreground-muted">{job.progressMessage}</p> : null}
+      {job.progress_message ? <p className="wrap-anywhere text-foreground-muted">{job.progress_message}</p> : null}
       {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {pollError ? (
         <p className="flex items-center gap-2 text-status-manual">

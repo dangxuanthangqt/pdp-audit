@@ -4,7 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Select } from '@/components/ui/select';
 import { useToast } from '@/components/ui/toast';
-import { NOT_REVIEWED_LABEL, REVIEW_META, REVIEW_STATUSES, type ReviewStatus } from '@/lib/ui/review-meta';
+import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
+import { NOT_REVIEWED_LABEL, REVIEW_META } from '@/lib/ui/review-meta';
 
 interface ReviewStatusSelectProps {
   value: ReviewStatus | null;

@@ -4,16 +4,17 @@
 // VIEW_CONTRACT_VERSION and tell the phase-08 owner.
 
 import { z } from 'zod';
-import { STATUSES } from '@/lib/checks/model';
+import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
 import { AREAS, ITEM_LABEL } from '@/lib/domain/check-items';
 import { MEMBERSHIPS } from '@/lib/domain/product';
+import { JOB_STATUSES } from '@/lib/db/schema/jobs';
 
 export const VIEW_CONTRACT_VERSION = 1;
 
 const Status = z.enum(STATUSES);
 const Area = z.enum(Object.keys(AREAS) as [keyof typeof AREAS, ...(keyof typeof AREAS)[]]);
 const Item = z.enum(Object.keys(ITEM_LABEL) as [string, ...string[]]);
-export const ReviewStatus = z.enum(['OK', 'NEEDS_FIX', 'FIXED']);
+export const ReviewStatus = z.enum(REVIEW_STATUSES);
 const ts = z.string().nullable(); // local naive ISO timestamp (lib/db/time.ts) or null
 
 /** `views.product_rows` item: one check of one product, with its review. */
@@ -155,9 +156,15 @@ export const MismatchGroup = z.object({
   })),
 });
 
-/** A row of the `jobs` table as the jobs API returns it (lib/db/schema/jobs.ts). */
+/**
+ * A row of the `jobs` table as `GET /api/jobs/:id` returns it (lib/db/schema/jobs.ts), in snake_case with NO key mapping:
+ * the route handler returns the column names as they are, and the UI snapshot (lib/ui/job-snapshot.ts) is `Job.pick(...)`
+ * of this schema, so there is exactly one wire shape. `progress_current` is always present (db default 0);
+ * `progress_total` / `progress_message` / `error` are present but null when unknown. A response without these keys is an
+ * API bug and is rejected, not shown as an indeterminate bar. The status list is the db schema's `JOB_STATUSES`.
+ */
 export const Job = z.object({
-  id: z.number().int(), type: z.string(), status: z.enum(['queued', 'running', 'done', 'failed']), payload: z.unknown(),
+  id: z.number().int(), type: z.string(), status: z.enum(JOB_STATUSES), payload: z.unknown(),
   progress_current: z.number().int(), progress_total: z.number().int().nullable(), progress_message: z.string().nullable(),
   created_at: z.string(), started_at: ts, heartbeat_at: ts, finished_at: ts, error: z.string().nullable(), result: z.unknown(),
 });

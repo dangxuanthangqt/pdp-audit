@@ -6,7 +6,7 @@ import { JobProgress } from '@/components/jobs/job-progress';
 import type { JobSnapshot } from '@/lib/ui/job-snapshot';
 import { renderUi, seriousViolations } from './helpers';
 
-const snap = (over: Partial<JobSnapshot>): JobSnapshot => ({ id: 7, status: 'running', progressCurrent: 0, progressTotal: 10, progressMessage: null, error: null, ...over });
+const snap = (over: Partial<JobSnapshot>): JobSnapshot => ({ id: 7, status: 'running', progress_current: 0, progress_total: 10, progress_message: null, error: null, ...over });
 
 // Fake timers so the 2 s poll interval is exact; the fetcher is the real seam (same signature as the default one).
 beforeEach(() => vi.useFakeTimers());
@@ -20,7 +20,7 @@ async function advance(ms: number) {
 
 describe('JobProgress', () => {
   it('polls every 2 seconds and shows progress', async () => {
-    const fetchJob = vi.fn().mockResolvedValueOnce(snap({ progressCurrent: 1 })).mockResolvedValue(snap({ progressCurrent: 4, progressMessage: 'Bước 3/6' }));
+    const fetchJob = vi.fn().mockResolvedValueOnce(snap({ progress_current: 1 })).mockResolvedValue(snap({ progress_current: 4, progress_message: 'Bước 3/6' }));
     renderUi(h(JobProgress, { jobId: 7, fetchJob }));
     await advance(0);
     expect(fetchJob).toHaveBeenCalledTimes(1);
@@ -35,7 +35,7 @@ describe('JobProgress', () => {
 
   it('stops polling on done, calls onFinish once and toasts', async () => {
     const onFinish = vi.fn();
-    const fetchJob = vi.fn().mockResolvedValueOnce(snap({})).mockResolvedValue(snap({ status: 'done', progressCurrent: 10 }));
+    const fetchJob = vi.fn().mockResolvedValueOnce(snap({})).mockResolvedValue(snap({ status: 'done', progress_current: 10 }));
     renderUi(h(JobProgress, { jobId: 7, fetchJob, onFinish }));
     await advance(0);
     await advance(2000);
@@ -80,7 +80,7 @@ describe('JobProgress', () => {
   });
 
   it('has no serious or critical axe violations', async () => {
-    const fetchJob = vi.fn().mockResolvedValue(snap({ progressCurrent: 3 }));
+    const fetchJob = vi.fn().mockResolvedValue(snap({ progress_current: 3 }));
     const { container } = renderUi(h(JobProgress, { jobId: 7, fetchJob }));
     await advance(0);
     vi.useRealTimers();

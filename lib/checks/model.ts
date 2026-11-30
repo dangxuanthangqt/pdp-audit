@@ -16,6 +16,10 @@ export const STATUSES = [FAIL, MANUAL, NO_REFERENCE, PENDING, PASS, SKIPPED] as 
 export type CheckStatus = (typeof STATUSES)[number];
 export const isCheckStatus = (v: unknown): v is CheckStatus => (STATUSES as readonly unknown[]).includes(v);
 
+/** Review values as stored by the Python tool (`reviews.review_status`); empty string = not reviewed. */
+export const REVIEW_STATUSES = ['OK', 'NEEDS_FIX', 'FIXED'] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+
 /** Worst first: used for a product's overall (border) status. */
 export const SEVERITY: readonly CheckStatus[] = [FAIL, MANUAL, NO_REFERENCE, PENDING, PASS, SKIPPED];
 
