@@ -41,8 +41,15 @@ const hasSource = (h: DbHandle, parent: string, source: 'page' | 'manual'): bool
   h.db.select({ p: collectionChildren.parent }).from(collectionChildren)
     .where(and(eq(collectionChildren.parent, parent), eq(collectionChildren.source, source))).limit(1).get() !== undefined;
 
+/**
+ * The manual bubble file: env PDP_COLLECTION_CHILDREN_FILE, else config/collection_children.yaml. The env override is
+ * what Python's tests do with `monkeypatch(data, "CHILDREN_FILE", ...)` (conftest no_real_bubble_file): a test setup
+ * points it at a missing file so no test reads the real list.
+ */
+export const childrenFile = (): string => process.env.PDP_COLLECTION_CHILDREN_FILE?.trim() || RULE_FILES.collectionChildren;
+
 /** Load the manual lists for parents whose page was never read (source 'page' wins). Returns how many were applied. */
-export function applyManualChildren(h: DbHandle, file: string = RULE_FILES.collectionChildren): number {
+export function applyManualChildren(h: DbHandle, file: string = childrenFile()): number {
   if (!fs.existsSync(path.resolve(getProjectRoot(), file))) return 0;
   let n = 0;
   for (const [parent, items] of Object.entries(loadCollectionChildren(file))) {

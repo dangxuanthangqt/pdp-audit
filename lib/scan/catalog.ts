@@ -4,9 +4,10 @@
 // products, is a FAILED refresh. Python stored nothing and still advanced `catalog_refreshed_at`, which made every
 // product look gone from the site (Part B, peer prices and duplicate titles all read "seen since the last refresh").
 
-import { sql } from 'drizzle-orm';
+import { and, count, eq, isNull, sql } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
-import { collections } from '@/lib/db/schema/catalog';
+import { collections, products } from '@/lib/db/schema/catalog';
+import { odooProducts } from '@/lib/db/schema/odoo';
 import { nowIso } from '@/lib/db/time';
 import type { NotifyFn } from '@/lib/domain/injectables';
 import { FetchError, UnexpectedShape } from '@/lib/fetch/http-errors';
@@ -78,4 +79,10 @@ export function normalizeAll(items: readonly ShopifyProductJson[]): { records: N
     }
   }
   return { records, skipped };
+}
+
+/** Products seen by a catalog refresh whose SKU is not in the Odoo export (Python cmd_catalog "not found in Odoo"). */
+export function countNotInOdoo(h: DbHandle, refreshedAt: string): number {
+  return h.db.select({ n: count() }).from(products).leftJoin(odooProducts, eq(odooProducts.sku, products.sku))
+    .where(and(eq(products.lastSeenAt, refreshedAt), isNull(odooProducts.sku))).get()?.n ?? 0;
 }
