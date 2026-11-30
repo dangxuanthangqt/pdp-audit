@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "4669dd07-16a3-4809-b75f-fc2d7c32b868",
+  "id": "54ebebde-0839-4eaa-b00d-89d3f5b3a0bf",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "collection_children": {
@@ -74,8 +74,8 @@
           "notNull": true,
           "autoincrement": false
         },
-        "sku": {
-          "name": "sku",
+        "handle": {
+          "name": "handle",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -97,22 +97,22 @@
         }
       },
       "indexes": {
-        "ix_collection_products_sku": {
-          "name": "ix_collection_products_sku",
+        "ix_collection_products_handle": {
+          "name": "ix_collection_products_handle",
           "columns": [
-            "sku"
+            "handle"
           ],
           "isUnique": false
         }
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {
-        "collection_products_collection_sku_pk": {
+        "collection_products_collection_handle_pk": {
           "columns": [
             "collection",
-            "sku"
+            "handle"
           ],
-          "name": "collection_products_collection_sku_pk"
+          "name": "collection_products_collection_handle_pk"
         }
       },
       "uniqueConstraints": {},
@@ -229,18 +229,18 @@
     "products": {
       "name": "products",
       "columns": {
-        "sku": {
-          "name": "sku",
+        "handle": {
+          "name": "handle",
           "type": "text",
           "primaryKey": true,
           "notNull": true,
           "autoincrement": false
         },
-        "handle": {
-          "name": "handle",
+        "sku": {
+          "name": "sku",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false
         },
         "shopify_id": {
@@ -257,23 +257,9 @@
           "notNull": false,
           "autoincrement": false
         },
-        "price_cents": {
-          "name": "price_cents",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "price": {
           "name": "price",
           "type": "real",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "compare_at_cents": {
-          "name": "compare_at_cents",
-          "type": "integer",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
@@ -336,13 +322,6 @@
         },
         "inside_text": {
           "name": "inside_text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "front_text": {
-          "name": "front_text",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -417,22 +396,15 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "fingerprint": {
-          "name": "fingerprint",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
       "indexes": {
-        "ux_products_handle": {
-          "name": "ux_products_handle",
+        "ix_products_sku": {
+          "name": "ix_products_sku",
           "columns": [
-            "handle"
+            "sku"
           ],
-          "isUnique": true
+          "isUnique": false
         }
       },
       "foreignKeys": {},
@@ -562,6 +534,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "data_types": {
+          "name": "data_types",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'{}'"
         }
       },
       "indexes": {},
@@ -638,9 +618,10 @@
         }
       },
       "indexes": {
-        "ix_check_results_status": {
-          "name": "ix_check_results_status",
+        "ix_check_results_item_status": {
+          "name": "ix_check_results_item_status",
           "columns": [
+            "check_item",
             "status"
           ],
           "isUnique": false

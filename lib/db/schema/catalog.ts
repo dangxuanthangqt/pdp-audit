@@ -1,16 +1,22 @@
-import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-// Keyed by SKU. `sku` holds the product_key: the SKU, or the handle when a product has no SKU.
+// Keyed by handle, like Python `audit/db.py` (Shopify handle is the only identifier that is
+// always present and unique). `sku` is a plain indexed column holding the REAL variant SKU,
+// NULL when there is none; Shopify allows the same SKU on two handles, so it is never unique.
+// The product key used by check_results / reviews / signoffs / image_checks is derived in code,
+// as Python `signoff.product_key`: `sku || handle` (never stored here).
+//
+// Fingerprint rule: `price` and `compare_at_price` are REAL columns and are ALWAYS floats in
+// Python (`19.0`, not `19`). TS reads them as JS numbers, so the fingerprint code must format
+// those two fields as Python floats by field name, not by value.
 export const products = sqliteTable(
   'products',
   {
-    sku: text('sku').primaryKey(),
-    handle: text('handle').notNull(),
+    handle: text('handle').primaryKey(),
+    sku: text('sku'),
     shopifyId: integer('shopify_id'),
     title: text('title'),
-    priceCents: integer('price_cents'),
-    price: real('price'), // original value kept as-is: it feeds the fingerprint
-    compareAtCents: integer('compare_at_cents'),
+    price: real('price'),
     compareAtPrice: real('compare_at_price'), // NULL when not on sale
     available: integer('available', { mode: 'boolean' }),
     variantCount: integer('variant_count'),
@@ -20,7 +26,6 @@ export const products = sqliteTable(
     descriptionText: text('description_text'),
     coverText: text('cover_text'),
     insideText: text('inside_text'),
-    frontText: text('front_text'),
     imageUrls: text('image_urls', { mode: 'json' }).$type<string[]>(),
     shopifyUpdatedAt: text('shopify_updated_at'),
     jsonFetchedAt: text('json_fetched_at'),
@@ -31,9 +36,8 @@ export const products = sqliteTable(
     personalize: integer('personalize', { mode: 'boolean' }), // NULL = unknown
     htmlFetchedAt: text('html_fetched_at'),
     htmlError: text('html_error'),
-    fingerprint: text('fingerprint'),
   },
-  (t) => [uniqueIndex('ux_products_handle').on(t.handle)],
+  (t) => [index('ix_products_sku').on(t.sku)],
 );
 
 export const collections = sqliteTable('collections', {
@@ -53,17 +57,18 @@ export const collections = sqliteTable('collections', {
   shopifyUpdatedAt: text('shopify_updated_at'),
 });
 
+// Membership is keyed by handle, as in Python (`seasons.py`, `views.py` join on handle).
 export const collectionProducts = sqliteTable(
   'collection_products',
   {
     collection: text('collection').notNull(),
-    sku: text('sku').notNull(),
+    handle: text('handle').notNull(),
     position: integer('position').notNull(),
     source: text('source'), // both / grid_only / shopify_only / shopify
   },
   (t) => [
-    primaryKey({ columns: [t.collection, t.sku] }),
-    index('ix_collection_products_sku').on(t.sku),
+    primaryKey({ columns: [t.collection, t.handle] }),
+    index('ix_collection_products_handle').on(t.handle),
   ],
 );
 

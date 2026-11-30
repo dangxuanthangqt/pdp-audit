@@ -48,7 +48,7 @@ describe('database client', () => {
     const indexes = new Set(
       (sqlite.prepare("select name from sqlite_master where type='index'").all() as { name: string }[]).map((i) => i.name),
     );
-    for (const name of ['ux_products_handle', 'ix_collection_products_sku', 'ix_check_results_status', 'ix_jobs_status']) {
+    for (const name of ['ix_products_sku', 'ix_collection_products_handle', 'ix_check_results_item_status', 'ix_jobs_status']) {
       expect(indexes.has(name)).toBe(true);
     }
   });
@@ -67,11 +67,37 @@ describe('database client', () => {
     ).toThrow(/CHECK/i);
   });
 
-  it('enforces the unique handle on products', () => {
+  it('keys products by handle (rejects a duplicate handle)', () => {
     const { sqlite } = temp.open();
-    const ins = sqlite.prepare('insert into products(sku, handle) values (?, ?)');
-    ins.run('A1', 'same-handle');
-    expect(() => ins.run('A2', 'same-handle')).toThrow(/UNIQUE/i);
+    const ins = sqlite.prepare('insert into products(handle, sku) values (?, ?)');
+    ins.run('same-handle', 'A1');
+    expect(() => ins.run('same-handle', 'A2')).toThrow(/UNIQUE/i);
+  });
+
+  it('allows the same SKU on two handles, and products without a SKU', () => {
+    const { sqlite } = temp.open();
+    const ins = sqlite.prepare('insert into products(handle, sku) values (?, ?)');
+    ins.run('first', 'DUP');
+    expect(() => ins.run('second', 'DUP')).not.toThrow();
+    ins.run('no-sku-1', null);
+    ins.run('no-sku-2', null);
+    expect(sqlite.prepare('select count(*) as n from products').get()).toEqual({ n: 4 });
+    const plan = sqlite.prepare("explain query plan select handle from products where sku = 'DUP'").all() as { detail: string }[];
+    expect(plan.map((r) => r.detail).join(' ')).toMatch(/ix_products_sku/);
+  });
+
+  it('collection membership is keyed by (collection, handle)', () => {
+    const { sqlite } = temp.open();
+    const ins = sqlite.prepare('insert into collection_products(collection, handle, position) values (?, ?, ?)');
+    ins.run('c1', 'h1', 1);
+    ins.run('c2', 'h1', 1);
+    expect(() => ins.run('c1', 'h1', 2)).toThrow(/UNIQUE/i);
+  });
+
+  it('odoo_products stores the Python type map next to the data', () => {
+    const { sqlite } = temp.open();
+    sqlite.prepare("insert into odoo_products(sku, data) values ('S', '{}')").run();
+    expect(sqlite.prepare("select data_types as t from odoo_products where sku = 'S'").get()).toEqual({ t: '{}' });
   });
 });
 

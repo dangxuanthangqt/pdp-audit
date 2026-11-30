@@ -10,13 +10,13 @@ CREATE TABLE `collection_children` (
 --> statement-breakpoint
 CREATE TABLE `collection_products` (
 	`collection` text NOT NULL,
-	`sku` text NOT NULL,
+	`handle` text NOT NULL,
 	`position` integer NOT NULL,
 	`source` text,
-	PRIMARY KEY(`collection`, `sku`)
+	PRIMARY KEY(`collection`, `handle`)
 );
 --> statement-breakpoint
-CREATE INDEX `ix_collection_products_sku` ON `collection_products` (`sku`);--> statement-breakpoint
+CREATE INDEX `ix_collection_products_handle` ON `collection_products` (`handle`);--> statement-breakpoint
 CREATE TABLE `collections` (
 	`handle` text PRIMARY KEY NOT NULL,
 	`title` text,
@@ -35,13 +35,11 @@ CREATE TABLE `collections` (
 );
 --> statement-breakpoint
 CREATE TABLE `products` (
-	`sku` text PRIMARY KEY NOT NULL,
-	`handle` text NOT NULL,
+	`handle` text PRIMARY KEY NOT NULL,
+	`sku` text,
 	`shopify_id` integer,
 	`title` text,
-	`price_cents` integer,
 	`price` real,
-	`compare_at_cents` integer,
 	`compare_at_price` real,
 	`available` integer,
 	`variant_count` integer,
@@ -51,7 +49,6 @@ CREATE TABLE `products` (
 	`description_text` text,
 	`cover_text` text,
 	`inside_text` text,
-	`front_text` text,
 	`image_urls` text,
 	`shopify_updated_at` text,
 	`json_fetched_at` text,
@@ -61,11 +58,10 @@ CREATE TABLE `products` (
 	`metafields` text,
 	`personalize` integer,
 	`html_fetched_at` text,
-	`html_error` text,
-	`fingerprint` text
+	`html_error` text
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `ux_products_handle` ON `products` (`handle`);--> statement-breakpoint
+CREATE INDEX `ix_products_sku` ON `products` (`sku`);--> statement-breakpoint
 CREATE TABLE `odoo_imports` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`stored_path` text NOT NULL,
@@ -85,7 +81,8 @@ CREATE TABLE `odoo_products` (
 	`configuration` text,
 	`product_type` text,
 	`active_online` integer,
-	`data` text NOT NULL
+	`data` text NOT NULL,
+	`data_types` text DEFAULT '{}' NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `check_results` (
@@ -101,7 +98,7 @@ CREATE TABLE `check_results` (
 	PRIMARY KEY(`sku`, `check_item`)
 );
 --> statement-breakpoint
-CREATE INDEX `ix_check_results_status` ON `check_results` (`status`);--> statement-breakpoint
+CREATE INDEX `ix_check_results_item_status` ON `check_results` (`check_item`,`status`);--> statement-breakpoint
 CREATE TABLE `image_checks` (
 	`sku` text PRIMARY KEY NOT NULL,
 	`handle` text,

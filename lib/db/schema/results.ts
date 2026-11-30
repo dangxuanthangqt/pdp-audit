@@ -1,5 +1,9 @@
 import { index, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+// `sku` in this file is the product key (`sku || handle`, Python `signoff.product_key`).
+// Python keys check_results / image_checks by handle; the port keys them by product key to
+// follow the blueprint. Two handles sharing one SKU therefore share a row here: later phases
+// flag such products MANUAL instead of writing both (see products schema comment).
 export const checkResults = sqliteTable(
   'check_results',
   {
@@ -15,7 +19,7 @@ export const checkResults = sqliteTable(
   },
   (t) => [
     primaryKey({ columns: [t.sku, t.checkItem] }),
-    index('ix_check_results_status').on(t.status),
+    index('ix_check_results_item_status').on(t.checkItem, t.status), // summaries filter by check + status
   ],
 );
 
