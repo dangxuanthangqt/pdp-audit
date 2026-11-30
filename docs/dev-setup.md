@@ -26,7 +26,7 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`); this is the CI gate |
 | `npm run test:ported` | Every suite under `tests/unit` and `tests/parity` |
-| `npm run test:parity` | `tests/parity` only |
+| `npm run test:parity` | `tests/parity` only. Exits 1 ("No test files found") until the first parity suite lands (phase 04) |
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
@@ -37,6 +37,14 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 ## Environment
 
 Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the worker and `db:migrate` load it via `process.loadEnvFile`. Variables already set in the shell win. `PDP_DATA_DIR` moves the database, uploads and backups (default `./data`, git-ignored). `PDP_TIMEZONE` (IANA name, e.g. `Asia/Ho_Chi_Minh`) sets the zone used for stored timestamps; default is the machine zone, like the Python tool.
+
+| Variable | Status |
+|---|---|
+| `PDP_DATA_DIR`, `PDP_TIMEZONE` | Read today (`lib/db/paths.ts`, `lib/db/time.ts`). Empty = default |
+| `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | In the template, not read by any code yet (crawler phase) |
+| `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. In the template, not read by any code yet. Keep the value only in the git-ignored local env file; never commit or log it |
+
+`.env.example` must stay free of real values; it is the only tracked env file.
 
 ## Database
 
@@ -53,7 +61,8 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 ## Worker
 
 - `worker/claim.ts`: one atomic `UPDATE ... RETURNING` claims the oldest queued job, and only when no job is running.
-- Singleton: `start()` takes a lock row in `meta` (`worker_lock`: pid + heartbeat). A second worker is refused (`Another worker is already running (pid N, last heartbeat ...)`, exit code 1); the message also says how to clear a lock left by a crash (wait for the 10 minute expiry, or `DELETE FROM meta WHERE key = 'worker_lock'`). A lock whose pid is dead is taken over at once; a live pid with a heartbeat older than 10 minutes counts as a recycled pid.
+- Singleton: `start()` takes a lock row in `meta` (`worker_lock`: pid + heartbeat). A second worker is refused (`Another worker is already running (pid N, last heartbeat ...)`, exit code 1); the message also says how to clear a lock left by a crash (wait for the 10 minute expiry, or run `DELETE FROM meta WHERE key = 'worker_lock'` with the web app stopped).
+- Clearing a stale lock by hand needs a SQLite client opened on `<data dir>/pdp-audit.db`. The repo provides no script or npm command for it, and Windows does not ship the `sqlite3` CLI. Without a client, waiting out the 10 minute expiry always works (a lock whose pid is dead is taken over at once anyway). A lock whose pid is dead is taken over at once; a live pid with a heartbeat older than 10 minutes counts as a recycled pid.
 - Recovery happens once, at startup, after the lock is held: every job still `running` belonged to a dead worker and is failed (`worker restarted`). The poll loop never recovers anything, so a live job with a starved heartbeat timer is never failed.
 - Heartbeat every 10 s while a handler runs; `progress()` also writes `heartbeat_at`. If a heartbeat or progress update touches 0 rows (job failed externally), or the heartbeat fails 3 times in a row, the handler's `AbortSignal` fires (a single transient `SQLITE_BUSY` is logged and retried), `progress()` throws, and a result that cannot be saved is logged ("no longer running"), not dropped silently.
 - Stop signals: SIGINT, SIGTERM, SIGHUP and (Windows) SIGBREAK mark the running job `failed` ("stopped"), fire the handler's `AbortSignal`, release the lock and close the DB. A second signal exits immediately.
@@ -79,15 +88,15 @@ npm ci                                        # must finish without compiling (n
 Test-Path node_modules\better-sqlite3\build   # expect False
 npm run db:migrate                            # opens the DB in WAL mode
 npm test                                      # WAL + 100-round claim race + real worker process (claim noop; on Windows SIGINT just ends it)
+npm run lint; npm run typecheck
 npm run build
 ```
 
-Optional end-to-end with the real worker:
+Optional manual worker check (there is no CLI to enqueue a job yet; `npm test` already covers the claim path with a real worker process):
 
 ```powershell
 $env:PDP_DATA_DIR = "$env:TEMP\pdp-smoke"
-npm run db:migrate
-npm run worker        # leave running; enqueue a noop job from a second shell, expect status done
+npm run worker        # expect "[worker ...] starting, database ...\pdp-smoke\pdp-audit.db"; Ctrl+C should log "stopping", then "stopped"
 ```
 
 Record the date, Windows version, Node version and result here when done.
