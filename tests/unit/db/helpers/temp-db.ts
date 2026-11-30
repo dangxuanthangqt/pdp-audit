@@ -20,6 +20,11 @@ export function useTempDb() {
       dirs.push(dir);
       return dir;
     },
+    /** Track a handle opened elsewhere so it is closed after the test. */
+    adopt(handle: DbHandle): DbHandle {
+      handles.push(handle);
+      return handle;
+    },
     open(file?: string): DbHandle {
       const target = file ?? path.join(this.newDir(), 'test.db');
       const handle = openDatabase(target);

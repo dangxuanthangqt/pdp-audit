@@ -10,12 +10,60 @@ import { nowIso } from './time';
 const ATTEMPTS = 5;
 const BACKOFF_MS = 150;
 
-function appliedCount(handle: Pick<DbHandle, 'sqlite'>): number {
+interface AppliedMigration {
+  hash: string;
+  created_at: number;
+}
+
+function appliedMigrations(handle: Pick<DbHandle, 'sqlite'>): AppliedMigration[] {
   const exists = handle.sqlite
     .prepare("select 1 from sqlite_master where type = 'table' and name = '__drizzle_migrations'")
     .get();
-  if (!exists) return 0;
-  return (handle.sqlite.prepare('select count(*) as n from __drizzle_migrations').get() as { n: number }).n;
+  if (!exists) return [];
+  return handle.sqlite.prepare('select hash, created_at from __drizzle_migrations order by id').all() as AppliedMigration[];
+}
+
+export class IncompatibleSchemaError extends Error {
+  constructor(file: string, detail: string) {
+    super(
+      `Database ${file} was created by an incompatible pre-release schema (${detail}). ` +
+        'Back it up and delete it (also its -wal and -shm files), then rerun `npm run db:migrate`.',
+    );
+    this.name = 'IncompatibleSchemaError';
+  }
+}
+
+/**
+ * The applied migrations must be a prefix of the bundled ones (same hash and timestamp, in order).
+ * Anything else means the init migration was edited in place (or the file comes from a newer build):
+ * Drizzle would re-run it, hit "already exists", and the database would silently keep the old schema.
+ */
+function assertCompatible(
+  handle: Pick<DbHandle, 'sqlite' | 'file'>,
+  bundled: { hash: string; folderMillis: number }[],
+): void {
+  const applied = appliedMigrations(handle);
+  if (applied.length > bundled.length) {
+    throw new IncompatibleSchemaError(handle.file, `${applied.length} migrations applied, this build knows ${bundled.length}`);
+  }
+  applied.forEach((row, i) => {
+    const want = bundled[i]!;
+    if (row.hash !== want.hash || row.created_at !== want.folderMillis) {
+      throw new IncompatibleSchemaError(handle.file, `applied migration #${i} does not match the bundled one`);
+    }
+  });
+}
+
+/**
+ * better-sqlite3 error codes for a competing writer: SQLITE_BUSY, SQLITE_BUSY_SNAPSHOT, SQLITE_LOCKED...
+ * Drizzle wraps driver errors in a DrizzleQueryError, so look through the `cause` chain.
+ */
+function isBusyError(err: unknown): boolean {
+  for (let e = err, depth = 0; e instanceof Error && depth < 5; e = e.cause, depth++) {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (typeof code === 'string' && /^SQLITE_(BUSY|LOCKED)/.test(code)) return true;
+  }
+  return false;
 }
 
 /**
@@ -32,25 +80,30 @@ function backupBeforeMigrate(handle: Pick<DbHandle, 'sqlite' | 'file'>): void {
 }
 
 /**
- * Apply pending migrations. Drizzle's migrator opens its own transaction, so when the web
- * app and the worker start together the loser of the race can fail with "database is
- * locked". If the winner already applied everything we are done; otherwise back off and retry.
+ * Apply pending migrations. Drizzle's migrator opens its own transaction (it cannot be nested), so
+ * when the web app and the worker start together the loser of the race fails with "database is
+ * locked" or, after reading a stale snapshot, "table already exists". An error is accepted only
+ * when the database is then PROVEN complete: every bundled migration applied, with the same hash
+ * and timestamp (the winner did the work). Anything else is thrown: a schema mismatch as
+ * IncompatibleSchemaError, a real migration error as is, and busy errors only after ATTEMPTS retries.
  */
 export function runMigrations(
   handle: Pick<DbHandle, 'db' | 'sqlite' | 'file'>,
   migrationsFolder: string = getMigrationsDir(),
 ): void {
-  const total = readMigrationFiles({ migrationsFolder }).length;
-  const pending = () => Math.max(total - appliedCount(handle), 0);
-  if (pending() > 0 && appliedCount(handle) > 0) backupBeforeMigrate(handle);
+  const bundled = readMigrationFiles({ migrationsFolder });
+  assertCompatible(handle, bundled);
+  const applied = () => appliedMigrations(handle).length;
+  if (applied() > 0 && applied() < bundled.length) backupBeforeMigrate(handle);
 
   for (let attempt = 1; ; attempt++) {
     try {
       migrate(handle.db, { migrationsFolder });
       return;
     } catch (err) {
-      if (pending() === 0) return;
-      if (attempt >= ATTEMPTS) throw err;
+      assertCompatible(handle, bundled);
+      if (applied() === bundled.length) return; // verified complete: a concurrent starter applied it
+      if (!isBusyError(err) || attempt >= ATTEMPTS) throw err;
       sleepSync(BACKOFF_MS * attempt);
     }
   }
