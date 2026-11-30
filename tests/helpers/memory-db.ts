@@ -41,7 +41,7 @@ export const getMeta = (h: DbHandle, key: string): string | null =>
  * also points lib/db getDbHandle() at the folder (env PDP_DATA_DIR), replacing Python's monkeypatched
  * `webapp._conn`, and returns the path the app opens.
  */
-export function useTmpPath() {
+export function tmpPathFixture() {
   const dirs: string[] = [];
   const handles: DbHandle[] = [];
   const envBefore = process.env.PDP_DATA_DIR;

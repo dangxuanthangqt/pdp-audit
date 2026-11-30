@@ -7,7 +7,8 @@
 //   client.notify = msgs.append                   client.notify = (m) => msgs.push(m)           NotifyFn
 //   monkeypatch(http, "BLOCK_LOG", tmp)           { rateLimitLog: path | null }
 //   monkeypatch(data, "CHILDREN_FILE", tmp)       applyManualChildren(db, path)
-//   monkeypatch(holidays, "default_providers")    explicit `providers` argument (offline: [new RuleProvider()])
+//   monkeypatch(holidays, "default_providers")    explicit `providers` argument (offline: [new RuleProvider()]);
+//                                                 where none can be passed (pages), env PDP_HOLIDAYS_OFFLINE=1
 //   monkeypatch(image_desc, "BATCH_ROOT", tmp)    { batchRoot: path }
 //   monkeypatch(pipeline, "check_products", f)    refreshSeason(db, occ, { checkProducts: f })
 //   monkeypatch(webapp, "_conn", ...)             route handlers read the DbHandle from lib/db (tests open a temp file)

@@ -34,7 +34,7 @@ function digestOf(err: unknown): string | undefined {
 }
 
 /** Render `page` for a URL like "/collections/xmas?issues=1" with the dynamic segments in `params`. */
-export async function renderPage(page: PageModule, url: string, params: Record<string, string> = {}): Promise<PageResult> {
+export async function renderPage<P extends Record<string, string>>(page: PageModule<P>, url: string, params = {} as P): Promise<PageResult> {
   const u = new URL(url, 'http://127.0.0.1');
   const searchParams: SearchParams = {};
   for (const [k, v] of u.searchParams) {
