@@ -44,8 +44,8 @@ export interface DashboardOptions {
   showAll?: boolean;
 }
 
-/** `dashboard(conn, today, providers, show_all)`. */
-export async function dashboard(h: DbHandle, opts: DashboardOptions = {}): Promise<Dashboard> {
+/** The collections table and the catalog-wide facts the tiles reuse. */
+export function collectionsOverview(h: DbHandle) {
   const byHandle = perHandleStatus(h.db);
   const done = doneIndex(h.db);
   const members = membersByCollection(h);
@@ -69,9 +69,15 @@ export async function dashboard(h: DbHandle, opts: DashboardOptions = {}): Promi
       pending: active.filter((x) => imgPending.has(x)).length, done: hs.length - active.length,
     };
   });
+  const scannedHandles = new Set(scanned.flatMap((c) => members.get(c.handle) ?? []));
+  return { rows, byHandle, done, imgPending, scannedHandles, linksKnown };
+}
+
+/** `dashboard(conn, today, providers, show_all)`. */
+export async function dashboard(h: DbHandle, opts: DashboardOptions = {}): Promise<Dashboard> {
+  const { rows, byHandle, done, imgPending, scannedHandles, linksKnown } = collectionsOverview(h);
   const audited = [...byHandle.keys()];
   const activeAudited = audited.filter((x) => !done.isDoneHandle(x));
-  const scannedHandles = new Set(scanned.flatMap((c) => members.get(c.handle) ?? []));
   const needsFix = h.db.select({ n: sql<number>`count(*)` }).from(reviews).where(eq(reviews.reviewStatus, 'NEEDS_FIX')).get()?.n ?? 0;
   const tiles = {
     audited: audited.length,
