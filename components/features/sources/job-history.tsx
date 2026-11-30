@@ -5,11 +5,13 @@ import type { JobItem } from './load-sources';
 
 const JOB_LABEL: Record<string, string> = {
   catalog: 'Làm mới catalog',
+  check: 'Check lại collection',
   scan: 'Quét collection',
   season: 'Làm mới mùa',
   holidays: 'Làm mới lịch lễ',
   'check-access': 'Kiểm tra truy cập',
   'odoo-validate': 'Kiểm tra file Odoo',
+  'odoo-load': 'Nạp file Odoo',
   'image-prepare': 'Chuẩn bị kiểm tra ảnh',
   'image-import': 'Nhập kết quả kiểm tra ảnh',
 };
