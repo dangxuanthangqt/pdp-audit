@@ -7,7 +7,7 @@ import type { DbHandle } from '@/lib/db/client';
 import { jobs, type JobRow } from '@/lib/db/schema/jobs';
 import { nowIso } from '@/lib/db/time';
 import { loadAllRules, ruleErrorLines, type LoadRulesResult } from '@/lib/rules/load-all-rules';
-import { CHECKING_JOB_TYPES } from './job-types';
+import { CHECKING_JOB_TYPES, WORKER_PAYLOADS } from './job-types';
 
 export type EnqueueResult =
   | { status: 'created'; job: JobRow }
@@ -20,8 +20,18 @@ export interface EnqueueOptions {
   loadRules?: () => LoadRulesResult;
 }
 
-/** Stable text of a payload for the duplicate check (payloads are normalised by their schema, so key order is fixed). */
-const payloadKey = (payload: unknown): string => JSON.stringify(payload ?? null);
+/**
+ * The payload as the worker will read it (defaults filled in, keys in schema order), so the same request made by the web
+ * (`{force}`) and by the CLI (`{force, upload: null}`) is one job. Unknown types and unreadable payloads stay as given.
+ */
+function normalisedPayload(type: string, payload: unknown): unknown {
+  if (!Object.hasOwn(WORKER_PAYLOADS, type)) return payload ?? null;
+  const parsed = WORKER_PAYLOADS[type as keyof typeof WORKER_PAYLOADS].safeParse(payload ?? {});
+  return parsed.success ? parsed.data : (payload ?? null);
+}
+
+/** Stable text of a payload for the duplicate check. */
+const payloadKey = (type: string, payload: unknown): string => JSON.stringify(normalisedPayload(type, payload));
 
 /** Lines naming every invalid rule file, or null when the rules load. */
 export function ruleProblems(load: () => LoadRulesResult = loadAllRules): string[] | null {
@@ -34,12 +44,12 @@ export function enqueueUnique(h: DbHandle, type: string, payload: unknown, opts:
     const errors = ruleProblems(opts.loadRules);
     if (errors) return { status: 'rules-invalid', errors };
   }
-  const key = payloadKey(payload);
+  const key = payloadKey(type, payload);
   return h.db.transaction((tx) => {
     const pending = tx.select().from(jobs).where(and(eq(jobs.type, type), inArray(jobs.status, ['queued', 'running']))).all();
-    const same = pending.find((j) => payloadKey(j.payload) === key);
+    const same = pending.find((j) => payloadKey(type, j.payload) === key);
     if (same) return { status: 'duplicate', job: same } as const;
-    const job = tx.insert(jobs).values({ type, payload: payload ?? null, createdBy: opts.createdBy ?? null, createdAt: nowIso() })
+    const job = tx.insert(jobs).values({ type, payload: normalisedPayload(type, payload), createdBy: opts.createdBy ?? null, createdAt: nowIso() })
       .returning().get();
     return { status: 'created', job } as const;
   }, { behavior: 'immediate' });

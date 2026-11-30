@@ -33,20 +33,25 @@ export const defaultAccessProbe: AccessProbe = {
 const messageOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 const LINE = '='.repeat(70);
 
-async function toolRequest(url: string, probe: AccessProbe): Promise<string[]> {
+/** The tool's request; `withSecret` when it carried the Cloudflare secret header (its value is never printed). */
+async function toolRequest(url: string, probe: AccessProbe): Promise<{ lines: string[]; withSecret: boolean }> {
   let label = '   Tool (Node fetch):';
+  let withSecret = false;
   try {
     const headers = new Headers({ 'User-Agent': USER_AGENT });
     const secret = resolveSecretHeader(undefined, url); // a malformed setting is reported below, by name only
-    if (secret) headers.set(secret.name, secret.value);
-    if (secret) label = '   Tool (Node fetch, with the Cloudflare secret header):';
+    if (secret) {
+      headers.set(secret.name, secret.value);
+      label = '   Tool (Node fetch, with the Cloudflare secret header):';
+      withSecret = true;
+    }
     const r = await probe.fetch(new Request(url, { headers, signal: AbortSignal.timeout(30_000) }));
     const out = [`${label}  HTTP ${r.status}   server=${r.headers.get('server') ?? 'None'}   retry-after=${r.headers.get('retry-after') || '-'}`];
     if (r.status !== 200) out.push(`   Response body: ${(await r.text()).trim().slice(0, 120)}`);
     else await r.body?.cancel();
-    return out;
+    return { lines: out, withSecret };
   } catch (e) {
-    return [`${label}  ERROR ${messageOf(e)}`];
+    return { lines: [`${label}  ERROR ${messageOf(e)}`], withSecret };
   }
 }
 
@@ -95,9 +100,15 @@ function blockLogLines(): string[] {
 export async function checkAccessReport(h: DbHandle, probe: AccessProbe, today: IsoDate): Promise<string[]> {
   const url = `${baseUrl().replace(/\/+$/, '')}/collections.json?limit=1`;
   const out = [LINE, '1) lovepop.com access (Cloudflare)', `   URL:        ${url}`, `   User-Agent: ${USER_AGENT}`, '-'.repeat(70)];
-  out.push(...(await toolRequest(url, probe)), await systemRequest(url, probe));
+  const tool = await toolRequest(url, probe);
+  out.push(...tool.lines, await systemRequest(url, probe));
   out.push("   → Same PC, same moment, same User-Agent. If the tool gets 429 and the system's client gets 200, Cloudflare is",
     "     blocking the tool's HTTP client itself, not the IP or the request rate.");
+  if (tool.withSecret) {
+    const other = probe.platform === 'win32' ? 'PowerShell' : 'curl';
+    out.push("   Note: only the tool's request carried the Cloudflare secret header;",
+      `     the ${other} request was sent WITHOUT the secret header, so a different answer may come from the header, not the client.`);
+  }
   out.push(`   Product data in the tool was last read from the site on: ${getMeta(h.db, 'catalog_refreshed_at') || 'never'}`);
   out.push(...blockLogLines(), LINE, '2) Odoo product data');
   const src = getMeta(h.db, 'odoo_source');

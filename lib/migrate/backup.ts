@@ -64,10 +64,16 @@ export function integrityCheck(file: string): string {
   }
 }
 
-/** Remove all but the newest `keep` backups of `prefix` in `dir`; returns the removed files. */
+/**
+ * Remove all but the newest `keep` backups of `prefix` in `dir`; returns the removed files. Newest = latest time in the
+ * name, then the highest `-n` (a second backup in the same second): text order would put `x.db` after `x-2.db`.
+ */
 export function pruneBackups(dir: string, prefix: string, keep: number): string[] {
-  const own = new RegExp(`^${prefix}-\\d{8}-\\d{6}(?:-\\d+)?\\.db$`);
-  const files = fs.readdirSync(dir).filter((f) => own.test(f)).sort().reverse();
+  const own = new RegExp(`^${prefix.replace(/[^A-Za-z0-9-]/g, '\\$&')}-(\\d{8})-(\\d{6})(?:-(\\d+))?\\.db$`);
+  const files = fs.readdirSync(dir).flatMap((f) => {
+    const m = own.exec(f);
+    return m ? [{ f, stamp: `${m[1]}${m[2]}`, n: Number(m[3] ?? 1) }] : [];
+  }).sort((a, b) => (a.stamp === b.stamp ? b.n - a.n : a.stamp < b.stamp ? 1 : -1)).map((x) => x.f);
   const removed = files.slice(keep).map((f) => path.join(dir, f));
   for (const f of removed) fs.rmSync(f, { force: true });
   return removed;

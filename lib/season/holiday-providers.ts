@@ -5,7 +5,7 @@
 import { z } from 'zod';
 import type { Holiday, HolidayProvider } from '@/lib/domain/season';
 import type { IsoDate } from '@/lib/domain/season';
-import { PoliteClient } from '@/lib/fetch/polite-client';
+import { PoliteClient, type PoliteClientOptions } from '@/lib/fetch/polite-client';
 import { pyQuote, pyUrlencode } from '@/lib/fetch/py-url';
 import type { OccasionConfig } from '@/lib/rules/schemas-config';
 import { applyRule, DateRuleError, monthDay, runs, yearOf } from './date-rules';
@@ -14,6 +14,10 @@ import { parseIcs } from './ics-parse';
 
 type Occasions = Readonly<Record<string, OccasionConfig>>;
 type Client = Pick<PoliteClient, 'getText'>;
+
+/** The client of a holiday source: no disk cache, and a 429 from it never goes into the lovepop.com evidence log. */
+export const createHolidayClient = (base: string, opts: PoliteClientOptions = {}): PoliteClient =>
+  new PoliteClient(base, { cacheDir: null, rateLimitLog: null, ...opts });
 
 /** Public "Holidays in …" calendars. */
 export const GOOGLE_CALENDARS: Readonly<Record<string, string>> = {
@@ -89,7 +93,7 @@ export class GoogleCalendarProvider implements HolidayProvider {
   private readonly calendars: Readonly<Record<string, string>>;
 
   constructor(client?: Client, calendars?: Readonly<Record<string, string>>) {
-    this.client = client ?? new PoliteClient('https://calendar.google.com', { cacheDir: null });
+    this.client = client ?? createHolidayClient('https://calendar.google.com');
     this.calendars = calendars ?? GOOGLE_CALENDARS;
   }
 
@@ -133,7 +137,7 @@ export class HebcalProvider implements HolidayProvider {
   private readonly client: Client;
 
   constructor(client?: Client) {
-    this.client = client ?? new PoliteClient('https://www.hebcal.com', { cacheDir: null });
+    this.client = client ?? createHolidayClient('https://www.hebcal.com');
   }
 
   async holidays(year: number, occasions: Occasions): Promise<Holiday[]> {
@@ -158,7 +162,7 @@ export class NagerProvider implements HolidayProvider {
 
   constructor(readonly country: string, readonly key: string, client?: Client) {
     this.name = `Nager.Date (${country})`;
-    this.client = client ?? new PoliteClient('https://date.nager.at', { cacheDir: null });
+    this.client = client ?? createHolidayClient('https://date.nager.at');
   }
 
   async holidays(year: number, occasions: Occasions): Promise<Holiday[]> {

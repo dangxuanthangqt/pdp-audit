@@ -1,9 +1,10 @@
 // Which Odoo export the jobs load, and the load at the start of catalog / scan / season jobs (Python
 // `data.load_odoo(conn)` before the work: reload only when the file name or date changed).
 //
-// Source: the latest VALID upload (`odoo_imports`, file still on disk), else the newest `*.xlsx` dropped in
-// `<data>/odoo/` (the Python tool's folder), else none. With none, a database that already holds Odoo rows (migrated
-// from Python) keeps using them; an empty one fails like Python's OdooFileMissing.
+// Source: the newer (file time, Python's "newest file wins") of the latest VALID upload (`odoo_imports`, file still on
+// disk) and the newest `*.xlsx` dropped in `<data>/odoo/` (the Python tool's folder); a tie goes to the upload (it was
+// validated), and a dropped file that crashed the worker before loses to an upload. With neither, a database that
+// already holds Odoo rows (migrated from Python) keeps using them; an empty one fails like Python's OdooFileMissing.
 //
 // A load the worker never finished (it died, e.g. out of memory on an archive that lies about its size) is never
 // retried automatically: an upload is marked `rejected`, a dropped file is remembered in `meta.odoo_crashed` and
@@ -35,18 +36,26 @@ export interface OdooCandidate {
   source: OdooSource;
   /** odoo_imports.id when the source is an upload. */
   importId: number | null;
+  /** The workbook file (its time decides between an upload and a dropped file). */
+  file: string;
 }
 
-/** The export the next load would use (see header), or null when there is none. */
-export function currentOdooSource(h: DbHandle, dropDir: string = odooDir()): OdooCandidate | null {
+/** The latest valid upload whose file is still on disk. */
+function latestUpload(h: DbHandle): OdooCandidate | null {
   const uploads = h.db.select({ id: odooImports.id, storedPath: odooImports.storedPath }).from(odooImports)
     .where(eq(odooImports.status, 'valid')).orderBy(desc(odooImports.id)).all();
   for (const u of uploads) {
     const file = resolveStoredPath(u.storedPath);
-    if (fs.existsSync(file)) return { source: new XlsxOdooSource({ path: file }), importId: u.id };
+    if (fs.existsSync(file)) return { source: new XlsxOdooSource({ path: file }), importId: u.id, file };
   }
+  return null;
+}
+
+/** The newest export dropped in `dropDir`, or null. */
+function droppedExport(dropDir: string): OdooCandidate | null {
   try {
-    return { source: new XlsxOdooSource({ path: newestExport(dropDir) }), importId: null };
+    const file = newestExport(dropDir);
+    return { source: new XlsxOdooSource({ path: file }), importId: null, file };
   } catch (e) {
     if (e instanceof OdooFileMissing) return null;
     throw e;
@@ -54,6 +63,16 @@ export function currentOdooSource(h: DbHandle, dropDir: string = odooDir()): Odo
 }
 
 const keyOf = (source: OdooSource): string => source.describe().join('|');
+const mtimeOf = (c: OdooCandidate): number => fs.statSync(c.file).mtimeMs;
+
+/** The export the next load would use (see header), or null when there is none. */
+export function currentOdooSource(h: DbHandle, dropDir: string = odooDir()): OdooCandidate | null {
+  const upload = latestUpload(h);
+  const dropped = droppedExport(dropDir);
+  if (!upload || !dropped) return upload ?? dropped;
+  const droppedWins = mtimeOf(dropped) > mtimeOf(upload) && getMeta(h.db, CRASHED_KEY) !== keyOf(dropped.source);
+  return droppedWins ? dropped : upload;
+}
 
 /** A load that never finished: reject that upload, or remember the dropped file so it is not tried again. */
 export function settleUnfinishedLoad(h: DbHandle): void {

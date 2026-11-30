@@ -11,7 +11,7 @@ export const requiredSuites = [
   'tests/unit/rules/**/*.test.ts', // phase 02
   'tests/unit/domain/**/*.test.ts', // phase 02 (model, check items, read-model contract)
   'tests/unit/ui/**/*.test.ts', // phase 07
-  'tests/unit/pages/**/*.test.ts', // phase 08
+  'tests/unit/pages/**/*.test.ts', // phase 08 (page, feature component and loader tests)
   'tests/unit/fetch/storefront-polite-client.test.ts', // phase 03 (ported; 13th test needed lib/scan/members.ts, phase 05)
   'tests/unit/fetch/parse-description-and-pdp.test.ts', // phase 03 (ported)
   'tests/unit/sources/odoo-export-and-license.test.ts', // phase 03 (ported)
@@ -33,7 +33,6 @@ export const requiredSuites = [
   'tests/unit/web/web-done-and-reviews.test.ts', // phase 06 (ported)
   'tests/unit/web/web-filters-dashboard-export.test.ts', // phase 06 (ported)
   'tests/unit/web/web-routes-and-pages.test.ts', // phase 08 (ported: pages, /open, season, export)
-  'tests/unit/pages/**/*.test.ts', // phase 08 (page, feature component and loader tests)
 ];
 
 export default defineConfig({
