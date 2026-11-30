@@ -12,7 +12,7 @@ export const requiredSuites = [
   'tests/unit/domain/**/*.test.ts', // phase 02 (model, check items, read-model contract)
   'tests/unit/ui/**/*.test.ts', // phase 07
   'tests/unit/pages/**/*.test.ts', // phase 08
-  // phase 03: tests/unit/fetch/storefront-polite-client.test.ts joins once lib/scan/members.ts exists (its 13th test, phase 05)
+  'tests/unit/fetch/storefront-polite-client.test.ts', // phase 03 (ported; 13th test needed lib/scan/members.ts, phase 05)
   'tests/unit/fetch/parse-description-and-pdp.test.ts', // phase 03 (ported)
   'tests/unit/sources/odoo-export-and-license.test.ts', // phase 03 (ported)
   'tests/unit/fetch-extra/**/*.test.ts', // phase 03 (client policy, cache, storefront, HTML samples vs Python)
@@ -22,6 +22,17 @@ export const requiredSuites = [
   'tests/unit/description/**/*.test.ts', // phase 04 (ported test_description.py)
   'tests/unit/checks-extra/**/*.test.ts', // phase 04 (reader, save-results, context/runner/matching, Python repr)
   'tests/parity/**/*.test.ts', // phase 04 (committed sample always; the full golden set only where large/ exists)
+  'tests/unit/scan/**/*.test.ts', // phase 05 (ported data, live grid, bubbles)
+  'tests/unit/season/**/*.test.ts', // phase 05 (ported seasons; needs PDP_COLLECTION_CHILDREN_FILE from vitest.config.ts)
+  'tests/unit/jobs-extra/**/*.test.ts', // phase 05
+  'tests/unit/scan-extra/**/*.test.ts', // phase 05
+  'tests/unit/season-extra/**/*.test.ts', // phase 05
+  'tests/unit/signoff-extra/**/*.test.ts', // phase 06
+  'tests/unit/views-extra/**/*.test.ts', // phase 06
+  'tests/unit/migrate-extra/**/*.test.ts', // phase 06
+  'tests/unit/web/web-done-and-reviews.test.ts', // phase 06 (ported)
+  'tests/unit/web/web-filters-dashboard-export.test.ts', // phase 06 (ported)
+  // phase 08 pass B: tests/unit/web/web-routes-and-pages.test.ts joins once the Dashboard loader is wired
 ];
 
 export default defineConfig({
