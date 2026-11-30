@@ -98,7 +98,7 @@ the product therefore starts with none, and the older entries stay and keep coun
 
 The import reads only files that resolve inside the AI queue after following symlinks (`lib/image-check/queue-paths.ts`);
 the web route takes a collection handle and a plain file name, never a path. The manifest holds what the Python one
-holds: public product text, the Odoo configuration and product type, no prices or revenue. Images come from the URLs
-stored for the product (cdn.shopify.com); the storefront itself is never requested.
+holds: public product text, the Odoo configuration and product type, no prices or revenue. The prepare job requests
+only the image URLs stored for the products (all on cdn.shopify.com today), never a storefront page.
 
 Differences from Python and why: `docs/decisions/python-deviations.md` entries 10 to 13.
