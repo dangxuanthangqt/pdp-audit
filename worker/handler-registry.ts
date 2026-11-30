@@ -1,0 +1,45 @@
+import type { DbHandle } from '@/lib/db/client';
+import type { JobRow } from '@/lib/db/schema/jobs';
+
+// Phases 05 and 09 add their job types here and register a handler for each.
+export const JOB_TYPES = ['noop'] as const;
+export type JobType = (typeof JOB_TYPES)[number];
+
+export interface JobContext {
+  job: JobRow;
+  handle: DbHandle;
+  /** Aborted when the worker is stopping; long handlers must honour it. */
+  signal: AbortSignal;
+  progress(current: number, total?: number | null, message?: string | null): void;
+}
+
+export type Handler = (ctx: JobContext) => Promise<unknown>;
+export type HandlerRegistry = Record<JobType, Handler>;
+
+export function isJobType(type: string): type is JobType {
+  return (JOB_TYPES as readonly string[]).includes(type);
+}
+
+function sleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve();
+    const timer = setTimeout(done, ms);
+    function done() {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', done);
+      resolve();
+    }
+    signal.addEventListener('abort', done, { once: true });
+  });
+}
+
+/** Smoke-test job. Optional payload `{ sleepMs }` keeps it running (heartbeat / stop tests). */
+const noop: Handler = async ({ job, signal, progress }) => {
+  const payload = job.payload as { sleepMs?: unknown } | null;
+  const sleepMs = typeof payload?.sleepMs === 'number' ? payload.sleepMs : 0;
+  if (sleepMs > 0) await sleep(sleepMs, signal);
+  progress(1, 1, 'noop');
+  return { ok: true };
+};
+
+export const handlers: HandlerRegistry = { noop };
