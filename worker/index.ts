@@ -9,6 +9,7 @@ import {
   touchWorkerLock,
   WorkerLockError,
 } from '@/lib/db/worker-lock';
+import { JobStopped, tolerantProgress } from '@/lib/jobs/progress';
 import { claimNextJob } from './claim';
 import { handlers as defaultHandlers, isJobType, type HandlerRegistry } from './handler-registry';
 
@@ -94,23 +95,22 @@ export function createWorker(opts: WorkerOptions): Worker {
       const job = getJob(db, id);
       if (!job) throw new Error(`job ${id} disappeared after claim`);
       type = job.type;
-      if (!isJobType(job.type)) throw new Error(`No handler registered for job type "${job.type}"`);
-      const result = await handlers[job.type]({
-        job,
-        handle,
-        signal: job$.signal,
-        progress: (current, total, message) => {
-          if (!setProgress(db, id, { current, total, message }, now())) {
-            job$.abort();
-            throw new JobLostError(id);
-          }
-        },
+      const handler = isJobType(job.type) ? handlers[job.type] : undefined;
+      if (!handler) throw new Error(`No handler registered for job type "${job.type}"`);
+      // A transient write error (SQLITE_BUSY) skips one update like a heartbeat; 0 rows touched = the job was lost.
+      const progress = tolerantProgress({
+        write: (p) => setProgress(db, id, p, now()),
+        lost: () => { job$.abort(); throw controller.signal.aborted ? new JobStopped() : new JobLostError(id); },
+        failed: (err) => { job$.abort(); throw err; },
+        log, label: `job ${id}`,
       });
+      const result = await handler({ job, handle, signal: job$.signal, progress: (current, total, message) => progress({ current, total, message }) });
       if (completeJob(db, id, result, now())) log(`job ${id} (${type}) done`);
-      else log(`job ${id} (${type}) result discarded: job is no longer running (failed or stopped externally)`);
+      else log(`job ${id} (${type}) result discarded: ${controller.signal.aborted ? 'the job was stopped' : 'job is no longer running (failed or stopped externally)'}`);
     } catch (err) {
       if (failJob(db, id, messageOf(err), now())) log(`job ${id} (${type}) failed: ${messageOf(err)}`);
-      else log(`job ${id} (${type}) ended with "${messageOf(err)}" but is no longer running; status left unchanged`);
+      else if (controller.signal.aborted) log(`job ${id} (${type}) stopped by the worker; its handler ended with "${messageOf(err)}"`);
+      else log(`job ${id} (${type}) was failed or stopped outside this worker; its handler ended with "${messageOf(err)}"`);
     } finally {
       clearInterval(heartbeat);
       controller.signal.removeEventListener('abort', abortWithWorker);

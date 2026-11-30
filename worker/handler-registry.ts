@@ -1,8 +1,15 @@
 import type { DbHandle } from '@/lib/db/client';
 import type { JobRow } from '@/lib/db/schema/jobs';
+import { PHASE05_JOB_TYPES } from '@/lib/jobs/job-types';
+import { makeCatalogJob } from './jobs/catalog';
+import { makeCheckAccessJob } from './jobs/check-access';
+import { makeHolidaysJob } from './jobs/holidays';
+import { makeOdooLoadJob } from './jobs/odoo-load';
+import { makeCheckJob, makeScanJob } from './jobs/scan';
+import { makeSeasonJob } from './jobs/season';
 
 // Phases 05 and 09 add their job types here and register a handler for each.
-export const JOB_TYPES = ['noop'] as const;
+export const JOB_TYPES = ['noop', ...PHASE05_JOB_TYPES] as const;
 export type JobType = (typeof JOB_TYPES)[number];
 
 export interface JobContext {
@@ -14,7 +21,8 @@ export interface JobContext {
 }
 
 export type Handler = (ctx: JobContext) => Promise<unknown>;
-export type HandlerRegistry = Record<JobType, Handler>;
+/** A worker may run with a subset (tests); a claimed job whose type has no handler fails with a clear message. */
+export type HandlerRegistry = Partial<Record<JobType, Handler>>;
 
 export function isJobType(type: string): type is JobType {
   return (JOB_TYPES as readonly string[]).includes(type);
@@ -42,4 +50,14 @@ const noop: Handler = async ({ job, signal, progress }) => {
   return { ok: true };
 };
 
-export const handlers: HandlerRegistry = { noop };
+export const handlers: HandlerRegistry = {
+  noop,
+  // phase 05
+  catalog: makeCatalogJob(),
+  scan: makeScanJob(),
+  check: makeCheckJob(),
+  season: makeSeasonJob(),
+  holidays: makeHolidaysJob(),
+  'check-access': makeCheckAccessJob(),
+  'odoo-load': makeOdooLoadJob(),
+};
