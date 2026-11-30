@@ -40,6 +40,8 @@ export interface Worker {
   stop(): void;
 }
 
+const MAX_HEARTBEAT_FAILURES = 3;
+
 const messageOf = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 class JobLostError extends Error {
@@ -64,13 +66,27 @@ export function createWorker(opts: WorkerOptions): Worker {
     const abortWithWorker = () => job$.abort();
     controller.signal.addEventListener('abort', abortWithWorker, { once: true });
     runningId = id;
+    // Abort only on proof the job is lost (0 rows touched) or after MAX_HEARTBEAT_FAILURES errors in a
+    // row: one SQLITE_BUSY (web process holding a long write, WAL checkpoint) must not kill a healthy job.
+    let failures = 0;
     const heartbeat = setInterval(() => {
+      let reason: string;
       try {
-        if (touchHeartbeat(db, id, now())) return;
-        log(`job ${id} is no longer running (failed or stopped externally): aborting its handler`);
+        if (touchHeartbeat(db, id, now())) {
+          failures = 0;
+          return;
+        }
+        reason = 'is no longer running (failed or stopped externally)';
       } catch (err) {
-        log(`heartbeat failed for job ${id}: ${messageOf(err)}; aborting its handler`);
+        failures++;
+        if (failures < MAX_HEARTBEAT_FAILURES) {
+          log(`heartbeat failed for job ${id} (${failures}/${MAX_HEARTBEAT_FAILURES}): ${messageOf(err)}; will retry`);
+          return;
+        }
+        reason = `heartbeat failed ${failures} consecutive times (last: ${messageOf(err)})`;
       }
+      log(`job ${id} ${reason}: aborting its handler`);
+      clearInterval(heartbeat);
       job$.abort();
     }, heartbeatMs);
     let type = '?';
