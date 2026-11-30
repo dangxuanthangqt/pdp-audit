@@ -7,7 +7,7 @@ import { sharedOptions } from './vitest.config.ts';
 export const requiredSuites = [
   'tests/unit/db/**/*.test.ts', // phase 01
   'tests/unit/worker/**/*.test.ts', // phase 01
-  'tests/unit/py-compat/**/*.test.ts', // phase 02
+  'tests/unit/py-compat/**/*.test.ts', // phase 02 (+ py-repr, moved here in phase 04)
   'tests/unit/rules/**/*.test.ts', // phase 02
   'tests/unit/domain/**/*.test.ts', // phase 02 (model, check items, read-model contract)
   'tests/unit/ui/**/*.test.ts', // phase 07
