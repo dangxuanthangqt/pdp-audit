@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { openDatabase, type DbHandle } from '@/lib/db/client';
 import { enqueueJob, getJob } from '@/lib/db/jobs-repo';
 import { makeCliContext } from '@/lib/jobs/cli-runner';
-import { runJobToEnd } from '@/lib/jobs/run-inline';
+import { runJobToEnd, WORKER_FRESH_MS } from '@/lib/jobs/run-inline';
 import { createWorker } from '@/worker/index';
 import { dataCommands } from '@/scripts/cli/commands-data';
 import { scanCommands } from '@/scripts/cli/commands-scan';
@@ -69,6 +69,20 @@ describe('CLI over the queue', () => {
     } finally {
       other.sqlite.close();
     }
+  });
+
+  it('a live worker whose heartbeat is 90 s old (a long synchronous parse) is still waited for, not taken over', async () => {
+    expect(WORKER_FRESH_MS).toBeGreaterThanOrEqual(3 * 60_000);
+    setMeta(h, 'worker_lock', JSON.stringify({ pid: process.pid, token: 'busy', heartbeatAt: 'then', heartbeatMs: Date.now() - 90_000 }));
+    const id = enqueueJob(h.db, { type: 'noop' });
+    let inline = 0;
+    const waiting = runJobToEnd(h, id, { makeWorker: () => { inline++; return createWorker({ handle: h }); }, pollMs: 5 });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(getJob(h.db, id)?.status).toBe('queued');
+    expect(inline).toBe(0);
+    h.sqlite.prepare("UPDATE jobs SET status = 'done' WHERE id = ?").run(id); // the busy worker finishes it
+    expect((await waiting).status).toBe('done');
+    expect(inline).toBe(0);
   });
 
   it('`status` prints the data ages and the scanned collections', async () => {

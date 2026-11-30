@@ -1,5 +1,5 @@
 // The CLI runs its work through the same queue as the web app: it enqueues a job, then waits for it. When no worker
-// has beaten its heartbeat in the last 30 s, the CLI takes the worker lock itself, recovers jobs a dead worker left
+// has beaten its heartbeat in the last 3 min (or the lock holder's pid is gone), the CLI takes the worker lock itself, recovers jobs a dead worker left
 // `running` (they fail "worker restarted"; a failed job is never claimed again) and runs the queue in-process until
 // its job ends. Either way only one job runs at a time.
 
@@ -9,8 +9,13 @@ import type { JobRow } from '@/lib/db/schema/jobs';
 import { nowIso } from '@/lib/db/time';
 import { acquireWorkerLock, releaseWorkerLock, touchWorkerLock, WorkerLockError } from '@/lib/db/worker-lock';
 
-/** A worker heartbeat younger than this means a worker process is running: the CLI waits for it. */
-export const WORKER_FRESH_MS = 30_000;
+/**
+ * A worker lock heartbeat younger than this means a worker process is running: the CLI waits for it. The worker beats
+ * every 10 s from a timer, so a synchronous stretch delays the beat: the longest one known is the Odoo workbook parse
+ * (~2.3 s of blocked event loop on the real 6 MB export, docs/dev-setup.md "Odoo export: worker only"). 3 min is far
+ * above that, and a crashed worker is still taken over at once (its pid is gone; lib/db/worker-lock.ts).
+ */
+export const WORKER_FRESH_MS = 3 * 60_000;
 
 export interface InlineWorker {
   /** Claim and run at most one job; true when one ran. */
