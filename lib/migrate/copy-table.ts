@@ -93,7 +93,7 @@ export function copyTable(src: Db, dst: Db, spec: TableSpec): TableCount {
       out.skipReasons[reason] = (out.skipReasons[reason] ?? 0) + 1;
       continue;
     }
-    const values = cols.map((c) => toParam(c in computed ? computed[c]!(row) : srcCols.includes(c) ? row[c] : null));
+    const values = cols.map((c) => toParam(c in computed ? computed[c]!(row, src) : srcCols.includes(c) ? row[c] : null));
     const cur = existing.get(...spec.key.map((k) => values[cols.indexOf(k)]!)) as Row | undefined;
     if (cur && cols.every((c, i) => cur[c] === values[i])) {
       out.unchanged++;

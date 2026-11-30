@@ -4,8 +4,11 @@
 // byte for byte, so fingerprints and "changed since" comparisons keep working. Not copied: sku_revenue_monthly,
 // meta `metrics_*`, and source columns the new schema does not have (reported).
 
+import type Database from 'better-sqlite3';
 import { isPyType } from '@/lib/db/schema/odoo';
-import { pythonTypesOfJson } from './python-db-reader';
+import type { OdooProduct } from '@/lib/domain/odoo-product';
+import { contentFingerprint } from '@/lib/image-check/fingerprint';
+import { pythonTypesOfJson, toProductRecord, type PythonProductRow } from './python-db-reader';
 
 export type Row = Record<string, unknown>;
 
@@ -26,8 +29,8 @@ export interface TableSpec {
   key: readonly string[];
   /** Target columns that come from the source column of the same name (NULL when the source lacks it). */
   columns: readonly string[];
-  /** Target columns computed from the source row. */
-  computed?: Readonly<Record<string, (row: Row) => unknown>>;
+  /** Target columns computed from the source row (and, where needed, other rows of the source database). */
+  computed?: Readonly<Record<string, (row: Row, src: Database.Database) => unknown>>;
   /** Source rows to leave out (counted as skipped, with the reason). */
   skip?: (row: Row) => string | null;
   conflict: ConflictPolicy;
@@ -46,14 +49,31 @@ export function dataTypesOf(row: Row): string {
 }
 
 /** The fingerprint Python keeps inside the image-check result JSON (null when absent or unreadable). */
-export function imageFingerprintOf(row: Row): string | null {
+function fingerprintInResult(row: Row): string | null {
   if (typeof row.result !== 'string' || !row.result) return null;
   try {
     const fp = (JSON.parse(row.result) as { fingerprint?: unknown }).fingerprint;
-    return typeof fp === 'string' ? fp : null;
+    return typeof fp === 'string' && fp ? fp : null;
   } catch {
     return null;
   }
+}
+
+/**
+ * `image_checks.fingerprint` (a column Python does not have): the fingerprint the result was checked against, kept
+ * inside Python's result JSON, so a result already out of date in Python stays out of date. A result without one
+ * (older than fingerprints) gets the fingerprint of the product as migrated (lib/image-check/fingerprint.ts), so a
+ * later content change marks it stale; null when the product row is gone.
+ */
+export function imageFingerprintOf(row: Row, src: Database.Database): string | null {
+  const recorded = fingerprintInResult(row);
+  if (recorded !== null) return recorded;
+  const p = src.prepare('SELECT * FROM products WHERE handle=?').get(row.handle) as PythonProductRow | undefined;
+  if (!p) return null;
+  const sku = typeof p.sku === 'string' ? p.sku : null;
+  const odoo = sku ? (src.prepare('SELECT data FROM odoo_products WHERE sku=?').get(sku) as { data: string } | undefined) : undefined;
+  const records = new Map<string, OdooProduct>(sku && odoo ? [[sku, JSON.parse(odoo.data) as OdooProduct]] : []);
+  return contentFingerprint(toProductRecord(p, records));
 }
 
 /** meta key -> the timestamp key that dates it (user decision 1: freshness never goes backwards). */
