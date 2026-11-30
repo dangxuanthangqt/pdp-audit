@@ -13,7 +13,7 @@ export interface TableCount {
   inserted: number;
   updated: number;
   unchanged: number;
-  /** Target row was written later than the source row (newer-wins tables) and was kept. */
+  /** Target row kept: written no earlier than the source row (newer-wins), or its meta freshness stamp is not older. */
   keptNewer: number;
   skipped: number;
   skipReasons: Record<string, number>;
@@ -39,6 +39,30 @@ function toParam(v: unknown): Param {
   throw new TypeError(`cannot store a ${typeof v} value`);
 }
 
+/** Whether an existing target row (or, for meta, a key whose group the target dates later) is kept instead of the source row. */
+function keepTargetRule(src: Db, dst: Db, spec: TableSpec): (cur: Row | undefined, value: (col: string) => Param) => boolean {
+  const policy = spec.conflict;
+  if (policy.kind === 'newer-wins') {
+    return (cur, value) => {
+      const target = cur?.[policy.column];
+      const source = value(policy.column);
+      return cur !== undefined && target !== null && target !== undefined && (source === null || String(target) >= String(source));
+    };
+  }
+  if (policy.kind === 'meta-freshness') {
+    const metaOf = (db: Db) => new Map((db.prepare('SELECT key, value FROM meta').all() as { key: string; value: string | null }[]).map((r) => [r.key, r.value]));
+    const target = metaOf(dst); // read once, before this copy changes anything
+    const source = metaOf(src);
+    return (_cur, value) => {
+      const stamp = policy.stampOf[String(value('key'))];
+      const t = stamp === undefined ? null : target.get(stamp);
+      const s = stamp === undefined ? null : source.get(stamp);
+      return Boolean(t) && (!s || String(t) >= String(s));
+    };
+  }
+  return () => false;
+}
+
 /** Copy `spec.table` from `src` into `dst` (call inside a transaction of `dst`). */
 export function copyTable(src: Db, dst: Db, spec: TableSpec): TableCount {
   const srcCols = columnsOf(src, spec.table);
@@ -60,6 +84,7 @@ export function copyTable(src: Db, dst: Db, spec: TableSpec): TableCount {
     `INSERT INTO ${q(spec.table)} (${cols.map(q).join(', ')}) VALUES (${cols.map(() => '?').join(', ')}) ` +
       `ON CONFLICT (${spec.key.map(q).join(', ')}) DO ${nonKey.length ? `UPDATE SET ${nonKey.map((c) => `${q(c)} = excluded.${q(c)}`).join(', ')}` : 'NOTHING'}`,
   );
+  const keepTarget = keepTargetRule(src, dst, spec);
   for (const row of src.prepare(`SELECT * FROM ${q(spec.table)} ORDER BY rowid`).iterate() as Iterable<Row>) {
     out.source++;
     const reason = spec.skip?.(row) ?? null;
@@ -74,14 +99,9 @@ export function copyTable(src: Db, dst: Db, spec: TableSpec): TableCount {
       out.unchanged++;
       continue;
     }
-    if (cur && spec.conflict.kind === 'newer-wins') {
-      const col = spec.conflict.column;
-      const target = cur[col];
-      const source = values[cols.indexOf(col)];
-      if (target !== null && (source === null || String(target) > String(source))) {
-        out.keptNewer++;
-        continue;
-      }
+    if (keepTarget(cur, (c) => values[cols.indexOf(c)] ?? null)) {
+      out.keptNewer++;
+      continue;
     }
     upsert.run(...values);
     if (cur) out.updated++;

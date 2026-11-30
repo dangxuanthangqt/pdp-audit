@@ -12,8 +12,13 @@ export type Row = Record<string, unknown>;
 /** How a conflict with an existing target row is resolved (the migration may run again on the same target). */
 export type ConflictPolicy =
   | { kind: 'source-wins' }
-  /** Human decisions: keep the target row when it was written later than the source row (`column` compared as text). */
-  | { kind: 'newer-wins'; column: string };
+  /** Human decisions: keep the target row unless the source row was written later (`column` as text; a tie keeps the target). */
+  | { kind: 'newer-wins'; column: string }
+  /**
+   * meta: a key belongs to the freshness group of a timestamp key (`stampOf`); the whole group keeps the target's values
+   * unless the source's stamp is later, so a stamp (and what it dates) never moves backwards. Other keys: source wins.
+   */
+  | { kind: 'meta-freshness'; stampOf: Readonly<Record<string, string>> };
 
 export interface TableSpec {
   table: string;
@@ -51,8 +56,17 @@ export function imageFingerprintOf(row: Row): string | null {
   }
 }
 
+/** meta key -> the timestamp key that dates it (user decision 1: freshness never goes backwards). */
+export const META_FRESHNESS: Readonly<Record<string, string>> = {
+  catalog_refreshed_at: 'catalog_refreshed_at', catalog_count: 'catalog_refreshed_at',
+  collections_refreshed_at: 'collections_refreshed_at',
+  odoo_loaded_at: 'odoo_loaded_at', odoo_source: 'odoo_loaded_at', odoo_source_date: 'odoo_loaded_at', odoo_warnings: 'odoo_loaded_at',
+  holidays_fetched_at: 'holidays_fetched_at', holidays_errors: 'holidays_fetched_at',
+  site_links_refreshed_at: 'site_links_refreshed_at', site_links_error: 'site_links_refreshed_at',
+};
+
 export const TABLES: readonly TableSpec[] = [
-  { table: 'meta', key: ['key'], columns: ['key', 'value'], conflict: SOURCE_WINS,
+  { table: 'meta', key: ['key'], columns: ['key', 'value'], conflict: { kind: 'meta-freshness', stampOf: META_FRESHNESS },
     skip: (r) => (String(r.key).startsWith('metrics_') ? 'sales metrics are not part of the new app' : null) },
   { table: 'collections', key: ['handle'], conflict: SOURCE_WINS, columns: [
     'handle', 'title', 'shopify_id', 'reported_count', 'product_count', 'constructor_id', 'grid_count', 'shopify_count',

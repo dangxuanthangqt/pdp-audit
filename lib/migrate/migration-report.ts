@@ -8,6 +8,10 @@ const pad = (v: string | number, n: number): string => String(v).padStart(n);
 export function formatMigrationReport(r: MigrationReport, maxListed = 50): string {
   const out: string[] = [`${r.dryRun ? 'DRY RUN (rolled back): ' : ''}${r.from} → ${r.to}`];
   if (r.backup) out.push(`Backup before migration: ${r.backup.file} (integrity ${r.backup.integrity})`);
+  if (r.appData.length) {
+    out.push(r.dryRun ? 'The target holds data written by the new app; a real run is refused unless --force:'
+      : '--force: migrated over data written by the new app (restore the backup above to undo):', ...r.appData.map((x) => `  - ${x}`));
+  }
   out.push('', `${'table'.padEnd(20)}${pad('source', 8)}${pad('before', 8)}${pad('insert', 8)}${pad('update', 8)}${pad('same', 8)}${pad('kept', 6)}${pad('skip', 6)}${pad('after', 8)}`);
   for (const t of r.tables) {
     out.push(`${t.table.padEnd(20)}${pad(t.source, 8)}${pad(t.before, 8)}${pad(t.inserted, 8)}${pad(t.updated, 8)}${pad(t.unchanged, 8)}` +

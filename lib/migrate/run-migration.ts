@@ -1,10 +1,13 @@
 // Migration of the Python tool's audit.db into the app database (phase 06, cutover step 4). One transaction for all
 // tables; a dry run does the same work and rolls it back. Before writing into a database that already holds data it
 // takes a VACUUM INTO backup. The source is opened read-only and never written.
+// User decision 1: a target that holds data the new app wrote (app-written-data.ts) is refused unless `force`; a dry run
+// lists that data instead of refusing.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { closeHandle, openDatabase, type DbHandle } from '@/lib/db/client';
+import { appWrittenData } from './app-written-data';
 import { backupDatabase, type BackupResult } from './backup';
 import { copyTable, type TableCount } from './copy-table';
 import { copyHttpCache, type CacheCopyResult } from './http-cache-copy';
@@ -24,6 +27,9 @@ export interface MigrationReport {
   sample: SampleResult;
   backup: BackupResult | null;
   httpCache: CacheCopyResult | null;
+  /** Data the new app wrote in the target (empty when none): refused unless forced; listed by a dry run. */
+  appData: string[];
+  forced: boolean;
 }
 
 export class MigrationRefused extends Error {
@@ -79,6 +85,8 @@ export interface MigrationOptions {
   dataDir?: string;
   sampleSize?: number;
   backupKeep?: number;
+  /** Write even over data the new app wrote (user decision 1); a backup is still taken first. */
+  force?: boolean;
 }
 
 /** Run the migration end to end (files). Throws MigrationRefused for a refused setup; the target is untouched then. */
@@ -95,6 +103,12 @@ export function migrateFromPython(opts: MigrationOptions): MigrationReport {
     if (opts.dryRun && !existed) h = openDatabase(':memory:');
     else h = openDatabase(to, { migrate: !opts.dryRun });
     assertTargetSchema(h);
+    const appData = existed ? appWrittenData(src, h.sqlite) : [];
+    if (appData.length && !opts.dryRun && !opts.force) {
+      throw new MigrationRefused(`The target database holds data written by the new app, which this migration would overwrite:\n` +
+        `${appData.map((x) => `  - ${x}`).join('\n')}\nNothing was changed. Run again with --force to migrate anyway (a backup is taken first), ` +
+        'or pass --to with a new file.');
+    }
     const backup = !opts.dryRun && existed && hasData(h)
       ? backupDatabase(h.sqlite, { dir: path.join(path.dirname(to), 'backups'), prefix: 'pre-python-migration', keep: opts.backupKeep })
       : null;
@@ -102,7 +116,7 @@ export function migrateFromPython(opts: MigrationOptions): MigrationReport {
     const cacheSrc = opts.httpCache === false ? null : (opts.httpCache ?? path.join(path.dirname(from), 'cache', 'http'));
     const dataDir = opts.dataDir ?? path.dirname(to);
     const httpCache = cacheSrc ? copyHttpCache(cacheSrc, path.join(dataDir, 'cache', 'http'), opts.dryRun) : null;
-    return { from, to, dryRun: Boolean(opts.dryRun), ...core, notMigrated: { ...NOT_MIGRATED }, backup, httpCache };
+    return { from, to, dryRun: Boolean(opts.dryRun), ...core, notMigrated: { ...NOT_MIGRATED }, backup, httpCache, appData, forced: Boolean(opts.force) };
   } finally {
     if (h) closeHandle(h);
     src.close();

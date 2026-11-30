@@ -76,7 +76,8 @@ describe('migrate the Python audit.db', () => {
     h.sqlite.prepare("UPDATE reviews SET note='newer', updated_at='2026-12-01T09:00:00' WHERE product_key='LP16002'").run();
     h.sqlite.prepare("UPDATE reviews SET note='older', updated_at='2026-11-01T09:00:00' WHERE product_key='plain'").run();
     closeHandle(h);
-    const r = migrateFromPython({ from, to, httpCache: false });
+    expect(() => migrateFromPython({ from, to, httpCache: false })).toThrow(MigrationRefused); // a review made in the app (decision 1)
+    const r = migrateFromPython({ from, to, httpCache: false, force: true });
     expect(r.tables.find((t) => t.table === 'reviews')).toMatchObject({ keptNewer: 1, updated: 1 });
     const h2 = openDatabase(to);
     expect(all(h2, 'SELECT product_key, note FROM reviews ORDER BY product_key')).toEqual([

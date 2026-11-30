@@ -1,9 +1,10 @@
 // Copy the Python tool's audit.db into the app database (cutover step 4).
 //
-//   npx tsx scripts/migrate-from-python.ts --from <audit.db> [--to <app db>] [--dry-run] [--http-cache <dir> | --no-http-cache]
+//   npx tsx scripts/migrate-from-python.ts --from <audit.db> [--to <app db>] [--dry-run] [--force] [--http-cache <dir> | --no-http-cache]
 //
 // Idempotent (a second run inserts and updates nothing), one transaction, the source opened read-only. --to defaults
-// to the app database (env PDP_DATA_DIR). Writing into a database that already has data first takes a backup.
+// to the app database (env PDP_DATA_DIR). Writing into a database that already has data first takes a backup. A target
+// holding data the new app wrote (jobs, reviews or Done made in it) is refused unless --force (user decision 1).
 // Exit code: 0 done, 1 failed (nothing written) or the review sample did not match, 2 usage / refused.
 
 import { IncompatibleSchemaError } from '@/lib/db/migrate';
@@ -11,10 +12,10 @@ import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { formatMigrationReport } from '@/lib/migrate/migration-report';
 import { migrateFromPython, MigrationRefused } from '@/lib/migrate/run-migration';
 
-const USAGE = 'usage: tsx scripts/migrate-from-python.ts --from <audit.db> [--to <db>] [--dry-run] [--http-cache <dir> | --no-http-cache]';
+const USAGE = 'usage: tsx scripts/migrate-from-python.ts --from <audit.db> [--to <db>] [--dry-run] [--force] [--http-cache <dir> | --no-http-cache]';
 
 function parseArgs(argv: string[]) {
-  const opts: { from?: string; to?: string; dryRun: boolean; httpCache?: string | false } = { dryRun: false };
+  const opts: { from?: string; to?: string; dryRun: boolean; force: boolean; httpCache?: string | false } = { dryRun: false, force: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     const value = (): string => {
@@ -25,6 +26,7 @@ function parseArgs(argv: string[]) {
     if (a === '--from') opts.from = value();
     else if (a === '--to') opts.to = value();
     else if (a === '--dry-run') opts.dryRun = true;
+    else if (a === '--force') opts.force = true;
     else if (a === '--http-cache') opts.httpCache = value();
     else if (a === '--no-http-cache') opts.httpCache = false;
     else throw new MigrationRefused(`unknown argument ${a}\n${USAGE}`);

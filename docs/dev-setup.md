@@ -31,7 +31,8 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
-| `npm run db:backup` | Placeholder, implemented in phase 06 |
+| `npm run db:backup` | Back up the app database (`VACUUM INTO <data dir>/backups/audit-<time>.db`, integrity-checked, newest 10 kept) |
+| `npm run db:migrate-python -- --from <audit.db> [--dry-run] [--force]` | Copy the Python tool's database in (cutover). Refuses a target holding data the new app wrote unless `--force` (backup first); see `docs/decisions/python-deviations.md` |
 
 A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.required.ts` once it is green. Required today:
 
