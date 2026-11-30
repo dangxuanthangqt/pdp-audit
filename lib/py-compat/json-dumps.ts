@@ -15,7 +15,12 @@ export interface PyJsonDumpsOptions {
   sortKeys?: boolean;
   /** `ensure_ascii` (default true, like Python). */
   ensureAscii?: boolean;
-  /** `separators` (default `[', ', ': ']`). */
+  /**
+   * `indent`: a number of spaces or a string, one item per line (`json.dumps(indent=2)`). Python's default item
+   * separator becomes `,` when `indent` is given; an explicit `separators` still wins. Empty containers stay `[]` / `{}`.
+   */
+  indent?: number | string;
+  /** `separators` (default `[', ', ': ']`, or `[',', ': ']` with `indent`). */
   separators?: readonly [item: string, key: string];
   /** `default`: called for values json cannot encode; its result is encoded instead. */
   default?: (value: unknown) => unknown;
@@ -67,10 +72,19 @@ const isPlainObject = (v: object): boolean => {
 /** `json.dumps(value, sort_keys=..., ensure_ascii=..., separators=..., default=...)`. */
 export function pyJsonDumps(value: unknown, opts: PyJsonDumpsOptions = {}): string {
   const ensureAscii = opts.ensureAscii ?? true;
-  const [itemSep, keySep] = opts.separators ?? [', ', ': '];
+  const unit = opts.indent === undefined ? null : typeof opts.indent === 'number' ? ' '.repeat(Math.max(0, opts.indent)) : opts.indent;
+  const [itemSep, keySep] = opts.separators ?? [unit === null ? ', ' : ',', ': '];
   const active = new Set<object>();
 
-  const encode = (v: unknown): string => {
+  /** Wraps the encoded members: one per line at `level` when indenting, else joined by the item separator. */
+  const wrap = (open: string, close: string, parts: string[], level: number): string => {
+    if (!parts.length) return open + close;
+    if (unit === null) return open + parts.join(itemSep) + close;
+    const inner = `\n${unit.repeat(level + 1)}`;
+    return `${open}${inner}${parts.join(itemSep + inner)}\n${unit.repeat(level)}${close}`;
+  };
+
+  const encode = (v: unknown, level = 0): string => {
     if (v === null) return 'null';
     if (v === true) return 'true';
     if (v === false) return 'false';
@@ -82,21 +96,20 @@ export function pyJsonDumps(value: unknown, opts: PyJsonDumpsOptions = {}): stri
       if (active.has(v)) throw new Error('ValueError: Circular reference detected');
       active.add(v);
       try {
-        return Array.isArray(v) ? encodeList(v) : encodeDict(v instanceof Map ? [...v] : Object.entries(v));
+        return Array.isArray(v) ? encodeList(v, level) : encodeDict(v instanceof Map ? [...v] : Object.entries(v), level);
       } finally {
         active.delete(v);
       }
     }
-    if (opts.default) return encode(opts.default(v));
+    if (opts.default) return encode(opts.default(v), level);
     throw new TypeError(`Object of type ${typeof v} is not JSON serializable`);
   };
 
-  const encodeList = (items: unknown[]): string => (items.length ? `[${items.map(encode).join(itemSep)}]` : '[]');
+  const encodeList = (items: unknown[], level: number): string => wrap('[', ']', items.map((x) => encode(x, level + 1)), level);
 
-  const encodeDict = (entries: [unknown, unknown][]): string => {
-    if (!entries.length) return '{}';
+  const encodeDict = (entries: [unknown, unknown][], level: number): string => {
     const items = opts.sortKeys ? [...entries].sort((a, b) => comparePyValues(a[0], b[0])) : entries;
-    return `{${items.map(([k, x]) => `${pyJsonString(keyText(k), ensureAscii)}${keySep}${encode(x)}`).join(itemSep)}}`;
+    return wrap('{', '}', items.map(([k, x]) => `${pyJsonString(keyText(k), ensureAscii)}${keySep}${encode(x, level + 1)}`), level);
   };
 
   return encode(value);

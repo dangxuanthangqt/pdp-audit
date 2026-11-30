@@ -87,3 +87,44 @@ describe('Done fingerprints: sha256(json.dumps(snapshot, sort_keys=True, ensure_
     expect(pyJsonDumps(applyPyTypes({ a: [19, 2] }, { 'a[0]': 'float', 'a[1]': 'int' }))).toBe('{"a": [19.0, 2]}');
   });
 });
+
+// Expected strings below were produced by CPython 3.12.9 `json.dumps(value, ...)` (image_desc.py:235 uses
+// ensure_ascii=False, indent=2).
+describe('pyJsonDumps indent (json.dumps(indent=...))', () => {
+  const value = { b: [1, 2.5, null, true, 'é'], a: {}, c: [], d: { x: [{ y: 1 }] } };
+
+  it('indent=2, ensure_ascii=False: newline per item, "," separator, empty containers stay inline', () => {
+    expect(pyJsonDumps(value, { indent: 2, ensureAscii: false })).toBe(
+      '{\n  "b": [\n    1,\n    2.5,\n    null,\n    true,\n    "é"\n  ],\n  "a": {},\n  "c": [],\n  "d": {\n    "x": [\n      {\n        "y": 1\n      }\n    ]\n  }\n}',
+    );
+  });
+
+  it('nested empty containers and scalars', () => {
+    expect(pyJsonDumps([], { indent: 2 })).toBe('[]');
+    expect(pyJsonDumps({}, { indent: 2 })).toBe('{}');
+    expect(pyJsonDumps([[], [{}]], { indent: 2 })).toBe('[\n  [],\n  [\n    {}\n  ]\n]');
+    expect(pyJsonDumps('x', { indent: 2 })).toBe('"x"');
+  });
+
+  it('a manifest like image_desc.py writes', () => {
+    const manifest = { manifest: { files: ['a.jpg', 'b.jpg'], n: 2, note: 'Café \u2122' } };
+    expect(pyJsonDumps(manifest, { indent: 2, ensureAscii: false })).toBe(
+      '{\n  "manifest": {\n    "files": [\n      "a.jpg",\n      "b.jpg"\n    ],\n    "n": 2,\n    "note": "Café ™"\n  }\n}',
+    );
+  });
+
+  it('explicit separators win over the indent default; sort_keys and ensure_ascii still apply', () => {
+    expect(pyJsonDumps({ a: [1, 2] }, { indent: 2, separators: [',', ':'] })).toBe('{\n  "a":[\n    1,\n    2\n  ]\n}');
+    expect(pyJsonDumps({ a: [1, 2], é: 1 }, { indent: 2, sortKeys: true })).toBe('{\n  "a": [\n    1,\n    2\n  ],\n  "\\u00e9": 1\n}');
+  });
+
+  it('indent=0 still breaks lines; a string indent is used verbatim', () => {
+    expect(pyJsonDumps([1, [2]], { indent: 0 })).toBe('[\n1,\n[\n2\n]\n]');
+    expect(pyJsonDumps({ a: 1, b: [1] }, { indent: '\t' })).toBe('{\n\t"a": 1,\n\t"b": [\n\t\t1\n\t]\n}');
+  });
+
+  it('without indent nothing changes', () => {
+    expect(pyJsonDumps({ a: [1, 2] })).toBe('{"a": [1, 2]}');
+  });
+});
+
