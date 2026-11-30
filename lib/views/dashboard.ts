@@ -44,6 +44,7 @@ function reopenedList(h: DbHandle): Dashboard['reopened'] {
 
 export interface DashboardOptions {
   today?: IsoDate;
+  /** Given: a stale holiday calendar is refreshed with these first (Python). Omitted: the cache is only read (decision 2). */
   providers?: HolidayProvider[];
   showAll?: boolean;
 }

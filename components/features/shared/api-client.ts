@@ -32,7 +32,7 @@ async function readBody(res: Response): Promise<unknown> {
 }
 
 /** The ApiError of a non-2xx answer, with the message the API sent (`{error}`), else the status. */
-export async function errorFromResponse(res: Response): Promise<ApiError> {
+async function errorFromResponse(res: Response): Promise<ApiError> {
   const body = await readBody(res);
   return new ApiError(messageOf(res.status, body), res.status, body);
 }
