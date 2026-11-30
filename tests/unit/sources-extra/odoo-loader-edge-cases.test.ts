@@ -6,7 +6,9 @@ import { applyPyTypes } from '@/lib/py-compat/py-types';
 import { pyJsonDumps } from '@/lib/py-compat/json-dumps';
 import { OdooColumnError, OdooFileMissing, OdooFileUnreadable } from '@/lib/sources/odoo-source';
 import { newestExport, XlsxOdooSource } from '@/lib/sources/odoo-file';
+import { XlsxArchiveRejected } from '@/lib/sources/xlsx-archive-guard';
 import { COLUMNS, tempDirFactory, writeExport } from './xlsx-helper';
+import { craftZip } from './zip-crafter';
 
 const tmp = tempDirFactory();
 
@@ -61,11 +63,14 @@ it('header cells are matched after strip', async () => {
   expect([...(await new XlsxOdooSource({ path: f }).load()).products.keys()]).toEqual(['S']);
 });
 
-it('a file that is not an xlsx is OdooFileUnreadable, a missing folder OdooFileMissing', async () => {
+it('a non-zip is XlsxArchiveRejected, a zip the reader cannot open OdooFileUnreadable, a missing folder OdooFileMissing', async () => {
   const dir = tmp();
   const bad = path.join(dir, 'bad.xlsx');
   fs.writeFileSync(bad, 'not a zip');
-  await expect(new XlsxOdooSource({ path: bad }).load()).rejects.toBeInstanceOf(OdooFileUnreadable);
+  await expect(new XlsxOdooSource({ path: bad }).load()).rejects.toBeInstanceOf(XlsxArchiveRejected);
+  const hollow = path.join(dir, 'hollow.xlsx'); // right part names, no data behind them: passes the guard, fails the reader
+  fs.writeFileSync(hollow, craftZip([{ name: '[Content_Types].xml', declaredSize: 5 }, { name: 'xl/workbook.xml', declaredSize: 5 }]));
+  await expect(new XlsxOdooSource({ path: hollow }).load()).rejects.toBeInstanceOf(OdooFileUnreadable);
   expect(() => newestExport(path.join(dir, 'nope'))).toThrow(OdooFileMissing);
   const empty = fs.mkdtempSync(path.join(dir, 'empty-'));
   expect(() => newestExport(empty)).toThrow(/No Odoo export \(\.xlsx\) found in/);

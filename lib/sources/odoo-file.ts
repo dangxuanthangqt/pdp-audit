@@ -55,6 +55,7 @@ export class XlsxOdooSource implements OdooSource {
     return [path.basename(this.path), nowIso(new Date(fs.statSync(this.path).mtimeMs))];
   }
 
+  /** Worker only: unpacks the whole workbook (~800 MB RSS, ~2 s for the real export); one file at a time. See readFirstSheet. */
   async load(): Promise<OdooSnapshot> {
     const [name, sourceDate] = this.describe();
     const { products, warnings } = parseOdooRows(await readFirstSheet(this.path), this.columns, name);

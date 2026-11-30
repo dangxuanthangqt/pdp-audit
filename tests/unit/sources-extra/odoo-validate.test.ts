@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, it } from 'vitest';
+import { OdooFileUnreadable } from '@/lib/sources/odoo-source';
 import { validateOdooFile } from '@/lib/sources/odoo-validate';
 import { tempDirFactory, writeExport } from './xlsx-helper';
+import { craftZip } from './zip-crafter';
 
 const tmp = tempDirFactory();
 const active = { shopify_status: 'Active', sales_channels: 'Online Store, Faire' };
@@ -45,5 +47,26 @@ it('rejects a missing column, an export without active products and a file that 
   fs.writeFileSync(junk, 'junk');
   const d = await validateOdooFile(junk);
   expect(d.status).toBe('rejected');
-  expect(d.errors[0]).toContain('Could not read the Odoo export');
+  expect(d.errors).toEqual(['Odoo export rejected: the file is not a zip archive, so it is not an .xlsx workbook.']);
+});
+
+it('rejects a zip bomb before unpacking it, and no verdict text carries a path or reader-library text', async () => {
+  const dir = tmp();
+  const bomb = path.join(dir, 'bomb.xlsx');
+  fs.writeFileSync(bomb, craftZip([
+    { name: '[Content_Types].xml', declaredSize: 10 },
+    { name: 'xl/workbook.xml', declaredSize: 10 },
+    { name: 'xl/worksheets/sheet1.xml', declaredSize: 900 * 1024 * 1024 },
+  ]));
+  const b = await validateOdooFile(bomb);
+  expect(b).toMatchObject({ status: 'rejected', rowCount: 0 });
+  expect(b.errors).toEqual(['Odoo export rejected: the archive is too large or would unpack to too much data.']);
+
+  const missing = await validateOdooFile(path.join(dir, 'gone.xlsx'));
+  expect(missing.errors).toEqual(['Could not read the Odoo export gone.xlsx: the file is not a readable .xlsx workbook.']);
+  for (const e of [...b.errors, ...missing.errors]) expect(e).not.toContain(dir);
+
+  const err = new OdooFileUnreadable(path.join(dir, 'x.xlsx'), new Error(`ENOENT: open '${dir}/x.xlsx'`));
+  expect(err.message).toBe('Could not read the Odoo export x.xlsx: the file is not a readable .xlsx workbook.');
+  expect((err.cause as Error).message).toContain(dir); // the library text is kept for the worker log only
 });

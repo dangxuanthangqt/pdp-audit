@@ -1,3 +1,7 @@
+// WORKER ONLY (see readFirstSheet in odoo-rows.ts): validating unpacks the whole workbook, ~800 MB RSS and ~2 s of
+// blocked event loop for the real 6 MB export. The upload route stores the file, runs `guardXlsxArchive` (cheap,
+// central directory only) and enqueues a job; the worker calls validateOdooFile, then loads one file at a time.
+//
 // Check an uploaded Odoo export before it is accepted (the upload API stores the verdict in `odoo_imports`): the
 // mapped columns exist, SKUs are present and unique, there is an export date and some Active + Online products.
 // It runs the same row loop as the loader, so what is accepted here loads the same way later; the warnings are the
@@ -11,6 +15,7 @@ import { isActiveOnline } from './odoo-fields';
 import { parseOdooRows } from './odoo-parse';
 import { readFirstSheet } from './odoo-rows';
 import { OdooColumnError, OdooFileUnreadable } from './odoo-source';
+import { XlsxArchiveRejected } from './xlsx-archive-guard';
 
 export interface OdooValidation {
   /** `valid` is loadable; `rejected` carries the reasons in `errors`. */
@@ -46,6 +51,7 @@ const rejected = (exportDate: string | null, errors: string[], warnings: string[
   status: 'rejected', exportDate, rowCount: 0, activeOnlineCount: 0, warnings, errors,
 });
 
+/** Worker only: unpacks the whole workbook. Rejections (bad columns, not an xlsx, zip bomb) come back as a verdict, not a throw. */
 export async function validateOdooFile(file: string, opts: ValidateOdooOptions = {}): Promise<OdooValidation> {
   const exportDate = exportDateOf(file, opts.originalName);
   const columns = opts.columnsFile ? loadOdooColumns(opts.columnsFile) : loadOdooColumns();
@@ -59,7 +65,7 @@ export async function validateOdooFile(file: string, opts: ValidateOdooOptions =
     if (errors.length) return { ...rejected(exportDate, errors, warnings), rowCount, activeOnlineCount };
     return { status: 'valid', exportDate, rowCount, activeOnlineCount, warnings, errors };
   } catch (e) {
-    if (e instanceof OdooColumnError || e instanceof OdooFileUnreadable) return rejected(exportDate, [e.message]);
+    if (e instanceof OdooColumnError || e instanceof OdooFileUnreadable || e instanceof XlsxArchiveRejected) return rejected(exportDate, [e.message]);
     throw e;
   }
 }
