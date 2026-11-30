@@ -74,5 +74,5 @@ export function setReview(
         .onConflictDoUpdate({ target: [reviews.productKey, reviews.checkItem], set: values }).run();
     }
     return { review_status: rs, note: nt, rule_wrong: rw };
-  });
+  }, { behavior: 'immediate' }); // read-then-write: a deferred BEGIN fails SQLITE_BUSY_SNAPSHOT when the worker commits in between
 }

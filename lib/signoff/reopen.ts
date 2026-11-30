@@ -39,7 +39,7 @@ export function reopenChanged(h: DbHandle, products: readonly CheckProduct[]): [
       tx.update(signoffs).set({ reopenedAt: nowIso(), reopenDiff: pyJsonDumps(list, { ensureAscii: false }) }).where(eq(signoffs.sku, key)).run();
       reopened.push([key, list]);
     }
-  });
+  }, { behavior: 'immediate' }); // read-then-write: take the write lock at BEGIN (no SQLITE_BUSY_SNAPSHOT)
   return reopened;
 }
 

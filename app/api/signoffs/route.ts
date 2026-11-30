@@ -36,7 +36,7 @@ export const POST = handle('api/signoffs', async (request) => {
           done++;
         }
       }
-    });
+    }, { behavior: 'immediate' }); // reads the products, then writes: hold the write lock from BEGIN
     return Response.json({ ok: true, done, skipped });
   }
   if (body.action === 'undo') {

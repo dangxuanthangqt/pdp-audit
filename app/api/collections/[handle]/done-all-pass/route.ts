@@ -26,6 +26,6 @@ export const POST = handle('api/collections/done-all-pass', async (request, ctx)
         done++;
       }
     }
-  });
+  }, { behavior: 'immediate' }); // reads the listing, then writes: hold the write lock from BEGIN
   return Response.json({ ok: true, done });
 });

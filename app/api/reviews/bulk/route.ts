@@ -24,6 +24,6 @@ export const POST = handle('api/reviews/bulk', async (request) => {
   const change = { review_status: body.review_status, note: body.note };
   h.db.transaction(() => {
     for (const r of body.rows) applyReview(h, r, change);
-  });
+  }, { behavior: 'immediate' }); // reads keys and statuses, then writes: hold the write lock from BEGIN
   return Response.json({ ok: true, updated: body.rows.length });
 });
