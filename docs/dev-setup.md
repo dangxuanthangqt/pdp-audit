@@ -22,17 +22,32 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 |---|---|
 | `npm run dev` / `start` | Next.js on 127.0.0.1:3000 |
 | `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
-| `npm run build` | `next build` |
+| `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
-| `npm test` | Required suites only (`vitest.required.ts`); this is the CI gate |
-| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity` |
+| `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate |
+| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: 249 tests are red** (`NotImplementedYet`) until phases 03-09 write their modules; everything else must pass |
+| `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only. Exits 1 ("No test files found") until the first parity suite lands (phase 04) |
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
 | `npm run db:backup` | Placeholder, implemented in phase 06 |
 
-A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.required.ts` once it is green.
+A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.required.ts` once it is green. Required today:
+
+| Glob | Phase |
+|---|---|
+| `tests/unit/db/**`, `tests/unit/worker/**` | 01 |
+| `tests/unit/py-compat/**`, `tests/unit/rules/**`, `tests/unit/domain/**` | 02 |
+| `tests/unit/ui/**` | 07 |
+
+Not required yet (red until their phase): `tests/unit/{price,naming,description,fetch,sources,scan,season,web,image-check}`. A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
+
+## Files copied from the Python tool
+
+`rules/**`, `config/**` and `docs/business-rules/**` are byte-identical copies, pinned by sha256 in `tests/unit/rules/copied-files-sha256.json`. Do not edit or reformat them here. `.gitattributes` forces LF (`text eol=lf`) on these folders and on `lib/db/migrations/**`, so a Windows checkout does not turn them into CRLF and break the hashes. The YAML is also compared with the live Python original when `../lovepop-pdp-audit` sits next to this checkout; the business-rule docs are pinned by the committed hash only (they change daily in Python).
+
+`AGENTS.md` and `.claude/` are git-ignored (generated agent instructions and local agent memory); do not commit them.
 
 ## Environment
 
@@ -89,7 +104,7 @@ Test-Path node_modules\better-sqlite3\build   # expect False
 npm run db:migrate                            # opens the DB in WAL mode
 npm test                                      # WAL + 100-round claim race + real worker process (claim noop; on Windows SIGINT just ends it)
 npm run lint; npm run typecheck
-npm run build
+npm run build                                 # needs network (Google Fonts at build time)
 ```
 
 Optional manual worker check (there is no CLI to enqueue a job yet; `npm test` already covers the claim path with a real worker process):
