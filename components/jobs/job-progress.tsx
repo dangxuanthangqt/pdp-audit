@@ -1,10 +1,12 @@
 'use client';
 
-import { AlertTriangle, CheckCircle2, Clock, Loader2, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Loader2, X, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/ui/cn';
 import { fetchJobSnapshot, isTerminal, type JobFetcher, type JobSnapshot, type JobStatus } from '@/lib/ui/job-snapshot';
+import { JobResultBlock } from './job-result-block';
 
 interface JobProgressProps {
   jobId: number | string;
@@ -13,6 +15,8 @@ interface JobProgressProps {
   pollMs?: number;
   /** Override for tests or a different endpoint. */
   fetchJob?: JobFetcher;
+  /** Given: a finished job keeps its panel (result included) until the user presses "Đóng", which calls this. */
+  onDismiss?: () => void;
 }
 
 const STATUS_VIEW: Record<JobStatus, { label: string; icon: typeof Clock; tone: string }> = {
@@ -22,8 +26,11 @@ const STATUS_VIEW: Record<JobStatus, { label: string; icon: typeof Clock; tone: 
   failed: { label: 'Thất bại', icon: XCircle, tone: 'text-status-fail bg-status-fail-bg' },
 };
 
-/** Polls the job every 2 s and stops by itself on done/failed or unmount. Network errors keep polling and say so. */
-export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJobSnapshot }: JobProgressProps) {
+/**
+ * Polls the job every 2 s and stops by itself on done/failed or unmount. Network errors keep polling and say so. A done
+ * job shows its result (message, report lines); with `onDismiss` the finished panel has a close button.
+ */
+export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJobSnapshot, onDismiss }: JobProgressProps) {
   const { toast } = useToast();
   const [job, setJob] = useState<JobSnapshot | null>(null);
   const [pollError, setPollError] = useState<string | null>(null);
@@ -108,6 +115,13 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
       ) : null}
       {job.progress_message ? <p className="wrap-anywhere text-foreground-muted">{job.progress_message}</p> : null}
       {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
+      {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
+      {isTerminal(job.status) && onDismiss ? (
+        <Button variant="ghost" size="sm" className="w-fit" onClick={onDismiss} aria-label={`Đóng kết quả job #${job.id}`}>
+          <X aria-hidden="true" />
+          Đóng
+        </Button>
+      ) : null}
       {pollError ? (
         <p className="flex items-center gap-2 text-status-manual">
           <AlertTriangle aria-hidden="true" className="size-4" />

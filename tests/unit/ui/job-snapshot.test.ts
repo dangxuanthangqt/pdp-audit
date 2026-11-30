@@ -21,7 +21,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('job wire shape: one schema for contract, API and UI', () => {
   it('the contract Job accepts the row and the UI snapshot is derived from it', () => {
     expect(Job.parse(jobRow)).toEqual(jobRow);
-    expect(Object.keys(jobSnapshotSchema.shape).sort()).toEqual(['error', 'id', 'progress_current', 'progress_message', 'progress_total', 'status']);
+    expect(Object.keys(jobSnapshotSchema.shape).sort()).toEqual(['error', 'id', 'progress_current', 'progress_message', 'progress_total', 'result', 'status']);
   });
 
   it('uses one JobStatus list: the db schema re-exports it, and the migration CHECK spells out the same values', () => {
@@ -41,7 +41,7 @@ describe('job wire shape: one schema for contract, API and UI', () => {
     const controller = new AbortController();
     respond(jobRow);
     const bare = await fetchJobSnapshot(7, controller.signal);
-    expect(bare).toEqual({ id: 7, status: 'running', progress_current: 3, progress_total: 10, progress_message: 'Bước 3/6', error: null });
+    expect(bare).toEqual({ id: 7, status: 'running', progress_current: 3, progress_total: 10, progress_message: 'Bước 3/6', error: null, result: jobRow.result });
     respond({ job: { ...jobRow, status: 'failed', error: 'lovepop.com trả về 429' } });
     const wrapped = await fetchJobSnapshot(7, controller.signal);
     expect(wrapped.status).toBe('failed');

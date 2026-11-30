@@ -1,19 +1,30 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { JobProgress } from '@/components/jobs/job-progress';
 
-/** Jobs that were queued or running when the page loaded (started by the CLI, another tab or before a reload): follow them live. */
+/**
+ * Jobs that were queued or running when the page loaded (started by the CLI, another tab or before a reload): follow
+ * them live. A job that ends stays here with its result until closed, although the refreshed page no longer lists it
+ * as active.
+ */
 export function ActiveJobs({ ids }: { ids: readonly number[] }) {
   const router = useRouter();
-  if (!ids.length) return null;
+  const [seenIds, setSeenIds] = useState(ids);
+  const [shown, setShown] = useState<readonly number[]>(ids);
+  if (seenIds !== ids) {
+    setSeenIds(ids);
+    setShown((prev) => [...prev, ...ids.filter((id) => !prev.includes(id))]);
+  }
+  if (!shown.length) return null;
   return (
     <section aria-label="Job đang chạy" className="flex flex-col gap-3 rounded-card border border-border bg-card p-4">
       <h2 className="font-heading text-lg font-semibold text-foreground">Đang chạy</h2>
-      {ids.map((id) => (
+      {shown.map((id) => (
         <div key={id} className="flex flex-col gap-1">
           <p className="text-xs font-semibold text-foreground">Job #{id}</p>
-          <JobProgress jobId={id} onFinish={() => router.refresh()} />
+          <JobProgress jobId={id} onFinish={() => router.refresh()} onDismiss={() => setShown((prev) => prev.filter((x) => x !== id))} />
         </div>
       ))}
     </section>

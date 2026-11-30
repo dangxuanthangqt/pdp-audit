@@ -1,9 +1,8 @@
 'use client';
 
 import { CalendarSync, Database, RefreshCw, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { JobProgress } from '@/components/jobs/job-progress';
+import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { createJob, type JobType } from './api-client';
@@ -27,22 +26,22 @@ interface JobLauncherProps {
 }
 
 /**
- * One button that queues a job, shows the progress under it and refreshes the page when the job ends.
+ * One button that queues a job, shows the progress under it and refreshes the page when the job ends; the finished
+ * panel (with the job's result) stays until the user closes it or starts the job again.
  * A duplicate (409) attaches to the job already running instead of failing. The button stays disabled while a job it
  * started is unfinished, so a double click cannot queue the same work twice.
  */
 export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason }: JobLauncherProps) {
   const Icon = icon ? ICONS[icon] : undefined;
-  const router = useRouter();
   const { toast } = useToast();
   const [requesting, setRequesting] = useState(false);
-  const [jobId, setJobId] = useState<number | null>(null);
+  const { running, follow, panel } = useFollowedJob();
 
   async function start() {
     setRequesting(true);
     try {
       const ticket = await createJob(type, payload);
-      setJobId(ticket.id);
+      follow(ticket.id);
       toast({
         title: ticket.existing ? `Đang có job #${ticket.id} cùng loại, theo dõi job đó` : `Đã xếp job #${ticket.id}: ${label}`,
         variant: 'info',
@@ -54,7 +53,6 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
     }
   }
 
-  const running = jobId !== null;
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <Button variant={variant} size={size} loading={requesting} disabled={running || disabledReason !== undefined} onClick={() => void start()} title={disabledReason}>
@@ -62,15 +60,7 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
         {label}
       </Button>
       {disabledReason ? <p className="text-xs text-foreground-muted">{disabledReason}</p> : null}
-      {running ? (
-        <JobProgress
-          jobId={jobId}
-          onFinish={() => {
-            setJobId(null);
-            router.refresh();
-          }}
-        />
-      ) : null}
+      {panel}
     </div>
   );
 }

@@ -1,9 +1,8 @@
 'use client';
 
 import { FileSpreadsheet, Upload } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 import { useRef, useState, type DragEvent } from 'react';
-import { JobProgress } from '@/components/jobs/job-progress';
+import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/ui/cn';
@@ -26,14 +25,13 @@ export function uploadProblem(file: { name: string; size: number }): string | nu
  * A failed upload keeps the chosen file selected, so the user can retry without choosing it again.
  */
 export function OdooUploadForm() {
-  const router = useRouter();
   const { toast } = useToast();
   const input = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [jobId, setJobId] = useState<number | null>(null);
+  const { running, follow, panel } = useFollowedJob(() => setFile(null));
 
   function choose(next: File | null) {
     setFile(next);
@@ -55,7 +53,7 @@ export function OdooUploadForm() {
       const body = await apiSend(API.odooUpload, form);
       const id = jobIdFrom(body);
       if (id === null) throw new ApiError('Máy chủ nhận file nhưng không trả mã job kiểm tra.', 200, body);
-      setJobId(id);
+      follow(id);
       toast({ title: `Đã tải ${file.name} lên, đang kiểm tra (job #${id})`, variant: 'info' });
     } catch (error) {
       toast({ title: 'Không tải được file Odoo', description: error instanceof Error ? error.message : undefined, variant: 'error' });
@@ -96,21 +94,12 @@ export function OdooUploadForm() {
         </p>
       ) : null}
       <div>
-        <Button loading={uploading} disabled={!file || problem !== null || jobId !== null} onClick={() => void upload()}>
+        <Button loading={uploading} disabled={!file || problem !== null || running} onClick={() => void upload()}>
           {uploading ? null : <Upload aria-hidden="true" />}
           Tải lên và kiểm tra
         </Button>
       </div>
-      {jobId !== null ? (
-        <JobProgress
-          jobId={jobId}
-          onFinish={() => {
-            setJobId(null);
-            setFile(null);
-            router.refresh();
-          }}
-        />
-      ) : null}
+      {panel}
     </div>
   );
 }

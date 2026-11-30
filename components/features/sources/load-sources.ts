@@ -18,6 +18,8 @@ export interface JobItem {
   started_at: string | null;
   finished_at: string | null;
   error: string | null;
+  /** The finished job's result JSON (shown through lib/ui/job-result.ts). */
+  result: unknown;
 }
 
 export interface OdooImportItem {
@@ -69,7 +71,7 @@ export async function loadSources(): Promise<Loaded<SourcesData>> {
     return ok({
       jobs: jobRows.map((j) => ({
         id: j.id, type: j.type, status: j.status, progress_current: j.progressCurrent, progress_total: j.progressTotal,
-        progress_message: j.progressMessage, created_at: j.createdAt, started_at: j.startedAt, finished_at: j.finishedAt, error: j.error,
+        progress_message: j.progressMessage, created_at: j.createdAt, started_at: j.startedAt, finished_at: j.finishedAt, error: j.error, result: j.result ?? null,
       })),
       imports: importRows.map((i) => ({
         id: i.id, original_name: i.originalName, export_date: i.exportDate, uploaded_at: i.uploadedAt, row_count: i.rowCount,

@@ -1,9 +1,8 @@
 'use client';
 
 import { ScanSearch } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { JobProgress } from '@/components/jobs/job-progress';
+import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
@@ -12,13 +11,12 @@ import { isHandle } from './handle';
 
 /** Scan one collection by handle (or the live URL), online or offline. The typed handle stays in the box when the API fails. */
 export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
-  const router = useRouter();
   const { toast } = useToast();
   const [ref, setRef] = useState('');
   const [offline, setOffline] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [jobId, setJobId] = useState<number | null>(null);
+  const { running, follow, panel } = useFollowedJob();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -31,7 +29,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
     setPending(true);
     try {
       const ticket = await createJob('scan', { handle, offline });
-      setJobId(ticket.id);
+      follow(ticket.id);
       toast({ title: ticket.existing ? `Đang có job #${ticket.id} cùng loại, theo dõi job đó` : `Đã xếp job quét #${ticket.id}: ${handle}`, variant: 'info' });
     } catch (e) {
       toast({ title: 'Không tạo được job quét', description: e instanceof Error ? e.message : undefined, variant: 'error' });
@@ -51,14 +49,14 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
           <input id="scan-offline" type="checkbox" checked={offline} onChange={(e) => setOffline(e.target.checked)} className="size-[18px] accent-primary" />
           <label htmlFor="scan-offline" className="text-sm font-semibold text-foreground">Offline (dùng cache)</label>
         </div>
-        <Button type="submit" variant="secondary" loading={pending} disabled={jobId !== null || disabledReason !== undefined} title={disabledReason}>
+        <Button type="submit" variant="secondary" loading={pending} disabled={running || disabledReason !== undefined} title={disabledReason}>
           {pending ? null : <ScanSearch aria-hidden="true" />}
           Quét
         </Button>
       </div>
       {error ? <p id="scan-ref-error" role="alert" className="text-sm font-semibold text-status-fail">{error}</p> : null}
       {disabledReason ? <p className="text-xs text-foreground-muted">{disabledReason}</p> : null}
-      {jobId !== null ? <JobProgress jobId={jobId} onFinish={() => { setJobId(null); router.refresh(); }} /> : null}
+      {panel}
     </form>
   );
 }

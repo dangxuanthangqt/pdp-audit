@@ -1,4 +1,5 @@
 import { formatTimestamp } from '@/components/features/shared/format';
+import { JobResultBlock } from '@/components/jobs/job-result-block';
 import { Panel } from '@/components/features/shared/panel';
 import { JobStatusBadge } from './job-status-badge';
 import type { JobItem } from './load-sources';
@@ -27,7 +28,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
     <Panel title="Lịch sử job" hint={`${jobs.length} job gần nhất`} id="job-history">
       {jobs.length ? (
         <div role="region" aria-label="Lịch sử job (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
-          <table className="w-full min-w-[48rem] border-collapse text-sm">
+          <table className="w-full min-w-[64rem] border-collapse text-sm">
             <caption className="sr-only">Các job gần nhất, mới nhất trước</caption>
             <thead>
               <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
@@ -37,6 +38,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
                 <th scope="col" className="px-2 py-2">Tiến độ</th>
                 <th scope="col" className="px-2 py-2">Tạo lúc</th>
                 <th scope="col" className="px-2 py-2">Thời gian chạy</th>
+                <th scope="col" className="px-2 py-2">Kết quả</th>
                 <th scope="col" className="px-2 py-2">Lỗi</th>
               </tr>
             </thead>
@@ -52,6 +54,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
                   </td>
                   <td className="num px-2 py-2 text-xs">{formatTimestamp(j.created_at)}</td>
                   <td className="px-2 py-2 text-xs">{duration(j)}</td>
+                  <td className="max-w-md px-2 py-2 text-xs"><JobResultBlock result={j.result} collapsed /></td>
                   <td lang="en" className="px-2 py-2 text-xs wrap-anywhere text-status-fail">{j.error ?? ''}</td>
                 </tr>
               ))}
