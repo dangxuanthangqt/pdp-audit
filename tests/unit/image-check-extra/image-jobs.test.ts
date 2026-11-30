@@ -13,6 +13,7 @@ import { seedWeb } from '../../helpers/builders';
 import { noSleep } from '../../helpers/http-fakes';
 import { exec, scalar, tmpPathFixture } from '../../helpers/memory-db';
 import { fakeCdn, result } from '../image-check/image-check-test-setup';
+import { canSymlink } from './symlink-support';
 
 const tmp = tmpPathFixture();
 
@@ -93,6 +94,7 @@ describe('image-import job', () => {
     const single = await run(h, 'image-import', { path: 'xmas/results/part-2.json' }, handlers);
     expect(single.error).toBe('results.json has problems, nothing was imported:\n  results[0] (ghost): unknown handle');
     expect(await run(h, 'image-import', { path: '../t.db' }, handlers)).toMatchObject({ status: 'failed', error: expect.stringMatching(/^Invalid image-import job payload: path: /) });
+    if (!canSymlink) return;
     exec(h, 'DELETE FROM jobs');
     fs.symlinkSync(path.dirname(root), path.join(root, 'up'));
     expect(await run(h, 'image-import', { path: 'up/t.db' }, handlers)).toMatchObject({ status: 'failed', error: 'Refused: up/t.db points outside the AI queue' });

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { QueuePathRefused, resolveInQueue, resultsFilesIn, toQueueRelative } from '@/lib/image-check/queue-paths';
 import { tmpPathFixture } from '../../helpers/memory-db';
+import { canSymlink } from './symlink-support';
 
 const tmp = tmpPathFixture();
 
@@ -31,7 +32,7 @@ describe('AI queue paths', () => {
       expect(() => resolveInQueue(rel, root)).toThrow(QueuePathRefused);
     });
 
-  it('refuses a symlink inside the queue that points outside it, file or folder', () => {
+  it.skipIf(!canSymlink)('refuses a symlink inside the queue that points outside it, file or folder', () => {
     const { base, root } = queue();
     fs.symlinkSync(path.join(base, 'secret.json'), path.join(root, 'xmas', 'results', 'part-3.json'));
     expect(() => resultsFilesIn('xmas/results/part-3.json', root)).toThrow(/points outside the AI queue/);

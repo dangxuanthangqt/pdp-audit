@@ -27,7 +27,7 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 | `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate. Includes the parity suites (`tests/parity`): the committed sample always, the full golden set too where `tests/fixtures/golden/large/` exists (whole run ~35 s) |
-| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: exactly 8 ported tests are red**, 4 in `image-batch-and-members.test.ts` and 4 in `image-import-and-status.test.ts` of `tests/unit/image-check` (`NotImplementedYet`, `lib/image-check/*`), until phase 09 writes that module; anything else red is a regression |
+| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. All of them pass since phase 09 (the last red ones were the 8 image-check tests); anything red is a regression |
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
@@ -49,8 +49,9 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 | `tests/unit/fetch/storefront-polite-client.test.ts`, `tests/unit/{scan,season,jobs-extra,scan-extra,season-extra}/**` | 05 |
 | `tests/unit/{signoff-extra,views-extra,migrate-extra}/**`, `tests/unit/web/web-done-and-reviews.test.ts`, `tests/unit/web/web-filters-dashboard-export.test.ts` | 06 |
 | `tests/unit/pages/**`, `tests/unit/web/web-routes-and-pages.test.ts` | 08 |
+| `tests/unit/{image-check,image-check-extra}/**` | 09 |
 
-Not required yet (red until their phase): `tests/unit/image-check` (phase 09). A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
+Every ported suite is required now. A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
 
 ## Parity with Python
 
@@ -99,6 +100,7 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 | Variable | Status |
 |---|---|
 | `PDP_DATA_DIR`, `PDP_TIMEZONE` | Read today (`lib/db/paths.ts`, `lib/db/time.ts`). Empty = default |
+| `PDP_AI_QUEUE_DIR` | Optional: the folder of the image-check batches, default `<project root>/ai-queue` (git-ignored; Claude Code's `/check-images` works in `ai-queue/`). Tests point it at a temp folder (`lib/image-check/queue-paths.ts`). Not in `.env.example` |
 | `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | Storefront origin for `lib/fetch` (staging or a local fake); read in `lib/fetch/fetch-config.ts` |
 | `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. Read by `PoliteClient` and sent only to the `LOVEPOP_BASE_URL` origin (https; plain http only to localhost). Either one empty = no header. Set but malformed (name not an HTTP token, value not printable ASCII / over 1024 characters) = `SecretHeaderConfigError` when the client is created, naming the variable and never echoing the value. Keep the value only in the git-ignored local env file; never commit or log it |
 | `CONSTRUCTOR_KEY` | Optional override of the Constructor.io fallback key, used only when a page shows none (`lib/fetch/fetch-config.ts`; Python `CONSTRUCTOR_KEY`) |
@@ -175,10 +177,13 @@ npm run cli -- export -c holiday-cards -o out.xlsx      # Excel of one collectio
 | `scan` | `-c <collection>`, `--offline`, `--grid-id <id>`, `--no-pdp`, `--only price\|name\|desc`, `--all`, `-v` |
 | `check` | `-c <collection>`, `--only price\|name\|desc`, `--all` (needs a scanned collection) |
 | `season` | `-o <occasion or slug>`, `-v` |
+| `image-status` | `-c <collection>`, `--no-bubbles` (reads only) |
+| `image-batch` | `-c <collection>`, `--limit N`, `--handle H` (repeatable), `--handles-file F`, `--recheck`, `--no-sentiment` or `--only-sentiment`, `--width N` (default 600), `--bubbles`, `-v` |
+| `image-import` | `<results file or batch folder inside ai-queue/>`; all files or none. The image check end to end: `docs/image-check/README.md` |
 
 `-c` takes a handle or a full `/collections/<handle>` URL. Exit codes: 0 ok, 1 failed, 2 Odoo or rule-file problem.
 
-Every command except `status` and `export` is a job. If a worker is running (its lock heartbeat is under 3 minutes old) the CLI queues the job and waits for it ("Job #N queued; waiting for the worker ..."). Otherwise the CLI takes the worker lock itself, fails any job a dead worker left `running`, and runs the queue in its own process until its job ends; a live worker and the CLI never run jobs at the same time. Ctrl+C stops the in-process job (it ends `failed`, "stopped"). A job refused because a rule file is invalid prints the file errors and exits 2. `check-access` sends one request to lovepop.com, so it needs network.
+Every command except `status`, `export` and `image-status` is a job. If a worker is running (its lock heartbeat is under 3 minutes old) the CLI queues the job and waits for it ("Job #N queued; waiting for the worker ..."). Otherwise the CLI takes the worker lock itself, fails any job a dead worker left `running`, and runs the queue in its own process until its job ends; a live worker and the CLI never run jobs at the same time. Ctrl+C stops the in-process job (it ends `failed`, "stopped"). A job refused because a rule file is invalid prints the file errors and exits 2. `check-access` sends one request to lovepop.com, so it needs network.
 
 ## Cutover from the Python database
 
