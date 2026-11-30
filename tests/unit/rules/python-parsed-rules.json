@@ -1,0 +1,2234 @@
+{
+ "config/collection_children.yaml": {
+  "pop-up-christmas-cards": [
+   {
+    "handle": "religious-christmas-cards-decor",
+    "label": "Religious"
+   },
+   {
+    "handle": "christmas-light-up-cards",
+    "label": "Christmas Light-Up"
+   },
+   {
+    "handle": "advent-countdown-calendars",
+    "label": "Advent Calendars"
+   },
+   {
+    "handle": "funny-christmas-cards",
+    "label": "Funny"
+   },
+   {
+    "handle": "holiday-ornament-cards",
+    "label": "Ornaments"
+   },
+   {
+    "handle": "boxed-christmas-cards",
+    "label": "Boxed"
+   },
+   {
+    "handle": "christmas-bouquets",
+    "label": "Bouquets"
+   },
+   {
+    "handle": "disney-christmas-cards",
+    "label": "Disney"
+   },
+   {
+    "handle": "star-war-christmas-cards",
+    "label": "Star Wars"
+   },
+   {
+    "handle": "christmas-cards-for-friends",
+    "label": "For Friends"
+   },
+   {
+    "handle": "kids-christmas-cards",
+    "label": "For Kids"
+   },
+   {
+    "handle": "christmas-cards-for-mom",
+    "label": "For Mom"
+   },
+   {
+    "handle": "christmas-tree-cards",
+    "label": "Christmas Trees"
+   },
+   {
+    "handle": "cat-christmas-cards",
+    "label": "Cats"
+   },
+   {
+    "handle": "dog-christmas-cards",
+    "label": "Dogs"
+   },
+   {
+    "handle": "vintage-christmas-cards",
+    "label": "Vintage"
+   },
+   {
+    "handle": "santa-christmas-cards",
+    "label": "Santa"
+   },
+   {
+    "handle": "cute-christmas-cards",
+    "label": "Cute"
+   },
+   {
+    "handle": "beach-christmas-cards",
+    "label": "Coastal Christmas"
+   }
+  ],
+  "religious-christmas-cards-decor": [
+   {
+    "handle": "religious-advent-calendars",
+    "label": "Advent Calendars"
+   },
+   {
+    "handle": "religious-christmas-box-sets-packs",
+    "label": "Box Sets & Packs"
+   },
+   {
+    "handle": "light-up-religious-christmas-cards",
+    "label": "Light-Up"
+   },
+   {
+    "handle": "nativity-christmas-cards",
+    "label": "Nativity Scenes"
+   },
+   {
+    "handle": "angel-christmas-cards",
+    "label": "Angel"
+   }
+  ]
+ },
+ "config/odoo_columns.yaml": {
+  "columns": {
+   "record_id": "id",
+   "sku": "default_code",
+   "product_type": "lpus_product_type_id",
+   "category": "lpus_category_id",
+   "product_configuration": "x_taxonomy_product_line",
+   "shopify_sync": "x_shopify_sync",
+   "shopify_status": "x_shopify_status",
+   "sales_channels": "x_shopify_sales_channel",
+   "front_end_name": "x_front_end_name_edit",
+   "retail_price": "retail_price",
+   "compare_at_price": "x_compare_at_price",
+   "original_msrp": "x_original_msrp_price",
+   "launch_date": "x_launch_date",
+   "bundle_component_sku": "virtual_bundle_ids/x_default_code",
+   "bundle_component_qty": "virtual_bundle_ids/x_product_uom_qty",
+   "description_html": "x_shopify_description_html",
+   "tags": "x_shopify_tags",
+   "occasion": "x_taxonomy_occasion",
+   "recipient": "x_taxonomy_recipient",
+   "unit_count": "lp_unit_sku",
+   "is_licensed": "lp_licensed_product",
+   "license_name": "x_taxonomy_license",
+   "license_brand": "lp_licensed_brand_id",
+   "license_property_old": "x_licensed_property",
+   "license_characters": "x_license_characters"
+  },
+  "resolution": {
+   "plushpop_removable": "product_type == 'Removable Plushpop Card' (for sentiment sets / bundles: any component SKU with that product type)",
+   "ornament_type": "product_type == 'Metal Ornament Card' -> metal; product_type == 'Ornament' -> slicegami or classic by title",
+   "light_music_type": "title keyword ('Music and Lights' vs 'Light-Up'); Odoo product_type is 'Light-Up Pop-Up Card' for both",
+   "wreath_age": "SKU of the CP component (wreath sentiment sets have VB SKUs; use the CP component from bundle_component_sku)",
+   "pack_size": "unit_count",
+   "bundle_components": "bundle_component_sku -> look up each component's product_type / product_configuration",
+   "license_name": "license_name only (x_taxonomy_license). Licensed = real name present. Confirmed by Vi 2026-11-12."
+  }
+ },
+ "config/recipient_aliases.yaml": {
+  "language_prefixes": [
+   "Spanish"
+  ],
+  "recipients": {
+   "Any mom": [
+    "Mom",
+    "Mother"
+   ],
+   "Any dad": [
+    "Dad",
+    "The Best Dad"
+   ],
+   "Any parent": [
+    "Parent",
+    "Parents"
+   ],
+   "Any Kid": [
+    "Kid",
+    "Kids",
+    "Kiddo"
+   ],
+   "Any Man": [
+    "Any Man",
+    "Him"
+   ],
+   "Any Woman": [
+    "Any Woman",
+    "Her"
+   ],
+   "Any romantic partner": [
+    "Partner",
+    "Babe"
+   ],
+   "Your dad": [
+    "Dad"
+   ],
+   "Like a Mom": [
+    "Like a Mom"
+   ],
+   "New parent": [
+    "New Parent",
+    "New Parents",
+    "Baby"
+   ],
+   "New mom": [
+    "New Mom"
+   ],
+   "New dad": [
+    "New Dad"
+   ],
+   "Mom-to-be": [
+    "Mom-to-be",
+    "Expecting Mom"
+   ],
+   "Daughter": [
+    "Daughter"
+   ],
+   "Son": [
+    "Son"
+   ],
+   "Wife": [
+    "Wife"
+   ],
+   "Husband": [
+    "Husband"
+   ],
+   "Girlfriend": [
+    "Girlfriend"
+   ],
+   "Boyfriend": [
+    "Boyfriend"
+   ],
+   "Fiancé": [
+    "Fiancé",
+    "Fiancée"
+   ],
+   "Sister": [
+    "Sister"
+   ],
+   "Brother": [
+    "Brother"
+   ],
+   "Aunt": [
+    "Aunt"
+   ],
+   "Uncle": [
+    "Uncle"
+   ],
+   "Cousin": [
+    "Cousin"
+   ],
+   "Niece": [
+    "Niece"
+   ],
+   "Nephew": [
+    "Nephew"
+   ],
+   "Grandmother": [
+    "Grandma",
+    "Grandmother",
+    "Nana"
+   ],
+   "Grandfather": [
+    "Grandpa",
+    "Grandfather"
+   ],
+   "Grandparent": [
+    "Grandparent",
+    "Grandparents"
+   ],
+   "Granddaughter": [
+    "Granddaughter"
+   ],
+   "Grandson": [
+    "Grandson"
+   ],
+   "Godchild": [
+    "Godchild",
+    "Godson",
+    "Goddaughter"
+   ],
+   "Godparent": [
+    "Godparent",
+    "Godmother",
+    "Godfather"
+   ],
+   "Mother-in-law": [
+    "Mother-in-law"
+   ],
+   "Father-in-law": [
+    "Father-in-law"
+   ],
+   "Daughter-in-law": [
+    "Daughter-in-law"
+   ],
+   "Son-in-law": [
+    "Son-in-law"
+   ],
+   "Sister-in-law": [
+    "Sister-in-law"
+   ],
+   "Brother-in-law": [
+    "Brother-in-law",
+    "Brother-In Law"
+   ],
+   "Stepmom": [
+    "Stepmom",
+    "Step-Mother",
+    "Stepmother"
+   ],
+   "Stepdad": [
+    "Stepdad",
+    "Stepfather",
+    "Dad"
+   ],
+   "Friend": [
+    "Friend",
+    "Bestie"
+   ],
+   "Best friend": [
+    "Best Friend",
+    "Bestie",
+    "Bestfriend",
+    "Friend"
+   ],
+   "Family friend": [
+    "Family",
+    "Family Friend"
+   ],
+   "Work friend": [
+    "Co-Worker",
+    "Coworker",
+    "Work Friend"
+   ],
+   "Teammates": [
+    "Coworker",
+    "Co-worker",
+    "Teammates",
+    "Team"
+   ],
+   "Teacher/professor": [
+    "Teacher",
+    "Professor"
+   ],
+   "Boss/Supervisor": [
+    "Boss",
+    "Supervisor"
+   ],
+   "Clients": [
+    "Clients",
+    "Client"
+   ],
+   "Business Partners": [
+    "Business Partners",
+    "Business Partner"
+   ],
+   "Neighbor": [
+    "Neighbor"
+   ],
+   "Young Adult": [
+    "Young Adult"
+   ],
+   "Wedding couple": [
+    "Wedding Couple",
+    "Newlyweds"
+   ],
+   "In remembrance": [],
+   "Military Service Members": [
+    "Military",
+    "Service Members"
+   ],
+   "Nurse": [
+    "Nurse"
+   ],
+   "Doctor": [
+    "Doctor"
+   ],
+   "Police Officers": [
+    "Police Officers"
+   ],
+   "Firefighters": [
+    "Firefighters"
+   ],
+   "Pet owner": [
+    "Pet Owner",
+    "Your Pet"
+   ],
+   "LGBTQ": []
+  }
+ },
+ "config/seasons.yaml": {
+  "lookahead_days": 90,
+  "membership_max_age_hours": 24,
+  "calendar_max_age_days": 7,
+  "occasions": {
+   "Thanksgiving": {
+    "google": [
+     "Thanksgiving Day"
+    ],
+    "rule": "4th thu nov",
+    "keywords": [
+     "thanksgiving",
+     "thankful",
+     "friendsgiving"
+    ]
+   },
+   "Hanukkah": {
+    "google": [
+     "Hanukkah"
+    ],
+    "hebcal": [
+     "Chanukah"
+    ],
+    "keywords": [
+     "hanukkah",
+     "chanukah"
+    ]
+   },
+   "Christmas": {
+    "google": [
+     "Christmas Day"
+    ],
+    "fixed": "12-25",
+    "keywords": [
+     "christmas",
+     "xmas",
+     "holiday",
+     "stocking-stuffer",
+     "advent",
+     "ornament"
+    ],
+    "exclude_keywords": [
+     "christmas-in-july"
+    ]
+   },
+   "Kwanzaa": {
+    "range": [
+     "12-26",
+     "01-01"
+    ],
+    "keywords": [
+     "kwanzaa"
+    ]
+   },
+   "New Year": {
+    "google": [
+     "New Year's Day"
+    ],
+    "fixed": "01-01",
+    "keywords": [
+     "new-year",
+     "new-years"
+    ],
+    "exclude_keywords": [
+     "lunar-new-year"
+    ]
+   },
+   "Lunar New Year": {
+    "google": [
+     "Chinese New Year"
+    ],
+    "nager_sg": [
+     "Chinese New Year"
+    ],
+    "keywords": [
+     "lunar-new-year",
+     "chinese-new-year"
+    ]
+   },
+   "Groundhog Day": {
+    "fixed": "02-02",
+    "keywords": [
+     "groundhog"
+    ]
+   },
+   "Black History Month": {
+    "range": [
+     "02-01",
+     "02-end"
+    ],
+    "keywords": [
+     "black-history"
+    ]
+   },
+   "Galentine’s Day": {
+    "fixed": "02-13",
+    "keywords": [
+     "galentine"
+    ]
+   },
+   "Valentine’s Day": {
+    "google": [
+     "Valentine's Day"
+    ],
+    "fixed": "02-14",
+    "keywords": [
+     "valentine"
+    ]
+   },
+   "St. Patrick’s Day": {
+    "google": [
+     "St. Patrick's Day"
+    ],
+    "fixed": "03-17",
+    "keywords": [
+     "st-patrick",
+     "saint-patrick"
+    ]
+   },
+   "Easter": {
+    "google": [
+     "Easter Sunday"
+    ],
+    "rule": "easter",
+    "keywords": [
+     "easter"
+    ]
+   },
+   "Passover": {
+    "google": [
+     "Passover"
+    ],
+    "hebcal": [
+     "Pesach"
+    ],
+    "keywords": [
+     "passover"
+    ]
+   },
+   "Eid": {
+    "google": [
+     "Eid al-Fitr",
+     "Eid al-Adha"
+    ],
+    "nager_sg": [
+     "Hari Raya Puasa",
+     "Hari Raya Haji"
+    ],
+    "keywords": [
+     "eid"
+    ]
+   },
+   "Mother’s Day": {
+    "google": [
+     "Mother's Day"
+    ],
+    "rule": "2nd sun may",
+    "keywords": [
+     "mothers-day",
+     "mother-s-day",
+     "mom"
+    ]
+   },
+   "Graduations": {
+    "range": [
+     "05-01",
+     "06-30"
+    ],
+    "keywords": [
+     "graduation",
+     "grad"
+    ]
+   },
+   "Pride": {
+    "range": [
+     "06-01",
+     "06-30"
+    ],
+    "keywords": [
+     "pride"
+    ]
+   },
+   "Father’s Day": {
+    "google": [
+     "Father's Day"
+    ],
+    "rule": "3rd sun jun",
+    "keywords": [
+     "fathers-day",
+     "father-s-day",
+     "dad"
+    ]
+   },
+   "Juneteenth": {
+    "google": [
+     "Juneteenth"
+    ],
+    "fixed": "06-19",
+    "keywords": [
+     "juneteenth"
+    ]
+   },
+   "4th of July": {
+    "google": [
+     "Independence Day"
+    ],
+    "fixed": "07-04",
+    "keywords": [
+     "4th-of-july",
+     "fourth-of-july",
+     "patriotic",
+     "americana"
+    ]
+   },
+   "Grandparents Day": {
+    "rule": "sun after 1st mon sep",
+    "keywords": [
+     "grandparent"
+    ]
+   },
+   "Rosh Hashanah": {
+    "google": [
+     "Rosh Hashana"
+    ],
+    "hebcal": [
+     "Rosh Hashana"
+    ],
+    "keywords": [
+     "rosh-hashanah"
+    ]
+   },
+   "Halloween": {
+    "google": [
+     "Halloween"
+    ],
+    "fixed": "10-31",
+    "keywords": [
+     "halloween",
+     "spooky"
+    ]
+   },
+   "Dia de los Muertos": {
+    "range": [
+     "11-01",
+     "11-02"
+    ],
+    "keywords": [
+     "dia-de-los-muertos",
+     "day-of-the-dead"
+    ]
+   },
+   "Diwali": {
+    "google": [
+     "Diwali"
+    ],
+    "nager_sg": [
+     "Deepavali"
+    ],
+    "keywords": [
+     "diwali"
+    ]
+   },
+   "Winter": {
+    "range": [
+     "12-01",
+     "02-end"
+    ],
+    "keywords": [
+     "winter"
+    ]
+   },
+   "Spring": {
+    "range": [
+     "03-01",
+     "05-31"
+    ],
+    "keywords": [
+     "spring"
+    ]
+   },
+   "Summer": {
+    "range": [
+     "06-01",
+     "08-31"
+    ],
+    "keywords": [
+     "summer"
+    ]
+   },
+   "Fall": {
+    "range": [
+     "09-01",
+     "11-30"
+    ],
+    "keywords": [
+     "fall",
+     "autumn"
+    ]
+   },
+   "Christmas in July": {
+    "fixed": "07-25",
+    "keywords": [
+     "christmas-in-july"
+    ]
+   }
+  },
+  "excluded": [
+   "Birthday",
+   "Any time",
+   "Love",
+   "Anniversary",
+   "Thank You",
+   "Thinking of You",
+   "New Baby",
+   "Congratulations",
+   "Sympathy",
+   "Get Well",
+   "Weddings",
+   "Retirement",
+   "Encouragement",
+   "Engagements",
+   "Appreciation",
+   "Friendship",
+   "Americana",
+   "Housewarming",
+   "Just Because",
+   "Pregnancy",
+   "Welcome",
+   "Divorce/Breakup",
+   "Not Applicable",
+   "Not Set",
+   "Good Luck",
+   "New Job",
+   "Confirmation",
+   "Any Religious",
+   "Realtor",
+   "Baptism",
+   "First communion",
+   "Bar/Bat Mitzvah",
+   "Bon Voyage",
+   "Promotion"
+  ]
+ },
+ "config/settings.yaml": {
+  "old_sku_max": 5000,
+  "wreath_new_min": 5000
+ },
+ "rules/bundle_prices.yaml": {
+  "packs": [
+   {
+    "name": "Pop-Up Card 3-Pack",
+    "configuration": "Lovepop Card Pack",
+    "size": 3,
+    "license": 41,
+    "non_license": 34
+   },
+   {
+    "name": "Pop-Up Card 4-Pack",
+    "configuration": "Lovepop Card Pack",
+    "size": 4,
+    "license": 55,
+    "non_license": 44
+   },
+   {
+    "name": "Pop-Up Card 5-Pack",
+    "configuration": "Lovepop Card Pack",
+    "size": 5,
+    "license": null,
+    "non_license": 50
+   },
+   {
+    "name": "Pop-Up Card 7-Pack",
+    "configuration": "Lovepop Card Pack",
+    "size": 7,
+    "license": null,
+    "non_license": 67
+   },
+   {
+    "name": "Lovepop Card 12-Pack",
+    "configuration": "Lovepop Card Pack",
+    "size": 12,
+    "license": null,
+    "non_license": 104
+   },
+   {
+    "name": "Music & Lights Card 3-Pack",
+    "configuration": "Light & Music Card Pack",
+    "subtype": "music_lights",
+    "size": 3,
+    "license": null,
+    "non_license": 50
+   },
+   {
+    "name": "Light-Up Card 3-Pack",
+    "configuration": "Light & Music Card Pack",
+    "subtype": "light_up",
+    "size": 3,
+    "license": null,
+    "non_license": 46
+   },
+   {
+    "name": "Light-Up Card 5-Pack",
+    "configuration": "Light & Music Card Pack",
+    "subtype": "light_up",
+    "size": 5,
+    "license": null,
+    "non_license": 70
+   },
+   {
+    "name": "HeartFelt Charm Card 3-Pack",
+    "configuration": "HeartFelt Charm Card Pack",
+    "size": 3,
+    "license": null,
+    "non_license": 41
+   },
+   {
+    "name": "HeartFelt Charm Card 5-Pack",
+    "configuration": "HeartFelt Charm Card Pack",
+    "size": 5,
+    "license": null,
+    "non_license": 60
+   },
+   {
+    "name": "Suncatcher Card 3-Pack",
+    "configuration": "Suncatcher Card Pack",
+    "size": 3,
+    "license": null,
+    "non_license": 41
+   },
+   {
+    "name": "Suncatcher Card 5-Pack",
+    "configuration": "Suncatcher Card Pack",
+    "size": 5,
+    "license": null,
+    "non_license": 60
+   },
+   {
+    "name": "Bookmark Card 5-Pack",
+    "configuration": "Bookmark Card Pack",
+    "size": 5,
+    "license": null,
+    "non_license": 60
+   },
+   {
+    "name": "Loooooong Card 3-Pack",
+    "configuration": "Loooooong Card Pack",
+    "size": 3,
+    "license": null,
+    "non_license": 35
+   },
+   {
+    "name": "Little Blooms (Notecard 5-Pack)",
+    "configuration": "Little Blooms",
+    "size": 5,
+    "license": null,
+    "non_license": 20
+   }
+  ],
+  "card_bouquet_bundles": [
+   {
+    "name": "Pop-Up Card & Bouquet",
+    "card": "lovepop",
+    "bouquet": "bouquet",
+    "license": null,
+    "non_license": 29
+   },
+   {
+    "name": "Pop-Up Card & Glitter Bouquet",
+    "card": "lovepop",
+    "bouquet": "glitter",
+    "license": null,
+    "non_license": 39
+   },
+   {
+    "name": "Pop-Up Card & Suncatcher Bouquet",
+    "card": "lovepop",
+    "bouquet": "suncatcher",
+    "license": null,
+    "non_license": 39
+   },
+   {
+    "name": "Pop-Up Card & Luxe Bouquet",
+    "card": "lovepop",
+    "bouquet": "luxe",
+    "license": null,
+    "non_license": 42
+   },
+   {
+    "name": "Pop-Up Card & Light-Up Bouquet",
+    "card": "lovepop",
+    "bouquet": "light_up",
+    "license": null,
+    "non_license": 47
+   },
+   {
+    "name": "Pop-Up Card & Flower Buds Bouquet",
+    "card": "lovepop",
+    "bouquet": "flower_buds",
+    "license": 34,
+    "non_license": null
+   },
+   {
+    "name": "Light-Up Pop-Up Card & Luxe Bouquet",
+    "card": "light_up",
+    "bouquet": "luxe",
+    "license": null,
+    "non_license": 46
+   },
+   {
+    "name": "Light-Up Pop-Up Card & Light Up Bouquet",
+    "card": "light_up",
+    "bouquet": "light_up",
+    "license": null,
+    "non_license": 46
+   },
+   {
+    "name": "Music and Lights Pop-Up Card & Light Up Bouquet",
+    "card": "music_lights",
+    "bouquet": "light_up",
+    "license": null,
+    "non_license": 48
+   },
+   {
+    "name": "HeartFelt Charm Card & Suncatcher Bouquet",
+    "card": "heartfelt_charm",
+    "bouquet": "suncatcher",
+    "license": null,
+    "non_license": 39
+   },
+   {
+    "name": "Suncatcher Card & Suncatcher Bouquet",
+    "card": "suncatcher",
+    "bouquet": "suncatcher",
+    "license": null,
+    "non_license": 39
+   },
+   {
+    "name": "Suncatcher Card & Flower Buds Bouquet",
+    "card": "suncatcher",
+    "bouquet": "flower_buds",
+    "license": 38,
+    "non_license": null
+   },
+   {
+    "name": "Plushpop Card & Bouquet",
+    "card": "plushpop",
+    "bouquet": "bouquet",
+    "license": 39,
+    "non_license": 34
+   },
+   {
+    "name": "Plushpop & Flower Buds Bouquet",
+    "card": "plushpop",
+    "bouquet": "flower_buds",
+    "license": 39,
+    "non_license": null
+   }
+  ]
+ },
+ "rules/description_rules.yaml": {
+  "min_paragraph_words": 12,
+  "cover_inside_exempt": [
+   "Ornament Card",
+   "Nesting Card",
+   "Playpop Card",
+   "Moments Card",
+   "Lovepop Press Card"
+  ],
+  "cover_inside_old_exempt": [
+   "Lovepop Card"
+  ],
+  "front_required": [
+   "Loooooong Card"
+  ],
+  "cover_inside_extra": [],
+  "spell_whitelist": [
+   "pinecone",
+   "pinecones",
+   "punny",
+   "starburst",
+   "starbursts",
+   "huggable",
+   "linework",
+   "immersive",
+   "stepdad",
+   "stepdads",
+   "stepmom",
+   "stepmoms",
+   "unapologetically",
+   "cardstock",
+   "placemat",
+   "emoji",
+   "beachy",
+   "hoofbeats",
+   "keychain",
+   "woodgrain",
+   "seafoam",
+   "grandkids",
+   "smartphone",
+   "tech",
+   "treaters",
+   "scrollwork",
+   "app",
+   "papercraft",
+   "lightsaber",
+   "pearlescent",
+   "beachside",
+   "lil",
+   "crafters",
+   "steepled",
+   "impactful",
+   "seagrass",
+   "influencer",
+   "galactically",
+   "snuggly",
+   "shoutout",
+   "besties",
+   "nigiri",
+   "phalaenopsis",
+   "droid",
+   "bruh",
+   "purrfectly",
+   "wordscape",
+   "personalizations",
+   "subline",
+   "usps",
+   "lgbtq",
+   "lgbt",
+   "fafo",
+   "plushie",
+   "cottagecore",
+   "spooktacular",
+   "snowcapped",
+   "bandmates",
+   "pixelated",
+   "boop",
+   "tagline",
+   "lightbulb",
+   "pawsitively",
+   "xoxo",
+   "dreidels",
+   "grayscale",
+   "clowder",
+   "superfan",
+   "superfans",
+   "wizarding",
+   "crafter",
+   "tweens",
+   "timestamp",
+   "soulmates",
+   "pawprints",
+   "partygoers",
+   "emojis",
+   "intro",
+   "lovestruck",
+   "gifter",
+   "mixtapes",
+   "ombre",
+   "favourite",
+   "popup",
+   "spellbook",
+   "spellbooks",
+   "sewists",
+   "maki",
+   "narutomaki",
+   "fishbone",
+   "fishbones",
+   "ridgelines",
+   "purrfection",
+   "firestarter",
+   "citrusy",
+   "watercolored",
+   "bachelorettes",
+   "outdoorsman",
+   "chimichangas",
+   "nanas",
+   "apoyo",
+   "hace",
+   "muy"
+  ]
+ },
+ "rules/naming_rules.yaml": {
+  "configurations": {
+   "Lovepop Card": {
+    "patterns": [
+     "{name} Pop-Up Card"
+    ]
+   },
+   "Plushpop Card": {
+    "patterns": [
+     "{name} Plushpop Card"
+    ]
+   },
+   "Suncatcher Card": {
+    "patterns": [
+     "{name} Suncatcher Card"
+    ]
+   },
+   "HeartFelt Charm Card": {
+    "patterns": [
+     "{name} HeartFelt Charm Card™"
+    ]
+   },
+   "Bookmark Card": {
+    "patterns": [
+     "{name} Petal Pressed™ Bookmark Card"
+    ]
+   },
+   "Mini Bouquet Card": {
+    "patterns": [
+     "{name} Card with Mini Bouquet"
+    ]
+   },
+   "Money Holder": {
+    "patterns": [
+     "{name} Money Holder"
+    ]
+   },
+   "Removable Sculpture Card": {
+    "patterns": [
+     "{name} Card with Pop-Up Gift"
+    ]
+   },
+   "Tri-Fold Card": {
+    "patterns": [
+     "{name} Tri-Fold Card"
+    ]
+   },
+   "PopPal Card": {
+    "patterns": [
+     "{name} PopPals™ Card"
+    ]
+   },
+   "Paperpop Card": {
+    "patterns": [
+     "{name} Paperpop® Card"
+    ]
+   },
+   "Lovepop Press Card": {
+    "patterns": [
+     "{name} Lovepop Press™"
+    ]
+   },
+   "Moments Card": {
+    "patterns": [
+     "{name} Lovepop Moments™ Card"
+    ]
+   },
+   "Playpop Card": {
+    "patterns": [
+     "Playpop Card™: {name}"
+    ]
+   },
+   "Stickerpop": {
+    "patterns": [
+     "Stickerpop™: {name} ({n}-Pack)",
+     "Stickerpop™: {name} (Assorted {n}-Pack)"
+    ]
+   },
+   "Gift Tag": {
+    "patterns": [
+     "Gift Tag {name}"
+    ]
+   },
+   "Gift Card Holder": {
+    "patterns": [
+     "{name} Gift Card Holders {n}-Pack"
+    ]
+   },
+   "Slicegami Sculptures": {
+    "patterns": [
+     "{name} Pop-Up Paper Sculpture"
+    ]
+   },
+   "Nesting Card": {
+    "patterns": [
+     "{name} 4-in-1 Nesting Card"
+    ]
+   },
+   "Wreaths": {
+    "patterns": [
+     "{name} Wreath"
+    ]
+   },
+   "Centerpiece": {
+    "patterns": [
+     "{name} Pop-Up Gift"
+    ]
+   },
+   "Little Blooms": {
+    "patterns": [
+     "{name} Little Blooms (Notecard {n}-Pack)"
+    ]
+   },
+   "Advent Calendar": {
+    "patterns": [
+     "{name} Advent Calendar"
+    ]
+   },
+   "Adventure Boxes": {
+    "patterns": [
+     "{name} Adventure Box"
+    ]
+   },
+   "Light & Music Card": {
+    "patterns": [
+     "{name} Music and Lights Pop-Up Card",
+     "{name} Light-Up Pop-Up Card"
+    ]
+   },
+   "Ornament Card": {
+    "patterns": [
+     "{name} Metal Ornament Card",
+     "{name} Slicegami Ornament Card™",
+     "{name} Classic Ornament Card",
+     "{name} Ornament Card",
+     "{name} Card with Ornament"
+    ]
+   },
+   "Loooooong Card": {
+    "patterns": [
+     "{name} Loooooong Card™ (Expands to 2 feet)",
+     "{name} Loooooong Card™ (Expands to 18 inches)"
+    ],
+    "note": "Which size is correct depends on the product image; accept either."
+   },
+   "Bouquet": {
+    "patterns": [
+     "{name} Bouquet"
+    ]
+   },
+   "Glitter Bouquet": {
+    "patterns": [
+     "{name} Glitter Bouquet"
+    ]
+   },
+   "Suncatcher Bouquet": {
+    "patterns": [
+     "{name} Suncatcher Bouquet"
+    ]
+   },
+   "Luxe Bouquet": {
+    "patterns": [
+     "{name} Luxe Bouquet"
+    ]
+   },
+   "Light-Up Bouquet": {
+    "patterns": [
+     "{name} Light-Up Bouquet"
+    ]
+   },
+   "Flower Bud Bouquet": {
+    "patterns": [
+     "{name} Flower Buds Bouquet"
+    ]
+   },
+   "Petal Pressed Notecards": {
+    "patterns": [
+     "Petal Pressed™ {name} Notecards - {name} (Assorted 12-Pack)"
+    ]
+   },
+   "Notecard Pack": {
+    "patterns": [
+     "{name} Notecards (Assorted {n}-Pack)",
+     "{name} Notecards ({n}-Pack)"
+    ]
+   },
+   "Playpop Explorers": {
+    "patterns": [
+     "Playpop Explorers™: {name}",
+     "{name} Classroom {n}-Pack"
+    ]
+   },
+   "Paperpop Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack",
+     "{name} Box Set (Assorted {n}-Pack): Paperpop® Card",
+     "{name} Box Set ({n}-Pack): Paperpop® Card"
+    ]
+   },
+   "Plushpop & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Lovepop & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Suncatcher & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Loooooong & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Light & Music & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Suncatcher Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Slicegami Sculptures & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "HeartFelt Charm & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Mini Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Bookmark & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Luxe Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Glitter Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Light-Up Bouquet & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Wreaths & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Centerpiece & Sentiment Card": {
+    "patterns": [
+     "{name} Sentiment Set[ for {recipient}]"
+    ]
+   },
+   "Lovepop Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Light & Music Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Bookmark Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "HeartFelt Charm Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Suncatcher Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Loooooong Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Ornament Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Bouquet Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Moments Card Pack": {
+    "patterns": [
+     "{name} {n}-Pack"
+    ]
+   },
+   "Bouquet & Card Bundle": {
+    "patterns": [
+     "{name} Bundle"
+    ]
+   },
+   "Wreath & Card Bundle": {
+    "patterns": [
+     "{name} Bundle"
+    ]
+   },
+   "Centerpiece & Card Bundle": {
+    "patterns": [
+     "{name} Bundle"
+    ]
+   },
+   "Assorted Pack": {
+    "rule": "pass_all"
+   },
+   "Subscription Pack": {
+    "rule": "skip"
+   },
+   "Service-Other": {
+    "rule": "skip"
+   },
+   "Service-SAS": {
+    "rule": "skip"
+   },
+   "Unassigned": {
+    "rule": "skip"
+   },
+   "Other (Do Not Use)": {
+    "rule": "skip"
+   },
+   "Not Applicable": {
+    "rule": "skip"
+   }
+  },
+  "trademarks": {
+   "Loooooong Card": "Loooooong Card™",
+   "HeartFelt Charm Card": "HeartFelt Charm Card™",
+   "Petal Pressed": "Petal Pressed™",
+   "PopPals": "PopPals™",
+   "Paperpop": "Paperpop®",
+   "Lovepop Press": "Lovepop Press™",
+   "Lovepop Moments": "Lovepop Moments™",
+   "Playpop Card": "Playpop Card™",
+   "Playpop Explorers": "Playpop Explorers™",
+   "Stickerpop": "Stickerpop™",
+   "Slicegami Ornament Card": "Slicegami Ornament Card™"
+  },
+  "spellcheck_whitelist": [
+   "Lovepop",
+   "Plushpop",
+   "Loooooong",
+   "Slicegami",
+   "Paperpop",
+   "Playpop",
+   "Stickerpop",
+   "PopPals",
+   "HeartFelt",
+   "Suncatcher",
+   "Suncatchers",
+   "Pop-Up",
+   "4-in-1",
+   "Tri-Fold",
+   "Notecard",
+   "Notecards",
+   "Florals",
+   "Unboxed",
+   "Stepdad",
+   "Bestie",
+   "Galentine",
+   "ArtLifting",
+   "Koi",
+   "Anglerfish",
+   "Cardio",
+   "Borealis",
+   "Pondside",
+   "Loch",
+   "Sakura",
+   "Pinata",
+   "Velociraptor",
+   "Mixtape",
+   "Pickleball",
+   "Morpho",
+   "Adulting",
+   "Sippy",
+   "Rad",
+   "Largemouth",
+   "Situationship",
+   "Krampus",
+   "Monstera",
+   "Litterbox",
+   "Biloba",
+   "Baller",
+   "Soulmate",
+   "Eggnogs",
+   "Bam",
+   "Juneteenth",
+   "Gayborhood",
+   "WebMD",
+   "Rosh",
+   "Hashanah",
+   "Hashana",
+   "Tova",
+   "Eid",
+   "Mazel",
+   "Tov",
+   "Faneuil",
+   "Pixar",
+   "Grogu",
+   "Leia",
+   "Chewbacca",
+   "Boba",
+   "Fett",
+   "Kenobi",
+   "Skywalker",
+   "Starfighter",
+   "Beskar",
+   "Hedwig",
+   "Hufflepuff",
+   "Gryffindor",
+   "Slytherin",
+   "Ravenclaw",
+   "Honeydukes",
+   "Muggle",
+   "Skellington",
+   "Elphaba",
+   "Glinda",
+   "SquarePants",
+   "Squidward",
+   "Krabby",
+   "Krypto",
+   "Hunny",
+   "Tigger",
+   "Unbirthday",
+   "Neverland",
+   "Ohana",
+   "Spidey",
+   "Webhead",
+   "Aragorn",
+   "Arwen",
+   "Pennywise",
+   "Kachow",
+   "Cowabunga",
+   "Bello",
+   "Dundie",
+   "Boppy",
+   "Snowden",
+   "Nana",
+   "Tis",
+   "Día",
+   "los",
+   "Muertos",
+   "Feliz",
+   "Felices",
+   "Navidad",
+   "Eres",
+   "Gracias",
+   "Por",
+   "Todo",
+   "Las",
+   "Madres",
+   "Cumpleaños",
+   "Noods",
+   "Meowy",
+   "Tini",
+   "A-Lotl",
+   "Alot'l",
+   "Beary",
+   "Furever",
+   "Purr-fect",
+   "Purrfect",
+   "Pawfect",
+   "Tee-rific",
+   "Toy-rrific",
+   "Cat-astrophe",
+   "Shell-ebrate",
+   "Skele-brate",
+   "Catula",
+   "Pawty",
+   "Par-Tay",
+   "Hoppy",
+   "Flamazing",
+   "Bee-u-tiful",
+   "Bee-utiful",
+   "Bee-autiful",
+   "Beelieve",
+   "Fin-tastic",
+   "Sponge-tacular",
+   "Awe-ssum",
+   "Pawsome",
+   "Pawsing",
+   "X-Cellent",
+   "Sithmas",
+   "Catmas",
+   "Shrekmas",
+   "Stitchmas",
+   "Howl-idays",
+   "Owlidays",
+   "Catitude",
+   "Toadally",
+   "Turtley",
+   "Dill-lightful",
+   "Tow-gether",
+   "Slooooow",
+   "Shamrocked",
+   "Y'Orchid",
+   "Meowentine",
+   "Llamakah",
+   "Creepings",
+   "Gal-eggsy",
+   "Bounty-ful",
+   "Grootings",
+   "Groot-ful",
+   "Birthdae",
+   "Happee",
+   "Masknificent",
+   "Jawesome",
+   "Sgnomeman",
+   "Flippin",
+   "Poppin",
+   "Rockin",
+   "Chillin",
+   "Doin"
+  ],
+  "capitalization_whitelist": [
+   "feet",
+   "inches",
+   "is",
+   "are",
+   "be",
+   "this",
+   "it",
+   "my",
+   "you",
+   "as",
+   "x",
+   "de",
+   "los"
+  ]
+ },
+ "rules/retail_prices.yaml": {
+  "configurations": {
+   "Lovepop Card": {
+    "prices": {
+     "non_license": 13,
+     "license": 15
+    },
+    "single_item": true,
+    "title_variants": [
+     {
+      "keyword": "Gilded Gold",
+      "name": "Gilded Gold",
+      "prices": {
+       "non_license": 15,
+       "license": null
+      }
+     }
+    ]
+   },
+   "Suncatcher Card": {
+    "prices": {
+     "non_license": 15,
+     "license": 17
+    },
+    "single_item": true
+   },
+   "Loooooong Card": {
+    "prices": {
+     "non_license": 15,
+     "license": 15
+    },
+    "single_item": true
+   },
+   "HeartFelt Charm Card": {
+    "prices": {
+     "non_license": 15,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Bookmark Card": {
+    "prices": {
+     "non_license": 15,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Mini Bouquet Card": {
+    "prices": {
+     "non_license": 13,
+     "license": 15
+    },
+    "single_item": true
+   },
+   "Money Holder": {
+    "prices": {
+     "non_license": 13,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Removable Sculpture Card": {
+    "prices": {
+     "non_license": 13,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Tri-Fold Card": {
+    "prices": {
+     "non_license": 9,
+     "license": null
+    },
+    "single_item": true
+   },
+   "PopPal Card": {
+    "prices": {
+     "non_license": 9,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Paperpop Card": {
+    "prices": {
+     "non_license": 7,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Lovepop Press Card": {
+    "prices": {
+     "non_license": 5,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Moments Card": {
+    "prices": {
+     "non_license": 7,
+     "license": null
+    },
+    "single_item": true
+   },
+   "Playpop Card": {
+    "prices": {
+     "non_license": 7,
+     "license": 7
+    },
+    "single_item": true
+   },
+   "Gift Card Holder": {
+    "prices": {
+     "non_license": 20,
+     "license": null
+    }
+   },
+   "Slicegami Sculptures": {
+    "prices": {
+     "non_license": 39,
+     "license": null
+    }
+   },
+   "Plushpop Card": {
+    "variants": {
+     "standard": {
+      "non_license": 19,
+      "license": 21
+     },
+     "removable": {
+      "non_license": 24,
+      "license": null
+     }
+    }
+   },
+   "Light & Music Card": {
+    "variants": {
+     "light_up": {
+      "non_license": 17,
+      "license": null
+     },
+     "music_lights": {
+      "non_license": 19,
+      "license": null
+     }
+    }
+   },
+   "Ornament Card": {
+    "variants": {
+     "metal": {
+      "non_license": 24,
+      "license": null
+     },
+     "slicegami": {
+      "non_license": 13,
+      "license": null
+     },
+     "classic": {
+      "non_license": 13,
+      "license": null
+     }
+    }
+   },
+   "Nesting Card": {
+    "method": "nesting",
+    "allowed": {
+     "non_license": [
+      19,
+      24
+     ],
+     "license": 24
+    }
+   },
+   "Lovepop & Sentiment Card": {
+    "prices": {
+     "non_license": 15,
+     "license": 17
+    }
+   },
+   "Suncatcher & Sentiment Card": {
+    "prices": {
+     "non_license": 17,
+     "license": 19
+    }
+   },
+   "Loooooong & Sentiment Card": {
+    "prices": {
+     "non_license": 17,
+     "license": 17
+    }
+   },
+   "HeartFelt Charm & Sentiment Card": {
+    "prices": {
+     "non_license": 17,
+     "license": null
+    }
+   },
+   "Bookmark & Sentiment Card": {
+    "prices": {
+     "non_license": 17,
+     "license": null
+    }
+   },
+   "Mini Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 15,
+     "license": null
+    }
+   },
+   "Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 23,
+     "license": 26
+    },
+    "title_variants": [
+     {
+      "keyword": "Grand Bouquet",
+      "name": "Grand Bouquet",
+      "prices": {
+       "non_license": 31,
+       "license": null
+      }
+     }
+    ],
+    "manual_prices": {
+     "non_license": {
+      "$dict": [
+       [
+        26,
+        "Priced $26 – may be an old bouquet line at a higher price, check manually"
+       ]
+      ]
+     }
+    }
+   },
+   "Glitter Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 31,
+     "license": null
+    }
+   },
+   "Suncatcher Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 31,
+     "license": null
+    },
+    "title_variants": [
+     {
+      "keyword": "Gilded Gold",
+      "name": "Gilded Gold",
+      "prices": {
+       "non_license": 36,
+       "license": null
+      }
+     }
+    ]
+   },
+   "Luxe Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 36,
+     "license": null
+    }
+   },
+   "Light-Up Bouquet & Sentiment Card": {
+    "prices": {
+     "non_license": 36,
+     "license": null
+    }
+   },
+   "Slicegami Sculptures & Sentiment Card": {
+    "prices": {
+     "non_license": 41,
+     "license": null
+    }
+   },
+   "Plushpop & Sentiment Card": {
+    "variants": {
+     "standard": {
+      "non_license": 21,
+      "license": 23
+     },
+     "removable": {
+      "non_license": 26,
+      "license": null
+     }
+    }
+   },
+   "Light & Music & Sentiment Card": {
+    "variants": {
+     "light_up": {
+      "non_license": 19,
+      "license": null
+     },
+     "music_lights": {
+      "non_license": 21,
+      "license": null
+     }
+    }
+   },
+   "Wreaths & Sentiment Card": {
+    "method": "wreath_age",
+    "variants": {
+     "new": {
+      "non_license": 21,
+      "license": null
+     },
+     "old": {
+      "non_license": 26,
+      "license": null
+     }
+    }
+   },
+   "Centerpiece & Sentiment Card": {
+    "method": "mode"
+   },
+   "Bouquet": {
+    "prices": {
+     "non_license": 21,
+     "license": {
+      "old": 26,
+      "new": 24
+     }
+    },
+    "title_variants": [
+     {
+      "keyword": "Grand Bouquet",
+      "name": "Grand Bouquet",
+      "prices": {
+       "non_license": 29,
+       "license": null
+      }
+     }
+    ]
+   },
+   "Glitter Bouquet": {
+    "prices": {
+     "non_license": 29,
+     "license": null
+    }
+   },
+   "Suncatcher Bouquet": {
+    "prices": {
+     "non_license": 29,
+     "license": null
+    },
+    "title_variants": [
+     {
+      "keyword": "Gilded Gold",
+      "name": "Gilded Gold",
+      "prices": {
+       "non_license": 34,
+       "license": null
+      }
+     }
+    ]
+   },
+   "Luxe Bouquet": {
+    "prices": {
+     "non_license": 34,
+     "license": null
+    }
+   },
+   "Light-Up Bouquet": {
+    "prices": {
+     "non_license": 34,
+     "license": null
+    }
+   },
+   "Flower Bud Bouquet": {
+    "prices": {
+     "non_license": null,
+     "license": 24
+    }
+   },
+   "Wreaths": {
+    "method": "wreath_age",
+    "variants": {
+     "new": {
+      "non_license": 19,
+      "license": 26
+     },
+     "old": {
+      "non_license": 24,
+      "license": 26
+     }
+    }
+   },
+   "Centerpiece": {
+    "method": "mode"
+   },
+   "Little Blooms": {
+    "method": "mode",
+    "fixed_by_pack_size": {
+     "$dict": [
+      [
+       5,
+       {
+        "non_license": 20
+       }
+      ]
+     ]
+    }
+   },
+   "Paperpop Card Pack": {
+    "by_pack_size": {
+     "$dict": [
+      [
+       36,
+       {
+        "non_license": 134,
+        "license": null
+       }
+      ],
+      [
+       12,
+       {
+        "non_license": 49,
+        "license": 54
+       }
+      ]
+     ]
+    }
+   },
+   "Playpop Explorers": {
+    "by_pack_size": {
+     "$dict": [
+      [
+       3,
+       {
+        "non_license": 8,
+        "license": null
+       }
+      ],
+      [
+       8,
+       {
+        "non_license": 13,
+        "license": null
+       }
+      ],
+      [
+       9,
+       {
+        "non_license": 19,
+        "license": null
+       }
+      ]
+     ]
+    }
+   },
+   "Stickerpop": {
+    "by_pack_size": {
+     "$dict": [
+      [
+       1,
+       {
+        "non_license": 3,
+        "license": null
+       }
+      ],
+      [
+       5,
+       {
+        "non_license": 13,
+        "license": 15
+       }
+      ],
+      [
+       15,
+       {
+        "non_license": 26,
+        "license": null
+       }
+      ]
+     ]
+    }
+   },
+   "Gift Tag": {
+    "by_pack_size": {
+     "$dict": [
+      [
+       4,
+       {
+        "non_license": 13,
+        "license": 15
+       }
+      ]
+     ]
+    }
+   },
+   "Moments Card Pack": {
+    "by_pack_size": {
+     "$dict": [
+      [
+       12,
+       {
+        "non_license": 49,
+        "license": null
+       }
+      ]
+     ]
+    }
+   },
+   "Notecard Pack": {
+    "prices": {
+     "non_license": 20,
+     "license": 22
+    }
+   },
+   "Petal Pressed Notecards": {
+    "prices": {
+     "non_license": 49,
+     "license": null
+    }
+   },
+   "Advent Calendar": {
+    "by_variant_keyword": {
+     "12_day": {
+      "non_license": 34,
+      "license": 39
+     },
+     "24_day": {
+      "non_license": 42,
+      "license": 49
+     },
+     "suncatcher": {
+      "non_license": 49,
+      "license": null
+     }
+    }
+   },
+   "Adventure Boxes": {
+    "by_variant_keyword": {
+     "12_day": {
+      "non_license": 34,
+      "license": 39
+     },
+     "24_day": {
+      "non_license": 42,
+      "license": 49
+     },
+     "suncatcher": {
+      "non_license": 49,
+      "license": null
+     }
+    }
+   },
+   "Lovepop Card Pack": {
+    "method": "pack"
+   },
+   "Light & Music Card Pack": {
+    "method": "pack"
+   },
+   "Bookmark Card Pack": {
+    "method": "pack"
+   },
+   "HeartFelt Charm Card Pack": {
+    "method": "pack"
+   },
+   "Suncatcher Card Pack": {
+    "method": "pack"
+   },
+   "Loooooong Card Pack": {
+    "method": "pack"
+   },
+   "Ornament Pack": {
+    "method": "pack"
+   },
+   "Bouquet Pack": {
+    "method": "pack"
+   },
+   "Assorted Pack": {
+    "method": "pack"
+   },
+   "Bouquet & Card Bundle": {
+    "method": "pack"
+   },
+   "Wreath & Card Bundle": {
+    "method": "pack"
+   },
+   "Centerpiece & Card Bundle": {
+    "method": "pack"
+   },
+   "Subscription Pack": {
+    "method": "skip"
+   },
+   "Service-Other": {
+    "method": "skip"
+   },
+   "Service-SAS": {
+    "method": "skip"
+   },
+   "Unassigned": {
+    "method": "skip"
+   },
+   "Other (Do Not Use)": {
+    "method": "skip"
+   },
+   "Not Applicable": {
+    "method": "skip"
+   }
+  },
+  "title_edge_cases": [
+   {
+    "keyword": "OK Go",
+    "status": "MANUAL",
+    "reason": "Edge case: OK Go collaboration – own pricing, check manually"
+   },
+   {
+    "keyword": "Gilded Gold",
+    "status": "NO_REFERENCE",
+    "reason": "Gilded Gold upgrade – no Gilded Gold price on file for this configuration yet, please provide"
+   }
+  ]
+ }
+}
