@@ -9,7 +9,7 @@ const row = {
 };
 
 describe('read-model contract (lib/views/types.ts)', () => {
-  it('is versioned', () => expect(VIEW_CONTRACT_VERSION).toBe(1));
+  it('is versioned', () => expect(VIEW_CONTRACT_VERSION).toBe(2));
 
   it('accepts a product row shaped like views.product_rows', () => {
     expect(ProductRow.parse(row)).toEqual(row);

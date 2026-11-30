@@ -9,7 +9,7 @@ import { AREAS, ITEM_LABEL } from '@/lib/domain/check-items';
 import { MEMBERSHIPS } from '@/lib/domain/product';
 import { JOB_STATUSES } from '@/lib/domain/job-status';
 
-export const VIEW_CONTRACT_VERSION = 1;
+export const VIEW_CONTRACT_VERSION = 2; // 2: additive (SeasonPanel.calendar_stale, ProductRow.detail_deferred)
 
 const Status = z.enum(STATUSES);
 const Area = z.enum(Object.keys(AREAS) as [keyof typeof AREAS, ...(keyof typeof AREAS)[]]);
@@ -112,6 +112,9 @@ export const SeasonPanel = z.object({
   rows: z.array(z.object({ u: UpcomingRow, s: SeasonSummary, date_label: z.string(), when: z.string(), label: z.string() })),
   undated: z.array(z.string()), lookahead: z.number().int(), fetched_at: ts, errors: z.array(z.string()),
   web_sources: z.array(z.string()),
+  // NEW (deviation, decision 2): the page only reads the holiday cache; true when it is stale by Python's rule
+  // (never fetched, 7+ days old, a needed year missing), so the page offers the `holidays` job.
+  calendar_stale: z.boolean().optional(),
 });
 
 /** `views.missing_references` item: NO_REFERENCE results grouped so Vi can send the prices at once. */

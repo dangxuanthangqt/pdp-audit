@@ -6,7 +6,8 @@ import type { Dashboard } from '@/lib/views/types';
 /**
  * `views.dashboard(showAll)`: tiles, season panel, missing references, reopened Done, data ages and the collection list
  * (also used by /collections). `showAll` lists every published collection instead of the ones linked from the home page.
- * The season calendar refreshes itself when stale (a failure is recorded in the panel, it never breaks the page).
+ * The season panel reads the holiday cache only (decision 2): a stale cache is reported (`seasons.calendar_stale`) and
+ * refreshed by the `holidays` job, never during the render.
  */
 export async function loadDashboard(options: { showAll: boolean }): Promise<Loaded<Dashboard>> {
   return guarded(async () => ok(await dashboard(getDbHandle(), { showAll: options.showAll })));

@@ -34,16 +34,26 @@ interface SeasonPanelProps {
   jobDisabledReason?: string;
 }
 
-/** "Priority – upcoming seasons": each dated occasion in the look-ahead window with Part A (collections) and Part B (Odoo SKUs not in one). */
+/**
+ * "Priority – upcoming seasons": each dated occasion in the look-ahead window with Part A (collections) and Part B (Odoo
+ * SKUs not in one). The page only reads the holiday cache (decision 2); a stale cache shows "Lịch lễ cũ" with the job.
+ */
 export function SeasonPanel({ panel, jobDisabledReason }: SeasonPanelProps) {
   const sources = [...panel.web_sources, 'calendar rules'].join(', ');
+  const refresh = <JobLauncher type="holidays" label="Làm mới lịch lễ" icon="calendar" variant="secondary" disabledReason={jobDisabledReason} />;
   return (
     <Panel
       id="season-panel"
       title={<>Ưu tiên mùa sắp tới<EnglishTerm>Priority – upcoming seasons</EnglishTerm></>}
       hint={`${panel.lookahead} ngày tới`}
-      actions={<JobLauncher type="holidays" label="Làm mới lịch lễ" icon="calendar" variant="secondary" disabledReason={jobDisabledReason} />}
+      actions={panel.calendar_stale ? undefined : refresh}
     >
+      {panel.calendar_stale ? (
+        <Banner variant="warning" title="Lịch lễ cũ" action={refresh}>
+          {panel.fetched_at ? `Lấy lần cuối ngày ${formatDay(panel.fetched_at)}; ngày của các dịp có thể đã đổi hoặc thiếu năm tới.` : 'Chưa lấy lịch lễ lần nào.'}{' '}
+          Làm mới lịch lễ để cập nhật ngày các dịp.
+        </Banner>
+      ) : null}
       <p className="text-xs text-foreground-muted">
         Nguồn: <span lang="en">{sources}</span>
         {panel.fetched_at ? `, lấy ngày ${formatDay(panel.fetched_at)}` : ''}

@@ -68,13 +68,17 @@ export const calendarYears = (today: IsoDate): number[] => [yearOf(today) - 1, y
 /** Whole days between two local naive timestamps (Python `(a - b).days`, floored). */
 const daysSince = (from: string, to: string): number => Math.floor((Date.parse(`${to}Z`) - Date.parse(`${from}Z`)) / 86_400_000);
 
-/** `ensure_calendar`: fetch when never fetched, older than calendar_max_age_days, or missing a needed year. */
-export async function ensureCalendar(h: DbHandle, today: IsoDate, cfg: SeasonsConfig, providers?: HolidayProvider[]): Promise<void> {
+/** `ensure_calendar`'s test: never fetched, fetched calendar_max_age_days (default 7) or more days ago, or a needed year missing. */
+export function calendarStale(h: DbHandle, today: IsoDate, cfg: Pick<SeasonsConfig, 'calendar_max_age_days'>): boolean {
   const fetched = getMeta(h.db, 'holidays_fetched_at');
-  const years = calendarYears(today);
+  if (!fetched || daysSince(fetched, nowIso()) >= (cfg.calendar_max_age_days ?? 7)) return true;
   const have = new Set(h.db.selectDistinct({ year: holidaysTable.year }).from(holidaysTable).all().map((r) => r.year));
-  const stale = !fetched || daysSince(fetched, nowIso()) >= (cfg.calendar_max_age_days ?? 7) || !years.every((y) => have.has(y));
-  if (stale) await refreshCalendar(h, years, providers, cfg);
+  return !calendarYears(today).every((y) => have.has(y));
+}
+
+/** `ensure_calendar`: fetch when stale (see calendarStale). */
+export async function ensureCalendar(h: DbHandle, today: IsoDate, cfg: SeasonsConfig, providers?: HolidayProvider[]): Promise<void> {
+  if (calendarStale(h, today, cfg)) await refreshCalendar(h, calendarYears(today), providers, cfg);
 }
 
 type HolidayRow = typeof holidaysTable.$inferSelect;
