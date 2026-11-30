@@ -1,2 +1,5 @@
 # Migration SQL is hashed by the migrator: keep LF on every OS (Git for Windows would otherwise check out CRLF).
 lib/db/migrations/** text eol=lf
+# Rule/config YAML must stay byte-identical to the Python tool (sha256-checked): keep LF on every OS.
+rules/** text eol=lf
+config/** text eol=lf
