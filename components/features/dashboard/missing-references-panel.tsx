@@ -1,0 +1,49 @@
+import { EnglishTerm, Panel } from '@/components/features/shared/panel';
+import { AREAS } from '@/lib/domain/check-items';
+import type { MissingReference } from '@/lib/views/types';
+
+/** Every NO_REFERENCE case grouped by what is missing, so Vi can send the reference prices in one message. */
+export function MissingReferencesPanel({ groups }: { groups: readonly MissingReference[] }) {
+  return (
+    <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references">
+      {groups.length ? (
+        <div role="region" aria-label="Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+          <table className="w-full min-w-[40rem] border-collapse text-sm">
+            <caption className="sr-only">Các nhóm thiếu giá hoặc quy tắc tham chiếu</caption>
+            <thead>
+              <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
+                <th scope="col" className="px-2 py-2">Nhóm check</th>
+                <th scope="col" className="px-2 py-2">Đang thiếu</th>
+                <th scope="col" className="px-2 py-2 text-right">SKU</th>
+                <th scope="col" className="px-2 py-2">Giá trên site</th>
+                <th scope="col" className="px-2 py-2">Ví dụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((g) => (
+                <tr key={`${g.area}|${g.what}`} className="border-b border-border align-top">
+                  <td className="px-2 py-2">{(AREAS as Record<string, string>)[g.area] ?? g.area}</td>
+                  <td lang="en" className="px-2 py-2">{g.what}</td>
+                  <td className="num px-2 py-2 text-right">{g.count}</td>
+                  <td className="num px-2 py-2">{g.prices}</td>
+                  <td className="px-2 py-2 text-xs">
+                    {g.examples.map((e, i) => (
+                      <span key={e.handle}>
+                        {i > 0 ? ', ' : ''}
+                        <a href={`https://www.lovepop.com/products/${encodeURIComponent(e.handle)}`} target="_blank" rel="noopener noreferrer" title={e.title ?? undefined} className="num">
+                          {e.sku || e.handle}
+                        </a>
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-sm text-foreground-body">Không có trường hợp nào trong các collection đã quét.</p>
+      )}
+    </Panel>
+  );
+}
