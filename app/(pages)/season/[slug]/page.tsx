@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Download, RefreshCw } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Link from 'next/link';
 import { filtersToQuery, parseListingFilters, type SearchParamsInput } from '@/components/features/listing/listing-filters';
 import { ProductListing } from '@/components/features/listing/product-listing';
@@ -43,7 +43,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
         description={`${view.season.collections.length} collection theo mùa (${view.season.pdps} PDP) · ${view.season.part_b} sản phẩm Odoo “${view.title}” chưa nằm trong collection nào${view.last_checked_at ? ` · check lần cuối ${formatTimestamp(view.last_checked_at)}` : ''}`}
         actions={
           <>
-            <JobLauncher type="season" payload={{ occasion: view.season.occasion }} label="Làm mới danh sách và check" icon={RefreshCw} disabledReason={jobDisabledReason(rules)} />
+            <JobLauncher type="season" payload={{ occasion: view.season.occasion }} label="Làm mới danh sách và check" icon="refresh" disabledReason={jobDisabledReason(rules)} />
             <a href={exportHref} download className={cn(buttonVariants({ variant: 'secondary' }))}>
               <Download aria-hidden="true" />
               Xuất Excel

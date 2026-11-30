@@ -1,4 +1,3 @@
-import { CalendarSync } from 'lucide-react';
 import Link from 'next/link';
 import { Banner } from '@/components/shell/banner';
 import { formatDay, percent } from '@/components/features/shared/format';
@@ -43,7 +42,7 @@ export function SeasonPanel({ panel, jobDisabledReason }: SeasonPanelProps) {
       id="season-panel"
       title={<>Ưu tiên mùa sắp tới<EnglishTerm>Priority – upcoming seasons</EnglishTerm></>}
       hint={`${panel.lookahead} ngày tới`}
-      actions={<JobLauncher type="holidays" label="Làm mới lịch lễ" icon={CalendarSync} variant="secondary" disabledReason={jobDisabledReason} />}
+      actions={<JobLauncher type="holidays" label="Làm mới lịch lễ" icon="calendar" variant="secondary" disabledReason={jobDisabledReason} />}
     >
       <p className="text-xs text-foreground-muted">
         Nguồn: <span lang="en">{sources}</span>

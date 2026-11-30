@@ -1,4 +1,3 @@
-import { Database, CalendarSync, ShieldCheck } from 'lucide-react';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
@@ -42,9 +41,9 @@ export default async function SourcesPage() {
       </Panel>
       <Panel title="Chạy job" id="job-actions">
         <div className="flex flex-wrap items-start gap-3">
-          <JobLauncher type="catalog" label="Làm mới catalog" icon={Database} disabledReason={reason} />
-          <JobLauncher type="holidays" label="Làm mới lịch lễ" icon={CalendarSync} variant="secondary" disabledReason={reason} />
-          <JobLauncher type="check-access" label="Kiểm tra truy cập lovepop.com" icon={ShieldCheck} variant="secondary" />
+          <JobLauncher type="catalog" label="Làm mới catalog" icon="catalog" variant="secondary" disabledReason={reason} />
+          <JobLauncher type="holidays" label="Làm mới lịch lễ" icon="calendar" variant="secondary" disabledReason={reason} />
+          <JobLauncher type="check-access" label="Kiểm tra truy cập lovepop.com" icon="access" variant="secondary" />
         </div>
         <ScanJobForm disabledReason={reason} />
       </Panel>

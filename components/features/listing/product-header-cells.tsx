@@ -53,9 +53,9 @@ export function ThumbsCell({ product }: { product: ProductView }) {
           type="button"
           onClick={() => listing.openImage(product, i)}
           aria-label={`Xem ảnh ${i + 1} của ${product.title}`}
-          className="relative size-10 shrink-0 overflow-hidden rounded-control border border-border hover:border-border-strong"
+          className="relative size-9 shrink-0 overflow-hidden rounded-control border border-border hover:border-border-strong"
         >
-          <Image src={src} alt="" width={40} height={40} sizes="40px" className="size-10 object-cover" />
+          <Image src={src} alt="" fill sizes="36px" className="object-cover" />
         </button>
       ))}
     </div>
@@ -91,7 +91,7 @@ export function ProductMetaCell({ product }: { product: ProductView }) {
         <summary className="inline-flex min-h-6 items-center font-semibold text-link">
           Mô tả{product.cover || product.inside ? ` · Cover: ${product.cover || '–'} · Inside: ${product.inside || '–'}` : ''}
         </summary>
-        <p lang="en" className="mt-1 whitespace-pre-line text-foreground-body">
+        <p lang="en" role="region" aria-label={`Mô tả của ${product.title}`} tabIndex={0} className="mt-1 max-h-40 overflow-auto whitespace-pre-line text-foreground-body">
           {product.description_text || '(no description)'}
         </p>
       </details>
@@ -166,7 +166,7 @@ export function ProductDoneCell({ product }: { product: ProductView }) {
     );
   }
   return (
-    <Button size="sm" loading={pending} onClick={() => void done()}>
+    <Button size="sm" variant="secondary" loading={pending} onClick={() => void done()}>
       {pending ? null : <CheckCircle2 aria-hidden="true" />}
       Done
     </Button>
@@ -182,7 +182,7 @@ export function ProductDoneNoteCell({ product }: { product: ProductView }) {
   return (
     <Input
       aria-label={`Ghi chú khi Done cho ${product.title}`}
-      placeholder="Ghi chú Done (tùy chọn)"
+      placeholder="Ghi chú Done"
       value={listing.doneDraft(product.handle)}
       onChange={(e) => listing.setDoneDraft(product.handle, e.target.value)}
     />

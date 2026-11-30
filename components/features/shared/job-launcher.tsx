@@ -1,6 +1,6 @@
 'use client';
 
-import type { LucideIcon } from 'lucide-react';
+import { CalendarSync, Database, RefreshCw, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { JobProgress } from '@/components/jobs/job-progress';
@@ -8,11 +8,18 @@ import { Button, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { createJob, type JobType } from './api-client';
 
+/**
+ * Icons are chosen by name: a Server Component page cannot pass a component (a function) to this Client Component,
+ * only plain values cross the server/client boundary.
+ */
+const ICONS = { refresh: RefreshCw, offline: WifiOff, catalog: Database, calendar: CalendarSync, access: ShieldCheck } satisfies Record<string, LucideIcon>;
+export type JobIconName = keyof typeof ICONS;
+
 interface JobLauncherProps {
   type: JobType;
   payload?: Record<string, unknown>;
   label: string;
-  icon?: LucideIcon;
+  icon?: JobIconName;
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
   /** Set when the page should not offer the job (e.g. a rules file is invalid). */
@@ -24,7 +31,8 @@ interface JobLauncherProps {
  * A duplicate (409) attaches to the job already running instead of failing. The button stays disabled while a job it
  * started is unfinished, so a double click cannot queue the same work twice.
  */
-export function JobLauncher({ type, payload, label, icon: Icon, variant, size, disabledReason }: JobLauncherProps) {
+export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason }: JobLauncherProps) {
+  const Icon = icon ? ICONS[icon] : undefined;
   const router = useRouter();
   const { toast } = useToast();
   const [requesting, setRequesting] = useState(false);

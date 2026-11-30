@@ -52,4 +52,5 @@ export const LISTING_COLUMNS: readonly DataTableColumn<ListingRow>[] = col.colum
   }),
 ]) as unknown as readonly DataTableColumn<ListingRow>[];
 
-export const LISTING_COLUMN_WIDTHS = { item: 230, site: 190, rule: 270, result: 300, review: 190, note: 230 } as const;
+/** Sum with the 44 px checkbox column = 1104 px: fits the 1130 px of the page content at 1440 px wide, scrolls sideways below that. */
+export const LISTING_COLUMN_WIDTHS = { item: 180, site: 150, rule: 190, result: 210, review: 180, note: 150 } as const;

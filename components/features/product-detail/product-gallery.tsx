@@ -20,7 +20,7 @@ export function ProductGallery({ title, images, thumbs }: { title: string; image
               aria-label={`Xem ảnh ${i + 1} trên ${images.length}`}
               className="relative block size-24 overflow-hidden rounded-control border border-border hover:border-border-strong"
             >
-              <Image src={thumbs[i] ?? src} alt="" width={96} height={96} sizes="96px" className="size-24 object-cover" />
+              <Image src={thumbs[i] ?? src} alt="" fill sizes="96px" className="object-cover" />
             </button>
           </li>
         ))}

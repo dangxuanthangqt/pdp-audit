@@ -8,7 +8,7 @@ import { SEVERITY, type CheckStatus } from '@/lib/checks/model';
 import { ITEM_AREA, ITEM_LABEL, type CheckItem } from '@/lib/domain/check-items';
 import { CollectionView, Dashboard, ProductDetail, ProductRow, ProductView, SeasonView, type Dashboard as DashboardDto } from '@/lib/views/types';
 
-const GOLDEN = path.resolve(import.meta.dirname, '../../fixtures/golden');
+const GOLDEN = path.resolve(process.cwd(), 'tests/fixtures/golden');
 const lines = (file: string): Record<string, unknown>[] =>
   readFileSync(path.join(GOLDEN, file), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
 

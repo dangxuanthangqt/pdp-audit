@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCheck, Download, RefreshCw, WifiOff } from 'lucide-react';
+import { CheckCheck, Download } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { doneAllPass } from '@/components/features/shared/api-client';
@@ -27,8 +27,8 @@ export function CollectionActions({ handle, scanned, allPassCount, exportHref, j
 
   return (
     <div className="flex flex-wrap items-start gap-2">
-      <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? 'Quét lại collection' : 'Quét collection'} icon={RefreshCw} disabledReason={jobDisabledReason} />
-      <JobLauncher type="scan" payload={{ handle, offline: true }} label="Quét offline (dùng cache)" icon={WifiOff} variant="secondary" disabledReason={jobDisabledReason} />
+      <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? 'Quét lại collection' : 'Quét collection'} icon="refresh" disabledReason={jobDisabledReason} />
+      <JobLauncher type="scan" payload={{ handle, offline: true }} label="Quét offline (dùng cache)" icon="offline" variant="secondary" disabledReason={jobDisabledReason} />
       <a href={exportHref} download className={cn(buttonVariants({ variant: 'secondary' }))}>
         <Download aria-hidden="true" />
         Xuất Excel

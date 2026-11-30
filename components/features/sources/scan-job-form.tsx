@@ -51,7 +51,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
           <input id="scan-offline" type="checkbox" checked={offline} onChange={(e) => setOffline(e.target.checked)} className="size-[18px] accent-primary" />
           <label htmlFor="scan-offline" className="text-sm font-semibold text-foreground">Offline (dùng cache)</label>
         </div>
-        <Button type="submit" loading={pending} disabled={jobId !== null || disabledReason !== undefined} title={disabledReason}>
+        <Button type="submit" variant="secondary" loading={pending} disabled={jobId !== null || disabledReason !== undefined} title={disabledReason}>
           {pending ? null : <ScanSearch aria-hidden="true" />}
           Quét
         </Button>
