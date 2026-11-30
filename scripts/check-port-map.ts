@@ -5,6 +5,9 @@
 //
 //   npx tsx scripts/check-port-map.ts           verify (exit 1 on any missing, extra, duplicate or stale entry)
 //   npx tsx scripts/check-port-map.ts --write   regenerate tests/port-map.json, then verify
+//
+// Keys starting with "_" in port-map.json are notes (`_rule`, `_deviations`), not node ids: they are ignored by the
+// comparison and kept by --write.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,8 +59,10 @@ async function main(): Promise<number> {
   const duplicated = [...seen].filter(([, files]) => files.length > 1).map(([id, files]) => `${id} (${files.join(', ')})`);
   const map = Object.fromEntries(ids.filter((id) => seen.has(id)).map((id) => [id, seen.get(id)![0]!]));
 
-  if (write) fs.writeFileSync(MAP_FILE, `${JSON.stringify(map, null, 2)}\n`, 'utf8');
-  const committed = fs.existsSync(MAP_FILE) ? (JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) as Record<string, string>) : {};
+  const file = fs.existsSync(MAP_FILE) ? (JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) as Record<string, unknown>) : {};
+  const notes = Object.fromEntries(Object.entries(file).filter(([k]) => k.startsWith('_')));
+  if (write) fs.writeFileSync(MAP_FILE, `${JSON.stringify({ ...notes, ...map }, null, 2)}\n`, 'utf8');
+  const committed = (write ? { ...map } : Object.fromEntries(Object.entries(file).filter(([k]) => !k.startsWith('_')))) as Record<string, string>;
   const stale = [...new Set([...Object.keys(committed), ...Object.keys(map)])].filter((id) => committed[id] !== map[id]);
 
   console.log(`port-map: ${ids.length - missing.length}/${ids.length} pytest node ids have a Vitest test, ` +

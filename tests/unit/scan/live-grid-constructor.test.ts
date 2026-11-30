@@ -65,7 +65,7 @@ it(`[py:${T}test_scan_uses_live_grid_order_and_marks_differences]`, async () => 
 it(`[py:${T}test_season_list_refresh_reads_only_the_live_grid]`, async () => {
   // 2026-11-20: lovepop.com rate-limits the bulk products.json pages, so the season refresh skips the Shopify list.
   const conn = await conn_();
-  const [sf] = await makeSf([product('a', 'VB2')], { grid: ['extra', 'a'], js: { extra: JS_EXTRA } });
+  const [sf, seen] = await makeSf([product('a', 'VB2')], { grid: ['extra', 'a'], js: { extra: JS_EXTRA } });
   sf.collectionProducts = () => { throw new Error('AssertionError: Shopify list must not be read'); };
   const { normalizeProductJs } = await portedModule('lib/fetch/product-normalize.ts');
   (await portedModule('lib/scan/product-store.ts')).upsertProductJson(conn, normalizeProductJs({ ...JS_EXTRA, handle: 'a' }), nowIso());
@@ -73,38 +73,43 @@ it(`[py:${T}test_season_list_refresh_reads_only_the_live_grid]`, async () => {
   expect(recs.map((r) => r.handle)).toEqual(['extra', 'a']);
   expect(s.gridOnly).toEqual([]);
   expect((await rows(conn, 'holiday-card-packs')).map((r) => r.membership)).toEqual(['grid', 'grid']);
+  expect(seen.badPaths).toEqual([]); // Python asserts the path inside the Constructor.io handler on every call
 });
 
 it(`[py:${T}test_season_list_refresh_without_grid_falls_back_to_shopify]`, async () => {
   const conn = await conn_();
-  const [sf] = await makeSf([product('a', 'VB2')], { page: PAGE_NO_GRID });
+  const [sf, seen] = await makeSf([product('a', 'VB2')], { page: PAGE_NO_GRID });
   const [s, recs] = await (await portedModule('lib/scan/members.ts')).refreshMembers(conn, sf, 'c', { fresh: false, shopify: false });
   expect(recs.map((r) => r.handle)).toEqual(['a']);
   expect(s.shopifyCount).toBe(1);
+  expect(seen.badPaths).toEqual([]); // Python asserts the path inside the Constructor.io handler on every call
 });
 
 it(`[py:${T}test_page_without_constructor_grid_uses_shopify_list]`, async () => {
   const conn = await conn_();
-  const [sf] = await makeSf([product('a', 'VB2')], { page: PAGE_NO_GRID });
+  const [sf, seen] = await makeSf([product('a', 'VB2')], { page: PAGE_NO_GRID });
   const s = await (await scan()).scanCollection(conn, sf, 'c');
   expect(s.constructorId).toBeNull();
   expect(s.gridError).toBeNull();
   expect((await rows(conn, 'c')).map((r) => r.membership)).toEqual(['shopify']);
+  expect(seen.badPaths).toEqual([]); // Python asserts the path inside the Constructor.io handler on every call
 });
 
 it(`[py:${T}test_constructor_failure_falls_back_with_reason]`, async () => {
   const conn = await conn_();
-  const [sf] = await makeSf([product('a', 'VB2')], { grid: [], gridStatus: 500 });
+  const [sf, seen] = await makeSf([product('a', 'VB2')], { grid: [], gridStatus: 500 });
   const s = await (await scan()).scanCollection(conn, sf, 'c');
   expect(s.gridError).toBeTruthy();
   expect(s.gridError).toContain('Constructor');
   expect((await rows(conn, 'c')).map((r) => r.handle)).toEqual(['a']);
+  expect(seen.badPaths).toEqual([]); // Python asserts the path inside the Constructor.io handler on every call
 });
 
 it(`[py:${T}test_grid_product_that_cannot_be_read_is_reported]`, async () => {
   const conn = await conn_();
-  const [sf] = await makeSf([product('a', 'VB2')], { grid: ['gone', 'a'], js: {} });
+  const [sf, seen] = await makeSf([product('a', 'VB2')], { grid: ['gone', 'a'], js: {} });
   const s = await (await scan()).scanCollection(conn, sf, 'c');
   expect(s.htmlErrors.some((e) => e.startsWith('gone:'))).toBe(true);
   expect((await rows(conn, 'c')).map((r) => r.handle)).toEqual(['a']);
+  expect(seen.badPaths).toEqual([]); // Python asserts the path inside the Constructor.io handler on every call
 });

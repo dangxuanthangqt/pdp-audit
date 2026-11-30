@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --config vitest.required.ts",
     "test:ported": "vitest run --config vitest.config.ts",
+    "check:port-map": "tsx scripts/check-port-map.ts",
     "test:parity": "vitest run --config vitest.config.ts tests/parity",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",

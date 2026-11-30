@@ -68,5 +68,6 @@ jobs:
 
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run check:port-map # every pytest node id has exactly one ported Vitest test (the ported tests are red by design)
       - run: npm test # includes the real-process worker smoke test (claim noop, SIGINT)
       - run: npm run build

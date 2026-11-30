@@ -1,4 +1,22 @@
 {
+  "_rule": "A ported assertion changes only with a side-by-side Python proof recorded in _deviations (node id -> {python, ts, why}). Never weaken an assertion to turn a test green; fix the TS module instead. Keys starting with '_' are notes, every other key is a pytest node id -> the Vitest file that ports it (checked by scripts/check-port-map.ts).",
+  "_deviations": {
+    "tests/test_live_grid.py::test_scan_uses_live_grid_order_and_marks_differences": {
+      "python": "tests/test_live_grid.py:47 asserts req.url.path == '/browse/collection_id/holiday-savings' inside the Constructor.io handler, on every call made by every test that uses make_sf",
+      "ts": "makeSf records offending paths in seen.badPaths (an exception thrown inside a fake transport would be swallowed as a network error by the fallback); every makeSf test asserts expect(seen.badPaths).toEqual([])",
+      "why": "same check, moved from the handler to the end of each test"
+    },
+    "tests/test_data.py::test_scan_collection_joins_and_detects_flash_sale": {
+      "python": "tests/test_data.py: rows[1]['flash_sale'] == 1 (sqlite3 returns the stored integer)",
+      "ts": "data-odoo-and-scan.test.ts: r[1].flash_sale toBe(true); the raw column is still asserted as 1 / 0 by raw SELECTs in test_catalog_refresh_keeps_pdp_fields_and_reviews",
+      "why": "collectionRows returns the TS product contract, which types flash_sale as boolean (lib/domain/product.ts, drizzle integer mode 'boolean'); the stored value is unchanged"
+    },
+    "tests/test_naming.py::test_spelling": {
+      "python": "tests/test_naming.py:158 @pytest.mark.skipif(SPELL is None, reason='pyspellchecker not installed')",
+      "ts": "no skip: the spell checker is a dependency of the TS port, so the test always runs",
+      "why": "a skip would hide a missing dictionary instead of failing it"
+    }
+  },
   "tests/test_bubbles.py::test_parse_bubbles_reads_only_the_carousel_section": "tests/unit/scan/bubbles-sub-collections.test.ts",
   "tests/test_bubbles.py::test_manual_list_then_page_replaces_it": "tests/unit/scan/bubbles-sub-collections.test.ts",
   "tests/test_bubbles.py::test_page_without_bubbles_keeps_manual_list": "tests/unit/scan/bubbles-sub-collections.test.ts",
