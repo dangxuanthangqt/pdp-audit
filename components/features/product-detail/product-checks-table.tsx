@@ -52,7 +52,7 @@ export function ProductChecksTable({ product }: { product: ProductDetail }) {
                   {row.label}
                 </th>
                 <td className="px-2 py-2"><CheckSiteCell row={row} /></td>
-                <td className="px-2 py-2"><CheckRuleCell row={row} /></td>
+                <td className="px-2 py-2"><CheckRuleCell handle={product.handle} row={row} /></td>
                 <td className="px-2 py-2"><CheckResultCell product={product} row={row} /></td>
                 <td className="px-2 py-2"><CheckReviewCell product={product} row={row} /></td>
                 <td className="min-w-48 px-2 py-2"><CheckNoteCell product={product} row={row} /></td>

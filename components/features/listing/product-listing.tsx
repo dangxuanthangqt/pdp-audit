@@ -4,14 +4,15 @@ import type { CollectionView, Filters, SeasonView } from '@/lib/views/types';
 import { filtersToQuery } from './listing-filters';
 import { ListingFilterBar } from './listing-filter-bar';
 import { ListingPager } from './listing-pager';
-import { ListingTable } from './listing-table';
+import { encodeListing } from '@/lib/ui/listing-wire';
+import { WireListingTable } from './wire-listing-table';
 
 interface ProductListingProps {
   view: CollectionView | SeasonView;
   filters: Filters;
 }
 
-/** Filters + counts + the product table + pager, shared by the collection and season pages. */
+/** Filters + counts + the product table + pager, shared by the collection and season pages. The products go to the browser in the compact listing payload. */
 export function ProductListing({ view, filters }: ProductListingProps) {
   const seasonPage = view.kind === 'season';
   return (
@@ -22,7 +23,7 @@ export function ProductListing({ view, filters }: ProductListingProps) {
       <p aria-live="polite" className="text-sm text-foreground-body">
         Đang hiện {view.shown_count} / {view.total} sản phẩm{view.pages > 1 ? ` · trang ${view.page} / ${view.pages}` : ''}
       </p>
-      <ListingTable products={view.products} showDone={filters.show_done} label={seasonPage ? `Sản phẩm của mùa ${view.title}` : `Sản phẩm của collection ${view.title}`} />
+      <WireListingTable listing={encodeListing(view.products)} showDone={filters.show_done} label={seasonPage ? `Sản phẩm của mùa ${view.title}` : `Sản phẩm của collection ${view.title}`} />
       <ListingPager basePath={view.base_url} query={filtersToQuery(filters, { page: 1 })} page={view.page} pages={view.pages} />
     </div>
   );

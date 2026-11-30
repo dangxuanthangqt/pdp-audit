@@ -14,7 +14,7 @@ const onlyCheck = (render: (r: Extract<ListingRow, { kind: 'check' }>) => React.
 export const LISTING_COLUMNS: readonly DataTableColumn<ListingRow>[] = col.columns([
   col.display({ id: 'item', header: 'Check', enableSorting: false, cell: onlyCheck((r) => <CheckItemCell row={r.row} />) }),
   col.display({ id: 'site', header: 'Trên site', enableSorting: false, cell: onlyCheck((r) => <CheckSiteCell row={r.row} />) }),
-  col.display({ id: 'rule', header: 'Quy tắc', enableSorting: false, cell: onlyCheck((r) => <CheckRuleCell row={r.row} />) }),
+  col.display({ id: 'rule', header: 'Quy tắc', enableSorting: false, cell: onlyCheck((r) => <CheckRuleCell handle={r.product.handle} row={r.row} />) }),
   col.display({ id: 'result', header: 'Kết quả tự động', enableSorting: false, cell: onlyCheck((r) => <CheckResultCell product={r.product} row={r.row} />) }),
   col.display({ id: 'review', header: 'Review', enableSorting: false, cell: onlyCheck((r) => <CheckReviewCell product={r.product} row={r.row} />) }),
   col.display({ id: 'note', header: 'Ghi chú', enableSorting: false, cell: onlyCheck((r) => <CheckNoteCell product={r.product} row={r.row} />) }),

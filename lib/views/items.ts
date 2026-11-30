@@ -36,5 +36,5 @@ export function worst(statuses: Iterable<string>): CheckStatus {
 
 export const pdpUrl = (handle: string): string => `${baseUrl()}/products/${handle}`;
 export const collectionUrl = (handle: string): string => `${baseUrl()}/collections/${handle}`;
-/** Shopify CDN thumbnail of an image URL. */
-export const thumb = (url: string, width = 240): string => `${url}${url.includes('?') ? '&' : '?'}width=${width}`;
+/** Shopify CDN thumbnail of an image URL (shared with the browser). */
+export { thumb } from '@/lib/domain/shopify-thumb';

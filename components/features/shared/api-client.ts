@@ -49,6 +49,19 @@ export async function apiSend(url: string, body: unknown, method: 'POST' | 'PUT'
   return parsed;
 }
 
+/** GET a JSON read route and return the parsed body. Network failure and non-2xx both reject with an ApiError. */
+export async function apiGet(url: string): Promise<unknown> {
+  let res: Response;
+  try {
+    res = await fetch(url, { cache: 'no-store' });
+  } catch {
+    throw new ApiError('Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.', 0, null);
+  }
+  const parsed = await readBody(res);
+  if (!res.ok) throw new ApiError(messageOf(res.status, parsed), res.status, parsed);
+  return parsed;
+}
+
 export const API = {
   reviews: '/api/reviews',
   reviewsBulk: '/api/reviews/bulk',

@@ -55,7 +55,8 @@ export function ThumbsCell({ product }: { product: ProductView }) {
           aria-label={`Xem ảnh ${i + 1} của ${product.title}`}
           className="relative size-9 shrink-0 overflow-hidden rounded-control border border-border hover:border-border-strong"
         >
-          <Image src={src} alt="" fill sizes="36px" className="object-cover" />
+          {/* unoptimized: `thumbs` already asks the Shopify CDN for a 240 px rendition; a srcset of every device width would add ~3 KB of HTML per thumbnail */}
+          <Image src={src} alt="" fill unoptimized className="object-cover" />
         </button>
       ))}
     </div>

@@ -8,6 +8,7 @@ import { StatusBadge } from '@/components/status/status-badge';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import type { ProductRow, ProductView } from '@/lib/views/types';
 import { CheckDetails } from './check-details';
+import { DeferredCheckDetails } from './deferred-check-details';
 import { effectiveRow, useListing } from './listing-context';
 
 const asReview = (value: string): ReviewStatus | null => ((REVIEW_STATUSES as readonly string[]).includes(value) ? (value as ReviewStatus) : null);
@@ -26,11 +27,12 @@ export function CheckSiteCell({ row }: { row: ProductRow }) {
   return <span className="wrap-anywhere">{row.site_value || '–'}</span>;
 }
 
-export function CheckRuleCell({ row }: { row: ProductRow }) {
+/** The rule text and its "Chi tiết"; a row whose detail the page left out (`detail_deferred`) loads it when opened. */
+export function CheckRuleCell({ handle, row }: { handle: string; row: ProductRow }) {
   return (
     <div lang="en" className="flex flex-col gap-1 text-xs text-foreground-body">
       <span className="wrap-anywhere">{row.rule_text || '–'}</span>
-      <CheckDetails row={row} />
+      {row.detail_deferred ? <DeferredCheckDetails handle={handle} item={row.item} /> : <CheckDetails row={row} />}
     </div>
   );
 }
