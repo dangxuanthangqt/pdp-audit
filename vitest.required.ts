@@ -11,6 +11,11 @@ export const requiredSuites = [
   'tests/unit/rules/**/*.test.ts', // phase 02
   'tests/unit/domain/**/*.test.ts', // phase 02 (model, check items, read-model contract)
   'tests/unit/ui/**/*.test.ts', // phase 07
+  // phase 03: tests/unit/fetch/storefront-polite-client.test.ts joins once lib/scan/members.ts exists (its 13th test, phase 05)
+  'tests/unit/fetch/parse-description-and-pdp.test.ts', // phase 03 (ported)
+  'tests/unit/sources/odoo-export-and-license.test.ts', // phase 03 (ported)
+  'tests/unit/fetch-extra/**/*.test.ts', // phase 03 (client policy, cache, storefront, HTML samples vs Python)
+  'tests/unit/sources-extra/**/*.test.ts', // phase 03 (Odoo loader, validation, real export vs Python)
 ];
 
 export default defineConfig({
