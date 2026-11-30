@@ -10,6 +10,20 @@ export class FetchError extends Error {
 export class NotFound extends FetchError {}
 
 /**
+ * The storefront answered with a product (or list) in a shape we do not read. One bad item: the caller skips it and
+ * records it (a FetchError, so the Python `except (FetchError, NotFound)` sites keep working), it never crashes a job.
+ */
+export class UnexpectedShape extends FetchError {}
+
+/** A caller passed a path that does not start with '/' or holds control characters. A bug, not a network event. */
+export class InvalidRequestPath extends Error {
+  constructor() {
+    super("Invalid request path: it must start with '/' and hold no control characters.");
+    this.name = 'InvalidRequestPath';
+  }
+}
+
+/**
  * The site kept answering HTTP 429 (too many requests). Callers stop the whole job instead of skipping one item: every
  * following request would hit the same limit and the job would crawl for hours.
  */

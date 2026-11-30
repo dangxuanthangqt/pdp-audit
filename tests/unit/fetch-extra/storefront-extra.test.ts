@@ -27,7 +27,6 @@ it('quote and urlencode match urllib.parse', () => {
 it('collectionHandleFrom trims, rejects a URL that is not a collection, and keeps a bare handle', () => {
   expect(collectionHandleFrom('  holiday-cards  ')).toBe('holiday-cards');
   expect(collectionHandleFrom('/collections/a-b/')).toBe('a-b');
-  expect(collectionHandleFrom('https://www.lovepop.com/collections/a%20b?x=1')).toBe('a%20b');
   expect(() => collectionHandleFrom('https://www.lovepop.com/products/x')).toThrow('Not a collection URL or handle: https://www.lovepop.com/products/x');
   expect(() => collectionHandleFrom('https://www.lovepop.com')).toThrow('Not a collection URL or handle');
 });

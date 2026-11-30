@@ -8,11 +8,12 @@
 import { defaultFetch } from '@/lib/domain/injectables';
 import type { ClockFn, FetchLike, NotifyFn, SleepFn } from '@/lib/domain/injectables';
 import { pyFormatFixed } from '@/lib/py-compat/py-number-format';
-import { baseUrl, httpCacheDir, MAX_REQUESTS_PER_SECOND, rateLimitLogPath, secretHeaderFromEnv, USER_AGENT } from './fetch-config';
+import { baseUrl, httpCacheDir, MAX_REQUESTS_PER_SECOND, rateLimitLogPath, resolveSecretHeader, USER_AGENT } from './fetch-config';
 import type { SecretHeader } from './fetch-config';
 import { readCache, writeCache } from './http-cache';
-import { FetchError, NotFound, RATE_LIMIT_MESSAGE, RateLimited } from './http-errors';
+import { FetchError, InvalidRequestPath, NotFound, RATE_LIMIT_MESSAGE, RateLimited } from './http-errors';
 import { logBlock } from './rate-limit-log';
+import { isValidPath, redirectTarget, sameOrigin, TransportFailure } from './request-guards';
 import { isTransportError, pyMax, pyMin, retryAfterSeconds } from './retry-math';
 
 export { FetchError, NotFound, RATE_LIMIT_MESSAGE, RateLimited };
@@ -55,8 +56,6 @@ interface HttpResult {
 const realSleep: SleepFn = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 const realClock: ClockFn = () => performance.now() / 1000;
 
-const sameOrigin = (a: string, b: string): boolean => new URL(a).origin === new URL(b).origin;
-
 export class PoliteClient {
   /** Messages while waiting on a 429. */
   notify: NotifyFn | null = null;
@@ -78,6 +77,7 @@ export class PoliteClient {
 
   constructor(baseUrlArg: string = baseUrl(), opts: PoliteClientOptions = {}) {
     this.base = baseUrlArg.replace(/\/+$/, '');
+    new URL(this.base); // a malformed base fails here, once, instead of inside every request
     this.doFetch = opts.fetch ?? defaultFetch;
     this.sleep = opts.sleep ?? realSleep;
     this.clock = opts.clock ?? realClock;
@@ -87,7 +87,7 @@ export class PoliteClient {
     this.userAgent = opts.userAgent ?? USER_AGENT;
     this.logFile = opts.rateLimitLog === undefined ? rateLimitLogPath() : opts.rateLimitLog;
     this.timeoutMs = opts.timeoutMs ?? 60_000;
-    this.secret = opts.secretHeader !== undefined ? opts.secretHeader : sameOrigin(this.base, baseUrl()) ? secretHeaderFromEnv() : null;
+    this.secret = resolveSecretHeader(opts.secretHeader, this.base);
   }
 
   get requestCount(): number {
@@ -101,6 +101,7 @@ export class PoliteClient {
 
   /** GET base + path. Returns the cached text when younger than `maxAge` seconds. Requests run one at a time. */
   async getText(path: string, opts: { maxAge?: number | null } = {}): Promise<string> {
+    if (!isValidPath(path)) throw new InvalidRequestPath();
     const cached = readCache(this.cacheDir, path, opts.maxAge ?? null);
     if (cached !== null) return cached;
     const run = this.queue.then(() => this.fetchText(path));
@@ -129,8 +130,8 @@ export class PoliteClient {
       try {
         r = await this.send(url);
       } catch (e) {
-        if (!isTransportError(e)) throw e;
-        lastError = `${e.name}: ${e.message}`;
+        if (!(e instanceof TransportFailure)) throw e; // a bug or a config error: never retried, never rewritten
+        lastError = e.message;
         await this.sleep(pyMin(60, 2 ** (attempt + 1)));
         continue;
       }
@@ -166,20 +167,38 @@ export class PoliteClient {
     throw new FetchError(`Giving up on ${url} after ${this.maxRetries + 1} attempts (${lastError})`);
   }
 
-  /** One GET with redirects followed by hand: the secret header is dropped when a redirect leaves the storefront. */
+  /** The request for one hop; built before the transport is touched, so a failure here is never taken for a network error. */
+  private buildRequest(url: string): Request {
+    const headers = new Headers({ 'User-Agent': this.userAgent });
+    if (this.secret && sameOrigin(url, this.base)) headers.set(this.secret.name, this.secret.value);
+    return new Request(url, { headers, redirect: 'manual', signal: AbortSignal.timeout(this.timeoutMs) });
+  }
+
+  /**
+   * One GET with redirects followed by hand: the secret header is dropped when a redirect leaves the storefront.
+   * Only the transport call and the body read can fail with TransportFailure (the one error the retry loop retries).
+   */
   private async send(startUrl: string): Promise<HttpResult> {
     let url = startUrl;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const headers = new Headers({ 'User-Agent': this.userAgent });
-      if (this.secret && sameOrigin(url, this.base)) headers.set(this.secret.name, this.secret.value);
-      const res = await this.doFetch(new Request(url, { headers, redirect: 'manual', signal: AbortSignal.timeout(this.timeoutMs) }));
+      const request = this.buildRequest(url);
+      let res: Response;
+      try {
+        res = await this.doFetch(request);
+      } catch (e) {
+        throw isTransportError(e) ? new TransportFailure(e) : e;
+      }
       const location = res.headers.get('location');
       if (REDIRECT_STATUSES.has(res.status) && location) {
         await res.body?.cancel();
-        url = new URL(location, url).toString();
+        url = redirectTarget(url, location, startUrl);
         continue;
       }
-      return { status: res.status, headers: res.headers, text: await res.text() };
+      try {
+        return { status: res.status, headers: res.headers, text: await res.text() };
+      } catch (e) {
+        throw isTransportError(e) ? new TransportFailure(e) : e;
+      }
     }
     throw new FetchError(`Too many redirects for ${startUrl}`);
   }
