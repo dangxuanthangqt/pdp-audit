@@ -8,6 +8,7 @@ import type { OdooProduct } from '@/lib/domain/odoo-product';
 import { casefold } from '@/lib/py-compat/casefold';
 import { PyCounter } from '@/lib/py-compat/most-common';
 import { pySearch } from '@/lib/py-compat/regex-match';
+import { comparePyStr } from '@/lib/py-compat/sorting';
 import { pySplitWs, pyStrip } from '@/lib/py-compat/str-methods';
 import { PY_RE, pyReEscape, pyRegex } from '@/lib/py-compat/unicode-regex';
 import { isNotSetValue, licenseName } from '@/lib/sources/odoo-fields';
@@ -44,7 +45,11 @@ export function cleanBrand(v: unknown): string | null {
   return isNotSetValue(s) ? null : s;
 }
 
-/** License name → brand: the most common Odoo lp_licensed_brand_id among products of that license (first counted wins a tie). */
+/**
+ * License name → brand: the most common Odoo lp_licensed_brand_id among products of that license. A tie goes to the
+ * brand counted FIRST (Python `Counter.most_common`), so the result depends on the order of `odooProducts`: pass them
+ * in Odoo file order (a Map from `parseOdooRows`, or `ORDER BY rowid` when reading the Python database).
+ */
 export function licenseBrandMap(odooProducts: Iterable<OdooProduct>): Record<string, string> {
   const votes = new Map<string, PyCounter<string>>();
   for (const o of odooProducts) {
@@ -89,6 +94,9 @@ export function licenseCheck(rules: LicenseRules, title: string, odoo: OdooProdu
   }
   // drop a name found inside a longer one ("Friends" inside "Mickey and Friends")
   hits = hits.filter((h) => !hits.some((o) => o !== h && o[1] <= h[1] && h[2] <= o[2] && o[2] - o[1] > h[2] - h[1]));
+  // Python walks a set here, so its order is hash order (differs from run to run). Title order, then name, is the
+  // deterministic choice: the first name written in the title is the one a FAIL message quotes.
+  hits.sort((a, b) => a[1] - b[1] || comparePyStr(a[0], b[0]));
   const brandOf = (n: string): string | null => (Object.hasOwn(rules.brands, n) ? rules.brands[n]! : null);
   const others = hits.map(([n]) => [n, brandOf(n)] as const);
   if (!others.length) {

@@ -5,7 +5,7 @@ import { N_RECIPIENT, N_SPELLING } from '@/lib/domain/check-items';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import { casefold } from '@/lib/py-compat/casefold';
 import { pyFindall, pySearch, pySub } from '@/lib/py-compat/regex-match';
-import { sortedCasefold } from '@/lib/py-compat/sorting';
+import { pySorted } from '@/lib/py-compat/sorting';
 import { pyIsUpper, pyLen, pyStrip } from '@/lib/py-compat/str-methods';
 import { pyRegex } from '@/lib/py-compat/unicode-regex';
 import type { SpellChecker } from '../spelling/py-spellchecker';
@@ -37,7 +37,8 @@ export function spelling(spell: SpellChecker | null, words: SpellingWords, title
       }
     }
   }
-  const sorted = sortedCasefold(unknown);
+  // Python sorts a set by casefold only: words that differ in case alone ("Foo", "FOO") come in hash order. Raw text breaks the tie.
+  const sorted = pySorted(unknown, { key: (w) => [casefold(w), w] });
   if (sorted.length) {
     return checkResult(N_SPELLING, MANUAL, `Possible typo: ${sorted.map((w) => `'${w}'`).join(', ')}`,
       { site_value: title, rule_text: SPELL_RULE, detail: { words: sorted } });

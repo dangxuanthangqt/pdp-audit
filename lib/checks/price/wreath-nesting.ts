@@ -33,12 +33,15 @@ export function wreath(c: PriceCore, prod: CheckProduct, odoo: OdooProduct, cfg:
 /** The regex `_occasion` builds per occasion name (price.py:458): the whole name, case-insensitive. */
 export const occasionPattern = (o: string): string => `\\b${pyReEscape(o)}\\b`;
 
-/** `_occasion`: the Odoo occasion, else the longest known occasion name written in the title. */
+/**
+ * `_occasion`: the Odoo occasion, else the longest known occasion name written in the title. Python sorts a set by
+ * length, so equal lengths come in hash order; here they come in name order (deterministic).
+ */
 export function occasionOf(c: PriceCore, prod: CheckProduct, odoo: OdooProduct): string | null {
   const occ: unknown = odoo.occasion;
   if (!isNoOccasion(occ)) return normQuotesPrice(pyStr(occ));
   const title = normQuotesPrice(prod.title);
-  for (const o of pySorted(c.occasionNames, { key: pyLen, reverse: true })) {
+  for (const o of pySorted(pySorted(c.occasionNames), { key: pyLen, reverse: true })) {
     if (pySearch(pyRegex(occasionPattern(o), PY_RE.IGNORECASE), title)) return o;
   }
   return null;

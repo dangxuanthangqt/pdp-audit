@@ -43,7 +43,7 @@ export function pythonTypesOfJson(text: string): PythonTypes {
 class FloatMark {}
 
 export interface OdooRecords {
-  /** By SKU in table order (`SELECT sku, data FROM odoo_products`, like Python `_odoo_all`). */
+  /** By SKU in file order: `ORDER BY rowid` is the insertion order, i.e. the order of the rows in the Odoo export. */
   records: Map<string, OdooProduct>;
   /** Python int/float of the numeric fields, per SKU (what phase 06 stores as odoo_products.data_types). */
   types: Map<string, PythonTypes>;
@@ -52,7 +52,7 @@ export interface OdooRecords {
 export function readOdooRecords(db: PythonDb, opts: { withTypes?: boolean } = {}): OdooRecords {
   const records = new Map<string, OdooProduct>();
   const types = new Map<string, PythonTypes>();
-  for (const r of db.prepare('SELECT sku, data FROM odoo_products').iterate() as Iterable<{ sku: string; data: string }>) {
+  for (const r of db.prepare('SELECT sku, data FROM odoo_products ORDER BY rowid').iterate() as Iterable<{ sku: string; data: string }>) {
     records.set(r.sku, JSON.parse(r.data) as OdooProduct);
     if (opts.withTypes) types.set(r.sku, pythonTypesOfJson(r.data));
   }

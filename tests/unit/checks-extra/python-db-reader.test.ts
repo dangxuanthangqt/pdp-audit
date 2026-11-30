@@ -79,3 +79,16 @@ it('opens read-only and refuses a missing file', () => {
   }
   expect(() => openPythonDb(path.join(os.tmpdir(), 'no-such-dir-pdp', 'audit.db'))).toThrow();
 });
+
+it('reads the Odoo records in file (insertion) order, not in SKU or index order', () => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pydb-'));
+  const file = path.join(dir, 'audit.db');
+  const db = new Database(file);
+  db.exec(PY_SCHEMA);
+  const ins = db.prepare('INSERT INTO odoo_products(sku, data) VALUES(?, ?)');
+  for (const sku of ['ZZ9', 'AA1', 'MM5', 'BB2']) ins.run(sku, JSON.stringify({ sku }));
+  db.close();
+  const py = openPythonDb(file);
+  expect([...readOdooRecords(py).records.keys()]).toEqual(['ZZ9', 'AA1', 'MM5', 'BB2']);
+  py.close();
+});
