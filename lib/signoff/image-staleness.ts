@@ -28,16 +28,19 @@ export function contentFingerprint(prod: CheckProduct): string {
   return createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 16);
 }
 
+/** The stored result from the `image_checks` columns: parsed JSON (a non-object counts as `{}`), `checked_at` defaulted. */
+export function imageResultFromColumns(result: unknown, fingerprintColumn: string | null, checkedAt: string | null): StoredImageResult {
+  const res: StoredImageResult = result !== null && typeof result === 'object' && !Array.isArray(result) ? { ...(result as object) } : {};
+  if (!('checked_at' in res)) res.checked_at = checkedAt;
+  if (!res.fingerprint && fingerprintColumn) res.fingerprint = fingerprintColumn;
+  return res;
+}
+
 /** `stored_result(conn, handle)`: the parsed result, or null when the product was never image-checked. */
 export function storedImageResult(db: Pick<AppDb, 'select'>, handle: string): StoredImageResult | null {
   const r = db.select({ result: imageChecks.result, fingerprint: imageChecks.fingerprint, checkedAt: imageChecks.checkedAt })
     .from(imageChecks).where(eq(imageChecks.handle, handle)).get();
-  if (!r) return null;
-  const parsed = r.result;
-  const res: StoredImageResult = parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? { ...(parsed as object) } : {};
-  if (!('checked_at' in res)) res.checked_at = r.checkedAt;
-  if (!res.fingerprint && r.fingerprint) res.fingerprint = r.fingerprint;
-  return res;
+  return r ? imageResultFromColumns(r.result, r.fingerprint, r.checkedAt) : null;
 }
 
 /** `is_stale(res, prod)`: the content changed since the check (results without a fingerprint never go stale). */
