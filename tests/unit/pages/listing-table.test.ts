@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement as h } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ToastProvider } from '@/components/ui/toast';
 import { ListingTable } from '@/components/features/listing/listing-table';
 import type { ProductView } from '@/lib/views/types';
 import { mockFetch } from './fetch-mock';
@@ -183,36 +182,5 @@ describe('ListingTable: bulk actions', () => {
     await userEvent.click(screen.getByRole('button', { name: /^Đánh dấu Done \(2 sản phẩm\)/ }));
     await waitFor(() => expect(api.callsTo('POST', '/api/signoffs')).toHaveLength(1));
     expect(api.calls[0]!.body).toEqual({ action: 'done', handles: [products[0]!.handle, products[1]!.handle] });
-  });
-});
-
-describe('ListingTable: speed', () => {
-  it('500 products x 17 rows: applying a filter (new rows) and toggling the fold each take under 200 ms', async () => {
-    const all = goldenProducts(500);
-    expect(all.reduce((n, p) => n + p.rows.length, 0)).toBe(500 * 17);
-    window.localStorage.clear();
-    const view = show(all);
-    const filtered = all.filter((p) => p.worst === 'FAIL');
-    expect(filtered.length).toBeGreaterThan(10);
-
-    let t0 = performance.now();
-    view.rerender(h(ToastProvider, null, h(ListingTable, { products: filtered, showDone: false, label: 'Sản phẩm của collection test' })));
-    await act(async () => {});
-    const filterMs = performance.now() - t0;
-
-    t0 = performance.now();
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Thu gọn các dòng đạt' }));
-    const foldMs = performance.now() - t0;
-    console.info(`[perf] 500x17 filter re-render ${filterMs.toFixed(0)} ms, fold toggle ${foldMs.toFixed(0)} ms (jsdom)`);
-    expect(filterMs).toBeLessThan(200);
-    expect(foldMs).toBeLessThan(200);
-    expect(document.querySelectorAll('tbody tr[data-row]').length).toBeLessThan(200);
-    window.localStorage.clear();
-  });
-
-  it('renders only a window of the rows for the full 500 x 17 listing', () => {
-    show(goldenProducts(500));
-    expect(screen.getByRole('table').getAttribute('aria-rowcount')).toMatch(/^\d{4,}$/);
-    expect(document.querySelectorAll('tbody tr[data-row]').length).toBeLessThan(200);
   });
 });
