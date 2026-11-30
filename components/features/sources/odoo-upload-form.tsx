@@ -75,7 +75,8 @@ export function OdooUploadForm() {
       >
         <FileSpreadsheet aria-hidden="true" className="size-8 text-foreground-muted" />
         <p className="text-sm text-foreground">Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.</p>
-        <input ref={input} id="odoo-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" onChange={(e) => choose(e.target.files?.[0] ?? null)} />
+        {/* Not a tab stop: invisible, it would take focus with nothing on screen; the button below opens it. */}
+        <input ref={input} id="odoo-file" type="file" tabIndex={-1} accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" onChange={(e) => choose(e.target.files?.[0] ?? null)} />
         <Button variant="secondary" onClick={() => input.current?.click()}>
           Chọn file .xlsx
         </Button>

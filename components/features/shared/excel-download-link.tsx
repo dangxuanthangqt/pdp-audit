@@ -1,0 +1,58 @@
+'use client';
+
+import { Download, Loader2 } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
+import { buttonVariants, type ButtonProps } from '@/components/ui/button';
+import { useToast } from '@/components/ui/toast';
+import { cn } from '@/lib/ui/cn';
+import { apiGetFile } from './api-client';
+
+interface ExcelDownloadLinkProps {
+  href: string;
+  label: string;
+  variant?: ButtonProps['variant'];
+}
+
+/** `attachment; filename="x.xlsx"` -> "x.xlsx". */
+const fileNameOf = (disposition: string | null): string | null => /filename="([^"]+)"/.exec(disposition ?? '')?.[1] ?? null;
+
+/**
+ * Download link of an Excel export (GET /api/export). Building a large workbook takes seconds, so a click fetches it,
+ * shows that it is working, saves it under the server's file name and says how it ended (toast). Without JavaScript it
+ * stays a plain download link, and a failed download can simply be clicked again.
+ */
+export function ExcelDownloadLink({ href, label, variant = 'secondary' }: ExcelDownloadLinkProps) {
+  const { toast } = useToast();
+  const [pending, setPending] = useState(false);
+
+  async function download(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    if (pending) return;
+    setPending(true);
+    try {
+      const res = await apiGetFile(href);
+      const name = fileNameOf(res.headers.get('content-disposition')) ?? 'pdp-audit.xlsx';
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      toast({ title: `Đã tải ${name}`, variant: 'success' });
+    } catch (error) {
+      toast({ title: 'Không tải được file Excel', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const Icon = pending ? Loader2 : Download;
+  return (
+    <a href={href} download onClick={(e) => void download(e)} aria-busy={pending || undefined} className={cn(buttonVariants({ variant }), pending && 'opacity-70')}>
+      <Icon aria-hidden="true" className={cn(pending && 'animate-spin motion-reduce:animate-none')} />
+      {label}
+    </a>
+  );
+}

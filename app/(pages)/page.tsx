@@ -1,4 +1,4 @@
-import { Download, Library } from 'lucide-react';
+import { Library } from 'lucide-react';
 import Link from 'next/link';
 import { DataAgeBar } from '@/components/features/dashboard/data-age-bar';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
@@ -12,6 +12,7 @@ import { jobDisabledReason, readRuleStatus, ruleStatusFromData, RuleProblemNotic
 import { PageHeader } from '@/components/shell/page-header';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/ui/cn';
+import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,10 +33,7 @@ export default async function DashboardPage() {
         title="Dashboard"
         description="Tổng quan kết quả kiểm tra PDP và việc nên làm trước."
         actions={
-          <a href="/api/export" download className={cn(buttonVariants({ variant: 'secondary' }))}>
-            <Download aria-hidden="true" />
-            Xuất Excel mọi collection đã quét
-          </a>
+          <ExcelDownloadLink href="/api/export" label="Xuất Excel mọi collection đã quét" />
         }
       />
       <RuleProblemNotice status={dataRules} />

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Download } from 'lucide-react';
 import Link from 'next/link';
 import { filtersToQuery, parseListingFilters, type SearchParamsInput } from '@/components/features/listing/listing-filters';
 import { ProductListing } from '@/components/features/listing/product-listing';
@@ -12,9 +11,8 @@ import { formatTimestamp } from '@/components/features/shared/format';
 import { EnglishTerm } from '@/components/features/shared/panel';
 import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/components/features/shared/rule-status';
 import { PageHeader } from '@/components/shell/page-header';
-import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/ui/cn';
 import { detailCrumbs } from '@/lib/ui/nav-items';
+import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,10 +44,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
         actions={
           <>
             <JobLauncher type="season" payload={{ occasion: view.season.occasion }} label="Làm mới danh sách và check" icon="refresh" disabledReason={jobDisabledReason(rules)} />
-            <a href={exportHref} download className={cn(buttonVariants({ variant: 'secondary' }))}>
-              <Download aria-hidden="true" />
-              Xuất Excel
-            </a>
+            <ExcelDownloadLink href={exportHref} label="Xuất Excel" />
           </>
         }
       />

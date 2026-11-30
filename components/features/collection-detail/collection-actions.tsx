@@ -1,14 +1,14 @@
 'use client';
 
-import { CheckCheck, Download } from 'lucide-react';
+import { CheckCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { doneAllPass } from '@/components/features/shared/api-client';
 import { ConfirmDialog } from '@/components/features/shared/confirm-dialog';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
-import { cn } from '@/lib/ui/cn';
+import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
 interface CollectionActionsProps {
   handle: string;
@@ -29,10 +29,7 @@ export function CollectionActions({ handle, scanned, allPassCount, exportHref, j
     <div className="flex flex-wrap items-start gap-2">
       <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? 'Quét lại collection' : 'Quét collection'} icon="refresh" disabledReason={jobDisabledReason} />
       <JobLauncher type="scan" payload={{ handle, offline: true }} label="Quét offline (dùng cache)" icon="offline" variant="secondary" disabledReason={jobDisabledReason} />
-      <a href={exportHref} download className={cn(buttonVariants({ variant: 'secondary' }))}>
-        <Download aria-hidden="true" />
-        Xuất Excel
-      </a>
+      <ExcelDownloadLink href={exportHref} label="Xuất Excel" />
       {allPassCount > 0 ? (
         <>
           <Button variant="secondary" onClick={() => setConfirmOpen(true)}>

@@ -1,15 +1,13 @@
 'use client';
 
-import { Download } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { API } from '@/components/features/shared/api-client';
-import { buttonVariants } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { AREAS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
-import { cn } from '@/lib/ui/cn';
 import { REVIEW_META } from '@/lib/ui/review-meta';
 import { STATUS_META } from '@/lib/ui/status-meta';
+import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
 interface ReportFormProps {
   collections: readonly { handle: string; title: string }[];
@@ -101,10 +99,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
         {needsPick ? (
           <p className="text-sm text-foreground-body">Chọn {scope === 'collection' ? 'collection' : 'mùa'} để tải Excel.</p>
         ) : (
-          <a href={href} download className={cn(buttonVariants())}>
-            <Download aria-hidden="true" />
-            Tải Excel
-          </a>
+          <ExcelDownloadLink href={href} label="Tải Excel" variant="default" />
         )}
       </div>
     </form>

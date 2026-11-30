@@ -2,13 +2,15 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
-import { markDone, saveBulkReview, saveReview, saveSignoffNote, undoDone, type RowRef } from '@/components/features/shared/api-client';
+import { ApiError, markDone, saveBulkReview, saveReview, saveSignoffNote, undoDone, type RowRef } from '@/components/features/shared/api-client';
+import { useToast } from '@/components/ui/toast';
 import type { ReviewStatus } from '@/lib/checks/model';
 import type { ProductRow, ProductView } from '@/lib/views/types';
 import type { ListingActions, RowOverride } from './listing-context';
 
 const overrideKey = (handle: string, item: string) => `${handle}\u0000${item}`;
 const refOf = (product: ProductView, row: ProductRow): RowRef => ({ key: product.key, handle: product.handle, item: row.item });
+const GONE = 'không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.';
 
 /**
  * State the listing keeps on top of the server data: edits not yet visible in a refreshed render, products marked Done
@@ -18,6 +20,7 @@ const refOf = (product: ProductView, row: ProductRow): RowRef => ({ key: product
  */
 export function useListingState(products: readonly ProductView[], showDone: boolean) {
   const router = useRouter();
+  const { toast } = useToast();
   const [seen, setSeen] = useState(products);
   const [overrides, setOverrides] = useState<Record<string, RowOverride>>({});
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
@@ -51,7 +54,8 @@ export function useListingState(products: readonly ProductView[], showDone: bool
         patch(product.handle, row.item, { rule_wrong: wrong });
       },
       async markDone(product) {
-        await markDone([product.handle], doneDrafts[product.handle]);
+        const { skipped } = await markDone([product.handle], doneDrafts[product.handle]);
+        if (skipped.includes(product.handle)) throw new ApiError(`${product.title} ${GONE}`, 200, null);
         if (!showDone) setHidden((prev) => new Set(prev).add(product.handle));
         router.refresh();
       },
@@ -84,13 +88,16 @@ export function useListingState(products: readonly ProductView[], showDone: bool
     [patch],
   );
 
+  /** Hides only the products the server marked Done; the skipped ones stay, named in a toast. */
   const bulkDone = useCallback(
     async (handles: readonly string[]) => {
-      await markDone(handles);
-      if (!showDone) setHidden((prev) => new Set([...prev, ...handles]));
+      const { skipped } = await markDone(handles);
+      const gone = new Set(skipped);
+      if (!showDone) setHidden((prev) => new Set([...prev, ...handles.filter((x) => !gone.has(x))]));
+      if (gone.size) toast({ title: `${gone.size} sản phẩm ${GONE}`, description: [...gone].join(', '), variant: 'error' });
       router.refresh();
     },
-    [showDone, router],
+    [showDone, router, toast],
   );
 
   return { actions, hidden, expanded, image, setImage, bulkReview, bulkDone };

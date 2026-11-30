@@ -31,35 +31,41 @@ async function readBody(res: Response): Promise<unknown> {
   }
 }
 
-/** Send JSON (or a FormData) and return the parsed body. Network failure and non-2xx both reject with an ApiError. */
-export async function apiSend(url: string, body: unknown, method: 'POST' | 'PUT' | 'DELETE' = 'POST'): Promise<unknown> {
-  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
-  let res: Response;
+/** The ApiError of a non-2xx answer, with the message the API sent (`{error}`), else the status. */
+export async function errorFromResponse(res: Response): Promise<ApiError> {
+  const body = await readBody(res);
+  return new ApiError(messageOf(res.status, body), res.status, body);
+}
+
+/** fetch() whose network failure is an ApiError with a readable message. */
+async function reach(url: string, init?: RequestInit): Promise<Response> {
   try {
-    res = await fetch(url, {
-      method,
-      headers: isForm ? undefined : { 'content-type': 'application/json' },
-      body: isForm ? body : JSON.stringify(body ?? {}),
-    });
+    return await fetch(url, init);
   } catch {
     throw new ApiError('Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.', 0, null);
   }
-  const parsed = await readBody(res);
-  if (!res.ok) throw new ApiError(messageOf(res.status, parsed), res.status, parsed);
-  return parsed;
+}
+
+/** GET a file (Excel export): the response when it is 2xx, else an ApiError with the API's message. */
+export async function apiGetFile(url: string): Promise<Response> {
+  const res = await reach(url, { cache: 'no-store' });
+  if (!res.ok) throw await errorFromResponse(res);
+  return res;
+}
+
+/** Send JSON (or a FormData) and return the parsed body. Network failure and non-2xx both reject with an ApiError. */
+export async function apiSend(url: string, body: unknown, method: 'POST' | 'PUT' | 'DELETE' = 'POST'): Promise<unknown> {
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  const res = await reach(url, { method, headers: isForm ? undefined : { 'content-type': 'application/json' }, body: isForm ? body : JSON.stringify(body ?? {}) });
+  if (!res.ok) throw await errorFromResponse(res);
+  return readBody(res);
 }
 
 /** GET a JSON read route and return the parsed body. Network failure and non-2xx both reject with an ApiError. */
 export async function apiGet(url: string): Promise<unknown> {
-  let res: Response;
-  try {
-    res = await fetch(url, { cache: 'no-store' });
-  } catch {
-    throw new ApiError('Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.', 0, null);
-  }
-  const parsed = await readBody(res);
-  if (!res.ok) throw new ApiError(messageOf(res.status, parsed), res.status, parsed);
-  return parsed;
+  const res = await reach(url, { cache: 'no-store' });
+  if (!res.ok) throw await errorFromResponse(res);
+  return readBody(res);
 }
 
 export const API = {
@@ -90,7 +96,14 @@ export interface RowRef {
 
 export const saveReview = (row: RowRef, change: ReviewChange) => apiSend(API.reviews, { ...row, ...change });
 export const saveBulkReview = (rows: readonly RowRef[], review_status: string) => apiSend(API.reviewsBulk, { rows, review_status });
-export const markDone = (handles: readonly string[], note?: string) => apiSend(API.signoffs, { action: 'done', handles, ...(note ? { note } : {}) });
+const DoneResult = z.object({ done: z.number().int(), skipped: z.array(z.string()).default([]) });
+/** Mark products Done. `skipped`: handles the server no longer has (removed from the catalog since the page loaded). */
+export async function markDone(handles: readonly string[], note?: string): Promise<z.infer<typeof DoneResult>> {
+  const body = await apiSend(API.signoffs, { action: 'done', handles, ...(note ? { note } : {}) });
+  const parsed = DoneResult.safeParse(body);
+  if (!parsed.success) throw new ApiError('Máy chủ trả về kết quả Done sai dạng.', 200, body);
+  return parsed.data;
+}
 export const undoDone = (key: string, handle: string) => apiSend(API.signoffs, { action: 'undo', key, handle });
 export const saveSignoffNote = (key: string, note: string) => apiSend(API.signoffs, { action: 'note', key, note });
 

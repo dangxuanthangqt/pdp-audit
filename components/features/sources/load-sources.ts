@@ -49,6 +49,33 @@ export async function readRateLimits(limit?: number) {
   return parseRateLimitLog(await readRateLimitLog(), limit);
 }
 
+/** Bytes read from the end of the 429 log for the newest entry (an entry is one short line). */
+const TAIL_BYTES = 16 * 1024;
+
+/**
+ * The newest 429 of the log, reading only its end: the banner asks on every page and the log only grows. Null when
+ * nothing was logged yet.
+ */
+export async function readLatestRateLimit(): Promise<RateLimitEntry | null> {
+  let file: fs.FileHandle;
+  try {
+    file = await fs.open(rateLimitLogPath(), 'r');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; // no 429 so far
+    throw error;
+  }
+  try {
+    const { size } = await file.stat();
+    const start = Math.max(0, size - TAIL_BYTES);
+    const buf = Buffer.alloc(size - start);
+    await file.read(buf, 0, buf.length, start);
+    const text = buf.toString('utf8');
+    return parseRateLimitLog(start > 0 ? text.slice(text.indexOf('\n') + 1) : text, 1).entries[0] ?? null; // drop a cut first line
+  } finally {
+    await file.close();
+  }
+}
+
 async function readRateLimitLog(): Promise<string> {
   try {
     return await fs.readFile(rateLimitLogPath(), 'utf8');
