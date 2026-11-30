@@ -3,8 +3,9 @@ import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm
 // Keyed by handle, like Python `audit/db.py` (Shopify handle is the only identifier that is
 // always present and unique). `sku` is a plain indexed column holding the REAL variant SKU,
 // NULL when there is none; Shopify allows the same SKU on two handles, so it is never unique.
-// The product key used by check_results / reviews / signoffs / image_checks is derived in code,
-// as Python `signoff.product_key`: `sku || handle` (never stored here).
+// check_results / image_checks are keyed by handle (like Python). Only the human decisions in
+// reviews / signoffs use the product key, derived in code as Python `signoff.product_key`:
+// `sku || handle` (never stored here; an empty SKU counts as missing, so store NULL).
 //
 // Fingerprint rule: `price` and `compare_at_price` are REAL columns and are ALWAYS floats in
 // Python (`19.0`, not `19`). TS reads them as JS numbers, so the fingerprint code must format

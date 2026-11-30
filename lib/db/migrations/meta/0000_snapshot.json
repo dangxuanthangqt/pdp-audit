@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "54ebebde-0839-4eaa-b00d-89d3f5b3a0bf",
+  "id": "b2fc5328-e04d-4cfd-83b2-9e4ccf5a1697",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "collection_children": {
@@ -553,8 +553,8 @@
     "check_results": {
       "name": "check_results",
       "columns": {
-        "sku": {
-          "name": "sku",
+        "handle": {
+          "name": "handle",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -629,12 +629,12 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {
-        "check_results_sku_check_item_pk": {
+        "check_results_handle_check_item_pk": {
           "columns": [
-            "sku",
+            "handle",
             "check_item"
           ],
-          "name": "check_results_sku_check_item_pk"
+          "name": "check_results_handle_check_item_pk"
         }
       },
       "uniqueConstraints": {},
@@ -643,18 +643,11 @@
     "image_checks": {
       "name": "image_checks",
       "columns": {
-        "sku": {
-          "name": "sku",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
         "handle": {
           "name": "handle",
           "type": "text",
-          "primaryKey": false,
-          "notNull": false,
+          "primaryKey": true,
+          "notNull": true,
           "autoincrement": false
         },
         "result": {

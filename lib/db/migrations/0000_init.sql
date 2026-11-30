@@ -86,7 +86,7 @@ CREATE TABLE `odoo_products` (
 );
 --> statement-breakpoint
 CREATE TABLE `check_results` (
-	`sku` text NOT NULL,
+	`handle` text NOT NULL,
 	`check_item` text NOT NULL,
 	`site_value` text,
 	`rule_text` text,
@@ -95,13 +95,12 @@ CREATE TABLE `check_results` (
 	`basis` text,
 	`detail` text,
 	`checked_at` text,
-	PRIMARY KEY(`sku`, `check_item`)
+	PRIMARY KEY(`handle`, `check_item`)
 );
 --> statement-breakpoint
 CREATE INDEX `ix_check_results_item_status` ON `check_results` (`check_item`,`status`);--> statement-breakpoint
 CREATE TABLE `image_checks` (
-	`sku` text PRIMARY KEY NOT NULL,
-	`handle` text,
+	`handle` text PRIMARY KEY NOT NULL,
 	`result` text,
 	`fingerprint` text,
 	`checked_at` text,
