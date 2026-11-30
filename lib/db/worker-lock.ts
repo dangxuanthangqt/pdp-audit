@@ -9,9 +9,27 @@ const KEY = 'worker_lock';
 /** A live pid with a heartbeat older than this is treated as a recycled pid (e.g. after a reboot). */
 export const LOCK_EXPIRY_MS = 10 * 60_000;
 
+/** `125000` -> "2 min 5 s". Only used in the refusal message. */
+function formatAge(ms: number): string {
+  const total = Math.max(Math.round(ms / 1000), 0);
+  const min = Math.floor(total / 60);
+  return min === 0 ? `${total} s` : `${min} min ${total % 60} s`;
+}
+
 export class WorkerLockError extends Error {
-  constructor(public readonly holderPid: number | null) {
-    super(`Another worker is already running${holderPid ? ` (pid ${holderPid})` : ''}. Stop it first, or wait for it to finish.`);
+  constructor(
+    public readonly holderPid: number | null,
+    public readonly heartbeatAgeMs: number | null = null,
+    expiryMs: number = LOCK_EXPIRY_MS,
+  ) {
+    const who = [holderPid ? `pid ${holderPid}` : null, heartbeatAgeMs === null ? null : `last heartbeat ${formatAge(heartbeatAgeMs)} ago`]
+      .filter(Boolean)
+      .join(', ');
+    super(
+      `Another worker is already running${who ? ` (${who})` : ''}. Stop it first, or wait for it to finish. ` +
+        `If no worker is running (crash, reboot, recycled pid), the lock expires ${Math.round(expiryMs / 60_000)} min after its last heartbeat; ` +
+        "to clear it now, run: DELETE FROM meta WHERE key = 'worker_lock' (stop the web app first if it is open).",
+    );
     this.name = 'WorkerLockError';
   }
 }
@@ -36,8 +54,8 @@ function parse(raw: string | null | undefined): LockValue | null {
   if (!raw) return null;
   try {
     const v = JSON.parse(raw) as Partial<LockValue>;
-    if (typeof v.pid !== 'number' || typeof v.token !== 'string') return null;
-    return { pid: v.pid, token: v.token, heartbeatAt: v.heartbeatAt ?? '', heartbeatMs: v.heartbeatMs ?? 0 };
+    if (!Number.isInteger(v.pid) || (v.pid as number) <= 0 || typeof v.token !== 'string') return null; // pid 0 / negative would make process.kill() probe a whole process group
+    return { pid: v.pid as number, token: v.token, heartbeatAt: v.heartbeatAt ?? '', heartbeatMs: v.heartbeatMs ?? 0 };
   } catch {
     return null; // corrupt row: nobody can be relying on it
   }
@@ -52,7 +70,7 @@ export function acquireWorkerLock(sqlite: Database, now: Date = new Date(), expi
   const attempt = sqlite.transaction(() => {
     const held = parse((sqlite.prepare('select value from meta where key = ?').get(KEY) as { value: string | null } | undefined)?.value);
     const alive = held !== null && isProcessAlive(held.pid) && now.getTime() - held.heartbeatMs < expiryMs;
-    if (alive) throw new WorkerLockError(held.pid);
+    if (alive) throw new WorkerLockError(held.pid, now.getTime() - held.heartbeatMs, expiryMs);
     sqlite
       .prepare('insert into meta(key, value) values (?, ?) on conflict(key) do update set value = excluded.value')
       .run(KEY, serialize(token, now));

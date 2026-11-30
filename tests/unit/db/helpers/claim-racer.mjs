@@ -24,7 +24,7 @@ for (;;) {
   const round = Atomics.load(gate, 0);
   if (round < 0) break;
   seen = round;
-  const id = claimNextJob(sqlite, new Date().toISOString().slice(0, 19));
+  const id = claimNextJob(sqlite, '2026-11-30T10:00:00') // fixed literal: the race does not depend on the clock;
   parentPort.postMessage({ round, id });
 }
 sqlite.close();

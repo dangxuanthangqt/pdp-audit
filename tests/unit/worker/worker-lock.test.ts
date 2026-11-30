@@ -166,3 +166,31 @@ describe('losing the job mid-run', () => {
     expect(String(thrown)).toMatch(/no longer running/);
   });
 });
+
+describe('lock row hygiene and refusal message', () => {
+  const temp = useTempDb();
+  const lockRow = (pid: number, heartbeatMs: number) =>
+    JSON.stringify({ pid, token: 'other', heartbeatAt: '2026-11-30T10:00:00', heartbeatMs });
+
+  it.each([0, -1, 1.5])('treats a lock with pid %s as corrupt and takes it over (process.kill(0) would look alive)', async (pid) => {
+    const h = temp.open();
+    h.sqlite.prepare("insert into meta(key, value) values ('worker_lock', ?)").run(lockRow(pid, Date.now()));
+    const worker = createWorker({ handle: h, ...fast });
+    const running = worker.start();
+    await until(() => (h.sqlite.prepare("select value from meta where key='worker_lock'").get() as { value: string }).value.includes(`"pid":${process.pid}`));
+    worker.stop();
+    await running;
+  });
+
+  it('the refusal names the pid, the heartbeat age and how to clear a stale lock', async () => {
+    const h = temp.open();
+    h.sqlite.prepare("insert into meta(key, value) values ('worker_lock', ?)").run(lockRow(process.pid, Date.now() - 125_000));
+    const err = await createWorker({ handle: h, ...fast }).start().catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(WorkerLockError);
+    const message = (err as Error).message;
+    expect(message).toContain(`pid ${process.pid}`);
+    expect(message).toMatch(/last heartbeat 2 min 5 s ago/);
+    expect(message).toMatch(/10 min/);
+    expect(message).toContain("DELETE FROM meta WHERE key = 'worker_lock'");
+  });
+});
