@@ -1,15 +1,18 @@
 import type { DbHandle } from '@/lib/db/client';
 import type { JobRow } from '@/lib/db/schema/jobs';
+import { IMAGE_JOB_TYPES } from '@/lib/image-check/job-payloads';
 import { PHASE05_JOB_TYPES } from '@/lib/jobs/job-types';
 import { makeCatalogJob } from './jobs/catalog';
 import { makeCheckAccessJob } from './jobs/check-access';
 import { makeHolidaysJob } from './jobs/holidays';
+import { makeImageImportJob } from './jobs/image-import';
+import { makeImagePrepareJob } from './jobs/image-prepare';
 import { makeOdooLoadJob } from './jobs/odoo-load';
 import { makeCheckJob, makeScanJob } from './jobs/scan';
 import { makeSeasonJob } from './jobs/season';
 
 // Phases 05 and 09 add their job types here and register a handler for each.
-export const JOB_TYPES = ['noop', ...PHASE05_JOB_TYPES] as const;
+export const JOB_TYPES = ['noop', ...PHASE05_JOB_TYPES, ...IMAGE_JOB_TYPES] as const;
 export type JobType = (typeof JOB_TYPES)[number];
 
 export interface JobContext {
@@ -60,4 +63,7 @@ export const handlers: HandlerRegistry = {
   holidays: makeHolidaysJob(),
   'check-access': makeCheckAccessJob(),
   'odoo-load': makeOdooLoadJob(),
+  // phase 09
+  'image-prepare': makeImagePrepareJob(),
+  'image-import': makeImageImportJob(),
 };

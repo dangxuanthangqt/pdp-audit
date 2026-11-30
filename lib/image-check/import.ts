@@ -120,7 +120,8 @@ export async function importResults(h: DbHandle, file: string, opts: { modelNote
 
 /**
  * Several files (a batch's `results/*.json`): every file is validated first; any problem in any file stores nothing
- * and lists every problem, each file's under its name. Later files win for a handle listed in two of them.
+ * and lists every problem, under the file's name when there are several (one file: Python's message as is). Later
+ * files win for a handle listed in two of them.
  */
 export function importFiles(h: DbHandle, files: readonly string[], names: readonly string[] = files, opts: { modelNote?: string | null } = {}): ImportSummary {
   const known = knownHandles(h);
@@ -131,7 +132,7 @@ export function importFiles(h: DbHandle, files: readonly string[], names: readon
       prepared.push(prepareImport(h, file, known));
     } catch (e) {
       if (!(e instanceof ImportProblem || e instanceof ResultsFileUnreadable)) throw e;
-      problems.push(`${names[i] ?? file}: ${e.message}`);
+      problems.push(files.length > 1 ? `${names[i] ?? file}: ${e.message}` : e.message);
     }
   });
   if (problems.length) throw new ImportProblem(problems.join('\n'));
