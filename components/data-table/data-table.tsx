@@ -110,6 +110,8 @@ export function DataTable<T extends RowData>({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
+    // Measured sizes are cached per key: key by row id so they follow the row through a sort or filter instead of the position.
+    getItemKey: (index) => rows[index]?.id ?? index,
     // Real height of a rendered row. 0 means "not laid out" (hidden, jsdom): keep the estimate instead of collapsing the row.
     measureElement: (el, entry) => Math.round(entry?.borderBoxSize?.[0]?.blockSize ?? el.getBoundingClientRect().height) || rowHeight,
     overscan,

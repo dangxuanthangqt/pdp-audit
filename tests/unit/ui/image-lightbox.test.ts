@@ -2,6 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement as h, useState } from 'react';
+import { useToast } from '@/components/ui/toast';
 import { describe, expect, it, vi } from 'vitest';
 import { ImageLightbox, type LightboxImage } from '@/components/media/image-lightbox';
 import { loadCheckRows } from './fixture-rows';
@@ -63,6 +64,21 @@ describe('ImageLightbox', () => {
     renderUi(h(Harness, { start: 1 }));
     await userEvent.click(screen.getByRole('button', { name: 'Đóng' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('dismissing a toast that is on screen while the lightbox is open leaves it open (M1)', async () => {
+    function WithToast() {
+      const { toast } = useToast();
+      return h('div', null, h('button', { onClick: () => toast({ title: 'Không tải được ảnh', variant: 'error' }) }, 'Gây lỗi'), h(Harness, { start: null }));
+    }
+    renderUi(h(WithToast));
+    await userEvent.click(screen.getByRole('button', { name: 'Gây lỗi' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mở ảnh' }));
+    expect(screen.getByRole('dialog', { name: 'Xem ảnh' })).toBeTruthy();
+    expect(screen.getByText('Không tải được ảnh')).toBeTruthy();
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(screen.getByRole('button', { name: 'Đóng thông báo' }));
+    expect(screen.queryByText('Không tải được ảnh')).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Xem ảnh' })).toBeTruthy();
   });
 
   it('has no serious or critical axe violations', async () => {

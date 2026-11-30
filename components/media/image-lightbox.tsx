@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import type { KeyboardEvent } from 'react';
+import { keepModalOpenForToasts } from '@/components/ui/toast';
 import { Dialog, DialogCloseButton, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from '@/components/ui/dialog';
 
 export interface LightboxImage {
@@ -46,6 +47,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
         <DialogPrimitive.Content
           onKeyDown={onKeyDown}
           {...restoreFocus}
+          onInteractOutside={keepModalOpenForToasts}
           className="fixed inset-4 z-50 flex flex-col gap-3 rounded-card border border-border-strong bg-card p-4 text-card-foreground shadow-lg sm:inset-8"
         >
           <header className="flex items-start justify-between gap-4">

@@ -1,8 +1,9 @@
 import { sql } from 'drizzle-orm';
 import { check, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { JOB_STATUSES } from '../../domain/job-status';
 
-export const JOB_STATUSES = ['queued', 'running', 'done', 'failed'] as const;
-export type JobStatus = (typeof JOB_STATUSES)[number];
+// One status list for the schema, the read-model contract and the UI (lib/domain/job-status.ts has no imports, so client code can use it).
+export { JOB_STATUSES, type JobStatus } from '../../domain/job-status';
 
 // Queue and history in one table. Backend inserts; the worker claims and updates.
 export const jobs = sqliteTable(

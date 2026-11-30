@@ -115,7 +115,13 @@ export function loadRuleFile<S extends z.ZodType>(file: string, schema: S): z.ou
   }
   const hit = cache.get(abs);
   if (hit && hit.schema === schema && hit.mtimeMs === st.mtimeMs && hit.ctimeMs === st.ctimeMs && hit.ino === st.ino && hit.size === st.size) return hit.value as z.output<S>;
-  const value = deepFreeze(validateRuleData(parseRuleYaml(fs.readFileSync(abs, 'utf8'), abs), schema, abs));
+  let text: string;
+  try {
+    text = fs.readFileSync(abs, 'utf8');
+  } catch (err) {
+    throw new RuleFileError(displayName(abs), [`cannot read file (${(err as NodeJS.ErrnoException).code ?? err})`]);
+  }
+  const value = deepFreeze(validateRuleData(parseRuleYaml(text, abs), schema, abs));
   cache.set(abs, { mtimeMs: st.mtimeMs, ctimeMs: st.ctimeMs, ino: st.ino, size: st.size, schema, value });
   return value;
 }

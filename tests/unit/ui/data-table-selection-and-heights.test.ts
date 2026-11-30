@@ -126,3 +126,26 @@ describe('DataTable: variable row heights are measured, not assumed (W9)', () =>
     expect(Math.min(...indexes)).toBeGreaterThan(1000);
   });
 });
+
+describe('DataTable: measured heights follow the row, not the position (L1)', () => {
+  const withReason = repeatRows(40).map((r) => ({ ...r, reason: `row-${r.id}` }));
+  const heightOfText = (el: Element) => (el.textContent?.match(/row-(\d+)/)?.[1] === '0' ? 160 : 48);
+  const rendered = () => bodyRows().length;
+
+  it('after the rows are reordered the window equals the one of a fresh render of that order', () => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const height = this.getAttribute('data-index') === null ? 0 : heightOfText(this);
+      return { x: 0, y: 0, top: 0, left: 0, right: 0, bottom: height, width: 0, height, toJSON: () => ({}) };
+    });
+    const reordered = [...withReason.slice(1), withReason[0]!]; // the tall row leaves the window; ids are unchanged
+    const view = renderUi(h(TestTable, { data: withReason, overscan: 0 }));
+    const before = rendered();
+    view.rerender(h(ToastProvider, null, h(TestTable, { data: reordered, overscan: 0 })));
+    const after = rendered();
+    view.unmount();
+    renderUi(h(TestTable, { data: reordered, overscan: 0 }));
+    const fresh = rendered();
+    expect(before).toBeLessThan(fresh); // control: the tall first row really changes the window
+    expect(after).toBe(fresh); // an index-keyed cache would keep the 160 px for whatever row is now first
+  });
+});

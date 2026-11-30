@@ -115,6 +115,56 @@ describe('Toast', () => {
   });
 });
 
+// Radix sets `pointer-events: none` on <body> while a modal is open and the toast region re-enables it with a CSS class that jsdom
+// does not load, so user-event's own pointer-events check is switched off for clicks on the toast.
+const clickToastClose = () => userEvent.setup({ pointerEventsCheck: 0 }).click(screen.getByRole('button', { name: 'Đóng thông báo' }));
+
+describe('Toast over a modal (M1)', () => {
+  function DrawerWithToast() {
+    const [open, setOpen] = useState(true);
+    const { toast } = useToast();
+    return h(
+      Drawer,
+      { open, onOpenChange: setOpen, title: 'Chi tiết check', children: h('button', { onClick: () => toast({ title: 'Không lưu được', variant: 'error' }) }, 'Gây lỗi') },
+    );
+  }
+
+  it('dismissing a toast raised from inside an open Drawer leaves the Drawer open', async () => {
+    renderUi(h(DrawerWithToast));
+    await userEvent.click(screen.getByRole('button', { name: 'Gây lỗi' }));
+    expect(screen.getByText('Không lưu được')).toBeTruthy();
+    await clickToastClose();
+    expect(screen.queryByText('Không lưu được')).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Chi tiết check' })).toBeTruthy();
+  });
+
+  it('still closes the Drawer when the click is outside both the Drawer and the toasts', async () => {
+    renderUi(h(DrawerWithToast));
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(document.querySelector('[data-state="open"].fixed.inset-0')!);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
+describe('Toast cap (L4)', () => {
+  function Many({ variants }: { variants: Array<'error' | 'info' | 'success'> }) {
+    const { toast } = useToast();
+    return h('button', { onClick: () => variants.forEach((variant, i) => toast({ title: `T${i}`, variant })) }, 'Bắn');
+  }
+  const shown = () => Array.from(document.querySelectorAll('[aria-label="Thông báo"] p.font-semibold')).map((p) => p.textContent);
+
+  it('drops the oldest non-error toast first, so an unread error survives the cap', async () => {
+    renderUi(h(Many, { variants: ['error', 'info', 'info', 'info', 'info', 'info', 'success'] }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bắn' }));
+    expect(shown()).toEqual(['T0', 'T3', 'T4', 'T5', 'T6']);
+  });
+
+  it('drops the oldest error only when every toast is an error', async () => {
+    renderUi(h(Many, { variants: ['error', 'error', 'error', 'error', 'error', 'error'] }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bắn' }));
+    expect(shown()).toEqual(['T1', 'T2', 'T3', 'T4', 'T5']);
+  });
+});
+
 describe('ReviewStatusSelect', () => {
   const select = () => screen.getByRole('combobox', { name: 'Review cho giá' }) as HTMLSelectElement;
 

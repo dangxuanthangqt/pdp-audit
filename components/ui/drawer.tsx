@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { keepModalOpenForToasts } from './toast';
 import { Dialog, DialogCloseButton, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from './dialog';
 
 interface DrawerProps {
@@ -21,6 +22,7 @@ export function Drawer({ open, onOpenChange, title, description, children }: Dra
         <DialogOverlay />
         <DialogPrimitive.Content
           {...restoreFocus}
+          onInteractOutside={keepModalOpenForToasts}
           {...(description ? {} : { 'aria-describedby': undefined })}
           className="fixed inset-y-0 right-0 z-50 flex w-full max-w-lg animate-[drawer-in_var(--motion-base)_var(--motion-ease)] flex-col border-l border-border-strong bg-card text-card-foreground shadow-lg"
         >

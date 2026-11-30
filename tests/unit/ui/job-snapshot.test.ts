@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { JOB_STATUSES as DB_JOB_STATUSES } from '@/lib/db/schema/jobs';
 import { JOB_STATUSES } from '@/lib/domain/job-status';
@@ -22,8 +24,11 @@ describe('job wire shape: one schema for contract, API and UI', () => {
     expect(Object.keys(jobSnapshotSchema.shape).sort()).toEqual(['error', 'id', 'progress_current', 'progress_message', 'progress_total', 'status']);
   });
 
-  it('uses one JobStatus list, equal to the db schema one (that module is not imported by client code: it drags drizzle in)', () => {
-    expect([...JOB_STATUSES]).toEqual([...DB_JOB_STATUSES]);
+  it('uses one JobStatus list: the db schema re-exports it, and the migration CHECK spells out the same values', () => {
+    expect(DB_JOB_STATUSES).toBe(JOB_STATUSES);
+    const sqlList = JOB_STATUSES.map((s) => `'${s}'`).join(', ');
+    const migration = readFileSync(path.resolve(import.meta.dirname, '../../../lib/db/migrations/0000_init.sql'), 'utf8');
+    expect(migration).toContain(`CONSTRAINT "ck_jobs_status" CHECK("jobs"."status" in (${sqlList}))`);
     expect(jobSnapshotSchema.shape.status.options).toEqual([...JOB_STATUSES]);
     expect(Job.shape.status.options).toEqual([...JOB_STATUSES]);
   });

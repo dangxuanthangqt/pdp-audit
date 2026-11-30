@@ -19,8 +19,28 @@ interface ToastItem extends ToastInput {
 
 /** Success / info toasts go away by themselves; errors stay until dismissed (WCAG 2.2.1 Timing Adjustable: errors need reading time). */
 const AUTO_DISMISS_MS = 5000;
-/** Never stack more than this many toasts: the oldest goes first. */
+/** Never stack more than this many toasts. */
 const MAX_TOASTS = 5;
+/** Marks the live region so a modal can tell a click on a toast from a click outside the modal. */
+const REGION_ATTRIBUTE = 'data-toast-region';
+
+/**
+ * Pass as `onInteractOutside` of a modal Content. The toast region lives outside the modal, so Radix would read a click or
+ * focus on a toast (its close button) as "outside" and dismiss the modal; this keeps the modal open for those events only.
+ */
+export function keepModalOpenForToasts(event: { target: EventTarget | null; preventDefault: () => void }): void {
+  if (event.target instanceof Element && event.target.closest(`[${REGION_ATTRIBUTE}]`)) event.preventDefault();
+}
+
+/** Over the cap, the oldest non-error toast goes first so an unread error survives; errors are dropped (oldest first) only when all are errors. */
+function capToasts(items: ToastItem[]): ToastItem[] {
+  const next = [...items];
+  while (next.length > MAX_TOASTS) {
+    const victim = next.findIndex((t) => t.variant !== 'error');
+    next.splice(victim === -1 ? 0 : victim, 1);
+  }
+  return next;
+}
 
 const VARIANTS: Record<ToastVariant, { icon: typeof Info; tone: string }> = {
   success: { icon: CheckCircle2, tone: 'text-status-pass bg-status-pass-bg' },
@@ -53,7 +73,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (input: ToastInput) => {
       const id = nextId.current++;
       const variant = input.variant ?? 'info';
-      setItems((prev) => [...prev, { ...input, id, variant }].slice(-MAX_TOASTS));
+      setItems((prev) => capToasts([...prev, { ...input, id, variant }]));
       if (variant !== 'error') timers.current.set(id, setTimeout(() => dismiss(id), AUTO_DISMISS_MS));
     },
     [dismiss],
@@ -68,7 +88,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={push}>
       {children}
       {/* z-[60]: above Drawer / ImageLightbox / their scrim (z-40..50), so an error raised from inside an overlay is visible. aria-live regions are not aria-hidden by Radix modals. */}
-      <div role="region" aria-label="Thông báo" aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
+      <div role="region" aria-label="Thông báo" {...{ [REGION_ATTRIBUTE]: '' }} aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
         {items.map((t) => {
           const { icon: Icon, tone } = VARIANTS[t.variant];
           return (

@@ -37,6 +37,22 @@ describe('rule file validation errors name the file and the key path', () => {
     }
   });
 
+  it('wraps a read failure after a successful stat in RuleFileError naming the file (a directory, an unreadable file)', () => {
+    const asDir = path.join(dir, 'is-a-directory.yaml');
+    fs.mkdirSync(asDir);
+    expect(() => loadRuleFile(asDir, RetailPricesFile)).toThrow(RuleFileError);
+    expect(() => loadRuleFile(asDir, RetailPricesFile)).toThrow(/is-a-directory\.yaml: cannot read file \(EISDIR\)/);
+
+    if (process.platform === 'win32' || process.getuid?.() === 0) return; // chmod 000 does not block root / Windows
+    const locked = write('locked.yaml', 'configurations: {}\n');
+    fs.chmodSync(locked, 0o000);
+    try {
+      expect(() => loadRuleFile(locked, RetailPricesFile)).toThrow(/locked\.yaml: cannot read file \(EACCES\)/);
+    } finally {
+      fs.chmodSync(locked, 0o600);
+    }
+  });
+
   it('reports YAML syntax errors and duplicate keys with the file name', () => {
     expect(() => parseRuleYaml('a: [1, 2\n', 'rules/bad.yaml')).toThrow(/rules\/bad\.yaml: /);
     expect(() => parseRuleYaml('a: 1\na: 2\n', 'rules/dup.yaml')).toThrow(RuleFileError);
