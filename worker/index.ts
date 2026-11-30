@@ -71,6 +71,7 @@ export function createWorker(opts: WorkerOptions): Worker {
     // row: one SQLITE_BUSY (web process holding a long write, WAL checkpoint) must not kill a healthy job.
     let failures = 0;
     const heartbeat = setInterval(() => {
+      if (job$.signal.aborted) return; // already stopping (worker stop or job lost): no misleading "no longer running"
       let reason: string;
       try {
         if (touchHeartbeat(db, id, now())) {

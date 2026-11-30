@@ -13,6 +13,7 @@ import { validateOdooFile, type OdooValidation } from '@/lib/sources/odoo-valida
 import { guardXlsxArchive, XlsxArchiveRejected } from '@/lib/sources/xlsx-archive-guard';
 import { getMeta } from './meta';
 import { loadOdoo, type OdooLoadResult } from './odoo-load';
+import { settleUnfinishedLoad } from './odoo-sources';
 import { uploadFile } from './odoo-upload-paths';
 
 /** The upload was refused; the message is safe to show (no path, no library text). */
@@ -48,6 +49,7 @@ export interface OdooImportResult {
 /** Judge and load one upload. Throws OdooImportRejected (after recording a `rejected` row) for a bad file. */
 export async function importOdooUpload(h: DbHandle, up: OdooUpload, progress?: NotifyFn): Promise<OdooImportResult> {
   const file = uploadFile(up.storedPath);
+  settleUnfinishedLoad(h); // an earlier load that killed the worker is rejected first, before this one sets its own marker
   progress?.(`Checking the Odoo export ${up.originalName} …`);
   try {
     await guardXlsxArchive(file);

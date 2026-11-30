@@ -56,7 +56,7 @@ export function currentOdooSource(h: DbHandle, dropDir: string = odooDir()): Odo
 const keyOf = (source: OdooSource): string => source.describe().join('|');
 
 /** A load that never finished: reject that upload, or remember the dropped file so it is not tried again. */
-function settleUnfinishedLoad(h: DbHandle): void {
+export function settleUnfinishedLoad(h: DbHandle): void {
   const crashed = unfinishedOdooLoad(h);
   if (!crashed) return;
   const uploads = h.db.select({ id: odooImports.id, storedPath: odooImports.storedPath, warnings: odooImports.warnings })

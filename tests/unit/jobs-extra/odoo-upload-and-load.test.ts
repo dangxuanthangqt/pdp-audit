@@ -8,10 +8,12 @@ import { POST } from '@/app/api/sources/odoo/upload/route';
 import { getDbHandle } from '@/lib/db/client';
 import { enqueueJob, getJob } from '@/lib/db/jobs-repo';
 import { getDataDir } from '@/lib/db/paths';
+import { odooImports } from '@/lib/db/schema/odoo';
+import { ODOO_LOADING_KEY } from '@/lib/scan/odoo-load';
 import { uploadsDir } from '@/lib/scan/odoo-upload-paths';
 import { createWorker } from '@/worker/index';
 import { makeOdooLoadJob } from '@/worker/jobs/odoo-load';
-import { all, getMeta, scalar, tmpPathFixture } from '../../helpers/memory-db';
+import { all, getMeta, scalar, setMeta, tmpPathFixture } from '../../helpers/memory-db';
 import { writeExport } from '../sources-extra/xlsx-helper';
 import { craftZip } from '../sources-extra/zip-crafter';
 import { countingStorefront, testJobDeps } from '../scan-extra/migrated-db-fixture';
@@ -74,6 +76,17 @@ describe('upload route → odoo-load job', () => {
     expect((await POST(await uploadRequest(await goodWorkbook(), NAME, { origin: 'https://evil.example' }))).status).toBe(403);
     expect(scalar(getDbHandle(), 'SELECT COUNT(*) FROM jobs')).toBe(0);
   });
+});
+
+it('an upload first rejects an earlier upload whose load killed the worker', async () => {
+  fs.mkdirSync(uploadsDir(), { recursive: true });
+  fs.writeFileSync(path.join(uploadsDir(), 'old.xlsx'), await goodWorkbook());
+  getDbHandle().db.insert(odooImports).values({ storedPath: 'odoo/uploads/old.xlsx', originalName: 'old.xlsx', uploadedAt: '2026-11-29T10:00:00', status: 'valid' }).run();
+  setMeta(getDbHandle(), ODOO_LOADING_KEY, JSON.stringify({ source: 'old.xlsx', date: '2026-11-29T10:00:00' })); // the worker died loading it
+  expect((await POST(await uploadRequest(await goodWorkbook(), NAME))).status).toBe(202);
+  await runOdooJob();
+  expect(imports().map((r) => [r.original_name, r.status])).toEqual([['old.xlsx', 'rejected'], [NAME, 'valid']]);
+  expect(getMeta(getDbHandle(), ODOO_LOADING_KEY)).toBeNull();
 });
 
 describe('odoo-load job with a bad file (route guard bypassed)', () => {
