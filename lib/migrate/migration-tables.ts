@@ -1,0 +1,84 @@
+// What the migration copies from the Python audit.db, table by table. Keys stay as Python's (decision 30/11):
+// products / check_results / image_checks / collection_products by handle, reviews by product_key, signoffs by
+// product key in `sku`; nothing is re-keyed. Text columns (JSON lists, Python json.dumps text, timestamps) are copied
+// byte for byte, so fingerprints and "changed since" comparisons keep working. Not copied: sku_revenue_monthly,
+// meta `metrics_*`, and source columns the new schema does not have (reported).
+
+import { isPyType } from '@/lib/db/schema/odoo';
+import { pythonTypesOfJson } from './python-db-reader';
+
+export type Row = Record<string, unknown>;
+
+/** How a conflict with an existing target row is resolved (the migration may run again on the same target). */
+export type ConflictPolicy =
+  | { kind: 'source-wins' }
+  /** Human decisions: keep the target row when it was written later than the source row (`column` compared as text). */
+  | { kind: 'newer-wins'; column: string };
+
+export interface TableSpec {
+  table: string;
+  /** Primary key columns (same names in source and target). */
+  key: readonly string[];
+  /** Target columns that come from the source column of the same name (NULL when the source lacks it). */
+  columns: readonly string[];
+  /** Target columns computed from the source row. */
+  computed?: Readonly<Record<string, (row: Row) => unknown>>;
+  /** Source rows to leave out (counted as skipped, with the reason). */
+  skip?: (row: Row) => string | null;
+  conflict: ConflictPolicy;
+}
+
+const SOURCE_WINS: ConflictPolicy = { kind: 'source-wins' };
+
+/** `odoo_products.data_types` from the raw JSON text (before JSON.parse loses 19.0 vs 19). Refuses unknown types. */
+export function dataTypesOf(row: Row): string {
+  const text = typeof row.data === 'string' ? row.data : '';
+  const types = pythonTypesOfJson(text);
+  for (const [path, t] of Object.entries(types)) {
+    if (!isPyType(t)) throw new Error(`odoo_products ${String(row.sku)}: unknown Python type "${t}" at "${path}"`);
+  }
+  return JSON.stringify(types);
+}
+
+/** The fingerprint Python keeps inside the image-check result JSON (null when absent or unreadable). */
+export function imageFingerprintOf(row: Row): string | null {
+  if (typeof row.result !== 'string' || !row.result) return null;
+  try {
+    const fp = (JSON.parse(row.result) as { fingerprint?: unknown }).fingerprint;
+    return typeof fp === 'string' ? fp : null;
+  } catch {
+    return null;
+  }
+}
+
+export const TABLES: readonly TableSpec[] = [
+  { table: 'meta', key: ['key'], columns: ['key', 'value'], conflict: SOURCE_WINS,
+    skip: (r) => (String(r.key).startsWith('metrics_') ? 'sales metrics are not part of the new app' : null) },
+  { table: 'collections', key: ['handle'], conflict: SOURCE_WINS, columns: [
+    'handle', 'title', 'shopify_id', 'reported_count', 'product_count', 'constructor_id', 'grid_count', 'shopify_count',
+    'grid_error', 'on_site', 'listed_at', 'members_refreshed_at', 'last_scanned_at', 'shopify_updated_at'] },
+  { table: 'products', key: ['handle'], conflict: SOURCE_WINS, columns: [
+    'handle', 'sku', 'shopify_id', 'title', 'price', 'compare_at_price', 'available', 'variant_count', 'product_type', 'tags',
+    'description_html', 'description_text', 'cover_text', 'inside_text', 'image_urls', 'shopify_updated_at', 'json_fetched_at',
+    'last_seen_at', 'flash_sale', 'flash_sale_metafield', 'metafields', 'personalize', 'html_fetched_at', 'html_error'],
+    computed: { sku: (r) => (r.sku === '' ? null : r.sku) } }, // "" is "no SKU" (product key falls back to the handle either way)
+  { table: 'collection_products', key: ['collection', 'handle'], columns: ['collection', 'handle', 'position', 'source'], conflict: SOURCE_WINS },
+  { table: 'collection_children', key: ['parent', 'child'], columns: ['parent', 'child', 'position', 'label', 'source', 'refreshed_at'], conflict: SOURCE_WINS },
+  { table: 'odoo_products', key: ['sku'], columns: ['sku', 'configuration', 'product_type', 'active_online', 'data'],
+    computed: { data_types: dataTypesOf }, conflict: SOURCE_WINS },
+  { table: 'check_results', key: ['handle', 'check_item'], conflict: SOURCE_WINS, columns: [
+    'handle', 'check_item', 'site_value', 'rule_text', 'status', 'reason', 'basis', 'detail', 'checked_at'] },
+  { table: 'image_checks', key: ['handle'], columns: ['handle', 'result', 'checked_at', 'model_note'],
+    computed: { fingerprint: imageFingerprintOf }, conflict: SOURCE_WINS },
+  { table: 'reviews', key: ['product_key', 'check_item'], conflict: { kind: 'newer-wins', column: 'updated_at' },
+    columns: ['product_key', 'check_item', 'review_status', 'note', 'status_at_review', 'updated_at'] },
+  { table: 'signoffs', key: ['sku'], conflict: { kind: 'newer-wins', column: 'done_at' },
+    columns: ['sku', 'done_at', 'note', 'fingerprint_hash', 'snapshot', 'reopened_at', 'reopen_diff'] },
+  { table: 'holidays', key: ['occasion', 'name', 'year', 'start_date', 'source'], conflict: SOURCE_WINS,
+    columns: ['occasion', 'name', 'year', 'start_date', 'end_date', 'source', 'fetched_at'] },
+];
+
+/** Python tables deliberately left behind. */
+export const NOT_MIGRATED: Readonly<Record<string, string>> = {
+  sku_revenue_monthly: 'sales metrics are not part of the new app',
+};
