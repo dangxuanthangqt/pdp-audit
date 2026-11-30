@@ -1,0 +1,120 @@
+/*
+ * PDP Audit – color design tokens
+ * Source: lovepop.com theme (read 2026-11-30 from computed styles + theme CSS variables).
+ * Adjusted only where WCAG contrast failed; see color-tokens.md for the source value of each token.
+ * Components use the semantic tokens (--color-*), never raw hex.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Brand (lovepop.com) ---- */
+  --lp-red: #CE3537;            /* theme --color-base-accent-1 */
+  --lp-red-strong: #B02A2C;     /* hover/pressed, derived (darker) */
+  --lp-red-deep: #C8102E;       /* site popup buttons */
+  --lp-red-text: #B42B2D;       /* red text on red tint, derived for contrast */
+  --lp-red-tint: #FBEAEA;       /* derived light tint of brand red */
+  --lp-ink: #121212;            /* theme --color-base-text */
+  --lp-ink-75: #4D4D4D;         /* #121212 @ 75% on white = site body text */
+  --lp-charcoal: #333333;       /* footer bg, h2 */
+  --lp-gray-bg: #F3F3F3;        /* theme --color-base-background-2 */
+  --lp-blue: #008FCE;           /* theme --color-base-accent-3 (decorative only) */
+  --lp-blue-text: #0072A6;      /* derived: #008FCE fails 4.5:1 as text */
+  --lp-star: #FEC601;           /* review stars (decorative only) */
+
+  /* ---- Semantic: surfaces & text ---- */
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: var(--lp-gray-bg);
+  --color-surface-inverse: var(--lp-charcoal);
+  --color-foreground: var(--lp-ink);
+  --color-foreground-body: var(--lp-ink-75);
+  --color-foreground-muted: #666666;
+  --color-foreground-inverse: #FFFFFF;
+  --color-border: #E5E5E5;          /* dividers, decorative */
+  --color-border-strong: #C4C4C4;   /* card outlines, decorative */
+  --color-border-input: #8C8C8C;    /* inputs/controls: 3:1 against white */
+
+  /* ---- Semantic: actions ---- */
+  --color-primary: var(--lp-red);
+  --color-primary-hover: var(--lp-red-strong);
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: var(--lp-red-tint);
+  --color-on-primary-tint: var(--lp-red-text);
+  --color-secondary: var(--lp-ink);         /* outline/secondary button text + border */
+  --color-link: var(--lp-blue-text);
+  --color-focus-ring: var(--lp-red);
+
+  /* ---- Semantic: audit statuses (always paired with icon + label, never color alone) ---- */
+  --status-pass-fg: #137A3A;   --status-pass-bg: #E6F4EA;
+  --status-fail-fg: #B3261E;   --status-fail-bg: #FDE7E7;
+  --status-manual-fg: #8A5300; --status-manual-bg: #FFF3D6;
+  --status-noref-fg: #00648F;  --status-noref-bg: #E3F3FA;
+  --status-skipped-fg: #555555; --status-skipped-bg: #EFEFEF;
+  --status-pending-fg: #5B4B8A; --status-pending-bg: #EEEBF7;
+
+  /* ---- Shape (from lovepop.com theme) ---- */
+  --radius-button: 30px;       /* theme --buttons-radius (pill) */
+  --radius-control: 8px;       /* search field / "Check availability" */
+  --radius-card: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-background: #141414;
+    --color-surface: #1E1E1E;
+    --color-surface-muted: #262626;
+    --color-surface-inverse: #EDEDED;
+    --color-foreground: #EDEDED;
+    --color-foreground-body: #D4D4D4;
+    --color-foreground-muted: #A3A3A3;
+    --color-foreground-inverse: #141414;
+    --color-border: #2E2E2E;
+    --color-border-strong: #3D3D3D;
+    --color-border-input: #6B6B6B;
+    --color-primary: #F0686A;
+    --color-primary-hover: #F58587;
+    --color-on-primary: #141414;
+    --color-primary-tint: #3A1617;
+    --color-on-primary-tint: #FF9A9B;
+    --color-secondary: #EDEDED;
+    --color-link: #4DB8E8;
+    --color-focus-ring: #F0686A;
+    --status-pass-fg: #6FD39A;   --status-pass-bg: #12301F;
+    --status-fail-fg: #FF9A92;   --status-fail-bg: #3A1513;
+    --status-manual-fg: #F5B955; --status-manual-bg: #33250A;
+    --status-noref-fg: #6CC4EA;  --status-noref-bg: #0E2B38;
+    --status-skipped-fg: #B8B8B8; --status-skipped-bg: #262626;
+    --status-pending-fg: #B9A9F0; --status-pending-bg: #262040;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #141414;
+  --color-surface: #1E1E1E;
+  --color-surface-muted: #262626;
+  --color-surface-inverse: #EDEDED;
+  --color-foreground: #EDEDED;
+  --color-foreground-body: #D4D4D4;
+  --color-foreground-muted: #A3A3A3;
+  --color-foreground-inverse: #141414;
+  --color-border: #2E2E2E;
+  --color-border-strong: #3D3D3D;
+  --color-border-input: #6B6B6B;
+  --color-primary: #F0686A;
+  --color-primary-hover: #F58587;
+  --color-on-primary: #141414;
+  --color-primary-tint: #3A1617;
+  --color-on-primary-tint: #FF9A9B;
+  --color-secondary: #EDEDED;
+  --color-link: #4DB8E8;
+  --color-focus-ring: #F0686A;
+  --status-pass-fg: #6FD39A;   --status-pass-bg: #12301F;
+  --status-fail-fg: #FF9A92;   --status-fail-bg: #3A1513;
+  --status-manual-fg: #F5B955; --status-manual-bg: #33250A;
+  --status-noref-fg: #6CC4EA;  --status-noref-bg: #0E2B38;
+  --status-skipped-fg: #B8B8B8; --status-skipped-bg: #262626;
+  --status-pending-fg: #B9A9F0; --status-pending-bg: #262040;
+}

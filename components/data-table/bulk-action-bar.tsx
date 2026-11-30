@@ -1,0 +1,74 @@
+'use client';
+
+import type { LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Button, type ButtonProps } from '@/components/ui/button';
+import { useToast } from '@/components/ui/toast';
+
+export interface BulkAction {
+  id: string;
+  label: string;
+  icon?: LucideIcon;
+  variant?: ButtonProps['variant'];
+  /** Persist the bulk change. Reject with an Error to show the reason in an error toast. */
+  onAction: () => Promise<void>;
+}
+
+interface BulkActionBarProps {
+  selectedCount: number;
+  actions: readonly BulkAction[];
+  onClear: () => void;
+}
+
+/**
+ * Appears while rows are selected (checkbox column + action bar is the bulk pattern for this app).
+ * Every action shows a loading state, then a success or error toast; the selection is kept on failure.
+ */
+export function BulkActionBar({ selectedCount, actions, onClear }: BulkActionBarProps) {
+  const { toast } = useToast();
+  const [runningId, setRunningId] = useState<string | null>(null);
+  if (selectedCount <= 0) return null;
+
+  async function run(action: BulkAction) {
+    setRunningId(action.id);
+    try {
+      await action.onAction();
+      toast({ title: `Hoàn tất: ${action.label}`, variant: 'success' });
+    } catch (error) {
+      toast({
+        title: `Không thực hiện được: ${action.label}`,
+        description: error instanceof Error ? error.message : 'Lỗi không xác định',
+        variant: 'error',
+      });
+    } finally {
+      setRunningId(null);
+    }
+  }
+
+  return (
+    <section
+      aria-label="Thao tác hàng loạt"
+      className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-card border border-border-strong bg-card px-4 py-2 shadow-md"
+    >
+      <p role="status" aria-atomic="true" className="mr-auto text-sm font-semibold text-foreground">
+        Đã chọn {selectedCount} dòng
+      </p>
+      {actions.map(({ id, label, icon: Icon, variant, onAction }) => (
+        <Button
+          key={id}
+          size="sm"
+          variant={variant ?? 'secondary'}
+          loading={runningId === id}
+          disabled={runningId !== null && runningId !== id}
+          onClick={() => void run({ id, label, onAction })}
+        >
+          {Icon && runningId !== id ? <Icon aria-hidden="true" /> : null}
+          {label}
+        </Button>
+      ))}
+      <Button size="sm" variant="ghost" disabled={runningId !== null} onClick={onClear}>
+        Bỏ chọn
+      </Button>
+    </section>
+  );
+}

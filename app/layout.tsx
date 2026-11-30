@@ -1,12 +1,28 @@
+import type { Metadata } from 'next';
+import { Fira_Code, Fira_Sans, Montserrat } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { AppShell } from '@/components/shell/app-shell';
+import { ToastProvider } from '@/components/ui/toast';
+import './globals.css';
 
-export const metadata = { title: 'PDP Audit' };
+// Self-hosted by next/font at build time. Montserrat + Fira Sans carry the Vietnamese subset (UI labels are Vietnamese).
+const montserrat = Montserrat({ subsets: ['latin', 'vietnamese'], variable: '--font-montserrat', display: 'swap' });
+const firaSans = Fira_Sans({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600'], variable: '--font-fira-sans', display: 'swap' });
+const firaCode = Fira_Code({ subsets: ['latin'], variable: '--font-fira-code', display: 'swap' });
 
-// Stub: phase 07 replaces this with the real shell, theme and design tokens.
+export const metadata: Metadata = {
+  title: { default: 'PDP Audit', template: '%s · PDP Audit' },
+  description: 'Kiểm tra trang sản phẩm lovepop.com so với dữ liệu Odoo.',
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="vi" className={`${montserrat.variable} ${firaSans.variable} ${firaCode.variable}`}>
+      <body>
+        <ToastProvider>
+          <AppShell>{children}</AppShell>
+        </ToastProvider>
+      </body>
     </html>
   );
 }

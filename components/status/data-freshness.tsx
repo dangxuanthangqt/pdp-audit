@@ -1,0 +1,34 @@
+import { Clock, HelpCircle } from 'lucide-react';
+import { cn } from '@/lib/ui/cn';
+import { formatAge, parseLocalTimestamp } from '@/lib/ui/relative-time';
+
+interface DataFreshnessProps {
+  /** What the timestamp describes, e.g. "Catalog", "Odoo export". */
+  label: string;
+  /** ISO timestamp (local, as stored by the tool) or null when the source was never loaded. */
+  timestamp: string | null;
+  /** Older than this many hours is shown as stale. */
+  staleAfterHours?: number;
+  now?: Date;
+}
+
+/** Age of a data source. Stale or missing data is flagged with an icon and words, not colour alone. */
+export function DataFreshness({ label, timestamp, staleAfterHours = 24, now = new Date() }: DataFreshnessProps) {
+  const date = timestamp ? parseLocalTimestamp(timestamp) : null;
+  if (!date) {
+    return (
+      <span className={cn('inline-flex items-center gap-1.5 rounded-button px-2.5 py-1 text-sm font-semibold', 'text-status-noref bg-status-noref-bg')}>
+        <HelpCircle aria-hidden="true" className="size-4" />
+        {label}: chưa có dữ liệu
+      </span>
+    );
+  }
+  const stale = now.getTime() - date.getTime() > staleAfterHours * 3_600_000;
+  return (
+    <span className={cn('inline-flex items-center gap-1.5 rounded-button px-2.5 py-1 text-sm', stale ? 'font-semibold text-status-manual bg-status-manual-bg' : 'text-foreground-body')}>
+      <Clock aria-hidden="true" className="size-4" />
+      {label}: <time dateTime={date.toISOString()}>{formatAge(date, now)}</time>
+      {stale ? ' (đã cũ)' : null}
+    </span>
+  );
+}

@@ -1,0 +1,181 @@
+'use client';
+
+import { useTable, type RowData, type SortingState } from '@tanstack/react-table';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { EmptyState } from '@/components/ui/empty-state';
+import { cn } from '@/lib/ui/cn';
+import {
+  DEFAULT_ROW_HEIGHT,
+  createDataTableColumnHelper,
+  dataTableFeatures,
+  resolveUpdater,
+  type DataTableColumn,
+  type RowSelectionState,
+} from './data-table-features';
+import { SELECT_COLUMN_ID, SpacerRow, createSelectionColumn } from './selection-column';
+import { SortHeader, ariaSort } from './sort-header';
+
+export { createDataTableColumnHelper };
+export type { DataTableColumn, RowSelectionState };
+
+export interface DataTableProps<T extends RowData> {
+  data: readonly T[];
+  columns: readonly DataTableColumn<T>[];
+  /** Stable id per row (selection and React keys depend on it). */
+  getRowId: (row: T, index: number) => string;
+  /** Accessible name of the table, also used for the scroll region. */
+  label: string;
+  enableSelection?: boolean;
+  /** Controlled selection; omit to let the table keep it. */
+  rowSelection?: RowSelectionState;
+  onRowSelectionChange?: (next: RowSelectionState) => void;
+  /** Accessible name suffix for a row checkbox: "Chọn <label>". Defaults to the row number. */
+  getRowLabel?: (row: T) => string;
+  /** Fixed row height in px: the virtualizer needs it (long text is clamped to 2 lines; full text goes in a Drawer). */
+  rowHeight?: number;
+  overscan?: number;
+  /** Keep the first data column visible while scrolling sideways. */
+  stickyFirstColumn?: boolean;
+  /** Column id -> CSS width; switches the table to fixed layout so cells do not jump while scrolling. */
+  columnWidths?: Record<string, string | number>;
+  emptyState?: ReactNode;
+  className?: string;
+}
+
+const SELECT_WIDTH = 44;
+
+export function DataTable<T extends RowData>({
+  data,
+  columns,
+  getRowId,
+  label,
+  enableSelection = false,
+  rowSelection,
+  onRowSelectionChange,
+  getRowLabel,
+  rowHeight = DEFAULT_ROW_HEIGHT,
+  overscan = 8,
+  stickyFirstColumn = false,
+  columnWidths,
+  emptyState,
+  className,
+}: DataTableProps<T>) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [ownSelection, setOwnSelection] = useState<RowSelectionState>({});
+  const selection = rowSelection ?? ownSelection;
+
+  const columnDefs = useMemo(() => {
+    if (!enableSelection) return columns;
+    return [createSelectionColumn<T>(getRowLabel), ...columns];
+  }, [columns, enableSelection, getRowLabel]);
+
+  const table = useTable(
+    {
+      features: dataTableFeatures,
+      columns: columnDefs as DataTableColumn<T>[],
+      data: data as T[],
+      getRowId,
+      enableRowSelection: enableSelection,
+      state: { sorting, rowSelection: selection },
+      onSortingChange: (updater) => setSorting((prev) => resolveUpdater(updater, prev)),
+      onRowSelectionChange: (updater) => {
+        const next = resolveUpdater(updater, selection);
+        if (rowSelection === undefined) setOwnSelection(next);
+        onRowSelectionChange?.(next);
+      },
+    },
+    (state) => state,
+  );
+
+  const rows = table.getRowModel().rows;
+  // TanStack Virtual returns non-memoizable functions; the React Compiler skips this component, which is the intended outcome.
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const virtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => rowHeight,
+    overscan,
+    initialRect: { width: 1024, height: 640 },
+  });
+
+  if (data.length === 0) {
+    return <div className={cn('rounded-card border border-border bg-card', className)}>{emptyState ?? <EmptyState title="Không có dữ liệu" />}</div>;
+  }
+
+  const items = virtualizer.getVirtualItems();
+  const padTop = items[0]?.start ?? 0;
+  const padBottom = items.length ? virtualizer.getTotalSize() - items[items.length - 1]!.end : 0;
+  const colCount = table.getAllLeafColumns().length;
+
+  const stickyFor = (index: number): string => {
+    const firstData = enableSelection ? 1 : 0;
+    if (enableSelection && index === 0) return 'sticky left-0 z-[1]';
+    if (stickyFirstColumn && index === firstData) return cn('sticky z-[1]', enableSelection ? 'left-11' : 'left-0');
+    return '';
+  };
+  const widthFor = (id: string): string | number | undefined => (id === SELECT_COLUMN_ID ? SELECT_WIDTH : columnWidths?.[id]);
+
+  return (
+    <div
+      ref={scrollRef}
+      role="region"
+      aria-label={`${label} (cuộn để xem thêm)`}
+      tabIndex={0}
+      className={cn('max-h-[70dvh] overflow-auto rounded-card border border-border bg-card', className)}
+    >
+      <table aria-rowcount={rows.length + 1} className={cn('w-full border-collapse text-sm', columnWidths && 'table-fixed')}>
+        <caption className="sr-only">{label}</caption>
+        <thead>
+          {table.getHeaderGroups().map((group) => (
+            <tr key={group.id} aria-rowindex={1}>
+              {group.headers.map((header, i) => (
+                <th
+                  key={header.id}
+                  scope="col"
+                  aria-sort={header.column.getCanSort() ? ariaSort(header.column.getIsSorted()) : undefined}
+                  style={{ width: widthFor(header.column.id) }}
+                  className={cn('sticky top-0 z-[2] border-b border-border-strong bg-muted px-3 text-left font-heading text-xs text-foreground', stickyFor(i), stickyFor(i) && 'z-[3]')}
+                >
+                  {header.isPlaceholder ? null : (
+                    <SortHeader canSort={header.column.getCanSort()} sorted={header.column.getIsSorted()} onToggle={header.column.getToggleSortingHandler()}>
+                      <table.FlexRender header={header} />
+                    </SortHeader>
+                  )}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {padTop > 0 ? <SpacerRow height={padTop} colSpan={colCount} /> : null}
+          {items.map((item) => {
+            const row = rows[item.index]!;
+            const selected = row.getIsSelected();
+            return (
+              <tr
+                key={row.id}
+                data-row=""
+                data-selected={selected || undefined}
+                aria-rowindex={item.index + 2}
+                aria-selected={enableSelection ? selected : undefined}
+                style={{ height: rowHeight }}
+                className="border-b border-border data-[selected]:bg-primary-tint/40 hover:bg-muted/60"
+              >
+                {row.getAllCells().map((cell, i) => (
+                  <td key={cell.id} className={cn('overflow-hidden px-3 py-1 align-middle', stickyFor(i) && 'bg-card', stickyFor(i))}>
+                    <div className="line-clamp-2 wrap-anywhere">
+                      <table.FlexRender cell={cell} />
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+          {padBottom > 0 ? <SpacerRow height={padBottom} colSpan={colCount} /> : null}
+        </tbody>
+      </table>
+    </div>
+  );
+}
