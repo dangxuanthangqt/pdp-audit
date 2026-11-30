@@ -1,72 +1,109 @@
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { closeHandle, openDatabase, type DbHandle } from '@/lib/db/client';
-import { completeJob, failJob, failStaleJobs, getJob, nowIso, setProgress, touchHeartbeat } from '@/lib/db/jobs-repo';
-import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
+// Pure worker module (no top-level side effects). The process entry is worker/main.ts.
+import type { DbHandle } from '@/lib/db/client';
+import { completeJob, failJob, failRunningJobs, getJob, setProgress, touchHeartbeat } from '@/lib/db/jobs-repo';
+import { nowIso } from '@/lib/db/time';
+import {
+  acquireWorkerLock,
+  LOCK_EXPIRY_MS,
+  releaseWorkerLock,
+  touchWorkerLock,
+  WorkerLockError,
+} from '@/lib/db/worker-lock';
 import { claimNextJob } from './claim';
 import { handlers as defaultHandlers, isJobType, type HandlerRegistry } from './handler-registry';
+
+export { WorkerLockError };
 
 export interface WorkerOptions {
   handle: DbHandle;
   handlers?: HandlerRegistry;
   /** Queue poll interval (default 2 s). */
   pollMs?: number;
-  /** Heartbeat interval while a job runs (default 10 s). */
+  /** Heartbeat interval for the running job and for the singleton lock (default 10 s). */
   heartbeatMs?: number;
-  /** A running job without a heartbeat for this long belongs to a dead worker (default 60 s). */
-  staleMs?: number;
+  /** A lock whose heartbeat is older than this is taken over even if its pid looks alive (default 10 min). */
+  lockExpiryMs?: number;
+  /** Time source, injectable for tests. */
+  clock?: () => Date;
+  log?: (message: string) => void;
 }
 
 export interface Worker {
-  /** Recover stale jobs, then claim and run at most one job. Resolves true when a job ran. */
+  /** Claim and run at most one job. Resolves true when a job ran. Does not take the lock or recover anything. */
   tick(): Promise<boolean>;
-  /** Poll until stop() is called. */
+  /**
+   * Take the singleton lock (throws WorkerLockError when another worker is alive), fail the jobs a
+   * dead worker left `running`, then poll until stop(). Releases the lock when it ends.
+   */
   start(): Promise<void>;
-  /** Abort the running job (marked failed "stopped") and end the poll loop. */
+  /** Abort the running job (marked failed "stopped") and end the poll loop. Never throws. */
   stop(): void;
 }
 
-const log = (msg: string) => console.log(`[worker ${nowIso()}] ${msg}`);
 const messageOf = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
+class JobLostError extends Error {
+  constructor(id: number) {
+    super(`job ${id} is no longer running (failed or stopped externally)`);
+    this.name = 'JobLostError';
+  }
+}
+
 export function createWorker(opts: WorkerOptions): Worker {
-  const { handle, handlers = defaultHandlers, pollMs = 2000, heartbeatMs = 10_000, staleMs = 60_000 } = opts;
+  const { handle, handlers = defaultHandlers, pollMs = 2000, heartbeatMs = 10_000, lockExpiryMs = LOCK_EXPIRY_MS } = opts;
+  const clock = opts.clock ?? (() => new Date());
+  const now = () => nowIso(clock());
+  const log = opts.log ?? ((msg: string) => console.log(`[worker ${now()}] ${msg}`));
   const { db, sqlite } = handle;
   const controller = new AbortController();
   let runningId: number | null = null;
 
   async function runJob(id: number): Promise<void> {
-    const job = getJob(db, id);
-    if (!job) return;
+    // The job controller aborts when the worker stops OR when the job is lost (0 rows touched).
+    const job$ = new AbortController();
+    const abortWithWorker = () => job$.abort();
+    controller.signal.addEventListener('abort', abortWithWorker, { once: true });
     runningId = id;
     const heartbeat = setInterval(() => {
       try {
-        touchHeartbeat(db, id);
+        if (touchHeartbeat(db, id, now())) return;
+        log(`job ${id} is no longer running (failed or stopped externally): aborting its handler`);
       } catch (err) {
-        log(`heartbeat failed for job ${id}: ${messageOf(err)}`);
+        log(`heartbeat failed for job ${id}: ${messageOf(err)}; aborting its handler`);
       }
+      job$.abort();
     }, heartbeatMs);
+    let type = '?';
     try {
+      const job = getJob(db, id);
+      if (!job) throw new Error(`job ${id} disappeared after claim`);
+      type = job.type;
       if (!isJobType(job.type)) throw new Error(`No handler registered for job type "${job.type}"`);
       const result = await handlers[job.type]({
         job,
         handle,
-        signal: controller.signal,
-        progress: (current, total, message) => setProgress(db, id, { current, total, message }),
+        signal: job$.signal,
+        progress: (current, total, message) => {
+          if (!setProgress(db, id, { current, total, message }, now())) {
+            job$.abort();
+            throw new JobLostError(id);
+          }
+        },
       });
-      if (completeJob(db, id, result)) log(`job ${id} (${job.type}) done`);
+      if (completeJob(db, id, result, now())) log(`job ${id} (${type}) done`);
+      else log(`job ${id} (${type}) result discarded: job is no longer running (failed or stopped externally)`);
     } catch (err) {
-      if (failJob(db, id, messageOf(err))) log(`job ${id} (${job.type}) failed: ${messageOf(err)}`);
+      if (failJob(db, id, messageOf(err), now())) log(`job ${id} (${type}) failed: ${messageOf(err)}`);
+      else log(`job ${id} (${type}) ended with "${messageOf(err)}" but is no longer running; status left unchanged`);
     } finally {
       clearInterval(heartbeat);
+      controller.signal.removeEventListener('abort', abortWithWorker);
       runningId = null;
     }
   }
 
   async function tick(): Promise<boolean> {
-    const recovered = failStaleJobs(db, staleMs);
-    if (recovered > 0) log(`marked ${recovered} stale running job(s) failed (worker restarted)`);
-    const id = claimNextJob(sqlite, nowIso());
+    const id = claimNextJob(sqlite, now());
     if (id === null) return false;
     await runJob(id);
     return true;
@@ -87,50 +124,47 @@ export function createWorker(opts: WorkerOptions): Worker {
   }
 
   async function start(): Promise<void> {
-    while (!controller.signal.aborted) {
+    const token = acquireWorkerLock(sqlite, clock(), lockExpiryMs);
+    const lockBeat = setInterval(() => {
       try {
-        if (await tick()) continue; // more work may be queued: skip the wait
+        if (touchWorkerLock(sqlite, token, clock())) return;
+        log('worker lock was taken over by another process: stopping');
       } catch (err) {
-        log(`tick failed: ${messageOf(err)}`);
+        log(`lock heartbeat failed: ${messageOf(err)}`);
+        return;
       }
-      await idle(pollMs);
+      stop();
+    }, heartbeatMs);
+    lockBeat.unref();
+    try {
+      const recovered = failRunningJobs(db, now());
+      if (recovered > 0) log(`marked ${recovered} job(s) left running by a dead worker as failed (worker restarted)`);
+      while (!controller.signal.aborted) {
+        try {
+          if (await tick()) continue; // more work may be queued: skip the wait
+        } catch (err) {
+          log(`tick failed: ${messageOf(err)}`);
+        }
+        await idle(pollMs);
+      }
+    } finally {
+      clearInterval(lockBeat);
+      try {
+        releaseWorkerLock(sqlite, token);
+      } catch (err) {
+        log(`could not release the worker lock: ${messageOf(err)}`);
+      }
     }
   }
 
   function stop(): void {
-    if (runningId !== null && failJob(db, runningId, 'stopped')) log(`job ${runningId} stopped`);
+    try {
+      if (runningId !== null && failJob(db, runningId, 'stopped', now())) log(`job ${runningId} stopped`);
+    } catch (err) {
+      log(`could not mark job ${runningId} stopped: ${messageOf(err)}`); // e.g. SQLITE_BUSY: still abort below
+    }
     controller.abort();
   }
 
   return { tick, start, stop };
-}
-
-async function main(): Promise<void> {
-  loadLocalEnv();
-  const file = getDbFilePath();
-  const handle = openDatabase(file);
-  const worker = createWorker({ handle });
-  log(`started, database ${file}`);
-
-  let stopping = false;
-  const onSignal = (signal: string) => {
-    if (stopping) process.exit(1); // second signal: do not wait for the handler
-    stopping = true;
-    log(`${signal} received, stopping`);
-    worker.stop();
-  };
-  process.on('SIGINT', () => onSignal('SIGINT'));
-  process.on('SIGTERM', () => onSignal('SIGTERM'));
-
-  await worker.start();
-  closeHandle(handle);
-  log('stopped');
-}
-
-const entry = process.argv[1];
-if (entry && import.meta.url === pathToFileURL(path.resolve(entry)).href) {
-  main().catch((err) => {
-    console.error(`[worker] fatal: ${messageOf(err)}`);
-    process.exit(1);
-  });
 }

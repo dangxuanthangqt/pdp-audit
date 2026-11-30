@@ -4,7 +4,7 @@ import { createWorker } from '@/worker/index';
 import type { HandlerRegistry } from '@/worker/handler-registry';
 import { useTempDb } from './helpers/temp-db';
 
-const fast = { pollMs: 5, heartbeatMs: 5, staleMs: 60_000 };
+const fast = { pollMs: 5, heartbeatMs: 5 };
 
 describe('worker', () => {
   const temp = useTempDb();
@@ -12,7 +12,9 @@ describe('worker', () => {
   it('claims a noop job end to end: queued -> running -> done, with heartbeat', async () => {
     const handle = temp.open();
     const id = enqueueJob(handle.db, { type: 'noop', payload: { sleepMs: 40 } });
-    const worker = createWorker({ handle, ...fast });
+    let seconds = 0; // timestamps have 1 s resolution: advance a fake clock instead of waiting
+    const clock = () => new Date(2026, 10, 30, 10, 0, seconds++);
+    const worker = createWorker({ handle, clock, ...fast });
     expect(await worker.tick()).toBe(true);
     const job = getJob(handle.db, id);
     expect(job).toMatchObject({ status: 'done', error: null, progressCurrent: 1, progressTotal: 1 });
@@ -40,17 +42,6 @@ describe('worker', () => {
     await createWorker({ handle, ...fast }).tick();
     expect(getJob(handle.db, id)).toMatchObject({ status: 'failed' });
     expect(getJob(handle.db, id)?.error).toMatch(/does-not-exist/);
-  });
-
-  it('recovers a stale running job on startup, then runs the next one', async () => {
-    const handle = temp.open();
-    handle.sqlite
-      .prepare("insert into jobs(type, status, created_at, started_at, heartbeat_at) values ('noop','running','2020-01-01T00:00:00.000Z','2020-01-01T00:00:00.000Z','2020-01-01T00:00:00.000Z')")
-      .run();
-    const next = enqueueJob(handle.db, { type: 'noop' });
-    await createWorker({ handle, ...fast }).tick();
-    expect(getJob(handle.db, 1)).toMatchObject({ status: 'failed', error: 'worker restarted' });
-    expect(getJob(handle.db, next)?.status).toBe('done');
   });
 
   it('stop() marks the running job failed with "stopped" and aborts the handler', async () => {

@@ -7,7 +7,7 @@ import { openDatabase } from '@/lib/db/client';
 import { claimNextJob } from '@/worker/claim';
 import { useTempDb } from './helpers/temp-db';
 
-const NOW = '2026-11-30T10:00:00.000Z';
+const NOW = '2026-11-30T10:00:00';
 
 describe('claimNextJob', () => {
   const temp = useTempDb();

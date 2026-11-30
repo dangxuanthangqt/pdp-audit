@@ -24,7 +24,7 @@ for (;;) {
   const round = Atomics.load(gate, 0);
   if (round < 0) break;
   seen = round;
-  const id = claimNextJob(sqlite, new Date().toISOString());
+  const id = claimNextJob(sqlite, new Date().toISOString().slice(0, 19));
   parentPort.postMessage({ round, id });
 }
 sqlite.close();

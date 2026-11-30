@@ -1,8 +1,7 @@
-import { and, eq, isNull, lt, or, sql } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import type { AppDb } from './client';
 import { jobs, type JobRow } from './schema/jobs';
-
-export const nowIso = (): string => new Date().toISOString();
+import { nowIso } from './time';
 
 export interface EnqueueInput {
   type: string;
@@ -25,8 +24,9 @@ export function getJob(db: AppDb, id: number): JobRow | undefined {
 
 const running = (id: number) => and(eq(jobs.id, id), eq(jobs.status, 'running'));
 
-export function touchHeartbeat(db: AppDb, id: number, now: string = nowIso()): void {
-  db.update(jobs).set({ heartbeatAt: now }).where(running(id)).run();
+/** Returns false when the job is no longer `running` (failed externally, stopped): the caller must abort. */
+export function touchHeartbeat(db: AppDb, id: number, now: string = nowIso()): boolean {
+  return db.update(jobs).set({ heartbeatAt: now }).where(running(id)).run().changes > 0;
 }
 
 export interface Progress {
@@ -35,11 +35,18 @@ export interface Progress {
   message?: string | null;
 }
 
-export function setProgress(db: AppDb, id: number, p: Progress): void {
-  db.update(jobs)
-    .set({ progressCurrent: p.current, progressTotal: p.total ?? null, progressMessage: p.message ?? null })
+/**
+ * Reports progress and counts as a heartbeat (a handler that reports progress is alive even
+ * when a long synchronous step starves the heartbeat timer). Returns false when the job is
+ * no longer `running`.
+ */
+export function setProgress(db: AppDb, id: number, p: Progress, now: string = nowIso()): boolean {
+  const res = db
+    .update(jobs)
+    .set({ progressCurrent: p.current, progressTotal: p.total ?? null, progressMessage: p.message ?? null, heartbeatAt: now })
     .where(running(id))
     .run();
+  return res.changes > 0;
 }
 
 /** Returns false when the job already left `running` (stopped, recovered): never overwrite that. */
@@ -58,23 +65,15 @@ export function failJob(db: AppDb, id: number, error: string, now: string = nowI
 }
 
 /**
- * Startup recovery: a `running` job whose last heartbeat (or start, when it never wrote one)
- * is older than `staleMs` belongs to a dead worker. Returns how many jobs were failed.
+ * Worker startup only, and only after the singleton lock is held: with no other live worker,
+ * every job still `running` belongs to a dead process. Never call this from the poll loop,
+ * where a "stale-looking" job may be a live one whose heartbeat timer is starved.
  */
-export function failStaleJobs(db: AppDb, staleMs: number, now: string = nowIso()): number {
-  const cutoff = new Date(Date.parse(now) - staleMs).toISOString();
+export function failRunningJobs(db: AppDb, now: string = nowIso(), reason = 'worker restarted'): number {
   const res = db
     .update(jobs)
-    .set({ status: 'failed', finishedAt: now, error: 'worker restarted' })
-    .where(
-      and(
-        eq(jobs.status, 'running'),
-        or(
-          lt(jobs.heartbeatAt, cutoff),
-          and(isNull(jobs.heartbeatAt), lt(sql`coalesce(${jobs.startedAt}, ${jobs.createdAt})`, cutoff)),
-        ),
-      ),
-    )
+    .set({ status: 'failed', finishedAt: now, error: reason })
+    .where(eq(jobs.status, 'running'))
     .run();
   return res.changes;
 }
