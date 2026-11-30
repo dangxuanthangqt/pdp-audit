@@ -1,7 +1,7 @@
 // The batched collection listing (W2) against the Python tool on the golden snapshot (env PARITY_PYTHON_DB; skipped
 // without it): the snapshot is migrated, then for holiday-card-packs (63 products) and holiday-cards (1,240) the product
 // order, every row's status and review, the FAIL / MANUAL / NO_REFERENCE counts and the listing under six filters must
-// equal what Python's views.collection_view produced (tests/fixtures/golden/listing-golden.json, written by
+// equal what Python's views.collection_view produced (fixtures/listing-golden.json next to this file, written by
 // scripts/python/export-listing-golden.py from the same snapshot).
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -30,7 +30,7 @@ interface Golden {
 }
 
 const src = process.env.PARITY_PYTHON_DB?.trim();
-const golden = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../fixtures/golden/listing-golden.json'), 'utf8')) as Golden;
+const golden = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures/listing-golden.json'), 'utf8')) as Golden;
 const sha = (text: string | Buffer) => createHash('sha256').update(text).digest('hex');
 const VARIANT_FILTERS: Record<string, Partial<Filters>> = {
   default: {}, issues: { issues: true }, price_fail: { area: 'price', status: 'FAIL' }, review_blank: { review: 'blank' },

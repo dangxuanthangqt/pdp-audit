@@ -7,7 +7,8 @@ snapshot's sha256, which tests/unit/views-extra/listing-golden-parity.test.ts co
 
     GOLDEN_SCRATCH=<folder holding audit-golden-pristine.db + audit-golden-source.json> python scripts/python/export-listing-golden.py
 
-Writes tests/fixtures/golden/listing-golden.json (committed: public product handles, statuses and counts only).
+Writes tests/unit/views-extra/fixtures/listing-golden.json (committed next to its test: public product handles, statuses
+and counts only; tests/fixtures/golden/ belongs to the phase 00 exporters and their MANIFEST).
 """
 from __future__ import annotations
 
@@ -15,7 +16,9 @@ import hashlib
 import json
 from collections import Counter
 
-from _common import GOLDEN, open_copy, snapshot_info, write_json
+from _common import WEB_ROOT, open_copy, snapshot_info, write_json
+
+OUT = WEB_ROOT / "tests" / "unit" / "views-extra" / "fixtures" / "listing-golden.json"
 
 COLLECTIONS = ["holiday-card-packs", "holiday-cards"]
 VARIANTS = {
@@ -64,7 +67,7 @@ def main() -> None:
             "variants": variants,
         }
         print(handle, len(products), "products", out["collections"][handle]["row_status_counts"])
-    write_json(GOLDEN / "listing-golden.json", out)
+    write_json(OUT, out)
 
 
 if __name__ == "__main__":
