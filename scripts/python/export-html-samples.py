@@ -8,6 +8,8 @@ Writes (large/html-samples/, gitignored):
   parsed.json                {"<kind>/<name>": output of the Python parsers}
   description-parse-check.json   parse_description re-run over every description_html in the DB vs the stored columns
 and a small committed subset in tests/fixtures/golden/html-samples-small/ (same layout, see SMALL_*).
+The committed subset has its public client tokens replaced by placeholders (_scrub_public_tokens.py) and its parsed.json
+is computed from the scrubbed bodies; large/ keeps the originals.
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ import shutil
 from pathlib import Path
 
 from _common import AUDIT_ROOT, GOLDEN, LARGE, open_copy, python_types, write_json, write_text
+from _scrub_public_tokens import leftovers, scrub
 from _synthetic_html import DESCRIPTION_CASES, SYNTHETIC_HTML
 
 CACHE = AUDIT_ROOT / "data" / "cache" / "http"
@@ -163,10 +166,27 @@ def main() -> None:
     # ---- committed subset: smallest sample of each interesting class
     small_parsed: dict[str, dict] = {}
 
+    def reparse(kind: str, name: str, body: str) -> dict:
+        """What the Python parsers return for the committed (scrubbed) body."""
+        if kind == "pdp":
+            return parse_pdp_html(body)
+        if kind == "collection" or (kind == "synthetic" and parsed[f"synthetic/{name}"]["kind"] == "collection"):
+            own = name if kind == "collection" else "own-handle"
+            out = {"grid_config": parse_collection_grid_config(body), "bubbles": [list(b) for b in parse_collection_bubbles(body, own)],
+                   "bubbles_without_own_handle_filter": [list(b) for b in parse_collection_bubbles(body)],
+                   "site_link_handles": sorted(data.site_link_handles(body))}
+            return {"kind": "collection", **out} if kind == "synthetic" else out
+        if kind == "synthetic":
+            return {"kind": "pdp", **parse_pdp_html(body)}
+        rec = normalize_product_js(json.loads(body)) if kind == "js" else normalize_product(json.loads(body))
+        return {"normalized": rec, "python_types": python_types(rec)}
+
     def commit(kind: str, name: str, ext: str) -> None:
-        src = OUT / kind / f"{name}.{ext}"
-        write_text(SMALL / kind / f"{name}.{ext}", src.read_text(encoding="utf-8"))
-        small_parsed[f"{kind}/{name}"] = parsed[f"{kind}/{name}"]
+        body = scrub((OUT / kind / f"{name}.{ext}").read_text(encoding="utf-8"))
+        if leftovers(body):
+            raise SystemExit(f"public token left in committed {kind}/{name}: {leftovers(body)[:3]}")
+        write_text(SMALL / kind / f"{name}.{ext}", body)
+        small_parsed[f"{kind}/{name}"] = reparse(kind, name, body)
 
     def smallest(kind: str, pred, n: int = 1):
         rows = [(size, name, ext) for name, ext, size in chosen.get(kind, []) if pred(parsed[f"{kind}/{name}"])]
