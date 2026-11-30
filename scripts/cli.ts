@@ -3,6 +3,7 @@
 // running it does the work; otherwise the CLI runs the queue itself (one job at a time either way).
 // Exit codes as in Python: 0 ok, 1 failed, 2 Odoo or rule-file problem.
 
+import '@/lib/db/load-local-env-on-import';
 import { closeHandle, openDatabase } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { makeCliContext, type CliCommand } from '@/lib/jobs/cli-runner';

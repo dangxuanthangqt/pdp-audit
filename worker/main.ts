@@ -1,5 +1,6 @@
 // Process entry for `npm run worker`. No "am I the main module" guard on purpose: that check is
 // fragile on Windows (drive-letter case, 8.3 paths, symlinks) and would exit 0 without running.
+import '@/lib/db/load-local-env-on-import';
 import { closeHandle, openDatabase } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { nowIso } from '@/lib/db/time';
