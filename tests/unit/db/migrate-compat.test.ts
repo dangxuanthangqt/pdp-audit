@@ -43,7 +43,8 @@ describe('migration compatibility', () => {
     runMigrations(old, oldDir);
     closeHandle(old);
 
-    expect(() => openDatabase(file)).toThrow(/incompatible pre-release schema.*Back it up and delete it.*db:migrate/s);
+    expect(() => openDatabase(file)).toThrow(/incompatible schema.*Do not delete it.*db:backup.*backups/s);
+    expect(() => openDatabase(file)).not.toThrow(/delete it \(/);
 
     const check = openDatabase(file, { migrate: false }); // still the old schema, untouched
     temp.adopt(check);

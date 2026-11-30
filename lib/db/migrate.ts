@@ -26,8 +26,9 @@ function appliedMigrations(handle: Pick<DbHandle, 'sqlite'>): AppliedMigration[]
 export class IncompatibleSchemaError extends Error {
   constructor(file: string, detail: string) {
     super(
-      `Database ${file} was created by an incompatible pre-release schema (${detail}). ` +
-        'Back it up and delete it (also its -wal and -shm files), then rerun `npm run db:migrate`.',
+      `Database ${file} has an incompatible schema (${detail}). Do not delete it: it may hold reviews and sign-offs. ` +
+        'Stop the web app and the worker, keep a copy (`npm run db:backup` with the version that created it), ' +
+        'and restore a database from the backups folder made by this version, or ask the maintainer to migrate it.',
     );
     this.name = 'IncompatibleSchemaError';
   }
