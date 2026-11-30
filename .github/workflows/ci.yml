@@ -8,10 +8,16 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same ref makes the older run pointless.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     name: verify (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -24,6 +30,22 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      # .npmrc sets ignore-scripts=true, so a new dependency with an install script would
+      # silently not run it. Fail until a human reviews the package and adds it here.
+      - name: Install scripts only from the reviewed allowlist
+        shell: bash
+        run: |
+          node -e "
+          const allowed = new Set(['esbuild', 'fsevents']);
+          const lock = require('./package-lock.json');
+          const bad = Object.entries(lock.packages)
+            .filter(([, p]) => p.hasInstallScript)
+            .map(([k]) => k.split('node_modules/').pop())
+            .filter((name) => !allowed.has(name));
+          if (bad.length) { console.error('Unreviewed install scripts: ' + bad.join(', ')); process.exit(1); }
+          console.log('install-script packages are all on the allowlist');
+          "
+
       - name: Install (no native compile allowed)
         run: npm ci
 
@@ -35,7 +57,16 @@ jobs:
           fi
           node -e "const D=require('better-sqlite3'); const d=new D(':memory:'); console.log('sqlite', d.prepare('select sqlite_version() v').get().v)"
 
+      - name: Migrations match the schema (no drift)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npx drizzle-kit generate
+          if [ -n "$(git status --porcelain -- lib/db/migrations)" ]; then
+            echo "Schema changed without a committed migration. Run npm run db:generate."; git status --short -- lib/db/migrations; exit 1
+          fi
+
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - run: npm test # includes the real-process worker smoke test (claim noop, SIGINT)
       - run: npm run build

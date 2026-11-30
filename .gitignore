@@ -10,6 +10,12 @@ next-env.d.ts
 data/
 ai-queue/
 
+# SQLite files (incl. -wal / -shm / VACUUM copies) and Odoo exports must never be committed
+*.db
+*.db-*
+*.sqlite*
+*.xlsx
+
 # secrets (only the template is tracked)
 .env*
 !.env.example

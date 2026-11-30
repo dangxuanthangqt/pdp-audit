@@ -21,7 +21,7 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 | Script | What it does |
 |---|---|
 | `npm run dev` / `start` | Next.js on 127.0.0.1:3000 |
-| `npm run worker` | Background worker (poll 2 s, heartbeat 10 s) |
+| `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
 | `npm run build` | `next build` |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`); this is the CI gate |
@@ -36,7 +36,7 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 
 ## Environment
 
-Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the worker and `db:migrate` load it via `process.loadEnvFile`. Variables already set in the shell win. `PDP_DATA_DIR` moves the database, uploads and backups (default `./data`, git-ignored).
+Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the worker and `db:migrate` load it via `process.loadEnvFile`. Variables already set in the shell win. `PDP_DATA_DIR` moves the database, uploads and backups (default `./data`, git-ignored). `PDP_TIMEZONE` (IANA name, e.g. `Asia/Ho_Chi_Minh`) sets the zone used for stored timestamps; default is the machine zone, like the Python tool.
 
 ## Database
 
@@ -44,13 +44,18 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 - Pragmas on every connection: `journal_mode=WAL`, `busy_timeout=5000`, `foreign_keys=ON`, `synchronous=NORMAL`. WAL refuses to start on a network share; keep `PDP_DATA_DIR` on a local disk.
 - One connection per process (`getDbHandle()` in `lib/db/client.ts`, cached on `globalThis` for HMR, opened lazily so `next build` never touches the file). Use Drizzle (`getDb()`); the raw handle (`getSqlite()`) is only for pragma, `VACUUM INTO` and the job claim.
 - Web and worker starting together on a fresh file is safe: the WAL switch and the migration both retry on `SQLITE_BUSY` (covered by a test).
-- Keys use `sku`, which holds the product key: the SKU, or the handle when a product has no SKU.
+- Timestamps: one helper, `nowIso()` in `lib/db/time.ts`, identical to Python `db.now_iso()`: local naive time `YYYY-MM-DDTHH:MM:SS` (no `Z`, no fraction). Python compares these strings, so never write `toISOString()` to the database. Zone = machine zone or `PDP_TIMEZONE`; do not change it once data exists.
+- Keys: `products` is keyed by `handle` (like Python); `sku` is an indexed, non-unique column with the real SKU (NULL if none), so two handles may share a SKU. `collection_products` is keyed by `(collection, handle)`. `check_results`, `reviews`, `signoffs`, `image_checks` use the product key `sku || handle` (Python `signoff.product_key`), derived in code.
+- `products.price` / `compare_at_price` are always floats in Python (`19.0`); the fingerprint must format them as floats by field name. `odoo_products.data_types` records each field's Python type (`int|float|str|bool|none`) because JSON loses `19.0` vs `19`.
+- Before applying a pending migration to a database that already has data, `runMigrations` copies it to `<data dir>/backups/pre-migrate-<time>-<pid>.db` (`VACUUM INTO`). Drizzle is forward-only; restore by copying that file back over the database.
 
 ## Worker
 
 - `worker/claim.ts`: one atomic `UPDATE ... RETURNING` claims the oldest queued job, and only when no job is running.
-- Heartbeat every 10 s while a handler runs. Before each claim the worker fails any `running` job without a heartbeat for 60 s (`worker restarted`), so a crashed worker cannot block the queue.
-- SIGINT / SIGTERM: the running job is marked `failed` ("stopped"), the handler's `AbortSignal` fires, the DB closes. A second signal exits immediately.
+- Singleton: `start()` takes a lock row in `meta` (`worker_lock`: pid + heartbeat). A second worker is refused (`Another worker is already running`, exit code 1). A lock whose pid is dead is taken over at once; a live pid with a heartbeat older than 10 minutes counts as a recycled pid.
+- Recovery happens once, at startup, after the lock is held: every job still `running` belonged to a dead worker and is failed (`worker restarted`). The poll loop never recovers anything, so a live job with a starved heartbeat timer is never failed.
+- Heartbeat every 10 s while a handler runs; `progress()` also writes `heartbeat_at`. If a heartbeat or progress update touches 0 rows (job failed externally), the handler's `AbortSignal` fires, `progress()` throws, and a result that cannot be saved is logged ("no longer running"), not dropped silently.
+- Stop signals: SIGINT, SIGTERM, SIGHUP and (Windows) SIGBREAK mark the running job `failed` ("stopped"), fire the handler's `AbortSignal`, release the lock and close the DB. A second signal exits immediately.
 - Add a job type: extend `JOB_TYPES` and register a handler in `worker/handler-registry.ts`.
 
 ## better-sqlite3
@@ -72,7 +77,7 @@ git clone <repo> pdp-audit-web; cd pdp-audit-web
 npm ci                                        # must finish without compiling (no node-gyp, no Python / Visual Studio)
 Test-Path node_modules\better-sqlite3\build   # expect False
 npm run db:migrate                            # opens the DB in WAL mode
-npm test                                      # WAL + worker claim of a noop job + 100-round claim race
+npm test                                      # WAL + 100-round claim race + real worker process (claim noop; on Windows SIGINT just ends it)
 npm run build
 ```
 
