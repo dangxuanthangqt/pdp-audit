@@ -3,6 +3,7 @@
 //   409 {error, job}                the same job is already queued or running (the page follows that one)
 //   422 {error, rules}              a checking job while a rule file is invalid (decision W4)
 //   400 {error, issues}             bad body
+//   413 / 415                       body over 16 KB (Content-Length checked before reading) / not application/json
 // GET /api/jobs?status=queued|running|done|failed&limit=N: the latest jobs (Job contract), newest first.
 
 import { desc, eq } from 'drizzle-orm';
@@ -13,7 +14,7 @@ import { JOB_STATUSES } from '@/lib/domain/job-status';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
 import { toJobContract } from '@/lib/jobs/job-contract';
 import { JobRequest } from '@/lib/jobs/job-types';
-import { jsonError, rejectCrossSite } from '@/lib/jobs/request-guards';
+import { HttpError, isJsonRequest, jsonError, readBodyText, rejectCrossSite } from '@/lib/jobs/request-guards';
 import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
@@ -24,12 +25,12 @@ const MAX_BODY_BYTES = 16 * 1024;
 export async function POST(request: Request): Promise<Response> {
   const refused = rejectCrossSite(request);
   if (refused) return refused;
+  if (!isJsonRequest(request)) return jsonError(415, 'Send the request body as application/json.');
   let body: unknown;
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY_BYTES) return jsonError(413, 'Request body too large.');
-    body = JSON.parse(text || '{}');
-  } catch {
+    body = JSON.parse((await readBodyText(request, MAX_BODY_BYTES)) || '{}');
+  } catch (err) {
+    if (err instanceof HttpError) return jsonError(err.status, err.message);
     return jsonError(400, 'The request body is not JSON.');
   }
   const parsed = JobRequest.safeParse(body);
@@ -55,6 +56,8 @@ const ListQuery = z.object({
 });
 
 export function GET(request: Request): Response {
+  const refused = rejectCrossSite(request);
+  if (refused) return refused;
   const q = ListQuery.safeParse(Object.fromEntries(new URL(request.url).searchParams));
   if (!q.success) return jsonError(400, 'Invalid query: status must be a job status and limit 1–200.');
   try {

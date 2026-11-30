@@ -1,10 +1,14 @@
+// GET /api/health: database reachable, WAL on, queued / running job counts. Localhost only, like every API route.
 import { NextResponse } from 'next/server';
 import { getSqlite } from '@/lib/db/client';
+import { rejectCrossSite } from '@/lib/jobs/request-guards';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export function GET() {
+export function GET(request: Request) {
+  const refused = rejectCrossSite(request);
+  if (refused) return refused;
   try {
     const sqlite = getSqlite();
     const journalMode = String(sqlite.pragma('journal_mode', { simple: true }));

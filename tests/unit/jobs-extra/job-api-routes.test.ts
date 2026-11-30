@@ -14,7 +14,9 @@ beforeEach(() => void tmp.useAppDb());
 
 const BASE = 'http://127.0.0.1:3000';
 const post = (body: unknown, headers: Record<string, string> = {}, base = BASE) =>
-  POST(new Request(`${base}/api/jobs`, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers }));
+  POST(new Request(`${base}/api/jobs`, {
+    method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers },
+  }));
 const getOne = (id: string) => getJobRoute(new Request(`${BASE}/api/jobs/${id}`), { params: Promise.resolve({ id }) });
 const jobCount = () => scalar(getDbHandle(), 'SELECT COUNT(*) FROM jobs');
 

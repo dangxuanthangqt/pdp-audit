@@ -31,6 +31,9 @@ export function catalogAge(refreshedAt: string | null, now: string = nowIso()): 
   return hours < 48 ? `${pyFormatFixed(hours, 0)} h` : `${pyFormatFixed(hours / 24, 0)} days`;
 }
 
+/** A rule file path as the lists key it: "/" separators whatever the OS wrote (RuleFileError.file uses "\\" on Windows). */
+export const ruleFileKey = (file: string): string => file.replaceAll('\\', '/');
+
 /** Rule files in Python's list: rules/*.yaml (sorted), then config/settings.yaml and config/recipient_aliases.yaml. */
 function ruleFiles(root: string): string[] {
   const dir = path.join(root, 'rules');
@@ -41,7 +44,7 @@ function ruleFiles(root: string): string[] {
 /** The `rules` part: name, modified (local, minutes) and the error lines of an invalid file. */
 export function ruleStatus(rulesResult: LoadRulesResult = loadAllRules(), root: string = getProjectRoot()): DataStatus['rules'] {
   const errors = new Map<string, string>();
-  if (!rulesResult.ok) for (const e of rulesResult.errors) errors.set(e.file.split(path.sep).join('/'), e.lines.join('\n'));
+  if (!rulesResult.ok) for (const e of rulesResult.errors) errors.set(ruleFileKey(e.file), e.lines.join('\n'));
   const out: DataStatus['rules'] = [];
   const listed = ruleFiles(root);
   for (const rel of [...listed, ...[...errors.keys()].filter((f) => !listed.includes(f))]) {

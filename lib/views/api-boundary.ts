@@ -5,23 +5,15 @@
 
 import { z } from 'zod';
 import { isValidHandle } from '@/lib/fetch/storefront';
-import { jsonError, rejectCrossSite } from '@/lib/jobs/request-guards';
+import { HttpError, isJsonRequest, jsonError, readBodyText, rejectCrossSite } from '@/lib/jobs/request-guards';
 import { UntypedOdooNumberError } from '@/lib/signoff/snapshot';
 import { InvalidReviewStatusError } from '@/lib/signoff/reviews';
 
-export { jsonError };
+export { HttpError, jsonError };
 
 const MAX_BODY_BYTES = 1024 * 1024;
 /** Longest note accepted (review and Done notes). */
 export const MAX_NOTE = 5000;
-
-/** An HTTP answer raised from inside a handler. */
-export class HttpError extends Error {
-  constructor(readonly status: number, message: string, readonly extra: Record<string, unknown> = {}) {
-    super(message);
-    this.name = 'HttpError';
-  }
-}
 
 /** A Shopify handle from a route param or body (letters, digits, "_", "-"). */
 export const Handle = z.string().refine(isValidHandle, 'not a valid product or collection handle');
@@ -31,11 +23,8 @@ const issuesText = (e: z.ZodError): string => e.issues.map((i) => `${i.path.join
 
 /** The JSON body of a mutation, validated. Requires a JSON content type (a cross-site form cannot send one). */
 export async function readJson<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
-  if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) {
-    throw new HttpError(415, 'Send the request body as application/json.');
-  }
-  const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) throw new HttpError(413, 'Request body too large.');
+  if (!isJsonRequest(request)) throw new HttpError(415, 'Send the request body as application/json.');
+  const text = await readBodyText(request, MAX_BODY_BYTES);
   let body: unknown;
   try {
     body = JSON.parse(text || '{}');

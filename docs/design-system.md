@@ -143,4 +143,3 @@ The skill's checklist targets native apps; items that do not apply to web are ma
 - `/image-check` is phase 09; the nav link 404s until then.
 - No favicon (`/favicon.ico` 404s in the browser console).
 - No theme toggle.
-- **Bug in lib/jobs/request-guards.ts (phases 05/06), dev and `next start`:** `request.url` of a route handler has origin `http://localhost:<port>` even when the browser opened `http://127.0.0.1:<port>`, and `lib/jobs/request-guards.ts` compares it with the browser's `Origin`, so every mutation from a page opened on 127.0.0.1 answers 403 "Cross-site request refused". Open the app on `http://localhost:<port>` (reported to phases 05/06; see the phase 08 report).

@@ -5,12 +5,14 @@ import { NextResponse } from 'next/server';
 import { getDbHandle } from '@/lib/db/client';
 import { getJob } from '@/lib/db/jobs-repo';
 import { toJobContract } from '@/lib/jobs/job-contract';
-import { jsonError } from '@/lib/jobs/request-guards';
+import { jsonError, rejectCrossSite } from '@/lib/jobs/request-guards';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET(_request: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
+export async function GET(request: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
+  const refused = rejectCrossSite(request);
+  if (refused) return refused;
   const { id: raw } = await ctx.params;
   if (!/^[1-9]\d{0,15}$/.test(raw) || !Number.isSafeInteger(Number(raw))) return jsonError(400, 'The job id must be a positive integer.');
   try {

@@ -8,6 +8,7 @@ import { nowIso } from '@/lib/db/time';
 import { loadAllRules } from '@/lib/rules/load-all-rules';
 import { RULE_FILES } from '@/lib/rules/rule-sets';
 import { handle, HttpError } from '@/lib/views/api-boundary';
+import { ruleFileKey } from '@/lib/views/data-status';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ const BY_NAME = new Map<string, string>(Object.values(RULE_FILES).map((rel) => [
 export const GET = handle('api/rules', (request) => {
   const wanted = new URL(request.url).searchParams.get('name');
   const loaded = loadAllRules();
-  const errors = new Map<string, string>(loaded.ok ? [] : loaded.errors.map((e) => [e.file, e.lines.join('\n')]));
+  const errors = new Map<string, string>(loaded.ok ? [] : loaded.errors.map((e) => [ruleFileKey(e.file), e.lines.join('\n')]));
   const root = getProjectRoot();
   const describe = (rel: string) => {
     const abs = path.join(root, rel);
