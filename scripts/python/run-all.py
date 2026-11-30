@@ -7,6 +7,11 @@
 Needs the Python 3.12 environment of lovepop-pdp-audit (requirements.txt installed) and the Python tool folder:
 AUDIT_PY_ROOT (default ../lovepop-pdp-audit). GOLDEN_SCRATCH = where the DB copy goes (default: system temp dir).
 The Python tool is only read: its audit.db is opened mode=ro to make the copy; nothing is written into its folder.
+The live DB is frozen ONCE per run (pristine VACUUM copy); every export starts from a fresh copy of that snapshot, so
+--twice compares two exports of the same data even when the live DB changes in between.
+
+Two manifests: tests/fixtures/golden/MANIFEST.json (committed files only) and tests/fixtures/golden/large/MANIFEST.json
+(gitignored large files); both record which audit.db snapshot and which Odoo export the fixtures came from.
 """
 from __future__ import annotations
 
@@ -17,13 +22,15 @@ import sys
 import time
 from pathlib import Path
 
-from _common import AUDIT_ROOT, GOLDEN, SPELLING_DIR, WEB_ROOT, make_db_copy, sha256_file, write_json, write_text
+from _common import (AUDIT_ROOT, GOLDEN, LARGE, SPELLING_DIR, WEB_ROOT, reset_db_copy, sha256_file, snapshot_source,
+                     source_identity, write_json, write_text)
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["export-check-inputs.py", "export-check-golden.py", "export-fingerprints.py", "export-spelling.py",
+STEPS = ["export-check-golden.py", "export-check-inputs.py", "export-fingerprints.py", "export-spelling.py",
          "export-html-samples.py", "export-odoo-parse.py", "export-season-golden.py", "export-excel-shape.py",
          "export-pycompat-cases.py"]
 MANIFEST = GOLDEN / "MANIFEST.json"
+LARGE_MANIFEST = LARGE / "MANIFEST.json"
 PYTEST_IDS = GOLDEN / "pytest-ids.txt"
 EXPECTED_PYTEST_IDS = 249
 
@@ -58,27 +65,35 @@ def run_step(script: str) -> None:
     print(f"  [{script}] {time.time() - started:.1f}s")
 
 
-def hash_outputs() -> dict[str, dict]:
-    files = [p for root in (GOLDEN, SPELLING_DIR) for p in sorted(root.rglob("*")) if p.is_file()
-             and p != MANIFEST and p.name != ".gitignore"]
-    out = {}
-    for p in files:
-        rel = p.relative_to(WEB_ROOT).as_posix()
-        out[rel] = {"sha256": sha256_file(p), "bytes": p.stat().st_size}
-    return out
+def hash_outputs() -> tuple[dict[str, dict], dict[str, dict]]:
+    """(committed files, large files): sha256 + size per file, keyed by path relative to the web root.
+    Everything under golden/large/ is gitignored and goes to the large manifest only."""
+    skip = {MANIFEST, LARGE_MANIFEST}
+    committed, large = {}, {}
+    for root in (GOLDEN, SPELLING_DIR):
+        for p in sorted(root.rglob("*")):
+            if not p.is_file() or p in skip or p.name == ".gitignore":
+                continue
+            entry = {"sha256": sha256_file(p), "bytes": p.stat().st_size}
+            (large if LARGE in p.parents else committed)[p.relative_to(WEB_ROOT).as_posix()] = entry
+    return committed, large
 
 
 def export_all(only: str | None) -> dict[str, dict]:
-    make_db_copy(force=True)
+    reset_db_copy()
     if only is None:
         print(f"pytest ids: {collect_pytest_ids()}")
     for script in STEPS:
         if only in (None, script):
             print(script)
             run_step(script)
-    hashes = hash_outputs()
-    write_json(MANIFEST, {"note": "sha256 of every fixture file; regenerate with scripts/python/run-all.py", "files": hashes})
-    return hashes
+    committed, large = hash_outputs()
+    source = source_identity()
+    write_json(MANIFEST, {"note": "sha256 of every COMMITTED fixture file (large/ has its own ignored MANIFEST.json); "
+                                  "regenerate with scripts/python/run-all.py", "source": source, "files": committed})
+    write_json(LARGE_MANIFEST, {"note": "sha256 of the gitignored large fixture files (internal Odoo data); not committed",
+                                "source": source, "files": large})
+    return {**committed, **large}
 
 
 def main() -> None:
@@ -87,6 +102,9 @@ def main() -> None:
     ap.add_argument("--only", choices=STEPS, help="run one exporter only")
     args = ap.parse_args()
 
+    info = snapshot_source()
+    print(f"source audit.db snapshot: sha256 {info['snapshot_sha256']} (live file mtime {info['source_mtime_utc']}, "
+          f"{info['source_bytes']} bytes)")
     first = export_all(args.only)
     for rel, h in first.items():
         print(f"{h['sha256']}  {h['bytes']:>10}  {rel}")

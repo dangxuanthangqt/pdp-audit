@@ -3,7 +3,9 @@
 Writes:
   large/check-results.jsonl             {handle, sku, scanned, in_catalog, check_item, status, reason, site_value,
                                           rule_text, basis, detail}   basis/detail = json.dumps(sort_keys, ensure_ascii=False)
-  check-results-sample.jsonl            committed sample (same products as product-inputs-sample.jsonl)
+  check-results-sample.jsonl            committed STRATIFIED sample (rule in _sample.py: >= 2 products per (check_item, status))
+  check-sample-selection.json           committed: the sample rule, its handles (read by export-check-inputs.py) and, per
+                                          (check_item, status), how many products the full set / the sample have
   check-results-vs-stored-summary.json  committed: how the re-run differs from the stored (older) rows, per check item
 No timestamps: checked_at is not part of the golden data.
 """
@@ -13,7 +15,7 @@ from collections import Counter, defaultdict
 
 from _checks import run_checks
 from _common import GOLDEN, LARGE, catalog_product_dicts, dumps, open_copy, scanned_handles, write_json, write_jsonl
-from _sample import in_sample
+from _sample import MIN_PER_PAIR, SAMPLE_EVERY, pair_counts, pick_stratified
 
 
 def rows_for(conn):
@@ -54,7 +56,13 @@ def main() -> None:
     conn = open_copy()
     rows = list(rows_for(conn))
     write_jsonl(LARGE / "check-results.jsonl", rows)
-    write_jsonl(GOLDEN / "check-results-sample.jsonl", [r for r in rows if in_sample(r["handle"])])
+    sample = pick_stratified(rows)
+    sample_set = set(sample)
+    write_jsonl(GOLDEN / "check-results-sample.jsonl", [r for r in rows if r["handle"] in sample_set])
+    write_json(GOLDEN / "check-sample-selection.json", {
+        "rule": f"baseline sha1(handle) % {SAMPLE_EVERY} == 0, then per (check_item, status) of the full set top up to "
+                f"{MIN_PER_PAIR} products (all when fewer), rarest pair first, candidates by sha1(handle); see scripts/python/_sample.py",
+        "products": len(sample), "handles": sample, "pairs": pair_counts(rows, sample_set)})
     items = Counter(r["check_item"] for r in rows)
     per_product = Counter(r["handle"] for r in rows)
     summary = {

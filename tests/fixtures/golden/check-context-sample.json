@@ -1,0 +1,3395 @@
+{
+  "desc_license_words": [
+    "a",
+    "airbender",
+    "aladdin",
+    "alice",
+    "america",
+    "and",
+    "arbor",
+    "aristocats",
+    "avatar",
+    "avengers",
+    "ballet",
+    "bambi",
+    "batman",
+    "beast",
+    "beatles",
+    "beauty",
+    "beetlejuice",
+    "before",
+    "bell",
+    "black",
+    "boston",
+    "bride",
+    "captain",
+    "cars",
+    "charlotte",
+    "chi",
+    "christmas",
+    "chucky",
+    "cinderella",
+    "clueless",
+    "comics",
+    "corpse",
+    "dalmatians",
+    "day",
+    "deadpool",
+    "disney",
+    "dora",
+    "dragon",
+    "dumbo",
+    "e",
+    "elf",
+    "encanto",
+    "explorer",
+    "finding",
+    "foundation",
+    "friends",
+    "frosty",
+    "frozen",
+    "galaxy",
+    "game",
+    "garfield",
+    "girls",
+    "gremlins",
+    "groot",
+    "guardians",
+    "gun",
+    "halloween",
+    "harry",
+    "haunted",
+    "hocus",
+    "house",
+    "how",
+    "hulk",
+    "in",
+    "inc",
+    "incredible",
+    "iron",
+    "it",
+    "jaws",
+    "jurassic",
+    "king",
+    "lady",
+    "lampoon",
+    "lasso",
+    "last",
+    "lion",
+    "little",
+    "loki",
+    "lord",
+    "lotus",
+    "magic",
+    "maleficent",
+    "man",
+    "mandalorian",
+    "mansion",
+    "marvel",
+    "max",
+    "mean",
+    "mermaid",
+    "mickey",
+    "minions",
+    "minnie",
+    "moana",
+    "monsters",
+    "mouse",
+    "mutant",
+    "national",
+    "nemo",
+    "nightmare",
+    "ninja",
+    "of",
+    "office",
+    "oz",
+    "pan",
+    "panther",
+    "patrol",
+    "paw",
+    "peanuts",
+    "peter",
+    "pocus",
+    "pooh",
+    "potter",
+    "practical",
+    "princesses",
+    "queen",
+    "re",
+    "retro",
+    "rings",
+    "s",
+    "shang",
+    "shrek",
+    "snowman",
+    "spider",
+    "spongebob",
+    "star",
+    "stitch",
+    "story",
+    "stranger",
+    "supergirl",
+    "superman",
+    "tangled",
+    "ted",
+    "teenage",
+    "the",
+    "things",
+    "thor",
+    "thrones",
+    "tinker",
+    "to",
+    "top",
+    "toy",
+    "train",
+    "tramp",
+    "turtles",
+    "universal",
+    "up",
+    "vacation",
+    "villains",
+    "wall",
+    "wars",
+    "white",
+    "wicked",
+    "winnie",
+    "wish",
+    "wizard",
+    "wolverine",
+    "woman",
+    "wonder",
+    "wonderland",
+    "world",
+    "yellowstone",
+    "your"
+  ],
+  "license_brands": {
+    "A Christmas Story": "Warner Bros",
+    "Aladdin": "Disney",
+    "Alice in Wonderland": "Disney",
+    "Arbor Day Foundation": "Arbor Day Foundation",
+    "Avengers": "Marvel",
+    "Bambi": "Disney",
+    "Batman": "Warner Bros",
+    "Beatles": "Beatles",
+    "Beauty and the Beast": "Disney",
+    "Beetlejuice": "Warner Bros",
+    "Black Panther": "Marvel",
+    "Boston Ballet": "Boston Ballet",
+    "Captain America": "Marvel",
+    "Captain Marvel": "Marvel",
+    "Cars": "Disney",
+    "Cinderella": "Disney",
+    "Clueless": "Paramount",
+    "Corpse Bride": "Warner Bros",
+    "Deadpool": "Marvel",
+    "Disney Princesses": "Disney",
+    "Dumbo": "Disney",
+    "Elf": "Warner Bros",
+    "Encanto": "Disney",
+    "Finding Nemo": "Disney",
+    "Friends": "Warner Bros",
+    "Frosty the Snowman": "Warner Bros",
+    "Frozen": "Disney",
+    "Game of Thrones": "HBO",
+    "Groot": "Marvel",
+    "Guardians of the Galaxy": "Marvel",
+    "Harry Potter": "Warner Bros",
+    "Hocus Pocus": "Disney",
+    "House of the Dragon": "Warner Bros",
+    "IT": "Warner Bros",
+    "Incredible Hulk": "Marvel",
+    "Iron Man": "Marvel",
+    "Jurassic World": "Jurassic Park",
+    "Lady & the Tramp": "Disney",
+    "Loki": "Marvel",
+    "Maleficent": "Disney",
+    "Marvel Retro Comics": "Marvel",
+    "Mean Girls": "Paramount",
+    "Mickey Mouse": "Disney",
+    "Mickey and Friends": "Disney",
+    "Minions": "Minions",
+    "Minnie Mouse": "Disney",
+    "Moana": "Disney",
+    "Monsters, Inc.": "Disney",
+    "National Lampoon's Christmas Vacation": "Warner Bros",
+    "Paw Patrol": "Paramount",
+    "Peter Pan": "Disney",
+    "Queen Charlotte": "Netflix",
+    "RE/MAX": "RE/MAX",
+    "Shang-Chi": "Marvel",
+    "Spider-Man": "Marvel",
+    "Spongebob": "Paramount",
+    "Star Wars": "Star Wars",
+    "Stitch": "Disney",
+    "Stranger Things": "Netflix",
+    "Superman": "Warner Bros",
+    "Ted Lasso": "Warner Bros",
+    "The Haunted Mansion": "Disney",
+    "The Lion King": "Disney",
+    "The Little Mermaid": "Disney",
+    "The Mandalorian": "Star Wars",
+    "The Nightmare Before Christmas": "Disney",
+    "The Office": "NBC Universal",
+    "The Wizard of Oz": "Warner Bros",
+    "Thor": "Marvel",
+    "Tinker Bell": "Disney",
+    "Toy Story": "Disney",
+    "Up": "Disney",
+    "Villains": "Disney",
+    "WALL•E": "Disney",
+    "Winnie the Pooh": "Disney",
+    "Wish": "Disney",
+    "Wolverine": "Marvel",
+    "Wonder Woman": "Warner Bros",
+    "Yellowstone": "Paramount"
+  },
+  "name_index_duplicates": {
+    "acoustic guitar pop-up card": [
+      "acoustic-guitar-pop-up-card",
+      "acoustic-guitar-pop-up-card-1"
+    ],
+    "birthday houseplants pop-up card": [
+      "birthday-houseplants",
+      "birthday-houseplants-pop-up-card"
+    ],
+    "cherry blossom branches in bloom birthday pop-up card and sentiment set": [
+      "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set",
+      "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set-2"
+    ],
+    "cherry blossom branches in bloom mother's day pop-up card and sentiment set for mom": [
+      "cherry-blossom-branches-in-bloom-mother-s-day-pop-up-card-and-sentiment-set-for-mom",
+      "cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-mom"
+    ],
+    "cherry blossom mother's day pop-up card and sentiment set for mom": [
+      "cherry-blossom-mother-s-day-pop-up-card-and-sentiment-set-for-mom",
+      "cherry-blossom-mothers-day-pop-up-card-and-sentiment-set-for-mom"
+    ],
+    "field mouse in the flowers mother's day pop-up card and sentiment set for mom": [
+      "field-mouse-in-the-flowers-mother-s-day-pop-up-card-and-sentiment-set-for-mom",
+      "field-mouse-in-the-flowers-mothers-day-pop-up-card-and-sentiment-set-for-mom"
+    ],
+    "happy birthday classic car pop-up card and sentiment set": [
+      "happy-birthday-classic-car-pop-up-card-and-sentiment-set",
+      "happy-birthday-classic-car-pop-up-card-and-sentiment-set-for-any-woman"
+    ],
+    "love you to the moon and back mother's day light-up pop-up card and sentiment set": [
+      "love-you-to-the-moon-and-back-mother-s-day-light-up-pop-up-card-and-sentiment-set",
+      "love-you-to-the-moon-and-back-mothers-day-light-up-pop-up-card-and-sentiment-set"
+    ],
+    "moments that matter box set (assorted 12-pack): paperpop® card": [
+      "moments-that-matter-box-set-assorted-12-pack-paperpop-card",
+      "moments-that-matter-pack-virtual-bundle-offer"
+    ],
+    "santa decorating a christmas tree pop-up card": [
+      "santa-decorating-christmas-tree-pop-up-card",
+      "santa-decorating-christmas-tree-pop-up-card-1"
+    ],
+    "santa down the chimney christmas pop-up card": [
+      "santa-down-the-chimney-christmas-pop-up-card",
+      "santa-down-the-chimney-christmas-pop-up-card-1"
+    ],
+    "thinking of you butterfly jar mother's day light-up pop-up card and sentiment set for mom": [
+      "thinking-of-you-butterfly-jar-mother-s-day-light-up-pop-up-card-and-sentiment-set-for-mom",
+      "thinking-of-you-butterfly-jar-mothers-day-light-up-pop-up-card-and-sentiment-set-for-mom"
+    ],
+    "traditions of christmas box set (assorted 12-pack): paperpop® card": [
+      "traditions-of-christmas",
+      "traditions-of-christmas-box-set-assorted-12-pack-paperpop-card-offer"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for daughter": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-daughter",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-daughter"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for daughter-in-law": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-daughter-in-law",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-daughter-in-law"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for mom": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-mom",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-mom"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for mother-in-law": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-mother-in-law",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-mother-in-law"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for sister": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-sister",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-sister"
+    ],
+    "water lily dragonfly mother's day pop-up card and sentiment set for wife": [
+      "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-wife",
+      "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-wife"
+    ]
+  },
+  "name_index_info": {
+    "acoustic-guitar-pop-up-card": {
+      "price": 13.0,
+      "sku": "LP1167"
+    },
+    "acoustic-guitar-pop-up-card-1": {
+      "price": 13.0,
+      "sku": "LP11970"
+    },
+    "birthday-houseplants": {
+      "price": 13.0,
+      "sku": "LP3998"
+    },
+    "birthday-houseplants-pop-up-card": {
+      "price": 13.0,
+      "sku": "LP9611"
+    },
+    "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set": {
+      "price": 15.0,
+      "sku": "VB8970"
+    },
+    "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set-2": {
+      "price": 15.0,
+      "sku": "VB13835"
+    },
+    "cherry-blossom-branches-in-bloom-mother-s-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB15256"
+    },
+    "cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB7451"
+    },
+    "cherry-blossom-mother-s-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB15346"
+    },
+    "cherry-blossom-mothers-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB7466"
+    },
+    "field-mouse-in-the-flowers-mother-s-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB15296"
+    },
+    "field-mouse-in-the-flowers-mothers-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB7460"
+    },
+    "happy-birthday-classic-car-pop-up-card-and-sentiment-set": {
+      "price": 15.0,
+      "sku": "VB6666"
+    },
+    "happy-birthday-classic-car-pop-up-card-and-sentiment-set-for-any-woman": {
+      "price": 15.0,
+      "sku": "VB6552"
+    },
+    "love-you-to-the-moon-and-back-mother-s-day-light-up-pop-up-card-and-sentiment-set": {
+      "price": 19.0,
+      "sku": "VB15210"
+    },
+    "love-you-to-the-moon-and-back-mothers-day-light-up-pop-up-card-and-sentiment-set": {
+      "price": 19.0,
+      "sku": "VB7398"
+    },
+    "moments-that-matter-box-set-assorted-12-pack-paperpop-card": {
+      "price": 49.0,
+      "sku": "PA12669"
+    },
+    "moments-that-matter-pack-virtual-bundle-offer": {
+      "price": 39.0,
+      "sku": "VB12669"
+    },
+    "santa-decorating-christmas-tree-pop-up-card": {
+      "price": 13.0,
+      "sku": "LP3270"
+    },
+    "santa-decorating-christmas-tree-pop-up-card-1": {
+      "price": 13.0,
+      "sku": "LP3271"
+    },
+    "santa-down-the-chimney-christmas-pop-up-card": {
+      "price": 13.0,
+      "sku": "LP5758"
+    },
+    "santa-down-the-chimney-christmas-pop-up-card-1": {
+      "price": 13.0,
+      "sku": "LP5809"
+    },
+    "thinking-of-you-butterfly-jar-mother-s-day-light-up-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 19.0,
+      "sku": "VB15003"
+    },
+    "thinking-of-you-butterfly-jar-mothers-day-light-up-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 19.0,
+      "sku": "VB11311"
+    },
+    "traditions-of-christmas": {
+      "price": 49.0,
+      "sku": "PA8472"
+    },
+    "traditions-of-christmas-box-set-assorted-12-pack-paperpop-card-offer": {
+      "price": 39.0,
+      "sku": "VB8472"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set": {
+      "price": 15.0,
+      "sku": "VB14861"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-daughter": {
+      "price": 15.0,
+      "sku": "VB14865"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-daughter-in-law": {
+      "price": 15.0,
+      "sku": "VB14864"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB14862"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-mother-in-law": {
+      "price": 15.0,
+      "sku": "VB14866"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-sister": {
+      "price": 15.0,
+      "sku": "VB14867"
+    },
+    "water-lily-dragonfly-mother-s-day-pop-up-card-and-sentiment-set-for-wife": {
+      "price": 15.0,
+      "sku": "VB14863"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set": {
+      "price": 15.0,
+      "sku": "VB7576"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-daughter": {
+      "price": 15.0,
+      "sku": "VB7612"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-daughter-in-law": {
+      "price": 15.0,
+      "sku": "VB7594"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-mom": {
+      "price": 15.0,
+      "sku": "VB7468"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-mother-in-law": {
+      "price": 15.0,
+      "sku": "VB7486"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-sister": {
+      "price": 15.0,
+      "sku": "VB7504"
+    },
+    "water-lily-dragonfly-mothers-day-pop-up-card-and-sentiment-set-for-wife": {
+      "price": 15.0,
+      "sku": "VB7522"
+    }
+  },
+  "name_license_names": [
+    "101 Dalmatians",
+    "A Christmas Story",
+    "Aladdin",
+    "Alice in Wonderland",
+    "Arbor Day Foundation",
+    "Avatar: The Last Airbender",
+    "Avengers",
+    "Bambi",
+    "Batman",
+    "Beauty and the Beast",
+    "Beetlejuice",
+    "Black Panther",
+    "Captain America",
+    "Cars",
+    "Cinderella",
+    "Clueless",
+    "Corpse Bride",
+    "Deadpool",
+    "Disney Princesses",
+    "Dora the Explorer",
+    "Dumbo",
+    "Elf",
+    "Encanto",
+    "Finding Nemo",
+    "Friends",
+    "Frosty the Snowman",
+    "Frozen",
+    "Garfield",
+    "Gremlins",
+    "Groot",
+    "Guardians of the Galaxy",
+    "Halloween",
+    "Harry Potter",
+    "Hocus Pocus",
+    "House of the Dragon",
+    "How to Train Your Dragon",
+    "IT",
+    "Incredible Hulk",
+    "Iron Man",
+    "JAWS",
+    "Jurassic World",
+    "Lady & the Tramp",
+    "Loki",
+    "Lord of the Rings",
+    "Marvel Retro Comics",
+    "Mean Girls",
+    "Mickey Mouse",
+    "Mickey and Friends",
+    "Minions",
+    "Minnie Mouse",
+    "Moana",
+    "Monsters, Inc.",
+    "National Lampoon's Christmas Vacation",
+    "Paw Patrol",
+    "Peter Pan",
+    "Practical Magic",
+    "RE/MAX",
+    "Shang-Chi",
+    "Shrek",
+    "Spider-Man",
+    "Spongebob",
+    "Star Wars",
+    "Stitch",
+    "Supergirl",
+    "Superman",
+    "Tangled",
+    "Ted Lasso",
+    "Teenage Mutant Ninja Turtles",
+    "The Aristocats",
+    "The Haunted Mansion",
+    "The Lion King",
+    "The Little Mermaid",
+    "The Mandalorian",
+    "The Nightmare Before Christmas",
+    "The Office",
+    "The Wizard of Oz",
+    "Thor",
+    "Tinker Bell",
+    "Top Gun",
+    "Toy Story",
+    "Universal Monsters",
+    "Up",
+    "Villains",
+    "WALL•E",
+    "White Lotus",
+    "Wicked",
+    "Winnie the Pooh",
+    "Wish",
+    "Wolverine",
+    "Wonder Woman",
+    "Yellowstone"
+  ],
+  "note": "inputs the three checkers take from the whole catalog; rule YAMLs come from the Python tool (phase 04)",
+  "odoo_lookup": {
+    "CP13663": {
+      "front_end_name": "Halloween Cauldron Light-Up Bouquet",
+      "product_configuration": "Light-Up Bouquet",
+      "product_type": "Light-Up Bouquet",
+      "sku": "CP13663"
+    },
+    "CP15965": {
+      "front_end_name": "Gilded Gold Poinsettia Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP15965"
+    },
+    "CP3578": {
+      "front_end_name": "Red Rose Grand Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP3578"
+    },
+    "CP4917": {
+      "front_end_name": "Grill Master Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP4917"
+    },
+    "CP5554": {
+      "front_end_name": "Star Wars™ Darth Vader™ Flower Buds Bouquet",
+      "product_configuration": "Flower Bud Bouquet",
+      "product_type": "Flower Bud Bouquet",
+      "sku": "CP5554"
+    },
+    "CP5570": {
+      "front_end_name": "Brilliant Butterfly Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5570"
+    },
+    "CP5573": {
+      "front_end_name": "Cherry Blossom Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5573"
+    },
+    "CP5576": {
+      "front_end_name": "Orchid Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5576"
+    },
+    "CP5578": {
+      "front_end_name": "Sunflower Blooms Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5578"
+    },
+    "CP5681": {
+      "front_end_name": "Wisteria Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5681"
+    },
+    "CP5682": {
+      "front_end_name": "Wildflower Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5682"
+    },
+    "CP5684": {
+      "front_end_name": "Fall Sunshine Bouquet",
+      "product_configuration": "Bouquet",
+      "product_type": "Bouquet",
+      "sku": "CP5684"
+    },
+    "CP6742": {
+      "front_end_name": "Sunlit Hydrangeas Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP6742"
+    },
+    "CP6743": {
+      "front_end_name": "Garden Glow Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP6743"
+    },
+    "CP8497": {
+      "front_end_name": "Winter Starlight Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP8497"
+    },
+    "CP8511": {
+      "front_end_name": "Poinsettia Shimmer Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP8511"
+    },
+    "CP9645": {
+      "front_end_name": "Vibrant Tulip Suncatcher Bouquet",
+      "product_configuration": "Suncatcher Bouquet",
+      "product_type": "Suncatcher Bouquet",
+      "sku": "CP9645"
+    },
+    "LP10004": {
+      "front_end_name": "Love You Slow Much Snail Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP10004"
+    },
+    "LP11961": {
+      "front_end_name": "Tropical Bananas Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP11961"
+    },
+    "LP11962": {
+      "front_end_name": "Fresh-Picked Cherries Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP11962"
+    },
+    "LP11986": {
+      "front_end_name": "Off-Road Adventure Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP11986"
+    },
+    "LP13683": {
+      "front_end_name": "Count Catula Halloween Vampire Cat Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP13683"
+    },
+    "LP13698": {
+      "front_end_name": "Christmas Coral Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP13698"
+    },
+    "LP1592": {
+      "front_end_name": "Japanese Maple Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP1592"
+    },
+    "LP1694": {
+      "front_end_name": "Pinata Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP1694"
+    },
+    "LP1735": {
+      "front_end_name": "Red Sakura Tree Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP1735"
+    },
+    "LP2080": {
+      "front_end_name": "Champagne Toast Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP2080"
+    },
+    "LP2220": {
+      "front_end_name": "Greenhouse Garden Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP2220"
+    },
+    "LP2321": {
+      "front_end_name": "I Lava You Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP2321"
+    },
+    "LP3270": {
+      "front_end_name": "Santa Decorating a Christmas Tree Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP3270"
+    },
+    "LP3552": {
+      "front_end_name": "Valentine’s Day Butterfly Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP3552"
+    },
+    "LP3605": {
+      "front_end_name": "Lupine Hummingbird Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP3605"
+    },
+    "LP4049": {
+      "front_end_name": "Good Vibes Crystals Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP4049"
+    },
+    "LP4279": {
+      "front_end_name": "Woodland White Christmas Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP4279"
+    },
+    "LP4583": {
+      "front_end_name": "Fatally Yours Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP4583"
+    },
+    "LP4585": {
+      "front_end_name": "Hydrangea Butterflies Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP4585"
+    },
+    "LP5050": {
+      "front_end_name": "'Oohh, Spooky' Halloween Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5050"
+    },
+    "LP5153": {
+      "front_end_name": "Send Noods Spicy Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5153"
+    },
+    "LP5500": {
+      "front_end_name": "Happy Birthday to You! Confetti Cake Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5500"
+    },
+    "LP5501": {
+      "front_end_name": "Curious Cats Birthday Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5501"
+    },
+    "LP5629": {
+      "front_end_name": "You Brighten My World Birds Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP5629"
+    },
+    "LP5632": {
+      "front_end_name": "Highland Cow Birthday Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5632"
+    },
+    "LP5642": {
+      "front_end_name": "Amazing Teacher Apple Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5642"
+    },
+    "LP5759": {
+      "front_end_name": "Night Sky Santa Sleigh Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5759"
+    },
+    "LP5764": {
+      "front_end_name": "All Is Calm Nativity Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP5764"
+    },
+    "LP5773": {
+      "front_end_name": "Winter Chickadees Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP5773"
+    },
+    "LP5802": {
+      "front_end_name": "Peachy Birthday Peaches Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP5802"
+    },
+    "LP6046": {
+      "front_end_name": "Lucky Shamrock Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP6046"
+    },
+    "LP6051": {
+      "front_end_name": "Cherry Blossom Branches in Bloom Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6051"
+    },
+    "LP6069": {
+      "front_end_name": "I Love You Roses Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6069"
+    },
+    "LP6081": {
+      "front_end_name": "Best Thing I've Found on the Internet Valentine's Day Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6081"
+    },
+    "LP6131": {
+      "front_end_name": "Wishing You a Happy Birthday Music and Lights Pop-Up Card",
+      "product_configuration": "Light & Music Card",
+      "product_type": "Light-Up Pop-Up Card",
+      "sku": "LP6131"
+    },
+    "LP6132": {
+      "front_end_name": "Happy Birthday Confetti Cake Music and Lights Pop-Up Card",
+      "product_configuration": "Light & Music Card",
+      "product_type": "Light-Up Pop-Up Card",
+      "sku": "LP6132"
+    },
+    "LP6435": {
+      "front_end_name": "Love You to the Moon and Back Light-Up Pop-Up Card",
+      "product_configuration": "Light & Music Card",
+      "product_type": "Light-Up Pop-Up Card",
+      "sku": "LP6435"
+    },
+    "LP6733": {
+      "front_end_name": "Thanks for Putting Up with My Crap Mother's Day Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6733"
+    },
+    "LP6747": {
+      "front_end_name": "Thanks for Putting Up with My Crap Father's Day Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6747"
+    },
+    "LP6753": {
+      "front_end_name": "Seaside Sandcastle Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP6753"
+    },
+    "LP7331": {
+      "front_end_name": "Happy Birthday to a True Masterpiece Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7331"
+    },
+    "LP7343": {
+      "front_end_name": "Thinking of You Butterfly Jar Light-Up Pop-Up Card",
+      "product_configuration": "Light & Music Card",
+      "product_type": "Light-Up Pop-Up Card",
+      "sku": "LP7343"
+    },
+    "LP7348": {
+      "front_end_name": "Playful Dolphins Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7348"
+    },
+    "LP7349": {
+      "front_end_name": "Sailboat on the Horizon Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7349"
+    },
+    "LP7352": {
+      "front_end_name": "Rainforest Toucan Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7352"
+    },
+    "LP7368": {
+      "front_end_name": "Halloween Apothecary Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7368"
+    },
+    "LP7375": {
+      "front_end_name": "Thanksgiving Greetings Vintage Turkey Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP7375"
+    },
+    "LP8493": {
+      "front_end_name": "Season's Greetings Poinsettia Wreath Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP8493"
+    },
+    "LP8498": {
+      "front_end_name": "Warm Wishes Snowman Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP8498"
+    },
+    "LP8499": {
+      "front_end_name": "Snowfall's Hush Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP8499"
+    },
+    "LP8503": {
+      "front_end_name": "Feliz Naughty Dog Christmas Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP8503"
+    },
+    "LP8871": {
+      "front_end_name": "Star Wars™ Darth Vader™ Be Mine Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP8871"
+    },
+    "LP8889": {
+      "front_end_name": "Born to Bloom: December Birth Month Flowers Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP8889"
+    },
+    "LP9349": {
+      "front_end_name": "Art Deco Peacock Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9349"
+    },
+    "LP9361": {
+      "front_end_name": "Butterfiles Suncatcher Card",
+      "product_configuration": "Suncatcher Card",
+      "product_type": "Suncatcher Card",
+      "sku": "LP9361"
+    },
+    "LP9620": {
+      "front_end_name": "Love Rollercoaster Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9620"
+    },
+    "LP9635": {
+      "front_end_name": "The Lord Bless You Floral Cross Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9635"
+    },
+    "LP9647": {
+      "front_end_name": "Life Without You Is Trash Possums Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9647"
+    },
+    "LP9655": {
+      "front_end_name": "Vintage Floral Love You Heart Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9655"
+    },
+    "LP9656": {
+      "front_end_name": "You're a Knock Out Pop-Up Card",
+      "product_configuration": "Lovepop Card",
+      "product_type": "Lovepop Classic Card",
+      "sku": "LP9656"
+    },
+    "PA2145": {
+      "front_end_name": "Succulent Notecards (Assorted 4-Pack)",
+      "product_configuration": "Notecard Pack",
+      "product_type": "Notecard",
+      "sku": "PA2145"
+    },
+    "PD10107": {
+      "front_end_name": "True Love Thinking of You Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD10107"
+    },
+    "PD10286": {
+      "front_end_name": "Holly Berries Love Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD10286"
+    },
+    "PD10291": {
+      "front_end_name": "Poinsettia & Holly Berries December Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD10291"
+    },
+    "PD10427": {
+      "front_end_name": "Spooky Sentiment Card for Cousin",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD10427"
+    },
+    "PD10941": {
+      "front_end_name": "Forest Floor 10th Anniversary Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD10941"
+    },
+    "PD11163": {
+      "front_end_name": "Holy Blessings First Christmas Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11163"
+    },
+    "PD11167": {
+      "front_end_name": "Woodland Hugs Winter Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11167"
+    },
+    "PD11352": {
+      "front_end_name": "Happy Thanksgiving  Sentiment Card for Teacher",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11352"
+    },
+    "PD11354": {
+      "front_end_name": "Happy Thanksgiving  Sentiment Card for Co-worker",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11354"
+    },
+    "PD11434": {
+      "front_end_name": "Confetti Birthday Sentiment Card for Great Granddaughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11434"
+    },
+    "PD11435": {
+      "front_end_name": "Confetti Birthday Sentiment Card for Great Grandson",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11435"
+    },
+    "PD11438": {
+      "front_end_name": "Confetti Birthday Sentiment Card for Niece",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11438"
+    },
+    "PD11528": {
+      "front_end_name": "Party Hat 4th Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11528"
+    },
+    "PD11771": {
+      "front_end_name": "Snowman Holiday Sentiment Card for Partner",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11771"
+    },
+    "PD11806": {
+      "front_end_name": "Dog Christmas Sentiment Card for Brother",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD11806"
+    },
+    "PD12037": {
+      "front_end_name": "Artistic Cake Love Sentiment Card for Partner",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12037"
+    },
+    "PD12100": {
+      "front_end_name": "Snowflake Christmas Sentiment Card for Son",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12100"
+    },
+    "PD12103": {
+      "front_end_name": "Snowflake Christmas Sentiment Card for Mom",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12103"
+    },
+    "PD12224": {
+      "front_end_name": "Snowflake Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12224"
+    },
+    "PD12244": {
+      "front_end_name": "Nativity Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12244"
+    },
+    "PD12262": {
+      "front_end_name": "Snow Village Christmas Sentiment Card for Daughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12262"
+    },
+    "PD12436": {
+      "front_end_name": "Funny Christmas Tree Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12436"
+    },
+    "PD12439": {
+      "front_end_name": "Hungry Cat Christmas Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12439"
+    },
+    "PD12708": {
+      "front_end_name": "Full of Hearts Valentine Sentiment Card for Daughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12708"
+    },
+    "PD12773": {
+      "front_end_name": "Sailboat Valentine Sentiment Card for Friend",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12773"
+    },
+    "PD12863": {
+      "front_end_name": "Butterfly Bloom Valentine Sentiment Card for Granddaughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12863"
+    },
+    "PD12948": {
+      "front_end_name": "Messy Possums Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD12948"
+    },
+    "PD13041": {
+      "front_end_name": "Roses Valentine Sentiment Card for Daughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD13041"
+    },
+    "PD13198": {
+      "front_end_name": "Heart Motif Birthday Sentiment Card for Husband",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD13198"
+    },
+    "PD13352": {
+      "front_end_name": "Heart Confetti Long Distance Relationship Valentine Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD13352"
+    },
+    "PD13386": {
+      "front_end_name": "Monarch Butterflies Valentine Sentiment Card for Granddaughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD13386"
+    },
+    "PD14157": {
+      "front_end_name": "Lucky Clover Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD14157"
+    },
+    "PD14241": {
+      "front_end_name": "Candy Stripe Love Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD14241"
+    },
+    "PD14249": {
+      "front_end_name": "Tropical Leaf Mother’s Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD14249"
+    },
+    "PD14949": {
+      "front_end_name": "Blushing Rose Mother’s Day Sentiment Card for Wife",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD14949"
+    },
+    "PD15053": {
+      "front_end_name": "Rose Heart Bloom Mother’s Day Sentiment Card for Grandmother",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15053"
+    },
+    "PD15228": {
+      "front_end_name": "Roller Coaster Mother’s Day Sentiment Card for Mom",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15228"
+    },
+    "PD15449": {
+      "front_end_name": "Layered Leaf Harmony Mother’s Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15449"
+    },
+    "PD15471": {
+      "front_end_name": "Playful Confetti Breakup Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15471"
+    },
+    "PD15592": {
+      "front_end_name": "Unnecessary Step Father's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15592"
+    },
+    "PD15717": {
+      "front_end_name": "Healthcare Wait Get Well Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15717"
+    },
+    "PD15802": {
+      "front_end_name": "Scenic Drive Father's Day Sentiment Card for Dad",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15802"
+    },
+    "PD15876": {
+      "front_end_name": "Boxing Gloves Father's Day Sentiment Card for Grandfather",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD15876"
+    },
+    "PD16182": {
+      "front_end_name": "Falling Leaves Anniversary Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD16182"
+    },
+    "PD16370": {
+      "front_end_name": "Sandy Toes Christmas Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD16370"
+    },
+    "PD16438": {
+      "front_end_name": "Best Wishes Christmas Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD16438"
+    },
+    "PD16499": {
+      "front_end_name": "Shape the Year Thank You Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD16499"
+    },
+    "PD16737": {
+      "front_end_name": "Peacock Feather Sympathy Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD16737"
+    },
+    "PD17150": {
+      "front_end_name": "Stir Up Trouble Halloween Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD17150"
+    },
+    "PD17170": {
+      "front_end_name": "Catitude Halloween Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD17170"
+    },
+    "PD17546": {
+      "front_end_name": "Golden Year Christmas Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD17546"
+    },
+    "PD6307": {
+      "front_end_name": "Watercolor Orchid 60th Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD6307"
+    },
+    "PD6517": {
+      "front_end_name": "A Mid-life Crisis Sports Car Congratulations Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD6517"
+    },
+    "PD6587": {
+      "front_end_name": "Not Older Just More Legendary Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD6587"
+    },
+    "PD6721": {
+      "front_end_name": "Aquarius Zodiac Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD6721"
+    },
+    "PD6727": {
+      "front_end_name": "70th Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD6727"
+    },
+    "PD7006": {
+      "front_end_name": "This Rose Is As Beautiful As Your Heart Valentine Sentiment Card for Daughter",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7006"
+    },
+    "PD7289": {
+      "front_end_name": "You Deserve The Universe Mother's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7289"
+    },
+    "PD7304": {
+      "front_end_name": "Happy Mother's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7304"
+    },
+    "PD7308": {
+      "front_end_name": "Su amor hace todo más especial Mother's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7308"
+    },
+    "PD7309": {
+      "front_end_name": "Gracias por todo su amor y apoyo Mother's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7309"
+    },
+    "PD7318": {
+      "front_end_name": "The real MVP Mother's Day Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7318"
+    },
+    "PD7847": {
+      "front_end_name": "IN & OUT Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7847"
+    },
+    "PD7848": {
+      "front_end_name": "The original YOU Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7848"
+    },
+    "PD7850": {
+      "front_end_name": "More Cake More Awesome Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD7850"
+    },
+    "PD8131": {
+      "front_end_name": "Dolphin Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8131"
+    },
+    "PD8136": {
+      "front_end_name": "Dolphin Retirement Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8136"
+    },
+    "PD8178": {
+      "front_end_name": "45th Kick It Up Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8178"
+    },
+    "PD8423": {
+      "front_end_name": "Spartan Grilling Father's Day Sentiment Card for Dad",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8423"
+    },
+    "PD8562": {
+      "front_end_name": "Sunflower Thinking of You Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8562"
+    },
+    "PD8963": {
+      "front_end_name": "Cherry Blossom Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8963"
+    },
+    "PD8981": {
+      "front_end_name": "Scorpio Zodiac Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8981"
+    },
+    "PD8983": {
+      "front_end_name": "Gemini Zodiac Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD8983"
+    },
+    "PD9108": {
+      "front_end_name": "Lava You 50th Birthday Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD9108"
+    },
+    "PD9121": {
+      "front_end_name": "Lava You 25th Anniversary Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD9121"
+    },
+    "PD9280": {
+      "front_end_name": "Hibiscus New Baby Sentiment Card",
+      "product_configuration": "Design Sentiment",
+      "product_type": "Design Sentiment",
+      "sku": "PD9280"
+    }
+  },
+  "peer_groups": [
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          39.0,
+          1
+        ],
+        [
+          48.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": true,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": null
+      },
+      "prices": [
+        [
+          29.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ],
+        [
+          59.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": true,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          59.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 9,
+        "subtype": null
+      },
+      "prices": [
+        [
+          89.0,
+          1
+        ],
+        [
+          119.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 10,
+        "subtype": null
+      },
+      "prices": [
+        [
+          79.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": null
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 15,
+        "subtype": null
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ],
+        [
+          149.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 49,
+        "subtype": null
+      },
+      "prices": [
+        [
+          199.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          39.0,
+          1
+        ],
+        [
+          48.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": true,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          29.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ],
+        [
+          59.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": true,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          59.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 9,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          89.0,
+          1
+        ],
+        [
+          119.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 10,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          79.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 15,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ],
+        [
+          149.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Assorted Pack",
+        "licensed": false,
+        "size": 49,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          199.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bookmark Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bookmark Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          20.0,
+          4
+        ],
+        [
+          25.0,
+          16
+        ],
+        [
+          29.0,
+          1
+        ],
+        [
+          34.0,
+          1
+        ],
+        [
+          49.0,
+          1
+        ],
+        [
+          79.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          25.0,
+          1
+        ],
+        [
+          26.0,
+          1
+        ],
+        [
+          30.0,
+          1
+        ],
+        [
+          38.0,
+          18
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          20.0,
+          5
+        ],
+        [
+          25.0,
+          16
+        ],
+        [
+          29.0,
+          25
+        ],
+        [
+          32.0,
+          10
+        ],
+        [
+          34.0,
+          11
+        ],
+        [
+          39.0,
+          35
+        ],
+        [
+          42.0,
+          5
+        ],
+        [
+          46.0,
+          5
+        ],
+        [
+          47.0,
+          1
+        ],
+        [
+          48.0,
+          7
+        ],
+        [
+          49.0,
+          1
+        ],
+        [
+          79.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          25.0,
+          1
+        ],
+        [
+          26.0,
+          1
+        ],
+        [
+          30.0,
+          1
+        ],
+        [
+          34.0,
+          34
+        ],
+        [
+          38.0,
+          22
+        ],
+        [
+          39.0,
+          7
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "heartfelt_charm + suncatcher"
+      },
+      "prices": [
+        [
+          39.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "light_up + light_up"
+      },
+      "prices": [
+        [
+          46.0,
+          4
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "light_up + luxe"
+      },
+      "prices": [
+        [
+          46.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "lovepop + bouquet"
+      },
+      "prices": [
+        [
+          20.0,
+          1
+        ],
+        [
+          29.0,
+          24
+        ],
+        [
+          32.0,
+          1
+        ],
+        [
+          34.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "lovepop + bouquet"
+      },
+      "prices": [
+        [
+          34.0,
+          5
+        ],
+        [
+          38.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "lovepop + flower_buds"
+      },
+      "prices": [
+        [
+          34.0,
+          29
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "lovepop + glitter"
+      },
+      "prices": [
+        [
+          39.0,
+          6
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "lovepop + light_up"
+      },
+      "prices": [
+        [
+          47.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "lovepop + luxe"
+      },
+      "prices": [
+        [
+          42.0,
+          5
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "lovepop + suncatcher"
+      },
+      "prices": [
+        [
+          39.0,
+          17
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "music_lights + light_up"
+      },
+      "prices": [
+        [
+          48.0,
+          7
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "plushpop + bouquet"
+      },
+      "prices": [
+        [
+          34.0,
+          7
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "plushpop + bouquet"
+      },
+      "prices": [
+        [
+          39.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "plushpop + flower_buds"
+      },
+      "prices": [
+        [
+          39.0,
+          6
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "suncatcher + bouquet"
+      },
+      "prices": [
+        [
+          32.0,
+          9
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "suncatcher + bouquet"
+      },
+      "prices": [
+        [
+          38.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "suncatcher + flower_buds"
+      },
+      "prices": [
+        [
+          38.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "suncatcher + suncatcher"
+      },
+      "prices": [
+        [
+          39.0,
+          9
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          24.0,
+          1
+        ],
+        [
+          79.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Bouquet Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          24.0,
+          1
+        ],
+        [
+          79.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece",
+        "licensed": false,
+        "size": 1,
+        "subtype": null
+      },
+      "prices": [
+        [
+          17.0,
+          1
+        ],
+        [
+          19.0,
+          2
+        ],
+        [
+          24.0,
+          6
+        ],
+        [
+          39.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece",
+        "licensed": true,
+        "size": 1,
+        "subtype": null
+      },
+      "prices": [
+        [
+          19.0,
+          2
+        ],
+        [
+          26.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece",
+        "licensed": false,
+        "size": 1,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          17.0,
+          1
+        ],
+        [
+          19.0,
+          2
+        ],
+        [
+          24.0,
+          6
+        ],
+        [
+          39.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece",
+        "licensed": true,
+        "size": 1,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          19.0,
+          2
+        ],
+        [
+          26.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          34.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          26.0,
+          1
+        ],
+        [
+          38.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          34.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          26.0,
+          1
+        ],
+        [
+          38.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Sentiment Card",
+        "licensed": false,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          21.0,
+          1
+        ],
+        [
+          26.0,
+          27
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Centerpiece & Sentiment Card",
+        "licensed": false,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          21.0,
+          1
+        ],
+        [
+          26.0,
+          27
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          41.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": null
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          41.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Light & Music Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ],
+        [
+          49.0,
+          2
+        ],
+        [
+          50.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Light & Music Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Light & Music Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "light_up"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Light & Music Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": "light_up"
+      },
+      "prices": [
+        [
+          49.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Light & Music Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "music_lights"
+      },
+      "prices": [
+        [
+          49.0,
+          2
+        ],
+        [
+          50.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Little Blooms",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          20.0,
+          4
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Little Blooms",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          20.0,
+          4
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Loooooong Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          35.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Loooooong Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          35.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          26.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          25.0,
+          1
+        ],
+        [
+          34.0,
+          60
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          29.0,
+          1
+        ],
+        [
+          41.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": null
+      },
+      "prices": [
+        [
+          44.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 4,
+        "subtype": null
+      },
+      "prices": [
+        [
+          55.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ],
+        [
+          50.0,
+          12
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          40.0,
+          1
+        ],
+        [
+          52.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 7,
+        "subtype": null
+      },
+      "prices": [
+        [
+          42.0,
+          1
+        ],
+        [
+          67.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": null
+      },
+      "prices": [
+        [
+          104.0,
+          11
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          26.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          25.0,
+          1
+        ],
+        [
+          34.0,
+          60
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          29.0,
+          1
+        ],
+        [
+          41.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 4,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          44.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 4,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          55.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ],
+        [
+          50.0,
+          12
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": true,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          40.0,
+          1
+        ],
+        [
+          52.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 7,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          42.0,
+          1
+        ],
+        [
+          67.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Lovepop Card Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          104.0,
+          11
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          33.0,
+          1
+        ],
+        [
+          65.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 8,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "classic"
+      },
+      "prices": [
+        [
+          33.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "metal"
+      },
+      "prices": [
+        [
+          65.0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 8,
+        "subtype": "slicegami"
+      },
+      "prices": [
+        [
+          45.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Ornament Pack",
+        "licensed": false,
+        "size": 12,
+        "subtype": "slicegami"
+      },
+      "prices": [
+        [
+          99.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Suncatcher Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": null
+      },
+      "prices": [
+        [
+          41.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Suncatcher Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": null
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Suncatcher Card Pack",
+        "licensed": false,
+        "size": 3,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          41.0,
+          3
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Suncatcher Card Pack",
+        "licensed": false,
+        "size": 5,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          60.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Wreath & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          34.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Wreath & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": null
+      },
+      "prices": [
+        [
+          38.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Wreath & Card Bundle",
+        "licensed": false,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          34.0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": {
+        "configuration": "Wreath & Card Bundle",
+        "licensed": true,
+        "size": 2,
+        "subtype": "*"
+      },
+      "prices": [
+        [
+          38.0,
+          1
+        ]
+      ]
+    }
+  ],
+  "price_license_names": [
+    "101 Dalmatians",
+    "A Christmas Story",
+    "Aladdin",
+    "Alice in Wonderland",
+    "Arbor Day Foundation",
+    "Avatar: The Last Airbender",
+    "Avengers",
+    "Bambi",
+    "Batman",
+    "Beauty and the Beast",
+    "Beetlejuice",
+    "Black Panther",
+    "Captain America",
+    "Cars",
+    "Cinderella",
+    "Clueless",
+    "Corpse Bride",
+    "Deadpool",
+    "Disney Princesses",
+    "Dora the Explorer",
+    "Dumbo",
+    "Elf",
+    "Encanto",
+    "Finding Nemo",
+    "Friends",
+    "Frosty the Snowman",
+    "Frozen",
+    "Garfield",
+    "Gremlins",
+    "Groot",
+    "Guardians of the Galaxy",
+    "Halloween",
+    "Harry Potter",
+    "Hocus Pocus",
+    "House of the Dragon",
+    "How to Train Your Dragon",
+    "IT",
+    "Incredible Hulk",
+    "Iron Man",
+    "JAWS",
+    "Jurassic World",
+    "Lady & the Tramp",
+    "Loki",
+    "Lord of the Rings",
+    "Marvel Retro Comics",
+    "Mean Girls",
+    "Mickey Mouse",
+    "Mickey and Friends",
+    "Minions",
+    "Minnie Mouse",
+    "Moana",
+    "Monsters, Inc.",
+    "National Lampoon's Christmas Vacation",
+    "Not Applicable",
+    "Not Set",
+    "Paw Patrol",
+    "Peter Pan",
+    "Practical Magic",
+    "RE/MAX",
+    "Shang-Chi",
+    "Shrek",
+    "Spider-Man",
+    "Spongebob",
+    "Star Wars",
+    "Stitch",
+    "Supergirl",
+    "Superman",
+    "Tangled",
+    "Ted Lasso",
+    "Teenage Mutant Ninja Turtles",
+    "The Aristocats",
+    "The Haunted Mansion",
+    "The Lion King",
+    "The Little Mermaid",
+    "The Mandalorian",
+    "The Nightmare Before Christmas",
+    "The Office",
+    "The Wizard of Oz",
+    "Thor",
+    "Tinker Bell",
+    "Top Gun",
+    "Toy Story",
+    "Universal Monsters",
+    "Up",
+    "Villains",
+    "WALL•E",
+    "White Lotus",
+    "Wicked",
+    "Winnie the Pooh",
+    "Wish",
+    "Wolverine",
+    "Wonder Woman",
+    "Yellowstone"
+  ],
+  "price_occasion_names": [
+    "4th of July",
+    "Americana",
+    "Anniversary",
+    "Any Religious",
+    "Any time",
+    "Appreciation",
+    "Baptism",
+    "Bar/Bat Mitzvah",
+    "Birthday",
+    "Black History Month",
+    "Bon Voyage",
+    "Christmas",
+    "Confirmation",
+    "Congratulations",
+    "Custom",
+    "Dia de los Muertos",
+    "Divorce/Breakup",
+    "Diwali",
+    "Easter",
+    "Eid",
+    "Encouragement",
+    "Engagements",
+    "Fall",
+    "Father’s Day",
+    "First communion",
+    "Friendship",
+    "Galentine’s Day",
+    "Get Well",
+    "Good Luck",
+    "Graduations",
+    "Grandparents Day",
+    "Groundhog Day",
+    "Halloween",
+    "Hanukkah",
+    "Housewarming",
+    "Juneteenth",
+    "Just Because",
+    "Kwanzaa",
+    "Love",
+    "Lunar New Year",
+    "Mother’s Day",
+    "New Baby",
+    "New Job",
+    "New Year",
+    "Not Applicable",
+    "Not Set",
+    "Passover",
+    "Pregnancy",
+    "Pride",
+    "Promotion",
+    "Proposal",
+    "Realtor",
+    "Retirement",
+    "Rosh Hashanah",
+    "Spring",
+    "St. Patrick’s Day",
+    "Summer",
+    "Sympathy",
+    "Thank You",
+    "Thanksgiving",
+    "Thinking of You",
+    "Valentine’s Day",
+    "Weddings",
+    "Welcome",
+    "Winter"
+  ]
+}

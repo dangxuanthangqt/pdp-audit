@@ -1,7 +1,9 @@
 """Step 8: what the Python Odoo loader (XlsxOdooSource) makes of the Odoo export.
 
 Runs the real loader on data/odoo/Product_product.template_2026-11-11.xlsx (read-only) and writes
-  large/odoo-parse.jsonl           {sku, product, python_types}   one row per product, sorted by SKU
+  large/odoo-parse.jsonl           {sku, row_index, product, python_types}   one row per product, sorted by SKU;
+                                   python_types = Python type (int/float/str/bool/None) of every field, as the loader
+                                   (openpyxl cell storage) returned it; convention in scripts/python/README.md
   large/odoo-parse-warnings.json   the loader warnings, verbatim
   odoo-parse-summary.json          committed: counts, column map, value-type census per field, comparison with the
                                    odoo_products table of the DB copy (same file was loaded into it on 2026-11-12)
@@ -12,13 +14,7 @@ from __future__ import annotations
 import json
 from collections import Counter, defaultdict
 
-from _common import AUDIT_ROOT, GOLDEN, LARGE, open_copy, python_types, write_json, write_jsonl
-
-XLSX = AUDIT_ROOT / "data" / "odoo" / "Product_product.template_2026-11-11.xlsx"
-
-
-def type_name(v) -> str:
-    return "None" if v is None else type(v).__name__
+from _common import GOLDEN, LARGE, ODOO_XLSX as XLSX, open_copy, python_types, type_name, write_json, write_jsonl
 
 
 def warning_kind(w: str) -> str:
