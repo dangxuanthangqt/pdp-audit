@@ -36,13 +36,24 @@ function imageDetail(res: StoredImageResult): Record<string, unknown> {
 
 /** `_image_row(conn, handle, collection, prod)`. */
 export function imageRow(db: Pick<AppDb, 'select'>, handle: string, collection: string | null, prod: CheckProduct | null): BaseRow {
+  return imageRowFrom(prod && isSkippedConfiguration(prod.odoo?.product_configuration) ? null : storedImageResult(db, handle), collection, prod);
+}
+
+/** The status `_image_row` gives, without building its reason and detail (listing filters and counts). */
+export function imageStatusFrom(res: StoredImageResult | null, prod: CheckProduct | null): CheckStatus {
+  if (prod && isSkippedConfiguration(prod.odoo?.product_configuration)) return SKIPPED;
+  if (res === null || (prod && isImageStale(res, prod))) return PENDING;
+  return statusOf(res);
+}
+
+/** `_image_row` from the stored result already read (`res`: null = never image-checked). */
+export function imageRowFrom(res: StoredImageResult | null, collection: string | null, prod: CheckProduct | null): BaseRow {
   const hint = collection ? `/check-images ${collection}` : '/check-images <collection>';
   const base = { site_value: '', rule_text: IMAGE_RULE_TEXT, basis: [] as string[] };
   if (prod && isSkippedConfiguration(prod.odoo?.product_configuration)) {
     const cfg = prod.odoo?.product_configuration ?? null;
     return { ...base, status: SKIPPED, reason: `Skipped – configuration '${cfg}' is not audited`, detail: {}, checked_at: null };
   }
-  const res = storedImageResult(db, handle);
   if (res === null) return { ...base, status: PENDING, reason: `Not checked yet – ask Claude Code: ${hint}`, detail: {}, checked_at: null };
   const detail = imageDetail(res);
   const checkedAt = res.checked_at ?? null;

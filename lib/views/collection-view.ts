@@ -6,10 +6,10 @@ import { FAIL, MANUAL } from '@/lib/checks/model';
 import type { DbHandle } from '@/lib/db/client';
 import { collectionProducts as membership, collections } from '@/lib/db/schema';
 import { childrenOf } from '@/lib/scan/bubbles';
+import { collectionRows } from '@/lib/scan/product-store';
 import { imagePendingHandles } from './image-row';
 import { collectionUrl } from './items';
-import { listing } from './listing';
-import { collectionProducts } from './product-view';
+import { listingOverRecords } from './product-view';
 import { countOf, doneIndex, perHandleStatus } from './status-counts';
 import type { ChildRow, CollectionView, Filters } from './types';
 
@@ -46,7 +46,7 @@ export function childrenView(h: DbHandle, handle: string): Pick<CollectionView, 
 export function collectionView(h: DbHandle, handle: string, f: Filters): CollectionView {
   const col = collectionRow(h, handle);
   return {
-    ...listing(collectionProducts(h, handle), f),
+    ...listingOverRecords(h, collectionRows(h, handle), f, handle, null),
     kind: 'collection', base_url: `/collections/${handle}`, handle, title: col?.title || handle, url: collectionUrl(handle),
     scanned: Boolean(col?.lastScannedAt), last_scanned_at: col?.lastScannedAt ?? null, constructor_id: col?.constructorId ?? null,
     grid_count: col?.gridCount ?? null, shopify_count: col?.shopifyCount ?? null, grid_error: col?.gridError ?? null,

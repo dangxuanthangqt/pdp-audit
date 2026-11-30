@@ -1,20 +1,22 @@
 // Per-product read model (Python `views.product_rows`, `product_view`, `collection_products`): one row per check
 // item with its review, the product's display fields, worst status and Done / re-opened sign-off.
+// Rows read their data from RowSources (row-sources.ts): a listing loads them once for all its products; a single
+// product loads its own. `productCore` is the cheap form the listing filters and counts on (status and review per item,
+// no JSON parsed): it uses the same `baseRow` as the full rows, so both always agree on every status.
 
-import { eq, sql } from 'drizzle-orm';
-import { isCheckStatus, MANUAL, money, PENDING, type CheckStatus } from '@/lib/checks/model';
+import { isCheckStatus, MANUAL, money, PENDING } from '@/lib/checks/model';
 import type { DbHandle } from '@/lib/db/client';
-import { checkResults } from '@/lib/db/schema';
-import { IMAGE_ITEM, ITEMS, SEASON_ITEM } from '@/lib/domain/check-items';
+import { IMAGE_ITEM, ITEMS, SEASON_ITEM, type Area } from '@/lib/domain/check-items';
 import type { ProductRecord } from '@/lib/domain/product';
 import { collectionRows } from '@/lib/scan/product-store';
 import { signoffMap } from '@/lib/signoff/done';
 import { productKey } from '@/lib/signoff/product-key';
-import { reviewMap } from '@/lib/signoff/reviews';
 import { licenseName } from '@/lib/sources/odoo-fields';
-import { imageRow, type BaseRow } from './image-row';
+import { imageRowFrom, imageStatusFrom, type BaseRow } from './image-row';
 import { membershipNote, pdpUrl, showsSiteValue, thumb, worst } from './items';
-import type { ProductRow, ProductView, Signoff } from './types';
+import { listingOf, type FilterRow, type ListingCandidate, type ListingPart } from './listing';
+import { loadRowSources, type RowSources } from './row-sources';
+import type { Filters, ProductRow, ProductView, Signoff } from './types';
 
 /** `season_gap_row(season)`: Part B products of a season page. */
 export const seasonGapRow = (season: string): BaseRow => ({
@@ -36,38 +38,54 @@ function jsonColumn<T>(text: string | null, fallback: T, ok: (v: unknown) => v i
 const isStringList = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isDict = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-/** The stored check results of one handle, by item (basis / detail parsed from their Python JSON text). */
-function storedRows(h: DbHandle, handle: string): Map<string, BaseRow> {
-  const rows = h.db.select({
-    item: checkResults.checkItem, status: checkResults.status, reason: checkResults.reason, site_value: checkResults.siteValue,
-    rule_text: checkResults.ruleText, basis: sql<string | null>`${checkResults.basis}`, detail: sql<string | null>`${checkResults.detail}`,
-    checked_at: checkResults.checkedAt,
-  }).from(checkResults).where(eq(checkResults.handle, handle)).all();
-  return new Map(rows.map((r) => [r.item, {
-    status: (isCheckStatus(r.status) ? r.status : MANUAL) as CheckStatus, reason: r.reason ?? '', site_value: r.site_value ?? '',
-    rule_text: r.rule_text ?? '', basis: jsonColumn(r.basis, [], isStringList), detail: jsonColumn(r.detail, {}, isDict), checked_at: r.checked_at,
-  }]));
+/** Where the rows of a product are shown and where their data comes from. */
+export interface RowContext {
+  collection: string | null;
+  season: string | null;
+  sources: RowSources;
+}
+
+/** One item's row before the review is attached; null when the item has no row here. `full` false: only the status is real. */
+function baseRow(item: string, area: Area, prod: ProductRecord, ctx: RowContext, full: boolean): BaseRow | null {
+  if (item === SEASON_ITEM) return ctx.season === null ? null : seasonGapRow(ctx.season);
+  if (item === IMAGE_ITEM) {
+    const res = ctx.sources.image(prod.handle);
+    return full ? imageRowFrom(res, ctx.collection, prod) : { ...NOT_CHECKED, status: imageStatusFrom(res, prod) };
+  }
+  const r = ctx.sources.results(prod.handle).get(item);
+  if (!r) return NOT_CHECKED;
+  const status = isCheckStatus(r.status) ? r.status : MANUAL;
+  if (!full) return { ...NOT_CHECKED, status };
+  if (!ctx.sources.full) throw new Error('productRows needs full row sources, not status-only ones');
+  return {
+    status, reason: r.reason ?? '', site_value: showsSiteValue(item, area) ? (r.site_value ?? '') : '', rule_text: r.rule_text ?? '',
+    basis: jsonColumn(r.basis, [], isStringList), detail: jsonColumn(r.detail, {}, isDict), checked_at: r.checked_at,
+  };
+}
+
+export interface RowOptions {
+  /** Rows read from these (a listing's batch); default: this product's own, read now. */
+  sources?: RowSources;
+  /** Listing rows: leave the image-check detail out (`detail_deferred`); the product API has it. */
+  deferImageDetail?: boolean;
 }
 
 /** `product_rows(conn, prod, collection, season)`. */
-export function productRows(h: DbHandle, prod: ProductRecord, collection: string | null = null, season: string | null = null): ProductRow[] {
-  const results = storedRows(h, prod.handle);
-  const reviews = reviewMap(h, productKey(prod));
+export function productRows(
+  h: DbHandle, prod: ProductRecord, collection: string | null = null, season: string | null = null, opts: RowOptions = {},
+): ProductRow[] {
+  const key = productKey(prod);
+  const ctx: RowContext = { collection, season, sources: opts.sources ?? loadRowSources(h, [prod.handle], [key]) };
+  const reviews = ctx.sources.reviews(key);
   const out: ProductRow[] = [];
   for (const [item, label, area] of ITEMS) {
-    let base: BaseRow;
-    if (item === SEASON_ITEM) {
-      if (season === null) continue;
-      base = seasonGapRow(season);
-    } else if (item === IMAGE_ITEM) base = imageRow(h.db, prod.handle, collection, prod);
-    else {
-      const r = results.get(item);
-      base = r ? { ...r, site_value: showsSiteValue(item, area) ? r.site_value : '' } : NOT_CHECKED;
-    }
+    const base = baseRow(item, area, prod, ctx, true);
+    if (!base) continue;
     const rv = reviews[item];
     const reviewStatus = rv?.review_status ?? '';
+    const defer = opts.deferImageDetail && item === IMAGE_ITEM && Object.keys(base.detail).length > 0;
     out.push({
-      ...base, item, label, area,
+      ...base, item, label, area, ...(defer ? { detail: {}, detail_deferred: true } : {}),
       review_status: reviewStatus as ProductRow['review_status'], note: rv?.note ?? '', status_at_review: rv?.status_at_review ?? null,
       changed_since_review: Boolean(reviewStatus && rv?.status_at_review && rv.status_at_review !== base.status),
       rule_wrong: rv?.rule_wrong ?? false,
@@ -79,20 +97,27 @@ export function productRows(h: DbHandle, prod: ProductRecord, collection: string
   return out;
 }
 
+const odooOf = (prod: ProductRecord) => (prod.odoo && Object.keys(prod.odoo).length ? prod.odoo : null);
+/** `odoo.get("product_configuration") or ("Not in Odoo" if not odoo else "")`. */
+const configurationOf = (prod: ProductRecord): string => {
+  const odoo = odooOf(prod);
+  return odoo?.product_configuration || (odoo ? '' : 'Not in Odoo');
+};
+
 /** `product_view(conn, prod, collection, signoffs, season)`. */
 export function productView(
   h: DbHandle, prod: ProductRecord, collection: string | null, signoffs: Record<string, Signoff>, season: string | null = null,
+  opts: RowOptions = {},
 ): ProductView {
-  const odoo = prod.odoo && Object.keys(prod.odoo).length ? prod.odoo : null;
+  const odoo = odooOf(prod);
   const key = productKey(prod);
   const so = signoffs[key];
-  const rows = productRows(h, prod, collection, season);
+  const rows = productRows(h, prod, collection, season, opts);
   const images = prod.image_urls ?? [];
-  const cfg = odoo?.product_configuration;
   return {
     handle: prod.handle, sku: prod.sku || '', key, title: prod.title || '', url: pdpUrl(prod.handle), images,
     thumbs: images.map((u) => thumb(u)),
-    configuration: cfg || (odoo ? '' : 'Not in Odoo'), license: (odoo && licenseName(odoo)) || 'Non-license',
+    configuration: configurationOf(prod), license: (odoo && licenseName(odoo)) || 'Non-license',
     price: money(prod.price), compare_at: prod.compare_at_price ? money(prod.compare_at_price) : '',
     available: Boolean(prod.available), flash_sale: prod.flash_sale ?? null,
     description_text: prod.description_text || '', cover: prod.cover_text || '', inside: prod.inside_text || '',
@@ -103,8 +128,50 @@ export function productView(
   };
 }
 
+/** What a listing filters and counts on: the product fields of `_matches` and each row's item, area, status, review. */
+export interface ProductCore extends ListingCandidate {
+  rec: ProductRecord;
+}
+
+export function productCore(prod: ProductRecord, ctx: RowContext, signoffs: Record<string, Signoff>): ProductCore {
+  const key = productKey(prod);
+  const reviews = ctx.sources.reviews(key);
+  const rows: FilterRow[] = [];
+  for (const [item, , area] of ITEMS) {
+    const base = baseRow(item, area, prod, ctx, false);
+    if (base) rows.push({ item, area, status: base.status, review_status: (reviews[item]?.review_status ?? '') as ProductRow['review_status'] });
+  }
+  return {
+    rec: prod, handle: prod.handle, sku: prod.sku || '', key, title: prod.title || '', configuration: configurationOf(prod),
+    membership: prod.membership ?? null, done: Boolean(signoffs[key]?.active), rows,
+  };
+}
+
+/** Full views of `recs` (Excel export, Done-all-pass), every row read in one batch. */
+export function productViews(h: DbHandle, recs: readonly ProductRecord[], collection: string | null, season: string | null = null): ProductView[] {
+  const keys = recs.map(productKey);
+  const sources = loadRowSources(h, recs.map((p) => p.handle), keys);
+  const sos = signoffMap(h, keys);
+  return recs.map((p) => productView(h, p, collection, sos, season, { sources }));
+}
+
 /** `collection_products(conn, handle)`: every product of a collection in page order. */
 export function collectionProducts(h: DbHandle, handle: string): ProductView[] {
-  const sos = signoffMap(h);
-  return collectionRows(h, handle).map((p) => productView(h, p, handle, sos));
+  return productViews(h, collectionRows(h, handle), handle);
+}
+
+/**
+ * The listing part of a collection or season page over `recs` (page order): the statuses of every product read in one
+ * batch for the filters and counts (cheap cores), then the full rows and views (image-check detail deferred) of the
+ * products on the page only.
+ */
+export function listingOverRecords(h: DbHandle, recs: readonly ProductRecord[], f: Filters, collection: string | null, season: string | null): ListingPart {
+  const keys = recs.map(productKey);
+  const ctx: RowContext = { collection, season, sources: loadRowSources(h, recs.map((p) => p.handle), keys, { statusOnly: true }) };
+  const sos = signoffMap(h, keys);
+  const cores = recs.map((p) => productCore(p, ctx, sos));
+  return listingOf(cores, f, (page) => {
+    const sources = loadRowSources(h, page.map((c) => c.handle), page.map((c) => c.key));
+    return page.map((c) => productView(h, c.rec, collection, sos, season, { sources, deferImageDetail: true }));
+  });
 }

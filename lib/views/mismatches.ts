@@ -17,7 +17,11 @@ function collectionsByHandle(db: Reader): Map<string, string[]> {
   const out = new Map<string, string[]>();
   const rows = db.select({ handle: collectionProducts.handle, collection: collectionProducts.collection }).from(collectionProducts)
     .orderBy(asc(collectionProducts.collection)).all();
-  for (const r of rows) out.set(r.handle, [...(out.get(r.handle) ?? []), r.collection]);
+  for (const r of rows) {
+    const list = out.get(r.handle);
+    if (list) list.push(r.collection);
+    else out.set(r.handle, [r.collection]);
+  }
   return out;
 }
 

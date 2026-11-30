@@ -24,7 +24,11 @@ import type { Dashboard, DashboardCollection } from './types';
 function membersByCollection(h: DbHandle): Map<string, string[]> {
   const out = new Map<string, string[]>();
   const rows = h.db.select({ c: collectionProducts.collection, h: collectionProducts.handle }).from(collectionProducts).orderBy(asc(collectionProducts.position)).all();
-  for (const r of rows) out.set(r.c, [...(out.get(r.c) ?? []), r.h]);
+  for (const r of rows) {
+    const list = out.get(r.c);
+    if (list) list.push(r.h);
+    else out.set(r.c, [r.h]);
+  }
   return out;
 }
 

@@ -17,6 +17,14 @@ export type StoredImageResult = Record<string, unknown> & {
 
 const orNull = (v: unknown): unknown => (v === undefined ? null : v);
 
+/**
+ * Fingerprints memoised by a native digest of the same snapshot: building the Python-compatible text is ~10x slower
+ * than JSON.stringify + sha256, and a listing fingerprints every image-checked product on each render. Equal
+ * JSON.stringify text means equal values, hence equal Python text and fingerprint. Bounded: cleared when full.
+ */
+const FINGERPRINTS = new Map<string, string>();
+const MAX_FINGERPRINTS = 50_000;
+
 /** `content_fingerprint(prod)`: 16 hex characters. */
 export function contentFingerprint(prod: CheckProduct): string {
   const snap = {
@@ -24,8 +32,14 @@ export function contentFingerprint(prod: CheckProduct): string {
     inside_text: orNull(prod.inside_text), image_urls: [...(prod.image_urls ?? [])],
     configuration: orNull(prod.odoo?.product_configuration),
   };
+  const memoKey = createHash('sha256').update(JSON.stringify(snap), 'utf8').digest('base64');
+  const known = FINGERPRINTS.get(memoKey);
+  if (known !== undefined) return known;
   const text = pyJsonDumps(snap, { sortKeys: true, ensureAscii: false });
-  return createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 16);
+  const fp = createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 16);
+  if (FINGERPRINTS.size >= MAX_FINGERPRINTS) FINGERPRINTS.clear();
+  FINGERPRINTS.set(memoKey, fp);
+  return fp;
 }
 
 /** The stored result from the `image_checks` columns: parsed JSON (a non-object counts as `{}`), `checked_at` defaulted. */

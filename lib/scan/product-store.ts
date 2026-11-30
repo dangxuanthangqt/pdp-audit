@@ -2,7 +2,7 @@
 // `data.product_row`, `data.collection_rows`). JSON list/dict columns are written as Python `json.dumps(...,
 // ensure_ascii=False)` text so the stored text reads like the Python tool's. `sku` is the real variant SKU or NULL.
 
-import { asc, eq, sql } from 'drizzle-orm';
+import { asc, eq, inArray, sql } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
 import { collectionProducts, odooProducts, products } from '@/lib/db/schema';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
@@ -103,6 +103,18 @@ export function productRow(h: DbHandle, handle: string): ProductRecord | null {
   const row = h.db.select({ p: products, odoo: odooProducts.data }).from(products)
     .leftJoin(odooProducts, eq(odooProducts.sku, products.sku)).where(eq(products.handle, handle)).get();
   return row ? toRecord(row.p, (row.odoo as OdooProduct | null) ?? null) : null;
+}
+
+/** `data.product_row` for many handles at once (one query per 500), in the order given; unknown handles are left out. */
+export function productRecords(h: DbHandle, handles: readonly string[]): ProductRecord[] {
+  const found = new Map<string, ProductRecord>();
+  const unique = [...new Set(handles)];
+  for (let i = 0; i < unique.length; i += 500) {
+    const rows = h.db.select({ p: products, odoo: odooProducts.data }).from(products)
+      .leftJoin(odooProducts, eq(odooProducts.sku, products.sku)).where(inArray(products.handle, unique.slice(i, i + 500))).all();
+    for (const r of rows) found.set(r.p.handle, toRecord(r.p, (r.odoo as OdooProduct | null) ?? null));
+  }
+  return handles.map((x) => found.get(x)).filter((p) => p !== undefined);
 }
 
 /** `data.collection_rows`: the products of a scanned collection in page order, with `membership`. */

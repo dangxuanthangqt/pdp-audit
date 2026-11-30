@@ -27,6 +27,8 @@ export const ProductRow = z.object({
   rule_wrong: z.boolean(), // NEW: reviewer flagged the rule itself as wrong
   fixed_but_failing: z.boolean(), // NEW: review says FIXED but the latest check still FAILs
   review_updated_at: ts, // NEW: for the product history
+  // NEW (W2): listing rows leave the heavy image-check detail out (`detail` is {}); GET /api/products/<handle> has it
+  detail_deferred: z.boolean().optional(),
 });
 
 /** `signoff.signoff_map` value. */
@@ -45,7 +47,7 @@ export const ProductView = z.object({
   membership: z.enum(MEMBERSHIPS).nullable(), membership_note: z.string().nullable(),
   rows: z.array(ProductRow), worst: Status,
   done: Signoff.nullable(), reopened: Signoff.nullable(),
-  shown_rows: z.array(ProductRow).optional(), // set by the listing: rows in the current area/item scope
+  shown_rows: z.array(ProductRow).optional(), // set by the listing when an area / item filter narrows the rows; absent = all `rows`
 });
 
 /** Product detail page (NEW page): the view plus the Odoo record and where the product is listed. */
