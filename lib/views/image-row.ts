@@ -2,7 +2,7 @@
 // product was never image-checked or its images / text changed since (content fingerprint), SKIPPED for
 // configurations that are not audited, else the stored verdict.
 
-import { eq, inArray } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 import { isCheckStatus, MANUAL, PENDING, SKIPPED, type CheckStatus } from '@/lib/checks/model';
 import type { AppDb, DbHandle } from '@/lib/db/client';
 import { imageChecks, odooProducts, products } from '@/lib/db/schema';
@@ -78,7 +78,8 @@ export function imagePendingHandles(h: DbHandle | Pick<AppDb, 'select'>, handles
     const rows = db.select({
       handle: products.handle, sku: products.sku, title: products.title, description_text: products.descriptionText,
       cover_text: products.coverText, inside_text: products.insideText, image_urls: products.imageUrls,
-      configuration: odooProducts.configuration, checked: imageChecks.handle, result: imageChecks.result,
+      // the Odoo record's configuration, as Python product_row reads it (not the denormalised column)
+      configuration: sql<string | null>`json_extract(${odooProducts.data}, '$.product_configuration')`, checked: imageChecks.handle, result: imageChecks.result,
       fingerprint: imageChecks.fingerprint, checkedAt: imageChecks.checkedAt,
     }).from(products).leftJoin(odooProducts, eq(odooProducts.sku, products.sku)).leftJoin(imageChecks, eq(imageChecks.handle, products.handle))
       .where(inArray(products.handle, all.slice(i, i + CHUNK))).all();
