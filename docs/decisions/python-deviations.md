@@ -21,3 +21,12 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | A target holding data the new app wrote is refused (exit 2, nothing changed) unless `--force`: any `jobs` row (every scan, check, catalog refresh and Odoo load is a job), a review that Python does not have, that is newer than Python's or flagged "rule wrong", a Done sign-off that Python does not have or that is newer (`lib/migrate/app-written-data.ts`). `--dry-run` lists that data instead of refusing. A write into a target with data always takes a `VACUUM INTO` backup first. Reviews and sign-offs keep the target row unless the source row is strictly newer (ties: target wins). `meta` keys move in freshness groups (`META_FRESHNESS` in `lib/migrate/migration-tables.ts`: catalog, collections, Odoo load, holidays, home-page links): a group keeps the target's values unless the source's stamp is later, so a stamp never goes backwards |
 | Why | The migration exists to bring Python's work over once; a rerun must not silently undo work done in the new app |
 | Tests | `tests/unit/migrate-extra/migrate-guard-app-data.test.ts`; the earlier newer-review case in `migrate-from-python.test.ts` now needs `force` |
+
+## 3. Every request must name this machine in its Host header (user decision, group D follow-up)
+
+| | |
+|---|---|
+| Python | The FastAPI app bound to 127.0.0.1 answers pages and API whatever `Host` a request carries, so a DNS-rebinding page could read the server-rendered pages (product data, notes) |
+| Port | `proxy.ts` runs before every request (pages, RSC fetches, static files, API; no exclusions) and answers a plain-text 403 unless `Host` is `127.0.0.1`, `localhost` or `[::1]` with any port (`lib/http/loopback-host.ts`, shared with the API guard). API routes additionally require a same-host `Origin` and refuse `Sec-Fetch-Site: cross-site` (`lib/jobs/request-guards.ts`) |
+| Why | No login: being reachable only as localhost is the app's only access control |
+| Tests | `tests/unit/jobs-extra/page-host-proxy.test.ts`, `tests/unit/jobs-extra/request-guards-host-origin.test.ts`; curl against `next start --hostname 127.0.0.1` |

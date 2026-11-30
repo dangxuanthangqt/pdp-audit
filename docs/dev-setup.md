@@ -106,11 +106,17 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 - Before applying a pending migration to a database that already has data, `runMigrations` copies it to `<data dir>/backups/pre-migrate-<time>-<pid>.db` (`VACUUM INTO`). Drizzle is forward-only. To restore: stop the web app and the worker, delete `<db>-wal` and `<db>-shm` next to the database (stale WAL frames would be replayed onto the restored file), then copy the backup over the database file.
 - Until the first release there is no production database, so `0000_init` is edited in place (and regenerated) when the schema changes. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp) and refuses a mismatch with "created by an incompatible pre-release schema": back up and delete the database (and its `-wal` / `-shm`), then run `npm run db:migrate`. After the first release, schema changes are new numbered migrations only. Only lock/busy errors are retried during migration; every other migration error is thrown.
 
-## API guard (every route under `app/api`)
+## Request guards (pages and API)
 
-No login: the app is bound to 127.0.0.1. `lib/jobs/request-guards.ts` answers 403 unless the request's `Host` header names
-a loopback host (`127.0.0.1`, `localhost`, `[::1]`; this blocks DNS rebinding, since a rebound page still sends its own
-host name), its `Origin`, when present, is that same host and port, and it is not labelled `Sec-Fetch-Site: cross-site`.
+No login: the app is bound to 127.0.0.1. Two layers, one Host parser (`lib/http/loopback-host.ts`):
+
+- `proxy.ts` (Next 16's proxy, formerly middleware) runs before **every** request, pages, RSC fetches, `_next/static` and API
+  alike (no matcher: nothing is excluded). A `Host` header that does not name a loopback host (`127.0.0.1`, `localhost`,
+  `[::1]`, any port), a malformed one (`127.0.0.1:3000@evil.example`) or none gets a plain-text 403 ("This app only answers
+  on localhost.") and no page is rendered. This blocks DNS rebinding: a page on `evil.example` whose name now resolves to
+  127.0.0.1 still sends `Host: evil.example`.
+- API routes (`lib/jobs/request-guards.ts`) check the Host again (so a handler called in-process is guarded too) and answer
+  403 `{error}` unless its `Origin`, when present, is that same host and port, and it is not labelled `Sec-Fetch-Site: cross-site`.
 Next 16 builds `request.url` from its bind address (always `localhost`), so the guard never trusts it. A page opened on
 `http://127.0.0.1:3000` therefore calls the API on `127.0.0.1` only (and `localhost` on `localhost`). curl and the CLI send no
 Origin and pass. Mutations require `application/json` (415 otherwise); bodies over the limit (16 KB for `POST /api/jobs`,

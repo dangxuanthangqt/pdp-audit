@@ -1,4 +1,6 @@
-// Guards of every API route. The app is bound to 127.0.0.1 with no login, so a request is accepted only when:
+// Guards of every API route (proxy.ts already refuses a non-loopback Host for every request; the API checks it again,
+// so a route handler called in-process is guarded too). The app is bound to 127.0.0.1 with no login, so a request is
+// accepted only when:
 //   - its Host header names a loopback host (blocks DNS rebinding: a page on evil.example whose name now resolves to
 //     127.0.0.1 still sends `Host: evil.example`). Next 16 builds `request.url` from its own bind address ("localhost"),
 //     never from the Host the client sent, so request.url cannot be used for this;
@@ -7,10 +9,7 @@
 // The CLI and curl send no Origin and no Sec-Fetch-Site and pass. Bodies are read with a byte cap (readBodyText).
 
 import { NextResponse } from 'next/server';
-
-const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]']);
-/** host[:port] with nothing else (no userinfo, path or spaces); IPv6 in brackets. */
-const HOST_HEADER = /^(?:\[[0-9a-f:.]+\]|[a-z0-9.-]+)(?::\d{1,5})?$/i;
+import { isLoopbackHost, normalHost } from '@/lib/http/loopback-host';
 
 /** A JSON error body the pages read (`{ error }`, components/features/shared/api-client.ts). */
 export const jsonError = (status: number, error: string, extra: Record<string, unknown> = {}) =>
@@ -24,16 +23,6 @@ export class HttpError extends Error {
   }
 }
 
-/** `host[:port]` lower-cased, or null when the value is not a plain host. */
-function normalHost(value: string): string | null {
-  if (!HOST_HEADER.test(value)) return null;
-  try {
-    return new URL(`http://${value}`).host;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * The host the client asked for. A real HTTP/1.1 request always carries Host (browsers too); only a handler called
  * in-process (tests) has none, and then the request URL is all there is.
@@ -43,12 +32,10 @@ function requestedHost(request: Request): string | null {
   return header === null ? new URL(request.url).host : normalHost(header.trim());
 }
 
-const hostnameOf = (host: string): string => new URL(`http://${host}`).hostname;
-
 /** null when the request may proceed, else the 403 response. */
 export function rejectCrossSite(request: Request): Response | null {
   const host = requestedHost(request);
-  if (host === null || !LOOPBACK.has(hostnameOf(host))) return jsonError(403, 'This app only answers on localhost.');
+  if (host === null || !isLoopbackHost(host)) return jsonError(403, 'This app only answers on localhost.');
   if (request.headers.get('sec-fetch-site') === 'cross-site') return jsonError(403, 'Cross-site request refused.');
   const origin = request.headers.get('origin');
   if (origin === null) return null;
