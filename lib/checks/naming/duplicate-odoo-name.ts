@@ -10,7 +10,7 @@ import { SequenceMatcher } from '@/lib/py-compat/difflib';
 import { pySorted } from '@/lib/py-compat/sorting';
 import { pyStrip } from '@/lib/py-compat/str-methods';
 import { isNotSetValue } from '@/lib/sources/odoo-fields';
-import { pyStr, pyTruthy } from '../py-repr';
+import { pyStr, pyTruthy } from '@/lib/py-compat/py-repr';
 import { normSpace, normTitle } from './name-text';
 
 /** Catalog-wide data for N8: handles per normalized title, and each handle's SKU and price. */

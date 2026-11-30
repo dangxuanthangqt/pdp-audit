@@ -12,7 +12,7 @@ import { pyRegex } from '@/lib/py-compat/unicode-regex';
 import type { NamingRules, RecipientAliases } from '@/lib/rules/rule-sets';
 import { configurationOf, isAuditSkipped } from '@/lib/matching/skip-list';
 import { isNotSetValue } from '@/lib/sources/odoo-fields';
-import { pyStr } from '../py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import type { SpellChecker } from '../spelling/py-spellchecker';
 import { charDiff, duplicate, NameIndex, odooName, type CharDiffOp } from './duplicate-odoo-name';
 import { licenseCheck, licenseRegex } from './license';

@@ -3,7 +3,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { pyStrRepr } from '@/lib/checks/py-repr';
+import { pyStrRepr } from '@/lib/py-compat/py-repr';
 import { nowIso } from '@/lib/db/time';
 import { pyStrip } from '@/lib/py-compat/str-methods';
 

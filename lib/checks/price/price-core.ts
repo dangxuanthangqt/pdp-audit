@@ -7,7 +7,7 @@ import type { BundleRules, RetailRules } from '@/lib/rules/rule-sets';
 import type { TitleEdgeCase } from '@/lib/rules/schemas-price';
 import { pyMatch } from '@/lib/py-compat/regex-match';
 import { pyRegex } from '@/lib/py-compat/unicode-regex';
-import { pyTruthy } from '../py-repr';
+import { pyTruthy } from '@/lib/py-compat/py-repr';
 import type { PeerIndex } from './peer-index';
 import { skuNumber } from './price-text';
 

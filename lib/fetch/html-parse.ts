@@ -5,7 +5,7 @@
 import { load } from 'cheerio';
 import type { Cheerio, CheerioAPI } from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { pyStr } from '@/lib/checks/py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { pySearch, pySub } from '@/lib/py-compat/regex-match';
 import { pyStrip } from '@/lib/py-compat/str-methods';
 import { pyRegex } from '@/lib/py-compat/unicode-regex';

@@ -6,7 +6,7 @@ import { casefold } from '@/lib/py-compat/casefold';
 import { pyFinditer, pyMatch, pySearch } from '@/lib/py-compat/regex-match';
 import { pyIsAlpha, pyIsLower, pyIsUpper, pyLstrip, pyRstrip, pySplitWs, pyStrip } from '@/lib/py-compat/str-methods';
 import { PY_RE, pyReEscape, pyRegex } from '@/lib/py-compat/unicode-regex';
-import { pyStrRepr } from '../py-repr';
+import { pyStrRepr } from '@/lib/py-compat/py-repr';
 import { isSymbol, SMALL_WORDS, stripQuoted } from './name-text';
 
 const cps = (s: string): string[] => [...s];
@@ -70,7 +70,7 @@ export function formatting(caseWhitelist: ReadonlySet<string>, title: string): C
   const fails: string[] = [];
   if (title !== pyStrip(title)) fails.push('Leading/trailing space');
   if (pyStrip(title).includes('  ')) fails.push('Double space');
-  if (pySearch(pyRegex('[ \\t\\r\\n]'), title)) fails.push('Non-breaking space, tab or line break');
+  if (pySearch(pyRegex('[\\u00a0\\t\\r\\n]'), title)) fails.push('Non-breaking space, tab or line break');
   if (pySearch(pyRegex('\\s[,.:;!?]'), title)) fails.push('Space before punctuation');
   if (pySearch(pyRegex('\\.\\.|,,|::|;;|,\\.|\\.,'), title) && !title.includes('...') && !title.includes('…')) fails.push('Doubled punctuation');
   for (const [o, c] of [['(', ')'], ['[', ']'], ['“', '”']] as const) if (count(title, o) !== count(title, c)) fails.push(`Unmatched ${o}${c}`);

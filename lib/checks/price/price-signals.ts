@@ -9,7 +9,7 @@ import { pySorted } from '@/lib/py-compat/sorting';
 import { pyLen } from '@/lib/py-compat/str-methods';
 import { pyReEscape, pyRegex } from '@/lib/py-compat/unicode-regex';
 import { isNotSetValue, licenseName } from '@/lib/sources/odoo-fields';
-import { pyStr, pyTruthy } from '../py-repr';
+import { pyStr, pyTruthy } from '@/lib/py-compat/py-repr';
 import { plushpopRemovableOdoo, type PriceCore } from './price-core';
 import { REMOVABLE_KEY } from './price-text';
 

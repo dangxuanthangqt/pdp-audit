@@ -17,7 +17,7 @@ import { licenseBrandMap } from './naming/license';
 import { NameChecker, NameIndex } from './naming';
 import { normQuotes } from './naming/name-text';
 import { PeerIndex, PriceChecker } from './price';
-import { pyTruthy } from './py-repr';
+import { pyTruthy } from '@/lib/py-compat/py-repr';
 import { makeSpellChecker, type SpellChecker } from './spelling/py-spellchecker';
 
 /** A `products` row as the index builders read it. Flags as booleans (SQLite 0/1). */

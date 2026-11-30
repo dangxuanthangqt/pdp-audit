@@ -12,7 +12,7 @@ import type { BundleRules, PriceSettings, RetailRules } from '@/lib/rules/rule-s
 import type { TitleEdgeCase } from '@/lib/rules/schemas-price';
 import { configurationOf, isAuditSkipped } from '@/lib/matching/skip-list';
 import { isNotSetValue } from '@/lib/sources/odoo-fields';
-import { pyStr } from '../py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { mainPrice } from './main-price';
 import { compareAtCheck, msrpCheck, retailCheck } from './odoo-cross';
 import { peerKey } from './peer-bundle';

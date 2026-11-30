@@ -10,7 +10,7 @@ import { pySorted } from '@/lib/py-compat/sorting';
 import { pyLen } from '@/lib/py-compat/str-methods';
 import { PY_RE, pyReEscape, pyRegex } from '@/lib/py-compat/unicode-regex';
 import type { ConfigurationRule } from '@/lib/rules/schemas-price';
-import { pyStr } from '../py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { fixed } from './fixed-outcome';
 import type { MainPrice, PriceCore } from './price-core';
 import { isNoOccasion, skuNumber, siteValue } from './price-text';

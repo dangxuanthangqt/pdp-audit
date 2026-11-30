@@ -3,7 +3,7 @@
 // component (`virtual_bundle_ids/x_default_code` + `x_product_uom_qty`). Duplicate SKUs keep the first row.
 
 import type { OdooComponent, OdooProduct } from '@/lib/domain/odoo-product';
-import { pyStr } from '@/lib/checks/py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { pyStrip } from '@/lib/py-compat/str-methods';
 import { cleanCell } from './odoo-clean';
 import type { OdooCell } from './odoo-clean';

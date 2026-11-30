@@ -4,7 +4,7 @@
 import { NOT_SET_VALUES } from '@/lib/domain/odoo-product';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import { SKIP_CONFIGURATIONS } from '@/lib/domain/skip-configurations';
-import { pyStr } from '@/lib/checks/py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { pyStrip } from '@/lib/py-compat/str-methods';
 
 export { NOT_SET_VALUES, SKIP_CONFIGURATIONS };

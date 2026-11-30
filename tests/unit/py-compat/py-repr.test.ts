@@ -1,6 +1,6 @@
 // Python str()/repr()/truthiness facts (from Python 3.12) for the values that reach check reason text.
 import { expect, it } from 'vitest';
-import { pyRepr, pyStr, pyStrRepr, pyTruthy } from '@/lib/checks/py-repr';
+import { pyRepr, pyStr, pyStrRepr, pyTruthy } from '@/lib/py-compat/py-repr';
 import { PyFloat } from '@/lib/py-compat/py-float';
 
 it.each([

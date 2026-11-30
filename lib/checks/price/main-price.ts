@@ -9,7 +9,7 @@ import type { CheckProduct } from '@/lib/domain/product';
 import { pyReEscape } from '@/lib/py-compat/unicode-regex';
 import type { ConfigurationRule } from '@/lib/rules/schemas-price';
 import { licenseName } from '@/lib/sources/odoo-fields';
-import { pyStr } from '../py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { fixed } from './fixed-outcome';
 import { modeConfig, pack } from './peer-mode';
 import type { MainPrice, PriceCore } from './price-core';

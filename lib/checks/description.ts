@@ -15,7 +15,7 @@ import { pyIsAscii, pyIsLower, pyIsUpper, pyLen, pySplitWs, pyStrip } from '@/li
 import { PY_RE, pyRegex } from '@/lib/py-compat/unicode-regex';
 import type { DescriptionRules } from '@/lib/rules/schemas-description';
 import { CONTRACTION_RX, normQuotes } from './naming/name-text';
-import { pyStr } from './py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import type { SpellChecker } from './spelling/py-spellchecker';
 
 const I = PY_RE.IGNORECASE;

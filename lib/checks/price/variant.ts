@@ -3,7 +3,7 @@
 
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import type { CheckProduct } from '@/lib/domain/product';
-import { pyRepr, pyStr } from '../py-repr';
+import { pyRepr, pyStr } from '@/lib/py-compat/py-repr';
 import { plushpopRemovableOdoo, type PriceCore } from './price-core';
 import { LIGHT_MUSIC_CFGS, lightMusicKinds, PLUSHPOP_CFGS, pyNumber, REMOVABLE_KEY, searchI, titlePackSize } from './price-text';
 

@@ -11,7 +11,7 @@ import { pySearch } from '@/lib/py-compat/regex-match';
 import { pySplitWs, pyStrip } from '@/lib/py-compat/str-methods';
 import { PY_RE, pyReEscape, pyRegex } from '@/lib/py-compat/unicode-regex';
 import { isNotSetValue, licenseName } from '@/lib/sources/odoo-fields';
-import { pyStr } from '../py-repr';
+import { pyStr } from '@/lib/py-compat/py-repr';
 import { normQuotes } from './name-text';
 
 function licenseWordPattern(w: string): string {
