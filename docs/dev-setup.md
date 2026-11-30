@@ -24,10 +24,10 @@ Opening the database (web or worker) also applies pending migrations, so `db:mig
 | `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
 | `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
-| `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate |
-| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: 249 tests are red** (`NotImplementedYet`) until phases 03-09 write their modules; everything else must pass |
+| `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate. Includes the parity suites (`tests/parity`): the committed sample always, the full golden set too where `tests/fixtures/golden/large/` exists (whole run ~20-25 s) |
+| `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. **Exits 1 by design today: 67 tests are red** (`NotImplementedYet`, in `tests/unit/{scan,season,web,image-check}` and one case of `tests/unit/fetch`) until the phases that own those modules (phase 05 onward) write them; everything else must pass |
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
-| `npm run test:parity` | `tests/parity` only. Exits 1 ("No test files found") until the first parity suite lands (phase 04) |
+| `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
 | `npm run test:e2e` | Playwright (suites arrive in phase 10) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
@@ -40,8 +40,33 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 | `tests/unit/db/**`, `tests/unit/worker/**` | 01 |
 | `tests/unit/py-compat/**`, `tests/unit/rules/**`, `tests/unit/domain/**` | 02 |
 | `tests/unit/ui/**` | 07 |
+| `tests/unit/fetch/parse-description-and-pdp.test.ts`, `tests/unit/sources/odoo-export-and-license.test.ts`, `tests/unit/{fetch-extra,sources-extra}/**` | 03 |
+| `tests/unit/{price,naming,description,checks-extra}/**`, `tests/parity/**` | 04 |
 
-Not required yet (red until their phase): `tests/unit/{price,naming,description,fetch,sources,scan,season,web,image-check}`. A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
+Not required yet (red until their phase): `tests/unit/{scan,season,web,image-check}` and `tests/unit/fetch/storefront-polite-client.test.ts` (its 13th test needs `lib/scan/members.ts`, phase 05). A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
+
+## Parity with Python
+
+`tests/parity` runs the 17 checks over Python product inputs and compares all six result fields of every `(handle, check_item)` row with the golden rows Python produced, with no normalisation. `tests/parity/allowed-diffs.yaml` is empty and `allowed-diffs-empty.test.ts` fails the moment an entry appears.
+
+| Run | Data | Where |
+|---|---|---|
+| Sample | Committed: 111 products x 17 checks (every `(check_item, status)` pair of the full set) | Always, so also in CI (`npm test`) |
+| Full golden set | `tests/fixtures/golden/large/` (git-ignored): 8,257 products x 17 = 140,369 rows, plus the catalog indexes against `index-stats.json` | Local only; skipped when `large/` is absent. `npm run test:parity` takes ~14 s with it |
+| DB reader | The golden `audit.db` snapshot read through `lib/migrate/python-db-reader.ts`, same assertions | Only with `PARITY_PYTHON_DB` set |
+
+```bash
+npm run test:parity                                  # sample + full set if large/ exists
+PARITY_PYTHON_DB=/path/to/audit-snapshot.db npm run test:parity   # also the DB-reader run
+```
+
+`PARITY_PYTHON_DB` must be the pristine snapshot the fixtures were exported from, not the live `audit.db` of the Python tool: the test checks its sha256 against `large/MANIFEST.json` (`source.audit_db.snapshot_sha256`) and fails on a mismatch. `large/` is regenerated with the scripts in `scripts/python` (see its README). Reports land in `tests/parity/out/`. Indexes (peer prices, name index) are therefore proven only on a machine that has `large/`; CI proves the sample.
+
+Differences found while porting and kept on purpose: `docs/decisions/python-bugs-found.md`. Why cheerio: `docs/decisions/html-parser.md`.
+
+## Odoo export: worker only
+
+Loading or validating an Odoo `.xlsx` (`XlsxOdooSource.load`, `validateOdooFile`, `readFirstSheet`) unpacks the whole workbook in memory. On the real 6 MB export (19k products) that costs ~2.3 s of blocked event loop and ~0.8 GB RSS, so it must run only in the worker, one file at a time, never in a route handler. A route calls `guardXlsxArchive` (`lib/sources/xlsx-archive-guard.ts`) instead: it reads only the zip central directory (~9 ms) and refuses oversized or malformed archives, then enqueues the job. The worker repeats the guard before loading.
 
 ## Files copied from the Python tool
 
@@ -56,8 +81,11 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 | Variable | Status |
 |---|---|
 | `PDP_DATA_DIR`, `PDP_TIMEZONE` | Read today (`lib/db/paths.ts`, `lib/db/time.ts`). Empty = default |
-| `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | In the template, not read by any code yet (crawler phase) |
-| `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. In the template, not read by any code yet. Keep the value only in the git-ignored local env file; never commit or log it |
+| `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | Storefront origin for `lib/fetch` (staging or a local fake); read in `lib/fetch/fetch-config.ts` |
+| `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. Read by `PoliteClient` and sent only to the `LOVEPOP_BASE_URL` origin (https; plain http only to localhost). Either one empty = no header. Set but malformed (name not an HTTP token, value not printable ASCII / over 1024 characters) = `SecretHeaderConfigError` when the client is created, naming the variable and never echoing the value. Keep the value only in the git-ignored local env file; never commit or log it |
+| `CONSTRUCTOR_KEY` | Optional override of the Constructor.io fallback key, used only when a page shows none (`lib/fetch/fetch-config.ts`; Python `CONSTRUCTOR_KEY`). Not in `.env.example` |
+| `PDP_ODOO_XLSX` | Test only: path of the real Odoo export for `tests/unit/sources-extra/odoo-golden-parity.test.ts`. Default `../lovepop-pdp-audit/data/odoo/Product_product.template_2026-11-11.xlsx`; the test skips when the file or `large/odoo-parse.jsonl` is missing |
+| `PARITY_PYTHON_DB` | Test only: golden `audit.db` snapshot for the DB-reader parity run, see below |
 
 `.env.example` must stay free of real values; it is the only tracked env file.
 
