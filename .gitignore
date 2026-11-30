@@ -41,3 +41,6 @@ AGENTS.md
 Thumbs.db
 .idea/
 .vscode/
+
+# Local agent memory written by tooling
+.claude/
