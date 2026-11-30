@@ -10,8 +10,10 @@
 // a request handler. The web upload route stores the file under a byte limit, runs
 // this guard, and only then enqueues the job; the worker validates and loads the workbook one file at a time.
 //
-// The sizes are the ones the archive declares. A lying archive cannot slip past the loader: JSZip (exceljs) compares
-// every entry's real inflated length with the declared one and throws on a mismatch.
+// The sizes are the ones the archive declares, so declared-size bombs are refused here. An archive that lies about its
+// sizes is NOT caught by this guard: exceljs only throws ("uncompressed data size mismatch") after inflating, which can
+// cost the worker ~1 GB. That stays in the worker (never the web process), and lib/scan/odoo-sources.ts marks an upload
+// whose load killed the worker as rejected so it is never retried in a loop.
 
 import { open } from 'node:fs/promises';
 
