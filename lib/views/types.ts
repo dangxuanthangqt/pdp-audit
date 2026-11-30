@@ -120,11 +120,16 @@ export const MissingReference = z.object({
   examples: z.array(z.object({ sku: z.string().nullable(), handle: z.string(), title: z.string().nullable() })),
 });
 
-/** `views.data_status`. */
+/**
+ * `views.data_status`. `rules[].error` (NEW) is set when that rule file is invalid: `"<file>: <key path>: <message>"`,
+ * one line per problem (`ruleErrorLines` in lib/rules/load-all-rules.ts). Schemas are strict, so one typo breaks that
+ * file's loader; pages must show this error (not crash) and scan/check jobs MUST refuse to run while any rules entry
+ * has an `error` (phases 05/06 enforce it by calling `loadAllRules()` before they start).
+ */
 export const DataStatus = z.object({
   catalog_refreshed_at: ts, catalog_age: z.string().nullable(), catalog_count: z.string().nullable(),
   odoo_source: z.string().nullable(), odoo_source_date: z.string().nullable(), collections_refreshed_at: ts,
-  rules: z.array(z.object({ name: z.string(), modified: z.string() })),
+  rules: z.array(z.object({ name: z.string(), modified: z.string(), error: z.string().optional() })),
 });
 
 export const DashboardCollection = z.object({

@@ -14,7 +14,9 @@ export const LicensePrices = z.strictObject({
   license: PriceValue.nullable().optional(),
 });
 
-const intKeyed = <T extends z.ZodType>(v: T) => z.map(z.number().int(), v);
+// YAML `{}` has no keys to tell it is int-keyed, so the loader returns a plain object: accept it as an empty Map (Python {}).
+const intKeyed = <T extends z.ZodType>(v: T) =>
+  z.preprocess((x) => (x !== null && typeof x === 'object' && !(x instanceof Map) && Object.keys(x).length === 0 ? new Map() : x), z.map(z.number().int(), v));
 
 export const TitleVariant = z.strictObject({ keyword: z.string().min(1), name: z.string().min(1), prices: LicensePrices });
 

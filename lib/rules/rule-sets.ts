@@ -1,6 +1,6 @@
 // Typed loaders for every rule / config file, and the bundles the checkers take (Python
 // `checks/runner.py` load_price_rules / load_name_rules, `holidays.py` load_config). Paths are relative to the
-// project root; files are cached by mtime (see load-rule-file.ts).
+// project root; files are cached and deep-frozen (see load-rule-file.ts). Every loader takes an optional file path (tests, loadAllRules).
 
 import { loadRuleFile } from './load-rule-file';
 import { DescriptionRulesFile, type DescriptionRules } from './schemas-description';
@@ -30,16 +30,16 @@ export const RULE_FILES = {
   collectionChildren: 'config/collection_children.yaml',
 } as const;
 
-export const loadRetailPricesFile = () => loadRuleFile(RULE_FILES.retailPrices, RetailPricesFile);
-export const loadBundlePrices = (): BundleRules => loadRuleFile(RULE_FILES.bundlePrices, BundlePricesFile);
-export const loadNamingRules = (): NamingRules => loadRuleFile(RULE_FILES.namingRules, NamingRulesFile);
-export const loadRecipientAliases = (): RecipientAliases => loadRuleFile(RULE_FILES.recipientAliases, RecipientAliasesFile);
-export const loadDescriptionRules = (): DescriptionRules => loadRuleFile(RULE_FILES.descriptionRules, DescriptionRulesFile);
-export const loadSettings = (): Settings => loadRuleFile(RULE_FILES.settings, SettingsFile);
+export const loadRetailPricesFile = (file: string = RULE_FILES.retailPrices) => loadRuleFile(file, RetailPricesFile);
+export const loadBundlePrices = (file: string = RULE_FILES.bundlePrices): BundleRules => loadRuleFile(file, BundlePricesFile);
+export const loadNamingRules = (file: string = RULE_FILES.namingRules): NamingRules => loadRuleFile(file, NamingRulesFile);
+export const loadRecipientAliases = (file: string = RULE_FILES.recipientAliases): RecipientAliases => loadRuleFile(file, RecipientAliasesFile);
+export const loadDescriptionRules = (file: string = RULE_FILES.descriptionRules): DescriptionRules => loadRuleFile(file, DescriptionRulesFile);
+export const loadSettings = (file: string = RULE_FILES.settings): Settings => loadRuleFile(file, SettingsFile);
 /** logical field -> Odoo export column (`odoo_columns.yaml` `columns`). */
-export const loadOdooColumns = (): Record<string, string> => loadRuleFile(RULE_FILES.odooColumns, OdooColumnsFile).columns;
+export const loadOdooColumns = (file: string = RULE_FILES.odooColumns): Record<string, string> => loadRuleFile(file, OdooColumnsFile).columns;
 /** `holidays.load_config()`: config/seasons.yaml. */
-export const loadSeasonsConfig = (): SeasonsConfig => loadRuleFile(RULE_FILES.seasons, SeasonsFile);
+export const loadSeasonsConfig = (file: string = RULE_FILES.seasons): SeasonsConfig => loadRuleFile(file, SeasonsFile);
 /** Manual bubble lists; `file` lets tests point at their own YAML (Python monkeypatches CHILDREN_FILE). */
 export const loadCollectionChildren = (file: string = RULE_FILES.collectionChildren): CollectionChildren =>
   loadRuleFile(file, CollectionChildrenFile);

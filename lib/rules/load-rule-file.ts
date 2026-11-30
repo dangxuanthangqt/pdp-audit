@@ -6,12 +6,21 @@
 // mapping whose keys are all integers is returned as a Map<number, …> (insertion order kept, `.get(5)` like
 // Python's `.get(5)`). Mappings with string keys become plain objects. Mixed key types are rejected.
 // Aliases (`*advent`, `*sentiment`) resolve to the anchored value, as in Python.
+//
+// Known loss: YAML `13` and `13.0` both become the JS number 13, while Python keeps int vs float (`13.0` prints as
+// "13.0", and json.dumps writes it differently). The shipped rule files contain integers only, and the schemas accept
+// `number`; a rule that must stay a float needs a PyFloat wrapper in its schema (as py-types does for DB columns).
+// The same applies to YAML `1e3`, `.5` and large integers beyond 2^53 (parsed as imprecise numbers).
+//
+// Loaded values are deep-frozen before they are cached (see deep-freeze.ts): Python re-parses the file on every call,
+// so code ported from it that mutates the rules (runner.py setdefault) must copy first.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseDocument } from 'yaml';
 import type { z } from 'zod';
 import { getProjectRoot } from '@/lib/db/paths';
+import { deepFreeze } from './deep-freeze';
 
 export class RuleFileError extends Error {
   constructor(
@@ -20,6 +29,11 @@ export class RuleFileError extends Error {
   ) {
     super(`${file}: ${problems.join('\n' + ' '.repeat(file.length + 2))}`);
     this.name = 'RuleFileError';
+  }
+
+  /** One `<file>: <key path>: <message>` line per problem (what the UI shows and DataStatus.rules[].error carries). */
+  get lines(): string[] {
+    return this.problems.map((p) => `${this.file}: ${p}`);
   }
 }
 
@@ -77,6 +91,8 @@ export function validateRuleData<S extends z.ZodType>(data: unknown, schema: S, 
 
 interface CacheEntry {
   mtimeMs: number;
+  ctimeMs: number;
+  ino: number;
   size: number;
   schema: z.ZodType;
   value: unknown;
@@ -84,8 +100,10 @@ interface CacheEntry {
 const cache = new Map<string, CacheEntry>();
 
 /**
- * Read, parse and validate one rule file. The result is cached per file and re-read when the file's mtime or size
- * changes (Vi edits the YAML while the app runs). `file` is absolute or relative to the project root.
+ * Read, parse and validate one rule file. The result is deep-frozen and cached per file; it is re-read when the file's
+ * mtime, ctime, size or inode changes (Vi edits the YAML while the app runs; ctime and inode also catch an editor that
+ * saves by replacing the file, or a restore that puts the old mtime back). `file` is absolute or relative to the
+ * project root.
  */
 export function loadRuleFile<S extends z.ZodType>(file: string, schema: S): z.output<S> {
   const abs = path.resolve(getProjectRoot(), file);
@@ -96,9 +114,9 @@ export function loadRuleFile<S extends z.ZodType>(file: string, schema: S): z.ou
     throw new RuleFileError(displayName(abs), [`cannot read file (${(err as NodeJS.ErrnoException).code ?? err})`]);
   }
   const hit = cache.get(abs);
-  if (hit && hit.schema === schema && hit.mtimeMs === st.mtimeMs && hit.size === st.size) return hit.value as z.output<S>;
-  const value = validateRuleData(parseRuleYaml(fs.readFileSync(abs, 'utf8'), abs), schema, abs);
-  cache.set(abs, { mtimeMs: st.mtimeMs, size: st.size, schema, value });
+  if (hit && hit.schema === schema && hit.mtimeMs === st.mtimeMs && hit.ctimeMs === st.ctimeMs && hit.ino === st.ino && hit.size === st.size) return hit.value as z.output<S>;
+  const value = deepFreeze(validateRuleData(parseRuleYaml(fs.readFileSync(abs, 'utf8'), abs), schema, abs));
+  cache.set(abs, { mtimeMs: st.mtimeMs, ctimeMs: st.ctimeMs, ino: st.ino, size: st.size, schema, value });
   return value;
 }
 

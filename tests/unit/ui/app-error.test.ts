@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+import { fireEvent, screen } from '@testing-library/react';
+import { createElement as h } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import AppError from '@/app/error';
+import { clearRuleFileCache, loadRuleFile, RuleFileError } from '@/lib/rules/load-rule-file';
+import { loadAllRules, ruleErrorLines } from '@/lib/rules/load-all-rules';
+import { RetailPricesFile } from '@/lib/rules/schemas-price';
+import { renderUi, seriousViolations } from './helpers';
+
+describe('app/error.tsx', () => {
+  it('shows a rule-file error in Vietnamese with the English detail and no stack', () => {
+    clearRuleFileCache();
+    let error!: Error;
+    try {
+      loadRuleFile('tests/unit/rules/bad-rules/retail_prices.yaml', RetailPricesFile);
+    } catch (e) {
+      error = e as Error;
+    }
+    expect(error).toBeInstanceOf(RuleFileError);
+    const reset = vi.fn();
+    const { container } = renderUi(h(AppError, { error, reset }));
+    expect(screen.getByRole('heading', { name: 'File luật hoặc cấu hình bị sai định dạng' })).toBeTruthy();
+    const detail = screen.getByLabelText('Chi tiết lỗi');
+    expect(detail.getAttribute('lang')).toBe('en');
+    expect(detail.textContent).toBe(
+      'tests/unit/rules/bad-rules/retail_prices.yaml: configurations["Lovepop Card"].prices: Unrecognized key: "non_lisence"',
+    );
+    expect(container.textContent).not.toMatch(/\bat\s+\S+\s+\(|node_modules|\.tsx?:\d+/); // no stack frames
+    fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }));
+    expect(reset).toHaveBeenCalledOnce();
+  });
+
+  it('agrees with loadAllRules on the text it shows', () => {
+    clearRuleFileCache();
+    const res = loadAllRules({ retailPrices: 'tests/unit/rules/bad-rules/retail_prices.yaml' });
+    if (res.ok) throw new Error('expected errors');
+    renderUi(h(AppError, { error: new Error(ruleErrorLines(res.errors).join('\n')), reset: () => undefined }));
+    expect(screen.getByLabelText('Chi tiết lỗi').textContent).toContain('non_lisence');
+  });
+
+  it('shows a generic message with the digest for any other error, still no stack', () => {
+    const error = Object.assign(new Error('An error occurred in the Server Components render.'), { digest: '1234567890', stack: 'Error\n    at secret (/srv/app.ts:1:1)' });
+    const { container } = renderUi(h(AppError, { error, reset: () => undefined }));
+    expect(screen.getByRole('heading', { name: 'Có lỗi khi hiển thị trang' })).toBeTruthy();
+    expect(screen.getByText('1234567890')).toBeTruthy();
+    expect(container.textContent).not.toContain('/srv/app.ts');
+  });
+
+  it('has no serious axe violations', async () => {
+    const { container } = renderUi(h(AppError, { error: new Error('rules/x.yaml: a.b: Invalid input'), reset: () => undefined }));
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+});
