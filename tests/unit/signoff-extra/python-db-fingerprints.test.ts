@@ -6,7 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { openPythonDb, pythonTypesOfJson, readOdooRecords, toProductRecord, type PythonProductRow } from '@/lib/migrate/python-db-reader';
 import { fingerprint, storedSnapshotText } from '@/lib/signoff/fingerprint';
-import { contentFingerprint } from '@/lib/signoff/image-staleness';
+import { contentFingerprint } from '@/lib/image-check/fingerprint';
 import { snapshot, typeSnapshot } from '@/lib/signoff/snapshot';
 
 const GOLDEN = path.join(process.cwd(), 'tests', 'fixtures', 'golden');
