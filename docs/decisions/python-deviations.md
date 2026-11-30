@@ -1,6 +1,6 @@
 # Deliberate deviations from the Python tool
 
-Status: recorded 2026-11-30 (group D fix round). Python is the authority for business behaviour; each entry below is a
+Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source. Python is the authority for business behaviour; each entry below is a
 user decision to behave differently, with where it lives and how it is tested. Python quirks kept or dropped for parity
 are listed separately in `python-bugs-found.md`; changed ported test assertions in `_deviations` of `tests/port-map.json`.
 
@@ -30,3 +30,57 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | `proxy.ts` runs before every request (pages, RSC fetches, static files, API; no exclusions) and answers a plain-text 403 unless `Host` is `127.0.0.1`, `localhost` or `[::1]` with any port (`lib/http/loopback-host.ts`, shared with the API guard). API routes additionally require a same-host `Origin` and refuse `Sec-Fetch-Site: cross-site` (`lib/jobs/request-guards.ts`) |
 | Why | No login: being reachable only as localhost is the app's only access control |
 | Tests | `tests/unit/jobs-extra/page-host-proxy.test.ts`, `tests/unit/jobs-extra/request-guards-host-origin.test.ts`; curl against `next start --hostname 127.0.0.1` |
+
+## 4. An unreadable Shopify list item is skipped and reported, not fatal
+
+| | |
+|---|---|
+| Python | `refresh_catalog` and `refresh_members` run `normalize_product` on every item of the Shopify list with no handler (`data.py:193`, `data.py:268`). An item without `handle` (`KeyError`) or with a price that is not a number (`_money`, `fetch/parse.py:44-49`, `ValueError`) raises, and the whole catalog refresh or scan ends ("SCAN FAILED: ..."). The grid-only `.js` path already catches `ValueError` (`data.py:293`) |
+| Port | `normalizeAll` (`lib/scan/catalog.ts`) skips an item whose shape the Zod schema or the price parse refuses (`UnexpectedShape`) and reports it. Catalog job: a progress line and `skipped` in the result ("Skipped, unexpected shape (n)" in the job panel); `catalog_count` still counts every item the site listed. Scan and season: a `<handle>: <reason> (Shopify collection list)` entry in `htmlErrors` ("PDP pages that could not be read"); the other products are kept (`lib/scan/members.ts`). Any other error still fails the job |
+| Why | One odd product on lovepop.com should not block checking the other thousands; the skipped handle is named, so it is not silent |
+| Tests | `tests/unit/scan-extra/catalog-guard-and-store.test.ts`, `tests/unit/fetch-extra/product-normalize-shapes.test.ts`, `tests/unit/ui/job-result-display.test.ts` |
+
+## 5. A PDP whose metafields JSON is not an object is that product's error, not a crash
+
+| | |
+|---|---|
+| Python | `parse_pdp_html` does `json.loads(...).get("metafields", {}) or {}` (`fetch/parse.py:163-169`). Only `JSONDecodeError` is caught. Valid JSON that is not an object (`[]`, `null`, `"x"`), or a `metafields` value that is a non-empty list or a string, raises `AttributeError` on `.get`; `scan_collection` catches only `FetchError` / `NotFound` (`data.py:392-397`), so the exception stops the whole scan |
+| Port | A top-level value that is not an object throws in `parsePdpHtml` (`lib/fetch/html-parse.ts`); `parsePdp` (`lib/scan/scan-collection.ts`) turns it into `FetchError("Unreadable PDP page: ProductMetafields JSON is not an object")`, stored as that product's `html_error` and listed in `htmlErrors`; the scan goes on. A `metafields` value that is not an object counts as no metafields. Unreadable JSON still means no metafields, as in Python |
+| Why | Same as entry 4: one bad PDP must not end a scan of the rest of the collection |
+| Tests | None names this case yet. Checked by hand 2026-12-01 on the port (`parsePdp`): `[]`, `null`, `"x"` give the error; `{"metafields": []}`, `[1]`, `"abc"` give no metafields. The Python side was checked with the same `json.loads(...).get(...) or {}` expression (selectolax is not installed here, so `parse_pdp_html` itself was not run) |
+
+## 6. The Odoo export in use is the newest of the latest upload and the dropped files
+
+| | |
+|---|---|
+| Python | No upload. `newest_export` takes the newest `*.xlsx` by modification time in `data/odoo/`, ignoring `~$` lock files (`fetch/odoo.py:51-55`); `check-access` says the file is updated by dropping it there |
+| Port | Two places: files uploaded on the Sources page (`<data dir>/odoo/uploads/`, recorded in `odoo_imports`) and files dropped in `<data dir>/odoo/`. `currentOdooSource` (`lib/scan/odoo-sources.ts`) uses the newer by file time of the latest `valid` upload and the newest dropped file; a tie goes to the upload (it was validated); a dropped file that crashed the worker loses to the upload and is refused until it changes or `odoo --force` is run. Details: `docs/dev-setup.md`, "Odoo export: worker only" |
+| Why | The web app has an upload; keeping Python's "newest file wins" means a hand-dropped export still works and a crashing file cannot loop |
+| Tests | `tests/unit/jobs-extra/review-suggestions-server.test.ts` (S5), `tests/unit/jobs-extra/worker-death-recovery.test.ts`, `tests/unit/jobs-extra/odoo-upload-and-load.test.ts` |
+
+## 7. Bulk review needs a status or a note and applies all rows or none
+
+| | |
+|---|---|
+| Python | `POST /api/reviews/bulk` reads `review_status` as `payload.get("review_status") or None` and always calls `set_review` with it (`web/app.py:137-150`). A request without `review_status` therefore clears the status of every row (and deletes a row that also has no note). Rows with an unknown item, or without `key` or `handle`, are skipped silently, and `updated` is `len(rows)` either way |
+| Port | `app/api/reviews/bulk/route.ts` answers 400 "Give review_status and/or note." when the body has neither; `review_status: ""` or `null` is the explicit way to clear. An unknown check item is a 400 from the schema; an unknown handle (404) or a stale `key` (409) is found inside one `BEGIN IMMEDIATE` transaction that covers all rows, so one bad row rejects the request and nothing is written. Max 5,000 rows. A `note` can be set the same way |
+| Why | An empty or forgotten field must not wipe reviews; a partial bulk write is worse than a refused one |
+| Tests | `tests/unit/views-extra/api-routes.test.ts` ("bulk reviews apply all rows or none") |
+
+## 8. `check-access` compares with the system's own client: curl, or PowerShell on Windows
+
+| | |
+|---|---|
+| Python | One request with `httpx`, one with PowerShell `Invoke-WebRequest`; on a machine without PowerShell the second line says "could not run" (`cli.py:295-352`) |
+| Port | One request with Node `fetch` and the same `User-Agent`, one with PowerShell on Windows or `curl` elsewhere (`lib/jobs/check-access.ts`), both with a 30 s limit. It runs as the `check-access` job, so it never overlaps a scan, and the report lines are the job result (CLI prints them, the Sources page shows them). When the Cloudflare secret header is set it goes on the tool's request only, the report says so, and its value is never printed. The Odoo age line says the file is updated by uploading it on the Sources page |
+| Why | The point of the report is "same machine, same moment, same User-Agent"; Python's comparison needs PowerShell, curl gives the same comparison where PowerShell is absent |
+| Tests | `tests/unit/jobs-extra/review-suggestions-server.test.ts` (S4), `tests/unit/jobs-extra/job-handlers.test.ts` |
+
+## 9. A catalog refresh with no product list is a failed refresh
+
+| | |
+|---|---|
+| Python | `_pages` reads `.get(key, [])` (`fetch/storefront.py:58-69`), so an answer without `products` is an empty list. `refresh_catalog` then stores nothing but still sets `catalog_refreshed_at` to now and `catalog_count` to 0 (`data.py:187-196`), which made every product look gone from the site (Part B, peer prices, duplicate titles) |
+| Port | An answer without the `products` key (or `null`), or a list of 0 products, ends the `catalog` job `failed` (`CatalogRefreshFailed`, `lib/scan/catalog.ts`): nothing is stored and `catalog_refreshed_at` / `catalog_count` keep their values. The plain list methods of `Storefront` keep Python's behaviour for the ported callers |
+| Why | A storefront outage or API change must not look like an empty catalog (follow-up group C) |
+| Tests | `tests/unit/scan-extra/catalog-guard-and-store.test.ts` |
