@@ -123,7 +123,7 @@ The skill's checklist targets native apps; items that do not apply to web are ma
 ## Performance evidence
 
 - Test (jsdom, viewport mocked to 440 px): 10,000 rows render a window of < 200 DOM rows and the window moves on scroll; select-all returns 10,000 ids. Also with mixed measured heights (48 / 160 px, `getBoundingClientRect` mocked per `data-index`): still < 200 rows, taller rows give a smaller window and a taller scroll height. A 0 px measurement (jsdom, hidden) falls back to the estimate.
-- Real scroll smoothness with measured rows (rows whose height changes while scrolling, image load shifts) is **not** verified in a browser.
+- Browser (Chromium via Playwright MCP, `next dev`, throwaway 10,000-row page with 25-line notes on every 3rd row, removed afterwards): rows measured at 149 px and 53 px, 15-24 `tr` in the DOM at the top, middle and end, scroll to row 9999 works, no cell clipped (`scrollHeight <= clientHeight`). Frame-time and image-load height shifts were not profiled.
 - Browser (dev server, throwaway 10,000-row page, removed afterwards): 20-28 `tr` in the DOM, `aria-rowcount` 10001, sticky header, 41 scroll jumps of 250 rows each averaged 14 ms per frame (rAF-bound). Production build not profiled.
 
 ## Decisions and caveats for later phases
