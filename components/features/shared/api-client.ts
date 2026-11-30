@@ -78,6 +78,10 @@ export const API = {
   rateLimitLog: '/api/sources/rate-limit-log',
   export: '/api/export',
   backup: '/api/backup',
+  imagePrepare: '/api/image-check/prepare',
+  imageImport: '/api/image-check/import',
+  imageStatus: '/api/image-check/status',
+  imageFeedback: '/api/image-check/feedback',
 } as const;
 
 // ---- reviews and sign-offs (body shapes: tests/helpers/contracts/web-contract.ts)
@@ -117,7 +121,7 @@ export async function doneAllPass(handle: string): Promise<number> {
 
 // ---- jobs (phase 05: POST /api/jobs {type, payload} -> the job, bare or under `job`)
 
-export type JobType = 'catalog' | 'scan' | 'season' | 'holidays' | 'check-access';
+export type JobType = 'catalog' | 'scan' | 'season' | 'holidays' | 'check-access' | 'image-prepare' | 'image-import';
 
 const JobRef = z.union([z.object({ id: z.number().int() }), z.object({ job: z.object({ id: z.number().int() }) }), z.object({ job_id: z.number().int() })]);
 
@@ -135,9 +139,16 @@ export interface JobTicket {
   existing: boolean;
 }
 
+/** The image-check jobs have their own routes (the body is the payload itself); every other job goes through POST /api/jobs. */
+async function sendJobRequest(type: JobType, payload: Record<string, unknown>): Promise<unknown> {
+  if (type === 'image-prepare') return apiSend(API.imagePrepare, payload);
+  if (type === 'image-import') return apiSend(API.imageImport, payload);
+  return apiSend(API.jobs, { type, payload });
+}
+
 export async function createJob(type: JobType, payload: Record<string, unknown> = {}): Promise<JobTicket> {
   try {
-    const body = await apiSend(API.jobs, { type, payload });
+    const body = await sendJobRequest(type, payload);
     const id = jobIdFrom(body);
     if (id === null) throw new ApiError('Máy chủ không trả về mã job.', 200, body);
     return { id, existing: false };
@@ -149,6 +160,20 @@ export async function createJob(type: JobType, payload: Record<string, unknown> 
     throw error;
   }
 }
+
+// ---- image check (docs/image-check/README.md): both jobs answer 202 {job}, or 409 {error, job} for the same job already running
+
+export interface ImagePreparePayload {
+  collection: string;
+  bubbles: boolean;
+  onlyChanged: boolean;
+  sentiment: 'all' | 'only' | 'exclude';
+  limit: number | null;
+}
+/** Queue `image-prepare`: writes ai-queue/<collection>/ for Claude Code's /check-images. */
+export const prepareImageCheck = (payload: ImagePreparePayload) => createJob('image-prepare', { ...payload });
+/** Queue `image-import` for the results of a batch (`file` absent = every results file, all or none). */
+export const importImageResults = (batch: string, file?: string) => createJob('image-import', file ? { batch, file } : { batch });
 
 // ---- backup (phase 06: POST /api/backup -> {ok, file, bytes, integrity, removed})
 
