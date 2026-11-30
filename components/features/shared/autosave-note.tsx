@@ -20,7 +20,8 @@ type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 /**
  * Free-text note: saves on blur or after `debounceMs` of silence (1 s like the Python UI). A failed save never loses what was
- * typed: the draft stays in the field, the state says so in words, and the next blur or keystroke retries.
+ * typed: the draft stays in the field, the state says so in words, and the next blur or keystroke retries. Unmounting
+ * with an unsaved draft (a virtualised row scrolled away inside the debounce) saves it at once; a failure is a toast.
  */
 export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1000 }: AutosaveNoteProps) {
   const { toast } = useToast();
@@ -42,20 +43,40 @@ export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1
     setSaved(value);
   }
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  // What the unmount flush compares: the last committed draft / saved text, and the text a save is sending right now.
+  const texts = useRef({ draft, saved });
+  const inFlight = useRef<string | null>(null);
+  useEffect(() => {
+    texts.current = { draft, saved };
+  });
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      const { draft: unsaved, saved: stored } = texts.current;
+      if (unsaved === stored || unsaved === inFlight.current) return;
+      latest.current.onSave(unsaved).catch((error: unknown) => {
+        latest.current.toast({ title: 'Không lưu được ghi chú', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+      });
+    },
+    [],
+  );
 
   async function save(text: string) {
     clearTimeout(timer.current);
     if (text === saved) return;
     const seq = ++seqRef.current;
+    inFlight.current = text;
     setState('saving');
     try {
       await latest.current.onSave(text);
       setSaved(text);
+      texts.current = { ...texts.current, saved: text }; // an unmount before the re-render must not save it twice
       if (seq === seqRef.current) setState('saved');
     } catch (error) {
       if (seq === seqRef.current) setState('error');
       latest.current.toast({ title: 'Không lưu được ghi chú', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+    } finally {
+      if (inFlight.current === text) inFlight.current = null;
     }
   }
 
