@@ -1,0 +1,61 @@
+// @vitest-environment jsdom
+import { screen } from '@testing-library/react';
+import { createElement as h } from 'react';
+import { describe, expect, it } from 'vitest';
+import { DataFreshness } from '@/components/status/data-freshness';
+import { NAV_ITEMS, breadcrumbsForPath, isActivePath } from '@/lib/ui/nav-items';
+import { formatAge } from '@/lib/ui/relative-time';
+import { renderUi, seriousViolations } from './helpers';
+
+describe('navigation model', () => {
+  it('covers the nine top-level pages from the blueprint, each with a unique route', () => {
+    expect(NAV_ITEMS.map((i) => i.href)).toEqual(['/', '/collections', '/season', '/mismatches', '/sources', '/image-check', '/rules', '/reports', '/settings']);
+  });
+
+  it('matches active paths by segment, not by prefix text', () => {
+    expect(isActivePath('/collections/x', '/collections')).toBe(true);
+    expect(isActivePath('/collections-old', '/collections')).toBe(false);
+    expect(isActivePath('/collections', '/')).toBe(false);
+  });
+
+  it('builds breadcrumbs for list, detail and unknown routes (last crumb has no link)', () => {
+    expect(breadcrumbsForPath('/')).toEqual([{ label: 'Dashboard' }]);
+    expect(breadcrumbsForPath('/collections/gift%20sets')).toEqual([
+      { label: 'Dashboard', href: '/' },
+      { label: 'Collections', href: '/collections' },
+      { label: 'gift sets' },
+    ]);
+    expect(breadcrumbsForPath('/products/VB12268').map((c) => c.label)).toEqual(['Dashboard', 'Sản phẩm', 'VB12268']);
+    expect(breadcrumbsForPath('/%E0%A4%A').at(-1)).toEqual({ label: '%E0%A4%A' });
+  });
+});
+
+describe('formatAge / DataFreshness', () => {
+  const now = new Date('2026-11-30T12:00:00');
+
+  it('formats minutes, hours and days in Vietnamese', () => {
+    expect(formatAge(new Date('2026-11-30T11:59:40'), now)).toBe('vừa xong');
+    expect(formatAge(new Date('2026-11-30T11:15:00'), now)).toBe('45 phút trước');
+    expect(formatAge(new Date('2026-11-30T09:00:00'), now)).toBe('3 giờ trước');
+    expect(formatAge(new Date('2026-11-27T12:00:00'), now)).toBe('3 ngày trước');
+    expect(formatAge(new Date('2026-12-01T12:00:00'), now)).toBe('vừa xong');
+  });
+
+  it('flags stale data with words and an icon, not colour alone', async () => {
+    const { container } = renderUi(h(DataFreshness, { label: 'Odoo export', timestamp: '2026-11-27T12:00:00', now }));
+    expect(container.textContent).toBe('Odoo export: 3 ngày trước (đã cũ)');
+    expect(container.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('shows fresh data plainly', () => {
+    const { container } = renderUi(h(DataFreshness, { label: 'Catalog', timestamp: '2026-11-30T10:00:00', now }));
+    expect(container.textContent).toBe('Catalog: 2 giờ trước');
+  });
+
+  it('says so when the source was never loaded or the timestamp is unreadable', () => {
+    renderUi(h('div', null, h(DataFreshness, { label: 'Catalog', timestamp: null, now }), h(DataFreshness, { label: 'Odoo', timestamp: 'garbage', now })));
+    expect(screen.getByText('Catalog: chưa có dữ liệu')).toBeTruthy();
+    expect(screen.getByText('Odoo: chưa có dữ liệu')).toBeTruthy();
+  });
+});
