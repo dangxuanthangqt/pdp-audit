@@ -1,0 +1,112 @@
+'use client';
+
+import { Download } from 'lucide-react';
+import { useId, useMemo, useState } from 'react';
+import { API } from '@/components/features/shared/api-client';
+import { buttonVariants } from '@/components/ui/button';
+import { Select } from '@/components/ui/select';
+import { AREAS } from '@/lib/domain/check-items';
+import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
+import { cn } from '@/lib/ui/cn';
+import { REVIEW_META } from '@/lib/ui/review-meta';
+import { STATUS_META } from '@/lib/ui/status-meta';
+
+interface ReportFormProps {
+  collections: readonly { handle: string; title: string }[];
+  seasons: readonly { slug: string; occasion: string }[];
+}
+
+type Scope = 'all' | 'collection' | 'season';
+
+/** The link that downloads the workbook (GET /api/export, same query keys as the listing filters). Pure: tested directly. */
+export function exportHref(opts: { scope: Scope; collection: string; season: string; issues: boolean; area: string; status: string; review: string }): string {
+  const q = new URLSearchParams();
+  if (opts.scope === 'collection' && opts.collection) q.set('collection', opts.collection);
+  if (opts.scope === 'season' && opts.season) q.set('season', opts.season);
+  if (opts.issues) q.set('issues', '1');
+  for (const key of ['area', 'status', 'review'] as const) if (opts[key]) q.set(key, opts[key]);
+  const text = q.toString();
+  return text ? `${API.export}?${text}` : API.export;
+}
+
+/** Filters for the Excel report. A plain download link is built from the choices, so nothing is lost if the download fails: retry the same link. */
+export function ReportForm({ collections, seasons }: ReportFormProps) {
+  const ids = { scope: useId(), collection: useId(), season: useId(), area: useId(), status: useId(), review: useId() };
+  const [scope, setScope] = useState<Scope>('all');
+  const [collection, setCollection] = useState('');
+  const [season, setSeason] = useState('');
+  const [issues, setIssues] = useState(false);
+  const [area, setArea] = useState('');
+  const [status, setStatus] = useState('');
+  const [review, setReview] = useState('');
+  const href = useMemo(() => exportHref({ scope, collection, season, issues, area, status, review }), [scope, collection, season, issues, area, status, review]);
+  const needsPick = (scope === 'collection' && !collection) || (scope === 'season' && !season);
+  const label = 'text-xs font-semibold text-foreground';
+
+  return (
+    <form onSubmit={(e) => e.preventDefault()} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-col gap-1">
+        <label htmlFor={ids.scope} className={label}>Phạm vi</label>
+        <Select id={ids.scope} value={scope} onChange={(e) => setScope(e.target.value as Scope)}>
+          <option value="all">Mọi collection đã quét</option>
+          <option value="collection">Một collection</option>
+          <option value="season">Một mùa</option>
+        </Select>
+      </div>
+      {scope === 'collection' ? (
+        <div className="flex flex-col gap-1">
+          <label htmlFor={ids.collection} className={label}>Collection</label>
+          <Select id={ids.collection} value={collection} onChange={(e) => setCollection(e.target.value)}>
+            <option value="">Chọn collection…</option>
+            {collections.map((c) => <option key={c.handle} value={c.handle}>{c.title}</option>)}
+          </Select>
+        </div>
+      ) : null}
+      {scope === 'season' ? (
+        <div className="flex flex-col gap-1">
+          <label htmlFor={ids.season} className={label}>Mùa</label>
+          <Select id={ids.season} value={season} onChange={(e) => setSeason(e.target.value)}>
+            <option value="">Chọn mùa…</option>
+            {seasons.map((s) => <option key={s.slug} value={s.slug}>{s.occasion}</option>)}
+          </Select>
+        </div>
+      ) : null}
+      <div className="flex flex-col gap-1">
+        <label htmlFor={ids.area} className={label}>Nhóm check</label>
+        <Select id={ids.area} value={area} onChange={(e) => setArea(e.target.value)}>
+          <option value="">Tất cả</option>
+          {Object.entries(AREAS).filter(([k]) => scope === 'season' || k !== 'season').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </Select>
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={ids.status} className={label}>Kết quả</label>
+        <Select id={ids.status} value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">Tất cả</option>
+          {STATUSES.map((s) => <option key={s} value={s}>{STATUS_META[s].label}</option>)}
+        </Select>
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={ids.review} className={label}>Review</label>
+        <Select id={ids.review} value={review} onChange={(e) => setReview(e.target.value)}>
+          <option value="">Tất cả</option>
+          <option value="blank">Chưa review (có vấn đề)</option>
+          {REVIEW_STATUSES.map((s) => <option key={s} value={s}>{REVIEW_META[s].label}</option>)}
+        </Select>
+      </div>
+      <div className="flex min-h-11 items-center gap-2 self-end">
+        <input id="report-issues" type="checkbox" checked={issues} onChange={(e) => setIssues(e.target.checked)} className="size-[18px] accent-primary" />
+        <label htmlFor="report-issues" className="text-sm font-semibold text-foreground">Chỉ sản phẩm có vấn đề</label>
+      </div>
+      <div className="sm:col-span-2 lg:col-span-3">
+        {needsPick ? (
+          <p className="text-sm text-foreground-body">Chọn {scope === 'collection' ? 'collection' : 'mùa'} để tải Excel.</p>
+        ) : (
+          <a href={href} download className={cn(buttonVariants())}>
+            <Download aria-hidden="true" />
+            Tải Excel
+          </a>
+        )}
+      </div>
+    </form>
+  );
+}
