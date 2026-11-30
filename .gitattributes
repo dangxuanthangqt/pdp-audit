@@ -1,0 +1,2 @@
+# Migration SQL is hashed by the migrator: keep LF on every OS (Git for Windows would otherwise check out CRLF).
+lib/db/migrations/** text eol=lf
