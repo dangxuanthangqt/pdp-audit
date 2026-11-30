@@ -1,0 +1,438 @@
+[
+  {
+    "rebuilt": [
+      ""
+    ],
+    "unknown": [
+      ""
+    ],
+    "word": ""
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "a"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "I"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "-"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "!"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "'"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "ab"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "Hello"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "HELLO"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "hello"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "heLLo"
+  },
+  {
+    "rebuilt": [
+      "xylophonez"
+    ],
+    "unknown": [
+      "xylophonez"
+    ],
+    "word": "xylophonez"
+  },
+  {
+    "rebuilt": [
+      "purrfect"
+    ],
+    "unknown": [
+      "purrfect"
+    ],
+    "word": "purrfect"
+  },
+  {
+    "rebuilt": [
+      "colour"
+    ],
+    "unknown": [
+      "colour"
+    ],
+    "word": "colour"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "color"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "nan"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "NaN"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "inf"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "-inf"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "+inf"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "infinity"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "Infinity"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "-infinity"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "1e5"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "1_000"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "1.5"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "١٢"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "٣"
+  },
+  {
+    "rebuilt": [
+      "½"
+    ],
+    "unknown": [
+      "½"
+    ],
+    "word": "½"
+  },
+  {
+    "rebuilt": [
+      "12abc"
+    ],
+    "unknown": [
+      "12abc"
+    ],
+    "word": "12abc"
+  },
+  {
+    "rebuilt": [
+      "abc123"
+    ],
+    "unknown": [
+      "abc123"
+    ],
+    "word": "abc123"
+  },
+  {
+    "rebuilt": [
+      "ß"
+    ],
+    "unknown": [
+      "ß"
+    ],
+    "word": "ß"
+  },
+  {
+    "rebuilt": [
+      "straße"
+    ],
+    "unknown": [
+      "straße"
+    ],
+    "word": "straße"
+  },
+  {
+    "rebuilt": [
+      "ﬁsh"
+    ],
+    "unknown": [
+      "ﬁsh"
+    ],
+    "word": "ﬁsh"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "fish"
+  },
+  {
+    "rebuilt": [
+      "i̇stanbul"
+    ],
+    "unknown": [
+      "i̇stanbul"
+    ],
+    "word": "İstanbul"
+  },
+  {
+    "rebuilt": [
+      "ǆ"
+    ],
+    "unknown": [
+      "ǆ"
+    ],
+    "word": "ǅ"
+  },
+  {
+    "rebuilt": [
+      "σίσυφος"
+    ],
+    "unknown": [
+      "σίσυφος"
+    ],
+    "word": "Σίσυφος"
+  },
+  {
+    "rebuilt": [
+      "ας"
+    ],
+    "unknown": [
+      "ας"
+    ],
+    "word": "ΑΣ"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "café"
+  },
+  {
+    "rebuilt": [
+      "café"
+    ],
+    "unknown": [
+      "café"
+    ],
+    "word": "café"
+  },
+  {
+    "rebuilt": [
+      "naïve"
+    ],
+    "unknown": [
+      "naïve"
+    ],
+    "word": "naïve"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "don't"
+  },
+  {
+    "rebuilt": [
+      "dont"
+    ],
+    "unknown": [
+      "dont"
+    ],
+    "word": "dont"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "ornament's"
+  },
+  {
+    "rebuilt": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "unknown": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "word": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "rebuilt": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "unknown": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "word": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "rebuilt": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "unknown": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "word": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "pneumonoultramicroscopicsilicovolcanoconiosis"
+  },
+  {
+    "rebuilt": [
+      " "
+    ],
+    "unknown": [
+      " "
+    ],
+    "word": " "
+  },
+  {
+    "rebuilt": [
+      " "
+    ],
+    "unknown": [
+      " "
+    ],
+    "word": " "
+  },
+  {
+    "rebuilt": [
+      "hello world"
+    ],
+    "unknown": [
+      "hello world"
+    ],
+    "word": "hello world"
+  },
+  {
+    "rebuilt": [
+      "e-mail"
+    ],
+    "unknown": [
+      "e-mail"
+    ],
+    "word": "e-mail"
+  },
+  {
+    "rebuilt": [
+      "mother-in-law"
+    ],
+    "unknown": [
+      "mother-in-law"
+    ],
+    "word": "mother-in-law"
+  },
+  {
+    "rebuilt": [
+      "🎄"
+    ],
+    "unknown": [
+      "🎄"
+    ],
+    "word": "🎄"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "ok"
+  },
+  {
+    "rebuilt": [
+      "tv"
+    ],
+    "unknown": [
+      "tv"
+    ],
+    "word": "tv"
+  },
+  {
+    "rebuilt": [
+      "diy"
+    ],
+    "unknown": [
+      "diy"
+    ],
+    "word": "diy"
+  },
+  {
+    "rebuilt": [
+      "sci-fi"
+    ],
+    "unknown": [
+      "sci-fi"
+    ],
+    "word": "sci-fi"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "dr"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "mr"
+  },
+  {
+    "rebuilt": [],
+    "unknown": [],
+    "word": "mrs"
+  }
+]

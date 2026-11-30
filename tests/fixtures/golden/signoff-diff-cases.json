@@ -1,0 +1,857 @@
+[
+  {
+    "diff": [
+      "price $19 → $24"
+    ],
+    "fingerprint_new": "a3d1bff972d2b6d7e4c39497e3621667195fc7552eeff277b97d3d90faace354",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "price-change",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 24.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "price $19 → –"
+    ],
+    "fingerprint_new": "a971cb2cc47cb1f93c7f0a0ec6a6ce0442a8ab736cd13f061a8e2e15e0e70662",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "price-to-none",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": null,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "Flash Sale on"
+    ],
+    "fingerprint_new": "884e65693dfe5eb240818b2b7fd2f38a6247ed634baca54366f638267f2abde7",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "flash-on",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": true,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "Flash Sale off"
+    ],
+    "fingerprint_new": "b90ac31e8f05a6f0ee16f8b7adb7a7de5e042efe764c7c1e1fc78b88e99874b1",
+    "fingerprint_old": "884e65693dfe5eb240818b2b7fd2f38a6247ed634baca54366f638267f2abde7",
+    "id": "flash-off",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": false,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": true,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "description changed"
+    ],
+    "fingerprint_new": "5a02a9e179c8d88e122ceb92f1bfb3d06ef6e23fcffd1acc962f0e2c6c2562b6",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "description-changed",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "other",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "Cover changed"
+    ],
+    "fingerprint_new": "fc31824b3256645f2344951bcf5d26227615cf9a3b26b5fb6af8b5b0508472f4",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "cover-changed",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Bye",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "title 'Sample Card' → 'A much longer replacement title A much longer replacement t…'"
+    ],
+    "fingerprint_new": "681215223acebcb6dc342c4fc38783c6ee144c87eba580ecafd7fcc39f9cb68a",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "title-changed",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "A much longer replacement title A much longer replacement title A much longer replacement title A much longer replacement title "
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "1 image replaced"
+    ],
+    "fingerprint_new": "43acf9dd764c38f5a49dd4e2bb4f1417749c2f8b4aad2afed8e0f3f47fdbb4d8",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "one-image-replaced",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/c.jpg"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "1 image(s) added"
+    ],
+    "fingerprint_new": "0e9460c774e39d8d044fa4c14c30872ce36689c758e1ee895b8715d69f2ba367",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "image-added",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1",
+          "https://cdn.example/z.jpg"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "2 image(s) removed"
+    ],
+    "fingerprint_new": "713624df01323a348f964fc95f80329921c0f96031d6a02e8672b90f49f8943c",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "images-removed",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "image order changed"
+    ],
+    "fingerprint_new": "5d4abdc02e5db549882cdb15a82f61e178f1e0c97f891d26622a57826e924e4e",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "image-order",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/b.jpg?v=1",
+          "https://cdn.example/a.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [
+      "Odoo recipient: – → Dad",
+      "Odoo retail_price: 19 → 21"
+    ],
+    "fingerprint_new": "b5ceb8be86b14934f70cb6ab8b814d05ac126abd47bc8cba062d98e28e2bf6db",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "odoo-field",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": "Dad",
+        "retail_price": 21,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  },
+  {
+    "diff": [],
+    "fingerprint_new": "ca2eea604eae9e28833793d299dfce34ba205c9775b1d5651e03acb6c5418969",
+    "fingerprint_old": "d4cb40fc468bf909031ff881c6cc175802d5ce6fcb0a5bb3059fc83d6a682033",
+    "id": "no-visible-change",
+    "new": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19,
+        "title": "Sample Card"
+      }
+    },
+    "old": {
+      "odoo": {
+        "compare_at_price": null,
+        "components": [],
+        "front_end_name": null,
+        "license_brand": null,
+        "license_name": null,
+        "occasion": null,
+        "original_msrp": null,
+        "product_configuration": "Lovepop Card",
+        "product_type": "Card",
+        "recipient": null,
+        "retail_price": 19,
+        "unit_count": null
+      },
+      "site": {
+        "compare_at_price": null,
+        "cover_text": "Hello",
+        "description_text": "A pop-up card.\nCover: Hello\nInside: World",
+        "flash_sale": null,
+        "image_urls": [
+          "https://cdn.example/a.jpg?v=1",
+          "https://cdn.example/b.jpg?v=1"
+        ],
+        "inside_text": "World",
+        "price": 19.0,
+        "title": "Sample Card"
+      }
+    }
+  }
+]

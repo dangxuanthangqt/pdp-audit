@@ -1,0 +1,216 @@
+{
+  "active_online": 8256,
+  "active_online_audited": 8241,
+  "by_configuration_active_online": {
+    "Advent Calendar": 13,
+    "Adventure Boxes": 3,
+    "Assorted Pack": 14,
+    "Bookmark & Sentiment Card": 12,
+    "Bookmark Card": 8,
+    "Bookmark Card Pack": 1,
+    "Bouquet": 64,
+    "Bouquet & Card Bundle": 189,
+    "Bouquet & Sentiment Card": 466,
+    "Bouquet Pack": 2,
+    "Centerpiece": 15,
+    "Centerpiece & Card Bundle": 3,
+    "Centerpiece & Sentiment Card": 28,
+    "Flower Bud Bouquet": 24,
+    "Gift Card Holder": 2,
+    "Gift Tag": 1,
+    "Glitter Bouquet": 4,
+    "Glitter Bouquet & Sentiment Card": 44,
+    "HeartFelt Charm & Sentiment Card": 129,
+    "HeartFelt Charm Card": 17,
+    "HeartFelt Charm Card Pack": 4,
+    "Light & Music & Sentiment Card": 768,
+    "Light & Music Card": 51,
+    "Light & Music Card Pack": 9,
+    "Light-Up Bouquet": 6,
+    "Light-Up Bouquet & Sentiment Card": 41,
+    "Little Blooms": 4,
+    "Loooooong & Sentiment Card": 48,
+    "Loooooong Card": 53,
+    "Loooooong Card Pack": 1,
+    "Lovepop & Sentiment Card": 3726,
+    "Lovepop Card": 1280,
+    "Lovepop Card Pack": 99,
+    "Lovepop Press Card": 10,
+    "Luxe Bouquet": 2,
+    "Luxe Bouquet & Sentiment Card": 18,
+    "Mini Bouquet & Sentiment Card": 1,
+    "Mini Bouquet Card": 23,
+    "Moments Card": 11,
+    "Moments Card Pack": 1,
+    "Money Holder": 11,
+    "Nesting Card": 20,
+    "Not Applicable": 1,
+    "Notecard Pack": 19,
+    "Ornament Card": 22,
+    "Ornament Pack": 6,
+    "Other (Do Not Use)": 2,
+    "Paperpop Card": 9,
+    "Paperpop Card Pack": 26,
+    "Petal Pressed Notecards": 6,
+    "Playpop Card": 19,
+    "Playpop Explorers": 13,
+    "Plushpop & Sentiment Card": 149,
+    "Plushpop Card": 44,
+    "PopPal Card": 1,
+    "Removable Sculpture Card": 8,
+    "Service-Other": 2,
+    "Service-SAS": 1,
+    "Slicegami Sculptures": 8,
+    "Slicegami Sculptures & Sentiment Card": 16,
+    "Stickerpop": 30,
+    "Subscription Pack": 2,
+    "Suncatcher & Sentiment Card": 182,
+    "Suncatcher Bouquet": 16,
+    "Suncatcher Bouquet & Sentiment Card": 273,
+    "Suncatcher Card": 68,
+    "Suncatcher Card Pack": 4,
+    "Tri-Fold Card": 4,
+    "Unassigned": 7,
+    "Wreath & Card Bundle": 2,
+    "Wreaths": 8,
+    "Wreaths & Sentiment Card": 82
+  },
+  "columns_mapped": {
+    "bundle_component_qty": "virtual_bundle_ids/x_product_uom_qty",
+    "bundle_component_sku": "virtual_bundle_ids/x_default_code",
+    "category": "lpus_category_id",
+    "compare_at_price": "x_compare_at_price",
+    "description_html": "x_shopify_description_html",
+    "front_end_name": "x_front_end_name_edit",
+    "is_licensed": "lp_licensed_product",
+    "launch_date": "x_launch_date",
+    "license_brand": "lp_licensed_brand_id",
+    "license_characters": "x_license_characters",
+    "license_name": "x_taxonomy_license",
+    "license_property_old": "x_licensed_property",
+    "occasion": "x_taxonomy_occasion",
+    "original_msrp": "x_original_msrp_price",
+    "product_configuration": "x_taxonomy_product_line",
+    "product_type": "lpus_product_type_id",
+    "recipient": "x_taxonomy_recipient",
+    "record_id": "id",
+    "retail_price": "retail_price",
+    "sales_channels": "x_shopify_sales_channel",
+    "shopify_status": "x_shopify_status",
+    "shopify_sync": "x_shopify_sync",
+    "sku": "default_code",
+    "tags": "x_shopify_tags",
+    "unit_count": "lp_unit_sku"
+  },
+  "component_lines": 14117,
+  "db_copy": {
+    "examples": [],
+    "odoo_products": 19199,
+    "skus_only_in_db": 0,
+    "skus_only_in_fresh_parse": 0,
+    "skus_with_different_data": 0
+  },
+  "licensed": 941,
+  "products": 19199,
+  "products_with_components": 6763,
+  "sheet": "Sheet1",
+  "sheet_rows_including_header": 26555,
+  "source_file": "Product_product.template_2026-11-11.xlsx",
+  "value_types_per_field": {
+    "category": {
+      "None": 210,
+      "str": 18989
+    },
+    "compare_at_price": {
+      "int": 19199
+    },
+    "components[].qty": {
+      "int": 14117
+    },
+    "components[].sku": {
+      "str": 14117
+    },
+    "description_html": {
+      "None": 10045,
+      "str": 9154
+    },
+    "front_end_name": {
+      "None": 1642,
+      "str": 17557
+    },
+    "is_licensed": {
+      "bool": 19199
+    },
+    "launch_date": {
+      "None": 10360,
+      "str": 8839
+    },
+    "license_brand": {
+      "None": 12804,
+      "str": 6395
+    },
+    "license_characters": {
+      "None": 16891,
+      "str": 2308
+    },
+    "license_name": {
+      "None": 2319,
+      "str": 16880
+    },
+    "license_property_old": {
+      "None": 18483,
+      "str": 716
+    },
+    "occasion": {
+      "None": 2312,
+      "str": 16887
+    },
+    "original_msrp": {
+      "int": 19199
+    },
+    "product_configuration": {
+      "None": 1601,
+      "str": 17598
+    },
+    "product_type": {
+      "None": 286,
+      "str": 18913
+    },
+    "recipient": {
+      "None": 2312,
+      "str": 16887
+    },
+    "record_id": {
+      "str": 19199
+    },
+    "retail_price": {
+      "float": 212,
+      "int": 18987
+    },
+    "sales_channels": {
+      "None": 7303,
+      "str": 11896
+    },
+    "shopify_status": {
+      "None": 6197,
+      "str": 13002
+    },
+    "shopify_sync": {
+      "bool": 19199
+    },
+    "sku": {
+      "str": 19199
+    },
+    "tags": {
+      "None": 9460,
+      "str": 9739
+    },
+    "unit_count": {
+      "int": 19199
+    }
+  },
+  "warning_kinds": {
+    "product_without_sku": 1
+  },
+  "warnings": 1
+}

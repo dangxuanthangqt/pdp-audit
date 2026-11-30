@@ -1,0 +1,981 @@
+{
+  "files": {
+    "assets/spelling/LICENSE-pyspellchecker.txt": {
+      "bytes": 1074,
+      "sha256": "77d4907539a090578bd5e71fb0c90870c5c127c4cc571209015fd8576de6e2ec"
+    },
+    "assets/spelling/README.md": {
+      "bytes": 677,
+      "sha256": "9bae905c11e41b45dbd3f9481d7087e7023e065dfb005a716d363f43b831b7bd"
+    },
+    "assets/spelling/pyspellchecker-en-0.9.1.json.gz": {
+      "bytes": 447986,
+      "sha256": "7890879945152f28e699b5b5297b79f8aa4998920e927f6a8e5cca16e04cf9e8"
+    },
+    "tests/fixtures/golden/check-results-sample.jsonl": {
+      "bytes": 497337,
+      "sha256": "f1ce2c44a28ea2df3b98d34d18f91fcedbef80143c9cd0895559bb5eedc9c162"
+    },
+    "tests/fixtures/golden/check-results-vs-stored-summary.json": {
+      "bytes": 2519,
+      "sha256": "19d3ae0936cbcfb6940e4f41438779c936da3e3eb1b549bee79c7a7df784f3ba"
+    },
+    "tests/fixtures/golden/excel-shape.json": {
+      "bytes": 240480,
+      "sha256": "1d310e2af342bad40ec39b820debe0dbc0f649c313de7d3c5aa44a3d54f8b106"
+    },
+    "tests/fixtures/golden/html-samples-small/collection/funny-thanksgiving-cards.html": {
+      "bytes": 635021,
+      "sha256": "28524d535d7ff2e11d220879ac1356ae83b3ca5bf93c47e652a5d10820fca6bf"
+    },
+    "tests/fixtures/golden/html-samples-small/js/fall-rustic-farm-anniversary-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5395,
+      "sha256": "967319a5f20d85a3ed4e5609126162c82edc0de7de877479ad0b6725a6a3276d"
+    },
+    "tests/fixtures/golden/html-samples-small/js/fall-rustic-farm-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5464,
+      "sha256": "0652ad5a918167a9a9f1867dbe0ff636d50377147d50782893c87aaf71c982e0"
+    },
+    "tests/fixtures/golden/html-samples-small/parsed.json": {
+      "bytes": 113457,
+      "sha256": "cf004c4ffab5ed497e7402312a341638dece6581dab2061efc82e6a609ad9ec2"
+    },
+    "tests/fixtures/golden/html-samples-small/pdp/minions-too-despicable-not-to-adore-plushpop-card.html": {
+      "bytes": 683556,
+      "sha256": "b98d6754acc78b7aae75b69b08f694e312fe656c5d79f35c8f9c4d015bfc24d8"
+    },
+    "tests/fixtures/golden/html-samples-small/pdp/petal-pressed-blank-notecards-autumn-leaves-assorted-12-pack.html": {
+      "bytes": 646019,
+      "sha256": "fed3063531b2c7b3d9406dbeed6453487f1c7957f31cd220297667f0987d2544"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/a-child-is-born-nativity-christmas-light-up-pop-up-card-and-celebrating-christs-love-sentiment-set.json": {
+      "bytes": 4128,
+      "sha256": "5d212b419527d88a94ed40d015fd81079059da356e42a943f801a17ba8aa75fa"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/art-deco-peacock-fathers-day-pop-up-card-and-sentiment-set-for-dad.json": {
+      "bytes": 3826,
+      "sha256": "3e1d50866030115912782944be20a11043d1eef126e73beacb0fdf2a79f92636"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/art-deco-peacock-graduations-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3678,
+      "sha256": "b5608478fc1f93e6eb59effb6e9324259bda4f5bfdece195e6cba498b98efc25"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/baby-pygmy-birthday-with-magic-hippo-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3853,
+      "sha256": "b0ca7aece9de82b3f0c6a08799e56d330f587210a41de026e253f17089194a94"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/ballet-slippers-new-baby-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3771,
+      "sha256": "08f4e9e6dd645e7d60d4d288bb16e10b5dc4f1059f0247bcc86298df389a91a6"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/best-dad-by-par-fathers-day-pop-up-card-bouquet-bundle.json": {
+      "bytes": 5417,
+      "sha256": "196d284df3e0f1c67fb5582b33b0037c4d99e7f53e408c4cd4fc1316398993cc"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/black-eyed-susan-thank-you-bouquet-and-sentiment-set.json": {
+      "bytes": 4276,
+      "sha256": "c10d40d9e167490006b3a0d8ec755a2bd115cc9a61174d0c2f3c222e98cb4551"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/bucking-awesome-day-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3945,
+      "sha256": "852fa186be9c1e5462b503e549fa4e61feb0811204295c6b54da9b1b9487e001"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/champagne-celebration-birthday-pop-up-card-and-surprise-skeleton-sentiment-set.json": {
+      "bytes": 3977,
+      "sha256": "26d1df4c525f46c0358f7b1984733614c3ba5ea352152f9ef594ac38f40007d1"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/champagne-toast-birthday-pop-up-card-and-sentiment-set-for-any-man.json": {
+      "bytes": 3612,
+      "sha256": "76d7a1b3b4688f1f53d6c899f4d48a191a89e85edf1993906dc81f1b64a03e88"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cheerful-tulips-valentine-bouquet-and-sweet-rose-sentiment-set-for-teacher.json": {
+      "bytes": 4264,
+      "sha256": "6de182b270db84dce8fa4c920984a45bd96b4864ce21b7be8d7ad654e1465c5d"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cherry-blossom-birthday-pop-up-card-and-sagittarius-zodiac-sentiment-set.json": {
+      "bytes": 4080,
+      "sha256": "e4c912bf928ba8a41a49fe8b72a9b9b078109dabf74c44b78a65bb62676ff819"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-happy-hamster-sentiment-set.json": {
+      "bytes": 4101,
+      "sha256": "55187f4e318d82d8ca9e37b39ef6c15719e8717451b1d3e0470a8f424fc6471c"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3932,
+      "sha256": "689193380a431ad9a175c6368821e468eba57a50539a3469cd86eab1fd411817"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-daughter.json": {
+      "bytes": 3961,
+      "sha256": "54f5711439ff0b60ecdde44a2fdd97e872dd4af2975349a39f2d1cb01af7f47f"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/christmas-cat-stockings-pop-up-card.json": {
+      "bytes": 3597,
+      "sha256": "f6862bd6faa173c25fdd3a49536f169380608ba1caca04777940fd33d2cdf7a0"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/coastal-oysters-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3826,
+      "sha256": "eddb316121e1fe7f39dbdd7ec0edf7bc2087e9e88688ebaa7cc7c6b26a7ab05f"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cod-plaque-pop-up-card.json": {
+      "bytes": 2857,
+      "sha256": "f0b7c98dc0775adf7cc023e65d257585b32f280d600a077565705bd52992e81a"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/coral-reef-wonders-mothers-day-pop-up-card-and-sentiment-set-for-grandma.json": {
+      "bytes": 3998,
+      "sha256": "69d02225378758e1958cf1db8cb73282c93cc00a013d7de2b3260ba21337485e"
+    },
+    "tests/fixtures/golden/html-samples-small/products-json/cp5577-hydrangea-bouquet-capricorn-zodiac-virtual-bundle.json": {
+      "bytes": 4162,
+      "sha256": "97f2a88780cb7cfe2d7efbb4232d7c9174f5cd4a1a43e97b37b669278a8ec025"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-grid-disabled.html": {
+      "bytes": 125,
+      "sha256": "7b3f223eb490c016f425d46c6b76694c63bc7dac2ba9f7a3e75a3f041e97ada9"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-grid-enable-missing.html": {
+      "bytes": 82,
+      "sha256": "0d567cc976ddf432bdb61c05f254538a8855bb2ea1c3bc860ebe08ae2a0cef1f"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-grid-id-blank.html": {
+      "bytes": 126,
+      "sha256": "5e99975d9b32990cd2d5ce52a552f3020141aac7d66887574603dbcc0e349ba4"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-key-in-script-only.html": {
+      "bytes": 96,
+      "sha256": "24aadab265a8b8ee9a270915187c48e11c95562cf727d0b68cb38229f0822743"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-no-controller.html": {
+      "bytes": 98,
+      "sha256": "0dfad5f6639ce5669e7507576c711d784697bbb5caf9aac9e4d934d3f42762b5"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-site-links.html": {
+      "bytes": 319,
+      "sha256": "fe79d5ab4ea588f3f2065eb61d221fd5d053b91636dbb8fa287b67a218c29b09"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/collection-with-bubbles.html": {
+      "bytes": 917,
+      "sha256": "af10da853f5c6c2a9365450a27d4ef2ba956611c6eb49a125540919570f890f9"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-badge-only-outside-main.html": {
+      "bytes": 455,
+      "sha256": "6dba2eb42f031b57526b827a1228f3ac828b17c24be986ce2875c198126d2c59"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-empty-document.html": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-flash-badge-in-main.html": {
+      "bytes": 475,
+      "sha256": "ca1fbdf9fa3e5685524942d27201f63dd4cef3b2bebba58a078e7b9fdcc6e553"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-main-id-not-suffix.html": {
+      "bytes": 400,
+      "sha256": "7b35ed01435a06db6801343614463362e41450f45a2db06ed73d8a6f11e06761"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-metafield-badge-number.html": {
+      "bytes": 403,
+      "sha256": "cc5440a3bd5e54f1fef5df4d3805bd51c0c7e676976644dd067288599672fc0b"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-metafields-empty-script.html": {
+      "bytes": 363,
+      "sha256": "8e5291acd9c3b954d16c5909c7ba60ad2ae9cb797b42955c9ec4a236ecd9c15d"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-metafields-key-missing.html": {
+      "bytes": 375,
+      "sha256": "057aae4b64bc41207a2fa0c13d27dc997e8106280e55e1d804cb4c761d33586d"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-metafields-malformed-json.html": {
+      "bytes": 383,
+      "sha256": "198a17da21fdfe3406c22603585281c9172bbd35ac5b4b556a8f9d8e50efbaf3"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-metafields-null-and-empty.html": {
+      "bytes": 383,
+      "sha256": "a50acd0b1ac1381b9dc983fe1858f03c7eec2d6ce54310d86ab9d585da18b505"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-no-main-section-falls-back-to-document.html": {
+      "bytes": 307,
+      "sha256": "6e6179f479d55771e795eff4ab4e02e47dd33d7ceeb6a26c6bb1db37be1f287d"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-no-metafields-script.html": {
+      "bytes": 299,
+      "sha256": "3e6d8be02a0760a43369786c219224acb8881bba6440965f5a945beb473c33eb"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-personalize-in-main.html": {
+      "bytes": 507,
+      "sha256": "10f929d6285a9f118b317181fca700a4578a062c7691e1eb8b7aa9a3d10cb8da"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-personalize-only-outside-main.html": {
+      "bytes": 376,
+      "sha256": "fbe699ddbb86a0dd1e152b0c29a83d3be3ad477f7ecccf1ce3428c3942592da4"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-two-badges-in-main.html": {
+      "bytes": 467,
+      "sha256": "2ace19353875cb30dab794aef59906c7078734afb04f11b4e31fe0256a72023d"
+    },
+    "tests/fixtures/golden/html-samples-small/synthetic/pdp-unicode-metafields.html": {
+      "bytes": 464,
+      "sha256": "be6a5c0cf3eab825d1b11f7745fc3ccbc2d2c93a84a2a911bf0580202e54fe7c"
+    },
+    "tests/fixtures/golden/image-fingerprint-expected.json": {
+      "bytes": 63359,
+      "sha256": "75f0c780eb9bb35edab492b07fae03079b7a54e1fa7bd37d341d442ace1fb160"
+    },
+    "tests/fixtures/golden/large/check-results.jsonl": {
+      "bytes": 48497562,
+      "sha256": "591181b797691f8158100740d9355658047791bfeb0e5b7201e54052a20546d1"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/10-off-5-fall-greeting-pop-up-cards.html": {
+      "bytes": 688776,
+      "sha256": "5d8a0e5dc9b826b687fb8e578c4e46fbac22309b86f11dd99c81557d2c1009de"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/10-off-5-thanksgiving-cards.html": {
+      "bytes": 758348,
+      "sha256": "c8f496c017331b3f49c0a39ccd6b89bdd5ebbbd771dedad2b42f9d5f6a152968"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/bestselling-thanksgiving-cards-gifts.html": {
+      "bytes": 766451,
+      "sha256": "9b94a8f99923c2a32e524ec938474aa7b962c3d24336b63d2b35bcac743a09d9"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/funny-thanksgiving-cards.html": {
+      "bytes": 635034,
+      "sha256": "7da760abe46757494c0b14a57d5f8c963e8850f9d7902ac7a1b6d20caaa7785e"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/hanukkah.html": {
+      "bytes": 678248,
+      "sha256": "8b557a351cbe5b4faed15ba5a39dc6a3ebaf0827fe555085b9055191ec38b138"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/holiday-card-packs.html": {
+      "bytes": 735079,
+      "sha256": "655ee0a549fc79f2dbceb6ded97fda94f47e7a52804640084f91668a811de5f7"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving-cards-gifts-new-arrivals.html": {
+      "bytes": 695872,
+      "sha256": "3aea54e2ba205084431807958dcc20779ddc4f26bc41267f5c4aae5ae5261204"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving-decor.html": {
+      "bytes": 652044,
+      "sha256": "293f1549053fc9dd2d178a54a865685392bee3e83c9f958ff50c49fb1c6f6c1a"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving-flowers.html": {
+      "bytes": 646962,
+      "sha256": "0566ee5ec941b7453c0cc47b30390b24b0aba800fc8d550d41b9baba9d037464"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving-turkey-cards.html": {
+      "bytes": 636811,
+      "sha256": "880549453ab90fedd5f8b324fedc6ea23012cb077156acd1550835eb067b5bad"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving-wreaths.html": {
+      "bytes": 644187,
+      "sha256": "205e7d4dad2f31715abb6be941f77c295b2e79f771b4fc6d3b830e66083dd585"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/thanksgiving.html": {
+      "bytes": 766395,
+      "sha256": "f0f26934e872670ca310f4e2543c4e29ea6ac4a2402f0143b41d735530dc1459"
+    },
+    "tests/fixtures/golden/large/html-samples/collection/vintage-thanksgiving-cards.html": {
+      "bytes": 637043,
+      "sha256": "074244c635fcf1e6a8ad4be7bfa2b46c2ddbe1896877bdb428917c61239f00b7"
+    },
+    "tests/fixtures/golden/large/html-samples/description-parse-check.json": {
+      "bytes": 171,
+      "sha256": "f3894c9626eb0ecd9b9913214ff549a86e06926f0e6cbf73f231d436e591de24"
+    },
+    "tests/fixtures/golden/large/html-samples/home/home.html": {
+      "bytes": 658912,
+      "sha256": "26f6c0361c82db7568064017d6000dac73473321f49cb619091930da62f02a01"
+    },
+    "tests/fixtures/golden/large/html-samples/js/born-to-bloom-november-birth-month-flowers-thank-you-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5668,
+      "sha256": "6edb4702ed2482f385f363442dc6a027aaac306475048486d2f4ed04e014b67c"
+    },
+    "tests/fixtures/golden/large/html-samples/js/born-to-bloom-november-birth-month-flowers-thinking-of-you-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5704,
+      "sha256": "3bab66601a18a85db3a8744303d9fccefb581334d91c882101849a3c01d7933b"
+    },
+    "tests/fixtures/golden/large/html-samples/js/fall-forest-floor-appreciation-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5740,
+      "sha256": "82693524189e4acf6d620b2f5972939e2b1b3b584cf431a31de78dfe17b82306"
+    },
+    "tests/fixtures/golden/large/html-samples/js/fall-rustic-farm-anniversary-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5395,
+      "sha256": "967319a5f20d85a3ed4e5609126162c82edc0de7de877479ad0b6725a6a3276d"
+    },
+    "tests/fixtures/golden/large/html-samples/js/fall-rustic-farm-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5464,
+      "sha256": "0652ad5a918167a9a9f1867dbe0ff636d50377147d50782893c87aaf71c982e0"
+    },
+    "tests/fixtures/golden/large/html-samples/js/fall-welcome-25th-anniversary-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5797,
+      "sha256": "d73c77690ca9d0ae8295d55fef90309a1a717ec63e9f74e2cf9fb64d37f6eacb"
+    },
+    "tests/fixtures/golden/large/html-samples/js/gilded-gold-sunflower-suncatcher-bouquet.json": {
+      "bytes": 8054,
+      "sha256": "4c9e985cca67ad2596875703f98e51ca37ce0a5639cffff7c6def67674c0c8fd"
+    },
+    "tests/fixtures/golden/large/html-samples/js/gingko-biloba-poet-tree-pop-up-paper-sculpture.json": {
+      "bytes": 10577,
+      "sha256": "33eb212df17136b9754a7c4b934088dbe1a3c75fd4faa94119c3708dfbc3b6ed"
+    },
+    "tests/fixtures/golden/large/html-samples/js/pumpkin-pie-thank-you-pop-up-card-and-sentiment-set.json": {
+      "bytes": 5503,
+      "sha256": "3890f0ec189c08043e51fe2ed5fa744de70a3e80e0b3ecc6c12d53d7c9c3e161"
+    },
+    "tests/fixtures/golden/large/html-samples/js/spooky-vibes-halloween-cat-suncatcher-card-and-anniversary-sentiment-set.json": {
+      "bytes": 5560,
+      "sha256": "8b3403b8e107a1ac14b4ad0f2326d28cbf67665cdc3fcc2fde328878ac118470"
+    },
+    "tests/fixtures/golden/large/html-samples/js/spooky-vibes-halloween-cat-suncatcher-card-and-love-you-sentiment-set.json": {
+      "bytes": 5499,
+      "sha256": "450189ccb93b71d6996ae7ec1b825f92787d5a9cb346004e816e1da6a52ab162"
+    },
+    "tests/fixtures/golden/large/html-samples/js/winter-animals-suncatcher-3-pack.json": {
+      "bytes": 6918,
+      "sha256": "7e4ba35fc8da4f382f3cafc3fe0502cc0871b3e7f7dce397ead400310cd2f048"
+    },
+    "tests/fixtures/golden/large/html-samples/parsed.json": {
+      "bytes": 526704,
+      "sha256": "6a88d662a926736fcb82e6128e57ff71629dcdbd0be5634c0b173921f5055e9a"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/12-days-of-christmas-pack-3.html": {
+      "bytes": 889701,
+      "sha256": "9a25828f7c5a9c319123cd8bc7bbde38944e3f9c8c05941538b791eba06e9f01"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/ahoy-there-anniversary-plushpop-card-and-sentiment-set.html": {
+      "bytes": 1410809,
+      "sha256": "60a6dd43a4764d6c99856b178f61db3292bcd5c97f8135a84d81cfea16bbab2f"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/ahoy-there-valentine-plushpop-card-and-sentiment-set-for-friend.html": {
+      "bytes": 1408103,
+      "sha256": "00b869193e105a20c18f9c1485455f0b1013d56358d4c2de2aee2301d49cc488"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/ahoy-there-valentine-plushpop-card-and-sentiment-set-for-mom.html": {
+      "bytes": 1408146,
+      "sha256": "aa38be6d65a7b563048902fb245aed8268f07cd1318b044cea785f339ecee7cf"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/bee-u-tiful-mom-queen-bee-mothers-day-plushpop-card-and-sentiment-set-for-sister.html": {
+      "bytes": 803068,
+      "sha256": "c1c7701c66a48ac677de1e4d354d8cbb3acf56cb6240d318aa6beac4ab7a6fe6"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/born-to-bloom-november-birth-month-flowers-thank-you-pop-up-card-and-sentiment-set.html": {
+      "bytes": 813987,
+      "sha256": "9476ba77e37bdb585c0ba8d649cd70019077ce48592a993b41f05fb8e5052f59"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/born-to-bloom-november-birth-month-flowers-thinking-of-you-pop-up-card-and-sentiment-set.html": {
+      "bytes": 814505,
+      "sha256": "3b7d5fd40e7cf57734599b19d28d81f9514861d88ad1b705a921d11176ab087e"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/christmas-favorites-12-pack.html": {
+      "bytes": 918426,
+      "sha256": "b0f2ea1082bb719ee522c6056442d932e8233ea4c89613a8fac091932c17d66e"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/christmas-hummingbirds-12-pack.html": {
+      "bytes": 651042,
+      "sha256": "e52f0f2e78010a35c68e24a3061b872a7f2249bcb8f2652bf57e60e05a08da73"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/faithful-christmas-wishes-box-set-assorted-12-pack-paperpop-card-1.html": {
+      "bytes": 787982,
+      "sha256": "460a0aefa3c40e85502c96df15a2c925f4fe79d0d472de1645e4d5dbd5bfd652"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/gilded-gold-sunflower-suncatcher-bouquet.html": {
+      "bytes": 708609,
+      "sha256": "c43e3520e7d053415af4ed41f0a95fd4185790e09bc7912735e534eae6fd4f3e"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/happy-hanukkah-3-pack.html": {
+      "bytes": 680159,
+      "sha256": "4526d3ce07626da62e277f3f6a3578ae530ce3936816a28554f33fd6d639f397"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/happy-valentines-day-love-cat-plushpop-card-and-sentiment-set-for-daughter.html": {
+      "bytes": 806839,
+      "sha256": "282315cbe39b9b88771c87a202db53454d739ec9e980411621e4c7695dd1b8b2"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/hi-butterfly-new-baby-plushpop-card-and-sentiment-set.html": {
+      "bytes": 765093,
+      "sha256": "7fedfe8a1bdf19b89470aa3873c1a85b554c458ab46777ffbfbadc98dd9c55de"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/holiday-heartfelt-charm-card-4-pack.html": {
+      "bytes": 695006,
+      "sha256": "f10a6662bce84db28e4bd4e8c0e1c54805334f5fec8d6ba8bca44a0a1495ff31"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/holiday-light-up-card-5-pack.html": {
+      "bytes": 791940,
+      "sha256": "ad9e9fed9fc84f54a3f4722f04a9c2b460aa28a20617ea4a42d000418dc49023"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/holiday-suncatcher-3-pack.html": {
+      "bytes": 698915,
+      "sha256": "a081e5602db7f739cfbe0c4b1f58be4eed713f31aaee20679a1fbf9364ef3b2a"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/hot-dog-thank-you-plushpop-card-and-sentiment-set.html": {
+      "bytes": 774469,
+      "sha256": "57f9f5c986aa6688c961d6acf07e07079cedd6c81458f5d551f8499503a7727e"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/joyous-christmas-3-pack.html": {
+      "bytes": 683551,
+      "sha256": "367c37c9c3e79ea218a6badfa8929e4eb042ede9eac14cc43e901aac594abdd0"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/joyous-christmas-everyday-favorites-black-friday-super-pack.html": {
+      "bytes": 916009,
+      "sha256": "be77a86f92c07e59374a7b82b516265bddbaba63033d4145642c5befd35e45e0"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/lets-pawty-birthday-dog-plushpop-card.html": {
+      "bytes": 755137,
+      "sha256": "ea7878e4914d220251dd264ae665f80fcb10b8b39bbcbd0b3196ac6c9892876a"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/love-you-most-mama-bear-valentine-plushpop-card-and-sentiment-set-for-mom.html": {
+      "bytes": 856793,
+      "sha256": "1bcb95e264af4f8bd251c7e27938355375c58d5fb54a6f2776afa80ddd974aea"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/love-you-so-mush-plushpop-card.html": {
+      "bytes": 1012431,
+      "sha256": "409d0f32537af74eb774453995f1f5c2bcd7d6dd0af314b8295b227694f39bf4"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/lp5309-youre-the-beary-best-daughter-hearts-virtual-bundle.html": {
+      "bytes": 962900,
+      "sha256": "371508d506a53335572c9bcca2f331607f8a837a007ae6a9561cc1a85da9691d"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/lp5309-youre-the-beary-best-husband-hearts-virtual-bundle.html": {
+      "bytes": 963681,
+      "sha256": "eec04e9b317a37ffaa91729d9ae2984a2a27cc22508230d51b4c0c3462cda053"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/minions-too-despicable-not-to-adore-plushpop-card.html": {
+      "bytes": 683770,
+      "sha256": "1512531b43ee4598cf90b17d9e2e793d7ac9cbee1bc51a72fbec6bfb0c932efe"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/nativity-3-pack.html": {
+      "bytes": 664165,
+      "sha256": "c4c21893af5723d9c60e0feb970d05a246882cf4797e351cf7c1cfffd5ff7409"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/new-year-celebration-3-pack.html": {
+      "bytes": 660234,
+      "sha256": "39600423fe455e3fb8b3469b216554a565e5671e860402c23eb46aa467720f9e"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/oak-tree-pop-up-card.html": {
+      "bytes": 748923,
+      "sha256": "3d822efe6b700c243b741fad587e72f1829688c62997d7da311016524f5999ed"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/one-of-a-kind-unicorn-st-patrick-s-day-plushpop-card-and-shamrock-sprigs-sentiment-set.html": {
+      "bytes": 817198,
+      "sha256": "05c5057fb15c412868e51c9722b87dc99789f516d1ec713a014656feed9f8291"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/petal-pressed-blank-notecards-autumn-leaves-assorted-12-pack.html": {
+      "bytes": 646140,
+      "sha256": "6d25dd4dd365b9ee08008fab5b226455d3bcd15ffbb06e9b800aaab9de7f7073"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/religious-christmas-3-pack-1.html": {
+      "bytes": 690480,
+      "sha256": "30fef21e3f2ce79c9c057bd10ce4826f7e4e286c8adc4bc56c5a6098535e5dc9"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/spooky-vibes-halloween-cat-suncatcher-card-and-anniversary-sentiment-set.html": {
+      "bytes": 915468,
+      "sha256": "6908675a3533a5665bc5075a569083b667e35485729d3293f619244e9afd2420"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/star-wars-holiday-3-pack.html": {
+      "bytes": 667575,
+      "sha256": "dee62e4ed42d16037b63503bf1da36bba0f6b9e955e4ac1b8b6ba65cff761f81"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/traditions-of-christmas-box-set-assorted-12-pack-paperpop-card-offer.html": {
+      "bytes": 842598,
+      "sha256": "3b50e11260bca6fd33aa9c63ab59186ea83abd23d0108dfa75931c30e611a365"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/vintage-christmas-3-pack.html": {
+      "bytes": 668664,
+      "sha256": "12a5855c0c2f0d1a60669a5f9967960cdb25d9b79224cf49822693fa259d5a03"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/warm-holiday-wishes-5-pack.html": {
+      "bytes": 747087,
+      "sha256": "d6a31cc5ddb40de1f49a65248655f3860921cd0696953566da8333658975d638"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/warm-winter-wishes-holiday-penguin-plushpop-card-and-sentimetn-set.html": {
+      "bytes": 915857,
+      "sha256": "3442f51f442e910141cebf6cca9eef7cafaa3128fc7f5a8086fa6ebc4d509fa2"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/warm-wishes-santa-3-pack.html": {
+      "bytes": 672197,
+      "sha256": "ad2aa6e4439b708f7bbface1f4f511b10ba5f6c48b42249e4718da5fb6d5a82d"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/winter-animals-suncatcher-3-pack.html": {
+      "bytes": 659849,
+      "sha256": "79328ccb8968d6c5623c0ba8d3981af3d69fad969c266da719b10c1f506ce1eb"
+    },
+    "tests/fixtures/golden/large/html-samples/pdp/woodland-christmas-9-pack.html": {
+      "bytes": 814809,
+      "sha256": "352cffae9f3e6f1d700926b230db90a8b8a64cf952f4e58ba35a89ae99dca1d8"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/a-child-is-born-nativity-christmas-light-up-pop-up-card-and-celebrating-christs-love-sentiment-set.json": {
+      "bytes": 4128,
+      "sha256": "5d212b419527d88a94ed40d015fd81079059da356e42a943f801a17ba8aa75fa"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/art-deco-peacock-fathers-day-pop-up-card-and-sentiment-set-for-dad.json": {
+      "bytes": 3826,
+      "sha256": "3e1d50866030115912782944be20a11043d1eef126e73beacb0fdf2a79f92636"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/art-deco-peacock-graduations-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3678,
+      "sha256": "b5608478fc1f93e6eb59effb6e9324259bda4f5bfdece195e6cba498b98efc25"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/baby-pygmy-birthday-with-magic-hippo-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3853,
+      "sha256": "b0ca7aece9de82b3f0c6a08799e56d330f587210a41de026e253f17089194a94"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/ballet-slippers-new-baby-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3771,
+      "sha256": "08f4e9e6dd645e7d60d4d288bb16e10b5dc4f1059f0247bcc86298df389a91a6"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/best-dad-by-par-fathers-day-pop-up-card-bouquet-bundle.json": {
+      "bytes": 5417,
+      "sha256": "196d284df3e0f1c67fb5582b33b0037c4d99e7f53e408c4cd4fc1316398993cc"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/black-eyed-susan-thank-you-bouquet-and-sentiment-set.json": {
+      "bytes": 4276,
+      "sha256": "c10d40d9e167490006b3a0d8ec755a2bd115cc9a61174d0c2f3c222e98cb4551"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/bucking-awesome-day-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3945,
+      "sha256": "852fa186be9c1e5462b503e549fa4e61feb0811204295c6b54da9b1b9487e001"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/champagne-celebration-birthday-pop-up-card-and-surprise-skeleton-sentiment-set.json": {
+      "bytes": 3977,
+      "sha256": "26d1df4c525f46c0358f7b1984733614c3ba5ea352152f9ef594ac38f40007d1"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/champagne-toast-birthday-pop-up-card-and-sentiment-set-for-any-man.json": {
+      "bytes": 3612,
+      "sha256": "76d7a1b3b4688f1f53d6c899f4d48a191a89e85edf1993906dc81f1b64a03e88"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cheerful-tulips-valentine-bouquet-and-sweet-rose-sentiment-set-for-teacher.json": {
+      "bytes": 4264,
+      "sha256": "6de182b270db84dce8fa4c920984a45bd96b4864ce21b7be8d7ad654e1465c5d"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cherry-blossom-birthday-pop-up-card-and-sagittarius-zodiac-sentiment-set.json": {
+      "bytes": 4080,
+      "sha256": "e4c912bf928ba8a41a49fe8b72a9b9b078109dabf74c44b78a65bb62676ff819"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-happy-hamster-sentiment-set.json": {
+      "bytes": 4101,
+      "sha256": "55187f4e318d82d8ca9e37b39ef6c15719e8717451b1d3e0470a8f424fc6471c"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3932,
+      "sha256": "689193380a431ad9a175c6368821e468eba57a50539a3469cd86eab1fd411817"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-daughter.json": {
+      "bytes": 3961,
+      "sha256": "54f5711439ff0b60ecdde44a2fdd97e872dd4af2975349a39f2d1cb01af7f47f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/christmas-cat-stockings-pop-up-card.json": {
+      "bytes": 3597,
+      "sha256": "f6862bd6faa173c25fdd3a49536f169380608ba1caca04777940fd33d2cdf7a0"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/coastal-oysters-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3826,
+      "sha256": "eddb316121e1fe7f39dbdd7ec0edf7bc2087e9e88688ebaa7cc7c6b26a7ab05f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cod-plaque-pop-up-card.json": {
+      "bytes": 2857,
+      "sha256": "f0b7c98dc0775adf7cc023e65d257585b32f280d600a077565705bd52992e81a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/coral-reef-wonders-mothers-day-pop-up-card-and-sentiment-set-for-grandma.json": {
+      "bytes": 3998,
+      "sha256": "69d02225378758e1958cf1db8cb73282c93cc00a013d7de2b3260ba21337485e"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/cp5577-hydrangea-bouquet-capricorn-zodiac-virtual-bundle.json": {
+      "bytes": 4162,
+      "sha256": "97f2a88780cb7cfe2d7efbb4232d7c9174f5cd4a1a43e97b37b669278a8ec025"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/daffodils-in-bloom-pop-up-card-and-luxe-bouquet.json": {
+      "bytes": 4663,
+      "sha256": "edf307082183c12df94d940179af9d5748632e866bb5e666e1ec644be52bf355"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/disneys-hocus-pocus-halloween-bundle.json": {
+      "bytes": 4972,
+      "sha256": "a58cf9fb10067e58777554a4e532ae0e4cd1ee60ac632a8494af6afc662fccdf"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/everlasting-rose-mother-s-day-heartfelt-charm-card-and-sentiment-set-for-daughter-in-law.json": {
+      "bytes": 3885,
+      "sha256": "24d24f9d8cdf678c7cec7439d1a8756f19d0702b690a4a7218f6a9b4c0d694f4"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/fall-forest-floor-70th-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 4107,
+      "sha256": "d5625d4a566d5afaf79f2cbcd2c2a5591bae1a8e98a46ff5424168fdcf3950f5"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/fatally-yours-anniversary-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3912,
+      "sha256": "d6edfb071e42aea662b5a9fce2ddc7e34f1f2a5492f77aae734196561f98aa3b"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/field-mouse-in-the-flowers-st-patrick-s-day-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3841,
+      "sha256": "30403019108c29463ce946481815ff096236ec48677c0326d37a7e51610ebf8a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/fired-up-for-your-birthday-dragon-pop-up-card-and-90th-kick-it-up-sentiment-set.json": {
+      "bytes": 4196,
+      "sha256": "a43e45fd5ed76bcba72b308a241a908b95e9d077baff1b76b580859d0094be69"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/gilded-daffodil-mother-s-day-luxe-bouquet-and-folk-floral-gratitude-sentiment-set-for-mom.json": {
+      "bytes": 3901,
+      "sha256": "ba9a2a712d07e2f6a0b3343664ba07f4077fe356d82abcfdd0d476b4f956fb0c"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/girl-dad-father-s-day-pop-up-card.json": {
+      "bytes": 2784,
+      "sha256": "1c3cd08e8f7cb7a9725df8f56fdc4afd31fced083f8eeb76feba96563ebb19b0"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/gothic-halloween-3-pack.json": {
+      "bytes": 5202,
+      "sha256": "3b9c204ab887189e13c88ec323da830df975e366d867695f2d6d34afcdf12d63"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/grill-master-fathers-day-bouquet-and-spartan-grilling-sentiment-set.json": {
+      "bytes": 3898,
+      "sha256": "89780d6083edce4c8aea4085d3cb7e5845f71d68e820391c507c6d93fde6c041"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/grim-reaper-dark-humor-birthday-with-space-laser-cats-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3805,
+      "sha256": "969fcb467342b0eb98e6d16a131fb446250069d31139d7e06adc07da63f44e90"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/halloween-greetings-pop-up-card-and-sentiment-set-for-daughter.json": {
+      "bytes": 3642,
+      "sha256": "017507b96ab10b6b097fe8073966db36ffe701d68d45c89426bcea516f715775"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/happy-70th-birthday-confetti-cake-music-and-lights-pop-up-card-and-party-hat-sentiment-set.json": {
+      "bytes": 3770,
+      "sha256": "6cd6298ba1f5d68bafb6cea58dbafdf3043d98a853252363032881798511cf71"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/happy-birthday-balloons-music-and-lights-pop-up-card-and-loved-more-than-words-sentiment-set-for-grandma.json": {
+      "bytes": 3895,
+      "sha256": "20ed0512990bb9004ba2bc165412a25edfa8fb012ed38f8b9166263d9e8fef59"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/happy-birthday-to-a-true-masterpiece-pop-up-card-and-sentiment-set-for-co-worker.json": {
+      "bytes": 4035,
+      "sha256": "6c486feddb7552dad6957de1524c15b34d3920590f2fe2f4745c5348d72e558e"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/happy-fathers-day-banner-pop-up-card.json": {
+      "bytes": 3154,
+      "sha256": "16959c76eb9781003f7b61b4ae5eae4202a7f4cba252a5d7657dbd34141df850"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/harry-potter-magical-valentines-day-nesting-card.json": {
+      "bytes": 5549,
+      "sha256": "d9dc2f77f348a683221f18d83a8000acd75ba72c041417a2478b1d2cce731405"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/horse-birthday-pop-up-card-and-golden-energy-sentiment-set.json": {
+      "bytes": 3963,
+      "sha256": "173b5d3aaa3aef0e19537efd76ea73ecab3d6c6009fde647b61b9371e967265e"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/hummingbird-65th-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3754,
+      "sha256": "3f13bb5fdc5920c4bf9f449b529ef36ad174f6dd475cac129469570e9a1d1fcd"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/i-lava-you-roses-pop-up-card-bouquet-bundle.json": {
+      "bytes": 4913,
+      "sha256": "eb4cbe4e36aed8aca71415d0ec32985ac3d5477db11ab2174f6e62d25625a982"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/i-love-you-roses-valentine-pop-up-card-and-sentiment-set-for-sister.json": {
+      "bytes": 4103,
+      "sha256": "a58f498c555fdc3440e9bcd6fbf00761627dca81e6d589a9dc53ea8528cee9d3"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/koi-fish-and-lotus-pond-birthday-pop-up-card-and-gemini-zodiac-sentiment-set.json": {
+      "bytes": 4015,
+      "sha256": "5a41bbbcb503adff3b75fb0b49c5bcad3410ec420a25ce9fe1e4b0542eceb21f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/koi-fish-and-lotus-pond-thank-you-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3764,
+      "sha256": "ac9ebefbe9fdecc4dc83f87c66d20388ac9f2c34d6663ce8f57a515ddb3b3824"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/let-the-good-times-roll-roller-skate-new-baby-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3713,
+      "sha256": "fbba87bc97c83c12345a8c0cb724c6a9b97c78e02b8bf6901c80bd878060ff4b"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/love-grows-heart-valentine-suncatcher-card-and-sentiment-set-for-boyfriend.json": {
+      "bytes": 3753,
+      "sha256": "b21acf624a19c1ed6219481c3bf0a0c9d6a1f880f8f0fe0516a6d47722ce92fb"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/lovely-hummingbird-birthday-pop-up-card-and-sentiment-set-for-daughter.json": {
+      "bytes": 3973,
+      "sha256": "45a28b8ead7fded15121bcfe2428127d8a0ce48df0f7c0ee179ec3a2c61aac9f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/lp5309-youre-the-beary-best-husband-hearts-virtual-bundle.json": {
+      "bytes": 4041,
+      "sha256": "f92d625e6775f88e68db4511482742f5f18d2c7f23641c6e9539795a1ca503f6"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/mother-s-day-orchid-pop-up-card-and-sentiment-set-for-sister.json": {
+      "bytes": 3897,
+      "sha256": "7de28ad95c5ba8f65a0c39db448a23e8b3c768a0e9699d80101f8e7fe193b54f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/novel-day-mother-s-day-petal-pressed-bookmark-card-and-layered-leaf-harmony-sentiment-set-for-mom.json": {
+      "bytes": 4096,
+      "sha256": "12be413bf09027cf2afc7ac1d842236d0bed5cffcd23e0a3da49f7408df7585a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/ornate-books-graduations-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3810,
+      "sha256": "b445849b288256f1b36d6031f9d38ccbed71663e0daeb2eaa6715cc8bf827503"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/paw-patrol-christmas-time-loooooong-card-expands-to-2-feet.json": {
+      "bytes": 3488,
+      "sha256": "317f31b8add86be4a815b9d19600951424eeb856b598a850e161a7863944f8fa"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/pick-you-every-time-anniversary-pop-up-card-and-sentiment-set-for-wife.json": {
+      "bytes": 3915,
+      "sha256": "d5221e2d3ade24f5bc6ea0c581c963a6a27f496aead8969ca74b7ea193be2311"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/playful-dog-birthday-pop-up-card-and-family-dog-sentiment-set.json": {
+      "bytes": 4200,
+      "sha256": "d4722fe407f3c4c262df7263dc5214919ae72fa024a8aff655df59df4a96594a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/playful-dolphins-congratulations-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3759,
+      "sha256": "44ab56761009f2926c1134f69401e0e01862b24c33766260be6281f053372eaf"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/poinsettia-pine-christmas-pop-up-card-and-funny-tree-sentiment-set.json": {
+      "bytes": 3956,
+      "sha256": "0b28bf33b3637811b59fcfde186869c68220bad3f2f659f26c573bf7e9c176b8"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/radiant-rose-suncatcher-bouquet.json": {
+      "bytes": 5557,
+      "sha256": "fb1364b5fdc72d895fd632f3bae1c76440d42fb4cee4e6e7dae48ccc37f1c99a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/radiant-rose-sympathy-suncatcher-bouquet-and-sentiment-set.json": {
+      "bytes": 3840,
+      "sha256": "94243320e58dccc9f35de0ce9fcec674531c3f11d00aba78a8bd8d7e379f7cd2"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/rainforest-toucan-thank-you-pop-up-card-and-hibiscus-sentiment-set.json": {
+      "bytes": 3701,
+      "sha256": "0bf648adf45d05b28165b04d872660145f51a4081769130cf8c165edfce74d46"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/red-sakura-tree-pop-up-card.json": {
+      "bytes": 4985,
+      "sha256": "f720db27d19684da0e0317c35864c8205185fdf3eb0c6ec55aaf26f414304973"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/reflection-of-love-and-support-mirror-pop-up-card.json": {
+      "bytes": 3593,
+      "sha256": "d66572def11b95dbab20eb91eb400fc85d76a642d84c29145760f6a1b536c13a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/resurrection-of-jesus-pop-up-card.json": {
+      "bytes": 3634,
+      "sha256": "380f37a407ff50f289e2bf8afd423d5db58cc88eacc12be6138b43d4c04d94cc"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/sailboat-on-the-horizon-fathers-day-pop-up-card-and-sentiment-set-for-son.json": {
+      "bytes": 3956,
+      "sha256": "a56944fcb52f5e414a517b047230bebec2cf49c817abd221944ca605907e9ec7"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/santa-shark-christmas-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3614,
+      "sha256": "b43c3c22498e53efb42a3ee416134bcbac7bae2c49fcd8621e7c61eb9aa8a246"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/seaside-sandcastle-father-s-day-pop-up-card-and-sentiment-set-for-father-in-law.json": {
+      "bytes": 3910,
+      "sha256": "e99014174e4f0c85255d456d699fa3046cb5608e5c8d92e07415ce86a92bd45f"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/shine-bright-birthday-pop-up-card-and-sagittarius-zodiac-sentiment-set.json": {
+      "bytes": 4066,
+      "sha256": "d0ee372e100949bd2eacb6ca831745c95df313e1544ce4fcb9fff027696b83cd"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/snowy-owl-pop-up-card-and-snowflake-first-christmas-sentiment-set-for-baby.json": {
+      "bytes": 3946,
+      "sha256": "7812730153dbee95e5111ca240a5723cc4ded4f16b5802290b3ddc6df5a5ef95"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/sprinkles-birthday-cake-with-space-laser-cats-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3709,
+      "sha256": "110ed128b0cfbc2dd5ba1fd83a5be57129231cb4ffb143ca6073eebc5f7cad07"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/stars-and-stripes-4th-of-july-pop-up-card-and-250-years-strong-sentiment-set.json": {
+      "bytes": 4043,
+      "sha256": "6479919c29a1b5004d486527c000f621717e295a643adc9d7dfa70e8a753b449"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/sympathy-bundle.json": {
+      "bytes": 5518,
+      "sha256": "dcfb00dee1581ff33c57147481bf570b2527eab2d4e1af8dfd627fbc83fc4f9e"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/thanks-for-putting-up-with-my-crap-mothers-day-pop-up-card.json": {
+      "bytes": 4020,
+      "sha256": "7d7f6d415e699060315621b7ed98f28605637b01b505b44121b6644c910a28de"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/the-nutcracker-christmas-magic-music-and-lights-pop-up-card-and-sentiment-set-for-daughter.json": {
+      "bytes": 3913,
+      "sha256": "769ec11c01c837d0259a71ad46311ef446fc476764d89c2846b7aa7b0fceb010"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/thinking-of-you-butterfly-jar-valentine-light-up-pop-up-card-and-sentiment-set-for-wife.json": {
+      "bytes": 3989,
+      "sha256": "bf5413a9442f70656752669e5d5ecf3fb1f9409689ce896f1eb0c774ab3f3abc"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/tree-top-sloths-pop-up-card.json": {
+      "bytes": 2912,
+      "sha256": "1347b0e7f70c6548f7d706d36b610d2b7ad990388abb45ed34bdbb73d8910446"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/unicorn-cake-pop-up-card.json": {
+      "bytes": 2572,
+      "sha256": "77a4bf0f07092d90756f319435e1c7d07d82acf974ab888df0d50bc25bffc54a"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/virgo-zodiac-birthday-loooooong-card-expands-to-2-feet.json": {
+      "bytes": 2804,
+      "sha256": "a6d2a69758cb34d6a59ab6211fdc88f45449f5623303269c54f58b832ae65a8c"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/watercolor-jacaranda-tree-mothers-day-pop-up-card-and-sentiment-set-for-wife.json": {
+      "bytes": 3982,
+      "sha256": "1af54e532202612f8241f343fe603c4435973f7a24acdac91c90cca2b59968f0"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/winter-fox-peaceful-holiday-birthday-pop-up-card-and-sentiment-set.json": {
+      "bytes": 3933,
+      "sha256": "edd90f7c7293574b53ca5101da3133e4b988e75b79a9277c88a8c692dd8fbe8c"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/winter-wishes-mountain-village-christmas-light-up-pop-up-card-and-warm-woodland-sentiment-set.json": {
+      "bytes": 3802,
+      "sha256": "75439a1ac37c385765fec1eaee66a010d7982aa9eaa2529334676b8bb6f90005"
+    },
+    "tests/fixtures/golden/large/html-samples/products-json/you-are-my-everything-bagel-birthday-pop-up-card-and-sentiment-set-for-best-friend.json": {
+      "bytes": 4072,
+      "sha256": "c1b2c1027ad1c6f965e391955477d9b7b1e6a081a24c9c48b805b18eb959a036"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-grid-disabled.html": {
+      "bytes": 125,
+      "sha256": "7b3f223eb490c016f425d46c6b76694c63bc7dac2ba9f7a3e75a3f041e97ada9"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-grid-enable-missing.html": {
+      "bytes": 82,
+      "sha256": "0d567cc976ddf432bdb61c05f254538a8855bb2ea1c3bc860ebe08ae2a0cef1f"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-grid-id-blank.html": {
+      "bytes": 126,
+      "sha256": "5e99975d9b32990cd2d5ce52a552f3020141aac7d66887574603dbcc0e349ba4"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-key-in-script-only.html": {
+      "bytes": 96,
+      "sha256": "24aadab265a8b8ee9a270915187c48e11c95562cf727d0b68cb38229f0822743"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-no-controller.html": {
+      "bytes": 98,
+      "sha256": "0dfad5f6639ce5669e7507576c711d784697bbb5caf9aac9e4d934d3f42762b5"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-site-links.html": {
+      "bytes": 319,
+      "sha256": "fe79d5ab4ea588f3f2065eb61d221fd5d053b91636dbb8fa287b67a218c29b09"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/collection-with-bubbles.html": {
+      "bytes": 917,
+      "sha256": "af10da853f5c6c2a9365450a27d4ef2ba956611c6eb49a125540919570f890f9"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-badge-only-outside-main.html": {
+      "bytes": 455,
+      "sha256": "6dba2eb42f031b57526b827a1228f3ac828b17c24be986ce2875c198126d2c59"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-empty-document.html": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-flash-badge-in-main.html": {
+      "bytes": 475,
+      "sha256": "ca1fbdf9fa3e5685524942d27201f63dd4cef3b2bebba58a078e7b9fdcc6e553"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-main-id-not-suffix.html": {
+      "bytes": 400,
+      "sha256": "7b35ed01435a06db6801343614463362e41450f45a2db06ed73d8a6f11e06761"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-metafield-badge-number.html": {
+      "bytes": 403,
+      "sha256": "cc5440a3bd5e54f1fef5df4d3805bd51c0c7e676976644dd067288599672fc0b"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-metafields-empty-script.html": {
+      "bytes": 363,
+      "sha256": "8e5291acd9c3b954d16c5909c7ba60ad2ae9cb797b42955c9ec4a236ecd9c15d"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-metafields-key-missing.html": {
+      "bytes": 375,
+      "sha256": "057aae4b64bc41207a2fa0c13d27dc997e8106280e55e1d804cb4c761d33586d"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-metafields-malformed-json.html": {
+      "bytes": 383,
+      "sha256": "198a17da21fdfe3406c22603585281c9172bbd35ac5b4b556a8f9d8e50efbaf3"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-metafields-null-and-empty.html": {
+      "bytes": 383,
+      "sha256": "a50acd0b1ac1381b9dc983fe1858f03c7eec2d6ce54310d86ab9d585da18b505"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-no-main-section-falls-back-to-document.html": {
+      "bytes": 307,
+      "sha256": "6e6179f479d55771e795eff4ab4e02e47dd33d7ceeb6a26c6bb1db37be1f287d"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-no-metafields-script.html": {
+      "bytes": 299,
+      "sha256": "3e6d8be02a0760a43369786c219224acb8881bba6440965f5a945beb473c33eb"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-personalize-in-main.html": {
+      "bytes": 507,
+      "sha256": "10f929d6285a9f118b317181fca700a4578a062c7691e1eb8b7aa9a3d10cb8da"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-personalize-only-outside-main.html": {
+      "bytes": 376,
+      "sha256": "fbe699ddbb86a0dd1e152b0c29a83d3be3ad477f7ecccf1ce3428c3942592da4"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-two-badges-in-main.html": {
+      "bytes": 467,
+      "sha256": "2ace19353875cb30dab794aef59906c7078734afb04f11b4e31fe0256a72023d"
+    },
+    "tests/fixtures/golden/large/html-samples/synthetic/pdp-unicode-metafields.html": {
+      "bytes": 464,
+      "sha256": "be6a5c0cf3eab825d1b11f7745fc3ccbc2d2c93a84a2a911bf0580202e54fe7c"
+    },
+    "tests/fixtures/golden/large/image-fingerprints.jsonl": {
+      "bytes": 2880670,
+      "sha256": "1807d6877d34a7574078de960a4fa313bc4fc7016fd5243946ea551ebac4c426"
+    },
+    "tests/fixtures/golden/large/index-stats.json": {
+      "bytes": 40860,
+      "sha256": "64c7658c6bd9a051aa2b7cf3fab777a8d611cbd455252b29ab21d8819d720377"
+    },
+    "tests/fixtures/golden/large/odoo-parse-warnings.json": {
+      "bytes": 95,
+      "sha256": "6dd5f8ae79ab5a7ae28ab0be7477449efad762ec8c65de915d60650e79ec1daf"
+    },
+    "tests/fixtures/golden/large/odoo-parse.jsonl": {
+      "bytes": 32430408,
+      "sha256": "12d3ee7eb647789f63686159525dbf377654929ae1928dccfbbf03560d9842cf"
+    },
+    "tests/fixtures/golden/large/product-inputs.jsonl": {
+      "bytes": 56447024,
+      "sha256": "fddce123cbd1403be6c36288d289fba01b0815a4554a33212b938145ee6c847a"
+    },
+    "tests/fixtures/golden/large/season-part-b.json": {
+      "bytes": 213069,
+      "sha256": "7da6c698c72157e11ed752dc955d9c98feaa30ee8595df43b21f8220d47aeaba"
+    },
+    "tests/fixtures/golden/large/spelling-hits.jsonl": {
+      "bytes": 29481,
+      "sha256": "4bdc448d5d39ac037251a825002d5cd10dd2265c74cb42cc473ba31ee722af6e"
+    },
+    "tests/fixtures/golden/large/spelling-token-results.jsonl": {
+      "bytes": 364204,
+      "sha256": "d8634e61633f33cf11401b0dfdc4abd60e07734407253b3deb3ce6001736815c"
+    },
+    "tests/fixtures/golden/odoo-parse-summary.json": {
+      "bytes": 5402,
+      "sha256": "4c450458488699e42641725807b029d6ae898e0fae8f8401a54335e161a83deb"
+    },
+    "tests/fixtures/golden/product-inputs-sample.jsonl": {
+      "bytes": 448885,
+      "sha256": "e8538e715e94ee23b973ea98c6d40909f1d7cc6e9cb89919a1b7d2768ce1aee0"
+    },
+    "tests/fixtures/golden/pycompat-cases.json": {
+      "bytes": 610876,
+      "sha256": "4af72bcbb5c352268a401f4cd96f27879505cfc4c2f01f69f0cf7db9ac924008"
+    },
+    "tests/fixtures/golden/pytest-ids.txt": {
+      "bytes": 19477,
+      "sha256": "ae424cf1c1d1b7f7cb7c4b91c69d6ba1c99e3873b04d66996c7266df9e8beb9a"
+    },
+    "tests/fixtures/golden/season-golden.json": {
+      "bytes": 66970,
+      "sha256": "f338004705639e428f497b295376cf3ab01a83ef1f27d632b0be85fe61be9518"
+    },
+    "tests/fixtures/golden/signoff-diff-cases.json": {
+      "bytes": 24748,
+      "sha256": "2b6baa8c895a0fb3d3a39a541b9ab66f8264e1858902d262e11702ddad8e8386"
+    },
+    "tests/fixtures/golden/signoff-fingerprints.jsonl": {
+      "bytes": 283133,
+      "sha256": "db790f80bb118a1fe4aa8b63ebab1fe80e23b00df0796d3207e4f28cfb3312f7"
+    },
+    "tests/fixtures/golden/spelling-edge-cases.json": {
+      "bytes": 5907,
+      "sha256": "06aa209f99915f9589799e33c78233701eda5a759a7da40243977d02ec9d2ad0"
+    },
+    "tests/fixtures/golden/spelling-unknown-tokens.json": {
+      "bytes": 2774,
+      "sha256": "afb404085516f633bcc1f46b3403b855b3e4e268840b155bb74ca61286173b1f"
+    }
+  },
+  "note": "sha256 of every fixture file; regenerate with scripts/python/run-all.py"
+}

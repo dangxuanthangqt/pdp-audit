@@ -1,0 +1,1776 @@
+{
+  "_constructor_handle_cases": [
+    {
+      "handle": "foo-bar",
+      "item": {
+        "data": {
+          "url": "/products/foo-bar"
+        }
+      }
+    },
+    {
+      "handle": "foo-bar",
+      "item": {
+        "data": {
+          "url": "https://www.lovepop.com/products/foo-bar?variant=1"
+        }
+      }
+    },
+    {
+      "handle": "foo",
+      "item": {
+        "data": {
+          "url": "/products/foo#x"
+        }
+      }
+    },
+    {
+      "handle": null,
+      "item": {
+        "data": {
+          "url": "/collections/x"
+        }
+      }
+    },
+    {
+      "handle": null,
+      "item": {
+        "data": {}
+      }
+    },
+    {
+      "handle": null,
+      "item": {}
+    },
+    {
+      "handle": null,
+      "item": {
+        "data": null
+      }
+    },
+    {
+      "handle": null,
+      "item": {
+        "data": {
+          "url": "/products/"
+        }
+      }
+    }
+  ],
+  "_description_cases": [
+    {
+      "html": null,
+      "parsed": {
+        "cover_text": null,
+        "description_text": "",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p></p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Plain paragraph.</p><p>Cover: Hello</p><p>Inside: World</p>",
+      "parsed": {
+        "cover_text": "Hello",
+        "description_text": "Plain paragraph.\nCover: Hello\nInside: World",
+        "inside_text": "World"
+      }
+    },
+    {
+      "html": "Line one<br>Line two<br/>Line three<BR />Line four",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "Line one\nLine two\nLine three\nLine four",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<div>a</div><div>b</div><ul><li>x</li><li>y</li></ul><ol><li>z</li></ol>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "a\nb\nx\ny\nz",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<h1>Title</h1><h2>Sub</h2><table><tr><td>cell</td></tr></table>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "Title\nSub\ncell",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Cover: Nbsp&nbsp;text &amp; more &lt;b&gt; &#8482; &eacute;</p>",
+      "parsed": {
+        "cover_text": "Nbsp text & more <b> ™ é",
+        "description_text": "Cover: Nbsp text & more <b> ™ é",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>cover : lower case</p><p>INSIDE:   UPPER   spaced </p>",
+      "parsed": {
+        "cover_text": "lower case",
+        "description_text": "cover : lower case\nINSIDE: UPPER spaced",
+        "inside_text": "UPPER spaced"
+      }
+    },
+    {
+      "html": "<p>Cover: first</p><p>Cover: second</p>",
+      "parsed": {
+        "cover_text": "first",
+        "description_text": "Cover: first\nCover: second",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Covered: no match</p><p>Cover</p><p>Inside</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "Covered: no match\nCover\nInside",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Cover:</p><p>Inside:  </p>",
+      "parsed": {
+        "cover_text": "",
+        "description_text": "Cover:\nInside:",
+        "inside_text": ""
+      }
+    },
+    {
+      "html": "<p>  tabs\t\tand\r\nreturns\f\u000bhere  </p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "tabs and\nreturns here",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Size: 5\" x 7\"</p><p>Quantity: 1</p><p>Description: text</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "Size: 5\" x 7\"\nQuantity: 1\nDescription: text",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<span>inline</span> <b>bold</b><i>it</i>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "inline boldit",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "text <!-- comment --> after",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "text after",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>unclosed <b>bold",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "unclosed bold",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "a < b and c > d",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "a d",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Front: Merry Christmas</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "Front: Merry Christmas",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>éè — “quoted” ‘single’ …</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "éè — “quoted” ‘single’ …",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>emoji 🎄 and zero​width</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "emoji 🎄 and zero​width",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>Cover: a</p><br><br><p>Inside: b</p>",
+      "parsed": {
+        "cover_text": "a",
+        "description_text": "Cover: a\nInside: b",
+        "inside_text": "b"
+      }
+    },
+    {
+      "html": "<p>x</p>\n<p>y</p>\n\n<p>z</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "x\ny\nz",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "&nbsp;&nbsp;",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "",
+        "inside_text": null
+      }
+    },
+    {
+      "html": "<p>&nbsp;</p><p>text</p>",
+      "parsed": {
+        "cover_text": null,
+        "description_text": "text",
+        "inside_text": null
+      }
+    }
+  ],
+  "collection/funny-thanksgiving-cards": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": "funny-thanksgiving-cards",
+      "enabled": true,
+      "key": "key_D53keJMnb9agdOxE"
+    },
+    "site_link_handles": [
+      "10-off-5",
+      "advent-countdown-calendars",
+      "anniversary-pop-up-cards",
+      "best-selling-pop-up-cards",
+      "birthday-cards",
+      "birthday-cards-for-dad",
+      "birthday-cards-for-daughter",
+      "birthday-cards-for-him",
+      "birthday-cards-for-kids",
+      "birthday-cards-for-mom",
+      "birthday-cards-for-son",
+      "birthday-greeting-pop-up-cards",
+      "birthday-loooooong-card",
+      "birthday-pop-up-bouquets",
+      "buy-5-get-1-free",
+      "cards-for-daughter",
+      "cards-for-friends",
+      "cards-for-her",
+      "cards-for-him",
+      "cards-for-new-parents",
+      "cards-for-son",
+      "cards-gifts-for-teachers",
+      "christian-cards-gifts",
+      "congratulations-cards",
+      "dad-greeting-cards",
+      "dc-comics-pop-up-cards",
+      "despicable-me",
+      "disney",
+      "easter-cards",
+      "fathers-day-greeting-cards",
+      "friends-cards-gifts",
+      "funny-happy-birthday-cards-gifts",
+      "funny-thanksgiving-cards",
+      "get-well-greeting-cards",
+      "graduation-greeting-cards",
+      "grandparents",
+      "greeting-card-packs",
+      "halloween-cards",
+      "hanukkah",
+      "happy-birthday-4-in-1-nesting-cards",
+      "happy-birthday-card-gift-bundles",
+      "happy-birthday-cards-gifts-for-her",
+      "happy-birthday-cards-gifts-with-flowers",
+      "happy-birthday-light-up-cards",
+      "happy-birthday-plushpop-cards",
+      "happy-birthday-suncatcher-cards",
+      "harry-potter-cards-gifts",
+      "heartfelt-charm-cards",
+      "holiday-cards",
+      "holiday-ornament-cards",
+      "jewish-celebration-cards-gifts",
+      "just-because-greeting-cards",
+      "kids-cards-toys-and-more",
+      "light-up-cards",
+      "loooooong-cards",
+      "love-greeting-cards",
+      "love-kenny",
+      "lovepop-bundles",
+      "lovepop-flower-bouquet-shop",
+      "lovepop-for-business-pop-up-cards",
+      "marvel",
+      "mom-greeting-cards",
+      "mothers-day-cards-for-daughter-in-law",
+      "mothers-day-cards-for-daughters",
+      "mothers-day-cards-for-grandma",
+      "mothers-day-cards-for-wife",
+      "mothers-day-cards-gifts-for-dog-mom-cat-mom",
+      "mothers-day-greeting-cards",
+      "new-baby-greeting-cards",
+      "new-greeting-cards",
+      "petal-pressed-bookmark-cards",
+      "plushpop-plush-pop-up-greeting-cards",
+      "pop-culture",
+      "pop-culture-happy-birthday-cards-gifts",
+      "pop-up-christmas-cards",
+      "pride",
+      "recipients",
+      "retirement-cards",
+      "seasonal-decor",
+      "shop-all-pop-up-cards",
+      "shop-greeting-cards-lp",
+      "shop-occasions-greeting-cards",
+      "shop-the-catalog",
+      "spider-man-pop-up-cards",
+      "spongebob-squarepants-greeting-cards",
+      "st-patricks-day",
+      "star-wars",
+      "stationery",
+      "stickerpop",
+      "suncatcher-cards",
+      "sympathy",
+      "ted-lasso-cards-gifts",
+      "thank-you-greeting-cards",
+      "thanksgiving",
+      "thanksgiving-turkey-cards",
+      "the-office",
+      "the-vault",
+      "thinking-of-you-cards-gifts",
+      "valentines-day-greeting-cards",
+      "wedding-and-engagement-cards-gifts",
+      "wicked-greeting-cards",
+      "winter"
+    ]
+  },
+  "js/fall-rustic-farm-anniversary-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Anniversary Sentiment &amp; Autumn Farm Pop-Up Card</strong></p><p><br></p><p>Celebrate a beautiful journey with a scene that captures the peaceful, rustic charm of the countryside. This card set is a heartwarming way to honor a special milestone and the life you’ve built together. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Autumn Farm Design:</strong> The cover is decorated with a rich olive-green diamond pattern filled with whimsical autumn illustrations, including pumpkins, falling leaves, mushrooms, and woodland geese. Inside, a picturesque 3D farm comes to life, featuring a classic red barn and a stone-based green barn nestled among a forest of vibrant orange and yellow trees. The rolling hills and grazing cows in the background create a nostalgic and peaceful atmosphere.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> “Happy Anniversary.” Set against a deep green background with coordinating autumn trees and grazing cows, the sentiment card offers a simple yet sincere message. Its rustic visual style and friendly font give it a warm, celebratory tone.</li>\n</ol><p><br></p><p>Perfect for a spouse, parents, or any couple who loves the cozy beauty of the fall season.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Fall Rustic Farm Pop-Up Card</li>\n<li>Autumn Forest Anniversary Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Anniversary Sentiment & Autumn Farm Pop-Up Card\nCelebrate a beautiful journey with a scene that captures the peaceful, rustic charm of the countryside. This card set is a heartwarming way to honor a special milestone and the life you’ve built together. Featuring:\nAutumn Farm Design: The cover is decorated with a rich olive-green diamond pattern filled with whimsical autumn illustrations, including pumpkins, falling leaves, mushrooms, and woodland geese. Inside, a picturesque 3D farm comes to life, featuring a classic red barn and a stone-based green barn nestled among a forest of vibrant orange and yellow trees. The rolling hills and grazing cows in the background create a nostalgic and peaceful atmosphere.\nSpecial Sentiment: “Happy Anniversary.” Set against a deep green background with coordinating autumn trees and grazing cows, the sentiment card offers a simple yet sincere message. Its rustic visual style and friendly font give it a warm, celebratory tone.\nPerfect for a spouse, parents, or any couple who loves the cozy beauty of the fall season.\nIncluded in this bundle:\nFall Rustic Farm Pop-Up Card\nAutumn Forest Anniversary Sentiment Card\nPremium embossed envelope",
+      "handle": "fall-rustic-farm-anniversary-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17143_01_Cover_Overview_with_Folded_SAS.jpg?v=1789444952",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17143_02_What_s_Included.jpg?v=1789444954",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17143_03_Detail.jpg?v=1789444956",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17143_04_Folded_SAS.jpg?v=1789444958"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15790407319625,
+      "shopify_updated_at": null,
+      "sku": "VB17143",
+      "tags": [
+        "Group-LP13679",
+        "In stock only",
+        "low-inventory"
+      ],
+      "title": "Fall Rustic Farm Anniversary Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "js/fall-rustic-farm-birthday-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Birthday Sentiment &amp; Harvest Farm Pop-Up Card</strong></p><p><br></p><p>Celebrate their special day with a rustic, scenic escape to the countryside. This charming set captures the beauty of a crisp autumn afternoon on the farm, making it a wonderful way to send heartfelt birthday cheer. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Harvest Farm Design:</strong> The cover features a delightful harvest pattern of pumpkins, sunflowers, apples, and woodland mushrooms set against a deep moss-green background. Inside, a vibrant 3D farm scene comes to life, showcasing classic red and green barns nestled among a lush grove of trees in brilliant shades of gold, amber, and orange. With peaceful cows grazing in the fields, the detailed landscape creates a feeling that is cozy, nostalgic, and full of life.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> “Happy Birthday.” The included sentiment card features this classic greeting in a friendly white font against a rich green backdrop. Illustrated with colorful fall foliage and grazing cows, the card’s tone is cheerful and warm, perfectly complementing the rustic theme of the pop-up display.</li>\n</ol><p><br></p><p>Perfect for nature lovers, hobby farmers, or anyone who appreciates the beauty of the harvest season.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Fall Rustic Farm Pop-Up Card</li>\n<li>Autumn Forest Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Birthday Sentiment & Harvest Farm Pop-Up Card\nCelebrate their special day with a rustic, scenic escape to the countryside. This charming set captures the beauty of a crisp autumn afternoon on the farm, making it a wonderful way to send heartfelt birthday cheer. Featuring:\nHarvest Farm Design: The cover features a delightful harvest pattern of pumpkins, sunflowers, apples, and woodland mushrooms set against a deep moss-green background. Inside, a vibrant 3D farm scene comes to life, showcasing classic red and green barns nestled among a lush grove of trees in brilliant shades of gold, amber, and orange. With peaceful cows grazing in the fields, the detailed landscape creates a feeling that is cozy, nostalgic, and full of life.\nSpecial Sentiment: “Happy Birthday.” The included sentiment card features this classic greeting in a friendly white font against a rich green backdrop. Illustrated with colorful fall foliage and grazing cows, the card’s tone is cheerful and warm, perfectly complementing the rustic theme of the pop-up display.\nPerfect for nature lovers, hobby farmers, or anyone who appreciates the beauty of the harvest season.\nIncluded in this bundle:\nFall Rustic Farm Pop-Up Card\nAutumn Forest Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "fall-rustic-farm-birthday-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17134_01_Cover_Overview_with_Folded_SAS.jpg?v=1789444943",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17134_02_What_s_Included.jpg?v=1789444945",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17134_03_Detail.jpg?v=1789444947",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB17134_04_Folded_SAS.jpg?v=1789444949"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15790407417929,
+      "shopify_updated_at": null,
+      "sku": "VB17134",
+      "tags": [
+        "Group-LP13679",
+        "In stock only",
+        "low-inventory"
+      ],
+      "title": "Fall Rustic Farm Birthday Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "pdp/minions-too-despicable-not-to-adore-plushpop-card": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "metafields": {
+      "ai_keyword": "Plush pop up card, minions, teddy bear, blue background, yellow character, playful design, animated theme, cute plush, fun tone, birthday, love, friendship, kids, teens, illumination, movie fan",
+      "cover": "-",
+      "default_page_template": "Default",
+      "everyday_badge": "-",
+      "format": "Plushpop Card",
+      "inside": "-",
+      "is_sas": true,
+      "launch_date": "2025-11-19",
+      "license_group": "NBCU Film",
+      "license_property": "Minions",
+      "license_property_filter": "Minions",
+      "licensor": "NBC Universal",
+      "milestone": "Not Applicable",
+      "milestone_filter": "Not Applicable",
+      "milestone_short_name": "Not Applicable",
+      "occasion": "Any time",
+      "occasion_filter": "Any time",
+      "occasion_group": "Everyday",
+      "occasion_level0": "Miscellaneous",
+      "occasion_level1": "Occasion",
+      "occasion_synonyms": "-",
+      "order_selection": "-",
+      "product_category": "Cards",
+      "product_category_filter": "Cards",
+      "product_line": "Plushpop Card",
+      "product_line_filter": "Plushpop Card",
+      "product_sub_brand": "Lovepop Plushpop",
+      "product_type": "Wildly Original Cards",
+      "promotional_badge": "-",
+      "recipient": "Anyone",
+      "recipient_circle": "General",
+      "recipient_filter": "Anyone",
+      "recipient_simple": "-",
+      "recipient_synonyms": "-",
+      "royalty_partnership": "Plushpop",
+      "sculpture_text": "-",
+      "sub_theme": "Licensed",
+      "sub_theme_filter": "Licensed",
+      "theme": "Pop culture"
+    },
+    "metafields_found": true,
+    "personalize": true
+  },
+  "pdp/petal-pressed-blank-notecards-autumn-leaves-assorted-12-pack": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "metafields": {
+      "ai_keyword": "pressed leaves, maple leaf, gold foil border, kraft box, notecard set, natural tone, rustic style, botanical-inspired, blank sentiment, thank you, thinking of you, friend, family, coworker",
+      "cover": "Blank",
+      "default_page_template": "Default",
+      "everyday_badge": "-",
+      "format": "Petal Pressed Notecards",
+      "inside": "Blank",
+      "launch_date": "2026-08-21",
+      "license_group": "-",
+      "license_property": "Not Applicable",
+      "license_property_filter": "-",
+      "licensor": "None",
+      "milestone": "Not Applicable",
+      "milestone_filter": "Not Applicable",
+      "milestone_short_name": "Not Applicable",
+      "occasion": "Fall",
+      "occasion_filter": "Fall",
+      "occasion_group": "Season",
+      "occasion_level0": "Seasonal Greetings",
+      "occasion_level1": "Occasion",
+      "occasion_synonyms": "-",
+      "order_selection": "-",
+      "product_category": "Box Sets & Packs",
+      "product_category_filter": "Box Sets & Packs",
+      "product_line": "Petal Pressed Notecards",
+      "product_line_filter": "Petal Pressed Notecards",
+      "product_sub_brand": "Lovepop",
+      "product_type": "Box Sets & Packs",
+      "promotional_badge": "-",
+      "recipient": "Anyone",
+      "recipient_circle": "General",
+      "recipient_filter": "Anyone",
+      "recipient_simple": "-",
+      "recipient_synonyms": "-",
+      "royalty_partnership": "None",
+      "sculpture_text": "-",
+      "sub_theme": "Trees",
+      "sub_theme_filter": "Trees",
+      "theme": "Garden"
+    },
+    "metafields_found": true,
+    "personalize": false
+  },
+  "products-json/a-child-is-born-nativity-christmas-light-up-pop-up-card-and-celebrating-christs-love-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Christmas Sentiment &amp; Nativity Pop-Up Card</strong></p><p><br></p><p>A reverent, heartwarming way to share the true meaning of the season. This elegant set brings a sense of peace and wonder to holiday greetings. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Nativity Design:</strong> The cover is soft cream with a delicate watercolor illustration of an angel watching over a swaddled baby above the gold-lettered phrase “A CHILD IS BORN” giving the outside a gentle, devotional look. Inside, a three-dimensional nativity stable pops up — a handcrafted manger with the baby in the center, flanked by Mary and Joseph, a shepherd and sheep, and a guiding star perched on the roof; the scene sits on a deep blue, starlit base with subtle golden accents that suggest a warm, glowing light. The layered paper construction and tender illustrations create a peaceful, intimate, and joyful atmosphere.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> “Celebrating Christ’s Love AND OUR LOVE THIS HOLIDAY SEASON.” The coordinating card features elegant white script and small-caps text on a rich dark background with complementary nativity illustrations along the edge, giving the message a graceful, reflective tone that matches the pop-up’s reverent design.</li>\n</ol><p><br></p><p>Perfect for family, church communities, or anyone who celebrates the true meaning of Christmas.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>A Child is Born Nativity Light-Up Pop-Up Card</li>\n<li>Nativity Love Christmas Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Christmas Sentiment & Nativity Pop-Up Card\nA reverent, heartwarming way to share the true meaning of the season. This elegant set brings a sense of peace and wonder to holiday greetings. Featuring:\nNativity Design: The cover is soft cream with a delicate watercolor illustration of an angel watching over a swaddled baby above the gold-lettered phrase “A CHILD IS BORN” giving the outside a gentle, devotional look. Inside, a three-dimensional nativity stable pops up — a handcrafted manger with the baby in the center, flanked by Mary and Joseph, a shepherd and sheep, and a guiding star perched on the roof; the scene sits on a deep blue, starlit base with subtle golden accents that suggest a warm, glowing light. The layered paper construction and tender illustrations create a peaceful, intimate, and joyful atmosphere.\nSpecial Sentiment: “Celebrating Christ’s Love AND OUR LOVE THIS HOLIDAY SEASON.” The coordinating card features elegant white script and small-caps text on a rich dark background with complementary nativity illustrations along the edge, giving the message a graceful, reflective tone that matches the pop-up’s reverent design.\nPerfect for family, church communities, or anyone who celebrates the true meaning of Christmas.\nIncluded in this bundle:\nA Child is Born Nativity Light-Up Pop-Up Card\nNativity Love Christmas Sentiment Card\nPremium embossed envelope",
+      "handle": "a-child-is-born-nativity-christmas-light-up-pop-up-card-and-celebrating-christs-love-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB12307_Cover-Overview-with-Folded-SAS.jpg?v=1763024053",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB12307_What_s-Included.jpg?v=1763024060",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB12307_Opened-Card-View.jpg?v=1763024060",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB12307_Folded-SAS.jpg?v=1763024060"
+      ],
+      "inside_text": null,
+      "price": 19.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15413298298953,
+      "shopify_updated_at": "2026-11-17T02:21:09-05:00",
+      "sku": "VB12307",
+      "tags": [
+        "card",
+        "Cards",
+        "category: new releases",
+        "Category:Cards",
+        "Christian",
+        "Christianity",
+        "Christmas",
+        "design sentiment",
+        "Group-LP5794",
+        "In stock only",
+        "Light-Up Pop-Up Card",
+        "New Release",
+        "New Releases",
+        "Occasion:Christmas",
+        "PT:Greeting_Cards",
+        "Religious",
+        "Theme:New Releases",
+        "virtual bundle"
+      ],
+      "title": "A Child is Born Nativity Christmas Light-Up Pop-Up Card and Nativity Love Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/art-deco-peacock-fathers-day-pop-up-card-and-sentiment-set-for-dad": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Father's Day Sentiment &amp; Peacock Pop-Up Card</strong></p><p><br></p><p>A stunning and heartfelt way to celebrate the dad who has always stood tall and proud in your life. This card combines elegance with a touch of humor, making it a truly memorable gift for Father's Day. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Peacock Design:</strong> The cover features a beautifully detailed golden peacock feather set against a rich teal background, framed by an ornate Art Nouveau-inspired gold border that gives the card a regal and sophisticated feel. Inside, a breathtaking 3D peacock fans out its full tail display, with intricate layers of teal and blue feathers adorned with golden eye details, rising from an elegantly decorated base. The stunning craftsmanship and vibrant colors make the card feel both majestic and joyful.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> \"Dad, what happened to this version of you?\" Decorated with graceful peacock feathers in each corner against a warm cream background, this sentiment card delivers a playful and lighthearted message with a wink of nostalgia, celebrating the fun and spirited side of fatherhood.</li>\n</ol><p><br></p><p>Perfect for dads, father figures, or any man in your life who deserves to be celebrated in grand and unforgettable style.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Art Deco Peacock Pop-Up Card</li>\n<li>Version of You Father's Day Sentiment Card for Dad</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Father's Day Sentiment & Peacock Pop-Up Card\nA stunning and heartfelt way to celebrate the dad who has always stood tall and proud in your life. This card combines elegance with a touch of humor, making it a truly memorable gift for Father's Day. Featuring:\nPeacock Design: The cover features a beautifully detailed golden peacock feather set against a rich teal background, framed by an ornate Art Nouveau-inspired gold border that gives the card a regal and sophisticated feel. Inside, a breathtaking 3D peacock fans out its full tail display, with intricate layers of teal and blue feathers adorned with golden eye details, rising from an elegantly decorated base. The stunning craftsmanship and vibrant colors make the card feel both majestic and joyful.\nSpecial Sentiment: \"Dad, what happened to this version of you?\" Decorated with graceful peacock feathers in each corner against a warm cream background, this sentiment card delivers a playful and lighthearted message with a wink of nostalgia, celebrating the fun and spirited side of fatherhood.\nPerfect for dads, father figures, or any man in your life who deserves to be celebrated in grand and unforgettable style.\nIncluded in this bundle:\nArt Deco Peacock Pop-Up Card\nVersion of You Father's Day Sentiment Card for Dad\nPremium embossed envelope",
+      "handle": "art-deco-peacock-fathers-day-pop-up-card-and-sentiment-set-for-dad",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9349_cover_overview_1.jpg?v=1778741475",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/whats_included.jpg?v=1778741570",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB15779_03_Detail.jpg?v=1778732368",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/folded_sas.jpg?v=1778741514"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15538758221897,
+      "shopify_updated_at": "2026-11-20T01:58:37-05:00",
+      "sku": "VB15779",
+      "tags": [
+        "card",
+        "Cards",
+        "Category:Cards",
+        "dad",
+        "design sentiment",
+        "Father's Day",
+        "Group-LP9349",
+        "In stock only",
+        "Occasion:Father's Day",
+        "PT:Greeting_Cards",
+        "R:Dad",
+        "virtual bundle"
+      ],
+      "title": "Art Deco Peacock Father's Day Pop-Up Card and Sentiment Set for Dad",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/art-deco-peacock-graduations-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Graduation Wishes Sentiment &amp; Peacock Pop-Up Card</strong></p><p><br></p><p>A stunning and elegant way to celebrate a graduate's incredible achievement. This card captures the spirit of pride, beauty, and new beginnings with a design as bold and brilliant as the grad themselves. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Peacock Design:</strong> The cover showcases a beautifully detailed golden peacock feather set against a rich teal background, framed by intricate Art Deco-inspired gold borders. Inside, a breathtaking 3D peacock with a full fan of layered tail feathers pops up in vibrant shades of teal, blue, and gold, complete with ornate eye details across each feather. The overall effect is luxurious, celebratory, and truly show-stopping.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> \"Shine Bright In Your Next Chapter. Happy Grad!\" The coordinating sentiment card features the same elegant teal and gold palette with Art Nouveau-style borders, giving it a refined and sophisticated look. The message is uplifting and forward-looking, perfectly honoring the graduate's next exciting journey.</li>\n</ol><p><br></p><p>Perfect for high school or college graduates, honor students, or anyone stepping boldly into their next chapter.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Art Deco Peacock Pop-Up Card</li>\n<li>Peacock Feather Graduations Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Graduation Wishes Sentiment & Peacock Pop-Up Card\nA stunning and elegant way to celebrate a graduate's incredible achievement. This card captures the spirit of pride, beauty, and new beginnings with a design as bold and brilliant as the grad themselves. Featuring:\nPeacock Design: The cover showcases a beautifully detailed golden peacock feather set against a rich teal background, framed by intricate Art Deco-inspired gold borders. Inside, a breathtaking 3D peacock with a full fan of layered tail feathers pops up in vibrant shades of teal, blue, and gold, complete with ornate eye details across each feather. The overall effect is luxurious, celebratory, and truly show-stopping.\nSpecial Sentiment: \"Shine Bright In Your Next Chapter. Happy Grad!\" The coordinating sentiment card features the same elegant teal and gold palette with Art Nouveau-style borders, giving it a refined and sophisticated look. The message is uplifting and forward-looking, perfectly honoring the graduate's next exciting journey.\nPerfect for high school or college graduates, honor students, or anyone stepping boldly into their next chapter.\nIncluded in this bundle:\nArt Deco Peacock Pop-Up Card\nPeacock Feather Graduations Sentiment Card\nPremium embossed envelope",
+      "handle": "art-deco-peacock-graduations-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16743_01_Cover_Overview_with_Folded_SAS.jpg?v=1787193318",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16743_02_What_s_Included.jpg?v=1787193319",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16743_03_Detail.jpg?v=1787193321",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16743_04_Folded_SAS.jpg?v=1787193323"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15643888746569,
+      "shopify_updated_at": "2026-11-20T01:58:33-05:00",
+      "sku": "VB16743",
+      "tags": [
+        "design sentiment",
+        "Group-LP9349",
+        "In stock only",
+        "virtual bundle"
+      ],
+      "title": "Art Deco Peacock Graduations Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/baby-pygmy-birthday-with-magic-hippo-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Hip Hip Hooray Birthday Card </strong></p><p><br></p><p>Celebrate in style with a hippo-themed birthday card that’s bursting with joy and whimsy! Perfect for anyone who loves a fun and playful touch on their special day. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Hippo Celebration Design:</strong> The main card showcases a delightful scene with a cheerful hippo shouting “Hip-Hip Hooray!” against a festive purple background filled with balloons and party accents. Inside, a charming 3D hippo pops up, holding colorful balloons and ready to bring smiles and cheer to the celebration.</li>\n<li>\n<strong>Special Sentiment:</strong> The companion sentiment card adds a dash of humor and fun with a “Magic Hippo” wearing a wizard hat and surrounded by balloons and chili peppers. It offers a playful message: “Magic Hippo Says You’re Older and Spicier!” – ideal for adding lighthearted laughter to the birthday festivities.</li>\n</ol><p><br></p><p>This card set is perfect for bringing joy, laughter, and a whimsical touch to any birthday celebration. Great for anyone who appreciates a cute, lively celebration filled with balloon-fueled cheer!</p><p><br></p><p><strong>Included in this bundle:</strong> </p><ul>\n<li>\nMagic Hippo Birthday Sentiment Card\n\n<br>\n</li>\n<li>Baby Pygmy Hippo Birthday Pop-Up Card</li>\n<li>Premium embossed envelope</li>\n</ul>\n\n<br>",
+      "description_text": "Hip Hip Hooray Birthday Card\nCelebrate in style with a hippo-themed birthday card that’s bursting with joy and whimsy! Perfect for anyone who loves a fun and playful touch on their special day. Featuring:\nHippo Celebration Design: The main card showcases a delightful scene with a cheerful hippo shouting “Hip-Hip Hooray!” against a festive purple background filled with balloons and party accents. Inside, a charming 3D hippo pops up, holding colorful balloons and ready to bring smiles and cheer to the celebration.\nSpecial Sentiment: The companion sentiment card adds a dash of humor and fun with a “Magic Hippo” wearing a wizard hat and surrounded by balloons and chili peppers. It offers a playful message: “Magic Hippo Says You’re Older and Spicier!” – ideal for adding lighthearted laughter to the birthday festivities.\nThis card set is perfect for bringing joy, laughter, and a whimsical touch to any birthday celebration. Great for anyone who appreciates a cute, lively celebration filled with balloon-fueled cheer!\nIncluded in this bundle:\nMagic Hippo Birthday Sentiment Card\nBaby Pygmy Hippo Birthday Pop-Up Card\nPremium embossed envelope",
+      "handle": "baby-pygmy-birthday-with-magic-hippo-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6449_CoverOverviewwithFoldedSAS.jpg?v=1731488163",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6449_WHAT_SINCLUDED-SASSentiental.jpg?v=1731488162",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP6180_BabyPygmyHippoBirthdayPop-UpCard_Detail.jpg?v=1727423383",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6449_FoldedSAS.jpg?v=1731488162"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 7356813836361,
+      "shopify_updated_at": "2026-11-17T02:21:13-05:00",
+      "sku": "VB6449",
+      "tags": [
+        "animals",
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "funny",
+        "Group-LP6180",
+        "hippo",
+        "In stock only",
+        "low-inventory",
+        "magic",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "Theme:Animals",
+        "virtual bundle"
+      ],
+      "title": "Baby Pygmy Birthday with Magic Hippo Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/ballet-slippers-new-baby-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Welcome Baby Sentiment &amp; Ballet Slippers Pop-Up Card</strong></p><p><br></p><p>A graceful and dreamy way to celebrate the arrival of a precious new baby girl. This enchanting card captures the magic of dance and the wonder of new beginnings in one beautifully designed set. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Ballet Slippers Design:</strong> The cover is adorned with a delicate lattice pattern in soft pink, featuring silhouettes of ballerinas mid-pose, pairs of ballet shoes, and gentle rose blooms tucked throughout. Inside, a pair of 3D pink ballet slippers tied with a satin ribbon pop up elegantly, surrounded by illustrations of dancing ballerinas and scattered roses resting on a soft white base. The intricate details and rosy palette create a whimsical, fairytale-like design that feels both delicate and celebratory.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> \"Tiny Toes, Big Dreams. Welcome, Baby.\" The coordinating sentiment card features a clean white design accented with a fluffy pink tutu embellishment and a tiny dancing ballerina, giving it a playful yet tender feel. The message is sweet, hopeful, and perfectly captures the joy of welcoming a new little one into the world.</li>\n</ol><p><br></p><p>Perfect for new parents, baby shower guests, or anyone celebrating the arrival of a precious baby girl.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Ballet Slippers Pop-Up Card</li>\n<li>Ballet Dancer New Baby Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Welcome Baby Sentiment & Ballet Slippers Pop-Up Card\nA graceful and dreamy way to celebrate the arrival of a precious new baby girl. This enchanting card captures the magic of dance and the wonder of new beginnings in one beautifully designed set. Featuring:\nBallet Slippers Design: The cover is adorned with a delicate lattice pattern in soft pink, featuring silhouettes of ballerinas mid-pose, pairs of ballet shoes, and gentle rose blooms tucked throughout. Inside, a pair of 3D pink ballet slippers tied with a satin ribbon pop up elegantly, surrounded by illustrations of dancing ballerinas and scattered roses resting on a soft white base. The intricate details and rosy palette create a whimsical, fairytale-like design that feels both delicate and celebratory.\nSpecial Sentiment: \"Tiny Toes, Big Dreams. Welcome, Baby.\" The coordinating sentiment card features a clean white design accented with a fluffy pink tutu embellishment and a tiny dancing ballerina, giving it a playful yet tender feel. The message is sweet, hopeful, and perfectly captures the joy of welcoming a new little one into the world.\nPerfect for new parents, baby shower guests, or anyone celebrating the arrival of a precious baby girl.\nIncluded in this bundle:\nBallet Slippers Pop-Up Card\nBallet Dancer New Baby Sentiment Card\nPremium embossed envelope",
+      "handle": "ballet-slippers-new-baby-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16620_01_Cover_Overview_with_Folded_SAS.jpg?v=1786947633",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16620_02_What_s_Included.jpg?v=1786947634",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16620_03_Detail.jpg?v=1786947636",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB16620_04_Folded_SAS.jpg?v=1786947638"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15643601240137,
+      "shopify_updated_at": "2026-11-20T01:58:33-05:00",
+      "sku": "VB16620",
+      "tags": [
+        "design sentiment",
+        "Group-LP8480",
+        "In stock only",
+        "low-inventory",
+        "virtual bundle"
+      ],
+      "title": "Ballet Slippers New Baby Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/best-dad-by-par-fathers-day-pop-up-card-bouquet-bundle": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": 34.0,
+      "cover_text": null,
+      "description_html": "<p><strong>Included in the </strong>\n<strong>Best Dad by Par Father's Day Pop-Up Card &amp; Bouquet Bundle</strong>:</p><ul>\n<li>\n\n\n\n<a href=\"https://www.lovepop.com/products/tee-rific-golf-bouquet?variant=41360707453001\" target=\"_blank\">Tee-rific Golf Bouquet</a>\n\n\n\n<strong></strong><br>\n</li>\n<li><a href=\"https://www.lovepop.com/products/best-dad-by-par-pop-up-card?variant=40499066798153\" target=\"_blank\">Best Dad By Par Pop-Up Card</a></li>\n</ul><p><strong style=\"font-weight: bolder\">Size: </strong></p><p>Each Lovepop card is 5 inches wide by 7 inches tall and each pop-up bouquet is 12 inches tall by 8.5 inches wide when fully unfolded.</p><p><strong style=\"font-weight: bolder\">Quantity:</strong> One pop-up bouquet and one pop-up card. The card includes a Lovepop Note, a blank note card that slides away with your own personal message, and one white envelope.</p><p><strong style=\"font-weight: bolder\">Shipping</strong>: If you select the option to \"Add Personalization\" your card, your custom message will be printed on the Lovepop Note and tucked inside. Your Lovepop card will then be placed inside of an envelope and included within the bouquet's larger protective brown kraft paper when shipping directly to your recipient.<br><br>If you select the included \"blank note\", your card and flower bouquet bundle will arrive as separate products, packaged together. For shipping, we recommend placing both items inside of a 12x15 inch mailer to ensure they arrive safely to your recipient. Please visit your local post office or shipping store.</p>",
+      "description_text": "Included in the\nBest Dad by Par Father's Day Pop-Up Card & Bouquet Bundle:\nTee-rific Golf Bouquet\nBest Dad By Par Pop-Up Card\nSize:\nEach Lovepop card is 5 inches wide by 7 inches tall and each pop-up bouquet is 12 inches tall by 8.5 inches wide when fully unfolded.\nQuantity: One pop-up bouquet and one pop-up card. The card includes a Lovepop Note, a blank note card that slides away with your own personal message, and one white envelope.\nShipping: If you select the option to \"Add Personalization\" your card, your custom message will be printed on the Lovepop Note and tucked inside. Your Lovepop card will then be placed inside of an envelope and included within the bouquet's larger protective brown kraft paper when shipping directly to your recipient.\nIf you select the included \"blank note\", your card and flower bouquet bundle will arrive as separate products, packaged together. For shipping, we recommend placing both items inside of a 12x15 inch mailer to ensure they arrive safely to your recipient. Please visit your local post office or shipping store.",
+      "handle": "best-dad-by-par-fathers-day-pop-up-card-bouquet-bundle",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB5666_9f111722-b56c-421e-8a4c-fb736bead47f.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP4920_BestDadByPar_Main.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP4920_BestDadByPar_Sentimentalview.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP4920_BestDadByPar_Detail.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/CP5637_Tee-rificGolfBouquet_Overview_9f553661-e4d2-4579-9979-4b2af74a3c1a.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/CP5637_Tee-rificGolfBouquet_Detail_72225d20-a095-436d-bb8d-295b6898493a.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/CP5637_Tee-rificGolfBouquet_Top-Overview_e255dc45-3ab3-4a4a-b74c-c8c13dcb96bd.jpg?v=1717120139",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/Mailable_envelope_includeda_91e0328d-7062-43ea-bda2-4617bc944282.jpg?v=1757404150"
+      ],
+      "inside_text": null,
+      "price": 29.0,
+      "product_type": "Pop up bundle",
+      "shopify_id": 7075450355785,
+      "shopify_updated_at": "2026-11-17T02:21:15-05:00",
+      "sku": "VB5666",
+      "tags": [
+        "bouquet",
+        "card",
+        "Cards",
+        "dad",
+        "Father's Day",
+        "goft",
+        "Happy Father's Day",
+        "Occasion:Father's Day",
+        "priority_oos",
+        "PT:Card_&_Gift_Bundles",
+        "PT:Card__Gift_Bundles",
+        "PT:Pop-Up_Bouquets",
+        "R:Dad",
+        "R:Grandpa",
+        "shipping rate standard",
+        "sports",
+        "virtual bundle"
+      ],
+      "title": "Best Dad by Par Father's Day Pop-Up Card & Bouquet Bundle",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "compare_at_price": "float",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/black-eyed-susan-thank-you-bouquet-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Thank You Sentiment &amp; Wildflower Pop-Up Bouquet</strong></p><p><br></p><p>Say thanks with a bouquet that pops to life, a sunny, three-dimensional arrangement that feels like a warm hug in bloom. Perfect for brightening someone’s day after a favor or celebration, this keepsake bouquet mixes cheerful florals with thoughtful details. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Wildflower Pop-Up Bouquet Design:</strong> Nestled in a soft watercolor blue faceted paper vase, this 3D bouquet blooms with cheerful daisies, sunny yellow blossoms, bright pink dahlia, and lush green foliage, topped with a little bluebird accent. Layered petals and delicate cut details create a joyful, hand-crafted feel that pops to life when opened, showing an uplifting keepsake that won’t fade.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> The accompanying card reads \"Thank you.\" Set against a pale blue background with bright sunflower illustrations and a tiny ladybug accent, the message is presented in elegant script, warm, sincere, and perfectly suited to express genuine gratitude.</li>\n</ol><p><br></p><p>Perfect for teachers, hosts, coworkers, friends, or anyone who brings a little sunshine to your life.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Black-Eyed Susan Bouquet</li>\n<li>Sunflowers Thank You Sentiment Card</li>\n<li>Kraft wrap paper</li>\n<li>White mailable envelope</li>\n</ul>",
+      "description_text": "Thank You Sentiment & Wildflower Pop-Up Bouquet\nSay thanks with a bouquet that pops to life, a sunny, three-dimensional arrangement that feels like a warm hug in bloom. Perfect for brightening someone’s day after a favor or celebration, this keepsake bouquet mixes cheerful florals with thoughtful details. Featuring:\nWildflower Pop-Up Bouquet Design: Nestled in a soft watercolor blue faceted paper vase, this 3D bouquet blooms with cheerful daisies, sunny yellow blossoms, bright pink dahlia, and lush green foliage, topped with a little bluebird accent. Layered petals and delicate cut details create a joyful, hand-crafted feel that pops to life when opened, showing an uplifting keepsake that won’t fade.\nSpecial Sentiment: The accompanying card reads \"Thank you.\" Set against a pale blue background with bright sunflower illustrations and a tiny ladybug accent, the message is presented in elegant script, warm, sincere, and perfectly suited to express genuine gratitude.\nPerfect for teachers, hosts, coworkers, friends, or anyone who brings a little sunshine to your life.\nIncluded in this bundle:\nBlack-Eyed Susan Bouquet\nSunflowers Thank You Sentiment Card\nKraft wrap paper\nWhite mailable envelope",
+      "handle": "black-eyed-susan-thank-you-bouquet-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14601_Overview-with-Folded-SAS_b429e2db-505a-4952-bc50-9e5a4144c518.jpg?v=1773134437",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14601_What_s-Included_9b3e0941-fe75-4f5c-b3f0-def3b3695c65.jpg?v=1773134439",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14601_Detail.jpg?v=1773134441",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14601_Folded-SAS_4a13abcd-971d-4b88-9cfe-4ae82739a6d8.jpg?v=1773134442",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/Mailable_envelope_includeda_297bd735-f638-4942-97a2-19ff341aee6c.jpg?v=1794557301"
+      ],
+      "inside_text": null,
+      "price": 23.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15496531968073,
+      "shopify_updated_at": "2026-11-20T01:58:42-05:00",
+      "sku": "VB14601",
+      "tags": [
+        "bouquet",
+        "Category:Flower bouquets",
+        "decor",
+        "design sentiment",
+        "floral",
+        "Flower bouquets",
+        "Flowers",
+        "Group-CP5574",
+        "In stock only",
+        "low-inventory",
+        "Occasion:Thank You",
+        "PT:Decorations",
+        "PT:Pop-Up_Bouquets",
+        "Thank You",
+        "Theme:Flowers",
+        "virtual bundle"
+      ],
+      "title": "Black-Eyed Susan Thank You Bouquet and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/bucking-awesome-day-birthday-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Birthday Bucking Bronco Sentiment &amp; Running Horse Pop-Up Card</strong></p><p><br></p><p>Saddle up for a lively birthday greeting with playful western charm. This set pairs a dramatic 3D horse pop-up with a bright coordinating sentiment card for a fun, memorable celebration. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Running Horse Design:</strong> The cover greets the recipient with a vintage-style desert scene and a hand-lettered headline that reads “Wishing You a Bucking Awesome Day” complete with a cowboy, cacti, and a warm sunset that sets a spirited tone. Inside, a layered 3D bucking horse springs to life across a panoramic desert backdrop, sun, mesa silhouettes, tumbleweed and scattered succulents frame the dynamic horse in mid-leap. The layered paper construction and warm sunset palette make the card feel energetic, whimsical, and full of motion.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> “HAPPY BIRTHDAY” The coordinating sentiment card is crisp and cheerful, with a clean white background, watercolor-style green clovers along the edges, and a simple, hand-lettered uppercase greeting. Its fresh, upbeat visual style and straightforward tone balance the rustic pop-up for a warm, celebratory message.</li>\n</ol><p><br></p><p>Perfect for cowboys, riders, horse lovers, or anyone who appreciates a bold, fun birthday surprise.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Bucking Awesome Day Pop-Up Card</li>\n<li>Shamrock Sprigs Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Birthday Bucking Bronco Sentiment & Running Horse Pop-Up Card\nSaddle up for a lively birthday greeting with playful western charm. This set pairs a dramatic 3D horse pop-up with a bright coordinating sentiment card for a fun, memorable celebration. Featuring:\nRunning Horse Design: The cover greets the recipient with a vintage-style desert scene and a hand-lettered headline that reads “Wishing You a Bucking Awesome Day” complete with a cowboy, cacti, and a warm sunset that sets a spirited tone. Inside, a layered 3D bucking horse springs to life across a panoramic desert backdrop, sun, mesa silhouettes, tumbleweed and scattered succulents frame the dynamic horse in mid-leap. The layered paper construction and warm sunset palette make the card feel energetic, whimsical, and full of motion.\nSpecial Sentiment: “HAPPY BIRTHDAY” The coordinating sentiment card is crisp and cheerful, with a clean white background, watercolor-style green clovers along the edges, and a simple, hand-lettered uppercase greeting. Its fresh, upbeat visual style and straightforward tone balance the rustic pop-up for a warm, celebratory message.\nPerfect for cowboys, riders, horse lovers, or anyone who appreciates a bold, fun birthday surprise.\nIncluded in this bundle:\nBucking Awesome Day Pop-Up Card\nShamrock Sprigs Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "bucking-awesome-day-birthday-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13799_Cover-Overview-with-Folded-SAS.jpg?v=1770972627",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13799_What_s-Included.jpg?v=1770972629",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13799_Detail.jpg?v=1770972631",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13799_Folded-SAS.jpg?v=1770972632"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15473799037001,
+      "shopify_updated_at": "2026-11-20T01:53:16-05:00",
+      "sku": "VB13799",
+      "tags": [
+        "animal",
+        "animals",
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP9625",
+        "In stock only",
+        "low-inventory",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "Theme:Animals",
+        "virtual bundle"
+      ],
+      "title": "Bucking Awesome Day Birthday Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/champagne-celebration-birthday-pop-up-card-and-surprise-skeleton-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p>\n</p><p><strong>Champagne Celebration Birthday Pop-Up Card and Surprise Skeleton Sentiment Set</strong><b></b></p><p><br></p><p>Bring on the laughs and pop the bubbly! This birthday card combo is all about celebrating with flair, fun, and a cheeky twist. Perfect for someone who loves a party and doesn’t mind a little surprise with their sparkle. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Champagne Celebration Design:</strong> The cover features a gold background with a champagne bottle mid-pop, setting the tone for a dazzling celebration. Inside, a 3D bottle bursts from the center of many gifts, surrounded by sparkling accents and the spirit of a night out — it’s a toast-worthy surprise that screams “let’s party!”<b></b>\n</li>\n<li>\n<strong>Special Sentiment: </strong>The companion sentiment card turns up the humor. A dancing skeleton in a party hat gets the fun started beside a flaming birthday cake, paired with the message “Thought it’d be scary, but SURPRISE! It’s all gonna be okay — HAPPY BIRTHDAY!” — because growing older deserves a laugh (and a drink).<b></b>\n</li>\n</ol><p><br></p><p>Whether they’re the life of the party or just need a little birthday boost, this duo is the perfect way to raise a glass and celebrate another trip around the sun — with style and silliness.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Champagne Celebration Pop-Up Card</li>\n<li>Surprise Skeleton Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Champagne Celebration Birthday Pop-Up Card and Surprise Skeleton Sentiment Set\nBring on the laughs and pop the bubbly! This birthday card combo is all about celebrating with flair, fun, and a cheeky twist. Perfect for someone who loves a party and doesn’t mind a little surprise with their sparkle. Featuring:\nChampagne Celebration Design: The cover features a gold background with a champagne bottle mid-pop, setting the tone for a dazzling celebration. Inside, a 3D bottle bursts from the center of many gifts, surrounded by sparkling accents and the spirit of a night out — it’s a toast-worthy surprise that screams “let’s party!”\nSpecial Sentiment: The companion sentiment card turns up the humor. A dancing skeleton in a party hat gets the fun started beside a flaming birthday cake, paired with the message “Thought it’d be scary, but SURPRISE! It’s all gonna be okay — HAPPY BIRTHDAY!” — because growing older deserves a laugh (and a drink).\nWhether they’re the life of the party or just need a little birthday boost, this duo is the perfect way to raise a glass and celebrate another trip around the sun — with style and silliness.\nIncluded in this bundle:\nChampagne Celebration Pop-Up Card\nSurprise Skeleton Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "champagne-celebration-birthday-pop-up-card-and-surprise-skeleton-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7916_Cover-Overview-with-Folded-SAS.jpg?v=1745547403",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7916_What_s-Included.jpg?v=1745547403",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/ChampagneCelebration_Detail_39ba9367-d628-4c92-b3ae-ece9d428f23a.jpg?v=1745547403",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7916_Folded-SAS.jpg?v=1745547403"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15314089377865,
+      "shopify_updated_at": "2026-11-17T02:21:14-05:00",
+      "sku": "VB7916",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP1737",
+        "In stock only",
+        "low-inventory",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "virtual bundle"
+      ],
+      "title": "Champagne Celebration Birthday Pop-Up Card and Surprise Skeleton Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/champagne-toast-birthday-pop-up-card-and-sentiment-set-for-any-man": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Cheers to You Birthday Card</strong></p><p><br></p><p>Celebrate in style with this elegant and humorous card set, perfect for someone who knows how to toast to life’s special moments! Featuring:</p><p><br></p><ol>\n<li>\n<strong>Champagne Flutes Design</strong>: The main card opens to reveal a sophisticated 3D pop-up of clinking champagne flutes surrounded by sparkling confetti, paired with the simple yet celebratory message, “Cheers.” It’s a classy way to mark the occasion.</li>\n<li>\n<strong>Special Sentiment</strong>: The companion sentiment card adds a humorous twist with a vintage black-and-white photo and the cheeky caption, “Cheers to the man that still laughs at fart jokes. A true king. Happy Birthday!” – perfectly balancing elegance and humor.</li>\n</ol><p><br></p><p>This card set is ideal for someone who appreciates a touch of refinement with a side of wit, making their birthday a celebration to remember!</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Man Laughs at Fart Jokes Birthday Sentiment Card</li>\n<li>Champagne Toast Pop-Up Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Cheers to You Birthday Card\nCelebrate in style with this elegant and humorous card set, perfect for someone who knows how to toast to life’s special moments! Featuring:\nChampagne Flutes Design: The main card opens to reveal a sophisticated 3D pop-up of clinking champagne flutes surrounded by sparkling confetti, paired with the simple yet celebratory message, “Cheers.” It’s a classy way to mark the occasion.\nSpecial Sentiment: The companion sentiment card adds a humorous twist with a vintage black-and-white photo and the cheeky caption, “Cheers to the man that still laughs at fart jokes. A true king. Happy Birthday!” – perfectly balancing elegance and humor.\nThis card set is ideal for someone who appreciates a touch of refinement with a side of wit, making their birthday a celebration to remember!\nIncluded in this bundle:\nMan Laughs at Fart Jokes Birthday Sentiment Card\nChampagne Toast Pop-Up Card\nPremium embossed envelope",
+      "handle": "champagne-toast-birthday-pop-up-card-and-sentiment-set-for-any-man",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6541_Cover_Overview_with_Folded_SAS.jpg?v=1732603840",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6541_WHAT_S_INCLUDED_-SAS_Sentiental_9bff3931-131e-4584-96dd-0714202e4407.jpg?v=1732670909",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/Champagne_Toast_Detail.jpg?v=1732269078",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6541_Folded_SAS.jpg?v=1732603840"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 7360371949641,
+      "shopify_updated_at": "2026-11-17T02:21:13-05:00",
+      "sku": "VB6541",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "food&drinks",
+        "funny",
+        "Group-LP2080",
+        "Humor",
+        "In stock only",
+        "low-inventory",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "virtual bundle"
+      ],
+      "title": "Champagne Toast Birthday Pop-Up Card and Sentiment Set for Any Man",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cheerful-tulips-valentine-bouquet-and-sweet-rose-sentiment-set-for-teacher": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Valentine Sentiment &amp; Tulip Pop-Up Bouquet</strong></p><p><br></p><p>Celebrate a thoughtful Valentine’s Day with a delicate tulip bouquet that feels hand-picked and heartfelt. This keepsake 3D arrangement pairs bright blossoms with charming details to make someone feel truly appreciated. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Tulip Pop-Up Bouquet Design:</strong> Nestled in a green striped paper vase tied with a creamy satin bow, this three-dimensional bouquet unfolds with layered tulips in shades of pink, magenta, and red, accented by sunny yellow sprigs and lush green foliage. Intricate die-cut petals, dimensional stems, and delicate highlights create a whimsical, lifelike display that feels joyful and affectionate, a charming keepsake that never wilts.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> The accompanying card reads \"Happy Valentine’s Day, Teacher. Thanks for everything.\" Surrounded by delicate rose sketches, soft pastel patterns, and a friendly heart motif, the message is warm, appreciative, and perfectly suited for showing gratitude.</li>\n</ol><p><br></p><p>Perfect for teachers, mentors, or anyone who brings extra care and kindness into your life.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Cheerful Tulips Bouquet</li>\n<li>Sweet Rose Valentine Sentiment Card for Teacher</li>\n<li>Kraft paper wrap</li>\n<li>White mailable envelope</li>\n</ul>",
+      "description_text": "Valentine Sentiment & Tulip Pop-Up Bouquet\nCelebrate a thoughtful Valentine’s Day with a delicate tulip bouquet that feels hand-picked and heartfelt. This keepsake 3D arrangement pairs bright blossoms with charming details to make someone feel truly appreciated. Featuring:\nTulip Pop-Up Bouquet Design: Nestled in a green striped paper vase tied with a creamy satin bow, this three-dimensional bouquet unfolds with layered tulips in shades of pink, magenta, and red, accented by sunny yellow sprigs and lush green foliage. Intricate die-cut petals, dimensional stems, and delicate highlights create a whimsical, lifelike display that feels joyful and affectionate, a charming keepsake that never wilts.\nSpecial Sentiment: The accompanying card reads \"Happy Valentine’s Day, Teacher. Thanks for everything.\" Surrounded by delicate rose sketches, soft pastel patterns, and a friendly heart motif, the message is warm, appreciative, and perfectly suited for showing gratitude.\nPerfect for teachers, mentors, or anyone who brings extra care and kindness into your life.\nIncluded in this bundle:\nCheerful Tulips Bouquet\nSweet Rose Valentine Sentiment Card for Teacher\nKraft paper wrap\nWhite mailable envelope",
+      "handle": "cheerful-tulips-valentine-bouquet-and-sweet-rose-sentiment-set-for-teacher",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13172_Overview-with-Folded-SAS.jpg?v=1765591108",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13172_What_s-Included.jpg?v=1765591109",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13172_Detaill.jpg?v=1765591111",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB13172_Folded-SAS.jpg?v=1765591112",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/Mailable_envelope_includeda_b647b3bf-b22b-4723-886a-fa26a3df290e.jpg?v=1794557466"
+      ],
+      "inside_text": null,
+      "price": 23.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15437482164297,
+      "shopify_updated_at": "2026-11-20T01:53:18-05:00",
+      "sku": "VB13172",
+      "tags": [
+        "bouquet",
+        "Category:Flower bouquets",
+        "decor",
+        "design sentiment",
+        "floral",
+        "Flower bouquets",
+        "Flowers",
+        "Group-CP6058",
+        "In stock only",
+        "O:Valentines_Day",
+        "Occasion:Valentine",
+        "Occasion:Valentine's Day",
+        "PT:Decorations",
+        "PT:Pop-Up_Bouquets",
+        "teacher",
+        "Theme:Flowers",
+        "tulip",
+        "Valentine's Day",
+        "virtual bundle"
+      ],
+      "title": "Cheerful Tulips Valentine Bouquet and Sweet Rose Sentiment Set for Teacher",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cherry-blossom-birthday-pop-up-card-and-sagittarius-zodiac-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Sagittarius Sentiment &amp; Cherry Blossom Tree Pop-Up Card</strong></p><p><br></p><p>Celebrate the bold and adventurous spirit of a Sagittarius with this dreamy birthday card set. Designed to capture the essence of joy, energy, and growth, this duo makes a meaningful and visually stunning birthday greeting. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Cherry Blossom Tree Design:</strong> The cream-colored cover is adorned with a delicate laser-cut branch of cherry blossoms in soft pink. Open the card to reveal an enchanting 3D cherry blossom tree in full bloom, with layers of intricate pink petals that rise from the center. A blush-toned base with scattered blossoms enhances the tranquil and inspiring feel of the design.  </li>\n<li>\n<strong>Special Sentiment: </strong>The coordinating message features a deep blue starry background and golden Sagittarius constellation. It reads “SAGITTARIUS FORECAST: Your adventurous soul and wild heart are soaring today. It's your birthday — dream big, laugh loud, and let the world celebrate your endless energy. Happy Birthday!” The tone is bold and empowering, perfect for a spirited Sagittarius. Elegant fonts and celestial visuals give it a cosmic, uplifting style.</li>\n</ol><p><br></p><p>Perfect for any Sagittarius in your life who lives boldly and dreams endlessly.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Cherry Blossom Pop-Up Card</li>\n<li>Sagittarius Zodiac Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul><p>\n\n<br></p>",
+      "description_text": "Sagittarius Sentiment & Cherry Blossom Tree Pop-Up Card\nCelebrate the bold and adventurous spirit of a Sagittarius with this dreamy birthday card set. Designed to capture the essence of joy, energy, and growth, this duo makes a meaningful and visually stunning birthday greeting. Featuring:\nCherry Blossom Tree Design: The cream-colored cover is adorned with a delicate laser-cut branch of cherry blossoms in soft pink. Open the card to reveal an enchanting 3D cherry blossom tree in full bloom, with layers of intricate pink petals that rise from the center. A blush-toned base with scattered blossoms enhances the tranquil and inspiring feel of the design.\nSpecial Sentiment: The coordinating message features a deep blue starry background and golden Sagittarius constellation. It reads “SAGITTARIUS FORECAST: Your adventurous soul and wild heart are soaring today. It's your birthday — dream big, laugh loud, and let the world celebrate your endless energy. Happy Birthday!” The tone is bold and empowering, perfect for a spirited Sagittarius. Elegant fonts and celestial visuals give it a cosmic, uplifting style.\nPerfect for any Sagittarius in your life who lives boldly and dreams endlessly.\nIncluded in this bundle:\nCherry Blossom Pop-Up Card\nSagittarius Zodiac Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "cherry-blossom-birthday-pop-up-card-and-sagittarius-zodiac-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB9040_CoverOverviewwithFoldedSAS-1.jpg?v=1753756011",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB9040_What_sIncluded.jpg?v=1753756048",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP2711_Cherry_Blossom_Detail_1ee670c0-f5c7-40ff-ade6-ef6b925f591c.jpg?v=1753756048",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB9040_FoldedSAS-1.jpg?v=1753756048"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15368635023433,
+      "shopify_updated_at": "2026-11-17T02:21:11-05:00",
+      "sku": "VB9040",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "category: new releases",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP2711",
+        "In stock only",
+        "New Release",
+        "New Releases",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "Theme:New Releases",
+        "Theme:Trees",
+        "tree",
+        "virtual bundle",
+        "zodiac"
+      ],
+      "title": "Cherry Blossom Birthday Pop-Up Card and Sagittarius Zodiac Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-happy-hamster-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p>\n</p><p><strong>Cherry Blossom Branches in Bloom Birthday Pop-Up Card and Happy Hamster Sentiment Set</strong><b></b></p><p><br></p><p>This birthday card combo is equal parts adorable and elegant — a perfect blend of joyful celebration and peaceful beauty. Whether they’re here for the gifts or the blossoms (or both!), this pairing delivers charm, laughter, and a soft reminder of life’s sweet surprises. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Cherry Blossom Tree Design:</strong> The cover is delicately illustrated with blooming cherry blossom branches. Inside, a stunning 3D cherry tree unfurls in a cascade of pink petals, with sweeping limbs and gentle blossoms that create a tranquil moment of reflection and beauty — a true floral showstopper.<b></b>\n</li>\n<li>\n<strong>Special Sentiment:</strong> The companion card brings the laughs with a party-hat-wearing hamster perched atop a glorious pile of colorful gifts. The message reads “Sad hamster when the candles light... Happy hamster when the gifts open! Happy Birthday!” It’s hilarious, heartwarming, and guaranteed to get a birthday giggle.<b></b>\n</li>\n</ol><p><br></p><p>Ideal for a nature lover with a sense of humor or a birthday star who appreciates the best of both worlds, this combo is a delightful way to say: you're the perfect mix of joy and grace — and today, we celebrate it all.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Cherry Blossom Branches in Bloom Pop-Up Card</li>\n<li>Happy Hamster Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Cherry Blossom Branches in Bloom Birthday Pop-Up Card and Happy Hamster Sentiment Set\nThis birthday card combo is equal parts adorable and elegant — a perfect blend of joyful celebration and peaceful beauty. Whether they’re here for the gifts or the blossoms (or both!), this pairing delivers charm, laughter, and a soft reminder of life’s sweet surprises. Featuring:\nCherry Blossom Tree Design: The cover is delicately illustrated with blooming cherry blossom branches. Inside, a stunning 3D cherry tree unfurls in a cascade of pink petals, with sweeping limbs and gentle blossoms that create a tranquil moment of reflection and beauty — a true floral showstopper.\nSpecial Sentiment: The companion card brings the laughs with a party-hat-wearing hamster perched atop a glorious pile of colorful gifts. The message reads “Sad hamster when the candles light... Happy hamster when the gifts open! Happy Birthday!” It’s hilarious, heartwarming, and guaranteed to get a birthday giggle.\nIdeal for a nature lover with a sense of humor or a birthday star who appreciates the best of both worlds, this combo is a delightful way to say: you're the perfect mix of joy and grace — and today, we celebrate it all.\nIncluded in this bundle:\nCherry Blossom Branches in Bloom Pop-Up Card\nHappy Hamster Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-happy-hamster-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8103_Cover-Overview-with-Folded-SAS.jpg?v=1745302074",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8103_What_s-Included.jpg?v=1745302074",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP6051_Cherry_Blossom_Branches_in_Bloom_Pop-Up_Card_Detail_abda332b-7592-4356-a1f2-e3039a9f54ed.jpg?v=1745302074",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8103_Folded-SAS.jpg?v=1745302074"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15314090950729,
+      "shopify_updated_at": "2026-11-17T02:21:14-05:00",
+      "sku": "VB8103",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "floral",
+        "Flowers",
+        "Group-LP6051",
+        "In stock only",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "Theme:Flowers",
+        "virtual bundle"
+      ],
+      "title": "Cherry Blossom Branches in Bloom Birthday Pop-Up Card and Happy Hamster Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Happy Birthday Sentiment &amp; Cherry Blossom Tree Branch Pop-Up Card</strong></p><p><br></p><p>Make their birthday unforgettable with a breathtaking card that blooms with elegance. This pop-up design showcases the quiet beauty of a cherry blossom branch in full bloom — a symbol of growth, grace, and life’s fleeting yet beautiful moments.</p><p><br></p><ol>\n<li>\n<strong>Cherry Blossom Tree Branch Design: </strong>The cover features an illustrated cherry blossom branch with vivid pink blooms and green leaves. Open the card to reveal a magnificent 3D pop-up tree branch overflowing with lush cherry blossoms. The dimensional design spreads gracefully across the card’s soft pink background, creating a peaceful, immersive scene of nature’s beauty.</li>\n<li>\n<strong>Special Sentiment: </strong>The accompanying card reads “Happy Birthday” in flowing script with delicate cherry blossom accents — a sweet and thoughtful message that pairs beautifully with the serene floral display.</li>\n</ol><p><br></p><p>A perfect birthday greeting for nature lovers, moms, grandmothers, or anyone who appreciates quiet elegance and floral charm.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Cherry Blossom Branches in Bloom Pop-Up Card</li>\n<li>Cherry Blossom Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul><p>\n\n<br></p>",
+      "description_text": "Happy Birthday Sentiment & Cherry Blossom Tree Branch Pop-Up Card\nMake their birthday unforgettable with a breathtaking card that blooms with elegance. This pop-up design showcases the quiet beauty of a cherry blossom branch in full bloom — a symbol of growth, grace, and life’s fleeting yet beautiful moments.\nCherry Blossom Tree Branch Design: The cover features an illustrated cherry blossom branch with vivid pink blooms and green leaves. Open the card to reveal a magnificent 3D pop-up tree branch overflowing with lush cherry blossoms. The dimensional design spreads gracefully across the card’s soft pink background, creating a peaceful, immersive scene of nature’s beauty.\nSpecial Sentiment: The accompanying card reads “Happy Birthday” in flowing script with delicate cherry blossom accents — a sweet and thoughtful message that pairs beautifully with the serene floral display.\nA perfect birthday greeting for nature lovers, moms, grandmothers, or anyone who appreciates quiet elegance and floral charm.\nIncluded in this bundle:\nCherry Blossom Branches in Bloom Pop-Up Card\nCherry Blossom Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "cherry-blossom-branches-in-bloom-birthday-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8970_Cover-Overview-with-Folded-SAS.jpg?v=1753088995",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8970_What_s-Included.jpg?v=1753089047",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP6051_Cherry_Blossom_Branches_in_Bloom_Pop-Up_Card_Detail_f55d8664-1fab-4016-9b99-8f4e0b15db8d.jpg?v=1753089047",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB8970_Folded-SAS.jpg?v=1753089047"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15368498184265,
+      "shopify_updated_at": "2026-11-17T02:21:11-05:00",
+      "sku": "VB8970",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "category: new releases",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP6051",
+        "In stock only",
+        "New Release",
+        "New Releases",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "Theme:New Releases",
+        "Theme:Trees",
+        "tree",
+        "virtual bundle"
+      ],
+      "title": "Cherry Blossom Branches in Bloom Birthday Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-daughter": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p>\n</p><p><strong>Cherry Blossom Branches in Bloom Mother's Day Pop-Up Card and Sentiment Set for Daughter</strong></p><p><br></p><p>Celebrate your daughter with a gift as beautiful and inspiring as cherry blossoms in full bloom. This exquisitely designed pop-up card and sentiment set is a heartfelt way to express love and admiration on Mother’s Day. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Exquisite Cherry Blossom Design:</strong> The cover showcases a delicate illustration of cherry blossom branches, offering a glimpse of the breathtaking surprise inside. When opened, a magnificent 3D cherry blossom tree unfolds, its delicate pink petals cascading gracefully, symbolizing growth, love, and the inspiration she brings every day.<b></b>\n</li>\n<li>\n<strong>Special Sentiment: </strong>The companion sentiment card shares a heartfelt message \"To My Beautiful Daughter, Happy Mother’s Day. You inspire me every day.\" Framed with elegant floral accents, this card expresses gratitude and admiration in a meaningful way.<b></b>\n</li>\n</ol><p><br></p><p>A timeless keepsake, this pop-up card and sentiment set is the perfect way to remind your daughter how much she is loved and appreciated, today and always.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Cherry Blossom Branches in Bloom Pop-Up Card</li>\n<li>You Inspire Me Mother's Day Sentiment Card For Daughter</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Cherry Blossom Branches in Bloom Mother's Day Pop-Up Card and Sentiment Set for Daughter\nCelebrate your daughter with a gift as beautiful and inspiring as cherry blossoms in full bloom. This exquisitely designed pop-up card and sentiment set is a heartfelt way to express love and admiration on Mother’s Day. Featuring:\nExquisite Cherry Blossom Design: The cover showcases a delicate illustration of cherry blossom branches, offering a glimpse of the breathtaking surprise inside. When opened, a magnificent 3D cherry blossom tree unfolds, its delicate pink petals cascading gracefully, symbolizing growth, love, and the inspiration she brings every day.\nSpecial Sentiment: The companion sentiment card shares a heartfelt message \"To My Beautiful Daughter, Happy Mother’s Day. You inspire me every day.\" Framed with elegant floral accents, this card expresses gratitude and admiration in a meaningful way.\nA timeless keepsake, this pop-up card and sentiment set is the perfect way to remind your daughter how much she is loved and appreciated, today and always.\nIncluded in this bundle:\nCherry Blossom Branches in Bloom Pop-Up Card\nYou Inspire Me Mother's Day Sentiment Card For Daughter\nPremium embossed envelope",
+      "handle": "cherry-blossom-branches-in-bloom-mothers-day-pop-up-card-and-sentiment-set-for-daughter",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7595_Cover-Overview-with-Folded-SAS.jpg?v=1742354473",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7595_What_s-Included.jpg?v=1742354473",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP6051_Cherry_Blossom_Branches_in_Bloom_Pop-Up_Card_Detail_058b050a-cfd4-4fab-90d3-b71354145aea.jpg?v=1742354473",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7595_Folded-SAS.jpg?v=1742354473"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 7425868005449,
+      "shopify_updated_at": "2026-11-17T02:21:14-05:00",
+      "sku": "VB7595",
+      "tags": [
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP6051",
+        "In stock only",
+        "Mother's Day",
+        "O:Mother's_Day",
+        "Occasion:Mother's Day",
+        "PT:Greeting_Cards",
+        "R:Daughter",
+        "shipping rate standard",
+        "Theme:Trees",
+        "tree",
+        "virtual bundle"
+      ],
+      "title": "Cherry Blossom Branches in Bloom Mother's Day Pop-Up Card and Sentiment Set for Daughter",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/christmas-cat-stockings-pop-up-card": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": "Feline Festive",
+      "description_html": "<p>\n</p><p><strong>Cover:</strong> Feline Festive</p><p><strong>Inside: </strong>Blank</p><p style=\"margin-bottom: 0px;\"><b></b></p><p><br></p><p><strong>Description:</strong> Wish someone special a Merry Christmas with this funny cat pop-up card. Give it to your favorite feline-obsessed friend or family member, or anyone who loves a good pun for a holiday that’s sure to be truly purr-fect.  </p><p><br></p><ul>\n<li>3D pop-up card measures 5”x7”</li>\n<li>Includes one slide out note that can be personalized and sent directly to the recipient</li>\n<li>Premium envelope (extra postage may be required)</li>\n</ul>",
+      "description_text": "Cover: Feline Festive\nInside: Blank\nDescription: Wish someone special a Merry Christmas with this funny cat pop-up card. Give it to your favorite feline-obsessed friend or family member, or anyone who loves a good pun for a holiday that’s sure to be truly purr-fect.\n3D pop-up card measures 5”x7”\nIncludes one slide out note that can be personalized and sent directly to the recipient\nPremium envelope (extra postage may be required)",
+      "handle": "christmas-cat-stockings-pop-up-card",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP5752_ChristmasCatStockingsPop-UpCard_CoverOverview_5412a9f5-22f7-48a0-af73-75d2be50de1d.jpg?v=1729044091",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP5752_ChristmasCatStockingsPop-UpCard_Detail_e878057c-5ae9-436a-8c02-88f8a7c58f9c.jpg?v=1729044091",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP5752_ChristmasCatStockingsPop-UpCard_Openedcardview.jpg?v=1759206400",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP5752_ChristmasCatStockingsPop-UpCard_Cover_df0f1295-713b-45eb-9e61-c44784ecd657.jpg?v=1759206400",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP5752_Christmas_Cat_Stockings_Pop-Up_Card_What_s_included.jpg?v=1759206265"
+      ],
+      "inside_text": "Blank",
+      "price": 13.0,
+      "product_type": "Pop up greeting card",
+      "shopify_id": 7270439977033,
+      "shopify_updated_at": "2026-11-17T02:21:15-05:00",
+      "sku": "LP5752",
+      "tags": [
+        "5 for $50 eligible",
+        "5 for 50",
+        "animal",
+        "animals",
+        "card",
+        "Cards",
+        "cat",
+        "Category:Cards",
+        "Christian",
+        "Christianity",
+        "Christmas",
+        "Christmas trees",
+        "Faire",
+        "funny christmas",
+        "Group-LP5752",
+        "In stock only",
+        "low-inventory",
+        "Occasion:Christmas",
+        "Offers:5 for $50 eligible",
+        "PT:Greeting_Cards",
+        "shipping rate standard",
+        "Theme:Animals"
+      ],
+      "title": "Christmas Cat Stockings Pop-Up Card",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/coastal-oysters-birthday-pop-up-card-and-sentiment-set": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Birthday Sentiment &amp; Oyster Pearl Pop-Up Card</strong></p><p><br></p><p>Celebrate a one-of-a-kind birthday with charming seaside elegance. This set pairs a sculptural pop-up oyster and pearl centerpiece with a coordinating sentiment card for a thoughtful, memorable greeting. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Oyster with Pearl Design:</strong> The cover features a graceful, hand-drawn oyster shell and flowing seaweed on a soft pink background, offering a modern, artful look with delicate line work. Inside, a 3D oyster pops up to reveal a single shimmering pearl, set against a deep-blue sea backdrop with additional shell and kelp illustrations surrounding it. The layered paper construction and ocean motifs create a whimsical yet elegant feel that’s both playful and deeply sentimental.<br>\n</li>\n<li>\n<strong>Special Sentiment:</strong> \"HAPPY BIRTHDAY TO A RARE PEARL.\" Printed on a coordinating card in classic navy serif type on cream stock, the sentiment card features a small matching oyster illustration and a subtle heart-tab accent with rounded corners. The design is clean and classy with a warm, affectionate tone, perfect for sending a playful, heartfelt birthday wish.</li>\n</ol><p><br></p><p>Perfect for milestone birthdays, pearl lovers, or anyone who feels truly treasured.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Coastal Oysters Pop-Up Card</li>\n<li>Ocean Treasure Birthday Sentiment Card</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Birthday Sentiment & Oyster Pearl Pop-Up Card\nCelebrate a one-of-a-kind birthday with charming seaside elegance. This set pairs a sculptural pop-up oyster and pearl centerpiece with a coordinating sentiment card for a thoughtful, memorable greeting. Featuring:\nOyster with Pearl Design: The cover features a graceful, hand-drawn oyster shell and flowing seaweed on a soft pink background, offering a modern, artful look with delicate line work. Inside, a 3D oyster pops up to reveal a single shimmering pearl, set against a deep-blue sea backdrop with additional shell and kelp illustrations surrounding it. The layered paper construction and ocean motifs create a whimsical yet elegant feel that’s both playful and deeply sentimental.\nSpecial Sentiment: \"HAPPY BIRTHDAY TO A RARE PEARL.\" Printed on a coordinating card in classic navy serif type on cream stock, the sentiment card features a small matching oyster illustration and a subtle heart-tab accent with rounded corners. The design is clean and classy with a warm, affectionate tone, perfect for sending a playful, heartfelt birthday wish.\nPerfect for milestone birthdays, pearl lovers, or anyone who feels truly treasured.\nIncluded in this bundle:\nCoastal Oysters Pop-Up Card\nOcean Treasure Birthday Sentiment Card\nPremium embossed envelope",
+      "handle": "coastal-oysters-birthday-pop-up-card-and-sentiment-set",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14117_Cover-Overview-with-Folded-SAS.jpg?v=1772777450",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14117_What_s-Included.jpg?v=1772777452",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14117_Detail.jpg?v=1772777454",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB14117_Folded-SAS.jpg?v=1772777456"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 15481279709257,
+      "shopify_updated_at": "2026-11-20T01:58:42-05:00",
+      "sku": "VB14117",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "Group-LP11959",
+        "In stock only",
+        "Occasion:Birthday",
+        "PT:Greeting_Cards",
+        "virtual bundle"
+      ],
+      "title": "Coastal Oysters Birthday Pop-Up Card and Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cod-plaque-pop-up-card": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p><strong>Size:</strong></p><p>3D pop-up card is 5 inches wide by 7 inches tall.</p><p><br></p><p><strong>Quantity:</strong></p><ul>\n<li>Includes one card with a slide out note that can be personalized and sent directly to recipient</li>\n<li>Premium envelope (extra postage may be required)</li>\n</ul>",
+      "description_text": "Size:\n3D pop-up card is 5 inches wide by 7 inches tall.\nQuantity:\nIncludes one card with a slide out note that can be personalized and sent directly to recipient\nPremium envelope (extra postage may be required)",
+      "handle": "cod-plaque-pop-up-card",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9355_CodPlaquePop-UpCard_CoverOverview.jpg?v=1759217185",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9355_CodPlaquePop-UpCard_Detail.jpg?v=1759217201",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9355_CodPlaquePop-UpCard_Openedcardview.jpg?v=1759217201",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9355_CodPlaquePop-UpCard_Cover.jpg?v=1759217201",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP9355_CodPlaquePop-UpCard_What_sIncluded.jpg?v=1759217185"
+      ],
+      "inside_text": null,
+      "price": 13.0,
+      "product_type": "Pop up greeting card",
+      "shopify_id": 15392234930249,
+      "shopify_updated_at": "2026-11-20T01:58:43-05:00",
+      "sku": "LP9355",
+      "tags": [
+        "card",
+        "Cards",
+        "Category:Cards",
+        "fish",
+        "Group-LP9355",
+        "In stock only",
+        "Just Because",
+        "low-inventory",
+        "PT:Greeting_Cards"
+      ],
+      "title": "Cod Plaque Pop-Up Card",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/coral-reef-wonders-mothers-day-pop-up-card-and-sentiment-set-for-grandma": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p>\n</p><p><strong>Coral Reef Wonders Mother's Day Pop-Up Card and Sentiment Set for Grandma</strong></p><p><br></p><p>Celebrate your grandma’s love with a gift as deep and vibrant as the ocean. This exquisitely designed pop-up card and sentiment set is a heartfelt way to express gratitude and appreciation on Mother’s Day. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Enchanting Coral Reef Design: </strong>The cover showcases a serene ocean scene adorned with seashells, starfish, and seahorses, hinting at the breathtaking surprise inside. When opened, a stunning 3D coral reef emerges in a burst of colorful sea life, including vivid coral formations and playful fish. This intricate design captures the beauty and wonder of the ocean, symbolizing a grandmother’s enduring love and wisdom.<b></b>\n</li>\n<li>\n<strong>Special Sentiment: </strong>The companion sentiment card shares a heartfelt message \"Grandma, like the ocean, your love is endless. Happy Mother’s Day!\" Decorated with beautifully illustrated sea creatures and coral, this card conveys warmth and admiration in a meaningful way.<b></b>\n</li>\n</ol><p><br></p><p>A timeless and unique keepsake, this pop-up card and sentiment set is the perfect way to remind your grandma how much she is loved and cherished, today and always.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Coral Reef Wonders Pop-Up Card</li>\n<li>Your Love Is Endless Mother's Day Sentiment Card for Grandma</li>\n<li>Premium embossed envelope</li>\n</ul>",
+      "description_text": "Coral Reef Wonders Mother's Day Pop-Up Card and Sentiment Set for Grandma\nCelebrate your grandma’s love with a gift as deep and vibrant as the ocean. This exquisitely designed pop-up card and sentiment set is a heartfelt way to express gratitude and appreciation on Mother’s Day. Featuring:\nEnchanting Coral Reef Design: The cover showcases a serene ocean scene adorned with seashells, starfish, and seahorses, hinting at the breathtaking surprise inside. When opened, a stunning 3D coral reef emerges in a burst of colorful sea life, including vivid coral formations and playful fish. This intricate design captures the beauty and wonder of the ocean, symbolizing a grandmother’s enduring love and wisdom.\nSpecial Sentiment: The companion sentiment card shares a heartfelt message \"Grandma, like the ocean, your love is endless. Happy Mother’s Day!\" Decorated with beautifully illustrated sea creatures and coral, this card conveys warmth and admiration in a meaningful way.\nA timeless and unique keepsake, this pop-up card and sentiment set is the perfect way to remind your grandma how much she is loved and cherished, today and always.\nIncluded in this bundle:\nCoral Reef Wonders Pop-Up Card\nYour Love Is Endless Mother's Day Sentiment Card for Grandma\nPremium embossed envelope",
+      "handle": "coral-reef-wonders-mothers-day-pop-up-card-and-sentiment-set-for-grandma",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7692_Cover-Overview-with-Folded-SAS.jpg?v=1743152460",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7692_What_s-Included.jpg?v=1743152480",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/LP6752_Coral_Reef_Wonders_Pop-Up_Card_Detail_a6b73232-0484-4ab6-9fde-c7c516be228a.jpg?v=1743152480",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB7692_Folded-SAS.jpg?v=1743152480"
+      ],
+      "inside_text": null,
+      "price": 15.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 7425871216713,
+      "shopify_updated_at": "2026-11-17T02:21:14-05:00",
+      "sku": "VB7692",
+      "tags": [
+        "card",
+        "Cards",
+        "Category:Cards",
+        "design sentiment",
+        "grandmother",
+        "Group-LP6752",
+        "In stock only",
+        "low-inventory",
+        "Mother's Day",
+        "O:Mother's_Day",
+        "Occasion:Mother's Day",
+        "PT:Greeting_Cards",
+        "R:Grandma",
+        "shipping rate standard",
+        "virtual bundle"
+      ],
+      "title": "Coral Reef Wonders Mother's Day Pop-Up Card and Sentiment Set for Grandma",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "products-json/cp5577-hydrangea-bouquet-capricorn-zodiac-virtual-bundle": {
+    "normalized": {
+      "available": true,
+      "compare_at_price": null,
+      "cover_text": null,
+      "description_html": "<p>\n</p><p><strong>Hydrangea Bliss Flower Bouquet </strong></p><p>Celebrate their special moments with the timeless charm of hydrangeas and delicate roses. This stunning bouquet card brings elegance and joy to any occasion, making it a thoughtful and heartfelt gift. Featuring:</p><p><br></p><ol>\n<li>\n<strong>Charming Hydrangea Design</strong>: This beautiful 3D bouquet features vibrant blue and purple hydrangea blooms, paired with soft pink roses and lush green leaves. The arrangement is displayed in an elegant white vase adorned with a delicate rose motif, creating a captivating keepsake that symbolizes love and grace.</li>\n<li>\n<strong>Special Sentiment</strong>: The included sentiment card offers a Capricorn-themed birthday message: “Jupiter says luck is on your side this year! But this month is about reveling in the now. Lean into the birthday spotlight. Happy Birthday!” This meaningful note adds a personal touch to the gift.</li>\n</ol><p><br></p><p>Perfect for birthdays, anniversaries, or any celebration of beauty and love, this bouquet card is ideal for garden enthusiasts, flower lovers, or anyone who appreciates thoughtful and unique designs.</p><p><br></p><p><strong>Included in this bundle: </strong></p><ul>\n<li>Capricorn Zodiac Birthday Sentiment Card</li>\n<li>Hydrangea Bouquet</li>\n<li>Kraft paper wrap</li>\n</ul>",
+      "description_text": "Hydrangea Bliss Flower Bouquet\nCelebrate their special moments with the timeless charm of hydrangeas and delicate roses. This stunning bouquet card brings elegance and joy to any occasion, making it a thoughtful and heartfelt gift. Featuring:\nCharming Hydrangea Design: This beautiful 3D bouquet features vibrant blue and purple hydrangea blooms, paired with soft pink roses and lush green leaves. The arrangement is displayed in an elegant white vase adorned with a delicate rose motif, creating a captivating keepsake that symbolizes love and grace.\nSpecial Sentiment: The included sentiment card offers a Capricorn-themed birthday message: “Jupiter says luck is on your side this year! But this month is about reveling in the now. Lean into the birthday spotlight. Happy Birthday!” This meaningful note adds a personal touch to the gift.\nPerfect for birthdays, anniversaries, or any celebration of beauty and love, this bouquet card is ideal for garden enthusiasts, flower lovers, or anyone who appreciates thoughtful and unique designs.\nIncluded in this bundle:\nCapricorn Zodiac Birthday Sentiment Card\nHydrangea Bouquet\nKraft paper wrap",
+      "handle": "cp5577-hydrangea-bouquet-capricorn-zodiac-virtual-bundle",
+      "image_urls": [
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6800_OverviewwithFoldedSAS.jpg?v=1736241085",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6800_What_sIncluded.jpg?v=1736241085",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/CP5577_STM_Nfb_Hydrangea_Detail.jpg?v=1736241085",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/VB6800_FoldedSAS.jpg?v=1736241085",
+        "https://cdn.shopify.com/s/files/1/0367/6021/files/Mailable_envelope_includeda_68d23950-49da-4653-9c20-57878d436d35.jpg?v=1794557408"
+      ],
+      "inside_text": null,
+      "price": 23.0,
+      "product_type": "Design Sentiment Bundle",
+      "shopify_id": 7376864936009,
+      "shopify_updated_at": "2026-11-17T02:21:14-05:00",
+      "sku": "VB6800",
+      "tags": [
+        "birthday",
+        "Birthday celebration",
+        "bouquet",
+        "card",
+        "Cards",
+        "Category:Cards",
+        "Category:Flower bouquets",
+        "design sentiment",
+        "floral",
+        "Flower bouquets",
+        "Flowers",
+        "Group-CP5577",
+        "Occasion:Birthday",
+        "priority_oos",
+        "PT:Greeting_Cards",
+        "PT:Pop-Up_Bouquets",
+        "shipping rate standard",
+        "Theme:Flowers",
+        "virtual bundle",
+        "zodiac"
+      ],
+      "title": "Hydrangea Birthday Bouquet and Capricorn Zodiac Sentiment Set",
+      "variant_count": 1
+    },
+    "python_types": {
+      "available": "bool",
+      "price": "float",
+      "shopify_id": "int",
+      "variant_count": "int"
+    }
+  },
+  "synthetic/collection-grid-disabled": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": "g",
+      "enabled": false,
+      "key": null
+    },
+    "kind": "collection",
+    "site_link_handles": []
+  },
+  "synthetic/collection-grid-enable-missing": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": "g",
+      "enabled": false,
+      "key": null
+    },
+    "kind": "collection",
+    "site_link_handles": []
+  },
+  "synthetic/collection-grid-id-blank": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": null,
+      "enabled": true,
+      "key": null
+    },
+    "kind": "collection",
+    "site_link_handles": []
+  },
+  "synthetic/collection-key-in-script-only": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": null,
+      "enabled": false,
+      "key": "key_ZZ9"
+    },
+    "kind": "collection",
+    "site_link_handles": []
+  },
+  "synthetic/collection-no-controller": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": null,
+      "enabled": false,
+      "key": null
+    },
+    "kind": "collection",
+    "site_link_handles": [
+      "a"
+    ]
+  },
+  "synthetic/collection-site-links": {
+    "bubbles": [],
+    "bubbles_without_own_handle_filter": [],
+    "grid_config": {
+      "constructor_id": null,
+      "enabled": false,
+      "key": null
+    },
+    "kind": "collection",
+    "site_link_handles": [
+      "aa-bb",
+      "cc",
+      "dd",
+      "ee",
+      "gg_hh-1"
+    ]
+  },
+  "synthetic/collection-with-bubbles": {
+    "bubbles": [
+      [
+        "funny",
+        "Funny Cards"
+      ],
+      [
+        "for-mom",
+        "For Mom"
+      ],
+      [
+        "with_underscore-1",
+        "Under"
+      ],
+      [
+        "second-section",
+        "Second"
+      ]
+    ],
+    "bubbles_without_own_handle_filter": [
+      [
+        "own-handle",
+        "Show All"
+      ],
+      [
+        "funny",
+        "Funny Cards"
+      ],
+      [
+        "for-mom",
+        "For Mom"
+      ],
+      [
+        "with_underscore-1",
+        "Under"
+      ],
+      [
+        "second-section",
+        "Second"
+      ]
+    ],
+    "grid_config": {
+      "constructor_id": "my-grid",
+      "enabled": true,
+      "key": "key_AbC123xyz"
+    },
+    "kind": "collection",
+    "site_link_handles": [
+      "for-mom",
+      "funny",
+      "menu-only",
+      "not-in-carousel",
+      "own-handle",
+      "second-section",
+      "with_underscore-1"
+    ]
+  },
+  "synthetic/pdp-badge-only-outside-main": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": ""
+    },
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-empty-document": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": false,
+    "personalize": false
+  },
+  "synthetic/pdp-flash-badge-in-main": {
+    "flash_sale": true,
+    "flash_sale_badge_text": "Flash Sale 25% off",
+    "flash_sale_metafield": "Flash Sale 25% off",
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": "Flash Sale 25% off"
+    },
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-main-id-not-suffix": {
+    "flash_sale": true,
+    "flash_sale_badge_text": "x Recommended: Flash Sale",
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": true
+  },
+  "synthetic/pdp-metafield-badge-number": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": "25",
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": 25
+    },
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-metafields-empty-script": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-metafields-key-missing": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-metafields-malformed-json": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-metafields-null-and-empty": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-no-main-section-falls-back-to-document": {
+    "flash_sale": true,
+    "flash_sale_badge_text": "header",
+    "flash_sale_metafield": "x",
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": "x"
+    },
+    "metafields_found": true,
+    "personalize": true
+  },
+  "synthetic/pdp-no-metafields-script": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": false,
+    "personalize": false
+  },
+  "synthetic/pdp-personalize-in-main": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {
+      "f": 1.5,
+      "n": 3,
+      "nested": {
+        "a": [
+          1,
+          2
+        ]
+      },
+      "title_tag": "T"
+    },
+    "metafields_found": true,
+    "personalize": true
+  },
+  "synthetic/pdp-personalize-only-outside-main": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {},
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-two-badges-in-main": {
+    "flash_sale": true,
+    "flash_sale_badge_text": "A B C",
+    "flash_sale_metafield": null,
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": "-"
+    },
+    "metafields_found": true,
+    "personalize": false
+  },
+  "synthetic/pdp-unicode-metafields": {
+    "flash_sale": false,
+    "flash_sale_badge_text": null,
+    "flash_sale_metafield": "Soldes — été 🎄",
+    "kind": "pdp",
+    "metafields": {
+      "flash_sale_badge": "Soldes — été 🎄",
+      "name": "Café ™"
+    },
+    "metafields_found": true,
+    "personalize": false
+  }
+}

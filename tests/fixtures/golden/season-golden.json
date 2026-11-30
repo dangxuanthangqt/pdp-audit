@@ -1,0 +1,2444 @@
+{
+  "config": {
+    "lookahead_days": 90,
+    "occasion_count": 30,
+    "occasions": [
+      "Thanksgiving",
+      "Hanukkah",
+      "Christmas",
+      "Kwanzaa",
+      "New Year",
+      "Lunar New Year",
+      "Groundhog Day",
+      "Black History Month",
+      "Galentine’s Day",
+      "Valentine’s Day",
+      "St. Patrick’s Day",
+      "Easter",
+      "Passover",
+      "Eid",
+      "Mother’s Day",
+      "Graduations",
+      "Pride",
+      "Father’s Day",
+      "Juneteenth",
+      "4th of July",
+      "Grandparents Day",
+      "Rosh Hashanah",
+      "Halloween",
+      "Dia de los Muertos",
+      "Diwali",
+      "Winter",
+      "Spring",
+      "Summer",
+      "Fall",
+      "Christmas in July"
+    ]
+  },
+  "date_label_cases": [
+    {
+      "end": "2026-11-26",
+      "label": "Thu 26 Nov 2026",
+      "start": "2026-11-26"
+    },
+    {
+      "end": "2026-12-12",
+      "label": "4–12 Dec 2026",
+      "start": "2026-12-04"
+    },
+    {
+      "end": "2027-01-01",
+      "label": "26 Dec 2026 – 1 Jan 2027",
+      "start": "2026-12-26"
+    },
+    {
+      "end": "2026-05-31",
+      "label": "1 Mar – 31 May 2026",
+      "start": "2026-03-01"
+    }
+  ],
+  "occasion_from_slug": {
+    "4th-of-july": "4th of July",
+    "black-history-month": "Black History Month",
+    "christmas": "Christmas",
+    "christmas-in-july": "Christmas in July",
+    "dia-de-los-muertos": "Dia de los Muertos",
+    "diwali": "Diwali",
+    "easter": "Easter",
+    "eid": "Eid",
+    "fall": "Fall",
+    "fathers-day": "Father’s Day",
+    "galentines-day": "Galentine’s Day",
+    "graduations": "Graduations",
+    "grandparents-day": "Grandparents Day",
+    "groundhog-day": "Groundhog Day",
+    "halloween": "Halloween",
+    "hanukkah": "Hanukkah",
+    "juneteenth": "Juneteenth",
+    "kwanzaa": "Kwanzaa",
+    "lunar-new-year": "Lunar New Year",
+    "mothers-day": "Mother’s Day",
+    "new-year": "New Year",
+    "passover": "Passover",
+    "pride": "Pride",
+    "rosh-hashanah": "Rosh Hashanah",
+    "spring": "Spring",
+    "st-patricks-day": "St. Patrick’s Day",
+    "summer": "Summer",
+    "thanksgiving": "Thanksgiving",
+    "valentines-day": "Valentine’s Day",
+    "winter": "Winter"
+  },
+  "part_a": {
+    "4th of July": {
+      "keyword_matches_all_collections": [
+        "5-for-50-americana-cards",
+        "5-for-50-summer-americana-cards",
+        "fourth-of-july",
+        "patriotic-cards-for-4th-of-july-memorial-day-more"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "4th-of-july"
+    },
+    "Black History Month": {
+      "keyword_matches_all_collections": [
+        "black-history-month"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "black-history-month"
+    },
+    "Christmas": {
+      "keyword_matches_all_collections": [
+        "10-off-5-christmas-cards-gifts",
+        "advent-calendars-and-adventure-boxes",
+        "advent-calendars-for-kids",
+        "advent-countdown-calendars",
+        "angel-christmas-cards",
+        "beach-christmas-cards",
+        "bestselling-christmas-cards-gifts",
+        "boxed-christmas-cards",
+        "business-holiday-cards",
+        "buy-5-get-1-free-christmas-cards",
+        "cat-christmas-cards",
+        "christian-christmas-cards-gifts",
+        "christmas-bouquets",
+        "christmas-cards-for-friends",
+        "christmas-cards-for-mom",
+        "christmas-cards-new-arrivals",
+        "christmas-cards-on-sale",
+        "christmas-light-up-cards",
+        "christmas-tree-cards",
+        "classic-holiday-ornament-cards",
+        "cute-christmas-cards",
+        "disney-advent-calendar",
+        "disney-christmas-cards",
+        "disney-holiday-cards",
+        "dog-christmas-cards",
+        "funny-christmas-cards",
+        "funny-holiday-cards",
+        "gnome-christmas-cards",
+        "holiday-card-packs",
+        "holiday-cards",
+        "holiday-cards-for-your-whole-list",
+        "holiday-decor",
+        "holiday-early-access",
+        "holiday-gift-guide",
+        "holiday-heartfelt-charm-cards",
+        "holiday-metal-ornament-cards",
+        "holiday-ornament-card-packs",
+        "holiday-ornament-cards",
+        "holiday-sale",
+        "holiday-slicegami-ornament-cards",
+        "holiday-suncatcher-cards",
+        "kids-christmas-cards",
+        "light-up-religious-christmas-cards",
+        "nativity-christmas-cards",
+        "nature-holiday-cards",
+        "ornaments",
+        "pop-culture-holiday",
+        "pop-up-christmas-cards",
+        "religious-advent-calendars",
+        "religious-christmas-box-sets-packs",
+        "religious-christmas-cards-decor",
+        "religious-christmas-cards-for-family-friends",
+        "religious-holiday-cards",
+        "santa-christmas-cards",
+        "shop-all-holiday",
+        "star-war-christmas-cards",
+        "star-wars-holiday-cards",
+        "the-nightmare-before-christmas-cards",
+        "vintage-christmas-cards",
+        "wb-holiday"
+      ],
+      "seasonal_collections_in_order": [
+        "advent-countdown-calendars",
+        "angel-christmas-cards",
+        "boxed-christmas-cards",
+        "cat-christmas-cards",
+        "christmas-bouquets",
+        "christmas-cards-for-friends",
+        "christmas-cards-for-mom",
+        "pop-up-christmas-cards",
+        "christmas-light-up-cards",
+        "christmas-tree-cards",
+        "beach-christmas-cards",
+        "cute-christmas-cards",
+        "disney-christmas-cards",
+        "dog-christmas-cards",
+        "funny-christmas-cards",
+        "holiday-cards",
+        "holiday-ornament-cards",
+        "kids-christmas-cards",
+        "nativity-christmas-cards",
+        "religious-advent-calendars",
+        "religious-christmas-box-sets-packs",
+        "religious-christmas-cards-decor",
+        "light-up-religious-christmas-cards",
+        "santa-christmas-cards",
+        "star-war-christmas-cards",
+        "the-nightmare-before-christmas-cards",
+        "vintage-christmas-cards"
+      ],
+      "slug": "christmas"
+    },
+    "Christmas in July": {
+      "keyword_matches_all_collections": [
+        "christmas-in-july"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "christmas-in-july"
+    },
+    "Dia de los Muertos": {
+      "keyword_matches_all_collections": [
+        "10-off-halloween-and-dia-de-los-muertos-cards-decor"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "dia-de-los-muertos"
+    },
+    "Diwali": {
+      "keyword_matches_all_collections": [
+        "diwali"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "diwali"
+    },
+    "Easter": {
+      "keyword_matches_all_collections": [
+        "10-off-5-easter-cards",
+        "bestselling-easter-cards",
+        "christian-easter-cards-gifts",
+        "cute-easter-greeting-cards-gifts",
+        "disney-easter-cards-gifts",
+        "easter-cards",
+        "easter-cards-for-daughter",
+        "easter-cards-for-mom",
+        "easter-cards-gifts-for-kids",
+        "easter-cards-new-arrivals",
+        "easter-cards-on-sale",
+        "easter-eggs-and-bunny-cards-gifts",
+        "religious-easter-cards",
+        "vintage-easter-cards-gifts"
+      ],
+      "seasonal_collections_in_order": [
+        "easter-cards"
+      ],
+      "slug": "easter"
+    },
+    "Eid": {
+      "keyword_matches_all_collections": [],
+      "seasonal_collections_in_order": [],
+      "slug": "eid"
+    },
+    "Fall": {
+      "keyword_matches_all_collections": [
+        "10-off-5-fall-greeting-pop-up-cards",
+        "bestselling-fall-greeting-pop-up-cards",
+        "fall",
+        "fall-anniversary-cards",
+        "fall-birthday-cards",
+        "fall-greeting-cards-new-arrivals",
+        "fall-greeting-cards-on-sale",
+        "fall-just-because-cards",
+        "fall-thank-you-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "fall"
+      ],
+      "slug": "fall"
+    },
+    "Father’s Day": {
+      "keyword_matches_all_collections": [
+        "10-off-5-fathers-day-cards",
+        "adventure-fathers-day-cards",
+        "bestselling-fathers-day-cards",
+        "birthday-cards-for-dad",
+        "cards-gifts-for-dad-on-birthday",
+        "cards-gifts-for-dad-on-fathers-day",
+        "cute-fathers-day-cards",
+        "dad-greeting-cards",
+        "fathers-day-cards",
+        "fathers-day-cards-for-cat-dads-and-dog-dads",
+        "fathers-day-cards-for-dad",
+        "fathers-day-cards-for-grandfather",
+        "fathers-day-cards-from-daughter",
+        "fathers-day-cards-gifts-for-brother",
+        "fathers-day-cards-gifts-for-father-in-law",
+        "fathers-day-cards-gifts-for-grandfather",
+        "fathers-day-cards-gifts-for-husband",
+        "fathers-day-cards-gifts-for-son",
+        "fathers-day-cards-gifts-for-son-in-law",
+        "fathers-day-cards-gifts-for-stepdad",
+        "fathers-day-cards-new-arrivals",
+        "fathers-day-cards-on-sale",
+        "fathers-day-greeting-cards",
+        "fathers-day-grill-cards",
+        "fathers-day-light-up-cards",
+        "first-fathers-day-cards-gifts",
+        "fishing-fathers-day-cards",
+        "funny-fathers-day-cards",
+        "golf-fathers-day-cards",
+        "happy-fathers-day-cards",
+        "heartfelt-fathers-day-cards-gifts",
+        "music-fathers-day-cards",
+        "nautical-fathers-day-cards",
+        "outdoors-fathers-day-cards-gifts",
+        "pop-culture-fathers-day-cards-gifts",
+        "sports-fathers-day-cards-gifts",
+        "star-wars-fathers-day-cards-gifts",
+        "tools-themed-fathers-day-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "birthday-cards-for-dad",
+        "dad-greeting-cards",
+        "fathers-day-greeting-cards"
+      ],
+      "slug": "fathers-day"
+    },
+    "Galentine’s Day": {
+      "keyword_matches_all_collections": [
+        "galentines-day-cards"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "galentines-day"
+    },
+    "Graduations": {
+      "keyword_matches_all_collections": [
+        "10-off-5-graduation-cards",
+        "bestselling-graduation-cards",
+        "graduation-cards-new-arrivals",
+        "graduation-greeting-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "graduation-greeting-cards"
+      ],
+      "slug": "graduations"
+    },
+    "Grandparents Day": {
+      "keyword_matches_all_collections": [
+        "grandparents"
+      ],
+      "seasonal_collections_in_order": [
+        "grandparents"
+      ],
+      "slug": "grandparents-day"
+    },
+    "Groundhog Day": {
+      "keyword_matches_all_collections": [],
+      "seasonal_collections_in_order": [],
+      "slug": "groundhog-day"
+    },
+    "Halloween": {
+      "keyword_matches_all_collections": [
+        "10-off-5-halloween-cards",
+        "10-off-halloween-and-dia-de-los-muertos-cards-decor",
+        "bestselling-halloween-cards-gifts",
+        "cat-halloween-cards",
+        "creepy-halloween-cards",
+        "cute-spooky-halloween-cards",
+        "funny-halloween-cards",
+        "halloween-birthday-cards",
+        "halloween-cards",
+        "halloween-cards-for-friends",
+        "halloween-cards-for-kids",
+        "halloween-cards-new-arrivals",
+        "halloween-cards-on-sale",
+        "halloween-light-up-cards",
+        "pop-culture-halloween-cards",
+        "vintage-halloween-cards",
+        "witch-halloween-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "halloween-cards"
+      ],
+      "slug": "halloween"
+    },
+    "Hanukkah": {
+      "keyword_matches_all_collections": [
+        "buy-5-get-1-free-hanukkah-cards",
+        "hanukkah"
+      ],
+      "seasonal_collections_in_order": [
+        "hanukkah"
+      ],
+      "slug": "hanukkah"
+    },
+    "Juneteenth": {
+      "keyword_matches_all_collections": [
+        "juneteenth"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "juneteenth"
+    },
+    "Kwanzaa": {
+      "keyword_matches_all_collections": [],
+      "seasonal_collections_in_order": [],
+      "slug": "kwanzaa"
+    },
+    "Lunar New Year": {
+      "keyword_matches_all_collections": [
+        "lunar-new-year"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "lunar-new-year"
+    },
+    "Mother’s Day": {
+      "keyword_matches_all_collections": [
+        "10-off-5-mothers-day-cards",
+        "bestselling-mothers-day-cards",
+        "birthday-cards-for-mom",
+        "cards-gifts-for-mom-on-birthday",
+        "cards-gifts-for-mom-on-mothers-day",
+        "christmas-cards-for-mom",
+        "cute-mothers-day-cards",
+        "disney-mothers-day-cards",
+        "easter-cards-for-mom",
+        "first-mothers-day-cards",
+        "floral-mothers-day-cards-gifts",
+        "funny-mothers-day-cards",
+        "harry-potter-mothers-day-cards",
+        "mom-greeting-cards",
+        "mothers-day-card-packs-gifts",
+        "mothers-day-cards-for-aunt",
+        "mothers-day-cards-for-daughter-in-law",
+        "mothers-day-cards-for-daughters",
+        "mothers-day-cards-for-friends",
+        "mothers-day-cards-for-grandma",
+        "mothers-day-cards-for-grandmother",
+        "mothers-day-cards-for-mom-to-be",
+        "mothers-day-cards-for-mother-in-law",
+        "mothers-day-cards-for-new-mom",
+        "mothers-day-cards-for-sister",
+        "mothers-day-cards-for-stepmom",
+        "mothers-day-cards-for-wife",
+        "mothers-day-cards-gifts-for-dog-mom-cat-mom",
+        "mothers-day-cards-gifts-for-mom",
+        "mothers-day-cards-new-arrivals",
+        "mothers-day-cards-on-sale",
+        "mothers-day-flash-sale",
+        "mothers-day-greeting-cards",
+        "mothers-day-light-up-cards",
+        "mothers-day-pop-culture-cards-gifts",
+        "mothers-day-pop-up-bouquets",
+        "sentimental-meaningful-mothers-day-cards",
+        "spanish-mothers-day-cards-gifts",
+        "star-wars-mothers-day-cards",
+        "valentines-day-cards-for-mom",
+        "vintage-mothers-day-cards-gifts"
+      ],
+      "seasonal_collections_in_order": [
+        "birthday-cards-for-mom",
+        "mom-greeting-cards",
+        "christmas-cards-for-mom",
+        "mothers-day-greeting-cards",
+        "mothers-day-cards-for-daughters",
+        "mothers-day-cards-gifts-for-dog-mom-cat-mom",
+        "mothers-day-cards-for-grandma",
+        "mothers-day-cards-for-wife",
+        "mothers-day-cards-for-daughter-in-law"
+      ],
+      "slug": "mothers-day"
+    },
+    "New Year": {
+      "keyword_matches_all_collections": [
+        "new-years-cards"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "new-year"
+    },
+    "Passover": {
+      "keyword_matches_all_collections": [
+        "passover-greeting-cards-gifts"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "passover"
+    },
+    "Pride": {
+      "keyword_matches_all_collections": [
+        "pride",
+        "pride-cards-new-arrivals"
+      ],
+      "seasonal_collections_in_order": [
+        "pride"
+      ],
+      "slug": "pride"
+    },
+    "Rosh Hashanah": {
+      "keyword_matches_all_collections": [
+        "rosh-hashanah-cards-gifts"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "rosh-hashanah"
+    },
+    "Spring": {
+      "keyword_matches_all_collections": [
+        "10-off-5-spring-cards",
+        "bestselling-spring-cards",
+        "spring",
+        "spring-birthday-cards",
+        "spring-cards-new-arrivals",
+        "spring-cards-on-sale",
+        "spring-sale"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "spring"
+    },
+    "St. Patrick’s Day": {
+      "keyword_matches_all_collections": [
+        "st-patricks-day",
+        "st-patricks-day-cards-for-kids",
+        "st-patricks-day-cards-on-sale"
+      ],
+      "seasonal_collections_in_order": [
+        "st-patricks-day"
+      ],
+      "slug": "st-patricks-day"
+    },
+    "Summer": {
+      "keyword_matches_all_collections": [
+        "10-off-5-summer-cards",
+        "5-for-50-summer-americana-cards",
+        "5-for-50-summer-bird-butterfly-cards",
+        "5-for-50-summer-floral-cards",
+        "5-for-50-summer-outdoor-cards",
+        "5-for-50-summer-seaside-cards",
+        "5-for-50-summer-travel-cards",
+        "bestselling-summer-cards",
+        "cards-with-summer-birds-butterflies",
+        "kids-summer-camp-cards",
+        "summer",
+        "summer-anniversary-cards",
+        "summer-birthday-cards",
+        "summer-cards-new-arrivals",
+        "summer-flower-cards",
+        "summer-outdoor-cards",
+        "summer-sports-cards",
+        "summer-thank-you-cards",
+        "summer-thinking-of-you-cards",
+        "summer-travel-cards",
+        "summer-tropical-cards"
+      ],
+      "seasonal_collections_in_order": [],
+      "slug": "summer"
+    },
+    "Thanksgiving": {
+      "keyword_matches_all_collections": [
+        "10-off-5-thanksgiving-cards",
+        "bestselling-thanksgiving-cards-gifts",
+        "funny-thanksgiving-cards",
+        "thanksgiving",
+        "thanksgiving-cards-gifts-new-arrivals",
+        "thanksgiving-decor",
+        "thanksgiving-flowers",
+        "thanksgiving-turkey-cards",
+        "thanksgiving-wreaths",
+        "vintage-thanksgiving-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "thanksgiving"
+      ],
+      "slug": "thanksgiving"
+    },
+    "Valentine’s Day": {
+      "keyword_matches_all_collections": [
+        "cat-valentines-day-cards",
+        "cute-valentines-day-cards",
+        "dark-valentines-day-cards",
+        "disney-valentines-day-cards-gifts",
+        "dog-valentines-day-cards",
+        "first-valentines-day-cards-gifts",
+        "funny-valentines-cards",
+        "harry-potter-valentines-day-cards",
+        "kids-valentines-day-cards",
+        "licensed-valentines-day-cards-gifts",
+        "long-distance-valentines-day-cards-gifts",
+        "marvel-valentines-day-cards",
+        "minions-valentines-day-cards-gifts",
+        "old-fashioned-valentines-day-cards-gifts",
+        "pop-culture-valentines-day",
+        "romantic-valentines-day-cards",
+        "sale-valentines-day-cards",
+        "spanish-valentines-day-cards-gifts",
+        "star-wars-valentines-day-cards",
+        "the-office-valentines-day-cards-gifts",
+        "valentine-birthday-cards",
+        "valentines-cards-for-daughter",
+        "valentines-day-bouquets",
+        "valentines-day-bundles",
+        "valentines-day-cards-for-boyfriend",
+        "valentines-day-cards-for-friends",
+        "valentines-day-cards-for-girlfriend",
+        "valentines-day-cards-for-granddaughter",
+        "valentines-day-cards-for-grandson",
+        "valentines-day-cards-for-her",
+        "valentines-day-cards-for-him",
+        "valentines-day-cards-for-mom",
+        "valentines-day-cards-for-son",
+        "valentines-day-cards-for-wife",
+        "valentines-day-cards-gifts-for-best-friend",
+        "valentines-day-cards-gifts-for-classmates",
+        "valentines-day-cards-gifts-for-coworkers",
+        "valentines-day-cards-gifts-for-husband",
+        "valentines-day-cards-new-arrivals",
+        "valentines-day-classroom-packs",
+        "valentines-day-flash-sale",
+        "valentines-day-giant-gifts",
+        "valentines-day-greeting-cards",
+        "valentines-day-light-up-cards",
+        "valentines-day-packs",
+        "valentines-flowers",
+        "vintage-valentines-day-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "valentines-day-greeting-cards"
+      ],
+      "slug": "valentines-day"
+    },
+    "Winter": {
+      "keyword_matches_all_collections": [
+        "bestselling-winter-cards-gifts",
+        "winter",
+        "winter-anniversary-cards",
+        "winter-birthday-cards",
+        "winter-cards-new-arrivals",
+        "winter-greeting-cards-on-sale",
+        "winter-just-because-cards",
+        "winter-thank-you-cards"
+      ],
+      "seasonal_collections_in_order": [
+        "winter"
+      ],
+      "slug": "winter"
+    }
+  },
+  "part_b_counts": {
+    "4th of July": {
+      "handles": 21,
+      "not_on_site": 0
+    },
+    "Black History Month": {
+      "handles": 2,
+      "not_on_site": 0
+    },
+    "Christmas": {
+      "handles": 11,
+      "not_on_site": 0
+    },
+    "Christmas in July": {
+      "handles": 0,
+      "not_on_site": 0
+    },
+    "Dia de los Muertos": {
+      "handles": 3,
+      "not_on_site": 0
+    },
+    "Diwali": {
+      "handles": 3,
+      "not_on_site": 0
+    },
+    "Easter": {
+      "handles": 144,
+      "not_on_site": 0
+    },
+    "Eid": {
+      "handles": 1,
+      "not_on_site": 0
+    },
+    "Fall": {
+      "handles": 34,
+      "not_on_site": 0
+    },
+    "Father’s Day": {
+      "handles": 321,
+      "not_on_site": 0
+    },
+    "Galentine’s Day": {
+      "handles": 11,
+      "not_on_site": 0
+    },
+    "Graduations": {
+      "handles": 51,
+      "not_on_site": 0
+    },
+    "Grandparents Day": {
+      "handles": 34,
+      "not_on_site": 0
+    },
+    "Groundhog Day": {
+      "handles": 1,
+      "not_on_site": 0
+    },
+    "Halloween": {
+      "handles": 297,
+      "not_on_site": 0
+    },
+    "Hanukkah": {
+      "handles": 0,
+      "not_on_site": 1
+    },
+    "Juneteenth": {
+      "handles": 1,
+      "not_on_site": 0
+    },
+    "Kwanzaa": {
+      "handles": 1,
+      "not_on_site": 0
+    },
+    "Lunar New Year": {
+      "handles": 10,
+      "not_on_site": 0
+    },
+    "Mother’s Day": {
+      "handles": 838,
+      "not_on_site": 0
+    },
+    "New Year": {
+      "handles": 11,
+      "not_on_site": 0
+    },
+    "Passover": {
+      "handles": 1,
+      "not_on_site": 0
+    },
+    "Pride": {
+      "handles": 9,
+      "not_on_site": 0
+    },
+    "Rosh Hashanah": {
+      "handles": 2,
+      "not_on_site": 0
+    },
+    "Spring": {
+      "handles": 98,
+      "not_on_site": 0
+    },
+    "St. Patrick’s Day": {
+      "handles": 69,
+      "not_on_site": 0
+    },
+    "Summer": {
+      "handles": 29,
+      "not_on_site": 0
+    },
+    "Thanksgiving": {
+      "handles": 0,
+      "not_on_site": 0
+    },
+    "Valentine’s Day": {
+      "handles": 700,
+      "not_on_site": 0
+    },
+    "Winter": {
+      "handles": 123,
+      "not_on_site": 0
+    }
+  },
+  "rule_dates_by_year": {
+    "2024": [
+      {
+        "end": "2024-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2024-07-04"
+      },
+      {
+        "end": "2024-02-29",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2024-02-01"
+      },
+      {
+        "end": "2024-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2024-12-25"
+      },
+      {
+        "end": "2024-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2024-07-25"
+      },
+      {
+        "end": "2024-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2024-11-01"
+      },
+      {
+        "end": "2024-03-31",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2024-03-31"
+      },
+      {
+        "end": "2024-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2024-09-01"
+      },
+      {
+        "end": "2024-06-16",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2024-06-16"
+      },
+      {
+        "end": "2024-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2024-02-13"
+      },
+      {
+        "end": "2024-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2024-05-01"
+      },
+      {
+        "end": "2024-09-08",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2024-09-08"
+      },
+      {
+        "end": "2024-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2024-02-02"
+      },
+      {
+        "end": "2024-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2024-10-31"
+      },
+      {
+        "end": "2024-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2024-06-19"
+      },
+      {
+        "end": "2025-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2024-12-26"
+      },
+      {
+        "end": "2024-05-12",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2024-05-12"
+      },
+      {
+        "end": "2024-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2024-01-01"
+      },
+      {
+        "end": "2024-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2024-06-01"
+      },
+      {
+        "end": "2024-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2024-03-01"
+      },
+      {
+        "end": "2024-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2024-03-17"
+      },
+      {
+        "end": "2024-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2024-06-01"
+      },
+      {
+        "end": "2024-11-28",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2024-11-28"
+      },
+      {
+        "end": "2024-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2024-02-14"
+      },
+      {
+        "end": "2025-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2024-12-01"
+      }
+    ],
+    "2025": [
+      {
+        "end": "2025-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2025-07-04"
+      },
+      {
+        "end": "2025-02-28",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2025-02-01"
+      },
+      {
+        "end": "2025-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2025-12-25"
+      },
+      {
+        "end": "2025-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2025-07-25"
+      },
+      {
+        "end": "2025-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2025-11-01"
+      },
+      {
+        "end": "2025-04-20",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2025-04-20"
+      },
+      {
+        "end": "2025-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2025-09-01"
+      },
+      {
+        "end": "2025-06-15",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2025-06-15"
+      },
+      {
+        "end": "2025-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2025-02-13"
+      },
+      {
+        "end": "2025-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2025-05-01"
+      },
+      {
+        "end": "2025-09-07",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2025-09-07"
+      },
+      {
+        "end": "2025-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2025-02-02"
+      },
+      {
+        "end": "2025-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2025-10-31"
+      },
+      {
+        "end": "2025-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2025-06-19"
+      },
+      {
+        "end": "2026-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2025-12-26"
+      },
+      {
+        "end": "2025-05-11",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2025-05-11"
+      },
+      {
+        "end": "2025-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2025-01-01"
+      },
+      {
+        "end": "2025-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2025-06-01"
+      },
+      {
+        "end": "2025-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2025-03-01"
+      },
+      {
+        "end": "2025-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2025-03-17"
+      },
+      {
+        "end": "2025-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2025-06-01"
+      },
+      {
+        "end": "2025-11-27",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2025-11-27"
+      },
+      {
+        "end": "2025-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2025-02-14"
+      },
+      {
+        "end": "2026-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2025-12-01"
+      }
+    ],
+    "2026": [
+      {
+        "end": "2026-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2026-07-04"
+      },
+      {
+        "end": "2026-02-28",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2026-02-01"
+      },
+      {
+        "end": "2026-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2026-12-25"
+      },
+      {
+        "end": "2026-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2026-07-25"
+      },
+      {
+        "end": "2026-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2026-11-01"
+      },
+      {
+        "end": "2026-04-05",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2026-04-05"
+      },
+      {
+        "end": "2026-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2026-09-01"
+      },
+      {
+        "end": "2026-06-21",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2026-06-21"
+      },
+      {
+        "end": "2026-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2026-02-13"
+      },
+      {
+        "end": "2026-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2026-05-01"
+      },
+      {
+        "end": "2026-09-13",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2026-09-13"
+      },
+      {
+        "end": "2026-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2026-02-02"
+      },
+      {
+        "end": "2026-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2026-10-31"
+      },
+      {
+        "end": "2026-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2026-06-19"
+      },
+      {
+        "end": "2027-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2026-12-26"
+      },
+      {
+        "end": "2026-05-10",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2026-05-10"
+      },
+      {
+        "end": "2026-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2026-01-01"
+      },
+      {
+        "end": "2026-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2026-06-01"
+      },
+      {
+        "end": "2026-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2026-03-01"
+      },
+      {
+        "end": "2026-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2026-03-17"
+      },
+      {
+        "end": "2026-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2026-06-01"
+      },
+      {
+        "end": "2026-11-26",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2026-11-26"
+      },
+      {
+        "end": "2026-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2026-02-14"
+      },
+      {
+        "end": "2027-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2026-12-01"
+      }
+    ],
+    "2027": [
+      {
+        "end": "2027-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2027-07-04"
+      },
+      {
+        "end": "2027-02-28",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2027-02-01"
+      },
+      {
+        "end": "2027-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2027-12-25"
+      },
+      {
+        "end": "2027-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2027-07-25"
+      },
+      {
+        "end": "2027-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2027-11-01"
+      },
+      {
+        "end": "2027-03-28",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2027-03-28"
+      },
+      {
+        "end": "2027-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2027-09-01"
+      },
+      {
+        "end": "2027-06-20",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2027-06-20"
+      },
+      {
+        "end": "2027-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2027-02-13"
+      },
+      {
+        "end": "2027-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2027-05-01"
+      },
+      {
+        "end": "2027-09-12",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2027-09-12"
+      },
+      {
+        "end": "2027-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2027-02-02"
+      },
+      {
+        "end": "2027-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2027-10-31"
+      },
+      {
+        "end": "2027-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2027-06-19"
+      },
+      {
+        "end": "2028-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2027-12-26"
+      },
+      {
+        "end": "2027-05-09",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2027-05-09"
+      },
+      {
+        "end": "2027-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2027-01-01"
+      },
+      {
+        "end": "2027-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2027-06-01"
+      },
+      {
+        "end": "2027-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2027-03-01"
+      },
+      {
+        "end": "2027-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2027-03-17"
+      },
+      {
+        "end": "2027-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2027-06-01"
+      },
+      {
+        "end": "2027-11-25",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2027-11-25"
+      },
+      {
+        "end": "2027-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2027-02-14"
+      },
+      {
+        "end": "2028-02-29",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2027-12-01"
+      }
+    ],
+    "2028": [
+      {
+        "end": "2028-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2028-07-04"
+      },
+      {
+        "end": "2028-02-29",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2028-02-01"
+      },
+      {
+        "end": "2028-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2028-12-25"
+      },
+      {
+        "end": "2028-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2028-07-25"
+      },
+      {
+        "end": "2028-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2028-11-01"
+      },
+      {
+        "end": "2028-04-16",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2028-04-16"
+      },
+      {
+        "end": "2028-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2028-09-01"
+      },
+      {
+        "end": "2028-06-18",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2028-06-18"
+      },
+      {
+        "end": "2028-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2028-02-13"
+      },
+      {
+        "end": "2028-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2028-05-01"
+      },
+      {
+        "end": "2028-09-10",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2028-09-10"
+      },
+      {
+        "end": "2028-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2028-02-02"
+      },
+      {
+        "end": "2028-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2028-10-31"
+      },
+      {
+        "end": "2028-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2028-06-19"
+      },
+      {
+        "end": "2029-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2028-12-26"
+      },
+      {
+        "end": "2028-05-14",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2028-05-14"
+      },
+      {
+        "end": "2028-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2028-01-01"
+      },
+      {
+        "end": "2028-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2028-06-01"
+      },
+      {
+        "end": "2028-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2028-03-01"
+      },
+      {
+        "end": "2028-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2028-03-17"
+      },
+      {
+        "end": "2028-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2028-06-01"
+      },
+      {
+        "end": "2028-11-23",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2028-11-23"
+      },
+      {
+        "end": "2028-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2028-02-14"
+      },
+      {
+        "end": "2029-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2028-12-01"
+      }
+    ],
+    "2029": [
+      {
+        "end": "2029-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2029-07-04"
+      },
+      {
+        "end": "2029-02-28",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2029-02-01"
+      },
+      {
+        "end": "2029-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2029-12-25"
+      },
+      {
+        "end": "2029-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2029-07-25"
+      },
+      {
+        "end": "2029-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2029-11-01"
+      },
+      {
+        "end": "2029-04-01",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2029-04-01"
+      },
+      {
+        "end": "2029-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2029-09-01"
+      },
+      {
+        "end": "2029-06-17",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2029-06-17"
+      },
+      {
+        "end": "2029-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2029-02-13"
+      },
+      {
+        "end": "2029-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2029-05-01"
+      },
+      {
+        "end": "2029-09-09",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2029-09-09"
+      },
+      {
+        "end": "2029-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2029-02-02"
+      },
+      {
+        "end": "2029-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2029-10-31"
+      },
+      {
+        "end": "2029-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2029-06-19"
+      },
+      {
+        "end": "2030-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2029-12-26"
+      },
+      {
+        "end": "2029-05-13",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2029-05-13"
+      },
+      {
+        "end": "2029-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2029-01-01"
+      },
+      {
+        "end": "2029-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2029-06-01"
+      },
+      {
+        "end": "2029-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2029-03-01"
+      },
+      {
+        "end": "2029-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2029-03-17"
+      },
+      {
+        "end": "2029-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2029-06-01"
+      },
+      {
+        "end": "2029-11-22",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2029-11-22"
+      },
+      {
+        "end": "2029-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2029-02-14"
+      },
+      {
+        "end": "2030-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2029-12-01"
+      }
+    ],
+    "2030": [
+      {
+        "end": "2030-07-04",
+        "name": "4th of July",
+        "occasion": "4th of July",
+        "source": "fixed date (07-04)",
+        "start": "2030-07-04"
+      },
+      {
+        "end": "2030-02-28",
+        "name": "Black History Month",
+        "occasion": "Black History Month",
+        "source": "fixed range (02-01 – 02-end)",
+        "start": "2030-02-01"
+      },
+      {
+        "end": "2030-12-25",
+        "name": "Christmas",
+        "occasion": "Christmas",
+        "source": "fixed date (12-25)",
+        "start": "2030-12-25"
+      },
+      {
+        "end": "2030-07-25",
+        "name": "Christmas in July",
+        "occasion": "Christmas in July",
+        "source": "fixed date (07-25)",
+        "start": "2030-07-25"
+      },
+      {
+        "end": "2030-11-02",
+        "name": "Dia de los Muertos",
+        "occasion": "Dia de los Muertos",
+        "source": "fixed range (11-01 – 11-02)",
+        "start": "2030-11-01"
+      },
+      {
+        "end": "2030-04-21",
+        "name": "Easter",
+        "occasion": "Easter",
+        "source": "rule: easter",
+        "start": "2030-04-21"
+      },
+      {
+        "end": "2030-11-30",
+        "name": "Fall",
+        "occasion": "Fall",
+        "source": "fixed range (09-01 – 11-30)",
+        "start": "2030-09-01"
+      },
+      {
+        "end": "2030-06-16",
+        "name": "Father’s Day",
+        "occasion": "Father’s Day",
+        "source": "rule: 3rd sun jun",
+        "start": "2030-06-16"
+      },
+      {
+        "end": "2030-02-13",
+        "name": "Galentine’s Day",
+        "occasion": "Galentine’s Day",
+        "source": "fixed date (02-13)",
+        "start": "2030-02-13"
+      },
+      {
+        "end": "2030-06-30",
+        "name": "Graduations",
+        "occasion": "Graduations",
+        "source": "fixed range (05-01 – 06-30)",
+        "start": "2030-05-01"
+      },
+      {
+        "end": "2030-09-08",
+        "name": "Grandparents Day",
+        "occasion": "Grandparents Day",
+        "source": "rule: sun after 1st mon sep",
+        "start": "2030-09-08"
+      },
+      {
+        "end": "2030-02-02",
+        "name": "Groundhog Day",
+        "occasion": "Groundhog Day",
+        "source": "fixed date (02-02)",
+        "start": "2030-02-02"
+      },
+      {
+        "end": "2030-10-31",
+        "name": "Halloween",
+        "occasion": "Halloween",
+        "source": "fixed date (10-31)",
+        "start": "2030-10-31"
+      },
+      {
+        "end": "2030-06-19",
+        "name": "Juneteenth",
+        "occasion": "Juneteenth",
+        "source": "fixed date (06-19)",
+        "start": "2030-06-19"
+      },
+      {
+        "end": "2031-01-01",
+        "name": "Kwanzaa",
+        "occasion": "Kwanzaa",
+        "source": "fixed range (12-26 – 01-01)",
+        "start": "2030-12-26"
+      },
+      {
+        "end": "2030-05-12",
+        "name": "Mother’s Day",
+        "occasion": "Mother’s Day",
+        "source": "rule: 2nd sun may",
+        "start": "2030-05-12"
+      },
+      {
+        "end": "2030-01-01",
+        "name": "New Year",
+        "occasion": "New Year",
+        "source": "fixed date (01-01)",
+        "start": "2030-01-01"
+      },
+      {
+        "end": "2030-06-30",
+        "name": "Pride",
+        "occasion": "Pride",
+        "source": "fixed range (06-01 – 06-30)",
+        "start": "2030-06-01"
+      },
+      {
+        "end": "2030-05-31",
+        "name": "Spring",
+        "occasion": "Spring",
+        "source": "fixed range (03-01 – 05-31)",
+        "start": "2030-03-01"
+      },
+      {
+        "end": "2030-03-17",
+        "name": "St. Patrick’s Day",
+        "occasion": "St. Patrick’s Day",
+        "source": "fixed date (03-17)",
+        "start": "2030-03-17"
+      },
+      {
+        "end": "2030-08-31",
+        "name": "Summer",
+        "occasion": "Summer",
+        "source": "fixed range (06-01 – 08-31)",
+        "start": "2030-06-01"
+      },
+      {
+        "end": "2030-11-28",
+        "name": "Thanksgiving",
+        "occasion": "Thanksgiving",
+        "source": "rule: 4th thu nov",
+        "start": "2030-11-28"
+      },
+      {
+        "end": "2030-02-14",
+        "name": "Valentine’s Day",
+        "occasion": "Valentine’s Day",
+        "source": "fixed date (02-14)",
+        "start": "2030-02-14"
+      },
+      {
+        "end": "2031-02-28",
+        "name": "Winter",
+        "occasion": "Winter",
+        "source": "fixed range (12-01 – 02-end)",
+        "start": "2030-12-01"
+      }
+    ]
+  },
+  "slug_cases": [
+    {
+      "slug": "mothers-day",
+      "text": "Mother’s Day",
+      "words": "mothers-day"
+    },
+    {
+      "slug": "st-patricks-day",
+      "text": "St. Patrick’s Day",
+      "words": "st-patricks-day"
+    },
+    {
+      "slug": "4th-of-july",
+      "text": "4th of July",
+      "words": "4th-of-july"
+    },
+    {
+      "slug": "dia-de-los-muertos",
+      "text": "Dia de los Muertos",
+      "words": "dia-de-los-muertos"
+    },
+    {
+      "slug": "galentines-day",
+      "text": "Galentine’s Day",
+      "words": "galentines-day"
+    },
+    {
+      "slug": "new-year",
+      "text": "New Year",
+      "words": "new-year"
+    },
+    {
+      "slug": "christmas-in-july",
+      "text": "Christmas in July",
+      "words": "christmas-in-july"
+    },
+    {
+      "slug": "black-history-month",
+      "text": "Black History Month",
+      "words": "black-history-month"
+    },
+    {
+      "slug": "obrien",
+      "text": "O'Brien",
+      "words": "obrien"
+    },
+    {
+      "slug": "spaced-out",
+      "text": "  Spaced   Out  ",
+      "words": "spaced-out"
+    },
+    {
+      "slug": "",
+      "text": "",
+      "words": ""
+    },
+    {
+      "slug": "n-code-day",
+      "text": "Ünïcode Day",
+      "words": "n-code-day"
+    },
+    {
+      "slug": "day-2",
+      "text": "Day 2",
+      "words": "day-2"
+    }
+  ],
+  "upcoming_by_today": [
+    {
+      "today": "2026-11-30",
+      "undated": [
+        "Diwali",
+        "Eid",
+        "Hanukkah",
+        "Lunar New Year",
+        "Passover",
+        "Rosh Hashanah"
+      ],
+      "upcoming": [
+        {
+          "date_label": "1 Sep – 30 Nov 2026",
+          "days_until": 0,
+          "end": "2026-11-30",
+          "name": "Fall",
+          "occasion": "Fall",
+          "other_sources": "",
+          "source": "fixed range (09-01 – 11-30)",
+          "start": "2026-09-01",
+          "when_label": "in progress (until 30 Nov)"
+        },
+        {
+          "date_label": "1 Dec 2026 – 28 Feb 2027",
+          "days_until": 1,
+          "end": "2027-02-28",
+          "name": "Winter",
+          "occasion": "Winter",
+          "other_sources": "",
+          "source": "fixed range (12-01 – 02-end)",
+          "start": "2026-12-01",
+          "when_label": "tomorrow"
+        },
+        {
+          "date_label": "Fri 25 Dec 2026",
+          "days_until": 25,
+          "end": "2026-12-25",
+          "name": "Christmas",
+          "occasion": "Christmas",
+          "other_sources": "",
+          "source": "fixed date (12-25)",
+          "start": "2026-12-25",
+          "when_label": "in 25 days"
+        },
+        {
+          "date_label": "26 Dec 2026 – 1 Jan 2027",
+          "days_until": 26,
+          "end": "2027-01-01",
+          "name": "Kwanzaa",
+          "occasion": "Kwanzaa",
+          "other_sources": "",
+          "source": "fixed range (12-26 – 01-01)",
+          "start": "2026-12-26",
+          "when_label": "in 26 days"
+        },
+        {
+          "date_label": "Fri 1 Jan 2027",
+          "days_until": 32,
+          "end": "2027-01-01",
+          "name": "New Year",
+          "occasion": "New Year",
+          "other_sources": "",
+          "source": "fixed date (01-01)",
+          "start": "2027-01-01",
+          "when_label": "in 32 days"
+        },
+        {
+          "date_label": "1–28 Feb 2027",
+          "days_until": 63,
+          "end": "2027-02-28",
+          "name": "Black History Month",
+          "occasion": "Black History Month",
+          "other_sources": "",
+          "source": "fixed range (02-01 – 02-end)",
+          "start": "2027-02-01",
+          "when_label": "in 63 days"
+        },
+        {
+          "date_label": "Tue 2 Feb 2027",
+          "days_until": 64,
+          "end": "2027-02-02",
+          "name": "Groundhog Day",
+          "occasion": "Groundhog Day",
+          "other_sources": "",
+          "source": "fixed date (02-02)",
+          "start": "2027-02-02",
+          "when_label": "in 64 days"
+        },
+        {
+          "date_label": "Sat 13 Feb 2027",
+          "days_until": 75,
+          "end": "2027-02-13",
+          "name": "Galentine’s Day",
+          "occasion": "Galentine’s Day",
+          "other_sources": "",
+          "source": "fixed date (02-13)",
+          "start": "2027-02-13",
+          "when_label": "in 75 days"
+        },
+        {
+          "date_label": "Sun 14 Feb 2027",
+          "days_until": 76,
+          "end": "2027-02-14",
+          "name": "Valentine’s Day",
+          "occasion": "Valentine’s Day",
+          "other_sources": "",
+          "source": "fixed date (02-14)",
+          "start": "2027-02-14",
+          "when_label": "in 76 days"
+        }
+      ],
+      "years": [
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "today": "2026-07-01",
+      "undated": [
+        "Diwali",
+        "Eid",
+        "Hanukkah",
+        "Lunar New Year",
+        "Passover",
+        "Rosh Hashanah"
+      ],
+      "upcoming": [
+        {
+          "date_label": "1 Jun – 31 Aug 2026",
+          "days_until": 0,
+          "end": "2026-08-31",
+          "name": "Summer",
+          "occasion": "Summer",
+          "other_sources": "",
+          "source": "fixed range (06-01 – 08-31)",
+          "start": "2026-06-01",
+          "when_label": "in progress (until 31 Aug)"
+        },
+        {
+          "date_label": "Sat 4 Jul 2026",
+          "days_until": 3,
+          "end": "2026-07-04",
+          "name": "4th of July",
+          "occasion": "4th of July",
+          "other_sources": "",
+          "source": "fixed date (07-04)",
+          "start": "2026-07-04",
+          "when_label": "in 3 days"
+        },
+        {
+          "date_label": "Sat 25 Jul 2026",
+          "days_until": 24,
+          "end": "2026-07-25",
+          "name": "Christmas in July",
+          "occasion": "Christmas in July",
+          "other_sources": "",
+          "source": "fixed date (07-25)",
+          "start": "2026-07-25",
+          "when_label": "in 24 days"
+        },
+        {
+          "date_label": "1 Sep – 30 Nov 2026",
+          "days_until": 62,
+          "end": "2026-11-30",
+          "name": "Fall",
+          "occasion": "Fall",
+          "other_sources": "",
+          "source": "fixed range (09-01 – 11-30)",
+          "start": "2026-09-01",
+          "when_label": "in 62 days"
+        },
+        {
+          "date_label": "Sun 13 Sep 2026",
+          "days_until": 74,
+          "end": "2026-09-13",
+          "name": "Grandparents Day",
+          "occasion": "Grandparents Day",
+          "other_sources": "",
+          "source": "rule: sun after 1st mon sep",
+          "start": "2026-09-13",
+          "when_label": "in 74 days"
+        }
+      ],
+      "years": [
+        2025,
+        2026,
+        2027
+      ]
+    },
+    {
+      "today": "2027-01-20",
+      "undated": [
+        "Diwali",
+        "Eid",
+        "Hanukkah",
+        "Lunar New Year",
+        "Passover",
+        "Rosh Hashanah"
+      ],
+      "upcoming": [
+        {
+          "date_label": "1 Dec 2026 – 28 Feb 2027",
+          "days_until": 0,
+          "end": "2027-02-28",
+          "name": "Winter",
+          "occasion": "Winter",
+          "other_sources": "",
+          "source": "fixed range (12-01 – 02-end)",
+          "start": "2026-12-01",
+          "when_label": "in progress (until 28 Feb)"
+        },
+        {
+          "date_label": "1–28 Feb 2027",
+          "days_until": 12,
+          "end": "2027-02-28",
+          "name": "Black History Month",
+          "occasion": "Black History Month",
+          "other_sources": "",
+          "source": "fixed range (02-01 – 02-end)",
+          "start": "2027-02-01",
+          "when_label": "in 12 days"
+        },
+        {
+          "date_label": "Tue 2 Feb 2027",
+          "days_until": 13,
+          "end": "2027-02-02",
+          "name": "Groundhog Day",
+          "occasion": "Groundhog Day",
+          "other_sources": "",
+          "source": "fixed date (02-02)",
+          "start": "2027-02-02",
+          "when_label": "in 13 days"
+        },
+        {
+          "date_label": "Sat 13 Feb 2027",
+          "days_until": 24,
+          "end": "2027-02-13",
+          "name": "Galentine’s Day",
+          "occasion": "Galentine’s Day",
+          "other_sources": "",
+          "source": "fixed date (02-13)",
+          "start": "2027-02-13",
+          "when_label": "in 24 days"
+        },
+        {
+          "date_label": "Sun 14 Feb 2027",
+          "days_until": 25,
+          "end": "2027-02-14",
+          "name": "Valentine’s Day",
+          "occasion": "Valentine’s Day",
+          "other_sources": "",
+          "source": "fixed date (02-14)",
+          "start": "2027-02-14",
+          "when_label": "in 25 days"
+        },
+        {
+          "date_label": "1 Mar – 31 May 2027",
+          "days_until": 40,
+          "end": "2027-05-31",
+          "name": "Spring",
+          "occasion": "Spring",
+          "other_sources": "",
+          "source": "fixed range (03-01 – 05-31)",
+          "start": "2027-03-01",
+          "when_label": "in 40 days"
+        },
+        {
+          "date_label": "Wed 17 Mar 2027",
+          "days_until": 56,
+          "end": "2027-03-17",
+          "name": "St. Patrick’s Day",
+          "occasion": "St. Patrick’s Day",
+          "other_sources": "",
+          "source": "fixed date (03-17)",
+          "start": "2027-03-17",
+          "when_label": "in 56 days"
+        },
+        {
+          "date_label": "Sun 28 Mar 2027",
+          "days_until": 67,
+          "end": "2027-03-28",
+          "name": "Easter",
+          "occasion": "Easter",
+          "other_sources": "",
+          "source": "rule: easter",
+          "start": "2027-03-28",
+          "when_label": "in 67 days"
+        }
+      ],
+      "years": [
+        2026,
+        2027,
+        2028
+      ]
+    },
+    {
+      "today": "2027-04-15",
+      "undated": [
+        "Diwali",
+        "Eid",
+        "Hanukkah",
+        "Lunar New Year",
+        "Passover",
+        "Rosh Hashanah"
+      ],
+      "upcoming": [
+        {
+          "date_label": "1 Mar – 31 May 2027",
+          "days_until": 0,
+          "end": "2027-05-31",
+          "name": "Spring",
+          "occasion": "Spring",
+          "other_sources": "",
+          "source": "fixed range (03-01 – 05-31)",
+          "start": "2027-03-01",
+          "when_label": "in progress (until 31 May)"
+        },
+        {
+          "date_label": "1 May – 30 Jun 2027",
+          "days_until": 16,
+          "end": "2027-06-30",
+          "name": "Graduations",
+          "occasion": "Graduations",
+          "other_sources": "",
+          "source": "fixed range (05-01 – 06-30)",
+          "start": "2027-05-01",
+          "when_label": "in 16 days"
+        },
+        {
+          "date_label": "Sun 9 May 2027",
+          "days_until": 24,
+          "end": "2027-05-09",
+          "name": "Mother’s Day",
+          "occasion": "Mother’s Day",
+          "other_sources": "",
+          "source": "rule: 2nd sun may",
+          "start": "2027-05-09",
+          "when_label": "in 24 days"
+        },
+        {
+          "date_label": "1–30 Jun 2027",
+          "days_until": 47,
+          "end": "2027-06-30",
+          "name": "Pride",
+          "occasion": "Pride",
+          "other_sources": "",
+          "source": "fixed range (06-01 – 06-30)",
+          "start": "2027-06-01",
+          "when_label": "in 47 days"
+        },
+        {
+          "date_label": "1 Jun – 31 Aug 2027",
+          "days_until": 47,
+          "end": "2027-08-31",
+          "name": "Summer",
+          "occasion": "Summer",
+          "other_sources": "",
+          "source": "fixed range (06-01 – 08-31)",
+          "start": "2027-06-01",
+          "when_label": "in 47 days"
+        },
+        {
+          "date_label": "Sat 19 Jun 2027",
+          "days_until": 65,
+          "end": "2027-06-19",
+          "name": "Juneteenth",
+          "occasion": "Juneteenth",
+          "other_sources": "",
+          "source": "fixed date (06-19)",
+          "start": "2027-06-19",
+          "when_label": "in 65 days"
+        },
+        {
+          "date_label": "Sun 20 Jun 2027",
+          "days_until": 66,
+          "end": "2027-06-20",
+          "name": "Father’s Day",
+          "occasion": "Father’s Day",
+          "other_sources": "",
+          "source": "rule: 3rd sun jun",
+          "start": "2027-06-20",
+          "when_label": "in 66 days"
+        },
+        {
+          "date_label": "Sun 4 Jul 2027",
+          "days_until": 80,
+          "end": "2027-07-04",
+          "name": "4th of July",
+          "occasion": "4th of July",
+          "other_sources": "",
+          "source": "fixed date (07-04)",
+          "start": "2027-07-04",
+          "when_label": "in 80 days"
+        }
+      ],
+      "years": [
+        2026,
+        2027,
+        2028
+      ]
+    }
+  ],
+  "when_label_cases": [
+    {
+      "end": "2026-12-01",
+      "label": "tomorrow",
+      "start": "2026-12-01",
+      "today": "2026-11-30"
+    },
+    {
+      "end": "2026-12-05",
+      "label": "in 5 days",
+      "start": "2026-12-05",
+      "today": "2026-11-30"
+    },
+    {
+      "end": "2026-11-30",
+      "label": "today",
+      "start": "2026-11-30",
+      "today": "2026-11-30"
+    },
+    {
+      "end": "2026-11-30",
+      "label": "in progress (until 30 Nov)",
+      "start": "2026-11-01",
+      "today": "2026-11-20"
+    }
+  ]
+}

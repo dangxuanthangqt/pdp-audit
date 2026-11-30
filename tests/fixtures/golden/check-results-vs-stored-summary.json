@@ -1,0 +1,113 @@
+{
+  "check_items": 17,
+  "products": 8257,
+  "products_in_catalog": 8256,
+  "products_scanned": 1581,
+  "rows": 140369,
+  "rows_per_check_item": {
+    "desc_cover_inside": 8257,
+    "desc_present": 8257,
+    "desc_spelling": 8257,
+    "name_duplicate": 8257,
+    "name_format": 8257,
+    "name_license": 8257,
+    "name_odoo": 8257,
+    "name_pack_hyphen": 8257,
+    "name_pattern": 8257,
+    "name_recipient": 8257,
+    "name_spelling": 8257,
+    "name_trademark": 8257,
+    "odoo_compare_at": 8257,
+    "odoo_msrp": 8257,
+    "odoo_retail": 8257,
+    "price": 8257,
+    "price_signals": 8257
+  },
+  "rows_per_product": {
+    "17": 8257
+  },
+  "status_counts": {
+    "FAIL": 236,
+    "MANUAL": 989,
+    "NO_REFERENCE": 57,
+    "PASS": 121102,
+    "SKIPPED": 17985
+  },
+  "vs_stored": {
+    "scanned_rows_same_status": 26876,
+    "scanned_rows_status_changed": 1,
+    "stored_row_missing": 0,
+    "transitions_by_check_item": {
+      "desc_cover_inside": {
+        "MANUAL->MANUAL": 24,
+        "PASS->PASS": 182,
+        "SKIPPED->SKIPPED": 1375
+      },
+      "desc_present": {
+        "MANUAL->MANUAL": 70,
+        "PASS->PASS": 1511
+      },
+      "desc_spelling": {
+        "MANUAL->MANUAL": 26,
+        "PASS->PASS": 1555
+      },
+      "name_duplicate": {
+        "FAIL->FAIL": 6,
+        "PASS->PASS": 1575
+      },
+      "name_format": {
+        "FAIL->FAIL": 2,
+        "MANUAL->MANUAL": 3,
+        "PASS->PASS": 1576
+      },
+      "name_license": {
+        "PASS->PASS": 108,
+        "SKIPPED->SKIPPED": 1473
+      },
+      "name_odoo": {
+        "FAIL->FAIL": 5,
+        "PASS->PASS": 1576
+      },
+      "name_pack_hyphen": {
+        "PASS->PASS": 1581
+      },
+      "name_pattern": {
+        "FAIL->FAIL": 13,
+        "PASS->PASS": 1568
+      },
+      "name_recipient": {
+        "FAIL->FAIL": 1,
+        "MANUAL->MANUAL": 30,
+        "PASS->PASS": 1078,
+        "SKIPPED->SKIPPED": 472
+      },
+      "name_spelling": {
+        "PASS->PASS": 1581
+      },
+      "name_trademark": {
+        "PASS->PASS": 1581
+      },
+      "odoo_compare_at": {
+        "PASS->PASS": 1581
+      },
+      "odoo_msrp": {
+        "FAIL->FAIL": 1,
+        "PASS->FAIL": 1,
+        "PASS->PASS": 1450,
+        "SKIPPED->SKIPPED": 129
+      },
+      "odoo_retail": {
+        "PASS->PASS": 1581
+      },
+      "price": {
+        "FAIL->FAIL": 2,
+        "MANUAL->MANUAL": 20,
+        "NO_REFERENCE->NO_REFERENCE": 19,
+        "PASS->PASS": 1540
+      },
+      "price_signals": {
+        "PASS->PASS": 1581
+      }
+    }
+  }
+}
