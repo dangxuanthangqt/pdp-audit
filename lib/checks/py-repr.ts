@@ -43,6 +43,17 @@ export function pyRepr(v: unknown): string {
   return pyStr(v);
 }
 
+/** Python truthiness: None, False, 0, 0.0, "" and empty containers are falsy. */
+export function pyTruthy(v: unknown): boolean {
+  if (v === null || v === undefined || v === false || v === '') return false;
+  if (typeof v === 'number') return v !== 0; // NaN is truthy in Python too
+  if (v instanceof PyFloat) return v.value !== 0;
+  if (Array.isArray(v)) return v.length > 0;
+  if (v instanceof Set || v instanceof Map) return v.size > 0;
+  if (typeof v === 'object') return Object.keys(v).length > 0;
+  return true;
+}
+
 /** `str(x)`: a str as is, everything else as its repr. */
 export function pyStr(v: unknown): string {
   if (typeof v === 'string') return v;
