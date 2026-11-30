@@ -1,0 +1,124 @@
+// Browser side of the mutation API (route handlers of phases 05/06). Every endpoint the pages call is named here and
+// nowhere else, so wiring or renaming a route is a one-file change. A rejected call carries a readable message; callers
+// keep the user's input and show the message in a toast.
+
+import { z } from 'zod';
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly body: unknown,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+const ErrorBody = z.object({ error: z.string().optional(), detail: z.string().optional(), message: z.string().optional() });
+
+function messageOf(status: number, body: unknown): string {
+  const parsed = ErrorBody.safeParse(body);
+  const text = parsed.success ? (parsed.data.error ?? parsed.data.detail ?? parsed.data.message) : undefined;
+  return text ?? `Máy chủ trả về lỗi ${status}`;
+}
+
+async function readBody(res: Response): Promise<unknown> {
+  try {
+    return await res.json();
+  } catch {
+    return null; // empty or non-JSON body
+  }
+}
+
+/** Send JSON (or a FormData) and return the parsed body. Network failure and non-2xx both reject with an ApiError. */
+export async function apiSend(url: string, body: unknown, method: 'POST' | 'PUT' | 'DELETE' = 'POST'): Promise<unknown> {
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: isForm ? undefined : { 'content-type': 'application/json' },
+      body: isForm ? body : JSON.stringify(body ?? {}),
+    });
+  } catch {
+    throw new ApiError('Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.', 0, null);
+  }
+  const parsed = await readBody(res);
+  if (!res.ok) throw new ApiError(messageOf(res.status, parsed), res.status, parsed);
+  return parsed;
+}
+
+export const API = {
+  reviews: '/api/reviews',
+  reviewsBulk: '/api/reviews/bulk',
+  signoffs: '/api/signoffs',
+  doneAllPass: (handle: string) => `/api/collections/${encodeURIComponent(handle)}/done-all-pass`,
+  jobs: '/api/jobs',
+  odooUpload: '/api/sources/odoo/upload',
+  rateLimitLog: '/api/sources/rate-limit-log',
+  export: '/api/export',
+} as const;
+
+// ---- reviews and sign-offs (body shapes: tests/helpers/contracts/web-contract.ts)
+
+export interface ReviewChange {
+  /** '' clears the review status. */
+  review_status?: string;
+  note?: string;
+  rule_wrong?: boolean;
+}
+export interface RowRef {
+  key: string;
+  handle: string;
+  item: string;
+}
+
+export const saveReview = (row: RowRef, change: ReviewChange) => apiSend(API.reviews, { ...row, ...change });
+export const saveBulkReview = (rows: readonly RowRef[], review_status: string) => apiSend(API.reviewsBulk, { rows, review_status });
+export const markDone = (handles: readonly string[], note?: string) => apiSend(API.signoffs, { action: 'done', handles, ...(note ? { note } : {}) });
+export const undoDone = (key: string, handle: string) => apiSend(API.signoffs, { action: 'undo', key, handle });
+export const saveSignoffNote = (key: string, note: string) => apiSend(API.signoffs, { action: 'note', key, note });
+
+const DoneAllPassResult = z.object({ done: z.number().int() });
+export async function doneAllPass(handle: string): Promise<number> {
+  const body = await apiSend(API.doneAllPass(handle), {});
+  const parsed = DoneAllPassResult.safeParse(body);
+  if (!parsed.success) throw new ApiError('Máy chủ trả về dữ liệu "Done mọi sản phẩm PASS" sai dạng.', 200, body);
+  return parsed.data.done;
+}
+
+// ---- jobs (phase 05: POST /api/jobs {type, payload} -> the job, bare or under `job`)
+
+export type JobType = 'catalog' | 'scan' | 'season' | 'holidays' | 'check-access';
+
+const JobRef = z.union([z.object({ id: z.number().int() }), z.object({ job: z.object({ id: z.number().int() }) }), z.object({ job_id: z.number().int() })]);
+
+/** The id of the job named by an API body (`{id}`, `{job: {id}}` or `{job_id}`), or null when the body names none. */
+export function jobIdFrom(body: unknown): number | null {
+  const parsed = JobRef.safeParse(body);
+  if (!parsed.success) return null;
+  const ref = parsed.data;
+  return 'job' in ref ? ref.job.id : 'job_id' in ref ? ref.job_id : ref.id;
+}
+
+/** Result of asking for a job: `existing` = the server refused a duplicate and named the job that already runs. */
+export interface JobTicket {
+  id: number;
+  existing: boolean;
+}
+
+export async function createJob(type: JobType, payload: Record<string, unknown> = {}): Promise<JobTicket> {
+  try {
+    const body = await apiSend(API.jobs, { type, payload });
+    const id = jobIdFrom(body);
+    if (id === null) throw new ApiError('Máy chủ không trả về mã job.', 200, body);
+    return { id, existing: false };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 409) {
+      const id = jobIdFrom(error.body);
+      if (id !== null) return { id, existing: true };
+    }
+    throw error;
+  }
+}
