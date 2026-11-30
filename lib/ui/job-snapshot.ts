@@ -1,4 +1,4 @@
-import type { JobStatus } from '@/lib/db/schema/jobs';
+import type { JobStatus } from '@/lib/domain/job-status';
 import type { z } from 'zod';
 import { Job } from '@/lib/views/types';
 

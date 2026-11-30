@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { JOB_STATUSES } from '@/lib/db/schema/jobs';
+import { JOB_STATUSES as DB_JOB_STATUSES } from '@/lib/db/schema/jobs';
+import { JOB_STATUSES } from '@/lib/domain/job-status';
 import { fetchJobSnapshot, isTerminal, jobSnapshotSchema } from '@/lib/ui/job-snapshot';
 import { Job } from '@/lib/views/types';
 
@@ -21,7 +22,8 @@ describe('job wire shape: one schema for contract, API and UI', () => {
     expect(Object.keys(jobSnapshotSchema.shape).sort()).toEqual(['error', 'id', 'progress_current', 'progress_message', 'progress_total', 'status']);
   });
 
-  it('uses the single JobStatus list of the db schema', () => {
+  it('uses one JobStatus list, equal to the db schema one (that module is not imported by client code: it drags drizzle in)', () => {
+    expect([...JOB_STATUSES]).toEqual([...DB_JOB_STATUSES]);
     expect(jobSnapshotSchema.shape.status.options).toEqual([...JOB_STATUSES]);
     expect(Job.shape.status.options).toEqual([...JOB_STATUSES]);
   });

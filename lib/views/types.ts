@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
 import { AREAS, ITEM_LABEL } from '@/lib/domain/check-items';
 import { MEMBERSHIPS } from '@/lib/domain/product';
-import { JOB_STATUSES } from '@/lib/db/schema/jobs';
+import { JOB_STATUSES } from '@/lib/domain/job-status';
 
 export const VIEW_CONTRACT_VERSION = 1;
 
@@ -166,7 +166,7 @@ export const MismatchGroup = z.object({
  * the route handler returns the column names as they are, and the UI snapshot (lib/ui/job-snapshot.ts) is `Job.pick(...)`
  * of this schema, so there is exactly one wire shape. `progress_current` is always present (db default 0);
  * `progress_total` / `progress_message` / `error` are present but null when unknown. A response without these keys is an
- * API bug and is rejected, not shown as an indeterminate bar. The status list is the db schema's `JOB_STATUSES`.
+ * API bug and is rejected, not shown as an indeterminate bar. The status list is `JOB_STATUSES` (lib/domain/job-status.ts, kept equal to the db schema's by a test).
  */
 export const Job = z.object({
   id: z.number().int(), type: z.string(), status: z.enum(JOB_STATUSES), payload: z.unknown(),
