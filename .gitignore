@@ -42,5 +42,6 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Local agent memory written by tooling
-.claude/
+# Local agent memory written by tooling; the project's Claude Code commands (.claude/commands/) are tracked
+.claude/*
+!.claude/commands/

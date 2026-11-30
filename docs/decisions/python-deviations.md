@@ -1,6 +1,6 @@
 # Deliberate deviations from the Python tool
 
-Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source. Python is the authority for business behaviour; each entry below is a
+Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09). Python is the authority for business behaviour; each entry below is a
 user decision to behave differently, with where it lives and how it is tested. Python quirks kept or dropped for parity
 are listed separately in `python-bugs-found.md`; changed ported test assertions in `_deviations` of `tests/port-map.json`.
 
@@ -84,3 +84,39 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | An answer without the `products` key (or `null`), or a list of 0 products, ends the `catalog` job `failed` (`CatalogRefreshFailed`, `lib/scan/catalog.ts`): nothing is stored and `catalog_refreshed_at` / `catalog_count` keep their values. The plain list methods of `Storefront` keep Python's behaviour for the ported callers |
 | Why | A storefront outage or API change must not look like an empty catalog (follow-up group C) |
 | Tests | `tests/unit/scan-extra/catalog-guard-and-store.test.ts` |
+
+## 10. Image batch folder: `ai-queue/<collection>/` with `images/` and `results/`, parts written by the app
+
+| | |
+|---|---|
+| Python | `build_batch` writes `data/cache/image_batches/<collection>/manifest.json`, the images in `<handle>/w600/NN.ext` next to it, and `results_path` = `<batch>/results.json` (renamed `results-<time>.json` when a new batch starts). Parts for sub-agents come from a split script in IMAGE_CHECK_NOTES.md; they write `results-part-N.json` next to the manifest. `import_results` reads the manifest next to the results file |
+| Port | `ai-queue/<collection>/` (project root, `PDP_AI_QUEUE_DIR`): images in `images/<handle>/w600/NN.ext`, results in `results/*.json` (`results_path` = `results/results.json`), and above 15 products the job writes `manifest-part-N.json` itself (the split script's algorithm with n = ceil(products / 25); an empty last part is not written). A new batch also moves a non-empty `results/` aside as `results-<time>/`. The import reads the manifest next to the file, or one folder up for a file in `results/`. Manifest keys, values and layout are Python's (`tests/unit/image-check-extra/manifest-matches-python.test.ts`); the paths differ |
+| Why | Plan phase 09: one folder Claude Code may read and write, product folders apart from the manifest and results, no scratch script; old results must not be re-imported by a batch import against a new manifest |
+| Tests | `manifest-matches-python.test.ts`, `batch-scope-and-status.test.ts`, `batch-import.test.ts` (all in `tests/unit/image-check-extra/`) |
+
+## 11. Image-check import reads only inside the AI queue, and a batch import is all or nothing
+
+| | |
+|---|---|
+| Python | `image-import <path>` reads any file; one file per run, all of it or nothing (`ImportProblem`); `str(handle)` of an unhashable handle crashes the validation |
+| Port | The job, the CLI and the route accept only a path that resolves inside the AI queue after following symlinks (traversal, absolute paths and links out are refused, `lib/image-check/queue-paths.ts`); the route takes a collection handle and a file name, never a path. A batch folder imports every `results/*.json` in natural order: all files are validated first and one problem anywhere stores nothing; the message lists each file's problems under its name (a single file gets Python's message unchanged). A handle that is not a string is reported as `unknown handle`. An image whose product handle is not a plain Shopify handle is not downloaded (reported in `image_errors`) |
+| Why | Security requirement of phase 09 (Claude Code writes the files; nothing outside the queue may be read); the web "Nhập kết quả" imports a whole batch |
+| Tests | `queue-paths-guard.test.ts`, `batch-import.test.ts`, `image-jobs.test.ts`, `image-check-routes.test.ts`, `image-cli.test.ts` |
+
+## 12. Prompt version, reviewer feedback and page + bubble batches (additions)
+
+| | |
+|---|---|
+| Python | None of these: one collection per batch, no record of which prompt graded a result, no way to mark an AI verdict right or wrong |
+| Port | `prompt_version` at the top level of `manifest.json` (validators ignore unknown top-level keys) and in `image_checks.prompt_version` on import; "Đúng/Sai" per check in `image_checks.feedback`, kept as history per prompt version, with an accuracy report (`lib/image-check/feedback.ts`); `image-prepare {bubbles: true}` / `image-batch --bubbles` takes a page and its bubbles, each product once. The CLI runs `image-batch` and `image-import` as jobs on the shared queue (like every command but `status` and `export`), refuses `--no-sentiment` with `--only-sentiment` (Python would select nothing) and a `--limit` below 1, and an unscanned collection says `Run: scan -c <handle>` like the `check` job |
+| Why | Plan phase 09 (allowed additions: prepare / import on the web, prompt version, Đúng/Sai) |
+| Tests | `feedback-accuracy.test.ts`, `prompt-version-and-docs.test.ts`, `batch-scope-and-status.test.ts`, `image-cli.test.ts` |
+
+## 13. A migrated image result without a fingerprint can go stale
+
+| | |
+|---|---|
+| Python | `is_stale` is false for a result without a fingerprint: such a result (older than fingerprints) never becomes PENDING again |
+| Port | The cutover copy fills the new `image_checks.fingerprint` column with the fingerprint recorded in Python's result when there is one (a result already out of date in Python stays out of date), else with the fingerprint of the product as migrated, recomputed by `lib/image-check/fingerprint.ts`; the next change of images or text then marks it PENDING. On the golden database every result carries its fingerprint and 742/742 recompute to the stored value |
+| Why | Follow-up of the group A review: the column is new, so it is computed at migration, never left empty |
+| Tests | `tests/unit/image-check-extra/migrate-image-fingerprint.test.ts`; with `PARITY_PYTHON_DB`, `tests/unit/signoff-extra/python-db-fingerprints.test.ts` and `tests/unit/migrate-extra/migrate-golden-db.test.ts` |
