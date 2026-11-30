@@ -36,11 +36,11 @@ function asPythonDump(v: unknown): unknown {
 describe('rule and config files are byte-identical copies of the Python tool', () => {
   it.each(Object.entries(copied.files))('%s', (file, want) => {
     expect(sha(path.join(ROOT, file)), `${file} must not be edited or re-formatted`).toBe(want);
-    const original = file.startsWith('rules/')
-      ? path.join(PY_ROOT, 'data', file)
-      : file.startsWith('docs/')
-        ? path.join(PY_ROOT, 'docs', path.basename(file))
-        : path.join(PY_ROOT, file);
+    // The YAML is the contract with the Python tool, so it is also compared with the live original when it is next to
+    // this checkout. The business-rule docs (PROGRESS.md, ...) are living documents in Python and change daily: they
+    // are pinned by the committed hash only, never against the live copy.
+    if (!file.endsWith('.yaml')) return;
+    const original = file.startsWith('rules/') ? path.join(PY_ROOT, 'data', file) : path.join(PY_ROOT, file);
     if (fs.existsSync(original)) expect(sha(original), `the Python original of ${file} changed since the copy`).toBe(want);
   });
 
