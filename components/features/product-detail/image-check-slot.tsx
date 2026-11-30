@@ -1,19 +1,34 @@
 import type { ReactNode } from 'react';
+import { z } from 'zod';
+import { ImageFeedback } from '@/components/features/image-check/image-feedback';
+import type { ImageCheckLine } from '@/components/features/image-check/image-feedback-item';
 import { CheckDetails } from '@/components/features/listing/check-details';
 import { Panel } from '@/components/features/shared/panel';
 import { StatusBadge } from '@/components/status/status-badge';
 import { IMAGE_ITEM } from '@/lib/domain/check-items';
+import { IMAGE_CHECK_LABELS } from '@/lib/views/image-row';
 import type { ProductDetail } from '@/lib/views/types';
 
 interface ImageCheckSlotProps {
   product: ProductDetail;
-  /** Phase 09 mounts the Đúng/Sai image-check controls here. */
+  /** Anything else for this panel, shown under the Đúng/Sai controls. */
   children?: ReactNode;
 }
 
+const StoredChecks = z.record(z.string(), z.object({ status: z.string(), reason: z.string().optional().catch(undefined) })).catch({});
+
+/** The six AI verdicts of the stored image check, in Python's order, with the key the feedback API needs. */
+function imageCheckLines(detail: Record<string, unknown>): ImageCheckLine[] {
+  const stored = StoredChecks.parse(detail.checks);
+  return Object.entries(IMAGE_CHECK_LABELS).flatMap(([key, label]) => {
+    const c = stored[key];
+    return c ? [{ key, label, status: c.status, reason: c.reason ?? '' }] : [];
+  });
+}
+
 /**
- * "Đúng/Sai ảnh": the image-vs-description result of this product (the `image_desc` row of the read model) and the place where
- * phase 09 plugs its review controls. Without a result the product simply has no image check yet.
+ * "Đúng/Sai ảnh": the image-vs-description result of this product (the `image_desc` row of the read model) and the
+ * reviewer's Đúng/Sai on each of its six AI checks. Without a result the product simply has no image check yet.
  */
 export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
   const row = product.rows.find((r) => r.item === IMAGE_ITEM);
@@ -24,6 +39,7 @@ export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
           <StatusBadge status={row.status} />
           {row.reason ? <p lang="en" className="text-sm">{row.reason}</p> : null}
           <CheckDetails row={row} />
+          <ImageFeedback handle={product.handle} checks={imageCheckLines(row.detail)} />
         </div>
       ) : (
         <p className="text-sm text-foreground-body">Sản phẩm này chưa có kết quả kiểm tra ảnh.</p>
