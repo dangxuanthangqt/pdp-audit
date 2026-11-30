@@ -72,3 +72,8 @@ export function breadcrumbsForPath(pathname: string): Crumb[] {
   crumbs[crumbs.length - 1] = { label: last.label };
   return crumbs;
 }
+
+/** Trail for a detail page that shows the name of the item instead of its handle: Dashboard > section > name. */
+export function detailCrumbs(section: { label: string; href: string }, name: string): Crumb[] {
+  return [{ label: NAV_ITEMS[0]!.label, href: '/' }, section, { label: name }];
+}

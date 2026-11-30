@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/ui/cn';
-import type { FilterField } from '@/lib/ui/url-filters';
+import { TOGGLE_ON, type FilterField } from '@/lib/ui/url-filters';
 import { useUrlFilters } from '@/lib/ui/use-url-filters';
 
 interface FilterBarProps {
@@ -61,6 +61,22 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
     <form role="search" onSubmit={(e) => e.preventDefault()} className={cn('flex flex-wrap items-end gap-3', className)}>
       {fields.map((field) => {
         const id = `filter-${field.key}`;
+        if (field.type === 'toggle') {
+          return (
+            <div key={field.key} className="flex min-h-11 items-center gap-2">
+              <input
+                id={id}
+                type="checkbox"
+                checked={values[field.key] === TOGGLE_ON}
+                onChange={(e) => setFilters({ [field.key]: e.target.checked ? TOGGLE_ON : '' })}
+                className="size-[18px] accent-primary"
+              />
+              <label htmlFor={id} className="text-sm font-semibold text-foreground">
+                {field.label}
+              </label>
+            </div>
+          );
+        }
         return (
           <div key={field.key} className="flex min-w-40 flex-1 flex-col gap-1 sm:max-w-xs">
             <label htmlFor={id} className="text-xs font-semibold text-foreground">

@@ -3,7 +3,7 @@
  * restore on Back. Pure functions here; the router glue is `useUrlFilters` (lib/ui/use-url-filters.ts).
  */
 
-export type FilterFieldType = 'search' | 'select';
+export type FilterFieldType = 'search' | 'select' | 'toggle';
 
 export interface FilterOption {
   value: string;
@@ -20,6 +20,9 @@ export interface FilterField {
   placeholder?: string;
 }
 
+/** A `toggle` field is on as "1" and absent when off. */
+export const TOGGLE_ON = '1';
+
 export type FilterValues = Record<string, string>;
 
 /** Read the declared fields from a query string. Unknown keys and, for selects, unknown values are dropped. */
@@ -29,6 +32,7 @@ export function parseFilters(params: URLSearchParams, fields: readonly FilterFie
     const raw = params.get(field.key);
     if (raw === null || raw === '') continue;
     if (field.type === 'select' && !field.options?.some((o) => o.value === raw)) continue;
+    if (field.type === 'toggle' && raw !== TOGGLE_ON) continue;
     out[field.key] = raw;
   }
   return out;

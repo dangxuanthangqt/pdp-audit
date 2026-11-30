@@ -14,9 +14,11 @@ interface ReviewStatusSelectProps {
   /** Accessible name, e.g. "Review cho giá niêm yết". */
   label: string;
   disabled?: boolean;
+  /** Classes for the select (default `w-36`); use `w-full` inside a column that sets the width. */
+  className?: string;
 }
 
-export function ReviewStatusSelect({ value, onChange, label, disabled = false }: ReviewStatusSelectProps) {
+export function ReviewStatusSelect({ value, onChange, label, disabled = false, className = 'w-36' }: ReviewStatusSelectProps) {
   const id = useId();
   const { toast } = useToast();
   const [pending, setPending] = useState<ReviewStatus | null | undefined>(undefined);
@@ -50,7 +52,7 @@ export function ReviewStatusSelect({ value, onChange, label, disabled = false }:
         disabled={disabled || pending !== undefined}
         aria-busy={pending !== undefined || undefined}
         onChange={(e) => void handleChange(e.target.value)}
-        className="w-36"
+        className={className}
       >
         <option value="">{NOT_REVIEWED_LABEL}</option>
         {REVIEW_STATUSES.map((s) => (

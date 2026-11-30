@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
-import { PathBreadcrumbs } from './breadcrumbs';
 import { NavSidebar } from './nav-sidebar';
 
 interface AppShellProps {
   children: ReactNode;
-  /** Page-wide notices (e.g. <Banner variant="warning" title="lovepop.com đang chặn (429)" />), rendered above the content. */
+  /** Page-wide notices (e.g. the 429 banner), rendered above the content. A banner component that renders nothing leaves no gap. */
   banners?: ReactNode;
 }
 
@@ -21,9 +20,8 @@ export function AppShell({ children, banners }: AppShellProps) {
       <div className="min-h-dvh lg:flex">
         <NavSidebar />
         <div className="min-w-0 flex-1">
-          {banners ? <div className="flex flex-col gap-2 px-4 pt-4 sm:px-6">{banners}</div> : null}
+          {banners ? <div className="flex flex-col gap-2 px-4 pt-4 empty:hidden sm:px-6">{banners}</div> : null}
           <main id="main-content" tabIndex={-1} className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 outline-none sm:px-6">
-            <PathBreadcrumbs />
             {children}
           </main>
         </div>

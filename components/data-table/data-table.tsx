@@ -44,6 +44,13 @@ export interface DataTableProps<T extends RowData> {
   stickyFirstColumn?: boolean;
   /** Column id -> CSS width; switches the table to fixed layout so cells do not jump while scrolling. */
   columnWidths?: Record<string, string | number>;
+  /**
+   * Content for a row that spans every column after the selection checkbox (a group header, a "7 rows folded" line).
+   * Return `undefined` for ordinary rows. The row is still selectable and measured like any other.
+   */
+  renderFullRow?: (row: T) => ReactNode | undefined;
+  /** Extra classes for a body row (tint a group header, mark a done row). */
+  getRowClassName?: (row: T) => string | undefined;
   emptyState?: ReactNode;
   className?: string;
 }
@@ -63,6 +70,8 @@ export function DataTable<T extends RowData>({
   overscan = 8,
   stickyFirstColumn = false,
   columnWidths,
+  renderFullRow,
+  getRowClassName,
   emptyState,
   className,
 }: DataTableProps<T>) {
@@ -171,6 +180,8 @@ export function DataTable<T extends RowData>({
           {items.map((item) => {
             const row = rows[item.index]!;
             const selected = row.getIsSelected();
+            const full = renderFullRow?.(row.original);
+            const cells = row.getAllCells();
             return (
               <tr
                 key={row.id}
@@ -181,13 +192,26 @@ export function DataTable<T extends RowData>({
                 aria-rowindex={item.index + 2}
                 aria-selected={enableSelection ? selected : undefined}
                 style={{ height: rowHeight }} // a <tr> height is a minimum: taller content grows the row
-                className="border-b border-border data-[selected]:bg-primary-tint/40 hover:bg-muted/60"
+                className={cn('border-b border-border data-[selected]:bg-primary-tint/40 hover:bg-muted/60', getRowClassName?.(row.original))}
               >
-                {row.getAllCells().map((cell, i) => (
-                  <td key={cell.id} className={cn('px-3 py-1 align-middle wrap-anywhere', stickyFor(i) && 'bg-card', stickyFor(i))}>
-                    <table.FlexRender cell={cell} />
-                  </td>
-                ))}
+                {full !== undefined ? (
+                  <>
+                    {enableSelection ? (
+                      <td className="px-3 py-1 align-middle">
+                        <table.FlexRender cell={cells[0]!} />
+                      </td>
+                    ) : null}
+                    <td colSpan={colCount - (enableSelection ? 1 : 0)} className="px-3 py-1 align-middle wrap-anywhere">
+                      {full}
+                    </td>
+                  </>
+                ) : (
+                  cells.map((cell, i) => (
+                    <td key={cell.id} className={cn('px-3 py-1 align-middle wrap-anywhere', stickyFor(i) && 'bg-card', stickyFor(i))}>
+                      <table.FlexRender cell={cell} />
+                    </td>
+                  ))
+                )}
               </tr>
             );
           })}
