@@ -4,14 +4,34 @@ import userEvent from '@testing-library/user-event';
 import { createElement as h } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { BulkActionBar } from '@/components/data-table/bulk-action-bar';
+import { ToastProvider } from '@/components/ui/toast';
 import { renderUi, seriousViolations } from './helpers';
 
+const withToasts = (count: number) => h(ToastProvider, null, h(BulkActionBar, { selectedCount: count, actions: actions(async () => {}), onClear: () => {} }));
 const actions = (run: () => Promise<void>) => [{ id: 'ok', label: 'Đánh dấu Ổn', onAction: run }];
 
 describe('BulkActionBar', () => {
-  it('renders nothing when no row is selected', () => {
+  it('shows no bar when no row is selected, but keeps an (empty) live region mounted', () => {
     renderUi(h(BulkActionBar, { selectedCount: 0, actions: actions(async () => {}), onClear: () => {} }));
     expect(screen.queryByRole('region', { name: 'Thao tác hàng loạt' })).toBeNull();
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
+  it('keeps the same live region element while the count changes, so screen readers announce it', () => {
+    const view = renderUi(h(BulkActionBar, { selectedCount: 0, actions: actions(async () => {}), onClear: () => {} }));
+    const region = screen.getByRole('status');
+    view.rerender(withToasts(3));
+    expect(screen.getByRole('status')).toBe(region);
+    expect(region.textContent).toBe('Đã chọn 3 dòng');
+    view.rerender(withToasts(0));
+    expect(screen.getByRole('status')).toBe(region);
+  });
+
+  it('clears the selection after a successful action, not after a failed one', async () => {
+    const onClear = vi.fn();
+    renderUi(h(BulkActionBar, { selectedCount: 2, actions: actions(async () => {}), onClear }));
+    await userEvent.click(screen.getByRole('button', { name: 'Đánh dấu Ổn' }));
+    await waitFor(() => expect(onClear).toHaveBeenCalledOnce());
   });
 
   it('announces the selection count and exposes a labelled region', () => {

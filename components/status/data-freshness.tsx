@@ -9,11 +9,12 @@ interface DataFreshnessProps {
   timestamp: string | null;
   /** Older than this many hours is shown as stale. */
   staleAfterHours?: number;
-  now?: Date;
+  /** Required: a default `new Date()` would differ between the server render and hydration. Pass the request time. */
+  now: Date;
 }
 
 /** Age of a data source. Stale or missing data is flagged with an icon and words, not colour alone. */
-export function DataFreshness({ label, timestamp, staleAfterHours = 24, now = new Date() }: DataFreshnessProps) {
+export function DataFreshness({ label, timestamp, staleAfterHours = 24, now }: DataFreshnessProps) {
   const date = timestamp ? parseLocalTimestamp(timestamp) : null;
   if (!date) {
     return (

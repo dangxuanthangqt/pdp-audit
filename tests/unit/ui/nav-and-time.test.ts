@@ -48,6 +48,12 @@ describe('formatAge / DataFreshness', () => {
     expect(await seriousViolations(container)).toEqual([]);
   });
 
+  it('requires `now` from the caller: a hidden new Date() differs between server and browser (hydration mismatch)', () => {
+    // @ts-expect-error `now` is a required prop
+    const element = h(DataFreshness, { label: 'Catalog', timestamp: null });
+    expect(element.props).not.toHaveProperty('now');
+  });
+
   it('shows fresh data plainly', () => {
     const { container } = renderUi(h(DataFreshness, { label: 'Catalog', timestamp: '2026-11-30T10:00:00', now }));
     expect(container.textContent).toBe('Catalog: 2 giờ trước');

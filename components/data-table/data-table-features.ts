@@ -39,3 +39,15 @@ export function resolveUpdater<S>(updater: Updater<S>, previous: S): S {
 }
 
 export const DEFAULT_ROW_HEIGHT = 48;
+
+/**
+ * `selection` without the ids that have no row in `data`. Returns the same object when nothing was dropped (so callers
+ * can compare by identity and effects do not loop); unselected (`false`) entries are kept as they are.
+ */
+export function pruneSelection<T>(selection: RowSelectionState, data: readonly T[], getRowId: (row: T, index: number) => string): RowSelectionState {
+  const keys = Object.keys(selection);
+  if (keys.length === 0) return selection;
+  const present = new Set(data.map(getRowId));
+  if (keys.every((id) => present.has(id))) return selection;
+  return Object.fromEntries(Object.entries(selection).filter(([id]) => present.has(id)));
+}

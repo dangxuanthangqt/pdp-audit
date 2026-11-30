@@ -65,6 +65,12 @@ describe('AppShell', () => {
     expect(alert.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
 
+  it('banner dismiss button has a 44 px hit area', async () => {
+    renderUi(shell({ banners: h(Banner, { variant: 'info', title: 'Đã cũ', onDismiss: () => {} }) }));
+    const btn = screen.getByRole('button', { name: 'Đóng thông báo' });
+    expect(btn.className).toMatch(/\bsize-11\b/); // 2.75 rem = 44 px
+  });
+
   it('collapses the menu on small screens and toggles it with aria-expanded', async () => {
     renderUi(shell());
     const toggle = screen.getByRole('button', { name: 'Mở menu' });

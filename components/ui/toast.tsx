@@ -17,7 +17,10 @@ interface ToastItem extends ToastInput {
   variant: ToastVariant;
 }
 
+/** Success / info toasts go away by themselves; errors stay until dismissed (WCAG 2.2.1 Timing Adjustable: errors need reading time). */
 const AUTO_DISMISS_MS = 5000;
+/** Never stack more than this many toasts: the oldest goes first. */
+const MAX_TOASTS = 5;
 
 const VARIANTS: Record<ToastVariant, { icon: typeof Info; tone: string }> = {
   success: { icon: CheckCircle2, tone: 'text-status-pass bg-status-pass-bg' },
@@ -27,7 +30,7 @@ const VARIANTS: Record<ToastVariant, { icon: typeof Info; tone: string }> = {
 
 const ToastContext = createContext<((input: ToastInput) => void) | null>(null);
 
-/** Show feedback for an action. Toasts never take focus; they are announced politely and auto-dismiss. */
+/** Show feedback for an action. Toasts never take focus; they are announced politely. Errors persist until dismissed. */
 export function useToast(): { toast: (input: ToastInput) => void } {
   const push = useContext(ToastContext);
   if (!push) throw new Error('useToast must be used inside <ToastProvider>');
@@ -49,8 +52,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const push = useCallback(
     (input: ToastInput) => {
       const id = nextId.current++;
-      setItems((prev) => [...prev, { ...input, id, variant: input.variant ?? 'info' }]);
-      timers.current.set(id, setTimeout(() => dismiss(id), AUTO_DISMISS_MS));
+      const variant = input.variant ?? 'info';
+      setItems((prev) => [...prev, { ...input, id, variant }].slice(-MAX_TOASTS));
+      if (variant !== 'error') timers.current.set(id, setTimeout(() => dismiss(id), AUTO_DISMISS_MS));
     },
     [dismiss],
   );
@@ -63,7 +67,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div role="region" aria-label="Thông báo" aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
+      {/* z-[60]: above Drawer / ImageLightbox / their scrim (z-40..50), so an error raised from inside an overlay is visible. aria-live regions are not aria-hidden by Radix modals. */}
+      <div role="region" aria-label="Thông báo" aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
         {items.map((t) => {
           const { icon: Icon, tone } = VARIANTS[t.variant];
           return (

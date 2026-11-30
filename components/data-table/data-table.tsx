@@ -2,13 +2,14 @@
 
 import { useTable, type RowData, type SortingState } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/ui/cn';
 import {
   DEFAULT_ROW_HEIGHT,
   createDataTableColumnHelper,
   dataTableFeatures,
+  pruneSelection,
   resolveUpdater,
   type DataTableColumn,
   type RowSelectionState,
@@ -32,7 +33,11 @@ export interface DataTableProps<T extends RowData> {
   onRowSelectionChange?: (next: RowSelectionState) => void;
   /** Accessible name suffix for a row checkbox: "Chọn <label>". Defaults to the row number. */
   getRowLabel?: (row: T) => string;
-  /** Fixed row height in px: the virtualizer needs it (long text is clamped to 2 lines; full text goes in a Drawer). */
+  /**
+   * Minimum and first-guess height of a row in px. Rows are measured once rendered (`measureElement`), so a row with
+   * wrapped text, an image or a note simply grows; the guess only positions rows that were never rendered. Give images
+   * a fixed size or aspect ratio so a row does not change height when the image loads.
+   */
   rowHeight?: number;
   overscan?: number;
   /** Keep the first data column visible while scrolling sideways. */
@@ -64,7 +69,16 @@ export function DataTable<T extends RowData>({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [ownSelection, setOwnSelection] = useState<RowSelectionState>({});
-  const selection = rowSelection ?? ownSelection;
+  const rawSelection = rowSelection ?? ownSelection;
+
+  // Selected ids whose row is no longer in `data` (filter, rescan) are dropped, so a bulk action never touches rows the
+  // user cannot see. The pruned value is reported to the owner of the selection (controlled or not) in an effect.
+  const selection = useMemo(() => pruneSelection(rawSelection, data, getRowId), [rawSelection, data, getRowId]);
+  useEffect(() => {
+    if (selection === rawSelection) return;
+    if (rowSelection === undefined) setOwnSelection(selection);
+    onRowSelectionChange?.(selection);
+  }, [selection, rawSelection, rowSelection, onRowSelectionChange]);
 
   const columnDefs = useMemo(() => {
     if (!enableSelection) return columns;
@@ -96,6 +110,8 @@ export function DataTable<T extends RowData>({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
+    // Real height of a rendered row. 0 means "not laid out" (hidden, jsdom): keep the estimate instead of collapsing the row.
+    measureElement: (el, entry) => Math.round(entry?.borderBoxSize?.[0]?.blockSize ?? el.getBoundingClientRect().height) || rowHeight,
     overscan,
     initialRect: { width: 1024, height: 640 },
   });
@@ -156,18 +172,18 @@ export function DataTable<T extends RowData>({
             return (
               <tr
                 key={row.id}
+                ref={virtualizer.measureElement}
+                data-index={item.index}
                 data-row=""
                 data-selected={selected || undefined}
                 aria-rowindex={item.index + 2}
                 aria-selected={enableSelection ? selected : undefined}
-                style={{ height: rowHeight }}
+                style={{ height: rowHeight }} // a <tr> height is a minimum: taller content grows the row
                 className="border-b border-border data-[selected]:bg-primary-tint/40 hover:bg-muted/60"
               >
                 {row.getAllCells().map((cell, i) => (
-                  <td key={cell.id} className={cn('overflow-hidden px-3 py-1 align-middle', stickyFor(i) && 'bg-card', stickyFor(i))}>
-                    <div className="line-clamp-2 wrap-anywhere">
-                      <table.FlexRender cell={cell} />
-                    </div>
+                  <td key={cell.id} className={cn('px-3 py-1 align-middle wrap-anywhere', stickyFor(i) && 'bg-card', stickyFor(i))}>
+                    <table.FlexRender cell={cell} />
                   </td>
                 ))}
               </tr>

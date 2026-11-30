@@ -21,7 +21,12 @@ function DrawerHarness() {
 
 function ToastHarness() {
   const { toast } = useToast();
-  return h('button', { onClick: () => toast({ title: 'Đã lưu', variant: 'success' }) }, 'Lưu');
+  return h(
+    'div',
+    null,
+    h('button', { onClick: () => toast({ title: 'Đã lưu', variant: 'success' }) }, 'Lưu'),
+    h('button', { onClick: () => toast({ title: 'Không lưu được', description: 'API 500', variant: 'error' }) }, 'Gây lỗi'),
+  );
 }
 
 afterEach(() => vi.useRealTimers());
@@ -54,6 +59,45 @@ describe('Toast', () => {
       await vi.advanceTimersByTimeAsync(5001);
     });
     expect(screen.queryByText('Đã lưu')).toBeNull();
+  });
+
+  it('keeps an error toast until the user dismisses it (WCAG 2.2.1), success still auto-dismisses', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    renderUi(h(ToastHarness));
+    await userEvent.click(screen.getByRole('button', { name: 'Gây lỗi' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5001);
+    });
+    expect(screen.queryByText('Đã lưu')).toBeNull();
+    expect(screen.getByText('Không lưu được')).toBeTruthy();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10 * 60_000);
+    });
+    expect(screen.getByText('API 500')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Đóng thông báo' }));
+    expect(screen.queryByText('Không lưu được')).toBeNull();
+  });
+
+  it('sits above the Drawer and stays reachable while a modal is open', async () => {
+    function Both() {
+      const [open, setOpen] = useState(true);
+      const { toast } = useToast();
+      return h(
+        'div',
+        null,
+        h('button', { onClick: () => toast({ title: 'Không lưu được', variant: 'error' }) }, 'Gây lỗi'),
+        h(Drawer, { open, onOpenChange: setOpen, title: 'Chi tiết check', children: h('p', null, 'Nội dung') }),
+      );
+    }
+    renderUi(h(Both));
+    const dialog = screen.getByRole('dialog', { name: 'Chi tiết check' });
+    const zOf = (el: Element) => Number(/(?:^|\s)z-(?:\[(\d+)\]|(\d+))(?:\s|$)/.exec(el.className)?.slice(1).find(Boolean));
+    const region = document.querySelector('[aria-label="Thông báo"]')!;
+    expect(zOf(region)).toBe(60);
+    expect(zOf(region)).toBeGreaterThan(zOf(dialog));
+    // the live region must not be aria-hidden by the modal, or the error would never be announced
+    expect(screen.getByRole('region', { name: 'Thông báo' })).toBeTruthy();
   });
 
   it('can be dismissed by keyboard', async () => {

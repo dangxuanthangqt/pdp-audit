@@ -22,17 +22,18 @@ interface BulkActionBarProps {
 
 /**
  * Appears while rows are selected (checkbox column + action bar is the bulk pattern for this app).
- * Every action shows a loading state, then a success or error toast; the selection is kept on failure.
+ * Every action shows a loading state, then a success or error toast. On success the selection is cleared through
+ * `onClear` (the rows were handled); on failure it is kept so the user can retry.
+ * The live region stays mounted even with nothing selected: a region that appears together with its text is often not announced.
  */
 export function BulkActionBar({ selectedCount, actions, onClear }: BulkActionBarProps) {
   const { toast } = useToast();
   const [runningId, setRunningId] = useState<string | null>(null);
-  if (selectedCount <= 0) return null;
-
   async function run(action: BulkAction) {
     setRunningId(action.id);
     try {
       await action.onAction();
+      onClear();
       toast({ title: `Hoàn tất: ${action.label}`, variant: 'success' });
     } catch (error) {
       toast({
@@ -46,29 +47,36 @@ export function BulkActionBar({ selectedCount, actions, onClear }: BulkActionBar
   }
 
   return (
-    <section
-      aria-label="Thao tác hàng loạt"
-      className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-card border border-border-strong bg-card px-4 py-2 shadow-md"
-    >
-      <p role="status" aria-atomic="true" className="mr-auto text-sm font-semibold text-foreground">
-        Đã chọn {selectedCount} dòng
+    <>
+      <p role="status" aria-atomic="true" className="sr-only">
+        {selectedCount > 0 ? `Đã chọn ${selectedCount} dòng` : ''}
       </p>
-      {actions.map(({ id, label, icon: Icon, variant, onAction }) => (
-        <Button
-          key={id}
-          size="sm"
-          variant={variant ?? 'secondary'}
-          loading={runningId === id}
-          disabled={runningId !== null && runningId !== id}
-          onClick={() => void run({ id, label, onAction })}
+      {selectedCount > 0 ? (
+        <section
+          aria-label="Thao tác hàng loạt"
+          className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-card border border-border-strong bg-card px-4 py-2 shadow-md"
         >
-          {Icon && runningId !== id ? <Icon aria-hidden="true" /> : null}
-          {label}
-        </Button>
-      ))}
-      <Button size="sm" variant="ghost" disabled={runningId !== null} onClick={onClear}>
-        Bỏ chọn
-      </Button>
-    </section>
+          <p aria-hidden="true" className="mr-auto text-sm font-semibold text-foreground">
+            Đã chọn {selectedCount} dòng
+          </p>
+          {actions.map(({ id, label, icon: Icon, variant, onAction }) => (
+            <Button
+              key={id}
+              size="sm"
+              variant={variant ?? 'secondary'}
+              loading={runningId === id}
+              disabled={runningId !== null && runningId !== id}
+              onClick={() => void run({ id, label, onAction })}
+            >
+              {Icon && runningId !== id ? <Icon aria-hidden="true" /> : null}
+              {label}
+            </Button>
+          ))}
+          <Button size="sm" variant="ghost" disabled={runningId !== null} onClick={onClear}>
+            Bỏ chọn
+          </Button>
+        </section>
+      ) : null}
+    </>
   );
 }

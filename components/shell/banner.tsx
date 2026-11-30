@@ -33,7 +33,7 @@ export function Banner({ variant = 'info', title, children, action, onDismiss }:
       </div>
       {action}
       {onDismiss ? (
-        <button type="button" aria-label="Đóng thông báo" onClick={onDismiss} className="inline-flex size-9 shrink-0 items-center justify-center rounded-button hover:bg-card/50">
+        <button type="button" aria-label="Đóng thông báo" onClick={onDismiss} className="inline-flex size-11 shrink-0 items-center justify-center rounded-button hover:bg-card/50">
           <X aria-hidden="true" className="size-4" />
         </button>
       ) : null}
