@@ -4,7 +4,6 @@
 
 export type Loaded<T> =
   | { state: 'ok'; data: T }
-  | { state: 'unavailable'; reason: string }
   | { state: 'not_found' }
   | { state: 'error'; message: string };
 
@@ -16,10 +15,6 @@ export const failed = (error: unknown): Loaded<never> => ({
   state: 'error',
   message: error instanceof Error ? error.message : 'Lỗi không xác định',
 });
-
-/** The page's read model is not connected yet: say so plainly instead of showing invented or empty numbers. */
-export const READ_MODEL_PENDING = 'Bộ đọc dữ liệu của trang này chưa được nối, nên chưa có số liệu để hiển thị.';
-export const unavailable = (reason: string = READ_MODEL_PENDING): Loaded<never> => ({ state: 'unavailable', reason });
 
 /** Run a loader body and turn a thrown error into the `error` state (a missing DB table must not white-screen a page). */
 export async function guarded<T>(run: () => Promise<Loaded<T>> | Loaded<T>): Promise<Loaded<T>> {

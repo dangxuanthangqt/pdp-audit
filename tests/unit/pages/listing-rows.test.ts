@@ -76,8 +76,8 @@ describe('listing filters in the URL', () => {
     expect(parseListingFilters({ page: 'abc' }).page).toBe(1);
   });
 
-  it('takes the first value of a repeated key', () => {
-    expect(parseListingFilters({ status: ['MANUAL', 'FAIL'] }).status).toBe('MANUAL');
+  it('takes the last value of a repeated key (Python qp.get)', () => {
+    expect(parseListingFilters({ status: ['MANUAL', 'FAIL'] }).status).toBe('FAIL');
   });
 
   it('writes a query that parses back to the same filters, leaving defaults out', () => {

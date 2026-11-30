@@ -4,7 +4,7 @@ import { collections, products } from '@/lib/db/schema/catalog';
 import { reviews } from '@/lib/db/schema/review';
 import { loadSeasonsConfig } from '@/lib/rules/rule-sets';
 import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
-import { seasonSlug } from './season-slug';
+import { slug as seasonSlug } from '@/lib/season/seasons';
 
 export interface RuleWrongItem {
   key: string;

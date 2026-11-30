@@ -1,12 +1,13 @@
-import { guarded, unavailable, type Loaded } from '@/components/features/shared/load-result';
+import { getDbHandle } from '@/lib/db/client';
+import { dashboard } from '@/lib/views/dashboard';
+import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
 import type { Dashboard } from '@/lib/views/types';
 
 /**
- * `views.dashboard(showAll)` as a DTO: tiles, season panel, missing references, reopened Done, data ages and the collection
- * list (also used by /collections). Pass A: lib/views/dashboard.ts (phase 06) is not there yet. Pass B wraps it with the
- * app database; `showAll` lists every published collection instead of the ones linked from the home page.
+ * `views.dashboard(showAll)`: tiles, season panel, missing references, reopened Done, data ages and the collection list
+ * (also used by /collections). `showAll` lists every published collection instead of the ones linked from the home page.
+ * The season calendar refreshes itself when stale (a failure is recorded in the panel, it never breaks the page).
  */
 export async function loadDashboard(options: { showAll: boolean }): Promise<Loaded<Dashboard>> {
-  void options;
-  return guarded(() => unavailable());
+  return guarded(async () => ok(await dashboard(getDbHandle(), { showAll: options.showAll })));
 }

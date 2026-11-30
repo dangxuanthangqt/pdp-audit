@@ -32,7 +32,8 @@ export const requiredSuites = [
   'tests/unit/migrate-extra/**/*.test.ts', // phase 06
   'tests/unit/web/web-done-and-reviews.test.ts', // phase 06 (ported)
   'tests/unit/web/web-filters-dashboard-export.test.ts', // phase 06 (ported)
-  // phase 08 pass B: tests/unit/web/web-routes-and-pages.test.ts joins once the Dashboard loader is wired
+  'tests/unit/web/web-routes-and-pages.test.ts', // phase 08 (ported: pages, /open, season, export)
+  'tests/unit/pages/**/*.test.ts', // phase 08 (page, feature component and loader tests)
 ];
 
 export default defineConfig({

@@ -1,12 +1,14 @@
-import { guarded, unavailable, type Loaded } from '@/components/features/shared/load-result';
+import { getDbHandle } from '@/lib/db/client';
+import { mismatches } from '@/lib/views/mismatches';
+import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
 import type { MismatchGroup } from '@/lib/views/types';
 
 /**
  * The four groups of /mismatches: only on the live grid, only in Shopify, on the site but not in Odoo, duplicate titles.
- * SKUs that exist only in Odoo are NOT listed (decision of the plan). Pass A: lib/views/mismatches.ts (phase 06) is not there yet.
+ * SKUs that exist only in Odoo are NOT listed (decision of the plan).
  */
 export async function loadMismatches(): Promise<Loaded<MismatchGroup[]>> {
-  return guarded(() => unavailable());
+  return guarded(() => ok(mismatches(getDbHandle().db)));
 }
 
 export const GROUP_KINDS = ['grid_only', 'shopify_only', 'not_in_odoo', 'duplicate_title'] as const;

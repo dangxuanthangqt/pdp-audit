@@ -3,7 +3,10 @@
 // request. Client components render as in SSR.
 
 import { createElement, isValidElement, type ReactNode } from 'react';
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { ToastProvider } from '@/components/ui/toast';
 import type { PageModule, SearchParams } from './contracts/web-contract';
 
 export interface PageResult {
@@ -33,6 +36,16 @@ function digestOf(err: unknown): string | undefined {
   return typeof d === 'string' ? d : undefined;
 }
 
+const noop = () => {};
+const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop };
+
+/** Client components of the page (breadcrumbs, filters, job buttons, toasts) need what app/layout.tsx and the router give them in a real request. */
+function withRouter(url: URL, tree: ReactNode): ReactNode {
+  return createElement(AppRouterContext.Provider, { value: router as never },
+    createElement(PathnameContext.Provider, { value: url.pathname },
+      createElement(SearchParamsContext.Provider, { value: url.searchParams }, createElement(ToastProvider, null, tree))));
+}
+
 /** Render `page` for a URL like "/collections/xmas?issues=1" with the dynamic segments in `params`. */
 export async function renderPage<P extends Record<string, string>>(page: PageModule<P>, url: string, params = {} as P): Promise<PageResult> {
   const u = new URL(url, 'http://127.0.0.1');
@@ -43,7 +56,7 @@ export async function renderPage<P extends Record<string, string>>(page: PageMod
   }
   try {
     const tree = await resolveTree(await page.default({ params: Promise.resolve(params), searchParams: Promise.resolve(searchParams) }));
-    return { status: 200, text: renderToStaticMarkup(createElement('div', null, tree)) };
+    return { status: 200, text: renderToStaticMarkup(withRouter(u, createElement('div', null, tree))) };
   } catch (err) {
     const digest = digestOf(err);
     if (digest?.startsWith('NEXT_HTTP_ERROR_FALLBACK;')) return { status: Number(digest.split(';')[1]), text: '' };

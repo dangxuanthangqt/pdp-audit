@@ -1,11 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { closeDb } from '@/lib/db/client';
 import { GET as open } from '@/app/(pages)/open/route';
 import { loadCollection } from '@/components/features/collection-detail/load-collection';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import { loadMismatches, parseGroup } from '@/components/features/mismatches/load-mismatches';
 import { loadProduct } from '@/components/features/product-detail/load-product';
 import { loadSeason, loadSeasonPanel } from '@/components/features/season/load-season';
-import { failed, guarded, READ_MODEL_PENDING } from '@/components/features/shared/load-result';
+import { failed, guarded } from '@/components/features/shared/load-result';
 import { DEFAULT_FILTERS } from '@/components/features/listing/listing-filters';
 import { parseCollectionFilters, filterCollections } from '@/components/features/collections/collections-filters';
 import { dashboard, goldenProducts } from './fixtures';
@@ -35,20 +39,50 @@ describe('GET /open (Python /open)', () => {
   });
 });
 
-describe('loaders of pass A', () => {
-  it('read-model pages say "unavailable" with the reason instead of returning empty data', async () => {
-    for (const result of [
-      await loadDashboard({ showAll: false }), await loadCollection('xmas', DEFAULT_FILTERS), await loadProduct('moose'),
-      await loadSeason('christmas', DEFAULT_FILTERS), await loadSeasonPanel(), await loadMismatches(),
-    ]) {
-      expect(result).toEqual({ state: 'unavailable', reason: READ_MODEL_PENDING });
-    }
+describe('loaders on the real read models (empty database)', () => {
+  let dataDir = '';
+  const saved = { ...process.env };
+  beforeEach(() => {
+    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-loaders-'));
+    process.env.PDP_DATA_DIR = dataDir;
+    process.env.PDP_HOLIDAYS_OFFLINE = '1'; // calendar rules only, no network
+  });
+  afterEach(() => {
+    closeDb();
+    fs.rmSync(dataDir, { recursive: true, force: true });
+    process.env = { ...saved };
   });
 
-  it('a malformed handle is not_found before any read', async () => {
+  it('the dashboard is a valid, empty view (no scanned collection yet), season panel included', async () => {
+    const r = await loadDashboard({ showAll: false });
+    if (r.state !== 'ok') throw new Error(`expected ok, got ${JSON.stringify(r)}`);
+    expect(r.data.tiles).toMatchObject({ audited: 0, fail: 0, manual: 0, no_reference: 0, done: 0 });
+    expect(r.data.collections).toEqual([]);
+    expect(r.data.seasons.lookahead).toBe(90);
+    expect(await loadSeasonPanel()).toMatchObject({ state: 'ok', data: { lookahead: 90 } });
+  });
+
+  it('a collection never scanned is an ok view with scanned false; a malformed handle is not_found', async () => {
+    const r = await loadCollection('never-scanned', DEFAULT_FILTERS);
+    expect(r).toMatchObject({ state: 'ok', data: { scanned: false, handle: 'never-scanned', total: 0, products: [] } });
     expect(await loadCollection('a/b', DEFAULT_FILTERS)).toEqual({ state: 'not_found' });
+  });
+
+  it('an unknown product is not_found, a malformed handle too', async () => {
+    expect(await loadProduct('no-such-product')).toEqual({ state: 'not_found' });
     expect(await loadProduct('has space')).toEqual({ state: 'not_found' });
     expect(await loadProduct('')).toEqual({ state: 'not_found' });
+  });
+
+  it('a season slug of config/seasons.yaml is a view, an unknown slug is not_found', async () => {
+    expect(await loadSeason('christmas', DEFAULT_FILTERS)).toMatchObject({ state: 'ok', data: { kind: 'season', title: 'Christmas', slug: 'christmas' } });
+    expect(await loadSeason('no-such-day', DEFAULT_FILTERS)).toEqual({ state: 'not_found' });
+  });
+
+  it('mismatches always give the four groups', async () => {
+    const r = await loadMismatches();
+    if (r.state !== 'ok') throw new Error('expected ok');
+    expect(r.data.map((g) => g.kind)).toEqual(['grid_only', 'shopify_only', 'not_in_odoo', 'duplicate_title']);
   });
 
   it('a loader that throws becomes an error state with the message', async () => {

@@ -8,7 +8,7 @@ import { ReopenedPanel } from '@/components/features/dashboard/reopened-panel';
 import { SummaryTiles } from '@/components/features/dashboard/summary-tiles';
 import { SeasonPanel } from '@/components/features/season/season-panel';
 import { LoadProblem } from '@/components/features/shared/load-problem';
-import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/components/features/shared/rule-status';
+import { jobDisabledReason, readRuleStatus, ruleStatusFromData, RuleProblemNotice } from '@/components/features/shared/rule-status';
 import { PageHeader } from '@/components/shell/page-header';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/ui/cn';
@@ -24,7 +24,8 @@ export default async function DashboardPage() {
   }
 
   const d = loaded.data;
-  const reason = jobDisabledReason(rules);
+  const dataRules = ruleStatusFromData(d.status.rules);
+  const reason = jobDisabledReason(dataRules);
   return (
     <>
       <PageHeader
@@ -37,7 +38,7 @@ export default async function DashboardPage() {
           </a>
         }
       />
-      <RuleProblemNotice status={rules} />
+      <RuleProblemNotice status={dataRules} />
       <DataAgeBar status={d.status} linksRefreshedAt={d.site_links_refreshed_at} holidaysFetchedAt={d.seasons.fetched_at} now={new Date()} jobDisabledReason={reason} />
       <SeasonPanel panel={d.seasons} jobDisabledReason={reason} />
       <SummaryTiles tiles={d.tiles} />

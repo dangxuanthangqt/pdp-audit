@@ -6,7 +6,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadReports } from '@/components/features/rules-reports/load-reports';
 import { loadRulesView } from '@/components/features/rules-reports/load-rules';
-import { seasonSlug } from '@/components/features/rules-reports/season-slug';
+import { slug as seasonSlug } from '@/lib/season/seasons';
 import { loadSettings } from '@/components/features/settings/load-settings';
 import { loadSources } from '@/components/features/sources/load-sources';
 import { parseRateLimitLog } from '@/components/features/sources/rate-limit-log';
@@ -86,7 +86,7 @@ describe('loadReports', () => {
   });
 });
 
-describe('seasonSlug (Python seasons.slug)', () => {
+describe('season slug (phase 05 helper, Python seasons.slug)', () => {
   it('matches every golden slug case', () => {
     const cases = readGoldenJson<{ slug_cases: { text: string; slug: string }[] }>('season-golden.json').slug_cases;
     expect(cases.length).toBeGreaterThan(5);

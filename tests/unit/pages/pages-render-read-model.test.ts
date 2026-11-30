@@ -9,7 +9,7 @@ import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import { loadMismatches } from '@/components/features/mismatches/load-mismatches';
 import { loadProduct } from '@/components/features/product-detail/load-product';
 import { loadSeason, loadSeasonPanel } from '@/components/features/season/load-season';
-import { failed, notFound, ok, unavailable } from '@/components/features/shared/load-result';
+import { failed, notFound, ok } from '@/components/features/shared/load-result';
 import CollectionPage from '@/app/(pages)/collections/[handle]/page';
 import CollectionsPage from '@/app/(pages)/collections/page';
 import DashboardPage from '@/app/(pages)/page';
@@ -60,13 +60,6 @@ describe('Dashboard', () => {
     expect(screen.getByRole('button', { name: 'Làm mới lịch lễ' })).toBeTruthy();
     expect(screen.getByText('1,240')).toBeTruthy();
     await noViolations(view.container);
-  });
-
-  it('says plainly that data is not available instead of showing empty numbers', async () => {
-    vi.mocked(loadDashboard).mockResolvedValue(unavailable());
-    mounted(await DashboardPage());
-    expect(screen.getByRole('heading', { name: 'Chưa có dữ liệu để hiển thị' })).toBeTruthy();
-    expect(screen.queryByRole('region', { name: 'Số liệu tổng' })).toBeNull();
   });
 
   it('shows a load error in words', async () => {

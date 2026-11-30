@@ -10,6 +10,12 @@ export function readRuleStatus(): RuleStatus {
   return result.ok ? { ok: true } : { ok: false, lines: ruleErrorLines(result.errors) };
 }
 
+/** The same status from `DataStatus.rules[].error` (the read model already ran `loadAllRules()`), one line per problem. */
+export function ruleStatusFromData(rules: readonly { error?: string }[]): RuleStatus {
+  const lines = rules.flatMap((r) => (r.error ? r.error.split('\n') : []));
+  return lines.length ? { ok: false, lines } : { ok: true };
+}
+
 /** Why scan and check buttons are off while a rule file is invalid (scan/check jobs refuse to run anyway). */
 export const RULES_INVALID_REASON = 'Không quét hoặc kiểm tra được vì file luật đang sai. Sửa file YAML trước.';
 export const jobDisabledReason = (status: RuleStatus): string | undefined => (status.ok ? undefined : RULES_INVALID_REASON);
