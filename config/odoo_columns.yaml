@@ -1,0 +1,39 @@
+# Mapping: logical field -> column in Vi's Odoo export (product.template, exported 2026-11-11).
+# Verified against a real export. If a column disappears or is renamed, stop and ask Vi.
+
+columns:
+  record_id:              id                                   # non-empty = new product row; empty = continuation row (bundle components)
+  sku:                    default_code
+  product_type:           lpus_product_type_id                 # finer than configuration, e.g. "Removable Plushpop Card", "Metal Ornament Card", "Ornament", "Light-Up Pop-Up Card", "Centerpiece", "Design Sentiment"
+  category:               lpus_category_id                     # Pack / Single Unit / Sub Product / ...
+  product_configuration:  x_taxonomy_product_line              # = "Product Configuration" used by all rules
+  shopify_sync:           x_shopify_sync
+  shopify_status:         x_shopify_status                     # Active / Draft / Archived
+  sales_channels:         x_shopify_sales_channel              # comma list; must contain "Online Store"
+  front_end_name:         x_front_end_name_edit                # title as maintained in Odoo (archived items may end in " - EOL")
+  retail_price:           retail_price                         # selling price
+  compare_at_price:       x_compare_at_price                   # struck-through price (empty when not on sale)
+  original_msrp:          x_original_msrp_price                # original price
+  launch_date:            x_launch_date
+  bundle_component_sku:   virtual_bundle_ids/x_default_code    # repeated over continuation rows
+  bundle_component_qty:   virtual_bundle_ids/x_product_uom_qty
+  description_html:       x_shopify_description_html
+  tags:                   x_shopify_tags
+  occasion:               x_taxonomy_occasion                  # e.g. Birthday, Christmas, "Not Applicable", "Not Set"
+  recipient:              x_taxonomy_recipient                 # e.g. "Any mom", "Daughter", "Anyone", "Not Set"
+  unit_count:             lp_unit_sku                          # number of units: pack size for packs (sentiment sets = 2)
+  is_licensed:            lp_licensed_product                  # BOOLEAN, NOT used for pricing: also ticked for royalty partnerships (e.g. all Plushpops)
+  license_name:           x_taxonomy_license                   # AUTHORITATIVE license flag + name; "Not Applicable"/"Not Set"/empty = non-licensed
+  license_brand:          lp_licensed_brand_id                 # Disney / Star Wars / Warner Bros / ...
+  license_property_old:   x_licensed_property                  # older, sparser field; fallback for license_name
+  license_characters:     x_license_characters
+
+# How fields resolve rule subtypes (see docs/PRICING_RULES.md):
+resolution:
+  plushpop_removable: "product_type == 'Removable Plushpop Card' (for sentiment sets / bundles: any component SKU with that product type)"
+  ornament_type:      "product_type == 'Metal Ornament Card' -> metal; product_type == 'Ornament' -> slicegami or classic by title"
+  light_music_type:   "title keyword ('Music and Lights' vs 'Light-Up'); Odoo product_type is 'Light-Up Pop-Up Card' for both"
+  wreath_age:         "SKU of the CP component (wreath sentiment sets have VB SKUs; use the CP component from bundle_component_sku)"
+  pack_size:          "unit_count"
+  bundle_components:  "bundle_component_sku -> look up each component's product_type / product_configuration"
+  license_name:       "license_name only (x_taxonomy_license). Licensed = real name present. Confirmed by Vi 2026-11-12."

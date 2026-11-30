@@ -1,0 +1,341 @@
+# Front-end product title rules per Product Configuration.
+# Source: data/source/About_front-end_name.xlsx + corrections confirmed by Vi (see docs/NAMING_RULES.md).
+#
+# patterns: list of accepted templates. A title passes if it matches ANY pattern.
+#   {name}      = free text (the design name), must be non-empty
+#   {n}         = an integer (pack size)
+#   [ ... ]     = optional part
+# Matching is on the exact string INCLUDING ™ / ® symbols.
+# "-Pack": the hyphen is required. "3 Pack" (no hyphen) = FAIL with reason "missing hyphen in #-Pack".
+# rule: pass_all = no name rule, always PASS.
+# rule: skip = configuration not audited.
+
+configurations:
+  Lovepop Card:                { patterns: ["{name} Pop-Up Card"] }
+  Plushpop Card:               { patterns: ["{name} Plushpop Card"] }
+  Suncatcher Card:             { patterns: ["{name} Suncatcher Card"] }
+  HeartFelt Charm Card:        { patterns: ["{name} HeartFelt Charm Card™"] }
+  Bookmark Card:               { patterns: ["{name} Petal Pressed™ Bookmark Card"] }
+  Mini Bouquet Card:           { patterns: ["{name} Card with Mini Bouquet"] }
+  Money Holder:                { patterns: ["{name} Money Holder"] }
+  Removable Sculpture Card:    { patterns: ["{name} Card with Pop-Up Gift"] }
+  Tri-Fold Card:               { patterns: ["{name} Tri-Fold Card"] }
+  PopPal Card:                 { patterns: ["{name} PopPals™ Card"] }
+  Paperpop Card:               { patterns: ["{name} Paperpop® Card"] }
+  Lovepop Press Card:          { patterns: ["{name} Lovepop Press™"] }
+  Moments Card:                { patterns: ["{name} Lovepop Moments™ Card"] }
+  # Colon after the brand + size suffix: confirmed by Vi 2026-11-13 (this is how the site writes them)
+  Playpop Card:                { patterns: ["Playpop Card™: {name}"] }
+  Stickerpop:
+    patterns:
+      - "Stickerpop™: {name} ({n}-Pack)"
+      - "Stickerpop™: {name} (Assorted {n}-Pack)"
+  Gift Tag:                    { patterns: ["Gift Tag {name}"] }
+  Gift Card Holder:            { patterns: ["{name} Gift Card Holders {n}-Pack"] }
+  Slicegami Sculptures:        { patterns: ["{name} Pop-Up Paper Sculpture"] }
+  Nesting Card:                { patterns: ["{name} 4-in-1 Nesting Card"] }
+  Wreaths:                     { patterns: ["{name} Wreath"] }
+  Centerpiece:                 { patterns: ["{name} Pop-Up Gift"] }   # NOTE: Removable Sculpture Card ends "Card with Pop-Up Gift"; use the configuration from Odoo, not the suffix
+  Little Blooms:               { patterns: ["{name} Little Blooms (Notecard {n}-Pack)"] }   # Vi 2026-11-13
+  Advent Calendar:             { patterns: ["{name} Advent Calendar"] }
+  Adventure Boxes:             { patterns: ["{name} Adventure Box"] }
+
+  Light & Music Card:
+    patterns:
+      - "{name} Music and Lights Pop-Up Card"   # => subtype music_lights
+      - "{name} Light-Up Pop-Up Card"           # => subtype light_up
+
+  Ornament Card:
+    patterns:
+      - "{name} Metal Ornament Card"            # => metal
+      - "{name} Slicegami Ornament Card™"       # => slicegami (™ required, confirmed by Vi)
+      - "{name} Classic Ornament Card"          # => classic
+      - "{name} Ornament Card"                  # generic form from the rule sheet; subtype unknown → price MANUAL
+      - "{name} Card with Ornament"
+
+  Loooooong Card:
+    patterns:
+      - "{name} Loooooong Card™ (Expands to 2 feet)"
+      - "{name} Loooooong Card™ (Expands to 18 inches)"
+    note: "Which size is correct depends on the product image; accept either."
+
+  # Bouquets
+  Bouquet:             { patterns: ["{name} Bouquet"] }
+  Glitter Bouquet:     { patterns: ["{name} Glitter Bouquet"] }
+  Suncatcher Bouquet:  { patterns: ["{name} Suncatcher Bouquet"] }
+  Luxe Bouquet:        { patterns: ["{name} Luxe Bouquet"] }
+  Light-Up Bouquet:    { patterns: ["{name} Light-Up Bouquet"] }
+  Flower Bud Bouquet:  { patterns: ["{name} Flower Buds Bouquet"] }
+
+  # Notecards
+  Petal Pressed Notecards: { patterns: ["Petal Pressed™ {name} Notecards - {name} (Assorted 12-Pack)"] }
+  Notecard Pack:
+    patterns:
+      - "{name} Notecards (Assorted {n}-Pack)"
+      - "{name} Notecards ({n}-Pack)"
+
+  Playpop Explorers:
+    patterns:
+      - "Playpop Explorers™: {name}"   # e.g. "(1 of 6)", "(Complete Collection)" – colon confirmed by Vi 2026-11-13
+      - "{name} Classroom {n}-Pack"
+
+  Paperpop Card Pack:
+    patterns:
+      - "{name} {n}-Pack"
+      - "{name} Box Set (Assorted {n}-Pack): Paperpop® Card"
+      - "{name} Box Set ({n}-Pack): Paperpop® Card"
+
+  # Sentiment sets: "[for Recipient]" is optional; if present it must match the Odoo Recipient field.
+  Plushpop & Sentiment Card:             &sentiment { patterns: ["{name} Sentiment Set[ for {recipient}]"] }
+  Lovepop & Sentiment Card:              *sentiment
+  Suncatcher & Sentiment Card:           *sentiment
+  Loooooong & Sentiment Card:            *sentiment
+  Bouquet & Sentiment Card:              *sentiment
+  Light & Music & Sentiment Card:        *sentiment
+  Suncatcher Bouquet & Sentiment Card:   *sentiment
+  Slicegami Sculptures & Sentiment Card: *sentiment
+  HeartFelt Charm & Sentiment Card:      *sentiment
+  Mini Bouquet & Sentiment Card:         *sentiment
+  Bookmark & Sentiment Card:             *sentiment
+  Luxe Bouquet & Sentiment Card:         *sentiment
+  Glitter Bouquet & Sentiment Card:      *sentiment
+  Light-Up Bouquet & Sentiment Card:     *sentiment
+  Wreaths & Sentiment Card:              *sentiment
+  Centerpiece & Sentiment Card:          *sentiment
+
+  # Packs
+  Lovepop Card Pack:          &pack { patterns: ["{name} {n}-Pack"] }
+  Light & Music Card Pack:    *pack
+  Bookmark Card Pack:         *pack
+  HeartFelt Charm Card Pack:  *pack
+  Suncatcher Card Pack:       *pack
+  Loooooong Card Pack:        *pack
+  Ornament Pack:              *pack
+  Bouquet Pack:               *pack
+  Moments Card Pack:          *pack
+
+  # Bundles
+  Bouquet & Card Bundle:      &bundle { patterns: ["{name} Bundle"] }
+  Wreath & Card Bundle:       *bundle
+  Centerpiece & Card Bundle:  *bundle
+
+  Assorted Pack:      { rule: pass_all }
+
+  Subscription Pack:  { rule: skip }
+  Service-Other:      { rule: skip }
+  Service-SAS:        { rule: skip }
+  Unassigned:         { rule: skip }
+  Other (Do Not Use): { rule: skip }
+  Not Applicable:     { rule: skip }
+
+# Trademark symbols that must always appear with these words (where the word appears in a title).
+trademarks:
+  "Loooooong Card": "Loooooong Card™"
+  "HeartFelt Charm Card": "HeartFelt Charm Card™"
+  "Petal Pressed": "Petal Pressed™"
+  "PopPals": "PopPals™"
+  "Paperpop": "Paperpop®"
+  "Lovepop Press": "Lovepop Press™"
+  "Lovepop Moments": "Lovepop Moments™"
+  "Playpop Card": "Playpop Card™"
+  "Playpop Explorers": "Playpop Explorers™"
+  "Stickerpop": "Stickerpop™"
+  "Slicegami Ornament Card": "Slicegami Ornament Card™"
+
+# Lovepop-specific words to whitelist in the spell check (extend as false positives appear).
+spellcheck_whitelist:
+  - Lovepop
+  - Plushpop
+  - Loooooong
+  - Slicegami
+  - Paperpop
+  - Playpop
+  - Stickerpop
+  - PopPals
+  - HeartFelt
+  - Suncatcher
+  - Suncatchers
+  - Pop-Up
+  - 4-in-1
+  - Tri-Fold
+  - Notecard
+  - Notecards
+  - Florals
+  - Unboxed
+  - Stepdad
+  - Bestie
+  - Galentine
+  - ArtLifting
+  # Seeded 2026-11-12 from the live catalog: proper nouns, licensed characters, places, non-English and real words
+  # missing from the dictionary. Vi can remove any entry.
+  - Koi
+  - Anglerfish
+  - Cardio
+  - Borealis
+  - Pondside
+  - Loch
+  - Sakura
+  - Pinata
+  - Velociraptor
+  - Mixtape
+  - Pickleball
+  - Morpho
+  - Adulting
+  - Sippy
+  - Rad
+  - Largemouth
+  - Situationship
+  - Krampus
+  - Monstera
+  - Litterbox
+  - Biloba
+  - Baller
+  - Soulmate
+  - Eggnogs
+  - Bam
+  - Juneteenth
+  - Gayborhood
+  - WebMD
+  - Rosh
+  - Hashanah
+  - Hashana
+  - Tova
+  - Eid
+  - Mazel
+  - Tov
+  - Faneuil
+  - Pixar
+  - Grogu
+  - Leia
+  - Chewbacca
+  - Boba
+  - Fett
+  - Kenobi
+  - Skywalker
+  - Starfighter
+  - Beskar
+  - Hedwig
+  - Hufflepuff
+  - Gryffindor
+  - Slytherin
+  - Ravenclaw
+  - Honeydukes
+  - Muggle
+  - Skellington
+  - Elphaba
+  - Glinda
+  - SquarePants
+  - Squidward
+  - Krabby
+  - Krypto
+  - Hunny
+  - Tigger
+  - Unbirthday
+  - Neverland
+  - Ohana
+  - Spidey
+  - Webhead
+  - Aragorn
+  - Arwen
+  - Pennywise
+  - Kachow
+  - Cowabunga
+  - Bello
+  - Dundie
+  - Boppy
+  - Snowden
+  - Nana
+  - Tis
+  - Día
+  - los
+  - Muertos
+  - Feliz
+  - Felices
+  - Navidad
+  - Eres
+  - Gracias
+  - Por
+  - Todo
+  - Las
+  - Madres
+  - Cumpleaños
+  # Intentional wordplay seen on the site (seeded 2026-11-12)
+  - Noods
+  - Meowy
+  - Tini
+  - A-Lotl
+  - Alot'l
+  - Beary
+  - Furever
+  - Purr-fect
+  - Purrfect
+  - Pawfect
+  - Tee-rific
+  - Toy-rrific
+  - Cat-astrophe
+  - Shell-ebrate
+  - Skele-brate
+  - Catula
+  - Pawty
+  - Par-Tay
+  - Hoppy
+  - Flamazing
+  - Bee-u-tiful
+  - Bee-utiful
+  - Bee-autiful
+  - Beelieve
+  - Fin-tastic
+  - Sponge-tacular
+  - Awe-ssum
+  - Pawsome
+  - Pawsing
+  - X-Cellent
+  - Sithmas
+  - Catmas
+  - Shrekmas
+  - Stitchmas
+  - Howl-idays
+  - Owlidays
+  - Catitude
+  - Toadally
+  - Turtley
+  - Dill-lightful
+  - Tow-gether
+  - Slooooow
+  - Shamrocked
+  - Y'Orchid
+  - Meowentine
+  - Llamakah
+  - Creepings
+  - Gal-eggsy
+  - Bounty-ful
+  - Grootings
+  - Groot-ful
+  - Birthdae
+  - Happee
+  - Masknificent
+  - Jawesome
+  - Sgnomeman
+  - Flippin
+  - Poppin
+  - Rockin
+  - Chillin
+  - Doin
+
+# Name check N4: lowercase words that are fine in a title (beyond the small words a, an, and, the, of, for, to, in, on,
+# with, or, at, by, from). "feet"/"inches" are part of the official Loooooong Card pattern.
+# Vi 2026-11-13: these may stay lowercase, not an error.
+capitalization_whitelist:
+  - feet
+  - inches
+  - is
+  - are
+  - be
+  - this
+  - it
+  - my
+  - you
+  - as
+  - x
+  - de
+  - los

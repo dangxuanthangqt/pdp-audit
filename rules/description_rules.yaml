@@ -1,0 +1,132 @@
+# Automatic description checks (docs/DESCRIPTION_RULES.md). Source of truth for these rules.
+
+# D1: a description paragraph must have at least this many words (Size / Quantity / Cover / Inside lines don't count).
+min_paragraph_words: 12
+
+# D2: "Cover:" and "Inside:" lines are required on single cards (Vi 2026-11-27: missing = MANUAL).
+# Single card = configuration ending in "Card", without "&", "Pack" or "Bundle".
+# cover_inside_exempt: single-card configurations that never carry Cover/Inside lines (Vi 2026-11-27: don't flag).
+cover_inside_exempt:
+  - Ornament Card
+  - Nesting Card
+  - Playpop Card
+  - Moments Card
+  - Lovepop Press Card
+# cover_inside_old_exempt: for these configurations, old cards (SKU number <= old_sku_max in config/settings.yaml)
+# describe the cover in prose and are not flagged; newer ones are (Vi 2026-11-27: "đời cũ thì không cần, đời mới thì báo").
+cover_inside_old_exempt:
+  - Lovepop Card
+# front_required: configurations that use one "Front:" line (the text on the card) instead of Cover/Inside
+# (Vi 2026-11-27: Loooooong Card). Missing = MANUAL, like Cover/Inside.
+front_required:
+  - Loooooong Card
+# cover_inside_extra: other configurations that must carry them.
+cover_inside_extra: []
+
+# D3: words the English dictionary doesn't know but are correct on lovepop.com (case-insensitive).
+# Brand words from naming_rules.yaml spellcheck_whitelist and license names are also accepted.
+spell_whitelist:
+  - pinecone
+  - pinecones
+  - punny
+  - starburst
+  - starbursts
+  - huggable
+  - linework
+  - immersive
+  - stepdad
+  - stepdads
+  - stepmom
+  - stepmoms
+  - unapologetically
+  - cardstock
+  - placemat
+  - emoji
+  - beachy
+  - hoofbeats
+  - keychain
+  - woodgrain
+  - seafoam
+  - grandkids
+  - smartphone
+  - tech
+  - treaters
+  - scrollwork
+  - app
+  - papercraft
+  - lightsaber
+  - pearlescent
+  - beachside
+  - lil
+  - crafters
+  - steepled
+  - impactful
+  - seagrass
+  - influencer
+  - galactically
+  - snuggly
+  - shoutout
+  - besties
+  - nigiri
+  - phalaenopsis
+  - droid
+  - bruh
+  - purrfectly
+  - wordscape
+  - personalizations
+  - subline
+  - usps
+  - lgbtq
+  - lgbt
+  - fafo
+  - plushie
+  - cottagecore
+  - spooktacular
+  - snowcapped
+  - bandmates
+  - pixelated
+  - boop
+  - tagline
+  - lightbulb
+  - pawsitively
+  - xoxo
+  - dreidels
+  - grayscale
+  - clowder
+  - superfan
+  - superfans
+  - wizarding
+  - crafter
+  - tweens
+  - timestamp
+  - soulmates
+  - pawprints
+  - partygoers
+  - emojis
+  - intro
+  - lovestruck
+  - gifter
+  - mixtapes
+  - ombre
+  - favourite
+  - popup
+  - spellbook
+  - spellbooks
+  - sewists
+  - maki
+  - narutomaki
+  - fishbone
+  - fishbones
+  - ridgelines
+  - purrfection
+  - firestarter
+  - citrusy
+  - watercolored
+  - bachelorettes
+  - outdoorsman
+  - chimichangas
+  - nanas
+  # Spanish-language products
+  - apoyo
+  - hace
+  - muy
