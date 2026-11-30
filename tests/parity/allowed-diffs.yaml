@@ -1,0 +1,14 @@
+# Parity diffs accepted between the TypeScript port and the Python golden results (tests/parity).
+#
+# Only for a difference PROVEN to be Python-side nondeterminism (e.g. the Python output of that row changes with
+# PYTHONHASHSEED), never for a port bug. One entry per (handle, check_item, field):
+#   - handle: <product handle>
+#     check_item: <one of the 17 check items>
+#     field: status | reason | site_value | rule_text | basis | detail
+#     reason: <what varies in Python and the proof (seeds run, observed outputs)>
+#     approved_by: <name>
+#
+# Target: empty. Proof that it can stay empty (30/11): the Python checkers were run over the whole golden snapshot
+# with PYTHONHASHSEED 0..11 and every run reproduced large/check-results.jsonl byte for byte, so no row of the
+# current data depends on set/dict ordering.
+allowed: []

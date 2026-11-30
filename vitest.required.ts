@@ -16,6 +16,11 @@ export const requiredSuites = [
   'tests/unit/sources/odoo-export-and-license.test.ts', // phase 03 (ported)
   'tests/unit/fetch-extra/**/*.test.ts', // phase 03 (client policy, cache, storefront, HTML samples vs Python)
   'tests/unit/sources-extra/**/*.test.ts', // phase 03 (Odoo loader, validation, real export vs Python)
+  'tests/unit/price/**/*.test.ts', // phase 04 (ported test_price.py)
+  'tests/unit/naming/**/*.test.ts', // phase 04 (ported test_naming.py)
+  'tests/unit/description/**/*.test.ts', // phase 04 (ported test_description.py)
+  'tests/unit/checks-extra/**/*.test.ts', // phase 04 (reader, save-results, context/runner/matching, Python repr)
+  'tests/parity/**/*.test.ts', // phase 04 (committed sample always; the full golden set only where large/ exists)
 ];
 
 export default defineConfig({
