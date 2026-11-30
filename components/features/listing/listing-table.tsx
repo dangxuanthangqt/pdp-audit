@@ -9,9 +9,11 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import { REVIEW_META } from '@/lib/ui/review-meta';
 import type { ProductView } from '@/lib/views/types';
+import { SummaryCell } from './check-row-cells';
 import { LISTING_COLUMNS, LISTING_COLUMN_WIDTHS } from './listing-columns';
 import { ListingProvider } from './listing-context';
 import { flattenListing, getListingRowId, partitionSelection, type ListingRow } from './listing-rows';
+import { ProductHeaderRow } from './product-header-row';
 import { useCollapsePreference } from './use-collapse-preference';
 import { useListingState } from './use-listing-state';
 
@@ -24,6 +26,11 @@ interface ListingTableProps {
 
 const rowLabel = (row: ListingRow): string =>
   row.kind === 'product' ? row.product.title : row.kind === 'check' ? `${row.row.label} của ${row.product.title}` : `${row.count} check đạt của ${row.product.title}`;
+
+/** Product headers and the folded-PASS line span the row; check rows use the columns. */
+const renderFullRow = (r: ListingRow) =>
+  r.kind === 'product' ? <ProductHeaderRow product={r.product} /> : r.kind === 'summary' ? <SummaryCell product={r.product} count={r.count} expanded={r.expanded} /> : undefined;
+const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-muted/50' : undefined);
 
 export function ListingTable({ products, showDone, label }: ListingTableProps) {
   const { collapse, setCollapse } = useCollapsePreference();
@@ -55,7 +62,7 @@ export function ListingTable({ products, showDone, label }: ListingTableProps) {
 
   return (
     <ListingProvider value={state.actions}>
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-h-11 items-center gap-2">
           <input id="collapse-pass" type="checkbox" checked={collapse} onChange={(e) => setCollapse(e.target.checked)} className="size-[18px] accent-primary" />
           <label htmlFor="collapse-pass" className="text-sm font-semibold text-foreground">
@@ -72,6 +79,8 @@ export function ListingTable({ products, showDone, label }: ListingTableProps) {
           rowSelection={selection}
           onRowSelectionChange={setSelection}
           columnWidths={LISTING_COLUMN_WIDTHS}
+          renderFullRow={renderFullRow}
+          getRowClassName={rowClassName}
           stickyFirstColumn
           rowHeight={64}
           emptyState={<EmptyState title="Không có sản phẩm nào khớp bộ lọc" description="Bỏ bớt bộ lọc hoặc bấm Xóa bộ lọc." />}

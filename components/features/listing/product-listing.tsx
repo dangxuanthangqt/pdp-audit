@@ -15,7 +15,7 @@ interface ProductListingProps {
 export function ProductListing({ view, filters }: ProductListingProps) {
   const seasonPage = view.kind === 'season';
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       <Suspense fallback={<Skeleton className="h-24" />}>
         <ListingFilterBar configs={view.configs} seasonPage={seasonPage} hasListingSplit={view.grid_only > 0 || view.shopify_only > 0} />
       </Suspense>

@@ -40,7 +40,7 @@ export function CheckDetails({ row }: { row: ProductRow }) {
             {d.handles.map((h, i) => (
               <span key={h}>
                 {i > 0 ? ', ' : ''}
-                <a href={`https://www.lovepop.com/products/${encodeURIComponent(h)}`} target="_blank" rel="noopener noreferrer">
+                <a href={`https://www.lovepop.com/products/${encodeURIComponent(h)}`} target="_blank" rel="noopener noreferrer" className="underline">
                   {h}
                 </a>
               </span>

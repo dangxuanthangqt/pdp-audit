@@ -14,6 +14,7 @@ import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/componen
 import { PageHeader } from '@/components/shell/page-header';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/ui/cn';
+import { detailCrumbs } from '@/lib/ui/nav-items';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,6 +41,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
     <>
       <PageHeader
         title={`Mùa ${view.title}`}
+        crumbs={detailCrumbs({ label: 'Season', href: '/season' }, `Mùa ${view.title}`)}
         description={`${view.season.collections.length} collection theo mùa (${view.season.pdps} PDP) · ${view.season.part_b} sản phẩm Odoo “${view.title}” chưa nằm trong collection nào${view.last_checked_at ? ` · check lần cuối ${formatTimestamp(view.last_checked_at)}` : ''}`}
         actions={
           <>
@@ -53,7 +55,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
       />
       <RuleProblemNotice status={rules} />
       <p className="text-sm text-foreground-body">
-        <Link href="/season">‹ Tất cả các dịp</Link> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index.
+        <Link href="/season" className="underline">‹ Tất cả các dịp</Link> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index.
         Trang PDP chỉ được mở khi nhãn Flash Sale có thể đổi kết quả giá. Mở từng collection để quét và check sản phẩm riêng của nó.
       </p>
       <SeasonPartA view={view} />

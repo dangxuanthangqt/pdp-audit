@@ -33,7 +33,7 @@ function RuleWrongToggle({ product, row }: { product: ProductDetail; row: Produc
 export function ProductChecksTable({ product }: { product: ProductDetail }) {
   return (
     <Panel title="Các check" hint={`${product.rows.length} dòng`} id="product-checks">
-      <div role="region" aria-label="Bảng check (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+      <div role="region" aria-label="Bảng check (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
         <table className="w-full min-w-[64rem] border-collapse text-sm">
           <caption className="sr-only">Các check của {product.title}</caption>
           <thead>

@@ -2,6 +2,7 @@ import { CheckCircle2, CircleSlash, XCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { RuleErrorsPanel } from '@/components/shell/rule-errors-panel';
+import { BackupButton } from './backup-button';
 import type { SecretHeaderState, SettingsView } from './load-settings';
 
 function Row({ term, children }: { term: string; children: ReactNode }) {
@@ -45,6 +46,9 @@ export function SettingsPanels({ view }: { view: SettingsView }) {
           <Row term="Thư mục dữ liệu"><span className="num">{view.dataDir}</span></Row>
           <Row term="File database"><span className="num">{view.dbFile}</span></Row>
         </dl>
+      </Panel>
+      <Panel title="Sao lưu" hint="data/backups, giữ các bản mới nhất" id="settings-backup">
+        <BackupButton />
       </Panel>
       <Panel title="Cột trong file Odoo" hint="config/odoo_columns.yaml, chỉ đọc" id="settings-odoo-columns">
         {view.odooColumns ? (

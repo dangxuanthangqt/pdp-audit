@@ -17,7 +17,7 @@ function CollectionsCell({ s }: { s: SeasonSummary }) {
         {s.collections.length ? (
           s.collections.map((c) => (
             <li key={c.handle}>
-              <Link href={`/collections/${encodeURIComponent(c.handle)}`}>{c.title}</Link>
+              <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="underline">{c.title}</Link>
               {c.scanned ? ` · ${c.products ?? 0} sản phẩm, ${c.fail} lỗi, ${c.done} Done` : <span className="text-foreground-muted"> · chưa quét</span>}
             </li>
           ))
@@ -54,7 +54,7 @@ export function SeasonPanel({ panel, jobDisabledReason }: SeasonPanelProps) {
         </Banner>
       ) : null}
       {panel.rows.length ? (
-        <div role="region" aria-label="Bảng mùa sắp tới (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Bảng mùa sắp tới (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <caption className="sr-only">Các dịp sắp tới trong {panel.lookahead} ngày</caption>
             <thead>

@@ -9,6 +9,7 @@ import { LoadProblem } from '@/components/features/shared/load-problem';
 import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/components/features/shared/rule-status';
 import { PageHeader } from '@/components/shell/page-header';
 import { EmptyState } from '@/components/ui/empty-state';
+import { detailCrumbs } from '@/lib/ui/nav-items';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +35,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
     <>
       <PageHeader
         title={view.title}
+        crumbs={detailCrumbs({ label: 'Collections', href: '/collections' }, view.title)}
         actions={<CollectionActions handle={view.handle} scanned={view.scanned} allPassCount={view.all_pass_keys.length} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} />}
       />
       <RuleProblemNotice status={rules} />

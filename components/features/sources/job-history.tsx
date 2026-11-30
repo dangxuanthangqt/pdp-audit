@@ -26,7 +26,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
   return (
     <Panel title="Lịch sử job" hint={`${jobs.length} job gần nhất`} id="job-history">
       {jobs.length ? (
-        <div role="region" aria-label="Lịch sử job (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Lịch sử job (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[48rem] border-collapse text-sm">
             <caption className="sr-only">Các job gần nhất, mới nhất trước</caption>
             <thead>

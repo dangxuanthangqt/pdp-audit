@@ -42,6 +42,11 @@ export interface SourcesData {
 const JOB_LIMIT = 50;
 const IMPORT_LIMIT = 10;
 
+/** The 429 evidence log: newest first (at most `limit` entries) and the total. Missing file = no 429 so far. */
+export async function readRateLimits(limit?: number) {
+  return parseRateLimitLog(await readRateLimitLog(), limit);
+}
+
 async function readRateLimitLog(): Promise<string> {
   try {
     return await fs.readFile(rateLimitLogPath(), 'utf8');
@@ -60,7 +65,7 @@ export async function loadSources(): Promise<Loaded<SourcesData>> {
     const db = getDb();
     const jobRows = db.select().from(jobs).orderBy(desc(jobs.id)).limit(JOB_LIMIT).all();
     const importRows = db.select().from(odooImports).orderBy(desc(odooImports.id)).limit(IMPORT_LIMIT).all();
-    const log = parseRateLimitLog(await readRateLimitLog());
+    const log = await readRateLimits();
     return ok({
       jobs: jobRows.map((j) => ({
         id: j.id, type: j.type, status: j.status, progress_current: j.progressCurrent, progress_total: j.progressTotal,

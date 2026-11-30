@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo } from 'react';
-import { ToggleFilter } from '@/components/features/shared/toggle-filter';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { AREAS, ITEMS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
@@ -17,7 +16,7 @@ interface ListingFilterBarProps {
   hasListingSplit: boolean;
 }
 
-/** Filters of the collection and season listings, kept in the URL (FilterBar for select/search, ToggleFilter for the booleans). */
+/** Filters of the collection and season listings, kept in the URL (FilterBar: selects, search and the two toggles). */
 export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: ListingFilterBarProps) {
   const fields = useMemo<FilterField[]>(() => {
     const list: FilterField[] = [
@@ -40,17 +39,13 @@ export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: Listi
         options: [{ value: 'grid_only', label: 'Chỉ có trên trang live' }, { value: 'shopify_only', label: 'Có trong Shopify, không có trên trang live' }],
       });
     }
-    list.push({ key: 'q', label: 'Tìm theo SKU hoặc tên', type: 'search', placeholder: 'SKU hoặc tên sản phẩm' });
+    list.push(
+      { key: 'q', label: 'Tìm theo SKU hoặc tên', type: 'search', placeholder: 'SKU hoặc tên sản phẩm' },
+      { key: 'issues', label: 'Chỉ sản phẩm có vấn đề', type: 'toggle' },
+      { key: 'show_done', label: 'Hiện sản phẩm đã Done', type: 'toggle' },
+    );
     return list;
   }, [configs, seasonPage, hasListingSplit]);
 
-  return (
-    <div className="flex flex-col gap-2">
-      <FilterBar fields={fields} />
-      <div className="flex flex-wrap gap-x-6">
-        <ToggleFilter param="issues" label="Chỉ sản phẩm có vấn đề" />
-        <ToggleFilter param="show_done" label="Hiện sản phẩm đã Done" />
-      </div>
-    </div>
-  );
+  return <FilterBar fields={fields} />;
 }

@@ -7,7 +7,7 @@ export function MissingReferencesPanel({ groups }: { groups: readonly MissingRef
   return (
     <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references">
       {groups.length ? (
-        <div role="region" aria-label="Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-sm">
             <caption className="sr-only">Các nhóm thiếu giá hoặc quy tắc tham chiếu</caption>
             <thead>

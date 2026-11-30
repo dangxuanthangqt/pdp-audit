@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fira_Code, Fira_Sans, Montserrat } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { rateLimitBanner } from '@/components/features/sources/rate-limit-banner';
 import { AppShell } from '@/components/shell/app-shell';
 import { ToastProvider } from '@/components/ui/toast';
 import './globals.css';
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
   description: 'Kiểm tra trang sản phẩm lovepop.com so với dữ liệu Odoo.',
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" className={`${montserrat.variable} ${firaSans.variable} ${firaCode.variable}`}>
       <body>
         <ToastProvider>
-          <AppShell>{children}</AppShell>
+          <AppShell banners={await rateLimitBanner()}>{children}</AppShell>
         </ToastProvider>
       </body>
     </html>

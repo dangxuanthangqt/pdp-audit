@@ -150,7 +150,7 @@ export function DataTable<T extends RowData>({
       role="region"
       aria-label={`${label} (cuộn để xem thêm)`}
       tabIndex={0}
-      className={cn('max-h-[70dvh] overflow-auto rounded-card border border-border bg-card', className)}
+      className={cn('relative max-h-[70dvh] overflow-auto rounded-card border border-border bg-card', className)}
     >
       <table aria-rowcount={rows.length + 1} className={cn('w-full border-collapse text-sm', columnWidths && 'table-fixed')}>
         <caption className="sr-only">{label}</caption>

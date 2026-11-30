@@ -11,7 +11,7 @@ export function ProductHistory({ rows }: { rows: readonly ProductRow[] }) {
   const sorted = [...rows].sort((a, b) => latest(b).localeCompare(latest(a)));
   return (
     <Panel title="Lịch sử" hint="lần check gần nhất và lần review gần nhất của từng dòng" id="product-history">
-      <div role="region" aria-label="Lịch sử check (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+      <div role="region" aria-label="Lịch sử check (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
         <table className="w-full min-w-[44rem] border-collapse text-sm">
           <caption className="sr-only">Lịch sử check và review</caption>
           <thead>

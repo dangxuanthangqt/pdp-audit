@@ -58,6 +58,7 @@ export const API = {
   odooUpload: '/api/sources/odoo/upload',
   rateLimitLog: '/api/sources/rate-limit-log',
   export: '/api/export',
+  backup: '/api/backup',
 } as const;
 
 // ---- reviews and sign-offs (body shapes: tests/helpers/contracts/web-contract.ts)
@@ -121,4 +122,16 @@ export async function createJob(type: JobType, payload: Record<string, unknown> 
     }
     throw error;
   }
+}
+
+// ---- backup (phase 06: POST /api/backup -> {ok, file, bytes, integrity, removed})
+
+const BackupResult = z.object({ file: z.string(), bytes: z.number(), integrity: z.string().optional(), removed: z.number().optional() });
+export type BackupResult = z.infer<typeof BackupResult>;
+
+export async function createBackup(): Promise<BackupResult> {
+  const body = await apiSend(API.backup, {});
+  const parsed = BackupResult.safeParse(body);
+  if (!parsed.success) throw new ApiError('Máy chủ trả về kết quả sao lưu sai dạng.', 200, body);
+  return parsed.data;
 }

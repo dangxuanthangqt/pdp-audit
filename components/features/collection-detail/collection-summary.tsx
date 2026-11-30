@@ -33,13 +33,13 @@ function ListSource({ view }: { view: CollectionView }) {
         {view.grid_only ? (
           <>
             {' · '}
-            <Link href={`${base}?listing=grid_only`}>{view.grid_only} chỉ có trên trang live</Link>
+            <Link href={`${base}?listing=grid_only`} className="underline">{view.grid_only} chỉ có trên trang live</Link>
           </>
         ) : null}
         {view.shopify_only ? (
           <>
             {' · '}
-            <Link href={`${base}?listing=shopify_only`}>{view.shopify_only} có trong Shopify nhưng không có trên trang live</Link>
+            <Link href={`${base}?listing=shopify_only`} className="underline">{view.shopify_only} có trong Shopify nhưng không có trên trang live</Link>
           </>
         ) : null}
       </p>

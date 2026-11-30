@@ -23,7 +23,7 @@ export function RateLimitPanel({ entries, total }: { entries: readonly RateLimit
       }
     >
       {entries.length ? (
-        <div role="region" aria-label="Log 429 (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Log 429 (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[56rem] border-collapse text-xs">
             <caption className="sr-only">Các lần bị chặn 429, mới nhất trước</caption>
             <thead>

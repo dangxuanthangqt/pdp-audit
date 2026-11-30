@@ -11,7 +11,7 @@ export function RuleWrongList({ items }: { items: readonly RuleWrongItem[] }) {
   return (
     <Panel title="Quy tắc sai" hint={`${items.length} dòng`} id="rule-wrong">
       {items.length ? (
-        <div role="region" aria-label="Các dòng báo quy tắc sai (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Các dòng báo quy tắc sai (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-sm">
             <caption className="sr-only">Các dòng được đánh dấu quy tắc sai</caption>
             <thead>

@@ -14,7 +14,7 @@ export function SeasonPartA({ view }: { view: SeasonView }) {
       hint={<span lang="en">title or handle matches: {view.keywords.join(', ')}</span>}
     >
       {collections.length ? (
-        <div role="region" aria-label="Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="overflow-x-auto">
+        <div role="region" aria-label="Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <caption className="sr-only">Collection theo mùa của {view.title}</caption>
             <thead>

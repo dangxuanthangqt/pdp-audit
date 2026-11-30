@@ -11,6 +11,7 @@ import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
 import { Banner } from '@/components/shell/banner';
 import { PageHeader } from '@/components/shell/page-header';
+import { detailCrumbs } from '@/lib/ui/nav-items';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <PageHeader
         title={product.title}
+        crumbs={detailCrumbs({ label: 'Sản phẩm', href: '/collections' }, product.title)}
         description={`SKU ${product.sku || '–'} · ${product.configuration || '–'} · ${product.license || '–'}`}
         actions={
           <a href={product.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">
@@ -62,7 +64,7 @@ export default async function ProductPage({ params }: Props) {
           {product.collections.map((c, i) => (
             <span key={c.handle}>
               {i > 0 ? ', ' : ''}
-              <Link href={`/collections/${encodeURIComponent(c.handle)}`}>{c.title}</Link>
+              <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="underline">{c.title}</Link>
             </span>
           ))}
         </p>

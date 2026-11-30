@@ -14,7 +14,7 @@ export function ReopenedPanel({ items }: { items: Dashboard['reopened'] }) {
           <li key={r.key} className="flex items-start gap-2 rounded-control bg-status-manual-bg px-3 py-2 text-sm text-status-manual">
             <History aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             <span>
-              {r.handle ? <Link href={`/products/${encodeURIComponent(r.handle)}`}>{r.title ?? r.key}</Link> : (r.title ?? r.key)}
+              {r.handle ? <Link href={`/products/${encodeURIComponent(r.handle)}`} className="underline">{r.title ?? r.key}</Link> : (r.title ?? r.key)}
               {' · '}
               <span>mở lại {formatDay(r.reopened_at)}: </span>
               <span lang="en">{r.reopen_diff.join('; ')}</span>

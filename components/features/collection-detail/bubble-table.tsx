@@ -17,7 +17,7 @@ export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
         Bubble trên trang {parentTitle} ({items.length})
         {source === 'manual' ? <span className="ml-2 text-sm font-normal text-foreground-muted">danh sách nhập tay từ collection_children.yaml, trang chưa được đọc</span> : null}
       </summary>
-      <div className="mt-3 overflow-x-auto" role="region" aria-label="Bảng bubble (cuộn ngang nếu thiếu chỗ)" tabIndex={0}>
+      <div className="relative mt-3 overflow-x-auto" role="region" aria-label="Bảng bubble (cuộn ngang nếu thiếu chỗ)" tabIndex={0}>
         <table className="w-full min-w-[40rem] border-collapse text-sm">
           <caption className="sr-only">Bubble của collection {parentTitle}</caption>
           <thead>
