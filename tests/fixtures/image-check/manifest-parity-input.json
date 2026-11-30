@@ -1,0 +1,51 @@
+{
+  "_note": "Input of the manifest parity test (tests/unit/image-check-extra/manifest-matches-python.test.ts). generate-python-manifest.py runs Python build_batch on it and writes python-manifest-expected.json. No real product data, no network.",
+  "collection": "xmas-fixture",
+  "products": [
+    {"handle": "penguin-card", "sku": "LP1", "title": "Pingüino “Merry” ❄ Card",
+     "description_text": "Cover: Merry & Bright\nInside: Blank\nA penguin\tpops up. \"Quoted\" text, a backslash \\ and an emoji 🐧.",
+     "cover_text": "Merry & Bright", "inside_text": "Blank", "personalize": null,
+     "image_urls": ["https://cdn.test/p/penguin1.jpg?v=1", "https://cdn.test/p/penguin2.jpg?v=1&width=240"]},
+    {"handle": "penguin-card-and-sentiment", "sku": "VB1", "title": "Penguin Pop-Up Card & Sentiment Set",
+     "description_text": "Includes a slide-out note.\nCover: Merry & Bright\nInside: Wishing you joy", "cover_text": "Merry & Bright",
+     "inside_text": "Wishing you joy", "personalize": 1,
+     "image_urls": ["https://cdn.test/p/penguin1-copy.jpg?v=2", "https://cdn.test/p/sentiment.png?v=1"]},
+    {"handle": "long-card", "sku": "LP2", "title": "Loooooong Holiday Card",
+     "description_text": "Front: Happy Holidays!\nInside: Blank\nExpands to 2 feet.", "cover_text": null, "inside_text": "Blank",
+     "personalize": 0,
+     "image_urls": ["https://cdn.test/p/long1.webp", "https://cdn.test/p/long-missing.jpg", "https://cdn.test/p/long-flaky.jpg?width=1024&v=3", "https://cdn.test/p/long.gif"]},
+    {"handle": "not-in-odoo", "sku": "ZZ9", "title": "Mystery Card", "description_text": null, "cover_text": null,
+     "inside_text": null, "personalize": null, "image_urls": ["https://cdn.test/p/mystery.jpg"]},
+    {"handle": "no-sku", "sku": null, "title": null, "description_text": "", "cover_text": "", "inside_text": "",
+     "personalize": null, "image_urls": ["https://cdn.test/p/nosku.jpg?width=240"]},
+    {"handle": "done-card", "sku": "LP3", "title": "Done Card", "description_text": "x", "cover_text": null, "inside_text": null,
+     "personalize": null, "image_urls": ["https://cdn.test/p/done.jpg"], "done": true},
+    {"handle": "service-card", "sku": "LP4", "title": "Service", "description_text": "x", "cover_text": null, "inside_text": null,
+     "personalize": null, "image_urls": ["https://cdn.test/p/service.jpg"]},
+    {"handle": "no-images", "sku": "LP5", "title": "No Images", "description_text": "x", "cover_text": null, "inside_text": null,
+     "personalize": null, "image_urls": []},
+    {"handle": "checked-card", "sku": "LP6", "title": "Checked Card", "description_text": "x", "cover_text": null,
+     "inside_text": null, "personalize": null, "image_urls": ["https://cdn.test/p/checked.jpg"], "checked": true}
+  ],
+  "odoo": {
+    "LP1": {"sku": "LP1", "product_configuration": "Lovepop Card", "product_type": "Pop-Up Card"},
+    "VB1": {"sku": "VB1", "product_configuration": "Lovepop & Sentiment Card", "product_type": null},
+    "LP2": {"sku": "LP2", "product_configuration": "Loooooong Card", "product_type": "Loooooong Card"},
+    "LP3": {"sku": "LP3", "product_configuration": "Lovepop Card"},
+    "LP4": {"sku": "LP4", "product_configuration": "Service-SAS"},
+    "LP5": {"sku": "LP5", "product_configuration": "Lovepop Card"},
+    "LP6": {"sku": "LP6", "product_configuration": "Lovepop Card"}
+  },
+  "responses": {
+    "/p/penguin1.jpg": [{"status": 200, "content_type": "image/jpeg", "body": "bytes-penguin"}],
+    "/p/penguin2.jpg": [{"status": 200, "content_type": "image/jpeg; charset=binary", "body": "bytes-penguin-2"}],
+    "/p/penguin1-copy.jpg": [{"status": 200, "content_type": "image/jpeg", "body": "bytes-penguin"}],
+    "/p/sentiment.png": [{"status": 200, "content_type": "image/png", "body": "bytes-sentiment"}],
+    "/p/long1.webp": [{"status": 200, "content_type": "image/webp", "body": "bytes-long-1"}],
+    "/p/long-missing.jpg": [{"status": 404}],
+    "/p/long-flaky.jpg": [{"status": 503}, {"status": 200, "content_type": "application/octet-stream", "body": "bytes-long-3"}],
+    "/p/long.gif": [{"status": 200, "content_type": "image/gif", "body": "bytes-penguin-2"}],
+    "/p/mystery.jpg": [{"status": 502}, {"status": 502}, {"status": 502}],
+    "/p/nosku.jpg": [{"status": 200, "content_type": "IMAGE/PNG", "body": "bytes-nosku"}]
+  }
+}
