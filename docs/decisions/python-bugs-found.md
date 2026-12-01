@@ -19,6 +19,7 @@ Rule used for every item: where Python's behaviour is observable and determinist
 |---|---|---|---|
 | 5 | `_got` is dead code: defined, never called | `checks/naming.py:91` | Not ported |
 | 6 | `license_property` metafield that is a list or dict: `mprop in NOT_SET_VALUES` tests membership in a `set`, so an unhashable value raises `TypeError`, uncaught like item 2 | `checks/price.py:654-657` | `isNotSetValue` (`lib/sources/odoo-fields.ts`) is false for non-strings, so the value counts as set and the check completes. No golden row has such a value |
+| 7 | The image cache is keyed by position only: `_cached(stem)` reuses `<handle>/w600/NN.ext` whatever URL position NN has now. A product is re-prepared because its content changed; if its `image_urls` changed, the old pictures are reused, the AI grades old pictures against new text, and the new fingerprint then marks the result fresh (found in the group E review) | `image_desc.py` `_cached`, `_download` | The cache is tied to the URL: `<handle>/w600/sources.json` records the URL of each `NN`; a different or unrecorded URL is downloaded again (`lib/image-check/image-sources.ts`). Deviation 14 in `python-deviations.md` |
 
 ## Hash-order non-determinism, made deterministic
 

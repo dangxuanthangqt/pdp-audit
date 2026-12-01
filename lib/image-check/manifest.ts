@@ -15,6 +15,7 @@ import { isValidHandle } from '@/lib/fetch/storefront';
 import { archiveOldResults, writeJsonFile } from './batch-files';
 import { downloadImage, cachedImage, fileHash, IMAGE_INTERVAL, IMAGE_WIDTH } from './download';
 import { contentFingerprint } from './fingerprint';
+import { dropCached, readSources, writeSources } from './image-sources';
 import { PROMPT_VERSION } from './prompt-version';
 import { batchDir, IMAGES_DIR, MANIFEST_FILE, RESULTS_DIR } from './queue-paths';
 import { batchCollections, rowsOfCollections, selectFromRows, type SelectOptions, type SkipCounts } from './select';
@@ -80,11 +81,22 @@ async function downloadAll(prod: ProductRecord, dir: string, width: number, fetc
   if (!isValidHandle(prod.handle)) return { files, errors: [`not a plain Shopify handle, images not downloaded: ${prod.handle}`] };
   const pdir = path.join(dir, IMAGES_DIR, prod.handle, `w${width}`);
   fs.mkdirSync(pdir, { recursive: true });
+  const sources = readSources(pdir);
   for (const [i, url] of prod.image_urls.entries()) {
-    const stem = path.join(pdir, String(i + 1).padStart(2, '0'));
+    const nn = String(i + 1).padStart(2, '0');
+    const stem = path.join(pdir, nn);
+    // A file is reused only when it came from this very URL; Python reuses `NN.ext` whatever the URL is now.
+    if (sources[nn] !== url) {
+      dropCached(stem);
+      delete sources[nn];
+    }
     const wasCached = cachedImage(stem) !== null;
     try {
       files.push(await downloadImage(url, stem, { fetch, sleep, width }));
+      if (sources[nn] !== url) {
+        sources[nn] = url;
+        writeSources(pdir, sources);
+      }
     } catch (e) {
       errors.push(e instanceof Error ? e.message : String(e));
     }

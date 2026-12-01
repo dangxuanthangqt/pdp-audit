@@ -120,3 +120,12 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | The cutover copy fills the new `image_checks.fingerprint` column with the fingerprint recorded in Python's result when there is one (a result already out of date in Python stays out of date), else with the fingerprint of the product as migrated, recomputed by `lib/image-check/fingerprint.ts`; the next change of images or text then marks it PENDING. On the golden database every result carries its fingerprint and 742/742 recompute to the stored value |
 | Why | Follow-up of the group A review: the column is new, so it is computed at migration, never left empty |
 | Tests | `tests/unit/image-check-extra/migrate-image-fingerprint.test.ts`; with `PARITY_PYTHON_DB`, `tests/unit/signoff-extra/python-db-fingerprints.test.ts` and `tests/unit/migrate-extra/migrate-golden-db.test.ts` |
+
+## 14. A cached image is reused only for the URL it came from
+
+| | |
+|---|---|
+| Python | `_cached(stem)` reuses `<handle>/w600/NN.ext` whatever the product's image URL at position NN is now (Python bug 7 in `python-bugs-found.md`) |
+| Port | File names, folder layout and `manifest.json` are Python's. New: `<handle>/w600/sources.json` maps each `NN` to the URL its file was downloaded from. A file is reused only when the product's URL at that position is equal to the recorded one; a different URL, or a cache without `sources.json` (older batches), downloads again and replaces the file. The sidecar is written after each download |
+| Why | Group E review: a re-prepared product must be graded on its current pictures, not the old ones |
+| Tests | `tests/unit/image-check-extra/image-cache-sources.test.ts` (fails on the old code) |
