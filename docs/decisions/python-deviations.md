@@ -129,3 +129,12 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | File names, folder layout and `manifest.json` are Python's. New: `<handle>/w600/sources.json` maps each `NN` to the URL its file was downloaded from. A file is reused only when the product's URL at that position is equal to the recorded one; a different URL, or a cache without `sources.json` (older batches), downloads again and replaces the file. The sidecar is written after each download |
 | Why | Group E review: a re-prepared product must be graded on its current pictures, not the old ones |
 | Tests | `tests/unit/image-check-extra/image-cache-sources.test.ts` (fails on the old code) |
+
+## 15. Image downloads are https from allowed hosts, with a size cap
+
+| | |
+|---|---|
+| Python | Any URL in `image_urls` is fetched, redirects followed, body read whole |
+| Port | Only https, and only from the hosts in `PDP_IMAGE_HOSTS` (comma list, default `cdn.shopify.com`; all 38,012 stored URLs are on it). Redirects are followed by hand, at most 3, and every hop is checked. An image over 15 MB is refused: by `content-length` first, then while streaming. A refused URL is not retried and shows in the batch's `image_errors` like any download problem: `could not download <url>: refused (<reason>)` |
+| Why | Group E review: nothing should make the server fetch an arbitrary address because a stored URL changed |
+| Tests | `tests/unit/image-check-extra/image-download-guard.test.ts` |
