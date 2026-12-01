@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { createDataTableColumnHelper, DataTable } from '@/components/data-table/data-table';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
 import { formatTimestamp } from '@/components/features/shared/format';
+import { CountChip } from '@/components/status/count-chip';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { DashboardCollection } from '@/lib/views/types';
 
@@ -38,9 +39,9 @@ const COLUMNS = col.columns([
         <span className="text-xs whitespace-nowrap text-foreground-muted">Chưa quét</span>
       ),
   }),
-  col.accessor((c) => (c.scanned ? (c.fail ?? 0) : -1), { id: 'fail', header: 'Lỗi', cell: ({ row: { original: c } }) => num(c.scanned ? (c.fail ?? 0) : null) }),
-  col.accessor((c) => (c.scanned ? (c.manual ?? 0) : -1), { id: 'manual', header: 'Kiểm thủ công', cell: ({ row: { original: c } }) => num(c.scanned ? (c.manual ?? 0) : null) }),
-  col.accessor((c) => (c.scanned ? (c.pending ?? 0) : -1), { id: 'pending', header: 'Ảnh chờ', cell: ({ row: { original: c } }) => num(c.scanned ? (c.pending ?? 0) : null) }),
+  col.accessor((c) => (c.scanned ? (c.fail ?? 0) : -1), { id: 'fail', header: 'Lỗi', cell: ({ row: { original: c } }) => <span className="block text-right"><CountChip value={c.scanned ? (c.fail ?? 0) : null} tone="fail" label="lỗi" /></span> }),
+  col.accessor((c) => (c.scanned ? (c.manual ?? 0) : -1), { id: 'manual', header: 'Kiểm thủ công', cell: ({ row: { original: c } }) => <span className="block text-right"><CountChip value={c.scanned ? (c.manual ?? 0) : null} tone="manual" label="cần kiểm thủ công" /></span> }),
+  col.accessor((c) => (c.scanned ? (c.pending ?? 0) : -1), { id: 'pending', header: 'Ảnh chờ', cell: ({ row: { original: c } }) => <span className="block text-right"><CountChip value={c.scanned ? (c.pending ?? 0) : null} tone="plain" label="ảnh chờ" /></span> }),
   col.accessor((c) => (c.scanned && c.products ? (c.done ?? 0) / c.products : -1), {
     id: 'done',
     header: 'Tiến độ Done',
@@ -65,7 +66,7 @@ const COLUMNS = col.columns([
   }),
 ]);
 
-const WIDTHS = { title: 280, handle: 220, products: 88, scanned: 140, fail: 64, manual: 120, pending: 88, done: 170, live: 56 };
+const WIDTHS = { title: 280, handle: 220, products: 88, scanned: 140, fail: 80, manual: 120, pending: 88, done: 170, live: 56 };
 const getId = (c: DashboardCollection) => c.handle;
 
 export function CollectionsTable({ rows }: { rows: readonly DashboardCollection[] }) {

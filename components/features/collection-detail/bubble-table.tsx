@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { formatTimestamp } from '@/components/features/shared/format';
+import { CountChip } from '@/components/status/count-chip';
 import type { ChildRow } from '@/lib/views/types';
 
 interface BubbleTableProps {
@@ -45,9 +46,9 @@ export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
                 {k.scanned ? (
                   <>
                     <td className="num px-2 py-2 text-right">{k.products ?? 0}</td>
-                    <td className="num px-2 py-2 text-right">{k.fail ?? 0}</td>
-                    <td className="num px-2 py-2 text-right">{k.manual ?? 0}</td>
-                    <td className="num px-2 py-2 text-right">{k.pending ?? 0}</td>
+                    <td className="px-2 py-2 text-right"><CountChip value={k.fail ?? 0} tone="fail" label="lỗi" /></td>
+                    <td className="px-2 py-2 text-right"><CountChip value={k.manual ?? 0} tone="manual" label="cần kiểm thủ công" /></td>
+                    <td className="px-2 py-2 text-right"><CountChip value={k.pending ?? 0} tone="plain" label="ảnh chờ" /></td>
                     <td className="px-2 py-2">{formatTimestamp(k.last_scanned_at)}</td>
                   </>
                 ) : (

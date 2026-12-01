@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
+import { CountChip } from '@/components/status/count-chip';
 import { cn } from '@/lib/ui/cn';
 import type { SeasonView } from '@/lib/views/types';
 
@@ -43,8 +44,8 @@ export function SeasonPartA({ view }: { view: SeasonView }) {
                     <span className="num block truncate text-xs text-muted-foreground" title={c.handle}>{c.handle}</span>
                   </td>
                   <td className={cn(TD, 'num text-right')}>{count(c.products)}</td>
-                  <td className={cn(TD, 'num text-right')}>{c.scanned ? count(c.fail) : ''}</td>
-                  <td className={cn(TD, 'num text-right')}>{c.scanned ? count(c.manual) : ''}</td>
+                  <td className={cn(TD, 'text-right')}><CountChip value={c.scanned ? c.fail : null} tone="fail" label="lỗi" /></td>
+                  <td className={cn(TD, 'text-right')}><CountChip value={c.scanned ? c.manual : null} tone="manual" label="cần kiểm thủ công" /></td>
                   <td className={TD}>{c.loaded && c.products ? <ProgressBar done={c.done} total={c.products} label={`Tiến độ Done của ${c.title}`} /> : null}</td>
                   <td className={cn(TD, 'num text-xs')}>{c.last_scanned_at ? formatTimestamp(c.last_scanned_at) : 'Chưa quét'}</td>
                   <td className={cn(TD, 'text-xs')}>{!c.loaded ? 'Chưa tải' : c.stale ? 'Cũ hơn 24 giờ' : 'Mới'}</td>
