@@ -15,6 +15,7 @@
     "worker:unlock": "tsx scripts/worker-unlock.ts",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
+    "start:all": "tsx scripts/start.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --config vitest.required.ts",

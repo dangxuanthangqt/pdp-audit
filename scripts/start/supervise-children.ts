@@ -1,0 +1,80 @@
+// Keep the web app and the worker alive together: when one exits the other is stopped, and a stop request (Ctrl+C,
+// console closed) stops both. No child is signalled twice in the normal path: the worker treats a second stop signal as
+// "exit now", which would skip releasing its singleton lock.
+
+export interface ChildExit {
+  code: number | null;
+  signal: NodeJS.Signals | null;
+}
+
+/** What the supervisor needs from a child process (a real ChildProcess wrapper, or a fake in tests). */
+export interface SupervisedChild {
+  name: string;
+  exited: Promise<ChildExit>;
+  isRunning(): boolean;
+  kill(signal: NodeJS.Signals): void;
+}
+
+export interface SupervisorOptions {
+  /**
+   * Windows: Ctrl+C, Ctrl+Break and closing the console reach every process attached to the console, so on such a
+   * stop the supervisor only waits (child.kill() there is TerminateProcess, which would skip the worker's cleanup).
+   * POSIX: the children run in their own process group and get exactly one SIGTERM from the supervisor.
+   */
+  consoleSignalsReachChildren: boolean;
+  /** After this, a child still running is killed (SIGKILL). */
+  graceMs: number;
+  log: (line: string) => void;
+}
+
+export interface Supervisor {
+  /** `signal`: Ctrl+C / console close of the launcher. `internal`: the launcher itself decided to stop. A second call kills. */
+  stop(reason: string, source: 'signal' | 'internal'): void;
+  /** Exit code for the launcher: 0 after a requested stop, else the code of the child that exited first (1 if none). */
+  done: Promise<number>;
+}
+
+export function superviseChildren(children: SupervisedChild[], opts: SupervisorOptions): Supervisor {
+  let stopping = false;
+  let exitCode = 0;
+  let graceTimer: NodeJS.Timeout | undefined;
+  const running = () => children.filter((c) => c.isRunning());
+
+  const killAll = (signal: NodeJS.Signals) => {
+    for (const c of running()) c.kill(signal);
+  };
+
+  function stop(reason: string, source: 'signal' | 'internal'): void {
+    if (stopping) {
+      opts.log(`${reason} again: killing ${running().map((c) => c.name).join(' and ') || 'nothing'} now`);
+      killAll('SIGKILL');
+      return;
+    }
+    stopping = true;
+    opts.log(`${reason}: stopping the web app and the worker`);
+    if (!(source === 'signal' && opts.consoleSignalsReachChildren)) killAll('SIGTERM');
+    graceTimer = setTimeout(() => {
+      const late = running();
+      if (late.length === 0) return;
+      opts.log(`${late.map((c) => c.name).join(' and ')} did not stop within ${opts.graceMs / 1000} s: killing`);
+      killAll('SIGKILL');
+    }, opts.graceMs);
+    graceTimer.unref?.();
+  }
+
+  const done = Promise.all(
+    children.map((child) =>
+      child.exited.then(({ code, signal }) => {
+        if (stopping) return;
+        exitCode = code ?? 1;
+        const how = code === null ? `was killed (${signal ?? 'unknown signal'})` : `exited with code ${code}`;
+        stop(`${child.name} ${how}`, 'internal');
+      }),
+    ),
+  ).then(() => {
+    clearTimeout(graceTimer);
+    return exitCode;
+  });
+
+  return { stop, done };
+}
