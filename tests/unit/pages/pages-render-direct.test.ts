@@ -9,7 +9,6 @@ import userEvent from '@testing-library/user-event';
 import { createElement as h, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { closeDb } from '@/lib/db/client';
-import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
 import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
 import ReportsPage from '@/app/(pages)/reports/page';
 import RulesPage from '@/app/(pages)/rules/page';
@@ -54,13 +53,13 @@ describe('Pages that read tables and files directly', () => {
     await noViolations(view.container);
   });
 
-  it('Rules: the Python copies, read only, with the YAML text', async () => {
-    const view = mounted(await RulesPage());
-    expect(screen.getAllByText('Hợp lệ')).toHaveLength(Object.keys(LEGACY_RULE_COPIES).length);
-    expect(screen.getByLabelText('Nội dung rules/retail_prices.yaml (chỉ đọc)').textContent).toContain('configurations');
+  it('Rules: the product types of one group, read only (the Python copies moved to /rules/history: rules-standard-pages.test.ts)', async () => {
+    const view = mounted(await RulesPage({ searchParams: Promise.resolve({ group: 'floral' }) }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Quy tắc' })).toBeTruthy();
+    expect(view.container.querySelectorAll('tbody[id]')).toHaveLength(9);
     expect(screen.queryByRole('textbox')).toBeNull();
     await noViolations(view.container);
-  });
+  }, 60_000);
 
   it('Reports: export form builds the download link from the choices; "rule wrong" list is empty at first', async () => {
     const view = mounted(await ReportsPage());

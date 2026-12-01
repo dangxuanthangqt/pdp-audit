@@ -1,4 +1,5 @@
-// axe-core on the three busiest pages (dashboard, collection detail, image check): no serious or critical violation.
+// axe-core on the busiest pages (dashboard, collection detail, image check) and the 4 Rules pages: no serious or critical
+// violation.
 // The script is injected from the local axe-core package (no network).
 
 import { createRequire } from 'node:module';
@@ -29,6 +30,10 @@ const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
     path: '/image-check?collection=holiday-card-packs',
     ready: (page) => expect(page.getByRole('region', { name: 'Tiến độ kiểm tra ảnh' })).not.toContainText('Đang đọc tiến độ'),
   },
+  { path: '/rules', ready: (page) => expect(page.locator('tbody#lovepop-card-pack')).toBeAttached() },
+  { path: '/rules/catalog', ready: (page) => expect(page.locator('#PRICE-REF-PACK')).toBeVisible() },
+  { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
+  { path: '/rules/history', ready: (page) => expect(page.getByRole('heading', { level: 2, name: /^File quy tắc gốc \(chỉ xem\)/ })).toBeVisible() },
 ];
 
 for (const { path, ready } of PAGES) {

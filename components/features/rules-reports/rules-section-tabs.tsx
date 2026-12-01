@@ -1,0 +1,45 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { GroupTabsScroller } from '@/components/features/mismatches/group-tabs-scroller';
+import { PageHeader } from '@/components/shell/page-header';
+import { cn } from '@/lib/ui/cn';
+import { NAV_ITEMS } from '@/lib/ui/nav-items';
+import { RULES_PAGE_DESCRIPTION, RULES_PAGE_TITLE, RULES_TAB_LABEL, type RulesTab } from './labels/rule-label-text-vi';
+import { RULES_ROUTES } from './rule-links';
+
+// GroupTabsScroller is borrowed from /mismatches (boxed tabs, small-controls.md); move both to components/shared when a
+// third page needs it. Same tab look as /mismatches.
+export const rulesTabClass = (isSelected: boolean) =>
+  cn(
+    'inline-flex h-11 shrink-0 items-center gap-1 rounded-button px-3 text-sm font-medium whitespace-nowrap transition-colors md:h-10',
+    isSelected ? 'bg-tab-selected text-foreground' : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground',
+  );
+
+const TABS = Object.keys(RULES_TAB_LABEL) as RulesTab[];
+
+/** The 4 Rules pages share this: one h1 "Quy tắc", the section tabs (the current one `aria-current="page"`). */
+export function RulesSectionTabs({ current }: { current: RulesTab }) {
+  return (
+    <GroupTabsScroller label={RULES_PAGE_TITLE}>
+      {TABS.map((tab) => (
+        <Link key={tab} href={RULES_ROUTES[tab]} aria-current={tab === current ? 'page' : undefined} className={rulesTabClass(tab === current)}>
+          {RULES_TAB_LABEL[tab]}
+        </Link>
+      ))}
+    </GroupTabsScroller>
+  );
+}
+
+/** Header + tabs of a Rules page, then its content (the state banner and the blocks). */
+export function RulesPageFrame({ current, children }: { current: RulesTab; children?: ReactNode }) {
+  const crumbs = current === 'productTypes'
+    ? undefined
+    : [{ label: NAV_ITEMS[0]!.label, href: '/' }, { label: RULES_PAGE_TITLE, href: RULES_ROUTES.productTypes }, { label: RULES_TAB_LABEL[current] }];
+  return (
+    <>
+      <PageHeader title={RULES_PAGE_TITLE} description={RULES_PAGE_DESCRIPTION} crumbs={crumbs} />
+      <RulesSectionTabs current={current} />
+      {children}
+    </>
+  );
+}
