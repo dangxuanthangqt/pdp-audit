@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Reports",
+  "description": "Download Excel by filter and see the rows reported as “wrong rule”.",
+  "export": {
+    "title": "Download Excel",
+    "hint": "one sheet per check area, plus a summary sheet"
+  },
+  "form": {
+    "scope": "Scope",
+    "scopeAll": "Every scanned collection",
+    "scopeCollection": "One collection",
+    "scopeSeason": "One season",
+    "collection": "Collection",
+    "collectionPlaceholder": "Choose a collection…",
+    "collectionSearch": "Search collections",
+    "collectionEmpty": "No collection found",
+    "season": "Season",
+    "seasonPlaceholder": "Choose a season…",
+    "seasonSearch": "Search seasons",
+    "seasonEmpty": "No season found",
+    "area": "Check area",
+    "status": "Result",
+    "review": "Review",
+    "reviewBlank": "Not reviewed (with issues)",
+    "issues": "Products with issues only",
+    "pickCollection": "Choose a collection to download Excel.",
+    "pickSeason": "Choose a season to download Excel.",
+    "download": "Download Excel"
+  },
+  "ruleWrong": {
+    "title": "Wrong rule",
+    "hint": "{n, plural, one {{shown} row} other {{shown} rows}}",
+    "region": "Rows reported as wrong rule (scroll sideways if needed)",
+    "caption": "Rows marked as wrong rule",
+    "columns": {
+      "product": "Product",
+      "check": "Check",
+      "review": "Review",
+      "note": "Note",
+      "updated": "Updated"
+    },
+    "emptyTitle": "Nobody has reported a wrong rule.",
+    "emptyDescription": "Mark it in the “Wrong rule” column on the product page."
+  }
+}

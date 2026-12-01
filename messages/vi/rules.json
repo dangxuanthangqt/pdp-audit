@@ -1,1 +1,208 @@
-{}
+{
+  "title": "Quy tắc",
+  "description": "Quy tắc kiểm tra đang dùng, chỉ xem. Văn bản quy tắc giữ tiếng Anh.",
+  "tabs": {
+    "productTypes": "Hồ sơ sản phẩm",
+    "catalog": "Danh mục quy tắc",
+    "shared": "Cấu hình chung",
+    "history": "Lịch sử"
+  },
+  "tabCount": "{label} <num>({shown})</num>",
+  "state": {
+    "staleTitle": "Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng",
+    "emptyTitle": "Chưa có quy tắc",
+    "message": {
+      "RULES_STALE": "Bản cập nhật quy tắc mới không nạp được nên tạm dừng kiểm tra để tránh chấm theo quy tắc cũ. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.",
+      "RULES_EMPTY": "Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên hoặc khôi phục bản sao lưu mới nhất."
+    }
+  },
+  "productTypes": {
+    "groupTabs": "Lọc theo nhóm",
+    "all": "Tất cả <num>({shown})</num>",
+    "audit": "Audit",
+    "search": "Tìm cấu hình",
+    "hint": "{n, plural, other {{shown} hồ sơ}}",
+    "emptyTitle": "Không có hồ sơ khớp bộ lọc",
+    "emptyDescription": "Bỏ bớt bộ lọc để xem thêm.",
+    "columns": {
+      "configuration": "Cấu hình",
+      "group": "Nhóm",
+      "priceMethod": "Cách tính giá",
+      "namePattern": "Mẫu tên",
+      "coverInside": "Cover / Inside",
+      "warnings": "Cảnh báo"
+    },
+    "detail": {
+      "name": "Tên",
+      "description": "Mô tả (Cover / Inside)",
+      "notes": "Ghi chú",
+      "catalogRules": "Quy tắc áp dụng <num>{shown}</num>",
+      "historyLink": "Xem lịch sử của hồ sơ này"
+    }
+  },
+  "catalog": {
+    "hint": "{n, plural, other {{shown} quy tắc}}",
+    "outcomes": "Kết quả",
+    "appliesTo": "Áp dụng cho",
+    "appliesToCount": "{n, plural, other {{appliesTo} · <num>{shown}</num> hồ sơ}}",
+    "appliesToKind": {
+      "all-audited": "Mọi hồ sơ audit",
+      "not-audited": "Hồ sơ không audit",
+      "price-method": "Hồ sơ tính giá “{method}”"
+    },
+    "params": "Tham số",
+    "code": "Mã kiểm"
+  },
+  "shared": {
+    "keyColumn": "Khoá",
+    "notSet": "Chưa đặt",
+    "historyLink": "Xem lịch sử"
+  },
+  "history": {
+    "unit": "Đơn vị",
+    "source": "Nguồn",
+    "rejected": "Đã bỏ bộ lọc không hợp lệ",
+    "changeSets": "Các lần thay đổi",
+    "empty": "Chưa có thay đổi nào",
+    "issuesTitle": "Lỗi và cảnh báo hiện hành",
+    "issuesEmpty": "Không có lỗi hay cảnh báo",
+    "columns": {
+      "id": "#",
+      "at": "Thời điểm",
+      "actor": "Ai",
+      "source": "Nguồn",
+      "reason": "Lý do",
+      "changeCount": "Số thay đổi",
+      "open": "Mở"
+    },
+    "open": "Mở",
+    "close": "Đóng",
+    "openLabel": "Mở lần thay đổi #{id}",
+    "closeLabel": "Đóng lần thay đổi #{id}",
+    "openSet": "Thay đổi trong lần này <num>{shown}</num>",
+    "leafColumns": {
+      "unit": "Đơn vị",
+      "path": "Đường dẫn",
+      "old": "Cũ",
+      "new": "Mới"
+    },
+    "oldValueLabel": "Cũ — {unit} {path}",
+    "newValueLabel": "Mới — {unit} {path}",
+    "noValue": "(chưa có)"
+  },
+  "recent": {
+    "heading": "Thay đổi gần nhất",
+    "wholeUnit": "cả đơn vị",
+    "none": "Chưa có thay đổi nào"
+  },
+  "decision": {
+    "plain": "Quyết định: {meta} · <en>{source}</en>",
+    "withNote": "Quyết định: {meta} · <en>{source}</en> — <en>{note}</en>"
+  },
+  "sourceFiles": {
+    "title": "File quy tắc gốc (chỉ xem)",
+    "hint": "{n, plural, other {{shown} file}}",
+    "valid": "Hợp lệ",
+    "invalid": "Sai định dạng",
+    "modified": "sửa lần cuối {at}",
+    "modifiedUnknown": "không rõ",
+    "contentLabel": "Nội dung {path} (chỉ đọc)"
+  },
+  "labels": {
+    "productTypeGroup": {
+      "card": "Thiệp",
+      "sentiment-set": "Sentiment set",
+      "floral": "Hoa",
+      "sized": "Có kích cỡ",
+      "pack-bundle": "Pack / bundle",
+      "not-audited": "Không audit",
+      "ungrouped": "Chưa xếp nhóm"
+    },
+    "auditFilter": {
+      "audited": "Có audit",
+      "not-audited": "Không audit"
+    },
+    "priceMethod": {
+      "fixed": "Giá cố định",
+      "variants": "Theo biến thể",
+      "wreath_age": "Wreath mới / cũ",
+      "nesting": "Lồng nhau",
+      "peer_mode": "Theo sản phẩm cùng loại",
+      "by_pack_size": "Theo cỡ pack",
+      "by_variant_keyword": "Theo từ khoá biến thể",
+      "pack": "Theo pack"
+    },
+    "coverInside": {
+      "auto": "Tự xác định",
+      "exempt": "Miễn",
+      "old_exempt": "Miễn với SKU cũ",
+      "front": "Chỉ mặt trước",
+      "required": "Bắt buộc"
+    },
+    "nullPrice": {
+      "not-sold": "Không bán bản này",
+      "unknown": "Chưa xác nhận"
+    },
+    "priceTable": {
+      "prices": "Giá",
+      "variants": "Biến thể",
+      "wreath_age": "Wreath mới / cũ",
+      "nesting": "Lồng nhau",
+      "by_pack_size": "Theo cỡ pack",
+      "fixed_by_pack_size": "Giá cố định theo cỡ pack",
+      "by_variant_keyword": "Theo từ khoá biến thể",
+      "packs": "Các pack",
+      "card_bouquet_bundles": "Bundle thiệp + hoa",
+      "title_variants": "Biến thể theo tên"
+    },
+    "nameKind": {
+      "patterns": "Mẫu riêng",
+      "pattern_set": "Bộ mẫu chung",
+      "pass_all": "Không kiểm tên"
+    },
+    "catalogArea": {
+      "pre-check": "Kiểm trước",
+      "price": "Giá",
+      "name": "Tên",
+      "description": "Mô tả",
+      "season": "Mùa vụ",
+      "image": "Ảnh"
+    },
+    "catalogStatus": {
+      "active": "Đang dùng",
+      "disabled": "Tắt"
+    },
+    "catalogParamInvalid": "Tham số sai",
+    "issueSeverity": {
+      "error": "Lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "changeSource": {
+      "python-sync": "Đồng bộ từ file gốc",
+      "seed": "Dữ liệu gốc",
+      "upgrade": "Nâng cấp"
+    },
+    "sourceFilePurpose": {
+      "retailPrices": "Giá bán chuẩn theo configuration, kích thước, license",
+      "bundlePrices": "Giá bundle / sentiment set",
+      "namingRules": "Quy tắc đặt tên sản phẩm",
+      "descriptionRules": "Quy tắc mô tả (Cover / Inside)",
+      "settings": "Ngưỡng chung (SKU cũ, wreath mới)",
+      "recipientAliases": "Tên gọi khác của người nhận",
+      "odooColumns": "Cột trong file Odoo",
+      "seasons": "Dịp, từ khóa collection, nguồn ngày lễ",
+      "collectionChildren": "Bubble nhập tay khi chưa đọc được trang"
+    },
+    "sharedUnit": {
+      "thresholds": "Ngưỡng chung",
+      "title-keywords": "Từ khoá ca biên trong tên",
+      "naming": "Đặt tên",
+      "spelling": "Chính tả",
+      "recipients": "Người nhận",
+      "odoo-columns": "Cột Odoo",
+      "seasons": "Mùa vụ",
+      "collection-children": "Bubble nhập tay"
+    }
+  }
+}

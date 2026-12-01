@@ -1,1 +1,33 @@
-{}
+{
+  "fields": {
+    "product_configuration": "Configuration",
+    "recipient": "Recipient",
+    "occasion": "Occasion",
+    "license_name": "License",
+    "shopify_status": "Shopify status",
+    "sales_channels": "Sales channels",
+    "category": "Category",
+    "product_type": "Product type"
+  },
+  "banner": {
+    "title": "{n, plural, one {Odoo has {shown} value the rules do not name yet} other {Odoo has {shown} values the rules do not name yet}}",
+    "value": "{n, plural, one {Odoo has a new {field} value: ''<en>{value}</en>'' (<num>{shown}</num> product)} other {Odoo has a new {field} value: ''<en>{value}</en>'' (<num>{shown}</num> products)}}",
+    "link": "See all in Rules › History"
+  },
+  "block": {
+    "title": "New Odoo values",
+    "hint": "{n, plural, one {{shown} value} other {{shown} values}}",
+    "hintPartial": "{n, plural, one {{listed} / {shown} value} other {{listed} / {shown} values}}",
+    "source": "Odoo source in use: <code>{source}</code>",
+    "columns": {
+      "field": "Field",
+      "value": "Value",
+      "products": "Products",
+      "note": "Note"
+    },
+    "noProfile": "No product type",
+    "isNew": "New",
+    "oldOnly": "Only in an older load",
+    "empty": "No new Odoo values"
+  }
+}

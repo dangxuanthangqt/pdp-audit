@@ -1,9 +1,9 @@
 import { CheckCircle2, ChevronRight, XCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { SUMMARY, SUMMARY_CHEVRON } from '@/components/features/listing/check-details';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { RuleErrorsPanel } from '@/components/shell/rule-errors-panel';
 import { cn } from '@/lib/ui/cn';
-import { PYTHON_COPY_PURPOSE } from './labels/rule-label-text-vi';
 import type { RuleFileView } from './load-rules';
 
 /**
@@ -11,6 +11,7 @@ import type { RuleFileView } from './load-rules';
  * edit time and whether it loads; a copy that does not load is open with its errors. Rules are never edited here.
  */
 export function RulesViewer({ files }: { files: readonly RuleFileView[] }) {
+  const t = useTranslations('rules');
   return (
     <ul className="flex flex-col divide-y divide-border">
       {files.map((f) => {
@@ -22,16 +23,16 @@ export function RulesViewer({ files }: { files: readonly RuleFileView[] }) {
               <summary className={cn(SUMMARY, 'mx-0 flex-wrap gap-x-3 gap-y-1 px-0 text-foreground')}>
                 <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
                 <span lang="en" className="font-mono font-semibold">{f.path}</span>
-                <span className="font-normal text-pretty text-foreground/80">{PYTHON_COPY_PURPOSE[f.key]}</span>
+                <span className="font-normal text-pretty text-foreground/80">{t(`labels.sourceFilePurpose.${f.key}`)}</span>
                 <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-foreground/5 ring-inset', valid ? 'bg-status-pass-bg text-status-pass' : 'bg-status-fail-bg text-status-fail')}>
                   <Icon aria-hidden="true" className="size-3.5" />
-                  {valid ? 'Hợp lệ' : 'Sai định dạng'}
+                  {valid ? t('sourceFiles.valid') : t('sourceFiles.invalid')}
                 </span>
-                <span className="text-xs font-normal text-muted-foreground">sửa lần cuối {formatTimestamp(f.modified) || 'không rõ'}</span>
+                <span className="text-xs font-normal text-muted-foreground">{t('sourceFiles.modified', { at: formatTimestamp(f.modified) || t('sourceFiles.modifiedUnknown') })}</span>
               </summary>
               <RuleErrorsPanel lines={f.errors} className="mt-2" />
               {f.text !== null ? (
-                <pre lang="en" tabIndex={0} aria-label={`Nội dung ${f.path} (chỉ đọc)`} className="mt-2 max-h-96 overflow-auto rounded-xl bg-item-hover p-3 font-mono text-xs whitespace-pre-wrap wrap-anywhere">
+                <pre lang="en" tabIndex={0} aria-label={t('sourceFiles.contentLabel', { path: f.path })} className="mt-2 max-h-96 overflow-auto rounded-xl bg-item-hover p-3 font-mono text-xs whitespace-pre-wrap wrap-anywhere">
                   {f.text}
                 </pre>
               ) : null}

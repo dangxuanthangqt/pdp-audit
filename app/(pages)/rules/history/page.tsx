@@ -1,7 +1,8 @@
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { ListingPager } from '@/components/features/listing/listing-pager';
-import { CHANGE_SOURCE_LABEL, RULES_TAB_LABEL } from '@/components/features/rules-reports/labels/rule-label-text-vi';
 import { loadRuleHistory } from '@/components/features/rules-reports/load-rule-standard';
 import { PythonSourceBlock } from '@/components/features/rules-reports/python-source-block';
 import { RuleHistoryTable } from '@/components/features/rules-reports/rule-history-table';
@@ -17,7 +18,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { FilterField } from '@/lib/ui/url-filters';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: RULES_TAB_LABEL.history };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('rules');
+  return { title: t('tabs.history') };
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -31,9 +36,10 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
   if (loaded.state !== 'ok') return <RulesPageFrame current="history"><LoadProblem problem={loaded} /></RulesPageFrame>;
 
   const h = loaded.data;
+  const t = await getTranslations('rules');
   const fields: FilterField[] = [
-    { key: 'unit', label: 'Đơn vị', type: 'select', searchable: true, options: h.units.map((u) => ({ value: u.unit, label: u.unit })) },
-    { key: 'source', label: 'Nguồn', type: 'select', options: h.sources.map((s) => ({ value: s, label: CHANGE_SOURCE_LABEL[s] })) },
+    { key: 'unit', label: t('history.unit'), type: 'select', searchable: true, options: h.units.map((u) => ({ value: u.unit, label: u.unit })) },
+    { key: 'source', label: t('history.source'), type: 'select', options: h.sources.map((s) => ({ value: s, label: t(`labels.changeSource.${s}`) })) },
   ];
   const query = new URLSearchParams();
   if (h.filter.unit) query.set('unit', h.filter.unit);
@@ -42,17 +48,17 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
     <RulesPageFrame current="history">
       <RulesStateBanner state={h.state} />
       {h.rejected.length ? (
-        <Banner title="Đã bỏ bộ lọc không hợp lệ">
+        <Banner title={t('history.rejected')}>
           <span lang="en" className="font-mono text-xs">{h.rejected.join(', ')}</span>
         </Banner>
       ) : null}
       <RuleIssuesPanel groups={h.issueGroups} />
       <UnknownOdooValuesBlock data={h.unknownOdooValues} />
-      <Panel id="change-sets" title="Các lần thay đổi" hint={String(h.changeSets.total)}>
+      <Panel id="change-sets" title={t('history.changeSets')} hint={String(h.changeSets.total)}>
         <Suspense fallback={<Skeleton className="h-16" />}>
           <FilterBar fields={fields} />
         </Suspense>
-        {h.changeSets.rows.length ? <RuleHistoryTable history={h} /> : <EmptyState title="Chưa có thay đổi nào" />}
+        {h.changeSets.rows.length ? <RuleHistoryTable history={h} /> : <EmptyState title={t('history.empty')} />}
         <ListingPager basePath="/rules/history" query={query.toString()} page={h.changeSets.page} pages={h.changeSets.pageCount} />
       </Panel>
       <PythonSourceBlock sources={h.pythonSources} />

@@ -1,9 +1,10 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { getTranslations } from 'next-intl/server';
+import { Suspense, type ReactNode } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { GroupTabsScroller } from '@/components/features/mismatches/group-tabs-scroller';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
-import { AUDIT_FILTER_LABEL, PRODUCT_TYPE_GROUP_LABEL, RULES_TAB_LABEL } from '@/components/features/rules-reports/labels/rule-label-text-vi';
 import { loadRuleProductTypes } from '@/components/features/rules-reports/load-rule-standard';
 import { ProductTypeTable } from '@/components/features/rules-reports/product-type-table';
 import type { ProductTypeFilter } from '@/components/features/rules-reports/rule-standard-view-model';
@@ -13,18 +14,21 @@ import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatInteger } from '@/i18n/format-integer';
 import type { ProductTypeGroup } from '@/lib/rules/standard/schemas-product-type';
 import type { FilterField } from '@/lib/ui/url-filters';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Quy tắc' };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('rules');
+  return { title: t('title') };
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const FIELDS: FilterField[] = [
-  { key: 'audit', label: 'Audit', type: 'select', options: Object.entries(AUDIT_FILTER_LABEL).map(([value, label]) => ({ value, label })) },
-  { key: 'q', label: 'Tìm cấu hình', type: 'search' },
-];
+const AUDIT_FILTERS = ['audited', 'not-audited'] as const;
+const num = (chunks: ReactNode) => <span className="num text-foreground/70">{chunks}</span>;
 
 /** /rules with this group (null = every group), the audit and search filters kept. */
 function groupHref(filter: ProductTypeFilter, group: ProductTypeGroup | null): string {
@@ -42,30 +46,36 @@ export default async function RulesPage({ searchParams }: { searchParams: Promis
   if (loaded.state !== 'ok') return <RulesPageFrame current="productTypes"><LoadProblem problem={loaded} /></RulesPageFrame>;
 
   const { state, rows, groups, filter, shown } = loaded.data;
-  const title = filter.group ? PRODUCT_TYPE_GROUP_LABEL[filter.group] : RULES_TAB_LABEL.productTypes;
+  const t = await getTranslations('rules');
+  const groupLabel = (group: ProductTypeGroup) => t(`labels.productTypeGroup.${group}`);
+  const title = filter.group ? groupLabel(filter.group) : t('tabs.productTypes');
+  const fields: FilterField[] = [
+    { key: 'audit', label: t('productTypes.audit'), type: 'select', options: AUDIT_FILTERS.map((value) => ({ value, label: t(`labels.auditFilter.${value}`) })) },
+    { key: 'q', label: t('productTypes.search'), type: 'search' },
+  ];
   return (
     <RulesPageFrame current="productTypes">
       <RulesStateBanner state={state} />
-      <GroupTabsScroller label="Lọc theo nhóm">
+      <GroupTabsScroller label={t('productTypes.groupTabs')}>
         <Link href={groupHref(filter, null)} aria-current={filter.group === null ? 'page' : undefined} className={rulesTabClass(filter.group === null)}>
-          Tất cả <span className="num text-foreground/70">({rows.length})</span>
+          {t.rich('productTypes.all', { shown: formatInteger(rows.length), num })}
         </Link>
         {groups.filter((g) => g.count > 0).map((g) => (
           <Link key={g.group} href={groupHref(filter, g.group)} aria-current={filter.group === g.group ? 'page' : undefined} className={rulesTabClass(filter.group === g.group)}>
-            {PRODUCT_TYPE_GROUP_LABEL[g.group]} <span className="num text-foreground/70">({g.count})</span>
+            {t.rich('tabCount', { label: groupLabel(g.group), shown: formatInteger(g.count), num })}
           </Link>
         ))}
       </GroupTabsScroller>
       <Suspense fallback={<Skeleton className="h-16" />}>
-        <FilterBar fields={FIELDS} />
+        <FilterBar fields={fields} />
       </Suspense>
-      <Panel id="product-types" title={title} hint={`${shown.length} hồ sơ`}>
+      <Panel id="product-types" title={title} hint={t('productTypes.hint', { n: shown.length, shown: formatInteger(shown.length) })}>
         {shown.length ? (
           <ScrollFadeRegion label={title}>
             <ProductTypeTable rows={shown} withGroup={filter.group === null} labelledBy="product-types-title" />
           </ScrollFadeRegion>
         ) : (
-          <EmptyState title="Không có hồ sơ khớp bộ lọc" description="Bỏ bớt bộ lọc để xem thêm." />
+          <EmptyState title={t('productTypes.emptyTitle')} description={t('productTypes.emptyDescription')} />
         )}
       </Panel>
     </RulesPageFrame>

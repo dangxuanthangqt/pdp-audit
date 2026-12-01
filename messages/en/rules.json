@@ -1,1 +1,208 @@
-{}
+{
+  "title": "Rules",
+  "description": "The check rules in use, read only. Rule text stays in English.",
+  "tabs": {
+    "productTypes": "Product types",
+    "catalog": "Rule catalog",
+    "shared": "Shared settings",
+    "history": "History"
+  },
+  "tabCount": "{label} <num>({shown})</num>",
+  "state": {
+    "staleTitle": "Showing the last good rules, checks paused",
+    "emptyTitle": "No rules yet",
+    "message": {
+      "RULES_STALE": "The new rules update could not be loaded, so checks are paused to avoid grading against old rules. The rules in use can still be viewed on the Rules page. Tell a developer (send the error line below); if you need the app right away, restore the latest backup in `data\\backups` as described in the guide.",
+      "RULES_EMPTY": "There are no rules in the database. Tell a developer or restore the latest backup."
+    }
+  },
+  "productTypes": {
+    "groupTabs": "Filter by group",
+    "all": "All <num>({shown})</num>",
+    "audit": "Audit",
+    "search": "Search configuration",
+    "hint": "{n, plural, one {{shown} product type} other {{shown} product types}}",
+    "emptyTitle": "No product type matches the filters",
+    "emptyDescription": "Remove some filters to see more.",
+    "columns": {
+      "configuration": "Configuration",
+      "group": "Group",
+      "priceMethod": "Price method",
+      "namePattern": "Name pattern",
+      "coverInside": "Cover / Inside",
+      "warnings": "Warnings"
+    },
+    "detail": {
+      "name": "Name",
+      "description": "Description (Cover / Inside)",
+      "notes": "Notes",
+      "catalogRules": "Rules that apply <num>{shown}</num>",
+      "historyLink": "See the history of this product type"
+    }
+  },
+  "catalog": {
+    "hint": "{n, plural, one {{shown} rule} other {{shown} rules}}",
+    "outcomes": "Result",
+    "appliesTo": "Applies to",
+    "appliesToCount": "{n, plural, one {{appliesTo} · <num>{shown}</num> product type} other {{appliesTo} · <num>{shown}</num> product types}}",
+    "appliesToKind": {
+      "all-audited": "Every audited product type",
+      "not-audited": "Product types not audited",
+      "price-method": "Product types priced “{method}”"
+    },
+    "params": "Parameters",
+    "code": "Check code"
+  },
+  "shared": {
+    "keyColumn": "Key",
+    "notSet": "Not set",
+    "historyLink": "See history"
+  },
+  "history": {
+    "unit": "Unit",
+    "source": "Source",
+    "rejected": "Invalid filters were dropped",
+    "changeSets": "Change sets",
+    "empty": "No changes yet",
+    "issuesTitle": "Current errors and warnings",
+    "issuesEmpty": "No errors or warnings",
+    "columns": {
+      "id": "#",
+      "at": "Time",
+      "actor": "Who",
+      "source": "Source",
+      "reason": "Reason",
+      "changeCount": "Changes",
+      "open": "Open"
+    },
+    "open": "Open",
+    "close": "Close",
+    "openLabel": "Open change set #{id}",
+    "closeLabel": "Close change set #{id}",
+    "openSet": "Changes in this set <num>{shown}</num>",
+    "leafColumns": {
+      "unit": "Unit",
+      "path": "Path",
+      "old": "Old",
+      "new": "New"
+    },
+    "oldValueLabel": "Old — {unit} {path}",
+    "newValueLabel": "New — {unit} {path}",
+    "noValue": "(none)"
+  },
+  "recent": {
+    "heading": "Latest changes",
+    "wholeUnit": "whole unit",
+    "none": "No changes yet"
+  },
+  "decision": {
+    "plain": "Decision: {meta} · <en>{source}</en>",
+    "withNote": "Decision: {meta} · <en>{source}</en> — <en>{note}</en>"
+  },
+  "sourceFiles": {
+    "title": "Original rule files (read only)",
+    "hint": "{n, plural, one {{shown} file} other {{shown} files}}",
+    "valid": "Valid",
+    "invalid": "Wrong format",
+    "modified": "last edited {at}",
+    "modifiedUnknown": "unknown",
+    "contentLabel": "Content of {path} (read only)"
+  },
+  "labels": {
+    "productTypeGroup": {
+      "card": "Cards",
+      "sentiment-set": "Sentiment set",
+      "floral": "Floral",
+      "sized": "Sized",
+      "pack-bundle": "Pack / bundle",
+      "not-audited": "Not audited",
+      "ungrouped": "Ungrouped"
+    },
+    "auditFilter": {
+      "audited": "Audited",
+      "not-audited": "Not audited"
+    },
+    "priceMethod": {
+      "fixed": "Fixed price",
+      "variants": "By variant",
+      "wreath_age": "Wreath new / old",
+      "nesting": "Nested",
+      "peer_mode": "By similar products",
+      "by_pack_size": "By pack size",
+      "by_variant_keyword": "By variant keyword",
+      "pack": "By pack"
+    },
+    "coverInside": {
+      "auto": "Automatic",
+      "exempt": "Exempt",
+      "old_exempt": "Exempt for old SKUs",
+      "front": "Front only",
+      "required": "Required"
+    },
+    "nullPrice": {
+      "not-sold": "Not sold in this version",
+      "unknown": "Not confirmed"
+    },
+    "priceTable": {
+      "prices": "Prices",
+      "variants": "Variants",
+      "wreath_age": "Wreath new / old",
+      "nesting": "Nested",
+      "by_pack_size": "By pack size",
+      "fixed_by_pack_size": "Fixed price by pack size",
+      "by_variant_keyword": "By variant keyword",
+      "packs": "Packs",
+      "card_bouquet_bundles": "Card + bouquet bundles",
+      "title_variants": "Variants by title"
+    },
+    "nameKind": {
+      "patterns": "Own patterns",
+      "pattern_set": "Shared pattern set",
+      "pass_all": "Name not checked"
+    },
+    "catalogArea": {
+      "pre-check": "Pre-check",
+      "price": "Price",
+      "name": "Name",
+      "description": "Description",
+      "season": "Season",
+      "image": "Image"
+    },
+    "catalogStatus": {
+      "active": "Active",
+      "disabled": "Off"
+    },
+    "catalogParamInvalid": "Invalid parameter",
+    "issueSeverity": {
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "changeSource": {
+      "python-sync": "Synced from the original files",
+      "seed": "Seed data",
+      "upgrade": "Upgrade"
+    },
+    "sourceFilePurpose": {
+      "retailPrices": "Standard retail prices by configuration, size, license",
+      "bundlePrices": "Bundle / sentiment set prices",
+      "namingRules": "Product naming rules",
+      "descriptionRules": "Description rules (Cover / Inside)",
+      "settings": "Shared thresholds (old SKU, new wreath)",
+      "recipientAliases": "Other names for recipients",
+      "odooColumns": "Columns of the Odoo file",
+      "seasons": "Occasions, collection keywords, holiday sources",
+      "collectionChildren": "Bubbles entered by hand when the page cannot be read"
+    },
+    "sharedUnit": {
+      "thresholds": "Shared thresholds",
+      "title-keywords": "Edge-case title keywords",
+      "naming": "Naming",
+      "spelling": "Spelling",
+      "recipients": "Recipients",
+      "odoo-columns": "Odoo columns",
+      "seasons": "Seasons",
+      "collection-children": "Hand-entered bubbles"
+    }
+  }
+}

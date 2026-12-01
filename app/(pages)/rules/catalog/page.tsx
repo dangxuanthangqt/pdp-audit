@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { GroupTabsScroller } from '@/components/features/mismatches/group-tabs-scroller';
-import { CATALOG_AREA_LABEL, RULES_TAB_LABEL } from '@/components/features/rules-reports/labels/rule-label-text-vi';
 import { loadRuleCatalog } from '@/components/features/rules-reports/load-rule-standard';
 import { RuleCatalogRuleCard } from '@/components/features/rules-reports/rule-catalog-rule-card';
 import { RuleIssueLines } from '@/components/features/rules-reports/rule-issue-lines';
@@ -8,9 +10,14 @@ import { RulesPageFrame, rulesTabClass } from '@/components/features/rules-repor
 import { RulesStateBanner } from '@/components/features/rules-reports/rules-state-banner';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
+import { formatInteger } from '@/i18n/format-integer';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: RULES_TAB_LABEL.catalog };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('rules');
+  return { title: t('tabs.catalog') };
+}
 
 const areaAnchor = (area: string) => `area-${area}`;
 
@@ -21,19 +28,21 @@ export default async function RulesCatalogPage() {
 
   const { state, areas, issues } = loaded.data;
   const shown = areas.filter((a) => a.rules.length > 0);
+  const t = await getTranslations('rules');
+  const num = (chunks: ReactNode) => <span className="num text-foreground/70">{chunks}</span>;
   return (
     <RulesPageFrame current="catalog">
       <RulesStateBanner state={state} />
-      <GroupTabsScroller label={RULES_TAB_LABEL.catalog}>
+      <GroupTabsScroller label={t('tabs.catalog')}>
         {shown.map((a) => (
           <Link key={a.area} href={`#${areaAnchor(a.area)}`} className={rulesTabClass(false)}>
-            {CATALOG_AREA_LABEL[a.area]} <span className="num text-foreground/70">({a.rules.length})</span>
+            {t.rich('tabCount', { label: t(`labels.catalogArea.${a.area}`), shown: formatInteger(a.rules.length), num })}
           </Link>
         ))}
       </GroupTabsScroller>
       <RuleIssueLines issues={issues} withUnit />
       {shown.map((a) => (
-        <Panel key={a.area} id={areaAnchor(a.area)} className="scroll-mt-24" title={CATALOG_AREA_LABEL[a.area]} hint={`${a.rules.length} quy tắc`}>
+        <Panel key={a.area} id={areaAnchor(a.area)} className="scroll-mt-24" title={t(`labels.catalogArea.${a.area}`)} hint={t('catalog.hint', { n: a.rules.length, shown: formatInteger(a.rules.length) })}>
           <div className="flex flex-col">
             {a.rules.map((r) => <RuleCatalogRuleCard key={r.id} rule={r} />)}
           </div>

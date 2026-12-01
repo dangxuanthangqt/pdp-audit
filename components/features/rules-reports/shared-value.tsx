@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from 'next-intl';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
 import { cn } from '@/lib/ui/cn';
@@ -29,12 +30,14 @@ function CellValue({ value, label }: { value: SharedValueView; label: string }) 
 
 /** Keyed lists and maps (occasions, columns, pattern sets…) as a table: the row key first, its decision and issues under it. */
 function SharedTable({ value, label }: { value: Extract<SharedValueView, { kind: 'table' }>; label: string }) {
+  const t = useTranslations('rules.shared');
+  const locale = useLocale();
   return (
     <ScrollFadeRegion label={label}>
       <table className="w-full border-collapse text-sm" lang="en">
         <thead>
           <tr>
-            <th scope="col" className={cn(TABLE_TH, 'text-left')}><span lang="vi">Khoá</span></th>
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}><span lang={locale}>{t('keyColumn')}</span></th>
             {value.columns.map((c) => <th key={c.key} scope="col" className={cn(TABLE_TH, 'text-left font-mono')}>{c.key}</th>)}
           </tr>
         </thead>
@@ -59,7 +62,8 @@ function SharedTable({ value, label }: { value: Extract<SharedValueView, { kind:
 
 /** One value of a shared unit, laid out to read, never as YAML: a number, a list in its stored order, or a table. */
 export function SharedValue({ value, label }: { value: SharedValueView; label: string }) {
-  if (value.kind === 'absent') return <p className="text-sm text-muted-foreground">Chưa đặt</p>;
+  const t = useTranslations('rules.shared');
+  if (value.kind === 'absent') return <p className="text-sm text-muted-foreground">{t('notSet')}</p>;
   if (value.kind === 'scalar') return <p lang="en" className="num text-sm font-medium">{scalarText(value.value)}</p>;
   if (value.kind === 'table') return <SharedTable value={value} label={label} />;
   return (

@@ -1,18 +1,32 @@
+import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
+import type { SharedUnitName } from '@/lib/rules/standard/schemas-shared';
 import { DecisionLabel } from './decision-label';
-import { SHARED_UNIT_HINT, SHARED_UNIT_LABEL } from './labels/rule-label-text-vi';
 import { RecentRuleChanges } from './recent-rule-changes';
 import { RuleIssueLines } from './rule-issue-lines';
 import type { SharedUnitView } from './shared-units-view-model';
 import { SharedValue } from './shared-value';
+
+/** Hint beside a shared unit's title: the purpose of the original rule file it came from, where there is one. */
+const UNIT_SOURCE_FILE = {
+  thresholds: 'settings',
+  naming: 'namingRules',
+  recipients: 'recipientAliases',
+  'odoo-columns': 'odooColumns',
+  seasons: 'seasons',
+  'collection-children': 'collectionChildren',
+} as const satisfies Partial<Record<SharedUnitName, string>>;
 
 /**
  * One shared unit (`id=shared-<unit>`): each of its keys under its own anchor (`shared-<unit>--<key>`, the target of the
  * catalog's params), the key name as written, then its value; the unit's latest changes close the block.
  */
 export function SharedUnitSection({ unit }: { unit: SharedUnitView }) {
+  const t = useTranslations('rules');
+  const sourceFile = unit.name in UNIT_SOURCE_FILE ? UNIT_SOURCE_FILE[unit.name as keyof typeof UNIT_SOURCE_FILE] : null;
+  const hint = sourceFile ? t(`labels.sourceFilePurpose.${sourceFile}`) : undefined;
   return (
-    <Panel id={unit.anchorId} className="scroll-mt-24" title={SHARED_UNIT_LABEL[unit.name]} hint={SHARED_UNIT_HINT[unit.name]}>
+    <Panel id={unit.anchorId} className="scroll-mt-24" title={t(`labels.sharedUnit.${unit.name}`)} hint={hint}>
       <RuleIssueLines issues={unit.issues} />
       <DecisionLabel decision={unit.decision} />
       {unit.fields.map((f) => (
@@ -23,7 +37,7 @@ export function SharedUnitSection({ unit }: { unit: SharedUnitView }) {
         </div>
       ))}
       <div className="border-t border-border pt-3">
-        <RecentRuleChanges changes={unit.recentChanges} historyHref={unit.historyHref} linkLabel="Xem lịch sử" />
+        <RecentRuleChanges changes={unit.recentChanges} historyHref={unit.historyHref} linkLabel={t('shared.historyLink')} />
       </div>
     </Panel>
   );

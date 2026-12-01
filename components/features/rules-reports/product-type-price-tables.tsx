@@ -1,7 +1,7 @@
+import { useTranslations } from 'next-intl';
 import { StatusBadge } from '@/components/status/status-badge';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { DecisionLabel } from './decision-label';
-import { PRICE_TABLE_LABEL } from './labels/rule-label-text-vi';
 import { NullPriceLabel } from './null-price-label';
 import type { PriceCell, PriceRowView, PriceTableView, PriceView } from './product-type-price-view-model';
 import { RuleIssueLines } from './rule-issue-lines';
@@ -34,12 +34,13 @@ function attributesText(row: PriceRowView): string {
 const TD = 'border-b border-border px-3 py-2 align-top';
 
 function PriceTable({ table }: { table: PriceTableView }) {
+  const t = useTranslations('rules.labels.priceTable');
   return (
     <div className="flex flex-col gap-1">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr>
-            <th scope="col" className={`${TABLE_TH} text-left`}>{PRICE_TABLE_LABEL[table.kind]}</th>
+            <th scope="col" className={`${TABLE_TH} text-left`}>{t(table.kind)}</th>
             <th scope="col" className={`${TABLE_TH} text-right`}>Non-license</th>
             <th scope="col" className={`${TABLE_TH} text-right`}>License</th>
           </tr>

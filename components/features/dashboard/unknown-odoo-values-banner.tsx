@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { ODOO_FIELD_LABEL } from '@/components/features/rules-reports/labels/rule-label-text-vi';
+import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { loadUnknownOdooValues } from '@/components/features/rules-reports/load-unknown-odoo-values';
 import { UNKNOWN_ODOO_VALUES_ANCHOR } from '@/components/features/rules-reports/unknown-odoo-values-block';
 import { Banner } from '@/components/shell/banner';
 import { buttonVariants } from '@/components/ui/button';
+import { formatInteger } from '@/i18n/format-integer';
 
 /** Sentences shown on the dashboard; the full list is the /rules/history block. */
 const SHOWN = 3;
@@ -22,19 +24,27 @@ export async function UnknownOdooValuesBanner() {
   if (loaded.state !== 'ok') return null;
   const fresh = loaded.data.values.filter((v) => v.isNew);
   if (!fresh.length) return null;
+  const t = await getTranslations('odooValues');
   return (
     // The link sits under the sentences, not in Banner's `action` slot: that slot does not wrap, and at 375px its
     // button squeezed the sentences into a one-word column.
-    <Banner variant="warning" title={`Odoo có ${fresh.length} giá trị chưa có trong quy tắc`}>
+    <Banner variant="warning" title={t('banner.title', { n: fresh.length, shown: formatInteger(fresh.length) })}>
       <ul className="flex flex-col gap-0.5">
         {fresh.slice(0, SHOWN).map((v) => (
           <li key={`${v.field}\u0000${v.value}`}>
-            Odoo có giá trị {fieldInSentence(ODOO_FIELD_LABEL[v.field])} mới: &apos;<span lang="en">{v.value}</span>&apos; (<span className="num">{v.products.toLocaleString('en-US')}</span> sản phẩm)
+            {t.rich('banner.value', {
+              field: fieldInSentence(t(`fields.${v.field}`)),
+              value: v.value,
+              n: v.products,
+              shown: formatInteger(v.products),
+              en: (chunks: ReactNode) => <span lang="en">{chunks}</span>,
+              num: (chunks: ReactNode) => <span className="num">{chunks}</span>,
+            })}
           </li>
         ))}
       </ul>
       <Link href={`/rules/history#${UNKNOWN_ODOO_VALUES_ANCHOR}`} className={`${buttonVariants({ variant: 'secondary', size: 'sm' })} mt-3`}>
-        Xem đủ ở Quy tắc › Lịch sử
+        {t('banner.link')}
       </Link>
     </Banner>
   );

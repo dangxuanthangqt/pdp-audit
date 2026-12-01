@@ -1,1 +1,33 @@
-{}
+{
+  "fields": {
+    "product_configuration": "Cấu hình",
+    "recipient": "Người nhận",
+    "occasion": "Dịp",
+    "license_name": "License",
+    "shopify_status": "Trạng thái Shopify",
+    "sales_channels": "Kênh bán",
+    "category": "Danh mục",
+    "product_type": "Loại sản phẩm"
+  },
+  "banner": {
+    "title": "{n, plural, other {Odoo có {shown} giá trị chưa có trong quy tắc}}",
+    "value": "{n, plural, other {Odoo có giá trị {field} mới: ''<en>{value}</en>'' (<num>{shown}</num> sản phẩm)}}",
+    "link": "Xem đủ ở Quy tắc › Lịch sử"
+  },
+  "block": {
+    "title": "Giá trị Odoo mới",
+    "hint": "{n, plural, other {{shown} giá trị}}",
+    "hintPartial": "{n, plural, other {{listed} / {shown} giá trị}}",
+    "source": "Nguồn Odoo đang nạp: <code>{source}</code>",
+    "columns": {
+      "field": "Trường",
+      "value": "Giá trị",
+      "products": "Sản phẩm",
+      "note": "Ghi chú"
+    },
+    "noProfile": "Chưa có hồ sơ",
+    "isNew": "Mới",
+    "oldOnly": "Chỉ ở lần nạp cũ",
+    "empty": "Không có giá trị Odoo mới"
+  }
+}

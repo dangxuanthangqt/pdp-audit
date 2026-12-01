@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
+import { formatInteger } from '@/i18n/format-integer';
 import { DecisionLabel } from './decision-label';
-import { COVER_INSIDE_LABEL, NAME_KIND_LABEL } from './labels/rule-label-text-vi';
 import type { NameView, ProductTypeDetailView } from './product-type-detail-view-model';
 import { ProductTypePriceTables } from './product-type-price-tables';
 import { RecentRuleChanges } from './recent-rule-changes';
@@ -11,11 +13,12 @@ const H4 = 'text-sm font-medium text-heading';
 const PILL = 'inline-flex w-fit items-center rounded-full bg-item-hover px-2 py-0.5 text-xs font-medium text-foreground/80 ring-1 ring-foreground/5 ring-inset';
 
 function NameBlock({ name }: { name: NameView }) {
+  const t = useTranslations('rules');
   return (
     <div className="flex flex-col gap-1">
-      <h3 className={H4}>Tên</h3>
+      <h3 className={H4}>{t('productTypes.detail.name')}</h3>
       <p className="flex flex-wrap items-center gap-2 text-sm">
-        <span className={PILL}>{NAME_KIND_LABEL[name.kind]}</span>
+        <span className={PILL}>{t(`labels.nameKind.${name.kind}`)}</span>
         {name.patternSet ? <Link href={name.patternSet.href} lang="en" className={`${LINK_CHIP} font-mono`}>{name.patternSet.name}</Link> : null}
       </p>
       {name.patterns.length ? (
@@ -40,6 +43,7 @@ function NameBlock({ name }: { name: NameView }) {
  * notes, the catalog rules that apply, the latest changes on the right. Issues sit under the cell they are about.
  */
 export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView }) {
+  const t = useTranslations('rules');
   const { description: d } = detail;
   return (
     <div className="flex flex-col gap-4">
@@ -52,14 +56,14 @@ export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView
         <div className="flex min-w-0 flex-col gap-4">
           {detail.name ? <NameBlock name={detail.name} /> : null}
           <div className="flex flex-col gap-1">
-            <h3 className={H4}>Mô tả (Cover / Inside)</h3>
-            <span className={PILL}>{COVER_INSIDE_LABEL[d.coverInside]}</span>
+            <h3 className={H4}>{t('productTypes.detail.description')}</h3>
+            <span className={PILL}>{t(`labels.coverInside.${d.coverInside}`)}</span>
             <DecisionLabel decision={d.decision} />
             <RuleIssueLines issues={d.issues} />
           </div>
           {detail.notes.length ? (
             <div className="flex flex-col gap-1">
-              <h3 className={H4}>Ghi chú</h3>
+              <h3 className={H4}>{t('productTypes.detail.notes')}</h3>
               <ul lang="en" className="list-disc pl-5 text-sm text-pretty">
                 {detail.notes.map((n) => <li key={n}>{n}</li>)}
               </ul>
@@ -67,7 +71,10 @@ export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView
           ) : null}
           <div className="flex flex-col gap-1">
             <h3 className={H4}>
-              Quy tắc áp dụng <span className="num font-normal text-muted-foreground">{detail.catalogRules.length}</span>
+              {t.rich('productTypes.detail.catalogRules', {
+                shown: formatInteger(detail.catalogRules.length),
+                num: (chunks: ReactNode) => <span className="num font-normal text-muted-foreground">{chunks}</span>,
+              })}
             </h3>
             <ul className="flex flex-wrap gap-1">
               {detail.catalogRules.map((r) => (
@@ -79,7 +86,7 @@ export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView
               ))}
             </ul>
           </div>
-          <RecentRuleChanges changes={detail.recentChanges} historyHref={detail.historyHref} linkLabel="Xem lịch sử của hồ sơ này" />
+          <RecentRuleChanges changes={detail.recentChanges} historyHref={detail.historyHref} linkLabel={t('productTypes.detail.historyLink')} />
         </div>
       </div>
     </div>

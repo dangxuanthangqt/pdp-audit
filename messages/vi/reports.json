@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Báo cáo",
+  "description": "Tải Excel theo bộ lọc và xem các dòng bị báo “quy tắc sai”.",
+  "export": {
+    "title": "Tải Excel",
+    "hint": "một sheet cho mỗi nhóm check, kèm sheet tổng"
+  },
+  "form": {
+    "scope": "Phạm vi",
+    "scopeAll": "Mọi collection đã quét",
+    "scopeCollection": "Một collection",
+    "scopeSeason": "Một mùa",
+    "collection": "Collection",
+    "collectionPlaceholder": "Chọn collection…",
+    "collectionSearch": "Tìm collection",
+    "collectionEmpty": "Không tìm thấy collection nào",
+    "season": "Mùa",
+    "seasonPlaceholder": "Chọn mùa…",
+    "seasonSearch": "Tìm mùa",
+    "seasonEmpty": "Không tìm thấy mùa nào",
+    "area": "Nhóm check",
+    "status": "Kết quả",
+    "review": "Review",
+    "reviewBlank": "Chưa review (có vấn đề)",
+    "issues": "Chỉ sản phẩm có vấn đề",
+    "pickCollection": "Chọn collection để tải Excel.",
+    "pickSeason": "Chọn mùa để tải Excel.",
+    "download": "Tải Excel"
+  },
+  "ruleWrong": {
+    "title": "Quy tắc sai",
+    "hint": "{n, plural, other {{shown} dòng}}",
+    "region": "Các dòng báo quy tắc sai (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các dòng được đánh dấu quy tắc sai",
+    "columns": {
+      "product": "Sản phẩm",
+      "check": "Check",
+      "review": "Review",
+      "note": "Ghi chú",
+      "updated": "Cập nhật"
+    },
+    "emptyTitle": "Chưa ai báo quy tắc sai.",
+    "emptyDescription": "Đánh dấu ở cột “Quy tắc sai” trong trang chi tiết sản phẩm."
+  }
+}

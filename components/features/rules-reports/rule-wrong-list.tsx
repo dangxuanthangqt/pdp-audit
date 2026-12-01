@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
@@ -8,6 +9,7 @@ import { ReviewBadge } from '@/components/status/review-badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ITEM_LABEL, type CheckItem } from '@/lib/domain/check-items';
 import type { ReviewStatus } from '@/lib/checks/model';
+import { formatInteger } from '@/i18n/format-integer';
 import type { RuleWrongItem } from './load-reports';
 
 const TH = `${TABLE_TH} text-left`;
@@ -15,19 +17,20 @@ const TD = 'px-3 py-2';
 
 /** Rows the reviewer flagged "Quy tắc sai": the rule itself looks wrong, so Vi can decide on the rule instead of the product. */
 export function RuleWrongList({ items }: { items: readonly RuleWrongItem[] }) {
+  const t = useTranslations('reports.ruleWrong');
   return (
-    <Panel title="Quy tắc sai" hint={`${items.length} dòng`} id="rule-wrong">
+    <Panel title={t('title')} hint={t('hint', { n: items.length, shown: formatInteger(items.length) })} id="rule-wrong">
       {items.length ? (
-        <ScrollFadeRegion label="Các dòng báo quy tắc sai (cuộn ngang nếu thiếu chỗ)">
+        <ScrollFadeRegion label={t('region')}>
           <table className="w-full min-w-[40rem] border-collapse text-sm">
-            <caption className="sr-only">Các dòng được đánh dấu quy tắc sai</caption>
+            <caption className="sr-only">{t('caption')}</caption>
             <thead>
               <tr>
-                <th scope="col" className={TH}>Sản phẩm</th>
-                <th scope="col" className={TH}>Check</th>
-                <th scope="col" className={TH}>Review</th>
-                <th scope="col" className={TH}>Ghi chú</th>
-                <th scope="col" className={TH}>Cập nhật</th>
+                <th scope="col" className={TH}>{t('columns.product')}</th>
+                <th scope="col" className={TH}>{t('columns.check')}</th>
+                <th scope="col" className={TH}>{t('columns.review')}</th>
+                <th scope="col" className={TH}>{t('columns.note')}</th>
+                <th scope="col" className={TH}>{t('columns.updated')}</th>
               </tr>
             </thead>
             <tbody>
@@ -51,7 +54,7 @@ export function RuleWrongList({ items }: { items: readonly RuleWrongItem[] }) {
           </table>
         </ScrollFadeRegion>
       ) : (
-        <EmptyState title="Chưa ai báo quy tắc sai." description="Đánh dấu ở cột “Quy tắc sai” trong trang chi tiết sản phẩm." />
+        <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
       )}
     </Panel>
   );
