@@ -30,7 +30,7 @@ tests use a temp folder).
 |---|---|---|
 | `manifest.json` | image-prepare | Python's manifest, same keys and `json.dumps(ensure_ascii=False, indent=2)` layout, plus top-level `prompt_version` |
 | `manifest-part-N.json` | image-prepare | Above 15 products: the manifest in order, ~25 products per part (one sub-agent each) |
-| `images/<handle>/w600/NN.ext` | image-prepare | The images; reused by later batches. A byte-identical later copy is listed in `same_as` |
+| `images/<handle>/w600/NN.ext` | image-prepare | The images; reused by later batches only for the same URL (`sources.json` beside them records it; a different or unrecorded URL downloads again). A byte-identical later copy is listed in `same_as` |
 | `results/*.json` | Claude Code | `results.json` (small batch) or `part-N.json`; read in natural order by a batch import |
 | `results-<time>/`, `results-<time>.json` | image-prepare | Results of the previous batch, moved aside when a new batch starts |
 
@@ -99,6 +99,17 @@ the product therefore starts with none, and the older entries stay and keep coun
 The import reads only files that resolve inside the AI queue after following symlinks (`lib/image-check/queue-paths.ts`);
 the web route takes a collection handle and a plain file name, never a path. The manifest holds what the Python one
 holds: public product text, the Odoo configuration and product type, no prices or revenue. The prepare job requests
-only the image URLs stored for the products (all on cdn.shopify.com today), never a storefront page.
+only the image URLs stored for the products, never a storefront page. It downloads only https from the hosts in
+`PDP_IMAGE_HOSTS` (default `cdn.shopify.com`), follows at most 3 redirects and checks each hop, and refuses an image
+over 15 MB; a refusal is listed in the batch's `image_errors`.
 
-Differences from Python and why: `docs/decisions/python-deviations.md` entries 10 to 13.
+## Known limitations
+
+- `manifest.json` is read by the import and the batch summary without the symlink check that the results files get. Only
+  fingerprints and the prompt version are taken from it, and the sub-agent cannot create links, so the risk is small;
+  it stays as it is for now.
+- `prompt_version` is the one the manifest had when the batch was prepared, not the prompt the grader actually read.
+  That is exact as long as the prompt text changes only together with a new `PROMPT_VERSION` (a test enforces it);
+  a grader running an older copy of the prompt would still be recorded under the new version.
+
+Differences from Python and why: `docs/decisions/python-deviations.md` entries 10 to 15.
