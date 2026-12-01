@@ -1,0 +1,96 @@
+name: nightly
+
+# The golden-data suites (full parity 140,369 rows, DB-reader parity, golden HTML / Odoo / spelling, the Excel and
+# listing checks on the golden audit.db) skip on a normal CI run because their data is not in git. This job restores
+# that data and runs every suite with PDP_REQUIRE_LARGE=1, which turns any missing input into a FAILED test instead of
+# a silent skip (tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts).
+#
+# Setup, once (see docs/dev-setup.md "Nightly golden run"):
+#   secret   GOLDEN_LARGE_URL     private download URL of golden.tar.gz = large/ + audit-golden-pristine.db + odoo-export.xlsx
+#   variable GOLDEN_LARGE_SHA256  sha256 of that archive (also the cache key: a new archive = a new key)
+on:
+  schedule:
+    - cron: '0 19 * * *' # 02:00 in Viet Nam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PDP_REQUIRE_LARGE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        timeout-minutes: 10
+        run: npm ci
+
+      - name: Restore the golden data from the cache
+        id: cache
+        timeout-minutes: 10
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: golden-data
+          key: golden-data-${{ vars.GOLDEN_LARGE_SHA256 }}
+
+      # Fails (never skips) when the secret or the variable is missing or the archive does not match its hash.
+      - name: Download the golden data
+        if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 15
+        shell: bash
+        env:
+          GOLDEN_LARGE_URL: ${{ secrets.GOLDEN_LARGE_URL }}
+          GOLDEN_LARGE_SHA256: ${{ vars.GOLDEN_LARGE_SHA256 }}
+        run: |
+          if [ -z "$GOLDEN_LARGE_URL" ] || [ -z "$GOLDEN_LARGE_SHA256" ]; then
+            echo "::error::Set the GOLDEN_LARGE_URL secret and the GOLDEN_LARGE_SHA256 variable (docs/dev-setup.md, Nightly golden run)."
+            exit 1
+          fi
+          curl --fail --silent --show-error --location --max-time 600 --output "$RUNNER_TEMP/golden.tar.gz" "$GOLDEN_LARGE_URL"
+          echo "$GOLDEN_LARGE_SHA256  $RUNNER_TEMP/golden.tar.gz" | sha256sum --check --strict -
+          mkdir -p golden-data
+          tar -xzf "$RUNNER_TEMP/golden.tar.gz" -C golden-data
+
+      - name: Keep the golden data in the cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: golden-data
+          key: golden-data-${{ vars.GOLDEN_LARGE_SHA256 }}
+
+      - name: Put the golden data where the suites read it
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          rm -rf tests/fixtures/golden/large
+          cp -R golden-data/large tests/fixtures/golden/large
+          echo "PARITY_PYTHON_DB=$PWD/golden-data/audit-golden-pristine.db" >> "$GITHUB_ENV"
+          echo "PDP_ODOO_XLSX=$PWD/golden-data/odoo-export.xlsx" >> "$GITHUB_ENV"
+
+      - name: Every suite, golden data required
+        timeout-minutes: 30
+        run: npm run test:ported
+
+      - name: Keep the parity reports of a failed run
+        if: failure()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: parity-reports
+          path: tests/parity/out/
+          retention-days: 7
+          if-no-files-found: ignore

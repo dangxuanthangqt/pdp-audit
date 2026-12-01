@@ -13,19 +13,21 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Actions are pinned to a full commit SHA (a tag can be moved); the comment names the release it was taken from.
+# To update: gh api repos/actions/<name>/commits/<tag> --jq .sha
 jobs:
   verify:
     name: verify (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -33,6 +35,7 @@ jobs:
       # .npmrc sets ignore-scripts=true, so a new dependency with an install script would
       # silently not run it. Fail until a human reviews the package and adds it here.
       - name: Install scripts only from the reviewed allowlist
+        timeout-minutes: 2
         shell: bash
         run: |
           node -e "
@@ -47,9 +50,17 @@ jobs:
           "
 
       - name: Install (no native compile allowed)
+        timeout-minutes: 10
         run: npm ci
 
+      # npm ls exits non-zero on an invalid or missing (peer) dependency; unmet OPTIONAL ones (other OS) are fine.
+      - name: No invalid peer dependency in the tree
+        timeout-minutes: 2
+        shell: bash
+        run: npm ls --all > /dev/null
+
       - name: better-sqlite3 uses its bundled prebuild, not node-gyp
+        timeout-minutes: 2
         shell: bash
         run: |
           if [ -d node_modules/better-sqlite3/build ]; then
@@ -59,6 +70,7 @@ jobs:
 
       - name: Migrations match the schema (no drift)
         if: runner.os == 'Linux'
+        timeout-minutes: 5
         shell: bash
         run: |
           npx drizzle-kit generate
@@ -66,8 +78,39 @@ jobs:
             echo "Schema changed without a committed migration. Run npm run db:generate."; git status --short -- lib/db/migrations; exit 1
           fi
 
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run check:port-map # every pytest node id has exactly one ported Vitest test (the ported tests are red by design)
-      - run: npm test # includes the real-process worker smoke test (claim noop, SIGINT)
-      - run: npm run build
+      - name: Typecheck
+        timeout-minutes: 5
+        run: npm run typecheck
+      - name: Lint
+        timeout-minutes: 5
+        run: npm run lint
+      - name: Port map (every pytest node id has exactly one ported Vitest test)
+        timeout-minutes: 10
+        run: npm run check:port-map
+      - name: Tests (required suites, incl. the real worker process and the launcher supervisor)
+        timeout-minutes: 15
+        run: npm test
+      - name: Build
+        timeout-minutes: 10
+        run: npm run build
+
+      # E2E (Playwright, offline: no request to lovepop.com). Runs once tests/e2e holds specs.
+      - name: Install the Playwright browser
+        if: hashFiles('tests/e2e/**/*.spec.ts') != ''
+        timeout-minutes: 10
+        run: npx playwright install --with-deps chromium
+      - name: E2E
+        if: hashFiles('tests/e2e/**/*.spec.ts') != ''
+        timeout-minutes: 15
+        run: npm run test:e2e
+      - name: Keep the Playwright report of a failed run
+        if: failure() && hashFiles('tests/e2e/**/*.spec.ts') != ''
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-${{ matrix.os }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
