@@ -81,7 +81,7 @@ The skill's checklist targets native apps; items that do not apply to web are ma
 - [x] 375 px: no horizontal page scroll, menu collapses (Browser). Landscape phone: not tested.
 - [~] Reduced motion: global `prefers-reduced-motion` rule (animation and transition 0.01 ms) asserted on the compiled CSS (Test); not exercised with the OS setting in a browser. Dynamic Type: N/A on web; `rem` units used, not stress-tested at 200% text.
 - [x] Dark contrast checked separately from light (Test: 3 themes) and screenshot checked (Browser).
-- [~] Touch targets: default Button, inputs, nav items, sort headers, checkboxes (44 px hit area), lightbox buttons are >= 44 px. **Exceptions:** `Button size="sm"` is 36 px (used in the bulk bar), toast dismiss 36 px, breadcrumb links 24 px. The Banner dismiss button is 44 px (not an exception). All meet WCAG 2.2 target size (24 px); chosen for density 8.
+- [~] Touch targets (**changed 2026-12-01, UI redesign phase 01, user decision**): below 768 px default Button, inputs, nav items, sort headers, checkboxes (44 px hit area), lightbox buttons are >= 44 px; from 768 px the evon sizes apply: default Button, Input, Select and the dialog close button are 40 px, `Button size="sm"` is 32 px (bulk bar). Other exceptions: toast dismiss 36 px, breadcrumb links 24 px. The Banner dismiss button is 44 px (not an exception). All meet WCAG 2.2 target size (24 px); chosen for density 8.
 
 ### Visual quality
 - [x] No emoji as icons; all icons are Lucide SVG, `aria-hidden` when beside text. Table headers use Lucide arrows, not emoji.

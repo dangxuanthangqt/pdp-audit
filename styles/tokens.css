@@ -1,120 +1,331 @@
-/*
- * PDP Audit – color design tokens
- * Source: lovepop.com theme (read 2026-11-30 from computed styles + theme CSS variables).
- * Adjusted only where WCAG contrast failed; see color-tokens.md for the source value of each token.
- * Components use the semantic tokens (--color-*), never raw hex.
- */
+/* PDP Audit: token, chép từ skill evon:ui-ux v0.9.3 (references/tokens.css).
+   NGUỒN: ../design-system/pdp-audit/tokens.css. styles/tokens.css là bản chép byte, đừng sửa tay ở đó
+   (cmp hai file phải giống nhau). Chỗ lệch so với bản của skill ghi trong color-tokens.md:
+   khối font, khối màu nhấn (Xanh lá), viền/ring focus trung tính, --muted đổi tên thành
+   --muted-foreground (tên shadcn), thêm --border-control (P3, đạt WCAG AA đủ), khối trạng thái
+   --status-*, khối Sắc Vivid (P17) với --accent-to Xanh ngọc, bỏ hẳn nền tối (chỉ chế độ sáng, người dùng chốt).
+   Bộ mặt: MINT SƯƠNG (người dùng chốt 01/12, ngoài mười bộ của skill; mock visuals/mint-dashboard-suggestion.html là
+   nguồn giá trị): nền mint rất nhạt + vệt sáng ở góc, card trắng bo 20px bóng mềm KHÔNG viền (rê vào bóng đậm hơn,
+   không nhấc), sidebar là card bo 24px, nút bo tròn hẳn, tiêu đề xanh rừng --heading. Khối MINT SƯƠNG bên dưới.
+   Alias shadcn (--card, --muted nền, --input, --ring…) ở app/globals.css. */
 
 :root {
+  /* Thanh cuộn gốc, ô chọn ngày, autofill, <select> của trình duyệt vẽ theo theme. Luật M31. */
   color-scheme: light;
 
-  /* ---- Brand (lovepop.com) ---- */
-  --lp-red: #CE3537;            /* theme --color-base-accent-1 */
-  --lp-red-strong: #B02A2C;     /* hover/pressed, derived (darker) */
-  --lp-red-deep: #C8102E;       /* site popup buttons */
-  --lp-red-text: #B42B2D;       /* red text on red tint, derived for contrast */
-  --lp-red-tint: #FBEAEA;       /* derived light tint of brand red */
-  --lp-ink: #121212;            /* theme --color-base-text */
-  --lp-ink-75: #4D4D4D;         /* #121212 @ 75% on white = site body text */
-  --lp-charcoal: #333333;       /* footer bg, h2 */
-  --lp-gray-bg: #F3F3F3;        /* theme --color-base-background-2 */
-  --lp-blue: #008FCE;           /* theme --color-base-accent-3 (decorative only) */
-  --lp-blue-text: #0072A6;      /* derived: #008FCE fails 4.5:1 as text */
-  --lp-star: #FEC601;           /* review stars (decorative only) */
+  /* Bộ mặt: Mint sương (người dùng chốt, ngoài P13), font Inter; bề mặt Nổi P7, Sắc Vivid P17 */
+  /* ===== FONT, KHAI MỘT LẦN (dự án chỉ chế độ sáng) =====
+     Một font cho cả app. Phân vai bằng weight, không bằng font thứ hai:
+     heading 600, body 400, nhãn phụ 500. tracking-tight chỉ cho chữ có dấu từ
+     text-3xl trở lên, xem T2 trong rules-type.md. */
+  --app-font: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;  /* --font-inter: next/font (app/layout.tsx), subset latin + vietnamese */  /* Tailwind đọc qua --font-sans, khối @theme bên dưới */
+  /* ============================================================== */
 
-  /* ---- Semantic: surfaces & text ---- */
-  --color-background: #FFFFFF;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: var(--lp-gray-bg);
-  --color-surface-inverse: var(--lp-charcoal);
-  --color-foreground: var(--lp-ink);
-  --color-foreground-body: var(--lp-ink-75);
-  --color-foreground-muted: #666666;
-  --color-foreground-inverse: #FFFFFF;
-  --color-border: #E5E5E5;          /* dividers, decorative */
-  --color-border-strong: #C4C4C4;   /* card outlines, decorative */
-  --color-border-input: #8C8C8C;    /* inputs/controls: 3:1 against white */
+  /* ===== MÀU NHẤN, CHỖ 1 TRONG 2: NỀN SÁNG ===== */
+  --primary: #15803d;          /* Xanh lá (brand-tokens.md), người dùng chốt. Chữ trắng 5.02:1 */
+  --primary-hover: #166534;    /* green-800, ĐẬM đi (1.42:1 với --primary), không nhạt đi như bản gần đen:
+                                  nhạt hơn #15803d thì chữ trắng tụt dưới 4.5:1 (P3 thắng). Chữ trắng 7.13:1 */
+  --primary-foreground: #ffffff;  /* màu chữ ĐỨNG TRÊN nền nhấn. Dùng token thay
+                                     cho `text-white` viết cứng (no-raw-hex). */
+  --primary-light: #15803d0d;  /* CHỈ dùng khi --primary có sắc.
+                                  Màu nhấn trung tính như mặc định thì biến này
+                                  ra xám bẩn gần như vô hình, badge phải dùng
+                                  --background làm nền và --foreground làm chữ. */
+  /* ============================================= */
 
-  /* ---- Semantic: actions ---- */
-  --color-primary: var(--lp-red);
-  --color-primary-hover: var(--lp-red-strong);
-  --color-on-primary: #FFFFFF;
-  --color-primary-tint: var(--lp-red-tint);
-  --color-on-primary-tint: var(--lp-red-text);
-  --color-secondary: var(--lp-ink);         /* outline/secondary button text + border */
-  --color-link: var(--lp-blue-text);
-  --color-focus-ring: var(--lp-red);
+  --background: #f1faf6;   /* Mint sương: nền trang mint rất nhạt, không bao giờ trắng */
+  --surface: #ffffff;      /* nền card, input, header */
+  --foreground: #10231a;   /* Mint sương: chữ chính, 16.44:1 trên --surface */
+  --muted-foreground: #52645b;  /* Mint sương. (skill: --muted; tên shadcn vì --muted của shadcn là NỀN) chữ phụ, label, placeholder, icon phụ. Skill: xám trung tính
+                              nhạt nhất còn qua WCAG AA 4.5 trên cả hai nền: 4.95:1
+                              trên --surface, 4.51:1 trên --background. Bản mint: 6.30 trên card, 5.02 trên nền mint đậm nhất (--chip) */
+  /* Đường tóc trang trí: viền card, viền khung dropdown, đường chia trong danh
+     sách và trong menu. Nhạt đến mức chỉ đủ vạch ranh giới. Xem luật M13, M14. */
+  --border: #dcefe5;   /* Mint sương: đường tóc mint (card không viền; đường chia, viền nút phụ, viền hộp thoại) */
+  /* Đậm hơn ĐÚNG một bậc. Cho viền Ô NHẬP và NÚT OUTLINE (viền là thứ duy nhất
+     báo "đây là chỗ gõ / chỗ bấm", vì cả hai cùng nền trắng với card), đường kẻ
+     khung app và viền card khi hover. Đây là token viền thứ hai và cũng là token
+     cuối, xem luật M14, M16. ~1.2:1 với nền trắng: đánh đổi thẩm mỹ có chủ ý,
+     xem P3 trong styles.md. */
+  --border-strong: #c9eedb;   /* Mint sương: bậc đậm hơn --border một nấc (mock --chip). Skill gốc #eaeaea: #f2f2f2 (1.1:1) mờ quá, radio gần như vô hình;
+                                 #e4e4e7 (1.27:1) thì đường kẻ sidebar đậm. Chốt ở giữa. */
+  /* Viền Ô NHẬP, SELECT, CHECKBOX của dự án phải đạt WCAG AA đủ (P3 trong styles.md): 3.43:1 trên
+     --surface. Nút outline, đường kẻ sidebar, tab vẫn --border-strong. Class `border-border-control`. */
+  --border-control: #8a8a91;
+  /* Đường kẻ chạy hết hàng tab `underline`. Phủ mờ theo chữ nên tự đậm đúng mức trên mọi nền: trên nền
+     trang #f4f4f6 ra #dedee0 (chênh 22 mức), trên card trắng #e8e8e8 (23). --border-strong trên nền trang
+     chỉ chênh 10, bản dựng #efefef chênh 7: "không thấy luôn" (05/10/2026, chủ dự án duyệt bản chênh 21). */
+  --tab-rail: color-mix(in srgb, var(--foreground) 10%, transparent);
 
-  /* ---- Semantic: audit statuses (always paired with icon + label, never color alone) ---- */
-  --status-pass-fg: #137A3A;   --status-pass-bg: #E6F4EA;
-  --status-fail-fg: #B3261E;   --status-fail-bg: #FDE7E7;
-  --status-manual-fg: #8A5300; --status-manual-bg: #FFF3D6;
-  --status-noref-fg: #00648F;  --status-noref-bg: #E3F3FA;
-  --status-skipped-fg: #555555; --status-skipped-bg: #EFEFEF;
-  --status-pending-fg: #5B4B8A; --status-pending-bg: #EEEBF7;
+  /* Lớp nổi nhỏ: dropdown, popover, menu, select, toast, command palette. Nền bằng card. Đi cùng `border border-border` + `shadow-popover`.
+     Modal, panel trượt giữ --surface (+ viền + `shadow-modal`): bên trong có header dính, tab
+     dính, card trắng trên thân --background, đều ăn theo --surface; đổi nền khung là lệch từng mảnh. */
+  --surface-overlay: #ffffff;
+  /* Bóng lớp nổi, hai bậc: popover (dropdown, menu, toast) < modal. Bằng shadow-lg / shadow-xl
+     của Tailwind ở nền sáng; (dự án chỉ sáng, M15). Class `shadow-popover`,
+     `shadow-modal`. Không đặt tên --shadow-*: trùng namespace Tailwind (W3). */
+  --elevation-popover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* Bóng card của phong cách Nổi (P7, bộ Soft), class `shadow-card`, đi cùng `ring-1 ring-black/3`. Nhẹ hơn
+     shadow-sm: shadow-sm + ring-black/5 ra mép card xám đậm trên nền trang (chủ dự án chê, 07/11/2026). Flat không dùng. */
+  --elevation-card: 0 1px 2px rgb(16 35 26 / 0.04), 0 8px 24px rgb(16 35 26 / 0.05);  /* Mint sương: mock .card */
+  --elevation-card-hover: 0 2px 4px rgb(16 35 26 / 0.05), 0 16px 32px rgb(16 35 26 / 0.08);  /* card bấm được lúc rê (P7: chỉ bóng, không nhấc) */
+  --elevation-primary: 0 6px 16px rgb(21 128 61 / 0.25);  /* bóng xanh mềm dưới nút chính (mock .btn-primary) */
 
-  /* ---- Shape (from lovepop.com theme) ---- */
-  --radius-button: 30px;       /* theme --buttons-radius (pill) */
-  --radius-control: 8px;       /* search field / "Check availability" */
-  --radius-card: 8px;
+  /* Vùng tô (nút phụ, mục đang chọn, nền rê): bản Mint sương là các tông mint cố định bên dưới. */
+  /* Vùng tô nhạt nhất. Nền rê của mục thụt vào: mục menu, link sidebar, nút cây thư mục, dòng
+     danh sách trong widget (I10); mục đang sáng trong select / bảng lệnh; dải giữa khoảng ngày, dải
+     chọn giờ (components/choice-controls.md). */
+  --item-hover: #e3f6ec;   /* Mint sương: nền rê / đang chọn nhạt (mock --tint) */
+
+  /* Mảng dữ liệu của biểu đồ (cột, vùng tô, phần donut). Bằng --primary. Thang nhiều chuỗi viết `bg-chart-fill/45`… (components/charts.md).
+     Thanh mảnh (thanh tiến độ) vẫn `bg-primary`. */
+  --chart-fill: var(--primary);
+
+  /* ===== MINT SƯƠNG (người dùng chốt; giá trị từ mock .p-suong) =====
+     --background-glow: vệt sáng loang ở hai góc nền trang (app/globals.css vẽ trên body).
+     --heading: xanh rừng cho tiêu đề và chữ trên nền mint (7.26:1 trên nền mint đậm nhất).
+     --hero-from/--hero-to: gradient mint pastel của khối chính (một khối mỗi màn); chữ trên đó --heading / --muted-foreground.
+     Bo: card 20px, sidebar 24px (ngoài thang 4/6/8/12/16/24 của Tailwind ở bậc 20: người dùng chốt, W5). */
+  --background-glow: #dff5ea;
+  --heading: #14532d;
+  --hero-from: #d9f5e7;
+  --hero-to: #cdeee9;
+  --card-radius: 1.25rem;
+  --sidebar-radius: 1.5rem;
+  /* ================================================================= */
+
+  /* ===== SẮC, CHỈ KHI DỰ ÁN CHỌN TINTED HAY VIVID (P17 trong styles.md). NEUTRAL THÌ XOÁ CẢ KHỐI =====
+     Sắc: Vivid (P17)  <- người dùng chốt 01/12 (Nổi P7 + Vivid). audit đọc dòng này.
+     Sắc phân loại: một loại dữ liệu một sắc cố định trên mọi màn (loại việc, agent, bộ phận, nguồn).
+     CHỈ cho icon, chấm, mảng biểu đồ, thanh tiến độ theo loại; KHÔNG cho chữ: bản 600 trên nền nhạt
+     chỉ đạt 3.3–5.4:1. Ô icon `bg-cat-1/10 text-cat-1`. Ô icon dùng cat-1…4 (tối đa bốn sắc một màn),
+     cat-5, cat-6 chỉ cho biểu đồ 5–6 nhóm. Không đỏ, hổ phách, xanh lá: để dành cho trạng thái (M4).
+     Sắc nào cách --primary dưới ~30° thì bỏ qua, lấy sắc kế tiếp. */
+  --cat-1: #2563eb;  /* blue-600 221°, icon trên ô /10: 4.5:1 */
+  --cat-2: #0d9488;  /* teal-600 175°, 3.3:1 */
+  --cat-3: #7c3aed;  /* violet-600 262°, 4.9:1 */
+  --cat-4: #c026d3;  /* fuchsia-600 293°, 4.1:1 */
+  --cat-5: #0284c7;  /* sky-600 200°: lệch blue 21°, KHÔNG vào ô icon */
+  --cat-6: #4f46e5;  /* indigo-600 243°: lệch blue 22°, KHÔNG vào ô icon */
+  /* Điểm cuối gradient nhấn, CHỈ Vivid: `bg-linear-to-r from-primary to-accent-to`. Lấy đúng bảng
+     "Gradient nhấn" của brand-tokens.md theo --primary; hai đầu đều đạt từ 5:1 với chữ trắng. */
+  --accent-to: #0f766e;  /* cặp của Xanh lá #15803d (bảng "Gradient nhấn" của brand-tokens.md): Xanh ngọc, lệch 33°, chữ trắng 5.47:1 */
+  /* =================================================================================================== */
+
+  /* Bề mặt của nút phụ, mục sidebar / tab đang chọn. Đậm hơn --item-hover một bậc. */
+  --secondary: #d4f1e3;        /* Mint sương: mục menu đang chọn (mock --tint-2), chữ trên nó --heading */
+  --secondary-hover: #c9eedb;
+  /* Ô tab `boxed` đang chọn. Phủ mờ theo chữ như --tab-rail, nên tự đúng trên mọi nền của dự án: nền
+     trang #f4f4f6 ra #e2e2e4 (chênh 18 mức), card trắng #ececec (19). Không dùng --secondary đặc: trên nền
+     trang nó chỉ chênh 13, tab đang chọn "trùng màu nền" (05/10/2026, bản dựng chênh 10 bị chê, bản sửa
+     chênh 16 được duyệt). */
+  --tab-selected: color-mix(in srgb, var(--foreground) 8%, transparent);
+
+  /* Nền của ô trạng thái nhỏ nằm trong hàng có hover: ô ngày, ô vuông chuỗi, ô
+     rỗng. Đừng dùng --background cho chúng, vì hàng hover cũng về --item-hover (= --background) thì
+     con tan vào nền. Không phải hover của nút phụ (--secondary-hover) hay của dòng
+     (--background, --surface-hover, luật I10). Xem luật M18. */
+  --background-hover: #d4f1e3;  /* Mint sương: đậm hơn --item-hover một bậc */
+
+  /* Hover và dòng đang chọn của BẢNG / danh sách tràn hết bề ngang khung trắng.
+     Không dùng --background ở đây: dòng chạm hai mép khung mà tô đúng màu nền
+     trang thì trông như khung bị khoét một lỗ. Chỉ nhỉnh
+     hơn --surface một chút. Xem luật I10. */
+  --surface-hover: #f1faf6;  /* Mint sương: dòng bảng rê = nền trang mint (mock tbody tr:hover) */
+
+  /* Hover của nút viền (outline): CHỈ đổi nền, viền giữ nguyên (chủ dự án chốt).
+     Màu ĐẶC, và **theo nền ngay sau nút**, không một màu cho mọi chỗ:
+     - trên card trắng (--button-hover-surface #f1f1f3): thấy rõ, viền vẫn còn;
+     - thẳng trên nền trang, hoặc trong dòng đang rê (dòng chìm về #f4f4f6)
+       (--button-hover-page #e4e4e7): #f1f1f3 ở đây chỉ lệch nền 3 mức, nút như tan vào trang.
+     Biến đổi tự động bằng khối "NỀN RÊ CỦA NÚT VIỀN" bên dưới, class vẫn là
+     `hover:bg-button-hover`. Không dùng --surface-hover (#f8f8fa: trên card gần như không đổi),
+     không dùng lớp phủ foreground/5 (trong suốt, trên nền trang ra #e9e9eb trùng viền). */
+  --button-hover-surface: #e3f6ec;  /* Mint sương: nút phụ rê vào nền mint (mock .btn-soft:hover) */
+  --button-hover-page: #d4f1e3;     /* trên nền trang mint: đậm hơn một bậc để không tan vào nền */
+  --button-hover: var(--button-hover-page);
+
+  /* Tab segmented dạng phím nổi: rãnh CHÌM (bóng trong), ô đang chọn NỔI (bóng
+     ngoài rất mờ + viền tóc). Ngoại lệ có tên của luật M15, chỉ dùng ở đây.
+     Xem "Thanh tab" trong components/small-controls.md. */
+  --shadow-segment-track: inset 0 0 0 1px rgb(0 0 0 / 0.05), inset 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-segment-thumb: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+
+  /* Ring rất mờ theo màu nhấn, dày 2px (ring-2). Cho ô điền lúc focus (input, textarea,
+     select) và ô chọn dạng card đang chọn, đi cùng viền --border-focus. Nút,
+     menu, tab KHÔNG dùng, và không có vòng focus. Luật I13. */
+  --ring-focus: rgba(24, 24, 24, 0.1);  /* GIỮ gần đen 10% của skill, không theo màu nhấn: người dùng chốt focus
+                                          trung tính để xanh lá chỉ ở nút chính, không lẫn với badge Đạt */
+
+  /* Viền lúc focus của ô nhập, select (I13). */
+  --border-focus: var(--foreground);  /* trung tính (người dùng chốt, xem --ring-focus), 13.97:1 trên --surface */
+
+  /* ===== MÀU MANG NGHĨA: nguy hiểm, lỗi, trạng thái. Luật M7, M30, I4. =====
+     Có Tailwind thì cứ viết class (`text-rose-700`...), mã ở đây là CHÍNH các
+     class đó của Tailwind v4 đổi ra hex, nên hai cách cho ra cùng một màu.
+     Không có Tailwind thì dùng var(--danger)... Bảng đối chiếu class ↔ token nằm
+     ngay trong bảng M7 và M30 của rules-color.md. Không thêm sắc thứ ba (M30). */
+
+  /* Nguy hiểm — xoá, huỷ tài khoản, đăng xuất: lời nhắc TRƯỚC khi bấm. Không viền, không banner. */
+  --danger: #c70036;                       /* rose-700: chữ + icon. 5.2:1 trên --danger-bg */
+  --danger-bg: rgb(255 32 86 / 0.1);       /* rose-500/10 */
+  --danger-bg-hover: rgb(255 32 86 / 0.15);/* rose-500/15, chỉ cho nút đứng riêng */
+
+  /* Lỗi — chuyện ĐÃ xảy ra: ô nhập sai, câu lỗi, banner, badge "Đã huỷ". */
+  --error: #fb2c36;                        /* red-500: viền ô nhập. KHÔNG cho chữ, 3.8:1 */
+  --error-ring: rgb(251 44 54 / 0.1);      /* red-500/10 quanh ô nhập */
+  --error-text: #e7000b;                   /* red-600: câu lỗi dưới ô, trên nền trắng 4.8:1 */
+  --error-bg: #fef2f2;                     /* red-50: nền banner, nền badge đỏ */
+  --error-border: #ffc9c9;                 /* red-200: viền banner */
+  --error-strong: #c10007;                 /* red-700: chữ trên --error-bg, 5.9:1 */
+
+  /* Badge trạng thái (M7): nền nhạt + chữ -700 cùng sắc. Tông đỏ lấy cặp
+     --error-bg / --error-strong ở trên. */
+  --success-bg: #ecfdf5;                   /* emerald-50 */
+  --success: #007a55;                      /* emerald-700, 5.1:1 */
+  --warning-bg: #fffbeb;                   /* amber-50 */
+  --warning: #bb4d00;                      /* amber-700, 4.9:1 */
+  --neutral-bg: #f4f4f5;                   /* zinc-100: chờ, nháp, trung lập */
+  --neutral: #52525c;                      /* zinc-600, 7.0:1 */
+  /* ======================================================================= */
+
+  /* ===== TRẠNG THÁI KIỂM TRA (dự án): tên giữ nguyên vì lib/ui/status-meta.ts và test đọc chúng,
+     giá trị lấy đúng bốn tông của M7. Luôn icon + nhãn; hai trạng thái cùng tông tách bằng icon.
+     FAIL là đỏ LỖI (--error-*, red), không phải đỏ NGUY HIỂM của nút xoá (--danger, rose): M30. */
+  --status-pass-fg: var(--success);        --status-pass-bg: var(--success-bg);      /* xong, ổn */
+  --status-fail-fg: var(--error-strong);   --status-fail-bg: var(--error-bg);        /* lỗi phải sửa */
+  --status-manual-fg: var(--warning);      --status-manual-bg: var(--warning-bg);    /* người phải xem */
+  --status-noref-fg: var(--warning);       --status-noref-bg: var(--warning-bg);     /* thiếu dữ liệu đối chiếu */
+  --status-pending-fg: var(--neutral);     --status-pending-bg: var(--neutral-bg);   /* chờ, chưa chạy */
+  --status-skipped-fg: var(--neutral);     --status-skipped-bg: var(--neutral-bg);   /* không áp dụng */
+  /* ======================================================================= */
+
+  /* Bo mặc định 12px = rounded-xl, cho mọi phần tử cao từ 40px. Luật F1. */
+  --radius: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-background: #141414;
-    --color-surface: #1E1E1E;
-    --color-surface-muted: #262626;
-    --color-surface-inverse: #EDEDED;
-    --color-foreground: #EDEDED;
-    --color-foreground-body: #D4D4D4;
-    --color-foreground-muted: #A3A3A3;
-    --color-foreground-inverse: #141414;
-    --color-border: #2E2E2E;
-    --color-border-strong: #3D3D3D;
-    --color-border-input: #6B6B6B;
-    --color-primary: #F0686A;
-    --color-primary-hover: #F58587;
-    --color-on-primary: #141414;
-    --color-primary-tint: #3A1617;
-    --color-on-primary-tint: #FF9A9B;
-    --color-secondary: #EDEDED;
-    --color-link: #4DB8E8;
-    --color-focus-ring: #F0686A;
-    --status-pass-fg: #6FD39A;   --status-pass-bg: #12301F;
-    --status-fail-fg: #FF9A92;   --status-fail-bg: #3A1513;
-    --status-manual-fg: #F5B955; --status-manual-bg: #33250A;
-    --status-noref-fg: #6CC4EA;  --status-noref-bg: #0E2B38;
-    --status-skipped-fg: #B8B8B8; --status-skipped-bg: #262626;
-    --status-pending-fg: #B9A9F0; --status-pending-bg: #262040;
-  }
+/* ===== MAP TOKEN SANG CLASS CỦA TAILWIND V4 =====
+   Thiếu khối này thì `bg-surface`, `text-muted`, `border-border-strong`, `bg-primary/8`…
+   không sinh ra class nào, màn chép từ skill mất màu mà không báo lỗi. Đặt sau
+   `@import "tailwindcss"`. `inline` để class đọc thẳng biến ở :root. Tên bên trái KHÁC tên bên phải, không trỏ vào chính nó (W2).
+   Không dùng Tailwind thì xoá khối này; Tailwind v3 thì khai cùng bộ tên trong
+   `theme.extend.colors` của tailwind.config. Màu mang nghĩa không map: viết thẳng
+   class `rose-*`, `red-*`… như khối màu mang nghĩa ở trên. */
+@theme inline {
+  --font-sans: var(--app-font);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+
+  --color-background: var(--background);
+  --color-background-hover: var(--background-hover);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-item-hover: var(--item-hover);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-tab-rail: var(--tab-rail);
+  --color-chart-fill: var(--chart-fill);
+  /* Sắc (P17): xoá cùng khối Sắc khi dự án Neutral. */
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+  --color-cat-6: var(--cat-6);
+  --color-accent-to: var(--accent-to);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-button-hover: var(--button-hover);
+  --color-tab-selected: var(--tab-selected);
+
+  /* `border-focus` và `ring-focus` là hai màu khác nhau (viền đặc, ring 10%). Một
+     --color-focus thì hai class đọc chung một màu, nên tách theo namespace riêng
+     của từng loại: border-* đọc --border-color-* trước, ring-* đọc --ring-color-* trước. */
+  --border-color-focus: var(--border-focus);
+  --ring-color-focus: var(--ring-focus);
+
+  --color-background-glow: var(--background-glow);
+  --color-heading: var(--heading);
+  --color-hero-from: var(--hero-from);
+  --color-hero-to: var(--hero-to);
+  --radius-card: var(--card-radius);
+  --radius-sidebar: var(--sidebar-radius);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-card-hover: var(--elevation-card-hover);
+  --shadow-primary: var(--elevation-primary);
+  --shadow-popover: var(--elevation-popover);
+  --shadow-modal: var(--elevation-modal);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-background: #141414;
-  --color-surface: #1E1E1E;
-  --color-surface-muted: #262626;
-  --color-surface-inverse: #EDEDED;
-  --color-foreground: #EDEDED;
-  --color-foreground-body: #D4D4D4;
-  --color-foreground-muted: #A3A3A3;
-  --color-foreground-inverse: #141414;
-  --color-border: #2E2E2E;
-  --color-border-strong: #3D3D3D;
-  --color-border-input: #6B6B6B;
-  --color-primary: #F0686A;
-  --color-primary-hover: #F58587;
-  --color-on-primary: #141414;
-  --color-primary-tint: #3A1617;
-  --color-on-primary-tint: #FF9A9B;
-  --color-secondary: #EDEDED;
-  --color-link: #4DB8E8;
-  --color-focus-ring: #F0686A;
-  --status-pass-fg: #6FD39A;   --status-pass-bg: #12301F;
-  --status-fail-fg: #FF9A92;   --status-fail-bg: #3A1513;
-  --status-manual-fg: #F5B955; --status-manual-bg: #33250A;
-  --status-noref-fg: #6CC4EA;  --status-noref-bg: #0E2B38;
-  --status-skipped-fg: #B8B8B8; --status-skipped-bg: #262626;
-  --status-pending-fg: #B9A9F0; --status-pending-bg: #262040;
+/* ================================================= */
+
+/* ===== NỀN RÊ CỦA NÚT VIỀN THEO NỀN PHÍA SAU =====
+   Mặc định (nền trang) là --button-hover-page. Mọi thứ nằm trong khối trắng lấy
+   --button-hover-surface; khối nền trang lồng trong card, và dòng đang rê chìm về nền
+   trang, lấy lại --button-hover-page. Chỉ đặt biến, không đặt màu, nên không đè utility.
+   Chọn con cháu (`*`), không đặt trên chính `.bg-surface`: nút viền cũng mang `bg-surface`,
+   đặt trên chính nó thì nút nào cũng thành bản của card.
+   Dòng dùng hover khác `hover:bg-item-hover` thì thêm selector của nó vào dòng thứ hai. */
+.bg-surface *,
+.bg-surface-overlay * { --button-hover: var(--button-hover-surface); }
+.bg-surface .bg-background *,
+[class~="hover:bg-item-hover"]:hover * { --button-hover: var(--button-hover-page); }
+/* ================================================= */
+
+/* ===== THANH CUỘN MỎNG, ÁP CHO CẢ APP (gốc: luật I18 của skill) =====
+   Bản của skill ẩn thanh khi đứng yên (4px, trong suốt); dự án này giữ thanh 8px luôn thấy
+   (xem dòng ghi chú ngay trên khai báo bên dưới). Màu lấy từ --foreground.
+   Nguồn: dự án thật, chủ dự án chốt.
+
+   ⚠️ Màu thumb đi qua BIẾN --scrollbar-thumb đặt trên chính khung cuộn, không
+   viết `*:hover::-webkit-scrollbar-thumb`. Chrome không vẽ lại thumb khi selector
+   :hover nằm trước pseudo thanh cuộn: rê vào không hiện, phải cuộn mới hiện. Đổi
+   biến trên phần tử thì Chrome vẽ lại ngay. `* { --scrollbar-thumb: transparent }` đặt lại trên TỪNG phần tử, để
+   khung cha đang được rê không truyền biến xuống khung cuộn con bên cạnh.
+   KHÔNG thêm `transition` vào rule `*` này: CSS nằm ngoài @layer thắng mọi
+   utility của Tailwind v4, một dòng `* { transition }` là xoá hết `transition-*`
+   trong app. Thanh cuộn hiện tức thì là đủ. */
+/* PDP Audit (người dùng chốt 01/12): Vi dùng chuột trên Windows, bảng dài hàng nghìn dòng → thanh 8px LUÔN THẤY
+   (mờ khi đứng yên, đậm khi rê), không ẩn hẳn như bản 4px của skill. */
+* { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 20%, transparent); }
+*:hover { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 28%, transparent); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--foreground) 40%, transparent); }
+
+/* Firefox. ⚠️ PHẢI nằm trong @supports: từ Chrome 121, phần tử có
+   scrollbar-width/scrollbar-color là Chrome BỎ QUA toàn bộ ::-webkit-scrollbar
+   và vẽ thanh "thin" gốc ~8-11px chiếm chỗ. Để trần thì bản 4px ở trên chỉ còn
+   chạy trên Safari. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--foreground) 20%, transparent) transparent; }
+  *:hover { scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent; }
+}
+/* ===================================================== */
+
+/* Ẩn HẲN, không bao giờ hiện: chỉ cho hàng chip / tab cuộn ngang, nơi thanh
+   cuộn dưới đáy hàng trông như lỗi. Máy có chuột thì hàng đó phải có nút mũi
+   tên hai đầu (responsive.md, sau R10). Vùng cuộn dọc (sidebar, danh sách, modal)
+   thì KHÔNG dùng, để thanh tự ẩn ở trên lo. */
+.scrollbar-clean {
+  scrollbar-width: none;
+}
+.scrollbar-clean::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chữ mảnh và sạch hơn. Một dòng, đặt một lần cho cả trang. Xem luật T1. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

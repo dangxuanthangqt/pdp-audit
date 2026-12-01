@@ -68,7 +68,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
               aria-label="Ảnh trước"
               disabled={index === 0}
               onClick={() => index !== null && go(index - 1)}
-              className="inline-flex size-11 items-center justify-center rounded-button border border-secondary text-secondary hover:bg-muted disabled:opacity-40"
+              className="inline-flex size-11 items-center justify-center rounded-button border border-border-strong text-foreground hover:bg-muted disabled:opacity-40"
             >
               <ChevronLeft aria-hidden="true" />
             </button>
@@ -80,7 +80,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
               aria-label="Ảnh sau"
               disabled={index === last}
               onClick={() => index !== null && go(index + 1)}
-              className="inline-flex size-11 items-center justify-center rounded-button border border-secondary text-secondary hover:bg-muted disabled:opacity-40"
+              className="inline-flex size-11 items-center justify-center rounded-button border border-border-strong text-foreground hover:bg-muted disabled:opacity-40"
             >
               <ChevronRight aria-hidden="true" />
             </button>

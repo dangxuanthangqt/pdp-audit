@@ -5,29 +5,36 @@ import { X } from 'lucide-react';
 import { useRef, type ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/ui/cn';
 
+// Modal frame classes (panel, position, title, description, footer) live in ./dialog-classes (server-safe module).
+
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 export const DialogTitle = DialogPrimitive.Title;
 export const DialogDescription = DialogPrimitive.Description;
 
+/** Scrim: plain translucent near-black, no blur (overlay.md), fades with the modal. */
 export function DialogOverlay({ className, ...props }: ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
-      className={cn('fixed inset-0 z-40 animate-[fade-in_var(--motion-base)_var(--motion-ease)] bg-scrim/60', className)}
+      className={cn('fixed inset-0 z-40 animate-[fade-in_var(--motion-base)_var(--motion-ease)] bg-scrim/40', className)}
       {...props}
     />
   );
 }
 
-/** Close button with a 44px hit area and an accessible name. */
+/** Close button: icon-only ghost, 44px hit area on touch / 40px from md, accessible name. */
 export function DialogCloseButton({ className }: { className?: string }) {
   return (
     <DialogPrimitive.Close
       aria-label="Đóng"
-      className={cn('inline-flex size-11 items-center justify-center rounded-button text-foreground hover:bg-muted', className)}
+      className={cn(
+        'inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors md:size-10',
+        'hover:bg-item-hover hover:text-foreground',
+        className,
+      )}
     >
-      <X aria-hidden="true" className="size-5" />
+      <X aria-hidden="true" className="size-4" />
     </DialogPrimitive.Close>
   );
 }

@@ -3,11 +3,11 @@ import path from 'node:path';
 import tailwind from '@tailwindcss/postcss';
 import postcss, { type AtRule, type Container, type Declaration, type Root } from 'postcss';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ROOT, readThemes } from './token-parser';
+import { ROOT, readTokens } from './token-parser';
 
 // Compiles app/globals.css the way Next does, to prove the token wiring works in the real cascade:
-// tokens.css defines --color-primary (unlayered), and Tailwind's @theme inline re-declares the same
-// names inside `@layer theme`. Unlayered CSS always beats layered CSS, so the tokens must win.
+// tokens.css defines the skill tokens (--primary, --surface…) unlayered at :root, @theme inline maps them to
+// utilities under different names (--color-primary: var(--primary); W2: never a name pointing at itself).
 const FILE = path.join(ROOT, 'app/globals.css');
 let compiled: Root;
 let css: string;
@@ -46,12 +46,41 @@ describe('compiled globals.css', () => {
     expect(missing).toEqual([]);
   });
 
-  it('keeps the dark theme overrides from tokens.css', () => {
-    const { darkAttr } = readThemes();
-    for (const name of ['--color-background', '--status-fail-fg']) expect(css).toContain(`${name}: ${darkAttr[name]}`);
+  it('ships the light tokens and no dark theme (light only)', () => {
+    expect(css).toMatch(/:root\s*\{[^}]*color-scheme: light;/);
+    expect(css).toContain(`--primary: ${readTokens()['--primary']};`);
+    expect(css).not.toMatch(/color-scheme: dark|prefers-color-scheme: dark/);
   });
 
-  it.each(['.bg-primary', '.text-primary-foreground', '.text-status-fail', '.bg-status-fail-bg', '.rounded-button', '.border-border', '.bg-muted', '.font-heading'])(
+  it('does not redefine a Tailwind default theme variable outside @layer theme (W1/W3)', () => {
+    const tailwindDefaults = new Set<string>();
+    compiled.walkDecls((d: Declaration) => {
+      if (inThemeLayer(d.parent as Container)) tailwindDefaults.add(d.prop);
+    });
+    const clashes: string[] = [];
+    compiled.walkDecls((d: Declaration) => {
+      const rule = d.parent as Container & { selector?: string };
+      if (!inThemeLayer(rule) && rule.selector === ':root' && tailwindDefaults.has(d.prop)) clashes.push(d.prop);
+    });
+    expect(clashes).toEqual([]);
+  });
+
+  it.each([
+    '.bg-primary',
+    '.text-primary-foreground',
+    '.text-status-fail',
+    '.bg-status-fail-bg',
+    '.bg-surface',
+    '.border-border',
+    '.border-border-strong',
+    '.border-border-control',
+    '.text-muted-foreground',
+    '.bg-muted',
+    '.bg-danger-bg',
+    '.shadow-modal',
+    '.rounded-button',
+    '.font-heading',
+  ])(
     'generates the %s utility from tokens',
     (selector) => {
       expect(css).toContain(`${selector} {`);

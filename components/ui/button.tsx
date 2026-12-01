@@ -4,21 +4,35 @@ import { Loader2 } from 'lucide-react';
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/ui/cn';
 
-// Pill-shaped like lovepop.com (radius token), Montserrat label. Heights keep >= 44px hit area by default.
+// evon:ui-ux button (components/button.md, I1). Project variant names kept, mapped to the skill's forms:
+//   default     -> `primary`, Vivid (P17): gradient --primary -> --accent-to, the ONE main action of an area. Gradients do not
+//                  transition (P9), so hover is a filter: brightness-90 (110 would drop white text to 4.26:1 at the green end)
+//   secondary   -> `outline` / mock .btn-soft: white, mint hairline, forest-green text, hover = mint tint (fill only)
+//   ghost       -> `ghost`: in-row secondary action, transparent until hover
+//   destructive -> danger (I4): rose 10% fill + rose text, always visible, no border; NOT the FAIL red (M30)
+// Mint sương: every button is a full pill (rounded-full). 44px on touch screens, 40px from md (budgets.md). Labels may wrap
+// (T15), never overflow.
+// Focus: one neutral ring here (I14, the project needs WCAG AA) instead of the global outline.
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-button font-heading text-sm font-semibold whitespace-nowrap transition-colors duration-[var(--motion-fast)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  [
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors',
+    'max-w-full text-center leading-tight [overflow-wrap:anywhere]',
+    'outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'disabled:cursor-not-allowed disabled:not-aria-busy:opacity-50 aria-busy:cursor-progress',
+    '[&_svg]:size-4 [&_svg]:shrink-0',
+  ],
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
-        secondary: 'border border-secondary bg-transparent text-secondary hover:bg-muted',
-        ghost: 'text-foreground hover:bg-muted',
-        destructive: 'bg-status-fail-bg text-status-fail hover:bg-status-fail-bg/80',
+        default: 'bg-primary bg-linear-to-br from-primary to-accent-to text-primary-foreground shadow-primary transition-[filter] hover:brightness-90',
+        secondary: 'border border-border bg-surface text-heading hover:bg-button-hover',
+        ghost: 'bg-transparent text-muted-foreground hover:bg-item-hover hover:text-foreground',
+        destructive: 'bg-danger-bg text-danger hover:bg-danger-bg-hover',
       },
       size: {
-        default: 'min-h-11 px-6',
-        sm: 'min-h-9 px-4',
-        icon: 'size-11',
+        default: 'min-h-11 px-4 py-2 md:min-h-10',
+        sm: 'min-h-11 px-3 py-1.5 md:min-h-8',
+        icon: 'size-11 md:size-10',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },
@@ -27,7 +41,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
-  /** Shows a spinner, disables the button and sets aria-busy while an async action runs. */
+  /** Shows a spinner, disables the button and sets aria-busy while an async action runs (behaviour contract kept). */
   loading?: boolean;
 }
 
@@ -40,6 +54,7 @@ export function Button({ className, variant, size, asChild = false, loading = fa
       </Slot>
     );
   }
+  // Busy keeps the existing contract (disabled + aria-busy); `disabled:not-aria-busy:opacity-50` keeps it unfaded (button.md).
   return (
     <button type={type ?? 'button'} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
       {loading ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}

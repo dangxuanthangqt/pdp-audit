@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROOT, TOKENS_FILE, readThemes } from './token-parser';
+import { ROOT, TOKENS_FILE, readTokens } from './token-parser';
 
 const SCAN_DIRS = ['app', 'components', 'lib/ui', 'styles', 'tests/unit/ui'];
 const EXT = /\.(ts|tsx|css|mdx)$/;
@@ -42,9 +42,8 @@ describe('colours come only from styles/tokens.css', () => {
 
   it('every token referenced by app/globals.css exists in tokens.css or is defined there', () => {
     const css = readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
-    const { light } = readThemes();
-    const defined = new Set([...Object.keys(light), ...[...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]!)]);
-    const external = new Set(['--font-montserrat', '--font-fira-sans', '--font-fira-code']); // injected by next/font
+    const defined = new Set([...Object.keys(readTokens()), ...[...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]!)]);
+    const external = new Set(['--font-inter', '--font-mono', '--font-sans', '--radius-2xl']); // next/font; Tailwind theme defaults
     const missing = [...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]!).filter((n) => !defined.has(n) && !external.has(n));
     expect(missing).toEqual([]);
   });
