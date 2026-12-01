@@ -294,7 +294,7 @@ CI does not run it on every push (its setup needs the golden database): the nigh
 
 ## Nightly golden run
 
-`.github/workflows/nightly.yml` (02:00 Viet Nam time, or by hand) runs every suite (`npm run test:ported`) with the golden data restored and `PDP_REQUIRE_LARGE=1`, so a missing input fails `tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts` (it lists what is missing) instead of letting the golden suites skip. After the suites it runs the [E2E](#e2e) (`PARITY_PYTHON_DB` points at the restored snapshot) and keeps the Playwright report of a failed run. Set up once:
+`.github/workflows/nightly.yml` (02:00 Viet Nam time, or by hand) runs every suite (`npm run test:ported`) with the golden data restored and `PDP_REQUIRE_LARGE=1`, so a missing input fails `tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts` (it lists what is missing) instead of letting the golden suites skip. After the suites it runs the [E2E](#e2e) (`PARITY_PYTHON_DB` points at the restored snapshot) and keeps the parity and Playwright reports of a failed run for one day only (they hold golden product and Odoo data). Set up once:
 
 1. On a machine that has the data: `tar -czf golden.tar.gz -C <folder> large audit-golden-pristine.db odoo-export.xlsx`, where `large/` is `tests/fixtures/golden/large/`, `audit-golden-pristine.db` the snapshot `large/MANIFEST.json` names, and `odoo-export.xlsx` the Odoo export of `PDP_ODOO_XLSX`. Then `shasum -a 256 golden.tar.gz`.
 2. Upload the archive to private storage that gives a download URL (it holds Odoo data: never a public place).

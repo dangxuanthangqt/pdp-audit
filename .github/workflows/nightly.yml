@@ -97,6 +97,8 @@ jobs:
         timeout-minutes: 20
         run: npm run test:e2e
 
+      # Both reports below carry golden product and Odoo data (rows, traces, screenshots): kept one day only, long enough
+      # to download them after a failed night.
       - name: Keep the parity reports of a failed run
         if: failure()
         timeout-minutes: 5
@@ -104,7 +106,7 @@ jobs:
         with:
           name: parity-reports
           path: tests/parity/out/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
 
       - name: Keep the Playwright report of a failed run
@@ -116,5 +118,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
