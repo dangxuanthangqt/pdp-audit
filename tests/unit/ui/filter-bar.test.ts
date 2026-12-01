@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement as h } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { STATUSES } from '@/lib/checks/model';
 import { STATUS_META } from '@/lib/ui/status-meta';
@@ -67,11 +67,34 @@ describe('FilterBar <-> URL', () => {
     expect(current().searchParams.has('page')).toBe(false);
   });
 
-  it('debounces typing in the search box before updating the URL', async () => {
-    renderUi(h(FilterBar, { fields, searchDebounceMs: 30 }));
-    await userEvent.type(screen.getByLabelText('Tìm kiếm'), 'gift');
-    expect(current().searchParams.has('q')).toBe(false);
-    await waitFor(() => expect(current().searchParams.get('q')).toBe('gift'));
+  // Fake timers: the wait is advanced by hand, so a loaded machine cannot let the debounce fire between two keystrokes.
+  // Each keystroke is one change event with the text so far (userEvent would wait on the faked setTimeout and hang).
+  describe('search debounce (fake timers)', () => {
+    beforeEach(() => void vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }));
+    afterEach(() => void vi.useRealTimers());
+    const advance = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+    const type = (text: string) => fireEvent.change(screen.getByLabelText('Tìm kiếm'), { target: { value: text } });
+
+    it('updates the URL once, DEBOUNCE ms after the last keystroke, with the whole text', () => {
+      renderUi(h(FilterBar, { fields, searchDebounceMs: 300 }));
+      for (const text of ['g', 'gi', 'gif', 'gift']) type(text);
+      expect((screen.getByLabelText('Tìm kiếm') as HTMLInputElement).value).toBe('gift'); // the box shows it at once
+      advance(299);
+      expect(current().searchParams.has('q')).toBe(false);
+      advance(1);
+      expect(current().searchParams.get('q')).toBe('gift');
+    });
+
+    it('each keystroke restarts the wait', () => {
+      renderUi(h(FilterBar, { fields, searchDebounceMs: 300 }));
+      type('gi');
+      advance(200);
+      type('gift');
+      advance(200); // 400 ms after the first keys, but only 200 after the last one
+      expect(current().searchParams.has('q')).toBe(false);
+      advance(100);
+      expect(current().searchParams.get('q')).toBe('gift');
+    });
   });
 
   it('follows the URL when it changes elsewhere (Back button)', async () => {
