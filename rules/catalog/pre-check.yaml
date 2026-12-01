@@ -1,0 +1,59 @@
+# Pre-checks: what happens before any check item runs its own logic (spec 02 §3, 03 §1, 04 §1 and §3, 02 §10).
+# Order of the steps in the code: not audited → Flash Sale → not in Odoo; the Flash Sale downgrade comes last.
+# Messages are not copied here: they stay in the code.
+
+- id: PRE-NOT-AUDITED
+  title: Configuration is not audited
+  area: pre-check
+  check_items:
+    [price, price_signals, odoo_msrp, odoo_retail, odoo_compare_at, name_pattern, name_pack_hyphen, name_trademark, name_format, name_spelling, name_recipient, name_license, name_duplicate, name_odoo, desc_present, desc_cover_inside, desc_spelling]
+  order: 10
+  purpose: Cấu hình sản phẩm trong Odoo nằm trong danh sách không audit thì mọi mục giá, tên, mô tả đều được bỏ qua.
+  params: []
+  applies_to: { audited: false }
+  outcomes:
+    - { status: SKIPPED, when: "Cấu hình sản phẩm (Odoo) nằm trong danh sách bỏ qua; áp dụng cho cả 17 mục tự động" }
+  code: lib/matching/skip-list.ts#isAuditSkipped
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python", note: "Mô tả dùng isSkipConfiguration cùng danh sách, ở lib/checks/description.ts#check" }
+  status: active
+
+- id: PRE-FLASH-SALE
+  title: Flash Sale product, price not checked
+  area: pre-check
+  check_items: [price, price_signals, odoo_msrp, odoo_retail, odoo_compare_at]
+  order: 20
+  purpose: Giá khuyến mãi Flash Sale không có quy tắc nên cả 5 mục giá bị bỏ qua, kể cả đối chiếu Odoo.
+  params: []
+  outcomes:
+    - { status: SKIPPED, when: "Trang PDP có huy hiệu Flash Sale" }
+  code: lib/checks/price/index.ts#check
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: giá khuyến mãi không có quy tắc" }
+  status: active
+
+- id: PRE-NOT-IN-ODOO
+  title: Product is not in the Odoo export
+  area: pre-check
+  check_items:
+    [price, price_signals, odoo_msrp, odoo_retail, odoo_compare_at, name_pattern, name_recipient, name_license, name_odoo, desc_cover_inside]
+  order: 30
+  purpose: Sản phẩm không có trong file Odoo thì không biết cấu hình, giá gốc, bản quyền, người nhận; các mục cần Odoo không kiểm được.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Mục price và name_pattern: không có Odoo nên không biết cấu hình, người kiểm tự xem" }
+    - { status: SKIPPED, when: "Các mục còn lại cần dữ liệu Odoo: 4 mục giá, name_recipient, name_license, name_odoo, desc_cover_inside" }
+  code: lib/checks/price/index.ts#check
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python", note: "Cùng nhánh này ở lib/checks/naming/index.ts#check (N1, N6, N7, N9) và lib/checks/description.ts#coverInside (D2)" }
+  status: active
+
+- id: PRE-FLASH-UNKNOWN
+  title: Flash Sale status unknown, mismatch downgraded
+  area: pre-check
+  check_items: [price, odoo_retail, odoo_compare_at]
+  order: 40
+  purpose: Chưa tải trang PDP nên chưa biết có Flash Sale; giá site lệch giá bán Odoo có thể là giá khuyến mãi nên FAIL hoặc MANUAL được hạ thành MANUAL.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "PDP chưa tải, giá site khác retail_price của Odoo, và kết quả là FAIL hoặc MANUAL" }
+  code: lib/checks/price/index.ts#check
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active

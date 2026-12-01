@@ -1,0 +1,299 @@
+# Price rules (spec 02). `outcomes` come from the result tables of the spec, checked against the branches of the code.
+# A PRICE-REF-* rule per price method of a product type (applies_to.price_method); each also gives the statuses of the
+# shared comparison (PRICE-COMPARE) because every method ends there. SKIPPED for these items comes from PRE-*.
+
+# ---- Steps before the price method (spec 02 §4) -------------------------------------------------------------------
+- id: PRICE-MAIN-MULTI-VARIANT
+  title: Product has more than one variant
+  area: price
+  check_items: [price]
+  order: 10
+  purpose: Sản phẩm có hơn 1 biến thể thì không so giá được, chuyển người kiểm.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Sản phẩm trên site có hơn 1 biến thể" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-MAIN-NO-SITE-PRICE
+  title: No selling price on the site
+  area: price
+  check_items: [price]
+  order: 20
+  purpose: Site không đọc được giá bán thì không có gì để so.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Site không có giá bán" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-MAIN-NEW-CONFIG
+  title: Configuration has no price on file
+  area: price
+  check_items: [price]
+  order: 30
+  purpose: Cấu hình sản phẩm chưa có giá chuẩn trong hồ sơ thì báo thiếu giá để Vi bổ sung.
+  params: []
+  outcomes:
+    - { status: NO_REFERENCE, when: "Cấu hình không có trong quy tắc giá (kể cả khi Odoo không ghi cấu hình)" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-MAIN-SINGLE-ITEM-PACK
+  title: Single-item configuration sold as a pack
+  area: price
+  check_items: [price]
+  order: 40
+  purpose: Cấu hình bán một món (thiệp đơn) mà Odoo ghi số đơn vị lớn hơn 1 là trường hợp biên, giá chuẩn chỉ cho một món nên người kiểm tự xem.
+  params: [profile:price]
+  applies_to: { price_method: fixed }
+  outcomes:
+    - { status: MANUAL, when: "Hồ sơ đánh dấu single_item và lp_unit_sku của Odoo lớn hơn 1" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: single-item configuration sold as a pack" }
+  status: active
+
+- id: PRICE-MAIN-TITLE-VARIANT
+  title: Title keyword with its own price
+  area: price
+  check_items: [price]
+  order: 50
+  purpose: Tiêu đề chứa từ khóa có giá riêng của cấu hình (Gilded Gold, Grand Bouquet) thì dùng giá riêng đó thay giá thường.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: fixed }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá riêng của từ khóa" }
+    - { status: FAIL, when: "Giá site cao hơn giá riêng" }
+    - { status: MANUAL, when: "Giá site thấp hơn giá riêng và SKU không được coi là cũ" }
+    - { status: NO_REFERENCE, when: "Từ khóa chưa có giá cho loại bản quyền của sản phẩm" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: Grand Bouquet, Gilded Gold" }
+  status: active
+
+- id: PRICE-MAIN-TITLE-EDGE-CASE
+  title: Title keyword that makes a product an edge case
+  area: price
+  check_items: [price]
+  order: 60
+  purpose: Tiêu đề chứa từ khóa trường hợp biên toàn cục (OK Go, Gilded Gold ở cấu hình chưa có giá riêng) thì không so giá mà ra trạng thái ghi sẵn trong quy tắc.
+  params: [shared:title-keywords.title_edge_cases]
+  outcomes:
+    - { status: MANUAL, when: "Từ khóa ghi trạng thái MANUAL hoặc không ghi trạng thái" }
+    - { status: NO_REFERENCE, when: "Từ khóa ghi trạng thái NO_REFERENCE" }
+  code: lib/checks/price/main-price.ts#mainPrice
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: OK Go, Gilded Gold edge cases" }
+  status: active
+
+# ---- Comparison with the reference price (spec 02 §5) -------------------------------------------------------------
+- id: PRICE-COMPARE
+  title: Site price vs reference price, SKU age
+  area: price
+  check_items: [price]
+  order: 70
+  purpose: Giá site bằng giá chuẩn thì đạt, cao hơn thì lỗi; thấp hơn chỉ được chấp nhận khi SKU cũ, SKU mới thì chuyển người kiểm.
+  params: [shared:thresholds.old_sku_max]
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá chuẩn, hoặc thấp hơn và SKU cũ (SKU có số không lớn hơn old_sku_max)" }
+    - { status: FAIL, when: "Giá site cao hơn giá chuẩn" }
+    - { status: MANUAL, when: "Giá site thấp hơn giá chuẩn và SKU mới, hỗn hợp hoặc không xác định tuổi" }
+  code: lib/checks/price/fixed-outcome.ts#outcome
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: old/new SKU cut-off 5000" }
+  status: active
+
+# ---- The 8 price methods (spec 02 §6) -----------------------------------------------------------------------------
+- id: PRICE-REF-FIXED
+  title: Fixed price by license
+  area: price
+  check_items: [price]
+  order: 80
+  purpose: Giá chuẩn cố định theo bản quyền (license hay non-license), có thể phụ thuộc tuổi SKU (Bouquet) và có giá được phép riêng chuyển người kiểm.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: fixed }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá chuẩn, hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá chuẩn" }
+    - { status: MANUAL, when: "Giá cao hơn chuẩn nhưng nằm trong manual_prices, thấp hơn và SKU không cũ, hoặc lệch theo tuổi SKU" }
+    - { status: NO_REFERENCE, when: "Chưa có giá cho loại bản quyền của sản phẩm" }
+  code: lib/checks/price/main-price.ts#byMethod
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: Answers from Vi" }
+  status: active
+
+- id: PRICE-REF-VARIANTS
+  title: Price by sub-type
+  area: price
+  check_items: [price]
+  order: 90
+  purpose: Mỗi kiểu con (Plushpop tiêu chuẩn hay tháo rời, Light & Music, Ornament) có bảng giá riêng; không nhận ra kiểu con thì chuyển người kiểm.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: variants }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá của kiểu con, hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá của kiểu con" }
+    - { status: MANUAL, when: "Không xác định được kiểu con, hai căn cứ mâu thuẫn, hoặc thấp hơn và SKU không cũ" }
+    - { status: NO_REFERENCE, when: "Kiểu con chưa có giá cho loại bản quyền của sản phẩm" }
+  code: lib/checks/price/variant.ts#variantOf
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-REF-WREATH-AGE
+  title: Wreath price by age
+  area: price
+  check_items: [price]
+  order: 100
+  purpose: Vòng hoa có giá cũ và mới; tuổi lấy từ số SKU CP so với ngưỡng wreath_new_min, và phép nới SKU cũ dùng tuổi vòng hoa này.
+  params: [profile:price, shared:thresholds.wreath_new_min]
+  applies_to: { price_method: wreath_age }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá theo tuổi vòng hoa, hoặc thấp hơn và vòng cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá theo tuổi vòng hoa" }
+    - { status: MANUAL, when: "Không tìm được số SKU CP, hoặc thấp hơn và vòng mới" }
+    - { status: NO_REFERENCE, when: "Chưa có giá cho loại bản quyền của sản phẩm" }
+  code: lib/checks/price/wreath-nesting.ts#wreath
+  decision: { decided_by: Vi, decided_on: 2026-11-27, source: "PRICING_RULES.md: wreath_new_min 5500 → 5000" }
+  status: active
+
+- id: PRICE-REF-NESTING
+  title: Nesting Card allowed prices
+  area: price
+  check_items: [price]
+  order: 110
+  purpose: Nesting Card không bản quyền chấp nhận hai giá, có bản quyền một giá; không có phép nới SKU cũ, chỉ ghi chú khi giá và dịp mâu thuẫn.
+  params: [profile:price]
+  applies_to: { price_method: nesting }
+  outcomes:
+    - { status: PASS, when: "Giá site nằm trong các giá được phép (có thể kèm ghi chú về dịp)" }
+    - { status: FAIL, when: "Giá site không nằm trong các giá được phép" }
+  code: lib/checks/price/wreath-nesting.ts#nesting
+  decision: { decided_by: Vi, source: "PRICING_RULES.md: Nesting Card, chấp nhận cả hai giá" }
+  status: active
+
+- id: PRICE-REF-PACK-SIZE
+  title: Price by pack size
+  area: price
+  check_items: [price]
+  order: 120
+  purpose: Giá chuẩn theo cỡ gói; cỡ lấy từ lp_unit_sku của Odoo rồi tiêu đề, không xác định hoặc hai nguồn mâu thuẫn thì chuyển người kiểm.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: by_pack_size }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá của cỡ gói, hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá của cỡ gói" }
+    - { status: MANUAL, when: "Cỡ gói không xác định hoặc mâu thuẫn, hoặc thấp hơn và SKU không cũ" }
+    - { status: NO_REFERENCE, when: "Cỡ gói chưa có trong bảng giá, hoặc chưa có giá cho loại bản quyền" }
+  code: lib/checks/price/variant.ts#packSize
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-REF-VARIANT-KEYWORD
+  title: Price by title keyword (Advent)
+  area: price
+  check_items: [price]
+  order: 130
+  purpose: Advent Calendar và Adventure Boxes có giá theo từ khóa trong tiêu đề (12 Day, 24 Day, Suncatcher); không đúng một loại thì chuyển người kiểm.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: by_variant_keyword }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá của loại, hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá của loại" }
+    - { status: MANUAL, when: "Tiêu đề không có hoặc có nhiều loại, hoặc thấp hơn và SKU không cũ" }
+    - { status: NO_REFERENCE, when: "Loại chưa có giá cho loại bản quyền của sản phẩm" }
+  code: lib/checks/price/variant.ts#adventKind
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-REF-PEER-MODE
+  title: Peer mode price, some sizes fixed
+  area: price
+  check_items: [price]
+  order: 140
+  purpose: Cấu hình không có giá cố định thì so với giá bán phổ biến nhất của nhóm cùng loại trên site; cỡ nào có giá cố định (Little Blooms cỡ 5) thì dùng giá đó.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: peer_mode }
+  outcomes:
+    - { status: PASS, when: "Giá bằng giá phổ biến nhất, nhóm có 2 sản phẩm trở xuống, hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá phổ biến nhất của nhóm hoặc giá cố định của cỡ" }
+    - { status: MANUAL, when: "Chưa có danh mục, nhóm hòa không có giá phổ biến nhất, cỡ gói không xác định, hoặc thấp hơn và SKU không cũ" }
+    - { status: NO_REFERENCE, when: "Cỡ có giá cố định nhưng chưa có giá cho loại bản quyền" }
+  code: lib/checks/price/peer-mode.ts#modeConfig
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-REF-PACK
+  title: Pack / bundle fixed price, else peer mode
+  area: price
+  check_items: [price]
+  order: 150
+  purpose: Gói và bundle có giá cố định theo cỡ, kiểu con hoặc cặp thiệp và bó hoa; không có mục khớp thì so với nhóm cùng loại và kết quả đổi thành thiếu giá chuẩn.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  applies_to: { price_method: pack }
+  outcomes:
+    - { status: PASS, when: "Giá site bằng giá cố định của gói (hoặc giá phổ biến của nhóm khi bundle chưa rõ thành phần), hoặc thấp hơn và SKU cũ" }
+    - { status: FAIL, when: "Giá site cao hơn giá cố định của gói (hoặc giá phổ biến của nhóm khi bundle chưa rõ thành phần)" }
+    - { status: MANUAL, when: "Cỡ gói hoặc kiểu con của gói không xác định; hoặc đã so với nhóm cùng loại (kể cả khi bundle chưa rõ thành phần) mà chưa có danh mục, nhóm hòa, hoặc giá thấp hơn và SKU không cũ" }
+    - { status: NO_REFERENCE, when: "Không có mục giá cố định khớp, đã so với nhóm cùng loại" }
+  code: lib/checks/price/peer-mode.ts#pack
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+# ---- Other price items (spec 02 §8, §9) ---------------------------------------------------------------------------
+- id: PRICE-SIGNALS
+  title: Secondary signals agree with Odoo
+  area: price
+  check_items: [price_signals]
+  order: 160
+  purpose: Các dấu hiệu phụ (cờ bản quyền trên PDP, tên bản quyền kèm ™ trong tiêu đề, nhựa tháo rời của Plushpop Card) phải khớp Odoo; lệch thì báo người kiểm.
+  params: []
+  outcomes:
+    - { status: PASS, when: "Mọi dấu hiệu khớp Odoo" }
+    - { status: MANUAL, when: "Có ít nhất một dấu hiệu lệch Odoo" }
+  code: lib/checks/price/price-signals.ts#priceSignals
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: x_taxonomy_license là nguồn quyết định bản quyền" }
+  status: active
+
+- id: PRICE-ODOO-MSRP
+  title: Odoo original price vs rule price
+  area: price
+  check_items: [odoo_msrp]
+  order: 170
+  purpose: Giá gốc trong Odoo phải bằng giá chuẩn của loại sản phẩm; Bouquet có bản quyền chưa rõ tuổi chấp nhận cả hai giá.
+  params: [profile:price, shared:thresholds.old_sku_max]
+  outcomes:
+    - { status: SKIPPED, when: "Gói, bundle, so theo nhóm cùng loại, cỡ cố định của cấu hình peer_mode, cỡ gói lớn hơn 1, cấu hình một món bán thành gói, hoặc không có giá chuẩn" }
+    - { status: MANUAL, when: "Odoo thiếu giá gốc" }
+    - { status: PASS, when: "Giá gốc bằng một trong các giá chuẩn" }
+    - { status: FAIL, when: "Giá gốc khác giá chuẩn" }
+  code: lib/checks/price/odoo-cross.ts#msrpCheck
+  decision: { decided_by: Vi, decided_on: 2026-11-12, source: "PRICING_RULES.md: Odoo original price" }
+  status: active
+
+- id: PRICE-ODOO-RETAIL
+  title: Odoo selling price vs site price
+  area: price
+  check_items: [odoo_retail]
+  order: 180
+  purpose: Giá bán trên site phải bằng retail_price trong Odoo, lệch là nghi ngờ đồng bộ chưa chạy.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Odoo thiếu retail_price" }
+    - { status: PASS, when: "Giá site bằng retail_price" }
+    - { status: FAIL, when: "Giá site khác retail_price" }
+  code: lib/checks/price/odoo-cross.ts#retailCheck
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: PRICE-ODOO-COMPARE
+  title: Odoo compare-at price vs site
+  area: price
+  check_items: [odoo_compare_at]
+  order: 190
+  purpose: Giá gạch ngang trên site phải khớp x_compare_at_price trong Odoo; mục này chỉ báo người kiểm, không bao giờ lỗi.
+  params: []
+  outcomes:
+    - { status: PASS, when: "Cả hai cùng không có giá gạch ngang, hoặc bằng nhau" }
+    - { status: MANUAL, when: "Giá gạch ngang site khác Odoo" }
+  code: lib/checks/price/odoo-cross.ts#compareAtCheck
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active

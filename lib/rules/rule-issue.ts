@@ -42,6 +42,17 @@ export const ODOO_COLUMN_DUPLICATE_FIELD = 'ODOO_COLUMN_DUPLICATE_FIELD';
 /** Any other keyed list whose key repeats (pack size, manual price, trademark word, recipient): an old map entry would be lost. */
 export const DUPLICATE_LIST_KEY = 'DUPLICATE_LIST_KEY';
 
+/** Catalog (phase 01): a catalog file or folder that cannot be read or is not a list of rules. */
+export const CATALOG_FILE_INVALID = 'CATALOG_FILE_INVALID';
+/** Catalog: two rules with one code. */
+export const CATALOG_DUPLICATE_ID = 'CATALOG_DUPLICATE_ID';
+/** Catalog: two rules of one area with one `order`. */
+export const CATALOG_DUPLICATE_ORDER = 'CATALOG_DUPLICATE_ORDER';
+/** Catalog: an automatic check item that no active rule describes (unit `catalog`, path `check_items.<item>`). */
+export const CATALOG_ITEM_UNCOVERED = 'CATALOG_ITEM_UNCOVERED';
+/** Catalog: a price method (or the "not audited" case) that no active rule applies to (unit `catalog`, path `applies_to`). */
+export const CATALOG_APPLIES_TO_UNCOVERED = 'CATALOG_APPLIES_TO_UNCOVERED';
+
 export const productTypeUnitKey = (slug: string): string => `product-types/${slug}`;
 export const sharedUnitKey = (name: string): string => `shared/${name}`;
 export const catalogUnitKey = (id: string): string => `catalog/${id}`;

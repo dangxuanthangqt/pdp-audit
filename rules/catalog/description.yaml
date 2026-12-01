@@ -1,0 +1,46 @@
+# Description rules D1–D3 (spec 04 part A): the text of the PDP description, no images. SKIPPED of a configuration that
+# is not audited is in PRE-NOT-AUDITED; D2 of a product that is not in Odoo is in PRE-NOT-IN-ODOO.
+
+- id: DESC-D1
+  title: Description has a product paragraph
+  area: description
+  check_items: [desc_present]
+  order: 10
+  purpose: Mô tả phải có một đoạn mô tả sản phẩm thực sự đủ số từ tối thiểu, không chỉ dòng Size, Quantity, Cover hay Inside.
+  params: [shared:thresholds.min_paragraph_words]
+  outcomes:
+    - { status: PASS, when: "Có một dòng mô tả đủ số từ tối thiểu ngoài các dòng thông số" }
+    - { status: MANUAL, when: "Mô tả rỗng, hoặc chỉ có các dòng ngắn" }
+  code: lib/checks/description.ts#present
+  decision: { decided_by: Vi, decided_on: 2026-11-27, source: "DESCRIPTION_RULES.md: pack/bundle chỉ có danh sách vẫn MANUAL" }
+  status: active
+
+- id: DESC-D2
+  title: Single cards show Cover and Inside lines
+  area: description
+  check_items: [desc_cover_inside]
+  order: 20
+  purpose: Thẻ đơn phải có dòng Cover và Inside trong mô tả (Loooooong Card dùng dòng Front); thiếu thì chuyển người kiểm, không bao giờ lỗi.
+  params: [profile:description, shared:thresholds.old_sku_max]
+  outcomes:
+    - { status: SKIPPED, when: "Không có Odoo, cấu hình được miễn, không phải thẻ đơn, hoặc thẻ cũ của cấu hình được miễn theo tuổi" }
+    - { status: MANUAL, when: "Thiếu dòng Cover hoặc Inside, hoặc thiếu dòng Front của cấu hình dùng Front" }
+    - { status: PASS, when: "Có đủ các dòng cần có" }
+  code: lib/checks/description.ts#coverInside
+  decision: { decided_by: Vi, decided_on: 2026-11-27, source: "DESCRIPTION_RULES.md: thiếu Cover/Inside là MANUAL" }
+  status: active
+
+- id: DESC-D3
+  title: Possible typos in the description
+  area: description
+  check_items: [desc_spelling]
+  order: 30
+  purpose: Gợi ý từ nghi sai chính tả trong mô tả; chỉ kiểm từ viết thường hoặc viết hoa toàn bộ dài, bỏ qua tên riêng; chỉ báo người kiểm.
+  params: [shared:spelling.description_words, shared:spelling.brand_words]
+  outcomes:
+    - { status: SKIPPED, when: "Bộ kiểm tra chính tả không có" }
+    - { status: PASS, when: "Mọi từ cần kiểm có trong từ điển hoặc danh sách cho phép" }
+    - { status: MANUAL, when: "Có từ không có trong từ điển" }
+  code: lib/checks/description.ts#spelling
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active

@@ -1,0 +1,139 @@
+# Name rules N1–N9 (spec 03): the title of the PDP. `outcomes` from the decision tables of spec 03, checked against
+# lib/checks/naming. MANUAL/SKIPPED of a product that is not in Odoo, and SKIPPED of a configuration that is not audited,
+# are in PRE-NOT-IN-ODOO and PRE-NOT-AUDITED.
+
+- id: NAME-N1
+  title: Title matches a pattern of the configuration
+  area: name
+  check_items: [name_pattern]
+  order: 10
+  purpose: Mỗi cấu hình sản phẩm có một hoặc vài mẫu tên chuẩn; tiêu đề phải khớp một mẫu, không khớp thì giải thích phần khác biệt.
+  params: [profile:name, shared:naming.pattern_sets]
+  outcomes:
+    - { status: NO_REFERENCE, when: "Cấu hình chưa có quy tắc tên" }
+    - { status: SKIPPED, when: "Quy tắc tên của cấu hình là skip" }
+    - { status: PASS, when: "Tiêu đề khớp một mẫu, hoặc cấu hình không có quy tắc tên (pass_all)" }
+    - { status: FAIL, when: "Tiêu đề không khớp mẫu nào" }
+  code: lib/checks/naming/index.ts#pattern
+  decision: { decided_by: Vi, decided_on: 2026-11-13, source: "NAMING_RULES.md: dấu : sau tên thương hiệu của Playpop, Stickerpop" }
+  status: active
+
+- id: NAME-N2
+  title: Pack written as #-Pack
+  area: name
+  check_items: [name_pack_hyphen]
+  order: 20
+  purpose: Cỡ gói luôn viết có gạch nối, ví dụ 12-Pack; số, dấu cách rồi Pack là lỗi.
+  params: []
+  outcomes:
+    - { status: PASS, when: "Không có chỗ nào viết số, dấu cách, Pack" }
+    - { status: FAIL, when: "Có chỗ viết số, dấu cách, Pack (không phân biệt hoa thường)" }
+  code: lib/checks/naming/trademark-format.ts#packHyphen
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: NAME-N3
+  title: Brand words keep their trademark symbol
+  area: name
+  check_items: [name_trademark]
+  order: 30
+  purpose: Từ thương hiệu luôn đi kèm đúng ký hiệu ™ hoặc ®; không có ký hiệu đôi hay cách rời.
+  params: [shared:naming.trademarks]
+  outcomes:
+    - { status: PASS, when: "Mọi từ thương hiệu có đúng ký hiệu, không có ký hiệu đôi hoặc cách rời" }
+    - { status: FAIL, when: "Thiếu hoặc sai ký hiệu sau từ thương hiệu, ký hiệu đôi, hoặc dấu cách trước ký hiệu" }
+  code: lib/checks/naming/trademark-format.ts#trademark
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: NAME-N4
+  title: Title formatting
+  area: name
+  check_items: [name_format]
+  order: 40
+  purpose: Bắt lỗi trình bày cứng (khoảng trắng, dấu câu, ngoặc) là lỗi, còn chữ đầu từ viết thường chỉ là gợi ý cho người kiểm.
+  params: [shared:naming.capitalization_whitelist]
+  outcomes:
+    - { status: PASS, when: "Không có lỗi trình bày và không có từ nghi viết thường" }
+    - { status: FAIL, when: "Khoảng trắng thừa, dấu cách trước dấu câu, dấu câu đôi hoặc ngoặc không khớp" }
+    - { status: MANUAL, when: "Trình bày sạch nhưng có từ bắt đầu bằng chữ thường (không kể từ nhỏ và danh sách cho phép)" }
+  code: lib/checks/naming/trademark-format.ts#formatting
+  decision: { decided_by: Vi, decided_on: 2026-11-13, source: "NAMING_RULES.md: capitalization_whitelist" }
+  status: active
+
+- id: NAME-N5
+  title: Possible typos in the title
+  area: name
+  check_items: [name_spelling]
+  order: 50
+  purpose: Gợi ý từ nghi sai chính tả bằng từ điển tiếng Anh cộng danh sách cho phép và từ trong tên bản quyền; chỉ báo người kiểm, không bao giờ lỗi.
+  params: [shared:spelling.brand_words]
+  outcomes:
+    - { status: SKIPPED, when: "Bộ kiểm tra chính tả không có" }
+    - { status: PASS, when: "Mọi từ có trong từ điển hoặc danh sách cho phép" }
+    - { status: MANUAL, when: "Có từ không có trong từ điển" }
+  code: lib/checks/naming/spelling-recipient.ts#spelling
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: NAME-N6
+  title: Recipient in a Sentiment Set title matches Odoo
+  area: name
+  check_items: [name_recipient]
+  order: 60
+  purpose: Với bộ Sentiment, người nhận sau chữ for trong tiêu đề phải khớp nhãn người nhận trong Odoo, chấp nhận các từ gần nghĩa đã khai báo.
+  params: [shared:recipients.recipients, shared:recipients.language_prefixes]
+  outcomes:
+    - { status: SKIPPED, when: "Cấu hình không phải bộ Sentiment" }
+    - { status: PASS, when: "Tiêu đề không nêu người nhận, hoặc cụm sau for nằm trong danh sách chấp nhận của nhãn" }
+    - { status: MANUAL, when: "Odoo ghi người nhận chung, hoặc nhãn chưa khai báo" }
+    - { status: FAIL, when: "Cụm sau for không nằm trong danh sách chấp nhận của nhãn" }
+  code: lib/checks/naming/spelling-recipient.ts#recipient
+  decision: { decided_by: Vi, decided_on: 2026-11-13, source: "NAMING_RULES.md: recipient aliases" }
+  status: active
+
+- id: NAME-N7
+  title: Title does not name another license
+  area: name
+  check_items: [name_license]
+  order: 70
+  purpose: Sản phẩm có bản quyền thì tiêu đề chỉ được nêu thương hiệu hoặc nhân vật của bản quyền đó; chỉ nêu tên của thương hiệu khác mới là lỗi; tên khác cùng thương hiệu được chấp nhận.
+  params: []
+  outcomes:
+    - { status: SKIPPED, when: "Sản phẩm không có bản quyền" }
+    - { status: PASS, when: "Tiêu đề có tên bản quyền đúng, không nêu bản quyền khác, hoặc chỉ nêu tên cùng thương hiệu" }
+    - { status: FAIL, when: "Tiêu đề nêu tên của thương hiệu khác" }
+    - { status: MANUAL, when: "Tiêu đề nêu tên khác mà một trong hai thương hiệu chưa biết" }
+  code: lib/checks/naming/license.ts#licenseCheck
+  decision: { decided_by: Vi, decided_on: 2026-11-13, source: "NAMING_RULES.md: chỉ sai thương hiệu hoặc nhân vật là lỗi" }
+  status: active
+
+- id: NAME-N8
+  title: Title is unique across the site
+  area: name
+  check_items: [name_duplicate]
+  order: 80
+  purpose: Không có hai sản phẩm trên site cùng tiêu đề, so không phân biệt hoa thường, khoảng trắng và kiểu nháy.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Chưa có danh mục sản phẩm đã làm mới" }
+    - { status: PASS, when: "Không sản phẩm nào khác trùng tiêu đề" }
+    - { status: FAIL, when: "Có sản phẩm khác trùng tiêu đề" }
+  code: lib/checks/naming/duplicate-odoo-name.ts#duplicate
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active
+
+- id: NAME-N9
+  title: Title equals the Odoo front-end name
+  area: name
+  check_items: [name_odoo]
+  order: 90
+  purpose: Tiêu đề trên site phải bằng tên front-end trong Odoo, lệch là nghi ngờ đồng bộ chưa chạy.
+  params: []
+  outcomes:
+    - { status: MANUAL, when: "Tên front-end của Odoo rỗng hoặc là giá trị chưa đặt" }
+    - { status: PASS, when: "Hai tên bằng nhau, chỉ bỏ qua khác biệt khoảng trắng và kiểu nháy" }
+    - { status: FAIL, when: "Hai tên khác nhau" }
+  code: lib/checks/naming/duplicate-odoo-name.ts#odooName
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  status: active

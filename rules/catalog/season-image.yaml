@@ -1,0 +1,32 @@
+# The two items that are not part of the 17 automatic checks: the seasonal gap (spec 05 §8) and the image check
+# (spec 04 part B). Neither is stored in `check_results`.
+
+- id: SEASON-GAP
+  title: Product is in no collection of its season
+  area: season
+  check_items: [season_gap]
+  order: 10
+  purpose: Sản phẩm có dịp lễ này trong Odoo mà không nằm trong collection nào của dịp thì hiện ở Part B để người kiểm xem; dòng không lưu, tự mất khi sản phẩm vào collection.
+  params: [shared:seasons.occasions]
+  outcomes:
+    - { status: MANUAL, when: "Sản phẩm thuộc Part B của một dịp (có dịp trong Odoo, có trên site, không thuộc collection Part A nào)" }
+  code: lib/views/product-view.ts#seasonGapRow
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python (SEASONS.md)" }
+  status: active
+
+- id: IMAGE-DESC
+  title: Images match the description
+  area: image
+  check_items: [image_desc]
+  order: 10
+  purpose: Ảnh trên PDP phải khớp tiêu đề, mô tả, Cover, Inside và cấu hình; Claude Code chấm theo từng collection rồi người dùng đánh giá Đúng hoặc Sai.
+  params: []
+  outcomes:
+    - { status: SKIPPED, when: "Cấu hình sản phẩm không được audit" }
+    - { status: PENDING, when: "Chưa chấm lần nào, hoặc nội dung đã đổi từ lần chấm" }
+    - { status: PASS, when: "Kết quả đã lưu của lần chấm gần nhất là PASS" }
+    - { status: FAIL, when: "Kết quả đã lưu của lần chấm gần nhất là FAIL" }
+    - { status: MANUAL, when: "Kết quả đã lưu của lần chấm gần nhất là MANUAL" }
+  code: lib/views/image-row.ts#imageRowFrom
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python (IMAGE_DESC_CHECK.md)" }
+  status: active
