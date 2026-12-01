@@ -45,13 +45,13 @@ export function ImportStep({ collection, batch, onFinished }: ImportStepProps) {
   }
 
   return (
-    <StepPanel step={3} title="Nhập kết quả" state={results.length ? `${results.length} file kết quả` : 'Chưa có file kết quả'}>
-      <p className="max-w-prose text-sm text-foreground-body">
+    <StepPanel step={3} title="Nhập kết quả" state={results.length ? `${results.length} file kết quả` : 'Chưa có file kết quả'} done={results.length > 0}>
+      <p className="max-w-prose text-sm text-pretty text-foreground">
         App đọc <code>ai-queue/{collection}/results/*.json</code>, kiểm tra từng file rồi lưu. Một lỗi trong bất kỳ file nào thì không lưu gì cả.
       </p>
       {results.length > 1 ? (
-        <div className="flex w-full max-w-md flex-col gap-1">
-          <label htmlFor="image-results-file" className="text-xs font-semibold text-foreground">File nhập</label>
+        <div className="flex w-full max-w-md flex-col gap-1.5">
+          <label htmlFor="image-results-file" className="text-sm font-medium text-foreground">File nhập</label>
           <Select id="image-results-file" value={chosen} onChange={(e) => setFile(e.target.value)} disabled={running}>
             <option value={ALL_FILES}>{`Tất cả ${results.length} file`}</option>
             {results.map((r) => <option key={r.file} value={r.file}>{`${r.file} · ${formatTimestamp(r.modified_at)}`}</option>)}
@@ -63,7 +63,7 @@ export function ImportStep({ collection, batch, onFinished }: ImportStepProps) {
           {requesting ? null : <FileInput aria-hidden="true" />}
           Nhập kết quả
         </Button>
-        {results.length === 0 ? <p className="text-sm text-foreground-muted">Chạy bước 2 xong thì file kết quả xuất hiện ở đây.</p> : null}
+        {results.length === 0 ? <p className="text-sm text-pretty text-muted-foreground">Chạy bước 2 xong thì file kết quả xuất hiện ở đây.</p> : null}
       </div>
       {panel}
       {settled?.status === 'failed' ? <ImportRefusal error={settled.error ?? 'Job nhập thất bại, không có thông báo lỗi.'} /> : null}

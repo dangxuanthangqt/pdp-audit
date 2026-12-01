@@ -23,21 +23,22 @@ export function GradeStep({ collection, batch }: { collection: string; batch: Ba
   }
 
   return (
-    <StepPanel step={2} title="Chạy /check-images trong Claude Code" state={!ready ? 'Cần bước 1 trước' : waiting > 0 ? `Đã có ${waiting} file kết quả` : 'Chờ Claude Code chấm'}>
-      <ol className="flex max-w-prose list-decimal flex-col gap-1 pl-5 text-sm text-foreground-body">
+    <StepPanel step={2} title="Chạy /check-images trong Claude Code" state={!ready ? 'Cần bước 1 trước' : waiting > 0 ? `Đã có ${waiting} file kết quả` : 'Chờ Claude Code chấm'} done={ready && waiting > 0}>
+      <ol className="flex max-w-prose list-decimal flex-col gap-1 pl-5 text-sm text-pretty text-foreground">
         <li>Mở Claude Code trong thư mục của app (thư mục chứa <code>ai-queue/</code>).</li>
         <li>Gõ lệnh dưới đây. Claude Code xem ảnh, chấm và ghi kết quả vào <code>ai-queue/{collection}/results/</code>.</li>
         <li>Khi nó báo xong, quay lại đây bấm Nhập kết quả. Chưa nhập thì app chưa biết gì về kết quả.</li>
       </ol>
-      <div className="flex flex-wrap items-center gap-2">
-        <code className="num rounded-control border border-border bg-muted px-3 py-2 text-sm wrap-anywhere text-foreground">{command}</code>
+      {/* One command field: the command on a mint well, the copy button inside its right edge (copy-command convention). */}
+      <div className="flex w-fit max-w-full items-center gap-3 rounded-xl bg-muted py-1 pr-1 pl-4">
+        <code className="min-w-0 py-1.5 text-sm wrap-anywhere text-foreground">{command}</code>
         <Button variant="secondary" size="sm" onClick={() => void copy()} aria-label={`Sao chép lệnh ${command}`}>
           <Copy aria-hidden="true" />
           Sao chép
         </Button>
       </div>
-      {ready && batch.parts.length > 0 ? <p className="text-sm text-foreground-muted">Batch chia {batch.parts.length} part, mỗi part một sub-agent chạy song song.</p> : null}
-      {!ready ? <p className="text-sm text-foreground-muted">Chưa có batch cho collection này: làm bước 1 trước, nếu không lệnh sẽ không có gì để chấm.</p> : null}
+      {ready && batch.parts.length > 0 ? <p className="text-sm text-pretty text-muted-foreground">Batch chia {batch.parts.length} part, mỗi part một sub-agent chạy song song.</p> : null}
+      {!ready ? <p className="text-sm text-pretty text-muted-foreground">Chưa có batch cho collection này: làm bước 1 trước, nếu không lệnh sẽ không có gì để chấm.</p> : null}
     </StepPanel>
   );
 }

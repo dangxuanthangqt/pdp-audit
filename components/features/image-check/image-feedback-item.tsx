@@ -23,6 +23,9 @@ interface ItemProps {
 }
 
 const VERDICT_TEXT: Record<CheckVerdict, string> = { correct: 'Đúng', incorrect: 'Sai' };
+// Hover never takes the chosen key's colour away (rê vào ô đã chọn giữ màu); the idle key only darkens its text.
+const SEGMENT_PRESSED = 'bg-secondary text-heading not-disabled:not-aria-busy:hover:bg-secondary-hover not-disabled:not-aria-busy:hover:text-heading';
+const SEGMENT_IDLE = 'text-foreground/70 not-disabled:not-aria-busy:hover:bg-item-hover';
 
 /** One AI check with its Đúng/Sai buttons (the pressed one is the verdict; pressing it again removes it) and an optional note. */
 export function ImageFeedbackItem({ handle, check, current, onSaved }: ItemProps) {
@@ -43,11 +46,14 @@ export function ImageFeedbackItem({ handle, check, current, onSaved }: ItemProps
     }
   }
 
+  // Segmented pair (small-controls.md): a sunken mint track, the chosen verdict a mint `secondary` key with forest-green
+  // text; not the gradient primary, so six judged checks never make six main buttons and "Sai" never reads as a pass.
   const button = (verdict: CheckVerdict, Icon: typeof Check) => {
     const pressed = current?.verdict === verdict;
     return (
       <Button
-        variant={pressed ? 'default' : 'secondary'} size="sm" aria-pressed={pressed} disabled={pending} aria-busy={pending || undefined}
+        variant="ghost" size="sm" aria-pressed={pressed} disabled={pending} aria-busy={pending || undefined}
+        className={pressed ? SEGMENT_PRESSED : SEGMENT_IDLE}
         aria-label={`${VERDICT_TEXT[verdict]}: ${check.label}`} onClick={() => void save(pressed ? null : verdict)}
       >
         <Icon aria-hidden="true" />
@@ -64,8 +70,10 @@ export function ImageFeedbackItem({ handle, check, current, onSaved }: ItemProps
       </div>
       {check.reason ? <p lang="en" className="text-sm text-foreground-body">{check.reason}</p> : null}
       <div role="group" aria-label={`Đánh giá kết quả ${check.label}`} className="flex flex-wrap items-center gap-2">
-        {button('correct', Check)}
-        {button('incorrect', X)}
+        <div className="inline-flex gap-1 rounded-full bg-background p-1 shadow-(--shadow-segment-track)">
+          {button('correct', Check)}
+          {button('incorrect', X)}
+        </div>
         <span className="text-sm text-foreground-muted">{current ? `Bạn đã đánh giá: ${VERDICT_TEXT[current.verdict]}` : 'Chưa đánh giá'}</span>
       </div>
       {current ? (
