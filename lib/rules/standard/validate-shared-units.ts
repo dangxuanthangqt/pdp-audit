@@ -35,7 +35,7 @@ export function validateOdooColumns(c: SharedParams['odoo-columns']): RuleIssue[
   const issues: RuleIssue[] = [];
   const fields = new Set(c.columns.map((col) => col.field));
   for (const f of REQUIRED_ODOO_FIELDS.filter((x) => !fields.has(x))) {
-    issues.push(checkIssue(ODOO_COLUMN_REQUIRED_MISSING, unit, 'columns', `no column for ${f}: the Odoo load cannot read the export (Python stops with a KeyError)`));
+    issues.push(checkIssue(ODOO_COLUMN_REQUIRED_MISSING, unit, 'columns', `no column for ${f}: the Odoo load cannot read the export`));
   }
   for (const f of ODOO_RECORD_FIELDS.filter((x) => !REQUIRED_ODOO_FIELDS.includes(x) && !fields.has(x))) {
     const effect = f === 'sku' ? 'every Odoo row is skipped ("Product without SKU skipped")' : `${f} is always empty`;

@@ -10,7 +10,7 @@ import { compareSlugs, productTypeSlug } from '../standard/product-type-slug';
 import type { StandardRuleData } from '../standard/standard-rule-data';
 import { copiedPrices, namingPatternSets, readConfigurationAnchors, type NamingPatternSets } from './anchor-pattern-sets';
 import { applyAnnotations, type RawModel } from './apply-annotations';
-import { hasErrors, importError, PYTHON_SHAPE_UNKNOWN } from './import-issues';
+import { hasErrors, importError, SOURCE_SHAPE_UNKNOWN } from './import-issues';
 import { coverInsideOf, nameOf } from './python-to-standard-naming-description';
 import { packListsOf, priceOf } from './python-to-standard-price';
 import { sharedUnitsOf } from './python-to-standard-shared';
@@ -47,7 +47,7 @@ function productTypesOf(c: PythonCopies, sets: NamingPatternSets, issues: RuleIs
     const n = naming[cfg];
     const audited = r?.method !== 'skip';
     if (audited !== (n?.rule !== 'skip')) {
-      issues.push(importError(PYTHON_SHAPE_UNKNOWN, productTypeUnitKey(slug), 'audited', 'not audited in one of retail_prices.yaml and naming_rules.yaml only: skip it in both or in neither'));
+      issues.push(importError(SOURCE_SHAPE_UNKNOWN, productTypeUnitKey(slug), 'audited', 'not audited in one of retail_prices.yaml and naming_rules.yaml only: skip it in both or in neither'));
     }
     const price = r && priceOf(cfg, r, lists, issues);
     const name = audited ? nameOf(cfg, n, sets.setOf.get(cfg), issues) : undefined;
@@ -60,7 +60,7 @@ function productTypesOf(c: PythonCopies, sets: NamingPatternSets, issues: RuleIs
       ...(price && { price }),
       ...(name && { name }),
       ...(cover && { description: { cover_inside: cover } }),
-      ...(source !== undefined && { notes: [`Same prices as ${source}: the Python file shares them (YAML alias in retail_prices.yaml), copied here.`] }),
+      ...(source !== undefined && { notes: [`Same prices as ${source}: shared in the original rule file (YAML alias in retail_prices.yaml), copied here.`] }),
     }];
   });
 }

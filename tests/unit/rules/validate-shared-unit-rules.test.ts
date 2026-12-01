@@ -13,10 +13,10 @@ const children = (m: EditableModel) => m.data.shared['collection-children'].pare
 describe('validateRuleSet: shared units', () => {
   it.each<[string, Edit, string[]]>([
     ['no column for record_id', (m) => withoutColumn(m, 'record_id'), [
-      'error ODOO_COLUMN_REQUIRED_MISSING shared/odoo-columns › columns: no column for record_id: the Odoo load cannot read the export (Python stops with a KeyError)',
+      'error ODOO_COLUMN_REQUIRED_MISSING shared/odoo-columns › columns: no column for record_id: the Odoo load cannot read the export',
     ]],
     ['no column for a bundle component field', (m) => withoutColumn(m, 'bundle_component_qty'), [
-      'error ODOO_COLUMN_REQUIRED_MISSING shared/odoo-columns › columns: no column for bundle_component_qty: the Odoo load cannot read the export (Python stops with a KeyError)',
+      'error ODOO_COLUMN_REQUIRED_MISSING shared/odoo-columns › columns: no column for bundle_component_qty: the Odoo load cannot read the export',
     ]],
     ['no column for sku', (m) => withoutColumn(m, 'sku'), [
       'warning ODOO_COLUMN_FIELD_MISSING shared/odoo-columns › columns: no column for sku: every Odoo row is skipped ("Product without SKU skipped")',

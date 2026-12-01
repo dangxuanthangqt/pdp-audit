@@ -125,7 +125,7 @@ describe('rules at process start', () => {
     const res = run('scripts/cli.ts', ['check', '-c', 'christmas-cards'], data, root);
     expect(res.status).toBe(2);
     expect(res.stdout).toContain('  rules: Chưa có quy tắc trong cơ sở dữ liệu.');
-    expect(res.stdout).toMatch(/\n {2}Rules import failed: PYTHON_COPY_INVALID config\/seasons\.yaml: /);
+    expect(res.stdout).toMatch(/\n {2}Rules import failed: SOURCE_COPY_INVALID config\/seasons\.yaml: /);
     expect(query(data, 'select count(*) from rule_shared')).toEqual([[0]]);
   }, 60_000);
 });

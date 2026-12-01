@@ -75,7 +75,7 @@ describe('syncRulesFromPython (in process)', () => {
     const out = sync();
     expect(out.code).toBe(1);
     expect(out.lines.slice(0, 2)).toEqual(['Copied from Python: rules/retail_prices.yaml', 'Import refused; the database was not changed:']);
-    expect(out.lines[2]).toMatch(/^ERROR PYTHON_SHAPE_UNKNOWN product-types\/gift-card-holder › price: /);
+    expect(out.lines[2]).toMatch(/^ERROR SOURCE_SHAPE_UNKNOWN product-types\/gift-card-holder › price: /);
     expect([count(h, 'rule_change_sets'), fs.readFileSync(path.join(root, 'rules/retail_prices.yaml'), 'utf8')]).toEqual([1, expect.stringContaining('{ method: mode, prices:')]);
   });
 

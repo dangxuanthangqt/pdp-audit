@@ -60,8 +60,8 @@ function overwriteRefusal(h: Pick<DbHandle, 'db'>): RuleIssue | null {
   const source = latestNonUpgradeSource(h);
   if (source === null || isRebuildableRuleSource(source)) return null;
   const message =
-    `the latest rule change comes from "${source}" (made in the app), so the Python copies do not overwrite it; ` +
-    `to take the Python copies over it on purpose: npm run rules:sync -- ${OVERWRITE_APP_CHANGES_FLAG}`;
+    `the latest rule change comes from "${source}" (made in the app), so the source files do not overwrite it; ` +
+    `to take the source files over it on purpose: npm run rules:sync -- ${OVERWRITE_APP_CHANGES_FLAG}`;
   return { severity: 'error', code: RULES_IMPORT_OVERWRITE_REFUSED, unit: WHOLE_RULES_UNIT, path: '', message };
 }
 

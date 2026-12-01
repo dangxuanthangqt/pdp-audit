@@ -7,7 +7,7 @@
 import { isAlias, isMap, isScalar, parseDocument, visit } from 'yaml';
 import type { RuleIssue } from '../rule-issue';
 import type { NamingRules } from '../rule-sets';
-import { importError, PYTHON_SHAPE_UNKNOWN } from './import-issues';
+import { importError, SOURCE_SHAPE_UNKNOWN } from './import-issues';
 
 export interface ConfigurationAnchors {
   /** Anchor name → the configuration whose value defines it. */
@@ -22,7 +22,7 @@ export function readConfigurationAnchors(text: string, file: string, issues: Rul
   const owners = new Map<string, string>();
   const anchorOf = new Map<string, string>();
   const aliases = new Set<string>();
-  const shape = (message: string) => issues.push(importError(PYTHON_SHAPE_UNKNOWN, file, 'configurations', message));
+  const shape = (message: string) => issues.push(importError(SOURCE_SHAPE_UNKNOWN, file, 'configurations', message));
   const doc = parseDocument(text, { version: '1.2', schema: 'core' });
   const configurations = doc.get('configurations', true);
   let configurationAliases = 0;
@@ -65,7 +65,7 @@ export function namingPatternSets(anchors: ConfigurationAnchors, naming: NamingR
     const rule = naming.configurations[cfg];
     const keys = rule ? Object.keys(rule) : [];
     if (!rule?.patterns || keys.length !== 1) {
-      issues.push(importError(PYTHON_SHAPE_UNKNOWN, file, 'configurations', `anchor &${anchor} on ${JSON.stringify(cfg)} must hold only patterns (found ${keys.join('+') || 'nothing'})`));
+      issues.push(importError(SOURCE_SHAPE_UNKNOWN, file, 'configurations', `anchor &${anchor} on ${JSON.stringify(cfg)} must hold only patterns (found ${keys.join('+') || 'nothing'})`));
       continue;
     }
     sets[anchor] = { patterns: [...rule.patterns] };

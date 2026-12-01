@@ -8,7 +8,7 @@ import { productTypeUnitKey, type RuleIssue } from '../rule-issue';
 import type { DescriptionRules, NamingRules } from '../rule-sets';
 import { productTypeSlug } from '../standard/product-type-slug';
 import type { CoverInside } from '../standard/schemas-product-type';
-import { COVER_INSIDE_CONFLICT, importError, PYTHON_SHAPE_UNKNOWN } from './import-issues';
+import { COVER_INSIDE_CONFLICT, importError, SOURCE_SHAPE_UNKNOWN } from './import-issues';
 
 type Obj = Record<string, unknown>;
 type NamingRule = NamingRules['configurations'][string];
@@ -22,7 +22,7 @@ export function nameOf(cfg: string, rule: NamingRule | undefined, patternSet: st
   if (!rule || rule.rule === 'skip') return undefined;
   const shape = nameShape(rule);
   if (!NAME_SHAPES.has(shape)) {
-    issues.push(importError(PYTHON_SHAPE_UNKNOWN, productTypeUnitKey(productTypeSlug(cfg)), 'name', `naming rule shape ${shape} is not in the surveyed table`));
+    issues.push(importError(SOURCE_SHAPE_UNKNOWN, productTypeUnitKey(productTypeSlug(cfg)), 'name', `naming rule shape ${shape} is not in the surveyed table`));
     return undefined;
   }
   const note = rule.note === undefined ? {} : { note: rule.note };
@@ -44,7 +44,7 @@ export function coverInsideOf(desc: DescriptionRules, configurations: ReadonlySe
   for (const list of Object.keys(COVER_LISTS) as (keyof typeof COVER_LISTS)[]) {
     for (const cfg of desc[list] ?? []) {
       if (!configurations.has(cfg)) {
-        issues.push(importError(PYTHON_SHAPE_UNKNOWN, file, list, `${JSON.stringify(cfg)} is not a configuration of retail_prices.yaml or naming_rules.yaml`));
+        issues.push(importError(SOURCE_SHAPE_UNKNOWN, file, list, `${JSON.stringify(cfg)} is not a configuration of retail_prices.yaml or naming_rules.yaml`));
         continue;
       }
       found.set(cfg, [...(found.get(cfg) ?? []), list]);
@@ -53,7 +53,7 @@ export function coverInsideOf(desc: DescriptionRules, configurations: ReadonlySe
   const out = new Map<string, CoverInside>();
   for (const [cfg, lists] of found) {
     if (lists.length > 1) {
-      const why = `in more than one Cover/Inside list (${lists.join(', ')}): decide which one in the Python file`;
+      const why = `in more than one Cover/Inside list (${lists.join(', ')}): decide which one in the original rule file`;
       issues.push(importError(COVER_INSIDE_CONFLICT, productTypeUnitKey(productTypeSlug(cfg)), 'description.cover_inside', why));
       continue;
     }

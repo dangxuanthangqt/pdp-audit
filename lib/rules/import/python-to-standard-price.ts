@@ -9,7 +9,7 @@ import type { BundleRules } from '../rule-sets';
 import type { ConfigurationRule, LicensePrices, PriceValue, RetailRules } from '../schemas-price';
 import { UNKNOWN_PRICE } from '../standard/price-token';
 import { productTypeSlug } from '../standard/product-type-slug';
-import { importError, PYTHON_SHAPE_UNKNOWN } from './import-issues';
+import { importError, SOURCE_SHAPE_UNKNOWN } from './import-issues';
 
 type Obj = Record<string, unknown>;
 
@@ -60,7 +60,7 @@ export function packListsOf(bundle: BundleRules, retail: RetailRules, issues: Ru
     const method = retail[p.configuration]?.method;
     if (method !== 'pack' && method !== 'mode') {
       const why = retail[p.configuration] ? `its retail rule is not method pack or mode` : 'no such configuration in retail_prices.yaml';
-      issues.push(importError(PYTHON_SHAPE_UNKNOWN, file, 'packs', `pack ${JSON.stringify(p.name)} names ${JSON.stringify(p.configuration)}: ${why}`));
+      issues.push(importError(SOURCE_SHAPE_UNKNOWN, file, 'packs', `pack ${JSON.stringify(p.name)} names ${JSON.stringify(p.configuration)}: ${why}`));
       continue;
     }
     const entry = { name: p.name, ...opt('subtype', p.subtype), size: p.size, non_license: amount(p.non_license), license: amount(p.license) };
@@ -69,7 +69,7 @@ export function packListsOf(bundle: BundleRules, retail: RetailRules, issues: Ru
   const bundles = bundle.card_bouquet_bundles?.map((b) => ({ name: b.name, card: b.card, bouquet: b.bouquet, non_license: amount(b.non_license), license: amount(b.license) }));
   const holder = Object.keys(retail).find((c) => productTypeSlug(c) === CARD_BOUQUET_BUNDLE_SLUG);
   if (bundles && (holder === undefined || retail[holder]?.method !== 'pack')) {
-    issues.push(importError(PYTHON_SHAPE_UNKNOWN, file, 'card_bouquet_bundles', `card + bouquet bundles need a configuration with slug ${CARD_BOUQUET_BUNDLE_SLUG} and method pack`));
+    issues.push(importError(SOURCE_SHAPE_UNKNOWN, file, 'card_bouquet_bundles', `card + bouquet bundles need a configuration with slug ${CARD_BOUQUET_BUNDLE_SLUG} and method pack`));
   }
   return { packs, bundles };
 }
@@ -80,7 +80,7 @@ export function priceOf(cfg: string, rule: ConfigurationRule, lists: PackLists, 
   const shape = shapeOf(rule);
   const method = SURVEYED_SHAPES[shape];
   if (method === undefined) {
-    issues.push(importError(PYTHON_SHAPE_UNKNOWN, unit, 'price', `retail rule shape ${shape} is not in the surveyed table (extend the survey, the model and the importer first)`));
+    issues.push(importError(SOURCE_SHAPE_UNKNOWN, unit, 'price', `retail rule shape ${shape} is not in the surveyed table (extend the survey, the model and the importer first)`));
     return undefined;
   }
   const packs = lists.packs.get(cfg);

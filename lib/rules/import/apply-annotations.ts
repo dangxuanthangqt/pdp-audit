@@ -30,7 +30,7 @@ interface Ctx {
 /** The product type of `cfg`, or an error at `where` when the Python copies have no such configuration. */
 function typeOf(ctx: Ctx, where: string, cfg: string): Obj | undefined {
   const p = ctx.byName.get(cfg);
-  if (!p) ctx.fail(where, `${JSON.stringify(cfg)} is not a configuration of the Python copies: fix the name or remove the entry`);
+  if (!p) ctx.fail(where, `${JSON.stringify(cfg)} is not a configuration of the source files: fix the name or remove the entry`);
   return p;
 }
 
@@ -68,7 +68,7 @@ function applyNotSold(ctx: Ctx, notSold: Annotations['not_sold']): void {
       const targets = annotationTargets(p, path, { wildcard: true });
       const where = `not_sold.${cfg}`;
       if (typeof targets === 'string') ctx.fail(where, `${path}: ${targets}`);
-      else if (targets.some((t) => t.value !== UNKNOWN_PRICE)) ctx.fail(where, `${path}: only a price that is null in Python can be not-sold`);
+      else if (targets.some((t) => t.value !== UNKNOWN_PRICE)) ctx.fail(where, `${path}: only a price that is null in the source file can be not-sold`);
       else for (const t of targets) (t.container as Obj)[t.key] = NOT_SOLD;
     }
   }

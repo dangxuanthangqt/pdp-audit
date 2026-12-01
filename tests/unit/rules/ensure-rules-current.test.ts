@@ -94,7 +94,7 @@ describe('ensureRulesCurrent', () => {
     expect(res.block.message).toBe(
       'Bản cập nhật quy tắc mới không nạp được nên tạm dừng kiểm tra để tránh chấm theo quy tắc cũ. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.',
     );
-    expect(res.block.technical).toMatch(/^Rules import failed: PYTHON_COPY_INVALID config\/settings\.yaml: .*\(developer: fix it, then run npm run rules:sync\)$/s);
+    expect(res.block.technical).toMatch(/^Rules import failed: SOURCE_COPY_INVALID config\/settings\.yaml: .*\(developer: fix it, then run npm run rules:sync\)$/s);
     expect(ruleTablesDump(h)).toEqual(tables);
     const recorded = meta(h, RULES_IMPORT_ERROR_META_KEY);
     expect(JSON.parse(recorded!)).toMatchObject({ at: '2026-12-02T08:00:00', fingerprint: expect.stringMatching(/^[0-9a-f]{64}$/) });

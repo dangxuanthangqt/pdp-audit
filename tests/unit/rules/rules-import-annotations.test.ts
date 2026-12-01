@@ -39,7 +39,7 @@ describe('refused with a message saying what to fix', () => {
     const out = checkRulesImport(root);
     expect(out.code).toBe(1);
     expect(out.lines.join('\n')).toContain(
-      'ERROR ANNOTATION_INVALID rules-sync/annotations.yaml › decisions.product_types: "Playpop Explorer" is not a configuration of the Python copies: fix the name or remove the entry (edit rules-sync/annotations.yaml)',
+      'ERROR ANNOTATION_INVALID rules-sync/annotations.yaml › decisions.product_types: "Playpop Explorer" is not a configuration of the source files: fix the name or remove the entry (edit rules-sync/annotations.yaml)',
     );
   });
 
@@ -50,7 +50,7 @@ describe('refused with a message saying what to fix', () => {
     editFile(ann, '    Lovepop Card Pack:\n      price.packs[size=3]:', '    Light & Music Card Pack:\n      price.packs[size=3]:');
     editFile(ann, 'Flower Bud Bouquet: [price.prices.non_license]', 'Flower Bud Bouquet: [price.prices.license]');
     expect(lines(root)).toEqual([
-      'ANNOTATION_INVALID rules-sync/annotations.yaml › not_sold.Flower Bud Bouquet: price.prices.license: only a price that is null in Python can be not-sold (edit rules-sync/annotations.yaml)',
+      'ANNOTATION_INVALID rules-sync/annotations.yaml › not_sold.Flower Bud Bouquet: price.prices.license: only a price that is null in the source file can be not-sold (edit rules-sync/annotations.yaml)',
       'ANNOTATION_INVALID rules-sync/annotations.yaml › decisions.product_types.Bouquet & Sentiment Card: price.title_variants[keyword=Platinum]: no such element (edit rules-sync/annotations.yaml)',
       'ANNOTATION_INVALID rules-sync/annotations.yaml › decisions.product_types.Light & Music Card Pack: price.packs[size=3]: 2 elements match: add a key field (edit rules-sync/annotations.yaml)',
     ]);
@@ -63,8 +63,8 @@ describe('refused with a message saying what to fix', () => {
     const res = importRulesFromPythonCopies(root);
     expect(res.data).toBeNull();
     expect(res.issues.map((i) => `${i.code} ${formatIssue(i)}`)).toEqual([
-      'COVER_INSIDE_CONFLICT product-types/lovepop-card › description.cover_inside: in more than one Cover/Inside list (cover_inside_exempt, cover_inside_old_exempt): decide which one in the Python file',
-      'PYTHON_SHAPE_UNKNOWN product-types/gift-card-holder › price: retail rule shape method=mode+prices is not in the surveyed table (extend the survey, the model and the importer first)',
+      'COVER_INSIDE_CONFLICT product-types/lovepop-card › description.cover_inside: in more than one Cover/Inside list (cover_inside_exempt, cover_inside_old_exempt): decide which one in the original rule file',
+      'SOURCE_SHAPE_UNKNOWN product-types/gift-card-holder › price: retail rule shape method=mode+prices is not in the surveyed table (extend the survey, the model and the importer first)',
     ]);
   });
 

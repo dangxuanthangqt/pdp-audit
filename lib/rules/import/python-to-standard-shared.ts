@@ -6,7 +6,7 @@
 
 import type { RuleIssue } from '../rule-issue';
 import type { SharedUnitName } from '../standard/schemas-shared';
-import { importError, PYTHON_SHAPE_UNKNOWN } from './import-issues';
+import { importError, SOURCE_SHAPE_UNKNOWN } from './import-issues';
 import type { NamingPatternSets } from './anchor-pattern-sets';
 import type { PythonCopies } from './read-python-copies';
 
@@ -15,10 +15,10 @@ const opt = (key: string, v: unknown): Obj => (v === undefined ? {} : { [key]: v
 
 export function sharedUnitsOf(c: PythonCopies, sets: NamingPatternSets, issues: RuleIssue[]): Record<SharedUnitName, Obj> {
   if ('old_sku_max' in c.description) {
-    issues.push(importError(PYTHON_SHAPE_UNKNOWN, 'rules/description_rules.yaml', 'old_sku_max', 'old_sku_max belongs in config/settings.yaml (the survey found none here)'));
+    issues.push(importError(SOURCE_SHAPE_UNKNOWN, 'rules/description_rules.yaml', 'old_sku_max', 'old_sku_max belongs in config/settings.yaml (the survey found none here)'));
   }
   if (c.retail.title_edge_cases === null) {
-    issues.push(importError(PYTHON_SHAPE_UNKNOWN, 'rules/retail_prices.yaml', 'title_edge_cases', 'title_edge_cases: null is not in the surveyed table (remove the key or list the cases)'));
+    issues.push(importError(SOURCE_SHAPE_UNKNOWN, 'rules/retail_prices.yaml', 'title_edge_cases', 'title_edge_cases: null is not in the surveyed table (remove the key or list the cases)'));
   }
   const { occasions, ...seasonScalars } = c.seasons;
   const edgeCases = c.retail.title_edge_cases?.map((e) => ({ keyword: e.keyword, ...opt('status', e.status), reason: e.reason }));

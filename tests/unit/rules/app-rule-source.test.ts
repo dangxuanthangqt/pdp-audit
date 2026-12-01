@@ -39,7 +39,7 @@ describe('appRuleSource', () => {
 });
 
 describe('ensureRulesOnce', () => {
-  const blocked = { status: 'failed', block: rulesImportBlock('RULES_STALE', 'PYTHON_COPY_INVALID config/seasons.yaml: bad'), importerRan: true } as const;
+  const blocked = { status: 'failed', block: rulesImportBlock('RULES_STALE', 'SOURCE_COPY_INVALID config/seasons.yaml: bad'), importerRan: true } as const;
 
   it('a block is kept (and shown as a whole-rules issue) until the rules version moves; then it runs again', () => {
     tmp.useAppDb();
@@ -88,7 +88,7 @@ describe('ensureRulesOnce', () => {
       expect(ensureCalls()).toBe(3);
       expect(log).toEqual([
         expect.stringMatching(/^\[rules\] rules not brought up to date \(retry\): Rules import failed: SQLITE_BUSY/),
-        expect.stringMatching(/^\[rules\] rules not brought up to date \(failed\): Rules import failed: PYTHON_COPY_INVALID/),
+        expect.stringMatching(/^\[rules\] rules not brought up to date \(failed\): Rules import failed: SOURCE_COPY_INVALID/),
       ]);
     } finally {
       vi.useRealTimers();

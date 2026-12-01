@@ -30,7 +30,7 @@ import type {
 } from '../rule-sets';
 import type { OdooColumnsFile } from '../schemas-config';
 import type { RetailPricesFile } from '../schemas-price';
-import { importError, PYTHON_COPY_INVALID } from './import-issues';
+import { importError, SOURCE_COPY_INVALID } from './import-issues';
 
 /** Hand-written importer input (groups, not-sold prices, decisions copied from Python comments). */
 export const ANNOTATIONS_FILE = 'rules-sync/annotations.yaml';
@@ -93,7 +93,7 @@ export function readPythonCopies(root: string): { copies: PythonCopies } | { iss
       loaded[key] = LOADERS[key](path.join(root, rel));
     } catch (err) {
       if (!(err instanceof RuleFileError)) throw err;
-      for (const problem of err.problems) issues.push(importError(PYTHON_COPY_INVALID, rel, '', `${problem} (fix the Python file, then npm run rules:sync)`));
+      for (const problem of err.problems) issues.push(importError(SOURCE_COPY_INVALID, rel, '', `${problem} (fix the original rule file, then npm run rules:sync)`));
     }
   }
   if (issues.length) return { issues };
