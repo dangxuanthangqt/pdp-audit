@@ -46,7 +46,7 @@ describe('refused with a message saying what to fix', () => {
   it('an annotated item that no longer exists, two packs matched by one key, a not-sold price that is not null', () => {
     const root = temp.project();
     const ann = at(root, 'rules-sync/annotations.yaml');
-    editFile(ann, 'price.title_variants[keyword=Grand Bouquet]: { decided_by: Vi, decided_on: 2026-11-12, source: retail_prices.yaml (Python), note: \'Grand Bouquet: no own configuration, own price; price = current site price\' }\n      price.manual_prices', 'price.title_variants[keyword=Platinum]: { decided_by: Vi, source: x }\n      price.manual_prices');
+    editFile(ann, 'price.title_variants[keyword=Grand Bouquet]: { decided_by: Vi, decided_on: 2026-11-12, source: retail_prices.yaml, note: \'Grand Bouquet: no own configuration, own price; price = current site price\' }\n      price.manual_prices', 'price.title_variants[keyword=Platinum]: { decided_by: Vi, source: x }\n      price.manual_prices');
     editFile(ann, '    Lovepop Card Pack:\n      price.packs[size=3]:', '    Light & Music Card Pack:\n      price.packs[size=3]:');
     editFile(ann, 'Flower Bud Bouquet: [price.prices.non_license]', 'Flower Bud Bouquet: [price.prices.license]');
     expect(lines(root)).toEqual([

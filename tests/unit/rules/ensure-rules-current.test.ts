@@ -41,7 +41,7 @@ describe('ensureRulesCurrent', () => {
 
   it('empty tables: imports one python-sync change set by app-startup and keeps the fingerprint; then current, importer not run', () => {
     const { h, root } = start();
-    expect(sets(h)).toEqual([{ actor: 'app-startup', source: 'python-sync', reason: 'Đồng bộ từ Python (tự nhập khi bản sao đổi)' }]);
+    expect(sets(h)).toEqual([{ actor: 'app-startup', source: 'python-sync', reason: 'Đồng bộ từ file gốc (tự nhập khi file gốc đổi)' }]);
     expect([count(h, 'rule_product_types'), count(h, 'rule_shared'), meta(h, RULES_IMPORT_FINGERPRINT_META_KEY)?.length]).toEqual([72, 8, 64]);
     const calls = importerCalls();
     expect(ensureRulesCurrent(h, { projectRoot: root })).toEqual({ status: 'current' });

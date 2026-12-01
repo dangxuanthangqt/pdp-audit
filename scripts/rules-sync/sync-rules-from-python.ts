@@ -16,8 +16,8 @@ import { upgradeStoredRules } from '@/lib/rules/schema-upgrades/upgrade-stored-r
 import { issueLines } from './check-rules-import';
 import { copyPythonRuleFiles } from './copy-python-rule-files';
 
-export const SYNC_REASON = 'Đồng bộ từ Python';
-export const SYNC_OVERWRITE_REASON = 'Đồng bộ từ Python (ghi đè thay đổi trong app)';
+export const SYNC_REASON = 'Đồng bộ từ file gốc';
+export const SYNC_OVERWRITE_REASON = 'Đồng bộ từ file gốc (ghi đè thay đổi trong app)';
 
 export interface SyncRulesOptions {
   projectRoot: string;

@@ -36,7 +36,7 @@ export function AccuracyTable({ rows }: { rows: readonly AccuracyRow[] }) {
               {rows.map((r) => (
                 <tr key={r.prompt_version ?? 'none'} className="border-b border-border align-top last:border-b-0">
                   <th scope="row" className={`${TABLE_ROW_TH} max-w-[min(14rem,40vw)] text-pretty`}>
-                    {r.prompt_version ? <code>{r.prompt_version}</code> : 'Không có phiên bản (kết quả nhập từ Python)'}
+                    {r.prompt_version ? <code>{r.prompt_version}</code> : 'Không có phiên bản'}
                   </th>
                   <td className={TABLE_NUM_TD}>{n(r.judged)}</td>
                   <td className={TABLE_NUM_TD}>{n(r.correct)}</td>

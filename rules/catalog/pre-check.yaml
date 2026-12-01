@@ -14,7 +14,7 @@
   outcomes:
     - { status: SKIPPED, when: "Cấu hình sản phẩm (Odoo) nằm trong danh sách bỏ qua; áp dụng cho cả 17 mục tự động" }
   code: lib/matching/skip-list.ts#isAuditSkipped
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python", note: "Mô tả dùng isSkipConfiguration cùng danh sách, ở lib/checks/description.ts#check" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc", note: "Mô tả dùng isSkipConfiguration cùng danh sách, ở lib/checks/description.ts#check" }
   status: active
 
 - id: PRE-FLASH-SALE
@@ -42,7 +42,7 @@
     - { status: MANUAL, when: "Mục price và name_pattern: không có Odoo nên không biết cấu hình, người kiểm tự xem" }
     - { status: SKIPPED, when: "Các mục còn lại cần dữ liệu Odoo: 4 mục giá, name_recipient, name_license, name_odoo, desc_cover_inside" }
   code: lib/checks/price/index.ts#check
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python", note: "Cùng nhánh này ở lib/checks/naming/index.ts#check (N1, N6, N7, N9) và lib/checks/description.ts#coverInside (D2)" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc", note: "Cùng nhánh này ở lib/checks/naming/index.ts#check (N1, N6, N7, N9) và lib/checks/description.ts#coverInside (D2)" }
   status: active
 
 - id: PRE-FLASH-UNKNOWN
@@ -55,5 +55,5 @@
   outcomes:
     - { status: MANUAL, when: "PDP chưa tải, giá site khác retail_price của Odoo, và kết quả là FAIL hoặc MANUAL" }
   code: lib/checks/price/index.ts#check
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active

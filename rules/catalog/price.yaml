@@ -13,7 +13,7 @@
   outcomes:
     - { status: MANUAL, when: "Sản phẩm trên site có hơn 1 biến thể" }
   code: lib/checks/price/main-price.ts#mainPrice
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-MAIN-NO-SITE-PRICE
@@ -26,7 +26,7 @@
   outcomes:
     - { status: MANUAL, when: "Site không có giá bán" }
   code: lib/checks/price/main-price.ts#mainPrice
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-MAIN-NEW-CONFIG
@@ -39,7 +39,7 @@
   outcomes:
     - { status: NO_REFERENCE, when: "Cấu hình không có trong quy tắc giá (kể cả khi Odoo không ghi cấu hình)" }
   code: lib/checks/price/main-price.ts#mainPrice
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-MAIN-SINGLE-ITEM-PACK
@@ -135,7 +135,7 @@
     - { status: MANUAL, when: "Không xác định được kiểu con, hai căn cứ mâu thuẫn, hoặc thấp hơn và SKU không cũ" }
     - { status: NO_REFERENCE, when: "Kiểu con chưa có giá cho loại bản quyền của sản phẩm" }
   code: lib/checks/price/variant.ts#variantOf
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-REF-WREATH-AGE
@@ -184,7 +184,7 @@
     - { status: MANUAL, when: "Cỡ gói không xác định hoặc mâu thuẫn, hoặc thấp hơn và SKU không cũ" }
     - { status: NO_REFERENCE, when: "Cỡ gói chưa có trong bảng giá, hoặc chưa có giá cho loại bản quyền" }
   code: lib/checks/price/variant.ts#packSize
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-REF-VARIANT-KEYWORD
@@ -201,7 +201,7 @@
     - { status: MANUAL, when: "Tiêu đề không có hoặc có nhiều loại, hoặc thấp hơn và SKU không cũ" }
     - { status: NO_REFERENCE, when: "Loại chưa có giá cho loại bản quyền của sản phẩm" }
   code: lib/checks/price/variant.ts#adventKind
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-REF-PEER-MODE
@@ -218,7 +218,7 @@
     - { status: MANUAL, when: "Chưa có danh mục, nhóm hòa không có giá phổ biến nhất, cỡ gói không xác định, hoặc thấp hơn và SKU không cũ" }
     - { status: NO_REFERENCE, when: "Cỡ có giá cố định nhưng chưa có giá cho loại bản quyền" }
   code: lib/checks/price/peer-mode.ts#modeConfig
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-REF-PACK
@@ -235,7 +235,7 @@
     - { status: MANUAL, when: "Cỡ gói hoặc kiểu con của gói không xác định; hoặc đã so với nhóm cùng loại (kể cả khi bundle chưa rõ thành phần) mà chưa có danh mục, nhóm hòa, hoặc giá thấp hơn và SKU không cũ" }
     - { status: NO_REFERENCE, when: "Không có mục giá cố định khớp, đã so với nhóm cùng loại" }
   code: lib/checks/price/peer-mode.ts#pack
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 # ---- Other price items (spec 02 §8, §9) ---------------------------------------------------------------------------
@@ -281,7 +281,7 @@
     - { status: PASS, when: "Giá site bằng retail_price" }
     - { status: FAIL, when: "Giá site khác retail_price" }
   code: lib/checks/price/odoo-cross.ts#retailCheck
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: PRICE-ODOO-COMPARE
@@ -295,5 +295,5 @@
     - { status: PASS, when: "Cả hai cùng không có giá gạch ngang, hoặc bằng nhau" }
     - { status: MANUAL, when: "Giá gạch ngang site khác Odoo" }
   code: lib/checks/price/odoo-cross.ts#compareAtCheck
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active

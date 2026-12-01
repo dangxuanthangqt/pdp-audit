@@ -11,7 +11,7 @@
   outcomes:
     - { status: MANUAL, when: "Sản phẩm thuộc Part B của một dịp (có dịp trong Odoo, có trên site, không thuộc collection Part A nào)" }
   code: lib/views/product-view.ts#seasonGapRow
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python (SEASONS.md)" }
+  decision: { decided_by: Quy tắc gốc, source: "SEASONS.md" }
   status: active
 
 - id: IMAGE-DESC
@@ -28,5 +28,5 @@
     - { status: FAIL, when: "Kết quả đã lưu của lần chấm gần nhất là FAIL" }
     - { status: MANUAL, when: "Kết quả đã lưu của lần chấm gần nhất là MANUAL" }
   code: lib/views/image-row.ts#imageRowFrom
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python (IMAGE_DESC_CHECK.md)" }
+  decision: { decided_by: Quy tắc gốc, source: "IMAGE_DESC_CHECK.md" }
   status: active

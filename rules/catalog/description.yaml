@@ -42,5 +42,5 @@
     - { status: PASS, when: "Mọi từ cần kiểm có trong từ điển hoặc danh sách cho phép" }
     - { status: MANUAL, when: "Có từ không có trong từ điển" }
   code: lib/checks/description.ts#spelling
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active

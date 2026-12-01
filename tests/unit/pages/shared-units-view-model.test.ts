@@ -45,7 +45,7 @@ describe('/rules/shared', () => {
     const edge = table(field(v, 'title-keywords', 'title_edge_cases').value).rows[0]!;
     expect(edge).toMatchObject({ key: 'OK Go', path: 'title_edge_cases[keyword=OK Go]', decision: { decided_by: 'Vi', decided_on: '2026-11-12' } });
     expect(edge.cells.status).toEqual({ kind: 'scalar', value: 'MANUAL' });
-    expect(unit(v, 'thresholds').decision).toMatchObject({ decided_by: 'Vi', source: 'settings.yaml (Python)' });
+    expect(unit(v, 'thresholds').decision).toMatchObject({ decided_by: 'Vi', source: 'settings.yaml' });
     const sets = table(field(v, 'naming', 'pattern_sets').value);
     expect(sets.rows.map((r) => r.key)).toEqual(['sentiment', 'pack', 'bundle']);
     expect(sets.rows[1]!.cells.patterns!.kind).toBe('list');

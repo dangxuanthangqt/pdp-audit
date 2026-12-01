@@ -30,7 +30,7 @@ describe('syncRulesFromPython (in process)', () => {
     const { h, root, sync } = setup();
     expect(sync()).toEqual({ code: 0, lines: ['The 9 copies already match the Python files', 'Synced: 80 units, 80 changes (change set #1, rules version 1)'] });
     expect(h.sqlite.prepare('select actor, source, reason, source_ref from rule_change_sets').all()).toEqual([
-      { actor: 'tester', source: 'python-sync', reason: 'Đồng bộ từ Python', source_ref: rulesImportInputs(root).sourceRef },
+      { actor: 'tester', source: 'python-sync', reason: 'Đồng bộ từ file gốc', source_ref: rulesImportInputs(root).sourceRef },
     ]);
     expect(sync()).toEqual({ code: 0, lines: ['The 9 copies already match the Python files', 'No rule changes'] });
     expect([count(h, 'rule_change_sets'), count(h, 'rule_changes'), rulesVersion(h)]).toEqual([1, 80, '1']);
@@ -89,7 +89,7 @@ describe('syncRulesFromPython (in process)', () => {
     expect([refused.code, refused.lines.at(-1)]).toEqual([1, expect.stringMatching(/^ERROR RULES_IMPORT_OVERWRITE_REFUSED rules: .*npm run rules:sync -- --overwrite-app-changes$/)]);
     expect(ruleTablesDump(h)).toEqual(tables);
     expect(sync(true)).toMatchObject({ code: 0, lines: expect.arrayContaining(['Synced: 1 units, 1 changes (change set #3, rules version 2)']) });
-    expect(h.sqlite.prepare('select source, reason from rule_change_sets where id = 3').get()).toEqual({ source: 'python-sync', reason: 'Đồng bộ từ Python (ghi đè thay đổi trong app)' });
+    expect(h.sqlite.prepare('select source, reason from rule_change_sets where id = 3').get()).toEqual({ source: 'python-sync', reason: 'Đồng bộ từ file gốc (ghi đè thay đổi trong app)' });
   });
 
   it('no Python folder: exit 2, the database is never opened', () => {

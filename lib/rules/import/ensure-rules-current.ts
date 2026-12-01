@@ -46,7 +46,7 @@ export interface EnsureRulesOptions {
 type Handle = Pick<DbHandle, 'db' | 'sqlite'>;
 
 const STARTUP_ACTOR = 'app-startup';
-const STARTUP_REASON = 'Đồng bộ từ Python (tự nhập khi bản sao đổi)';
+const STARTUP_REASON = 'Đồng bộ từ file gốc (tự nhập khi file gốc đổi)';
 const TRANSIENT_FILE_CODES = new Set(['EBUSY', 'EPERM', 'EACCES']);
 
 /** Busy/locked database, or a file another program holds or denies: worth trying again, never recorded. */

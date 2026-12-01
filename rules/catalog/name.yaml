@@ -29,7 +29,7 @@
     - { status: PASS, when: "Không có chỗ nào viết số, dấu cách, Pack" }
     - { status: FAIL, when: "Có chỗ viết số, dấu cách, Pack (không phân biệt hoa thường)" }
   code: lib/checks/naming/trademark-format.ts#packHyphen
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: NAME-N3
@@ -43,7 +43,7 @@
     - { status: PASS, when: "Mọi từ thương hiệu có đúng ký hiệu, không có ký hiệu đôi hoặc cách rời" }
     - { status: FAIL, when: "Thiếu hoặc sai ký hiệu sau từ thương hiệu, ký hiệu đôi, hoặc dấu cách trước ký hiệu" }
   code: lib/checks/naming/trademark-format.ts#trademark
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: NAME-N4
@@ -73,7 +73,7 @@
     - { status: PASS, when: "Mọi từ có trong từ điển hoặc danh sách cho phép" }
     - { status: MANUAL, when: "Có từ không có trong từ điển" }
   code: lib/checks/naming/spelling-recipient.ts#spelling
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: NAME-N6
@@ -120,7 +120,7 @@
     - { status: PASS, when: "Không sản phẩm nào khác trùng tiêu đề" }
     - { status: FAIL, when: "Có sản phẩm khác trùng tiêu đề" }
   code: lib/checks/naming/duplicate-odoo-name.ts#duplicate
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
 
 - id: NAME-N9
@@ -135,5 +135,5 @@
     - { status: PASS, when: "Hai tên bằng nhau, chỉ bỏ qua khác biệt khoảng trắng và kiểu nháy" }
     - { status: FAIL, when: "Hai tên khác nhau" }
   code: lib/checks/naming/duplicate-odoo-name.ts#odooName
-  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+  decision: { decided_by: Quy tắc gốc, source: "File quy tắc gốc" }
   status: active
