@@ -15,7 +15,7 @@ export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
     <details open className="rounded-card border border-border bg-card p-4">
       <summary className="min-h-6 font-heading font-semibold text-foreground">
         Bubble trên trang {parentTitle} ({items.length})
-        {source === 'manual' ? <span className="ml-2 text-sm font-normal text-foreground-muted">danh sách nhập tay từ collection_children.yaml, trang chưa được đọc</span> : null}
+        {source === 'manual' ? <span className="ml-2 text-sm font-normal text-foreground-muted">danh sách nhập tay (CSDL), trang chưa được đọc</span> : null}
       </summary>
       <div className="relative mt-3 overflow-x-auto" role="region" aria-label="Bảng bubble (cuộn ngang nếu thiếu chỗ)" tabIndex={0}>
         <table className="w-full min-w-[40rem] border-collapse text-sm">

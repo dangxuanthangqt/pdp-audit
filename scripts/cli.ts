@@ -4,7 +4,7 @@
 // Exit codes as in Python: 0 ok, 1 failed, 2 Odoo or rule-file problem.
 
 import '@/lib/db/load-local-env-on-import';
-import { closeHandle, openDatabase } from '@/lib/db/client';
+import { closeHandle, openDatabase, setProcessDbHandle } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { makeCliContext, type CliCommand } from '@/lib/jobs/cli-runner';
 import { createWorker } from '@/worker/index';
@@ -32,6 +32,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   loadLocalEnv();
   const handle = openDatabase(getDbFilePath());
+  setProcessDbHandle(handle); // the rules (loadAllRules) read through this connection too
   const stop = new AbortController();
   const onSignal = () => {
     print('Stopping …');

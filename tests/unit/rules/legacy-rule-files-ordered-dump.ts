@@ -3,7 +3,8 @@
 
 import path from 'node:path';
 import type { RuleSet } from '@/lib/rules/load-all-rules';
-import * as legacy from '@/lib/rules/rule-sets';
+import { LEGACY_RULE_COPIES as R } from '@/lib/rules/legacy/legacy-rule-copies';
+import * as legacy from '@/lib/rules/legacy/load-legacy-rule-files';
 
 /** Order-sensitive view: object keys, Map entries and array items in order; `undefined` stays visible. */
 export { canonicalRuleDump as dump } from '../../helpers/canonical-rule-dump';
@@ -11,17 +12,16 @@ export { canonicalRuleDump as dump } from '../../helpers/canonical-rule-dump';
 /** What the old loaders return for the 9 files of one directory (the default paths when `dir` is undefined). */
 export function loadLegacy(dir?: string): RuleSet {
   const f = (rel: string) => (dir ? path.join(dir, path.basename(rel)) : rel);
-  const R = legacy.RULE_FILES;
   return {
-    retailPrices: legacy.loadRetailPricesFile(f(R.retailPrices)),
-    bundlePrices: legacy.loadBundlePrices(f(R.bundlePrices)),
-    namingRules: legacy.loadNamingRules(f(R.namingRules)),
-    recipientAliases: legacy.loadRecipientAliases(f(R.recipientAliases)),
-    descriptionRules: legacy.loadDescriptionRules(f(R.descriptionRules)),
-    settings: legacy.loadSettings(f(R.settings)),
-    odooColumns: legacy.loadOdooColumns(f(R.odooColumns)),
-    seasons: legacy.loadSeasonsConfig(f(R.seasons)),
-    collectionChildren: legacy.loadCollectionChildren(f(R.collectionChildren)),
+    retailPrices: legacy.loadLegacyRetailPrices(f(R.retailPrices)),
+    bundlePrices: legacy.loadLegacyBundlePrices(f(R.bundlePrices)),
+    namingRules: legacy.loadLegacyNamingRules(f(R.namingRules)),
+    recipientAliases: legacy.loadLegacyRecipientAliases(f(R.recipientAliases)),
+    descriptionRules: legacy.loadLegacyDescriptionRules(f(R.descriptionRules)),
+    settings: legacy.loadLegacySettings(f(R.settings)),
+    odooColumns: legacy.loadLegacyOdooColumnsFile(f(R.odooColumns)).columns,
+    seasons: legacy.loadLegacySeasons(f(R.seasons)),
+    collectionChildren: legacy.loadLegacyCollectionChildren(f(R.collectionChildren)),
   };
 }
 

@@ -26,6 +26,8 @@ export interface WorkerOptions {
   lockExpiryMs?: number;
   /** Time source, injectable for tests. */
   clock?: () => Date;
+  /** Runs once in start(), after the lock is taken and before the first job (worker/main.ts: the rules import). */
+  onLocked?: () => void;
   log?: (message: string) => void;
 }
 
@@ -34,7 +36,7 @@ export interface Worker {
   tick(): Promise<boolean>;
   /**
    * Take the singleton lock (throws WorkerLockError when another worker is alive), fail the jobs a
-   * dead worker left `running`, then poll until stop(). Releases the lock when it ends.
+   * dead worker left `running`, run `onLocked`, then poll until stop(). Releases the lock when it ends.
    */
   start(): Promise<void>;
   /** Abort the running job (marked failed "stopped") and end the poll loop. Never throws. */
@@ -156,6 +158,7 @@ export function createWorker(opts: WorkerOptions): Worker {
     try {
       const recovered = failRunningJobs(db, now());
       if (recovered > 0) log(`marked ${recovered} job(s) left running by a dead worker as failed (worker restarted)`);
+      opts.onLocked?.();
       while (!controller.signal.aborted) {
         try {
           if (await tick()) continue; // more work may be queued: skip the wait

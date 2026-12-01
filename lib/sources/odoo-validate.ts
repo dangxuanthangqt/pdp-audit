@@ -32,7 +32,8 @@ export interface OdooValidation {
 export interface ValidateOdooOptions {
   /** The name the user uploaded; the stored name is usually a timestamped copy. */
   originalName?: string;
-  columnsFile?: string;
+  /** logical field -> export column; default the rule unit shared/odoo-columns (loadOdooColumns). */
+  columns?: Record<string, string>;
 }
 
 const DATE_IN_NAME = /(\d{4}-\d{2}-\d{2})/;
@@ -54,7 +55,7 @@ const rejected = (exportDate: string | null, errors: string[], warnings: string[
 /** Worker only: unpacks the whole workbook. Rejections (bad columns, not an xlsx, zip bomb) come back as a verdict, not a throw. */
 export async function validateOdooFile(file: string, opts: ValidateOdooOptions = {}): Promise<OdooValidation> {
   const exportDate = exportDateOf(file, opts.originalName);
-  const columns = opts.columnsFile ? loadOdooColumns(opts.columnsFile) : loadOdooColumns();
+  const columns = opts.columns ?? loadOdooColumns();
   try {
     const { products, warnings } = parseOdooRows(await readFirstSheet(file), columns, opts.originalName ?? path.basename(file));
     const rowCount = products.size;

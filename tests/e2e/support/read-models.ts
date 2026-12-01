@@ -2,17 +2,19 @@
 // (a page must show what its read model says, so a spec never re-implements a rule).
 
 import type { APIRequestContext } from '@playwright/test';
-import { closeHandle, openDatabase } from '@/lib/db/client';
+import { closeDb, openDatabase, setProcessDbHandle } from '@/lib/db/client';
 import { dashboard } from '@/lib/views/dashboard';
 import type { CollectionView, Dashboard } from '@/lib/views/types';
 import { runInfo } from './run-info';
 
 export async function dashboardReadModel(): Promise<Dashboard> {
   const h = openDatabase(runInfo().dbFile, { migrate: false });
+  // The rules of the data status come from the process database (loadAllRules): this run's, never ./data of the checkout.
+  setProcessDbHandle(h);
   try {
     return await dashboard(h, { showAll: false });
   } finally {
-    closeHandle(h);
+    closeDb(); // closes h and clears the process slot: no later call can fall back to ./data
   }
 }
 

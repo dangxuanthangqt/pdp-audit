@@ -1,9 +1,11 @@
 // Process entry for `npm run worker`. No "am I the main module" guard on purpose: that check is
 // fragile on Windows (drive-letter case, 8.3 paths, symlinks) and would exit 0 without running.
 import '@/lib/db/load-local-env-on-import';
-import { closeHandle, openDatabase } from '@/lib/db/client';
+import { closeHandle, openDatabase, setProcessDbHandle } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { nowIso } from '@/lib/db/time';
+import { ensureRulesOnce } from '@/lib/rules/app-rule-source';
+import { warnRetiredChildrenEnvOnce } from '@/lib/rules/retired-children-env';
 import { createWorker, WorkerLockError } from './index';
 import { isShutdownMessage } from './shutdown-message';
 
@@ -16,7 +18,14 @@ async function main(): Promise<void> {
   loadLocalEnv();
   const file = getDbFilePath();
   const handle = openDatabase(file);
-  const worker = createWorker({ handle });
+  setProcessDbHandle(handle); // the rules (loadAllRules) read through this connection too: one per process
+  warnRetiredChildrenEnvOnce(log);
+  // The Python copies of this build into the database, once this worker holds the lock (a second worker refused by the
+  // lock never imports) and before the first job.
+  const importRules = () => {
+    if (ensureRulesOnce(handle, log).status === 'current') log('rules up to date');
+  };
+  const worker = createWorker({ handle, onLocked: importRules });
 
   let stopping = false;
   const stop = (why: string) => {

@@ -6,7 +6,7 @@ import type { DbHandle } from '@/lib/db/client';
 import { enqueueJob, getJob } from '@/lib/db/jobs-repo';
 import type { Storefront } from '@/lib/fetch/storefront';
 import type { JobDeps } from '@/lib/jobs/job-deps';
-import { RuleFileError } from '@/lib/rules/load-rule-file';
+import { loadAllRules } from '@/lib/rules/load-all-rules';
 import { loadOdoo } from '@/lib/scan/odoo-load';
 import { RuleProvider } from '@/lib/season/holiday-providers';
 import { handlers as registry, type HandlerRegistry } from '@/worker/handler-registry';
@@ -16,6 +16,7 @@ import { makeCheckAccessJob } from '@/worker/jobs/check-access';
 import { makeHolidaysJob } from '@/worker/jobs/holidays';
 import { makeCheckJob, makeScanJob } from '@/worker/jobs/scan';
 import { makeSeasonJob } from '@/worker/jobs/season';
+import { brokenProfileSource } from '../../fixtures/rules-standard/broken-unit';
 import { FakeOdoo, ODOO, shopProduct } from '../../helpers/builders';
 import { textResponse } from '../../helpers/http-fakes';
 import { getMeta, openMemoryDb, scalar, setMeta } from '../../helpers/memory-db';
@@ -28,7 +29,7 @@ async function run(h: DbHandle, type: string, payload: unknown, handlers: Handle
   return getJob(h.db, id)!;
 }
 
-const brokenRules: JobDeps['loadRules'] = () => ({ ok: false, errors: [new RuleFileError('rules/naming_rules.yaml', ['patterns[0].pattern: Required'])] });
+const brokenRules: JobDeps['loadRules'] = () => loadAllRules({ source: brokenProfileSource() });
 
 it('every phase 05 job type has a registered handler', () => {
   for (const t of ['catalog', 'scan', 'check', 'season', 'holidays', 'check-access', 'odoo-load']) expect(registry[t as keyof typeof registry], t).toBeTypeOf('function');
@@ -39,13 +40,15 @@ describe('checking jobs refuse to run on invalid rules (W4)', () => {
     ['scan', { handle: 'c' }, makeScanJob],
     ['check', { handle: 'c' }, makeCheckJob],
     ['season', { occasion: 'Christmas' }, makeSeasonJob],
-  ] as const)('%s fails naming the broken file, before any request', async (type, payload, make) => {
+  ] as const)('%s fails naming the broken unit and field, before any request', async (type, payload, make) => {
     const h = openMemoryDb();
     let storefronts = 0;
     const deps = testJobDeps(() => { storefronts++; return countingStorefront([]).sf; }, { loadRules: brokenRules });
     const job = await run(h, type, payload, { [type]: make(deps) });
     expect(job.status).toBe('failed');
-    expect(job.error).toBe('The rule files have errors; fix them before running checks:\nrules/naming_rules.yaml: patterns[0].pattern: Required');
+    expect(job.error).toBe(
+      'The rule files have errors; fix them before running checks:\nproduct-types/lovepop-card › price.prices.non_license: expected a price: a number, { old, new }, "not-sold" or "unknown"',
+    );
     expect(storefronts).toBe(0);
   });
 });

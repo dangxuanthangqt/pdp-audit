@@ -2,20 +2,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  loadBundlePrices,
-  loadCollectionChildren,
-  loadDescriptionRules,
-  loadNameRules,
-  loadNamingRules,
-  loadOdooColumns,
-  loadPriceRules,
-  loadRecipientAliases,
-  loadRetailPricesFile,
-  loadSeasonsConfig,
-  loadSettings,
-  RULE_FILES,
-} from '@/lib/rules/rule-sets';
+import { LEGACY_RULE_COPIES as R } from '@/lib/rules/legacy/legacy-rule-copies';
+import * as legacy from '@/lib/rules/legacy/load-legacy-rule-files';
+import { loadAllRules, type RuleSet } from '@/lib/rules/load-all-rules';
+import { loadNameRules, loadPriceRules, loadSettings } from '@/lib/rules/rule-sets';
+import { createModelRuleSource } from '@/lib/rules/sources/model-rule-source';
+import { readManualChildrenFile } from '@/lib/scan/read-manual-children-file';
+import { compareSlugs, productTypeSlug } from '@/lib/rules/standard/product-type-slug';
+import { importedModel } from '../../fixtures/rules-standard/broken-unit';
 import { untag } from '../../helpers/golden-fixtures';
 import copied from './copied-files-sha256.json';
 // Generated with: python -I tests/unit/rules/dump-python-parsed-rules.py ../lovepop-pdp-audit (ruamel.yaml safe, pure)
@@ -49,32 +43,71 @@ describe('rule and config files are byte-identical copies of the Python tool', (
   it('covers every YAML file in rules/ and config/', () => {
     const yamls = ['rules', 'config'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.yaml')).map((f) => `${d}/${f}`));
     expect(yamls.sort()).toEqual(Object.keys(copied.files).filter((f) => f.endsWith('.yaml')).sort());
-    expect(Object.values(RULE_FILES).sort()).toEqual(yamls.sort());
+    expect(Object.values(R).sort()).toEqual(yamls.sort());
   });
 });
 
-describe('YAML parses exactly as ruamel.yaml (safe) parses it in Python', () => {
+const slugOrder = (names: readonly string[]) => [...names].sort((a, b) => compareSlugs(productTypeSlug(a), productTypeSlug(b)));
+type Dumped = Record<string, unknown>;
+
+/**
+ * Orders the compiled side cannot keep (normalisations 2 and 3 of the equivalence gate, standard-equivalence.test.ts):
+ * bundle packs grouped by configuration in slug order, the 4 Cover/Inside lists in slug order. Applied to both sides.
+ */
+function gateOrder(file: string, v: Dumped): Dumped {
+  if (file === R.bundlePrices) {
+    const packs = v.packs as { configuration: string }[];
+    return { ...v, packs: slugOrder([...new Set(packs.map((p) => p.configuration))]).flatMap((c) => packs.filter((p) => p.configuration === c)) };
+  }
+  if (file !== R.descriptionRules) return v;
+  const lists = ['cover_inside_exempt', 'cover_inside_old_exempt', 'front_required', 'cover_inside_extra'];
+  return { ...v, ...Object.fromEntries(lists.map((l) => [l, slugOrder((v[l] as string[] | undefined) ?? [])])) };
+}
+
+/** What the app runs on: the importer's model of these copies (bubble lists included), compiled. */
+function compiledFromModel(): RuleSet {
+  const res = loadAllRules({ source: createModelRuleSource(importedModel()) });
+  if (!res.ok) throw new Error(res.errors.map((i) => i.message).join('\n'));
+  return res.rules;
+}
+
+describe.each([
+  ['the old loaders on the copies', false, (): RuleSet => ({
+    retailPrices: legacy.loadLegacyRetailPrices(R.retailPrices),
+    bundlePrices: legacy.loadLegacyBundlePrices(R.bundlePrices),
+    namingRules: legacy.loadLegacyNamingRules(R.namingRules),
+    descriptionRules: legacy.loadLegacyDescriptionRules(R.descriptionRules),
+    settings: legacy.loadLegacySettings(R.settings),
+    recipientAliases: legacy.loadLegacyRecipientAliases(R.recipientAliases),
+    odooColumns: legacy.loadLegacyOdooColumnsFile(R.odooColumns).columns,
+    seasons: legacy.loadLegacySeasons(R.seasons),
+    collectionChildren: legacy.loadLegacyCollectionChildren(R.collectionChildren),
+  })],
+  ['the compiled model of the copies', true, compiledFromModel],
+] as const)('%s parse exactly as ruamel.yaml (safe) parses the files in Python', (_label, compiled, load) => {
+  const rules = load();
   const parsed: Record<string, unknown> = {
-    [RULE_FILES.retailPrices]: loadRetailPricesFile(),
-    [RULE_FILES.bundlePrices]: loadBundlePrices(),
-    [RULE_FILES.namingRules]: loadNamingRules(),
-    [RULE_FILES.descriptionRules]: loadDescriptionRules(),
-    [RULE_FILES.settings]: loadSettings(),
-    [RULE_FILES.recipientAliases]: loadRecipientAliases(),
-    [RULE_FILES.seasons]: loadSeasonsConfig(),
-    [RULE_FILES.collectionChildren]: loadCollectionChildren(),
+    [R.retailPrices]: rules.retailPrices,
+    [R.bundlePrices]: rules.bundlePrices,
+    [R.namingRules]: rules.namingRules,
+    [R.descriptionRules]: rules.descriptionRules,
+    [R.settings]: rules.settings,
+    [R.recipientAliases]: rules.recipientAliases,
+    [R.seasons]: rules.seasons,
+    [R.collectionChildren]: rules.collectionChildren,
   };
 
+  const order = (file: string, v: unknown) => (compiled ? gateOrder(file, v as Dumped) : v);
   it.each(Object.entries(parsed))('%s', (file, value) => {
-    expect(asPythonDump(value)).toEqual((pythonParsed as Record<string, unknown>)[file]);
+    expect(order(file, asPythonDump(value))).toEqual(order(file, (pythonParsed as Record<string, unknown>)[file]));
   });
 
   it('config/odoo_columns.yaml columns', () => {
-    expect(loadOdooColumns()).toEqual(untag((pythonParsed[RULE_FILES.odooColumns] as { columns: unknown }).columns));
+    expect(rules.odooColumns).toEqual(untag((pythonParsed[R.odooColumns] as { columns: unknown }).columns));
   });
 
   it('keeps integer keys as numbers, in file order (Python int dict keys)', () => {
-    const retail = loadRetailPricesFile().configurations;
+    const retail = rules.retailPrices.configurations;
     expect([...retail['Paperpop Card Pack']!.by_pack_size!.keys()]).toEqual([36, 12]);
     expect(retail['Stickerpop']!.by_pack_size!.get(5)).toEqual({ non_license: 13, license: 15 });
     expect(retail['Little Blooms']!.fixed_by_pack_size!.get(5)).toEqual({ non_license: 20 });
@@ -82,14 +115,13 @@ describe('YAML parses exactly as ruamel.yaml (safe) parses it in Python', () => 
   });
 
   it('resolves anchors and aliases (Advent Calendar = Adventure Boxes, sentiment patterns)', () => {
-    const retail = loadRetailPricesFile().configurations;
+    const retail = rules.retailPrices.configurations;
     expect(retail['Adventure Boxes']).toEqual(retail['Advent Calendar']);
-    const naming = loadNamingRules().configurations;
-    expect(naming['Wreaths & Sentiment Card']!.patterns).toEqual(['{name} Sentiment Set[ for {recipient}]']);
+    expect(rules.namingRules.configurations['Wreaths & Sentiment Card']!.patterns).toEqual(['{name} Sentiment Set[ for {recipient}]']);
   });
 });
 
-describe('composite loaders (Python runner.load_price_rules / load_name_rules)', () => {
+describe('composite loaders (Python runner.load_price_rules / load_name_rules), from the rules the app runs on', () => {
   it('load_price_rules: retail configurations, bundle rules, settings + title_edge_cases', () => {
     const [retail, bundles, settings] = loadPriceRules();
     expect(retail['Lovepop Card']!.prices).toEqual({ non_license: 13, license: 15 });
@@ -106,14 +138,15 @@ describe('composite loaders (Python runner.load_price_rules / load_name_rules)',
     expect(aliases.language_prefixes).toEqual(['Spanish']);
   });
 
-  it('returns the cached object until the file changes', () => {
+  it('returns the cached object while the rules version does not change', () => {
     expect(loadSettings()).toBe(loadSettings());
   });
 
-  it('reads a collection_children file given by path (Python apply_manual_children(conn, path))', () => {
-    expect(loadCollectionChildren(RULE_FILES.collectionChildren)['pop-up-christmas-cards']![0]).toEqual({
+  it('reads a collection_children file given by path (Python apply_manual_children(conn, path)); a missing file is no list', () => {
+    expect(readManualChildrenFile(R.collectionChildren)!['pop-up-christmas-cards']![0]).toEqual({
       handle: 'religious-christmas-cards-decor',
       label: 'Religious',
     });
+    expect(readManualChildrenFile('tests/fixtures/no-collection-children.yaml')).toBeNull();
   });
 });

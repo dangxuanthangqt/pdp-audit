@@ -1,9 +1,9 @@
 // lib/views read models beyond the ported test_web cases: every DTO validates against lib/views/types.ts, the NEW
-// row flags (rule_wrong, fixed_but_failing, review_updated_at), image row states, filters parsing, data status with
-// rule errors, catalog age, missing references, mismatches and the re-opened list on the dashboard.
+// row flags (rule_wrong, fixed_but_failing, review_updated_at), image row states, filters parsing, catalog age (the rules
+// row of the data status: data-status-rules-row.test.ts), missing references, mismatches and the re-opened list on the
+// dashboard.
 import { afterEach, describe, expect, it } from 'vitest';
 import { closeHandle, type DbHandle } from '@/lib/db/client';
-import { RuleFileError } from '@/lib/rules/load-rule-file';
 import { loadSeasonsConfig } from '@/lib/rules/rule-sets';
 import { checkCollection } from '@/lib/scan/check-collection';
 import { productRow } from '@/lib/scan/product-store';
@@ -14,7 +14,7 @@ import { reopenChanged } from '@/lib/signoff/reopen';
 import { setReview } from '@/lib/signoff/reviews';
 import { collectionView } from '@/lib/views/collection-view';
 import { dashboard } from '@/lib/views/dashboard';
-import { catalogAge, ruleStatus } from '@/lib/views/data-status';
+import { catalogAge } from '@/lib/views/data-status';
 import { DEFAULT_FILTERS, filtersFromQuery, filtersToQuery } from '@/lib/views/filters';
 import { mismatches } from '@/lib/views/mismatches';
 import { missingReferences } from '@/lib/views/missing-references';
@@ -92,17 +92,6 @@ describe('filters', () => {
 });
 
 describe('data status', () => {
-  it('fills rules[].error from the rule loader, adds an invalid file outside the Python list', () => {
-    const rules = ruleStatus({ ok: false, errors: [
-      new RuleFileError('config/settings.yaml', ['old_sku_max: Invalid input: expected number']),
-      new RuleFileError('config/seasons.yaml', ['occasions: Required']),
-    ] });
-    expect(rules.find((r) => r.name === 'settings.yaml')).toMatchObject({ error: 'config/settings.yaml: old_sku_max: Invalid input: expected number' });
-    expect(rules.find((r) => r.name === 'seasons.yaml')!.error).toBe('config/seasons.yaml: occasions: Required');
-    expect(rules.find((r) => r.name === 'retail_prices.yaml')).not.toHaveProperty('error');
-    expect(rules.every((r) => /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.modified))).toBe(true);
-  });
-
   it('catalog age in hours under 48 h, else days (Python half-even rounding)', () => {
     expect(catalogAge('2026-11-30T10:00:00', '2026-11-30T22:00:00')).toBe('12 h');
     expect(catalogAge('2026-11-30T10:00:00', '2026-11-30T12:30:00')).toBe('2 h');

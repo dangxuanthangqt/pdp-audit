@@ -1,5 +1,5 @@
 // Loaders that read tables and files the app owns (no read model): sources/jobs, settings, rules, reports. Run against a
-// throwaway data dir and, for the invalid-rules case, a throwaway copy of rules/ and config/.
+// throwaway data dir; the invalid-rules cases use a rule source with a broken unit, or a throwaway copy of rules/ and config/.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +12,11 @@ import { loadSources } from '@/components/features/sources/load-sources';
 import { parseRateLimitLog } from '@/components/features/sources/rate-limit-log';
 import { closeDb, getDbHandle } from '@/lib/db/client';
 import { enqueueJob } from '@/lib/db/jobs-repo';
+import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
+import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
+import { brokenThresholdsSource } from '../../fixtures/rules-standard/broken-unit';
 import { readGoldenJson } from '../../helpers/golden-fixtures';
+import { importedRuleSource } from '../../helpers/use-imported-rule-source';
 
 let dataDir = '';
 const env = { ...process.env };
@@ -114,7 +118,7 @@ describe('loadSettings', () => {
     expect(await loadSettings()).toMatchObject({ data: { secretHeader: 'invalid' } });
   });
 
-  it('shows the store URL, the rate, the Odoo column mapping and the thresholds from the shipped config', async () => {
+  it('shows the store URL, the rate, the Odoo column mapping and the thresholds from the rules in use', async () => {
     delete process.env.LOVEPOP_BASE_URL;
     const r = await loadSettings();
     if (r.state !== 'ok') throw new Error('expected ok');
@@ -126,15 +130,32 @@ describe('loadSettings', () => {
   });
 });
 
-describe('loadRulesView', () => {
-  it('lists the nine shipped files, valid, with their YAML text and edit time', async () => {
+describe('loadRulesView (the Python source of the rules until the cutover)', () => {
+  it('lists the Python copies, valid, with their YAML text and edit time', async () => {
     const r = await loadRulesView();
     if (r.state !== 'ok') throw new Error('expected ok');
-    expect(r.data.map((f) => f.path).sort()).toEqual(['config/collection_children.yaml', 'config/odoo_columns.yaml', 'config/recipient_aliases.yaml', 'config/seasons.yaml', 'config/settings.yaml', 'rules/bundle_prices.yaml', 'rules/description_rules.yaml', 'rules/naming_rules.yaml', 'rules/retail_prices.yaml']);
+    expect(r.data.map((f) => f.path).sort()).toEqual(Object.values(LEGACY_RULE_COPIES).sort());
     expect(r.data.every((f) => f.errors.length === 0 && f.text && f.modified)).toBe(true);
   });
 
-  it('shows a broken file with its error lines instead of throwing, and keeps the others valid', async () => {
+  it('a broken unit in the rules in use does not touch the copies: the error is the rules\' own (settings page, banner)', async () => {
+    const source = brokenThresholdsSource();
+    setDefaultRuleSourceForTests(() => source);
+    try {
+      const r = await loadRulesView();
+      if (r.state !== 'ok') throw new Error('expected ok');
+      expect(r.data.every((f) => f.errors.length === 0)).toBe(true);
+      const settings = await loadSettings();
+      if (settings.state !== 'ok') throw new Error('expected ok');
+      expect(settings.data.ruleErrors).toEqual(['shared/thresholds › old_sku_max: Invalid input: expected number, received string']);
+      expect(settings.data.thresholds).toBeNull();
+      expect(settings.data.odooColumns).toContainEqual(['sku', 'default_code']); // the Odoo column table is a unit of its own
+    } finally {
+      setDefaultRuleSourceForTests(importedRuleSource);
+    }
+  });
+
+  it('a broken copy is shown with its error lines instead of throwing, and keeps the others valid', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-rules-'));
     try {
       for (const dir of ['rules', 'config']) fs.cpSync(path.join(process.cwd(), dir), path.join(root, dir), { recursive: true });
@@ -152,3 +173,4 @@ describe('loadRulesView', () => {
     }
   });
 });
+

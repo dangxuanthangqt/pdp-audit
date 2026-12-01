@@ -36,7 +36,8 @@ export function newestExport(directory: string = odooDir()): string {
 export interface XlsxOdooSourceOptions {
   /** Default: the newest export in `directory`. */
   path?: string;
-  columnsFile?: string;
+  /** logical field -> export column; default the rule unit shared/odoo-columns (loadOdooColumns). */
+  columns?: Record<string, string>;
   directory?: string;
 }
 
@@ -47,7 +48,7 @@ export class XlsxOdooSource implements OdooSource {
 
   constructor(opts: XlsxOdooSourceOptions = {}) {
     this.path = opts.path ?? newestExport(opts.directory);
-    this.columns = opts.columnsFile ? loadOdooColumns(opts.columnsFile) : loadOdooColumns();
+    this.columns = opts.columns ?? loadOdooColumns();
   }
 
   /** [file name, file date as local naive ISO text] without loading: tells whether a reload is needed. */

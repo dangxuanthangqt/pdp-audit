@@ -46,7 +46,7 @@ export async function loadReports(): Promise<Loaded<ReportsData>> {
     try {
       seasons = Object.keys(loadSeasonsConfig().occasions).map((occasion) => ({ slug: seasonSlug(occasion), occasion }));
     } catch {
-      // invalid seasons.yaml: shown by RuleProblemNotice; the report form just has no season choice
+      // the seasons rule unit is missing or blocked: shown by RuleProblemNotice; the report form just has no season choice
     }
     return ok({
       collections: cols.map((c) => ({ handle: c.handle, title: c.title ?? c.handle })),

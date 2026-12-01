@@ -8,9 +8,9 @@ export const sharedOptions = {
     testTimeout: 20_000,
     // Default rule source of every test file: the importer's model of the Python copies, in memory (never ./data).
     setupFiles: ['tests/helpers/use-imported-rule-source.ts'],
-    // Like the Python conftest: tests never read the real config/collection_children.yaml (this path does not exist).
+    // Like the Python conftest, tests never see the real manual bubble lists: the default rule source (setup file above)
+    // has an empty shared/collection-children.
     env: {
-      PDP_COLLECTION_CHILDREN_FILE: 'tests/fixtures/no-collection-children.yaml',
       // The seeded products point at the fake hosts `cdn`, `cdn.test`; real runs allow only cdn.shopify.com (lib/image-check).
       PDP_IMAGE_HOSTS: 'cdn,cdn.test,cdn.shopify.com',
     },

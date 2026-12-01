@@ -23,7 +23,7 @@ export const requiredSuites = [
   'tests/unit/checks-extra/**/*.test.ts', // phase 04 (reader, save-results, context/runner/matching, Python repr)
   'tests/parity/**/*.test.ts', // phase 04 (committed sample always; the full golden set only where large/ exists)
   'tests/unit/scan/**/*.test.ts', // phase 05 (ported data, live grid, bubbles)
-  'tests/unit/season/**/*.test.ts', // phase 05 (ported seasons; needs PDP_COLLECTION_CHILDREN_FILE from vitest.config.ts)
+  'tests/unit/season/**/*.test.ts', // phase 05 (ported seasons; no real bubble list: the default test rule source has none)
   'tests/unit/jobs-extra/**/*.test.ts', // phase 05
   'tests/unit/scan-extra/**/*.test.ts', // phase 05
   'tests/unit/season-extra/**/*.test.ts', // phase 05
