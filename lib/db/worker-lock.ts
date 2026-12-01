@@ -9,6 +9,9 @@ const KEY = 'worker_lock';
 /** A live pid with a heartbeat older than this is treated as a recycled pid (e.g. after a reboot). */
 export const LOCK_EXPIRY_MS = 10 * 60_000;
 
+/** A live worker beats every 10 s; a lock not refreshed for three beats is not held by a running worker. */
+export const LOCK_FRESH_MS = 30_000;
+
 /** `125000` -> "2 min 5 s". Only used in the refusal message. */
 function formatAge(ms: number): string {
   const total = Math.max(Math.round(ms / 1000), 0);
@@ -28,7 +31,7 @@ export class WorkerLockError extends Error {
     super(
       `Another worker is already running${who ? ` (${who})` : ''}. Stop it first, or wait for it to finish. ` +
         `If no worker is running (crash, reboot, recycled pid), the lock expires ${Math.round(expiryMs / 60_000)} min after its last heartbeat; ` +
-        "to clear it now, run: DELETE FROM meta WHERE key = 'worker_lock' (stop the web app first if it is open).",
+        'to clear it now, run: npm run worker:unlock',
     );
     this.name = 'WorkerLockError';
   }
@@ -90,4 +93,30 @@ export function touchWorkerLock(sqlite: Database, token: string, now: Date = new
 
 export function releaseWorkerLock(sqlite: Database, token: string): void {
   sqlite.prepare("delete from meta where key = ? and json_extract(value, '$.token') = ?").run(KEY, token);
+}
+
+export type ClearLockResult =
+  | { status: 'none' }
+  | { status: 'cleared'; pid: number | null; heartbeatAgeMs: number | null }
+  | { status: 'refused'; pid: number; heartbeatAgeMs: number };
+
+/**
+ * `npm run worker:unlock`: remove a lock left by a crash or a reboot (a recycled pid looks alive for up to
+ * LOCK_EXPIRY_MS). Refused while the holder is alive AND beat in the last LOCK_FRESH_MS, i.e. a worker really runs;
+ * `force` removes it anyway. The web app never takes this lock, so it may stay open.
+ */
+export function clearWorkerLock(sqlite: Database, opts: { force?: boolean; now?: Date } = {}): ClearLockResult {
+  const now = (opts.now ?? new Date()).getTime();
+  const attempt = sqlite.transaction((): ClearLockResult => {
+    const row = sqlite.prepare('select value from meta where key = ?').get(KEY) as { value: string | null } | undefined;
+    if (!row) return { status: 'none' };
+    const held = parse(row.value);
+    const age = held ? now - held.heartbeatMs : null;
+    if (held && age !== null && !opts.force && age < LOCK_FRESH_MS && isProcessAlive(held.pid)) {
+      return { status: 'refused', pid: held.pid, heartbeatAgeMs: age };
+    }
+    sqlite.prepare('delete from meta where key = ?').run(KEY);
+    return { status: 'cleared', pid: held?.pid ?? null, heartbeatAgeMs: age };
+  });
+  return attempt.immediate();
 }

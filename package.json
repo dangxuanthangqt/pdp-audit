@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "worker": "tsx worker/main.ts",
+    "worker:unlock": "tsx scripts/worker-unlock.ts",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",

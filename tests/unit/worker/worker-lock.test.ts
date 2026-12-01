@@ -191,6 +191,6 @@ describe('lock row hygiene and refusal message', () => {
     expect(message).toContain(`pid ${process.pid}`);
     expect(message).toMatch(/last heartbeat 2 min 5 s ago/);
     expect(message).toMatch(/10 min/);
-    expect(message).toContain("DELETE FROM meta WHERE key = 'worker_lock'");
+    expect(message).toContain('npm run worker:unlock');
   });
 });
