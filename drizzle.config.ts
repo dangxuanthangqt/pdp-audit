@@ -10,6 +10,8 @@ export default defineConfig({
     './lib/db/schema/review.ts',
     './lib/db/schema/jobs.ts',
     './lib/db/schema/meta.ts',
+    './lib/db/schema/rules.ts',
+    './lib/db/schema/odoo-known-values.ts',
   ],
   out: './lib/db/migrations',
 });

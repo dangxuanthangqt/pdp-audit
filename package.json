@@ -27,6 +27,8 @@
     "db:migrate": "tsx lib/db/migrate-cli.ts",
     "db:backup": "tsx scripts/backup.ts",
     "db:migrate-python": "tsx scripts/migrate-from-python.ts",
+    "db:rollback-rules": "tsx scripts/db-rollback-rules-migration.ts",
+    "db:check-migrations": "tsx scripts/check-db-migrations.ts",
     "compare:python": "tsx scripts/compare-with-python.ts",
     "export:reviews": "tsx scripts/export-reviews.ts",
     "cli": "tsx scripts/cli.ts"

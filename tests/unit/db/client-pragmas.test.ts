@@ -15,9 +15,14 @@ const EXPECTED_TABLES = [
   'jobs',
   'meta',
   'odoo_imports',
+  'odoo_known_values',
   'odoo_products',
   'products',
   'reviews',
+  'rule_change_sets',
+  'rule_changes',
+  'rule_product_types',
+  'rule_shared',
   'signoffs',
 ];
 
@@ -38,7 +43,7 @@ describe('database client', () => {
     expect(fs.existsSync(file)).toBe(true);
   });
 
-  it('applies migrations: 13 tables and the planned indexes', () => {
+  it('applies migrations: 18 tables and the planned indexes', () => {
     const { sqlite } = temp.open();
     const tables = sqlite
       .prepare("select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '\\_\\_%' escape '\\' order by name")
@@ -48,7 +53,15 @@ describe('database client', () => {
     const indexes = new Set(
       (sqlite.prepare("select name from sqlite_master where type='index'").all() as { name: string }[]).map((i) => i.name),
     );
-    for (const name of ['ix_products_sku', 'ix_collection_products_handle', 'ix_check_results_item_status', 'ix_jobs_status']) {
+    for (const name of [
+      'ix_products_sku',
+      'ix_collection_products_handle',
+      'ix_check_results_item_status',
+      'ix_jobs_status',
+      'ux_rule_product_types_slug',
+      'ix_rule_changes_change_set',
+      'ix_rule_changes_unit',
+    ]) {
       expect(indexes.has(name)).toBe(true);
     }
   });

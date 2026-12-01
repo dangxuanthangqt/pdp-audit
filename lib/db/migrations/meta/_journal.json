@@ -8,6 +8,13 @@
       "when": 1796039542916,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796114148767,
+      "tag": "0001_rules_tables",
+      "breakpoints": true
     }
   ]
 }

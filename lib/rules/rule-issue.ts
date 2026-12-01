@@ -53,6 +53,19 @@ export const CATALOG_ITEM_UNCOVERED = 'CATALOG_ITEM_UNCOVERED';
 /** Catalog: a price method (or the "not audited" case) that no active rule applies to (unit `catalog`, path `applies_to`). */
 export const CATALOG_APPLIES_TO_UNCOVERED = 'CATALOG_APPLIES_TO_UNCOVERED';
 
+/** Database rules (phase 03): the tables hold no rule at all (unit WHOLE_RULES_UNIT). */
+export const RULES_EMPTY = 'RULES_EMPTY';
+/** Database rules (warning): the shared units are there but no product type is (unit WHOLE_RULES_UNIT). */
+export const RULES_NO_PRODUCT_TYPES = 'RULES_NO_PRODUCT_TYPES';
+/** Database rules: a JSON column of a rule row does not parse (hand edit, disk fault); `path` = the field it holds. */
+export const RULE_STORED_JSON_INVALID = 'RULE_STORED_JSON_INVALID';
+/** Database rules: a write expected another rules version, someone changed the rules since they were read. */
+export const RULES_VERSION_CONFLICT = 'RULES_VERSION_CONFLICT';
+/** Database rules: a write found rows of an older schema version (upgradeStoredRules must run first). */
+export const RULES_NEED_UPGRADE = 'RULES_NEED_UPGRADE';
+/** Unit key of an issue about the rules as a whole (empty tables, version conflict), not about one unit. */
+export const WHOLE_RULES_UNIT = 'rules';
+
 export const productTypeUnitKey = (slug: string): string => `product-types/${slug}`;
 export const sharedUnitKey = (name: string): string => `shared/${name}`;
 export const catalogUnitKey = (id: string): string => `catalog/${id}`;

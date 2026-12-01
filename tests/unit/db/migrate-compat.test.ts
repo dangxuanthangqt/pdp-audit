@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { readMigrationFiles } from 'drizzle-orm/migrator';
 import { describe, expect, it } from 'vitest';
 import { closeHandle, openDatabase } from '@/lib/db/client';
 import { runMigrations } from '@/lib/db/migrate';
+import { getMigrationsDir } from '@/lib/db/paths';
 import { useTempDb } from './helpers/temp-db';
 
 /** A migrations folder holding a single `0000_init` with the given SQL (stands in for an old pre-release schema). */
@@ -27,7 +29,7 @@ describe('migration compatibility', () => {
     const file = path.join(temp.newDir(), 'fresh.db');
     const handle = temp.open(file);
     const first = appliedRows(handle);
-    expect(first).toHaveLength(1);
+    expect(first).toHaveLength(readMigrationFiles({ migrationsFolder: getMigrationsDir() }).length);
     runMigrations(handle);
     runMigrations(handle);
     expect(appliedRows(handle)).toEqual(first);
