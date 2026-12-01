@@ -8,3 +8,14 @@ export const percent = (part: number, whole: number): number => (whole > 0 ? Mat
 
 /** Vietnamese count with a unit: "3 collection". No plural form in Vietnamese. */
 export const count = (n: number, unit: string): string => `${n} ${unit}`;
+
+/** Run time in Vietnamese: "45 giây", "20 phút 34 giây", "1 giờ 5 phút" (seconds dropped once it reaches an hour). */
+export function formatDuration(totalSeconds: number): string {
+  const s = Math.max(0, Math.round(totalSeconds));
+  const hours = Math.floor(s / 3600);
+  const minutes = Math.floor((s % 3600) / 60);
+  const seconds = s % 60;
+  if (hours) return minutes ? `${hours} giờ ${minutes} phút` : `${hours} giờ`;
+  if (minutes) return seconds ? `${minutes} phút ${seconds} giây` : `${minutes} phút`;
+  return `${seconds} giây`;
+}

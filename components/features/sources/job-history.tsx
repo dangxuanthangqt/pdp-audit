@@ -1,4 +1,4 @@
-import { formatTimestamp } from '@/components/features/shared/format';
+import { formatDuration, formatTimestamp } from '@/components/features/shared/format';
 import { JobResultBlock } from '@/components/jobs/job-result-block';
 import { Panel } from '@/components/features/shared/panel';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
@@ -28,7 +28,7 @@ const n = (value: number) => value.toLocaleString('en-US');
 function duration(job: JobItem): string {
   if (!job.started_at || !job.finished_at) return '–';
   const seconds = Math.round((new Date(job.finished_at).getTime() - new Date(job.started_at).getTime()) / 1000);
-  return Number.isFinite(seconds) ? `${seconds} giây` : '–';
+  return Number.isFinite(seconds) ? formatDuration(seconds) : '–';
 }
 
 export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
