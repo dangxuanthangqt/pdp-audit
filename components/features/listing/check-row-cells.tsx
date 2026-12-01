@@ -8,10 +8,11 @@ import { StatusBadge } from '@/components/status/status-badge';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import type { ProductRow, ProductView } from '@/lib/views/types';
 import { cn } from '@/lib/ui/cn';
-import { CheckDetails, IN_ROW_HOVER } from './check-details';
+import { CheckDetails, checkTitleDiff, IN_ROW_HOVER } from './check-details';
 import { PILL } from './product-header-cells';
 import { DeferredCheckDetails } from './deferred-check-details';
 import { effectiveRow, useListing } from './listing-context';
+import { TitleDiffText } from './title-diff-text';
 
 const asReview = (value: string): ReviewStatus | null => ((REVIEW_STATUSES as readonly string[]).includes(value) ? (value as ReviewStatus) : null);
 
@@ -25,15 +26,25 @@ export function CheckItemCell({ row }: { row: ProductRow }) {
   return <span className="block pl-4 font-medium text-foreground">{row.label}</span>;
 }
 
+/** The site value; a title that differs from Odoo marks the differing characters in place. */
 export function CheckSiteCell({ row }: { row: ProductRow }) {
+  const diff = checkTitleDiff(row);
+  if (diff) return <TitleDiffText ops={diff} side="site" />;
   return <span className="wrap-anywhere">{row.site_value || '–'}</span>;
 }
 
-/** The rule text and its "Chi tiết"; a row whose detail the page left out (`detail_deferred`) loads it when opened. */
+/** The rule text (or the Odoo title with the expected characters marked) and its "Chi tiết"; a row whose detail the page left out (`detail_deferred`) loads it when opened. */
 export function CheckRuleCell({ handle, row }: { handle: string; row: ProductRow }) {
+  const diff = checkTitleDiff(row);
   return (
     <div lang="en" className="flex flex-col gap-1 text-xs text-muted-foreground">
-      <span className="wrap-anywhere">{row.rule_text || '–'}</span>
+      {diff ? (
+        <span>
+          Odoo: <span className="text-foreground"><TitleDiffText ops={diff} side="odoo" /></span>
+        </span>
+      ) : (
+        <span className="wrap-anywhere">{row.rule_text || '–'}</span>
+      )}
       {row.detail_deferred ? <DeferredCheckDetails handle={handle} item={row.item} /> : <CheckDetails row={row} />}
     </div>
   );

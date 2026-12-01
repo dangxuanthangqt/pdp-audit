@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { z } from 'zod';
 import { cn } from '@/lib/ui/cn';
 import type { ProductRow } from '@/lib/views/types';
+import type { TitleDiffOp } from './title-diff-text';
 
 // `detail` is free-form JSON written by the checks. Only the keys the Python UI showed are read, and each is validated:
 // a wrong shape hides that line instead of breaking the page.
@@ -24,13 +25,19 @@ export const SUMMARY_CHEVRON = 'size-3.5 shrink-0 transition-transform motion-re
 /** In-row controls hover a step darker than the row's own hover (I10: --item-hover would vanish into it). */
 export const IN_ROW_HOVER = 'transition-colors hover:bg-foreground/8';
 
-/** Whether `detail_block` has anything to show for this row. */
+/** Whether `detail_block` has anything to show for this row. The Odoo -> site diff is not here: the cells show it inline (`checkTitleDiff`). */
 export function hasCheckDetails(row: DetailSource): boolean {
   const d = Detail.parse(row.detail);
-  return Boolean(row.basis.length > 0 || d.peer_group || d.words?.length || d.distribution || d.handles?.length || d.diff?.length || d.image_checks?.length);
+  return Boolean(row.basis.length > 0 || d.peer_group || d.words?.length || d.distribution || d.handles?.length || d.image_checks?.length);
 }
 
-/** Python `detail_block` in a "Chi tiết" disclosure: basis, peer group, price distribution, other products, Odoo -> site diff, image checks. */
+/** The Odoo -> site title diff of a failing `name_odoo` row (`detail.diff`), or null when the row has none. */
+export function checkTitleDiff(row: Pick<ProductRow, 'detail'>): readonly TitleDiffOp[] | null {
+  const diff = Detail.parse(row.detail).diff;
+  return diff?.some(([op]) => op !== 'equal') ? diff : null;
+}
+
+/** Python `detail_block` in a "Chi tiết" disclosure: basis, peer group, price distribution, other products, image checks (the Odoo -> site diff sits in the cells). */
 export function CheckDetails({ row }: { row: DetailSource }) {
   if (!hasCheckDetails(row)) return null;
   return (
@@ -72,21 +79,6 @@ export function CheckDetailsBody({ row }: { row: DetailSource }) {
               </a>
             </span>
           ))}
-        </p>
-      ) : null}
-      {d.diff?.length ? (
-        <p>
-          Odoo → site:{' '}
-          {d.diff.map(([op, a, b], i) =>
-            op === 'equal' ? (
-              <span key={i}>{a}</span>
-            ) : (
-              <span key={i}>
-                {a ? <del>{a}</del> : null}
-                {b ? <ins>{b}</ins> : null}
-              </span>
-            ),
-          )}
         </p>
       ) : null}
       {d.image_checks?.map((c) => (
