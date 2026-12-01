@@ -1,4 +1,8 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+// next-intl without locale routing: the request config reads the locale cookie (docs/i18n.md).
+const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
   // Native addon must stay outside the bundle (loaded by Node at runtime).
@@ -7,4 +11,4 @@ const nextConfig: NextConfig = {
   images: { remotePatterns: [{ protocol: 'https', hostname: 'cdn.shopify.com' }] },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

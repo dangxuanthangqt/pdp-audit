@@ -7,7 +7,7 @@ export const sharedOptions = {
     environment: 'node' as const,
     testTimeout: 20_000,
     // Default rule source of every test file: the importer's model of the Python copies, in memory (never ./data).
-    setupFiles: ['tests/helpers/use-imported-rule-source.ts'],
+    setupFiles: ['tests/helpers/use-imported-rule-source.ts', 'tests/helpers/i18n/use-vietnamese-messages.ts'],
     // Like the Python conftest, tests never see the real manual bubble lists: the default rule source (setup file above)
     // has an empty shared/collection-children.
     env: {
