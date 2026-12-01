@@ -35,7 +35,13 @@ export function PrepareStep({ collections, collection, onCollection, batch, onFi
   const [limit, setLimit] = useState('');
   const [limitError, setLimitError] = useState<string | null>(null);
   const [requesting, setRequesting] = useState(false);
-  const { running, follow, settled, panel } = useImageJob({ onSettled: onFinished });
+  const { running, follow, reset, settled, panel } = useImageJob({ onSettled: onFinished });
+
+  /** The outcome shown belongs to the collection it was prepared for: a new collection starts clean. */
+  function changeCollection(handle: string) {
+    reset();
+    onCollection(handle);
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -66,7 +72,7 @@ export function PrepareStep({ collections, collection, onCollection, batch, onFi
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex min-w-64 flex-1 flex-col gap-1 sm:max-w-md">
             <label htmlFor="image-collection" className="text-xs font-semibold text-foreground">Collection</label>
-            <Select id="image-collection" value={collection} onChange={(e) => onCollection(e.target.value)} disabled={running}>
+            <Select id="image-collection" value={collection} onChange={(e) => changeCollection(e.target.value)} disabled={running}>
               {collections.map((c) => <option key={c.handle} value={c.handle}>{`${c.title} (${c.handle}) · ${c.products} sản phẩm`}</option>)}
             </Select>
           </div>

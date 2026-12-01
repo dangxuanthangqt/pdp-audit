@@ -22,6 +22,8 @@ interface ImageJobOptions {
 export function useImageJob({ onSettled, ownsFailure = false }: ImageJobOptions = {}): {
   running: boolean;
   follow: (id: number) => void;
+  /** Forget the finished job: its progress panel and result go away (the starter chose something else). */
+  reset: () => void;
   settled: JobSnapshot | null;
   panel: ReactNode;
 } {
@@ -45,6 +47,7 @@ export function useImageJob({ onSettled, ownsFailure = false }: ImageJobOptions 
   return {
     running: job !== null && job.settled === null,
     follow: (id) => setJob({ id, settled: null }),
+    reset: () => setJob(null),
     settled: job?.settled ?? null,
     panel: job ? <JobProgress key={job.id} jobId={job.id} fetchJob={fetchJob} onFinish={finish} onDismiss={() => setJob(null)} /> : null,
   };
