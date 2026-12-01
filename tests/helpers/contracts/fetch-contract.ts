@@ -88,8 +88,8 @@ export interface ProductNormalizeModule {
 }
 
 export interface OdooFileModule {
-  /** odoo.XlsxOdooSource(path=None, columns_file=..., directory=...). */
-  XlsxOdooSource: new (opts?: { path?: string; columnsFile?: string; directory?: string }) => OdooSource;
+  /** odoo.XlsxOdooSource(path=None, columns_file=..., directory=...); the columns are the table itself (the database holds it). */
+  XlsxOdooSource: new (opts?: { path?: string; columns?: Record<string, string>; directory?: string }) => OdooSource;
   /** odoo.newest_export(directory): newest *.xlsx, Excel lock files (~$…) ignored. */
   newestExport(directory: string): string;
   OdooColumnError: new (message: string) => Error;

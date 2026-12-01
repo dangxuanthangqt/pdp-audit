@@ -6,6 +6,7 @@ import AppError from '@/app/error';
 import { clearRuleFileCache, loadRuleFile, RuleFileError } from '@/lib/rules/load-rule-file';
 import { loadAllRules, ruleErrorLines } from '@/lib/rules/load-all-rules';
 import { RetailPricesFile } from '@/lib/rules/schemas-price';
+import { brokenProfileSource } from '../../fixtures/rules-standard/broken-unit';
 import { renderUi, seriousViolations } from './helpers';
 
 describe('app/error.tsx', () => {
@@ -32,11 +33,10 @@ describe('app/error.tsx', () => {
   });
 
   it('agrees with loadAllRules on the text it shows', () => {
-    clearRuleFileCache();
-    const res = loadAllRules({ retailPrices: 'tests/unit/rules/bad-rules/retail_prices.yaml' });
+    const res = loadAllRules({ source: brokenProfileSource() });
     if (res.ok) throw new Error('expected errors');
     renderUi(h(AppError, { error: new Error(ruleErrorLines(res.errors).join('\n')), reset: () => undefined }));
-    expect(screen.getByLabelText('Chi tiết lỗi').textContent).toContain('non_lisence');
+    expect(screen.getByLabelText('Chi tiết lỗi').textContent).toContain('product-types/lovepop-card › price.prices.non_license');
   });
 
   it('shows a generic message with the digest for any other error, still no stack', () => {

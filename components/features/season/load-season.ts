@@ -14,7 +14,7 @@ export async function loadSeasonPanel(): Promise<Loaded<SeasonPanel>> {
   return guarded(async () => ok((await dashboard(getDbHandle())).seasons));
 }
 
-/** `views.season_view(occasion, filters)` for `/season/[slug]`. A slug that names no occasion of config/seasons.yaml is `not_found`. */
+/** `views.season_view(occasion, filters)` for `/season/[slug]`. A slug that names no occasion of the seasons (rule unit shared/seasons) is `not_found`. */
 export async function loadSeason(slug: string, filters: Filters): Promise<Loaded<SeasonView>> {
   return guarded(() => {
     const cfg = loadSeasonsConfig();

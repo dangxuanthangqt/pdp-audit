@@ -122,10 +122,11 @@ describe('read routes', () => {
     expect((await exportGet(get('/api/export'), params())).status).toBe(200);
   });
 
-  it('rules: fixed list, text by file name only, never a path', async () => {
+  it('rules: version, last change and issues of the rules in use; a Python copy by file name only, never a path', async () => {
     await app();
     const list = await (await rulesGet(get('/api/rules'), params())).json();
-    expect(list.rules.map((r: { name: string }) => r.name)).toContain('retail_prices.yaml');
+    expect(list).toEqual({ rules: { version: '1', lastChange: null, issues: expect.any(Array) } }); // the test source; no change set here
+    expect(list.rules.issues.filter((i: { severity: string }) => i.severity === 'error')).toEqual([]);
     const one = await (await rulesGet(get('/api/rules?name=settings.yaml'), params())).json();
     expect(one).toMatchObject({ file: 'config/settings.yaml', text: expect.any(String) });
     for (const bad of ['../package.json', '/etc/passwd', 'config/settings.yaml']) {

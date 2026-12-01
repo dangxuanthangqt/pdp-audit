@@ -1,7 +1,7 @@
-// Builds the three checkers from the rule files and the catalog-wide data (Python `checks/runner.py`
+// Builds the three checkers from the rules (loadAllRules) and the catalog-wide data (Python `checks/runner.py`
 // build_price_checker, build_peer_index, build_name_index, build_name_checker, build_description_checker).
-// Pure: the caller reads the database (lib/scan for the app, lib/migrate/python-db-reader for parity) and passes
-// a CatalogInput, so lib/checks never queries the DB.
+// The caller reads the catalog-wide data (lib/scan for the app, lib/migrate/python-db-reader for parity) and passes a
+// CatalogInput, so lib/checks never queries those tables; the rules come from loadAllRules unless the caller passes them.
 
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import { isSkipConfiguration } from '@/lib/matching/skip-list';
@@ -9,7 +9,8 @@ import { casefold } from '@/lib/py-compat/casefold';
 import { pyFindall } from '@/lib/py-compat/regex-match';
 import { pyRegex } from '@/lib/py-compat/unicode-regex';
 import { samePrice } from '@/lib/checks/model';
-import { loadDescriptionRules, loadNameRules, loadPriceRules, loadSettings } from '@/lib/rules/rule-sets';
+import { loadAllRules, type LoadRulesResult } from '@/lib/rules/load-all-rules';
+import { priceRulesOf, validRuleSet } from '@/lib/rules/rule-sets';
 import type { BundleRules, DescriptionRules, NamingRules, PriceSettings, RecipientAliases, RetailRules } from '@/lib/rules/rule-sets';
 import { licenseName } from '@/lib/sources/odoo-fields';
 import { DescriptionChecker } from './description';
@@ -50,13 +51,17 @@ export interface CheckRules {
   description: DescriptionRules;
 }
 
-/** Every rule file the checkers read (`load_price_rules`, `load_name_rules`, description_rules + settings). */
-export function loadCheckRules(): CheckRules {
-  const [retail, bundles, priceSettings] = loadPriceRules();
-  const [naming, aliases] = loadNameRules();
-  const desc = loadDescriptionRules();
-  const description: DescriptionRules = { ...desc, old_sku_max: 'old_sku_max' in desc ? desc.old_sku_max : loadSettings().old_sku_max };
-  return { retail, bundles, priceSettings, naming, aliases, description };
+/**
+ * Everything the checkers read (`load_price_rules`, `load_name_rules`, description_rules + settings), all from ONE
+ * reading of the rules (one rules version, even while another process writes them). Throws RuleUnitError when the rules
+ * are not valid (the checking jobs refuse to start before that).
+ */
+export function loadCheckRules(loaded: LoadRulesResult = loadAllRules()): CheckRules {
+  const rules = validRuleSet(loaded);
+  const [retail, bundles, priceSettings] = priceRulesOf(rules);
+  const desc = rules.descriptionRules;
+  const description: DescriptionRules = { ...desc, old_sku_max: 'old_sku_max' in desc ? desc.old_sku_max : rules.settings.old_sku_max };
+  return { retail, bundles, priceSettings, naming: rules.namingRules, aliases: rules.recipientAliases, description };
 }
 
 export interface Checkers {

@@ -54,6 +54,14 @@ export function getDbHandle(): DbHandle {
   return handle;
 }
 
+/**
+ * Make `handle` the connection getDbHandle() returns in this process: a process that opened its own connection (the
+ * worker, the CLI) registers it, so code reading the default database (the rules, loadAllRules) does not open a second one.
+ */
+export function setProcessDbHandle(handle: DbHandle): void {
+  globalForDb.__pdpAuditDb = handle;
+}
+
 export function getDb(): AppDb {
   return getDbHandle().db;
 }

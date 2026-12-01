@@ -8,11 +8,15 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement as h, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { closeDb, getDbHandle } from '@/lib/db/client';
+import { closeDb } from '@/lib/db/client';
+import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
+import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
 import ReportsPage from '@/app/(pages)/reports/page';
 import RulesPage from '@/app/(pages)/rules/page';
 import SettingsPage from '@/app/(pages)/settings/page';
 import SourcesPage from '@/app/(pages)/sources/page';
+import { brokenThresholdsSource } from '../../fixtures/rules-standard/broken-unit';
+import { importedRuleSource } from '../../helpers/use-imported-rule-source';
 import { currentSearch } from './navigation-mock';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
 
@@ -50,9 +54,9 @@ describe('Pages that read tables and files directly', () => {
     await noViolations(view.container);
   });
 
-  it('Rules: nine files, read only, with the YAML text', async () => {
+  it('Rules: the Python copies, read only, with the YAML text', async () => {
     const view = mounted(await RulesPage());
-    expect(screen.getAllByText('Hợp lệ')).toHaveLength(9);
+    expect(screen.getAllByText('Hợp lệ')).toHaveLength(Object.keys(LEGACY_RULE_COPIES).length);
     expect(screen.getByLabelText('Nội dung rules/retail_prices.yaml (chỉ đọc)').textContent).toContain('configurations');
     expect(screen.queryByRole('textbox')).toBeNull();
     await noViolations(view.container);
@@ -83,21 +87,18 @@ describe('Pages that read tables and files directly', () => {
     await noViolations(view.container);
   });
 
-  it('a broken rule file is shown (not thrown) and scan buttons are disabled with the reason', async () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-rules-page-'));
+  it('a broken rule unit is shown (not thrown) and scan buttons are disabled with the reason', async () => {
+    const source = brokenThresholdsSource();
+    setDefaultRuleSourceForTests(() => source);
     try {
-      for (const dir of ['rules', 'config']) fs.cpSync(path.join(process.cwd(), dir), path.join(root, dir), { recursive: true });
-      fs.appendFileSync(path.join(root, 'config', 'settings.yaml'), '\nold_sku_maxx: 1\n');
-      getDbHandle(); // open (and migrate) the database from the real project root first
-      vi.spyOn(process, 'cwd').mockReturnValue(root);
       mounted(await SourcesPage());
       expect(screen.getByText('File luật hoặc cấu hình bị sai định dạng')).toBeTruthy();
-      expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/^config\/settings\.yaml: /);
+      expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/^shared\/thresholds › /);
       expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toHaveProperty('disabled', true);
       expect(screen.getByRole('button', { name: 'Quét' })).toHaveProperty('disabled', true);
     } finally {
-      vi.restoreAllMocks();
-      fs.rmSync(root, { recursive: true, force: true });
+      setDefaultRuleSourceForTests(importedRuleSource);
     }
   });
+
 });

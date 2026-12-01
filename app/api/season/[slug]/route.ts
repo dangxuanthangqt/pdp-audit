@@ -1,5 +1,5 @@
-// GET /api/season/[slug]?<filters> → SeasonView (lib/views/types.ts); 404 for a slug that names no occasion of
-// config/seasons.yaml.
+// GET /api/season/[slug]?<filters> → SeasonView (lib/views/types.ts); 404 for a slug that names no occasion of the
+// seasons (rule unit shared/seasons).
 import { getDbHandle } from '@/lib/db/client';
 import { loadSeasonsConfig } from '@/lib/rules/rule-sets';
 import { occasionFromSlug } from '@/lib/season/seasons';

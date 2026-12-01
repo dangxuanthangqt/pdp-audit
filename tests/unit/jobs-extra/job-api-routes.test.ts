@@ -5,8 +5,9 @@ import { GET as getJobRoute } from '@/app/api/jobs/[id]/route';
 import { GET as listJobs, POST } from '@/app/api/jobs/route';
 import { getDbHandle } from '@/lib/db/client';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
-import { RuleFileError } from '@/lib/rules/load-rule-file';
+import { loadAllRules } from '@/lib/rules/load-all-rules';
 import { Job } from '@/lib/views/types';
+import { brokenThresholdsSource } from '../../fixtures/rules-standard/broken-unit';
 import { scalar, tmpPathFixture } from '../../helpers/memory-db';
 
 const tmp = tmpPathFixture();
@@ -83,12 +84,12 @@ describe('GET /api/jobs/:id and GET /api/jobs', () => {
 });
 
 describe('enqueueUnique rule guard (decision W4)', () => {
-  const broken = () => ({ ok: false as const, errors: [new RuleFileError('rules/retail_prices.yaml', ['configurations.x.prices: Invalid input'])] });
+  const broken = () => loadAllRules({ source: brokenThresholdsSource() });
 
-  it('refuses scan, check and season while a rule file is invalid, naming the file and key path', () => {
+  it('refuses scan, check and season while a rule unit is invalid, naming the unit and field', () => {
     for (const type of ['scan', 'check', 'season']) {
       const res = enqueueUnique(getDbHandle(), type, { handle: 'x' }, { loadRules: broken });
-      expect(res).toEqual({ status: 'rules-invalid', errors: ['rules/retail_prices.yaml: configurations.x.prices: Invalid input'] });
+      expect(res).toEqual({ status: 'rules-invalid', errors: ['shared/thresholds › old_sku_max: Invalid input: expected number, received string'] });
     }
     expect(enqueueUnique(getDbHandle(), 'catalog', {}, { loadRules: broken }).status).toBe('created'); // no checks run
     expect(jobCount()).toBe(1);

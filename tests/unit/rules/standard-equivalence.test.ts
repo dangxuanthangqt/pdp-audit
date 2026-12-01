@@ -23,7 +23,7 @@ import { realModel, useRulesDb } from './rule-tables-test-db';
 
 const slugOrder = (names: readonly string[]) => [...names].sort((a, b) => compareSlugs(productTypeSlug(a), productTypeSlug(b)));
 
-/** `loadCheckRules()` (lib/checks/context.ts) built from one RuleSet instead of the files: what phase 06 switches to. */
+/** `loadCheckRules()` (lib/checks/context.ts) built from one RuleSet: what it builds since phase 06. */
 function checkRulesOf(r: RuleSet) {
   const desc = r.descriptionRules;
   return {
@@ -106,9 +106,9 @@ describe('equivalence gate: Python copies → importer → database → compile 
   });
 
   it('loadCheckRules(): what the checkers receive is the same on both sides (same 3 normalisations)', () => {
-    const fromFiles = loadCheckRules();
-    expect(dump(checkRulesOf(old))).toEqual(dump(fromFiles)); // the mirror above builds exactly what loadCheckRules builds
-    expect(dump(normalised(checkRulesOf(compiled)))).toEqual(dump(normalised(fromFiles)));
+    const now = loadCheckRules(); // since phase 06 from the rules the app runs on (here the test source: the importer's model)
+    expect(dump(now)).toEqual(dump(checkRulesOf(compiled))); // the mirror above builds exactly what loadCheckRules builds
+    expect(dump(normalised(now))).toEqual(dump(normalised(checkRulesOf(old))));
   });
 
   it('the order checks bite: two trademarks or two occasions swapped in the model are caught (toStrictEqual alone would not)', () => {

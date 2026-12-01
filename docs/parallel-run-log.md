@@ -45,4 +45,5 @@ Result: "0" or the number of differing cells. Totals: FAIL / MANUAL / NO_REFEREN
 | Date | Result | Totals (Python vs app) | Explanation of each difference | Who |
 |---|---|---|---|---|
 | 2026-12-01 | 0 | 156/696/112 vs 156/696/112 | Dry run by the maintainer on a copy of the golden snapshot migrated into a test folder, after the app re-checked `holiday-card-packs` itself (63 products): same rows | maintainer |
+| 2026-12-01 | 14 (= before the switch) | 156/696/112 vs 158/749/115 | Rules switch check (plan 261201-1055 phase 06), on copies only: a frozen copy of the Python DB vs one app backup re-checked in all 38 collections with the rule files (before) and with the rules in the database (after, on a fresh copy of the same backup): the same 14 cells both times, and the 28,305 stored check rows are identical row by row. The 14 were already there before the switch (the app re-checked, Python's stored rows were not re-run), so the switch adds none | developer |
 | | | | | |

@@ -1,82 +1,137 @@
-// Load every rule / config file at once WITHOUT throwing for a bad file, so a page can show what is wrong instead of
-// crashing. Schemas stay strict on purpose (a misspelt key must not silently mean "no price"); the cost is that one
-// typo breaks the loader of that file, so the app needs this error path.
+// The rules the app runs on, from ONE reading of a rule source (default: the app database, app-rule-source.ts; under
+// Vitest the test source of tests/helpers/use-imported-rule-source.ts) joined with the repo catalog, validated (phase 05)
+// and compiled to the 9 old-format objects the checkers take. Never throws for a rule problem: it is returned.
 //
 // CONTRACT for the other phases:
-//  - pages (phase 08) call `loadAllRules()`; on `ok: false` they render `ruleErrorLines(errors)` (components/shell/
-//    rule-errors-panel.tsx) and fill `DataStatus.rules[].error` (lib/views/types.ts);
-//  - scan / check jobs (phases 05 and 06) MUST refuse to run while the rules are invalid: enqueueing and the worker
-//    both call `loadAllRules()` and fail the job with `ruleErrorLines(...)` instead of checking against stale or no rules.
+//  - `ok` = no blocking issue anywhere and every file compiled: the checking jobs (scan, check, season) need it
+//    (enqueue and the worker both refuse with `ruleErrorLines(errors)`); pages render those lines, never throw them;
+//  - a job or page needing one unit reads it with `ruleFileResult(loaded, file, job)` (rule-sets.ts accessors): the
+//    Odoo load, the season pages / holiday job and the catalog job are blocked only by their own unit (UNITS_BY_JOB),
+//    not by another unit or by RULES_STALE, and use the last good value in the database;
+//  - one cache per process for the default source, keyed by (source id, rules version read in the same transaction as
+//    the data): same key → the very same frozen objects; the web and the worker see each other's writes through the
+//    version (WAL). An explicit `source` or `catalogDir` never uses that cache.
 
-import { RuleFileError } from './load-rule-file';
-import {
-  loadBundlePrices,
-  loadCollectionChildren,
-  loadDescriptionRules,
-  loadNamingRules,
-  loadOdooColumns,
-  loadRecipientAliases,
-  loadRetailPricesFile,
-  loadSeasonsConfig,
-  loadSettings,
-  RULE_FILES,
-} from './rule-sets';
+import type { CatalogRule } from './catalog/catalog-schema';
+import { rulesImportIssue, appRuleSource } from './app-rule-source';
+import { assembleLoadedRules, compileRuleSnapshot, type CompiledRules } from './build-loaded-rules';
+import { WHOLE_RULES_UNIT, type RuleIssue } from './rule-issue';
+import { ruleErrorLines } from './rule-unit-error';
+import type { CollectionChildren, DescriptionRules, NamingRules, RecipientAliases, SeasonsConfig, Settings, BundleRules } from './rule-sets';
+import type { RetailPricesFile } from './schemas-price';
+import { getDefaultRuleSource } from './sources/default-rule-source';
+import type { ParsedRuleUnits, RuleOrigins, RuleSource, RuleSourceSnapshot } from './sources/rule-source';
+import { readCatalogYaml } from './sources/yaml/read-catalog-yaml';
+import { blocksJob, isBlockingIssue, type RulesJob } from './standard/issue-severity';
 
+export { ruleErrorLines };
+
+/** The 9 objects the old loaders returned, one per old rule file: what the checkers take (the compiler's output). */
 export interface RuleSet {
-  retailPrices: ReturnType<typeof loadRetailPricesFile>;
-  bundlePrices: ReturnType<typeof loadBundlePrices>;
-  namingRules: ReturnType<typeof loadNamingRules>;
-  recipientAliases: ReturnType<typeof loadRecipientAliases>;
-  descriptionRules: ReturnType<typeof loadDescriptionRules>;
-  settings: ReturnType<typeof loadSettings>;
-  odooColumns: ReturnType<typeof loadOdooColumns>;
-  seasons: ReturnType<typeof loadSeasonsConfig>;
-  collectionChildren: ReturnType<typeof loadCollectionChildren>;
+  retailPrices: RetailPricesFile;
+  bundlePrices: BundleRules;
+  namingRules: NamingRules;
+  recipientAliases: RecipientAliases;
+  descriptionRules: DescriptionRules;
+  settings: Settings;
+  /** logical field → Odoo export column. */
+  odooColumns: Record<string, string>;
+  seasons: SeasonsConfig;
+  collectionChildren: CollectionChildren;
 }
 
-export type LoadRulesResult = { ok: true; rules: RuleSet } | { ok: false; errors: RuleFileError[] };
+/** The model behind the result (the rules page, phase 07). */
+export interface LoadedRuleModel {
+  readonly catalog: readonly CatalogRule[];
+  readonly units: ParsedRuleUnits;
+  readonly origins: RuleOrigins;
+}
 
-/** Paths of the rule files (project-relative or absolute); tests point single entries at their own YAML. */
-export type RuleFilePaths = { [K in keyof RuleSet]: string };
+interface LoadedRulesCommon {
+  /** Each file that compiled, even while another unit blocks the checks. */
+  readonly files: Readonly<Partial<RuleSet>>;
+  /** Every issue (blocking, warning, info) with its unit and path; the import block (RULES_STALE, …) first. */
+  readonly issues: readonly RuleIssue[];
+  /** The blocking issues: what stops the checking jobs. Display them with `ruleErrorLines`. */
+  readonly errors: readonly RuleIssue[];
+  /** Rules version of this reading. */
+  readonly version: string;
+  readonly model: LoadedRuleModel;
+  /** Problems of the repo catalog: shown, never blocking. */
+  readonly catalogIssues: readonly RuleIssue[];
+}
 
-const DEFAULT_PATHS: RuleFilePaths = {
-  retailPrices: RULE_FILES.retailPrices,
-  bundlePrices: RULE_FILES.bundlePrices,
-  namingRules: RULE_FILES.namingRules,
-  recipientAliases: RULE_FILES.recipientAliases,
-  descriptionRules: RULE_FILES.descriptionRules,
-  settings: RULE_FILES.settings,
-  odooColumns: RULE_FILES.odooColumns,
-  seasons: RULE_FILES.seasons,
-  collectionChildren: RULE_FILES.collectionChildren,
-};
+export type LoadRulesResult = (LoadedRulesCommon & { readonly ok: true; readonly rules: RuleSet }) | (LoadedRulesCommon & { readonly ok: false; readonly rules?: undefined });
 
-/** Loads all nine files. Only RuleFileError (bad YAML / schema / unreadable file) is collected; any other error is a bug and propagates. */
-export function loadAllRules(overrides: Partial<RuleFilePaths> = {}): LoadRulesResult {
-  const p = { ...DEFAULT_PATHS, ...overrides };
-  const loaders: { [K in keyof RuleSet]: () => RuleSet[K] } = {
-    retailPrices: () => loadRetailPricesFile(p.retailPrices),
-    bundlePrices: () => loadBundlePrices(p.bundlePrices),
-    namingRules: () => loadNamingRules(p.namingRules),
-    recipientAliases: () => loadRecipientAliases(p.recipientAliases),
-    descriptionRules: () => loadDescriptionRules(p.descriptionRules),
-    settings: () => loadSettings(p.settings),
-    odooColumns: () => loadOdooColumns(p.odooColumns),
-    seasons: () => loadSeasonsConfig(p.seasons),
-    collectionChildren: () => loadCollectionChildren(p.collectionChildren),
-  };
-  const rules: Partial<RuleSet> = {};
-  const errors: RuleFileError[] = [];
-  for (const key of Object.keys(loaders) as (keyof RuleSet)[]) {
-    try {
-      (rules as Record<string, unknown>)[key] = loaders[key]();
-    } catch (err) {
-      if (!(err instanceof RuleFileError)) throw err;
-      errors.push(err);
-    }
+export interface LoadAllRulesOptions {
+  /** A rule source instead of the default one (no process cache). */
+  source?: RuleSource;
+  /** Folder of the rule catalog (default rules/catalog of the project; no process cache when given). */
+  catalogDir?: string;
+}
+
+interface CacheEntry {
+  readonly version: string;
+  readonly snap: RuleSourceSnapshot;
+  readonly compiled: CompiledRules;
+  readonly catalog: ReturnType<typeof readCatalogYaml>;
+  extra: RuleIssue | null;
+  result: LoadRulesResult;
+}
+
+const cache = new Map<string, CacheEntry>();
+
+function checkedSource(source: unknown): RuleSource {
+  const s = source as Partial<RuleSource> | null;
+  if (s === null || typeof s !== 'object' || typeof s.load !== 'function' || typeof s.signature !== 'function' || typeof s.id !== 'string') {
+    throw new TypeError('loadAllRules: `source` must be a rule source (lib/rules/sources/rule-source.ts)');
   }
-  return errors.length ? { ok: false, errors } : { ok: true, rules: rules as RuleSet };
+  return s as RuleSource;
 }
 
-/** Flat list of `<file>: <key path>: <message>` lines for all failed files. */
-export const ruleErrorLines = (errors: readonly RuleFileError[]): string[] => errors.flatMap((e) => e.lines);
+function build(source: RuleSource, catalogDir: string | undefined, extra: RuleIssue | null): CacheEntry {
+  const snap = source.load();
+  const catalog = readCatalogYaml(catalogDir);
+  const compiled = compileRuleSnapshot(snap, catalog);
+  const result = assembleLoadedRules(compiled, snap, catalog, extra ? [extra] : []);
+  return { version: snap.version, snap, compiled, catalog, extra, result };
+}
+
+export function loadAllRules(opts: LoadAllRulesOptions = {}): LoadRulesResult {
+  if (opts.source !== undefined || opts.catalogDir !== undefined) {
+    // Explicit options: no process cache and no import block (RULES_STALE, …): only what this source holds.
+    const source = opts.source === undefined ? getDefaultRuleSource(appRuleSource) : checkedSource(opts.source);
+    return build(source, opts.catalogDir, null).result;
+  }
+  const source = getDefaultRuleSource(appRuleSource);
+  const extra = rulesImportIssue();
+  const hit = cache.get(source.id);
+  if (hit && hit.version === source.signature()) {
+    if (hit.extra !== extra) {
+      hit.extra = extra;
+      hit.result = assembleLoadedRules(hit.compiled, hit.snap, hit.catalog, extra ? [extra] : []);
+    }
+    return hit.result;
+  }
+  const entry = build(source, undefined, extra);
+  cache.set(source.id, entry);
+  return entry.result;
+}
+
+/** Forget the process cache (tests). */
+export function clearRulesCache(): void {
+  cache.clear();
+}
+
+export type RuleFileResult<K extends keyof RuleSet> = { value: RuleSet[K] } | { issues: RuleIssue[] };
+
+/** One old file for `job` (UNITS_BY_JOB): its value unless an issue of the job's units blocks it, else why not. */
+export function ruleFileResult<K extends keyof RuleSet>(loaded: LoadRulesResult, file: K, job: RulesJob): RuleFileResult<K> {
+  const blocking = loaded.issues.filter((i) => blocksJob(i, job));
+  if (blocking.length) return { issues: blocking };
+  const value = loaded.files[file];
+  if (value !== undefined) return { value: value as RuleSet[K] };
+  // The unit is not there to read (empty tables, a row that does not parse): the issues of the whole rules say why.
+  const why = loaded.issues.filter((i) => i.unit === WHOLE_RULES_UNIT && isBlockingIssue(i));
+  return { issues: why.length ? why : [...loaded.errors] };
+}

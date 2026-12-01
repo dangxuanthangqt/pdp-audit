@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { formatIssue, type RuleIssue } from '@/lib/rules/rule-issue';
-import { loadBundlePrices, loadNamingRules, loadRetailPricesFile } from '@/lib/rules/rule-sets';
+import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
+import { loadLegacyBundlePrices, loadLegacyNamingRules, loadLegacyRetailPrices } from '@/lib/rules/legacy/load-legacy-rule-files';
 import { parseProductType, parseSharedUnit, parseStandardRuleData } from '@/lib/rules/standard/parse-standard-units';
 import { productTypeSlug } from '@/lib/rules/standard/product-type-slug';
 import { SHARED_UNIT_NAMES } from '@/lib/rules/standard/schemas-shared';
 import pinned from '../../fixtures/rules-standard/real-configuration-slugs.json';
 import { minimalModelInput } from './standard-minimal-fixture';
+
+// The survey reads the Python copies themselves (the model must accept every shape they hold).
+const loadRetailPricesFile = () => loadLegacyRetailPrices(LEGACY_RULE_COPIES.retailPrices);
+const loadNamingRules = () => loadLegacyNamingRules(LEGACY_RULE_COPIES.namingRules);
+const loadBundlePrices = () => loadLegacyBundlePrices(LEGACY_RULE_COPIES.bundlePrices);
 
 const lines = (issues: readonly RuleIssue[]) => issues.map(formatIssue);
 const issuesOf = (r: { value: unknown } | { issues: RuleIssue[] }) => ('issues' in r ? r.issues : []);

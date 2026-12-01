@@ -57,7 +57,7 @@ export function readCatalogYaml(dir: string = defaultCatalogDir()): CatalogReadR
   const out: CatalogReadResult = { rules: [], issues: [] };
   let names: string[];
   try {
-    names = fs.readdirSync(dir).sort();
+    names = fs.readdirSync(/* turbopackIgnore: true */ dir).sort();
   } catch (err) {
     out.issues.push(fileIssue(WHOLE_CATALOG_UNIT, `cannot read the catalog folder (${(err as NodeJS.ErrnoException).code ?? err})`));
     return out;

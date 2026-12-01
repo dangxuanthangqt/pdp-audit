@@ -7,6 +7,7 @@ import { collections } from '@/lib/db/schema/catalog';
 import { nowIso } from '@/lib/db/time';
 import { siteLinkHandles } from '@/lib/fetch/html-parse';
 import { FetchError } from '@/lib/fetch/http-errors';
+import { loadCollectionChildren } from '@/lib/rules/rule-sets';
 import { applyManualChildren, markChildrenOnSite } from './bubbles';
 import { getMeta, setMeta } from './meta';
 
@@ -29,13 +30,15 @@ export async function refreshSiteLinks(h: DbHandle, sf: { client: { getText(path
     setMeta(h.db, 'site_links_error', 'the home page had no collection link');
     return null;
   }
+  // The manual bubble lists first: a blocked rule unit (RuleUnitError) then stops the job before anything is written.
+  const manualLists = loadCollectionChildren();
   h.db.transaction((tx) => {
     tx.update(collections).set({ onSite: false }).run();
     tx.update(collections).set({ onSite: true }).where(inArray(collections.handle, [...handles])).run();
     setMeta(tx, 'site_links_refreshed_at', nowIso());
     setMeta(tx, 'site_links_error', '');
   });
-  applyManualChildren(h);
+  applyManualChildren(h, manualLists);
   markChildrenOnSite(h);
   return h.db.select({ n: count() }).from(collections).where(eq(collections.onSite, true)).get()?.n ?? 0;
 }

@@ -20,7 +20,7 @@ const SECRET: Record<SecretHeaderState, { icon: typeof CheckCircle2; label: stri
   invalid: { icon: XCircle, label: 'Có cấu hình nhưng sai định dạng', tone: 'text-status-fail' },
 };
 
-/** Settings are read-only here: values come from the environment (.env) and config/*.yaml. The secret header shows only its state. */
+/** Settings are read-only here: values come from the environment (.env) and the rules in the database. The secret header shows only its state. */
 export function SettingsPanels({ view }: { view: SettingsView }) {
   const secret = SECRET[view.secretHeader];
   const SecretIcon = secret.icon;
@@ -50,7 +50,7 @@ export function SettingsPanels({ view }: { view: SettingsView }) {
       <Panel title="Sao lưu" hint="data/backups, giữ các bản mới nhất" id="settings-backup">
         <BackupButton />
       </Panel>
-      <Panel title="Cột trong file Odoo" hint="config/odoo_columns.yaml, chỉ đọc" id="settings-odoo-columns">
+      <Panel title="Cột trong file Odoo" hint="Bảng cột Odoo trong CSDL, chỉ đọc" id="settings-odoo-columns">
         {view.odooColumns ? (
           <dl lang="en">
             {view.odooColumns.map(([field, column]) => (
@@ -58,11 +58,11 @@ export function SettingsPanels({ view }: { view: SettingsView }) {
             ))}
           </dl>
         ) : (
-          <p className="text-sm text-status-fail">Không đọc được vì file đang sai định dạng. Xem chi tiết ở trang Quy tắc.</p>
+          <p className="text-sm text-status-fail">Không đọc được vì bảng cột Odoo trong CSDL đang lỗi. Xem chi tiết ở trang Quy tắc.</p>
         )}
       </Panel>
       {view.thresholds ? (
-        <Panel title="Ngưỡng chung" hint="config/settings.yaml, chỉ đọc" id="settings-thresholds">
+        <Panel title="Ngưỡng chung" hint="Quy tắc trong CSDL, chỉ đọc" id="settings-thresholds">
           <dl>
             <Row term="old_sku_max"><span className="num">{view.thresholds.oldSkuMax ?? '–'}</span> (SKU có phần số ≤ giá trị này là SKU cũ)</Row>
             <Row term="wreath_new_min"><span className="num">{view.thresholds.wreathNewMin ?? '–'}</span> (wreath từ số CP này là giá mới)</Row>

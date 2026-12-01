@@ -11,9 +11,12 @@ import { ensureRulesCurrent } from '@/lib/rules/import/ensure-rules-current';
 import { importRulesFromPythonCopies } from '@/lib/rules/import/import-rules-from-python-copies';
 import { rulesImportInputs } from '@/lib/rules/import/rules-import-fingerprint';
 import { RULES_IMPORT_ERROR_META_KEY, RULES_IMPORT_FINGERPRINT_META_KEY, rulesImportBlockIssue } from '@/lib/rules/import/rules-import-status';
-import { RuleFileError } from '@/lib/rules/load-rule-file';
+import { ensureRulesOnce, resetRulesImportState, rulesImportIssue } from '@/lib/rules/app-rule-source';
+import { createDatabaseRuleSource } from '@/lib/rules/sources/database-rule-source';
+import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
 import { CURRENT_SCHEMA_VERSION } from '@/lib/rules/schema-upgrades/rule-schema-versions';
 import { changeRows, count, rulesVersion, ruleTablesDump, useRulesDb } from './rule-tables-test-db';
+import { importedRuleSource } from '../../helpers/use-imported-rule-source';
 import { editFile, useTempRulesProject } from './rules-import-temp-project';
 
 vi.mock('@/lib/rules/import/import-rules-from-python-copies', async (importOriginal) => {
@@ -95,9 +98,18 @@ describe('ensureRulesCurrent', () => {
     expect(ruleTablesDump(h)).toEqual(tables);
     const recorded = meta(h, RULES_IMPORT_ERROR_META_KEY);
     expect(JSON.parse(recorded!)).toMatchObject({ at: '2026-12-02T08:00:00', fingerprint: expect.stringMatching(/^[0-9a-f]{64}$/) });
-    // Phase 06 makes loadAllRules() report this block; a checking job is then refused (enqueue's rule guard).
-    const blocked = enqueueUnique(h as DbHandle, 'scan', { handle: 'x' }, { loadRules: () => ({ ok: false, errors: [new RuleFileError('rules', [rulesImportBlockIssue(res.block).message])] }) });
-    expect(blocked).toMatchObject({ status: 'rules-invalid', errors: [expect.stringContaining('tạm dừng kiểm tra')] });
+    // Phase 06: the process keeps this block and loadAllRules() reports it; a checking job is then refused (enqueue's guard).
+    resetRulesImportState();
+    expect(ensureRulesOnce(h, () => undefined, { projectRoot: root, at: '2026-12-02T08:00:00' })).toMatchObject({ status: 'failed', importerRan: false });
+    expect(rulesImportIssue()).toEqual(rulesImportBlockIssue(res.block));
+    setDefaultRuleSourceForTests(() => createDatabaseRuleSource(h));
+    try {
+      const blocked = enqueueUnique(h as DbHandle, 'scan', { handle: 'x' });
+      expect(blocked).toMatchObject({ status: 'rules-invalid', errors: [expect.stringContaining('tạm dừng kiểm tra'), expect.stringMatching(/^Rules import failed: /)] });
+    } finally {
+      setDefaultRuleSourceForTests(importedRuleSource);
+      resetRulesImportState();
+    }
     const calls = importerCalls();
     expect(ensureRulesCurrent(h, { projectRoot: root, at: '2026-12-03T08:00:00' })).toMatchObject({ status: 'failed', importerRan: false, block: { code: 'RULES_STALE' } });
     expect([importerCalls(), meta(h, RULES_IMPORT_ERROR_META_KEY)]).toEqual([calls, recorded]);

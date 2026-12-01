@@ -47,7 +47,7 @@ export function SeasonPartA({ view }: { view: SeasonView }) {
           </table>
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">Không có collection nào có tên hoặc handle khớp từ khóa của mùa này (config/seasons.yaml).</p>
+        <p className="text-sm text-foreground-body">Không có collection nào có tên hoặc handle khớp từ khóa của mùa này (trang Quy tắc).</p>
       )}
     </Panel>
   );

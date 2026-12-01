@@ -1,19 +1,17 @@
 // Bubble sub-collections of a collection page (Python `data.py` "bubble sub-collections": _store_children,
 // apply_manual_children, refresh_children, mark_children_on_site, children_of, parents_of). Vi 2026-11-27: audit
-// every bubble of an active page. What the page shows wins over the manual list in config/collection_children.yaml.
+// every bubble of an active page. What the page shows wins over the manual list (rule unit shared/collection-children).
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { DbHandle } from '@/lib/db/client';
-import { getProjectRoot } from '@/lib/db/paths';
 import { collectionChildren, collections } from '@/lib/db/schema/catalog';
 import { nowIso } from '@/lib/db/time';
 import { parseCollectionBubbles } from '@/lib/fetch/html-parse';
 import { FetchError, RateLimited } from '@/lib/fetch/http-errors';
-import { loadCollectionChildren, RULE_FILES } from '@/lib/rules/rule-sets';
+import { loadCollectionChildren, type CollectionChildren } from '@/lib/rules/rule-sets';
 import type { Writer } from './meta';
+import { readManualChildrenFile } from './read-manual-children-file';
 
 export interface ChildLink {
   parent: string;
@@ -42,17 +40,15 @@ const hasSource = (h: DbHandle, parent: string, source: 'page' | 'manual'): bool
     .where(and(eq(collectionChildren.parent, parent), eq(collectionChildren.source, source))).limit(1).get() !== undefined;
 
 /**
- * The manual bubble file: env PDP_COLLECTION_CHILDREN_FILE, else config/collection_children.yaml. The env override is
- * what Python's tests do with `monkeypatch(data, "CHILDREN_FILE", ...)` (conftest no_real_bubble_file): a test setup
- * points it at a missing file so no test reads the real list.
+ * Store the manual lists for parents whose page was never read (source 'page' wins). Returns how many were applied.
+ * `source`: the lists to apply; a path reads them from that YAML file (a missing file: none, like Python's
+ * `apply_manual_children(conn, path)`); default the rule unit shared/collection-children (the catalog job).
  */
-export const childrenFile = (): string => process.env.PDP_COLLECTION_CHILDREN_FILE?.trim() || RULE_FILES.collectionChildren;
-
-/** Load the manual lists for parents whose page was never read (source 'page' wins). Returns how many were applied. */
-export function applyManualChildren(h: DbHandle, file: string = childrenFile()): number {
-  if (!fs.existsSync(path.resolve(getProjectRoot(), file))) return 0;
+export function applyManualChildren(h: DbHandle, source?: string | CollectionChildren): number {
+  const lists = source === undefined ? loadCollectionChildren() : typeof source === 'string' ? readManualChildrenFile(source) : source;
+  if (lists === null) return 0;
   let n = 0;
-  for (const [parent, items] of Object.entries(loadCollectionChildren(file))) {
+  for (const [parent, items] of Object.entries(lists)) {
     if (hasSource(h, parent, 'page')) continue;
     const children = (items ?? []).map((i) => [i.handle.toLowerCase(), i.label || i.handle] as const);
     h.db.transaction((tx) => storeChildren(tx, parent, children, 'manual'));

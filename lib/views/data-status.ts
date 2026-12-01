@@ -1,16 +1,17 @@
-// "Data status" panel (Python `views.data_status`): catalog / Odoo / collection list age and the rule files with
-// their modification time. NEW: `rules[].error` carries the loader error of an invalid rule file (loadAllRules), so
-// pages show it instead of crashing; an invalid file outside the Python list is added so no error is hidden.
+// "Data status" panel (Python `views.data_status`): catalog / Odoo / collection list age, and the rules. DEVIATION 16
+// (docs/decisions/python-deviations.md): Python lists its rule files with their modification time; the app runs on the
+// rules in its database, so `rules` is ONE row "Quy tắc (CSDL)" with the rules version, the time of the last change set
+// and, while the rules block the checks, the error lines (loadAllRules: `<unit> › <path>: <message>`). A second row,
+// without an error, says that PDP_COLLECTION_CHILDREN_FILE is still set but does nothing any more.
 
-import fs from 'node:fs';
-import path from 'node:path';
+import { desc } from 'drizzle-orm';
 import type { AppDb } from '@/lib/db/client';
-import { getProjectRoot } from '@/lib/db/paths';
+import { ruleChangeSets } from '@/lib/db/schema/rules';
 import { nowIso } from '@/lib/db/time';
 import { pyFormatFixed } from '@/lib/py-compat/py-number-format';
-import { loadAllRules, type LoadRulesResult } from '@/lib/rules/load-all-rules';
+import { loadAllRules, ruleErrorLines, type LoadRulesResult } from '@/lib/rules/load-all-rules';
+import { retiredChildrenEnvNotice } from '@/lib/rules/retired-children-env';
 import { getMeta } from '@/lib/scan/meta';
-import { comparePyStr } from '@/lib/py-compat/sorting';
 import type { DataStatus } from './types';
 
 /** Naive local ISO text → milliseconds on a zone-free clock (both sides of a difference use the same zone). */
@@ -31,30 +32,31 @@ export function catalogAge(refreshedAt: string | null, now: string = nowIso()): 
   return hours < 48 ? `${pyFormatFixed(hours, 0)} h` : `${pyFormatFixed(hours / 24, 0)} days`;
 }
 
-/** A rule file path as the lists key it: "/" separators whatever the OS wrote (RuleFileError.file uses "\\" on Windows). */
-export const ruleFileKey = (file: string): string => file.replaceAll('\\', '/');
+/** Name of the rules row of DataStatus (the version follows it). */
+export const RULES_STATUS_NAME = 'Quy tắc (CSDL)';
 
-/** Rule files in Python's list: rules/*.yaml (sorted), then config/settings.yaml and config/recipient_aliases.yaml. */
-function ruleFiles(root: string): string[] {
-  const dir = path.join(root, 'rules');
-  const yaml = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort(comparePyStr).map((f) => `rules/${f}`) : [];
-  return [...yaml, 'config/settings.yaml', 'config/recipient_aliases.yaml'];
+export interface LastRuleChange {
+  id: number;
+  at: string;
+  actor: string;
+  source: string;
+  reason: string | null;
 }
 
-/** The `rules` part: name, modified (local, minutes) and the error lines of an invalid file. */
-export function ruleStatus(rulesResult: LoadRulesResult = loadAllRules(), root: string = getProjectRoot()): DataStatus['rules'] {
-  const errors = new Map<string, string>();
-  if (!rulesResult.ok) for (const e of rulesResult.errors) errors.set(ruleFileKey(e.file), e.lines.join('\n'));
-  const out: DataStatus['rules'] = [];
-  const listed = ruleFiles(root);
-  for (const rel of [...listed, ...[...errors.keys()].filter((f) => !listed.includes(f))]) {
-    const abs = path.join(root, rel);
-    const error = errors.get(rel);
-    if (!fs.existsSync(abs) && !error) continue;
-    const modified = fs.existsSync(abs) ? nowIso(fs.statSync(abs).mtime).slice(0, 16) : '';
-    out.push(error ? { name: path.basename(rel), modified, error } : { name: path.basename(rel), modified });
-  }
-  return out;
+/** The latest change set of the rules, or null when the tables were never written. */
+export function lastRuleChange(db: Pick<AppDb, 'select'>): LastRuleChange | null {
+  const row = db.select({ id: ruleChangeSets.id, at: ruleChangeSets.at, actor: ruleChangeSets.actor, source: ruleChangeSets.source, reason: ruleChangeSets.reason })
+    .from(ruleChangeSets).orderBy(desc(ruleChangeSets.id)).limit(1).get();
+  return row ?? null;
+}
+
+/** The `rules` part: the rules row (version, last change in local minutes, error lines), then the retired-variable notice. */
+export function ruleStatus(db: Pick<AppDb, 'select'>, rulesResult: LoadRulesResult = loadAllRules()): DataStatus['rules'] {
+  const last = lastRuleChange(db);
+  const lines = ruleErrorLines(rulesResult.errors);
+  const row = { name: `${RULES_STATUS_NAME} · phiên bản ${rulesResult.version}`, modified: last ? last.at.slice(0, 16) : '', ...(lines.length ? { error: lines.join('\n') } : {}) };
+  const notice = retiredChildrenEnvNotice();
+  return notice ? [row, { name: notice, modified: '' }] : [row];
 }
 
 /** `data_status(conn)`. */
@@ -63,6 +65,6 @@ export function dataStatus(db: Pick<AppDb, 'select'>, rulesResult?: LoadRulesRes
   return {
     catalog_refreshed_at: cat, catalog_age: catalogAge(cat), catalog_count: getMeta(db, 'catalog_count'),
     odoo_source: getMeta(db, 'odoo_source'), odoo_source_date: getMeta(db, 'odoo_source_date'),
-    collections_refreshed_at: getMeta(db, 'collections_refreshed_at'), rules: ruleStatus(rulesResult),
+    collections_refreshed_at: getMeta(db, 'collections_refreshed_at'), rules: ruleStatus(db, rulesResult),
   };
 }

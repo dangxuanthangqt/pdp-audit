@@ -1,14 +1,16 @@
 // Playwright global setup. Playwright starts `webServer` entries BEFORE the global setup, and the app needs the migrated
 // temp database and the stub URLs at start, so this setup starts everything itself, in order: seed the run dir, start
-// the network stub, build, start `next start` + worker (fresh port, never a server the user may have running), then
-// export the run info to the test workers. The returned function is the teardown. The temp run dir (a copy of the golden
-// database, the stub's private TLS key) is deleted at the teardown AND when any setup step fails.
+// the network stub, build, start `next start` + worker (fresh port, never a server the user may have running), check
+// that the worker imported the rules into the migrated database, then export the run info to the test workers. The
+// returned function is the teardown. The temp run dir (a copy of the golden database, the stub's private TLS key) is
+// deleted at the teardown AND when any setup step fails.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { appEnvironment, buildApp, startApp } from './app-under-test-processes';
 import { startNetworkStub } from './network-stub-server';
+import { assertRulesImported } from './rules-imported-at-start';
 import { ABORTED_LOG, RUN_ENV, runPaths } from './run-info';
 import { PROJECT_ROOT, seedRunDirectory } from './seed-run-directory';
 
@@ -50,7 +52,14 @@ async function startEverything(runDir: string) {
   try {
     const env = appEnvironment({ dataDir: paths.dataDir, queueDir: paths.queueDir, stubUrl: stub.httpUrl, certFile: tls.certFile, egressLog: paths.egressLog });
     if (process.env.E2E_SKIP_BUILD !== '1') buildApp(env, runDir);
-    return { paths, stub, app: await startApp(env, runDir, paths.dbFile) };
+    const app = await startApp(env, runDir, paths.dbFile);
+    try {
+      await assertRulesImported(paths.dbFile); // the worker imports the Python copies right after taking its lock (phase 06)
+    } catch (e) {
+      await app.stop();
+      throw e;
+    }
+    return { paths, stub, app };
   } catch (e) {
     await stub.close();
     throw e;
