@@ -32,6 +32,7 @@
     "rules:sync": "tsx scripts/rules-sync/sync-rules-from-python-cli.ts",
     "rules:check": "tsx scripts/rules-sync/check-rules-import-cli.ts",
     "rules:export": "tsx scripts/rules-export-cli.ts",
+    "odoo:ack-values": "tsx scripts/ack-odoo-values-cli.ts",
     "compare:python": "tsx scripts/compare-with-python.ts",
     "export:reviews": "tsx scripts/export-reviews.ts",
     "cli": "tsx scripts/cli.ts"

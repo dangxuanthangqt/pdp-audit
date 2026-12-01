@@ -5,6 +5,9 @@
 // Crash guard: before `source.load()` a marker (`meta.odoo_loading`) names the file; it is cleared when the load ends,
 // even on an error. A marker still present at the next load means the worker died while loading it (out of memory):
 // the caller (odoo-sources.ts) then refuses that file instead of crashing the worker again in a loop.
+//
+// `recordValues` (phase 07 of plan 261201-1055): an optional hook the odoo-load job passes (lib/odoo-values records the
+// values of the taxonomy fields). It never writes `odoo_products`, and a step that throws never fails the load.
 
 import { count, desc, eq, sql } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
@@ -27,6 +30,35 @@ export interface OdooLoadResult {
   warnings?: string[];
 }
 
+/** A step around a load; see the header. */
+export interface OdooLoadHook {
+  /** Reload only: the file was read, the old products are about to be replaced. */
+  beforeReplace?(h: DbHandle): void;
+  /** After the products transaction, or right away when nothing was reloaded. */
+  afterLoad?(h: DbHandle, result: OdooLoadResult): void;
+  /** A step threw: the load goes on. */
+  failed?(step: 'beforeReplace' | 'afterLoad', error: unknown): void;
+}
+
+export interface LoadOdooOptions {
+  force?: boolean;
+  progress?: NotifyFn;
+  recordValues?: OdooLoadHook;
+}
+
+function runHook(hook: OdooLoadHook | undefined, step: 'beforeReplace' | 'afterLoad', call: (hook: OdooLoadHook) => void): void {
+  if (!hook) return;
+  try {
+    call(hook);
+  } catch (error) {
+    try {
+      hook.failed?.(step, error);
+    } catch {
+      // a hook never fails the load it watches
+    }
+  }
+}
+
 const odooCount = (h: DbHandle): number => h.db.select({ n: count() }).from(odooProducts).get()?.n ?? 0;
 
 /** The file a load was started for and never finished (worker died), or null. */
@@ -44,10 +76,12 @@ export function unfinishedOdooLoad(h: DbHandle): { source: string; date: string 
 export const clearUnfinishedOdooLoad = (h: DbHandle): void => deleteMeta(h.db, ODOO_LOADING_KEY);
 
 /** `load_odoo`: reload only when the source name or date changed, or with `force`. */
-export async function loadOdoo(h: DbHandle, source: OdooSource, opts: { force?: boolean; progress?: NotifyFn } = {}): Promise<OdooLoadResult> {
+export async function loadOdoo(h: DbHandle, source: OdooSource, opts: LoadOdooOptions = {}): Promise<OdooLoadResult> {
   const [name, date] = source.describe();
   if (!opts.force && getMeta(h.db, 'odoo_source') === name && getMeta(h.db, 'odoo_source_date') === date) {
-    return { reloaded: false, source: name, source_date: date, products: odooCount(h) };
+    const same: OdooLoadResult = { reloaded: false, source: name, source_date: date, products: odooCount(h) };
+    runHook(opts.recordValues, 'afterLoad', (hook) => hook.afterLoad?.(h, same));
+    return same;
   }
   opts.progress?.(`Reading Odoo export ${name} ...`);
   setMeta(h.db, ODOO_LOADING_KEY, JSON.stringify({ source: name, date }));
@@ -65,6 +99,7 @@ export async function loadOdoo(h: DbHandle, source: OdooSource, opts: { force?: 
     data: sql`${pyJsonDumps(p, { ensureAscii: false, default: String })}`,
     dataTypes: snap.pythonTypes?.get(sku) ?? pythonTypesOf(p), // cleaned values: integral = int, else float (odoo-clean.ts)
   }));
+  runHook(opts.recordValues, 'beforeReplace', (hook) => hook.beforeReplace?.(h));
   h.db.transaction((tx) => {
     tx.delete(odooProducts).run();
     for (const row of rows) tx.insert(odooProducts).values(row).run(); // one by one: file order = rowid order
@@ -73,7 +108,9 @@ export async function loadOdoo(h: DbHandle, source: OdooSource, opts: { force?: 
     setMeta(tx, 'odoo_loaded_at', nowIso());
     setMeta(tx, 'odoo_warnings', pyJsonDumps(snap.warnings, { ensureAscii: false }));
   });
-  return { reloaded: true, source: snap.source, source_date: snap.sourceDate, products: snap.products.size, warnings: snap.warnings };
+  const loaded: OdooLoadResult = { reloaded: true, source: snap.source, source_date: snap.sourceDate, products: snap.products.size, warnings: snap.warnings };
+  runHook(opts.recordValues, 'afterLoad', (hook) => hook.afterLoad?.(h, loaded));
+  return loaded;
 }
 
 /** `odoo_summary`. `by_configuration` is ordered by count, ties in table order (SQLite GROUP BY then a stable sort). */

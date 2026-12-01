@@ -11,8 +11,9 @@ import { XlsxOdooSource } from '@/lib/sources/odoo-file';
 import { OdooColumnError, OdooFileUnreadable } from '@/lib/sources/odoo-source';
 import { validateOdooFile, type OdooValidation } from '@/lib/sources/odoo-validate';
 import { guardXlsxArchive, XlsxArchiveRejected } from '@/lib/sources/xlsx-archive-guard';
+import { baselineOnlyHook } from '@/lib/odoo-values/odoo-values-baseline';
 import { getMeta } from './meta';
-import { loadOdoo, type OdooLoadResult } from './odoo-load';
+import { loadOdoo, type OdooLoadHook, type OdooLoadResult } from './odoo-load';
 import { settleUnfinishedLoad } from './odoo-sources';
 import { uploadFile } from './odoo-upload-paths';
 
@@ -47,7 +48,7 @@ export interface OdooImportResult {
 }
 
 /** Judge and load one upload. Throws OdooImportRejected (after recording a `rejected` row) for a bad file. */
-export async function importOdooUpload(h: DbHandle, up: OdooUpload, progress?: NotifyFn): Promise<OdooImportResult> {
+export async function importOdooUpload(h: DbHandle, up: OdooUpload, progress?: NotifyFn, recordValues?: OdooLoadHook): Promise<OdooImportResult> {
   const file = uploadFile(up.storedPath);
   settleUnfinishedLoad(h); // an earlier load that killed the worker is rejected first, before this one sets its own marker
   progress?.(`Checking the Odoo export ${up.originalName} …`);
@@ -67,7 +68,7 @@ export async function importOdooUpload(h: DbHandle, up: OdooUpload, progress?: N
   progress?.(`Loading the Odoo export ${up.originalName} (${validation.rowCount} products) …`);
   let load: OdooLoadResult;
   try {
-    load = await loadOdoo(h, new XlsxOdooSource({ path: file }), { force: true, progress });
+    load = await loadOdoo(h, new XlsxOdooSource({ path: file }), { force: true, progress, recordValues: recordValues ?? baselineOnlyHook });
   } catch (e) {
     if (!(e instanceof OdooFileUnreadable || e instanceof XlsxArchiveRejected || e instanceof OdooColumnError)) throw e;
     h.db.update(odooImports).set({ status: 'rejected', warnings: [...validation.warnings, e.message] }).where(eq(odooImports.id, importId)).run();

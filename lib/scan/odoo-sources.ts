@@ -19,8 +19,9 @@ import type { NotifyFn } from '@/lib/domain/injectables';
 import type { OdooSource } from '@/lib/domain/odoo-product';
 import { newestExport, odooDir, OdooColumnError, OdooFileMissing, OdooFileUnreadable, XlsxOdooSource } from '@/lib/sources/odoo-file';
 import { deleteMeta, getMeta, setMeta } from './meta';
+import { baselineOnlyHook } from '@/lib/odoo-values/odoo-values-baseline';
 import { resolveStoredPath } from './odoo-upload-paths';
-import { clearUnfinishedOdooLoad, loadOdoo, unfinishedOdooLoad, type OdooLoadResult } from './odoo-load';
+import { clearUnfinishedOdooLoad, loadOdoo, unfinishedOdooLoad, type OdooLoadHook, type OdooLoadResult } from './odoo-load';
 
 export const CRASHED_KEY = 'odoo_crashed';
 export const CRASH_REASON = 'The worker stopped while loading this export (it may need more memory than the machine has).';
@@ -97,7 +98,7 @@ export function settleUnfinishedLoad(h: DbHandle): void {
  * loaded. Throws OdooFileMissing with no file and no rows, OdooLoadRefused for a file that crashed the worker before.
  */
 export async function ensureOdooLoaded(
-  h: DbHandle, opts: { force?: boolean; progress?: NotifyFn; dropDir?: string } = {},
+  h: DbHandle, opts: { force?: boolean; progress?: NotifyFn; dropDir?: string; recordValues?: OdooLoadHook } = {},
 ): Promise<OdooLoadResult | null> {
   settleUnfinishedLoad(h);
   const candidate = currentOdooSource(h, opts.dropDir);
@@ -111,7 +112,8 @@ export async function ensureOdooLoaded(
   if (!opts.force && candidate.importId === null && getMeta(h.db, CRASHED_KEY) === key) {
     throw new OdooLoadRefused(candidate.source.describe()[0]);
   }
-  const result = await loadOdoo(h, candidate.source, { force: opts.force, progress: opts.progress });
+  // No recorder given (scan, season, catalog, image-prepare): still take the baseline (odoo-values-baseline.ts).
+  const result = await loadOdoo(h, candidate.source, { force: opts.force, progress: opts.progress, recordValues: opts.recordValues ?? baselineOnlyHook });
   if (result.reloaded && getMeta(h.db, CRASHED_KEY) === key) deleteMeta(h.db, CRASHED_KEY); // a forced retry worked
   if (result.reloaded && candidate.importId !== null) {
     h.db.update(odooImports).set({ loadedAt: getMeta(h.db, 'odoo_loaded_at') }).where(eq(odooImports.id, candidate.importId)).run();
