@@ -1,9 +1,10 @@
 // The English word list of pyspellchecker 0.9.1 (assets/spelling/, MIT), loaded once per process on first use.
 //
-// PACKAGING (phase 10): the file is read with fs at run time, relative to the project root (getProjectRoot), so Next's
-// output file tracing cannot see it. The production bundle must carry `assets/spelling/**` next to the app, and the
-// same goes for `rules/**` and `config/**`, which lib/rules/load-rule-file.ts reads the same way. In a standalone build
-// list them under `outputFileTracingIncludes`; a worker started from another cwd must set the project root first.
+// PACKAGING (phase 10): the file is read with fs at run time, relative to the project root (getProjectRoot(), the cwd),
+// like `rules/**` and `config/**` (lib/rules/load-rule-file.ts). The app is not a standalone build: `next start` and
+// the worker run from the project folder, which holds these files. scripts/start.ts (Start PDP Audit.bat) changes to
+// that folder first and starts both children there, so a launch from any other cwd still finds them (checked in
+// phase 10, docs/dev-setup.md). A standalone build would have to list them under `outputFileTracingIncludes`.
 
 import fs from 'node:fs';
 import path from 'node:path';
