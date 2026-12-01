@@ -6,13 +6,7 @@ import type { RuleSet } from '@/lib/rules/load-all-rules';
 import * as legacy from '@/lib/rules/rule-sets';
 
 /** Order-sensitive view: object keys, Map entries and array items in order; `undefined` stays visible. */
-export function dump(v: unknown): unknown {
-  if (v === undefined) return '<undefined>';
-  if (v instanceof Map) return { '<Map>': [...v].map(([k, x]) => [k, dump(x)]) };
-  if (Array.isArray(v)) return v.map(dump);
-  if (v !== null && typeof v === 'object') return { '<keys>': Object.entries(v).map(([k, x]) => [k, dump(x)]) };
-  return v;
-}
+export { canonicalRuleDump as dump } from '../../helpers/canonical-rule-dump';
 
 /** What the old loaders return for the 9 files of one directory (the default paths when `dir` is undefined). */
 export function loadLegacy(dir?: string): RuleSet {

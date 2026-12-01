@@ -127,6 +127,6 @@ describe('applyRuleChangeSet across two connections (web and worker)', () => {
     const e = refusal(() => applyRuleChangeSet(web, edit, { ...SYNC, expectedVersion: read }));
     expect(e.code).toBe('RULES_VERSION_CONFLICT');
     expect(rulesVersion(web)).toBe('2');
-    expect(createDatabaseRuleSource(web).load().data!.shared.thresholds).toEqual({ old_sku_max: 4000, wreath_new_min: 5000, min_paragraph_words: 12 });
+    expect(createDatabaseRuleSource(web).load().data!.shared.thresholds).toEqual({ ...realModel().shared.thresholds, old_sku_max: 4000 });
   });
 });

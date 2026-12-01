@@ -3,6 +3,8 @@ lib/db/migrations/** text eol=lf
 # Rule/config YAML must stay byte-identical to the Python tool (sha256-checked): keep LF on every OS.
 rules/** text eol=lf
 config/** text eol=lf
+# Importer annotations are part of the rules import fingerprint (sha256 of the bytes): keep LF on every OS.
+rules-sync/** text eol=lf
 # Business-rule docs are sha256-pinned in tests/unit/rules/copied-files-sha256.json: keep LF on every OS.
 docs/business-rules/** text eol=lf
 # Windows batch files need CRLF: cmd.exe misreads labels and blocks in LF-only .bat files.

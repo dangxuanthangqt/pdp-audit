@@ -66,6 +66,11 @@ export const RULES_NEED_UPGRADE = 'RULES_NEED_UPGRADE';
 /** Unit key of an issue about the rules as a whole (empty tables, version conflict), not about one unit. */
 export const WHOLE_RULES_UNIT = 'rules';
 
+/** Python import (phase 04): new rules could not be imported; the tables still hold older ones (checks are blocked). */
+export const RULES_STALE = 'RULES_STALE';
+/** Python import (warning): an audited configuration without a display group (shown as `ungrouped`). */
+export const PROFILE_UNGROUPED = 'PROFILE_UNGROUPED';
+
 export const productTypeUnitKey = (slug: string): string => `product-types/${slug}`;
 export const sharedUnitKey = (name: string): string => `shared/${name}`;
 export const catalogUnitKey = (id: string): string => `catalog/${id}`;

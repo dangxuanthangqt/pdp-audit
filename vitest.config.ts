@@ -6,6 +6,8 @@ export const sharedOptions = {
   test: {
     environment: 'node' as const,
     testTimeout: 20_000,
+    // Default rule source of every test file: the importer's model of the Python copies, in memory (never ./data).
+    setupFiles: ['tests/helpers/use-imported-rule-source.ts'],
     // Like the Python conftest: tests never read the real config/collection_children.yaml (this path does not exist).
     env: {
       PDP_COLLECTION_CHILDREN_FILE: 'tests/fixtures/no-collection-children.yaml',

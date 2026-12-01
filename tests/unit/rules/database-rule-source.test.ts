@@ -121,7 +121,7 @@ describe('createDatabaseRuleSource', () => {
     const before = ruleTablesDump(h);
     const snap = createDatabaseRuleSource(h, atV2).load();
     expect(snap.issues).toEqual([]);
-    expect(snap.data!.shared.thresholds).toEqual({ old_sku_max: 4000, wreath_new_min: 5000 });
+    expect(snap.data!.shared.thresholds).toEqual({ old_sku_max: 4000, wreath_new_min: 5000, decision: realModel().shared.thresholds.decision });
     expect(ruleTablesDump(h)).toEqual(before);
   });
 });

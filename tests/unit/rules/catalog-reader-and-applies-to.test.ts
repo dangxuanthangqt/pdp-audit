@@ -7,7 +7,7 @@ import { ruleAppliesTo } from '@/lib/rules/catalog/rule-applies-to';
 import { readCatalogYaml } from '@/lib/rules/sources/yaml/read-catalog-yaml';
 import { formatIssue } from '@/lib/rules/rule-issue';
 import { PRICE_METHODS } from '@/lib/rules/standard/schemas-product-type-price';
-import { standardModelFromLegacyFiles } from './standard-model-from-legacy-files';
+import { realModel } from './rule-tables-test-db';
 
 const entry = (id: string, area: string, order: number, extra = '') => `- id: ${id}
   title: Test rule
@@ -121,7 +121,7 @@ describe('ruleAppliesTo: how a rule links to a product type', () => {
     });
 
     it('a not-audited product type gets PRE-NOT-AUDITED and no price rule; an audited one gets exactly its own PRICE-REF', () => {
-      const types = standardModelFromLegacyFiles().productTypes;
+      const types = realModel().productTypes;
       expect(types.length).toBeGreaterThan(50);
       for (const pt of types) {
         const ids = active.filter((r) => ruleAppliesTo(r, pt)).map((r) => r.id);

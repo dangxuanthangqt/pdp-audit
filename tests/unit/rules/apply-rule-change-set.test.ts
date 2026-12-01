@@ -128,6 +128,7 @@ describe('applyRuleChangeSet', () => {
     const h = open();
     const next = realModel();
     next.shared.thresholds.decision = { decided_by: 'Vi', source: 'chat' };
+    delete next.shared.spelling.decision; // the imported model gives every unit a decision: this test needs one without
     next.shared.spelling.brand_words![0] = { value: 'Lovepop', decision: { decided_by: 'Vi', source: 'chat' } };
     applyRuleChangeSet(h, next, SYNC);
     const row = (name: string) => h.sqlite.prepare('select value_json, decision_json from rule_shared where name = ?').get(name) as Record<string, string | null>;

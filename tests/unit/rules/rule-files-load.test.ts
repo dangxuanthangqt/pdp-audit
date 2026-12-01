@@ -24,6 +24,8 @@ import pythonParsed from './python-parsed-rules.json';
 const ROOT = process.cwd();
 const PY_ROOT = path.resolve(ROOT, '..', 'lovepop-pdp-audit');
 const sha = (file: string) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+/** sha256 after CRLF → LF, as `npm run rules:sync` copies it (a Windows checkout of the Python tool may have CRLF). */
+const lfSha = (file: string) => createHash('sha256').update(fs.readFileSync(file, 'latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex');
 
 /** Map → plain JSON-like value with int keys as `$dict` pairs, so it compares with the Python dump. */
 function asPythonDump(v: unknown): unknown {
@@ -41,7 +43,7 @@ describe('rule and config files are byte-identical copies of the Python tool', (
     // are pinned by the committed hash only, never against the live copy.
     if (!file.endsWith('.yaml')) return;
     const original = file.startsWith('rules/') ? path.join(PY_ROOT, 'data', file) : path.join(PY_ROOT, file);
-    if (fs.existsSync(original)) expect(sha(original), `the Python original of ${file} changed since the copy`).toBe(want);
+    if (fs.existsSync(original)) expect(lfSha(original), `the Python original of ${file} changed since the copy (npm run rules:sync)`).toBe(want);
   });
 
   it('covers every YAML file in rules/ and config/', () => {
