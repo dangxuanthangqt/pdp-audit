@@ -73,7 +73,18 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
 - **S11** Marking Done on a product that vanished from the database between page load and click is skipped (the API
   returns it under `skipped`) without a message; a reload shows the real state.
 
+## Image check: points to accept (group E review)
+
+- **Deviation 13, fingerprint:** a migrated image result keeps the fingerprint Python recorded and is recomputed only
+  when Python has none, so a result already stale in Python stays stale (`docs/decisions/python-deviations.md`).
+  Accepted by (name, date): ______
+- **Migrated results have no prompt version:** the 742 results from Python show as one "no version" group in the
+  accuracy table. Only results imported in the app carry a prompt version.
+- **Known limitations 7 and 8** (`docs/image-check/README.md`): `manifest.json` is read without the symlink check
+  used for result files (only fingerprints and a summary come from it), and the stored prompt version is the one in
+  the manifest at prepare time, not necessarily the prompt the grader read.
+
 ## Vi's written confirmation
 
-<!-- Left empty on purpose: Vi writes the date, her name and "I confirm the switch to the new app" here herself. -->
+<!-- Left empty on purpose: Vi writes the date, their name and "I confirm the switch to the new app" here herself. -->
 
