@@ -85,6 +85,8 @@ export function storeImports(h: DbHandle, prepared: PreparedImport[], opts: { mo
   const counts = Object.fromEntries(GRADES.map((g) => [g, 0])) as GradeCounts;
   const all: CleanResult[] = [];
   let promptVersion: string | null = null;
+  // IMMEDIATE: the write lock is taken at the start, so a web write waits for the import (busy_timeout) rather than
+  // the import failing with SQLITE_BUSY_SNAPSHOT after it read a product.
   h.db.transaction((tx) => {
     for (const { payload, results, manifest } of prepared) {
       const checkedAt = pyTruthy(payload.checked_at) ? pyStr(payload.checked_at) : nowIso();
@@ -109,7 +111,7 @@ export function storeImports(h: DbHandle, prepared: PreparedImport[], opts: { mo
         all.push(r);
       }
     }
-  });
+  }, { behavior: 'immediate' });
   return { imported: all.length, counts, collection: prepared.at(-1)?.payload.collection ?? null, issues: all.filter((r) => r.status !== 'PASS'), prompt_version: promptVersion };
 }
 
