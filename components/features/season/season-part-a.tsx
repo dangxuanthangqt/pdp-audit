@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { CountChip } from '@/components/status/count-chip';
@@ -41,7 +42,7 @@ export function SeasonPartA({ view, now }: { view: SeasonView; now: Date }) {
                 <tr key={c.handle} className="border-b border-border align-top">
                   {/* Two tiers: name over handle. A thin edge marks the pinned column while it scrolls (below @4xl). */}
                   <td className="sticky left-0 z-[1] max-w-64 bg-surface px-3 py-2 @max-2xl:max-w-40 @max-4xl:shadow-[inset_-1px_0_0_var(--color-border)]">
-                    <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="font-medium text-pretty hover:underline">{c.title}</Link>
+                    <Link href={`/collections/${encodeURIComponent(c.handle)}`} title={c.title} className={LINK_CHIP_NAME}>{c.title}</Link>
                     <span className="num block truncate text-xs text-muted-foreground" title={c.handle}>{c.handle}</span>
                   </td>
                   <td className={cn(TD, 'num text-right')}>{count(c.products)}</td>

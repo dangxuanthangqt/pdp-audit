@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { Fragment } from 'react';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
@@ -8,7 +9,6 @@ import { CHANGE_SOURCE_LABEL } from './labels/rule-label-text-vi';
 import type { LeafView, OpenChangeSetView, RuleHistoryView } from './rule-history-view-model';
 
 const TD = 'border-b border-border px-3 py-2 align-top';
-const IN_ROW_LINK = 'inline-flex min-h-6 items-center rounded-button px-1 font-medium underline underline-offset-4 transition-colors hover:bg-foreground/8';
 const sourceLabel = (s: string) => CHANGE_SOURCE_LABEL[s as keyof typeof CHANGE_SOURCE_LABEL] ?? s;
 
 /** Past this many characters a cell overflows its max-h-40 (about 640 at text-xs), so only then it takes Tab (keyboard scroll). */
@@ -37,7 +37,7 @@ function LeafRows({ leaves }: { leaves: readonly LeafView[] }) {
         {leaves.map((l) => (
           <tr key={l.id}>
             <th scope="row" className={cn(TD, 'text-left font-normal')}>
-              {l.unitHref ? <Link href={l.unitHref} lang="en" className="font-mono text-xs underline underline-offset-4">{l.unit}</Link> : <span lang="en" className="font-mono text-xs">{l.unit}</span>}
+              {l.unitHref ? <Link href={l.unitHref} lang="en" className={cn(LINK_CHIP, 'font-mono')}>{l.unit}</Link> : <span lang="en" className="font-mono text-xs">{l.unit}</span>}
             </th>
             <td className={cn(TD, 'font-mono text-xs')}>{l.path ? <span lang="en" className="wrap-anywhere">{l.path}</span> : <span className="font-sans text-muted-foreground">cả đơn vị</span>}</td>
             <td className={TD}><JsonCell json={l.oldJson} version={l.oldSchemaVersion} position={l.oldPosition} label={`Cũ — ${l.unit} ${l.path}`} /></td>
@@ -87,7 +87,7 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
                 <td className={cn(TD, 'text-pretty')}>{s.reason ?? '–'}</td>
                 <td className={cn(TD, 'num text-right')}>{s.changeCount}</td>
                 <td className={TD}>
-                  <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} aria-label={`${s.open ? 'Đóng' : 'Mở'} lần thay đổi #${s.id}`} className={IN_ROW_LINK}>
+                  <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} aria-label={`${s.open ? 'Đóng' : 'Mở'} lần thay đổi #${s.id}`} className={LINK_CHIP}>
                     {s.open ? 'Đóng' : 'Mở'}
                   </Link>
                 </td>

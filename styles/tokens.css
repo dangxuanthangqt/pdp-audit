@@ -117,6 +117,14 @@
   /* Điểm cuối gradient nhấn, CHỈ Vivid: `bg-linear-to-r from-primary to-accent-to`. Lấy đúng bảng
      "Gradient nhấn" của brand-tokens.md theo --primary; hai đầu đều đạt từ 5:1 với chữ trắng. */
   --accent-to: #0f766e;  /* cặp của Xanh lá #15803d (bảng "Gradient nhấn" của brand-tokens.md): Xanh ngọc, lệch 33°, chữ trắng 5.47:1 */
+  /* Chip của thứ bấm được trong bảng (link, nút trong dòng): kiểu B người dùng chốt 02/12 — nền trắng, viền xám-mint,
+     bóng 1px, chữ --foreground. Trung tính để không tranh màu với badge trạng thái. Rê: viền đậm lên, nền mint rất nhạt. */
+  --link-chip-fg: var(--foreground);
+  --link-chip-bg: var(--surface);
+  --link-chip-bg-hover: #f7fcf9;
+  --link-chip-border: #d9e4de;
+  --link-chip-border-hover: #9fb3a8;
+  --link-chip-shadow: 0 1px 1px rgb(16 35 26 / 0.04);
   /* =================================================================================================== */
 
   /* Bề mặt của nút phụ, mục sidebar / tab đang chọn. Đậm hơn --item-hover một bậc. */
@@ -247,6 +255,12 @@
   --color-cat-5: var(--cat-5);
   --color-cat-6: var(--cat-6);
   --color-accent-to: var(--accent-to);
+  --color-link-chip: var(--link-chip-fg);
+  --color-link-chip-bg: var(--link-chip-bg);
+  --color-link-chip-bg-hover: var(--link-chip-bg-hover);
+  --color-link-chip-border: var(--link-chip-border);
+  --color-link-chip-border-hover: var(--link-chip-border-hover);
+  --shadow-link-chip: var(--link-chip-shadow);
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
   --color-button-hover: var(--button-hover);

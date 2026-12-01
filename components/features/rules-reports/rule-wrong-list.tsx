@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
 import { formatTimestamp } from '@/components/features/shared/format';
@@ -34,7 +35,7 @@ export function RuleWrongList({ items }: { items: readonly RuleWrongItem[] }) {
                 <tr key={`${r.key}|${r.item}`} className="border-b border-border align-top last:border-b-0">
                   <td className={TD}>
                     {r.handle ? (
-                      <Link href={`/products/${encodeURIComponent(r.handle)}`} className="font-medium text-foreground hover:underline">{r.title ?? r.handle}</Link>
+                      <Link href={`/products/${encodeURIComponent(r.handle)}`} title={r.title ?? r.handle} className={LINK_CHIP_NAME}>{r.title ?? r.handle}</Link>
                     ) : (
                       <span className="font-medium text-foreground">{r.title ?? ''}</span>
                     )}

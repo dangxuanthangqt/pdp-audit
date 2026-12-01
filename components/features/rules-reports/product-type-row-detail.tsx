@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { DecisionLabel } from './decision-label';
 import { COVER_INSIDE_LABEL, NAME_KIND_LABEL } from './labels/rule-label-text-vi';
 import type { NameView, ProductTypeDetailView } from './product-type-detail-view-model';
@@ -15,7 +16,7 @@ function NameBlock({ name }: { name: NameView }) {
       <h3 className={H4}>Tên</h3>
       <p className="flex flex-wrap items-center gap-2 text-sm">
         <span className={PILL}>{NAME_KIND_LABEL[name.kind]}</span>
-        {name.patternSet ? <Link href={name.patternSet.href} lang="en" className="font-mono text-xs underline underline-offset-4">{name.patternSet.name}</Link> : null}
+        {name.patternSet ? <Link href={name.patternSet.href} lang="en" className={`${LINK_CHIP} font-mono`}>{name.patternSet.name}</Link> : null}
       </p>
       {name.patterns.length ? (
         <ul lang="en" className="flex flex-col gap-0.5 text-sm">
@@ -71,7 +72,7 @@ export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView
             <ul className="flex flex-wrap gap-1">
               {detail.catalogRules.map((r) => (
                 <li key={r.id}>
-                  <Link href={r.href} title={r.title} className="inline-flex min-h-6 items-center rounded-full border border-border px-2 font-mono text-xs hover:bg-foreground/8">
+                  <Link href={r.href} title={r.title} className={`${LINK_CHIP} font-mono`}>
                     {r.id}
                   </Link>
                 </li>

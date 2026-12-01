@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { CountChip } from '@/components/status/count-chip';
 import { ScanAge } from '@/components/status/scan-age';
 import type { ChildRow } from '@/lib/views/types';
@@ -41,7 +42,7 @@ export function BubbleTable({ items, source, parentTitle, now }: BubbleTableProp
               <tr key={k.handle} className="border-b border-border last:border-0 [&>td]:px-3 [&>td]:py-2.5">
                 <td className="px-2 py-2">{k.label ?? '–'}</td>
                 <td className="px-2 py-2">
-                  <Link href={`/collections/${encodeURIComponent(k.handle)}`} className="num">
+                  <Link href={`/collections/${encodeURIComponent(k.handle)}`} className={`num ${LINK_CHIP}`}>
                     {k.handle}
                   </Link>
                 </td>

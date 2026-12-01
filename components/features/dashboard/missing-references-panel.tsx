@@ -1,5 +1,7 @@
 import { MagnitudeCount } from '@/components/features/shared/magnitude-count';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
+import { ArrowUpRight } from 'lucide-react';
+import { LINK_CHIP, LINK_CHIP_EXTERNAL } from '@/components/ui/link-chip-classes';
 import { AREAS } from '@/lib/domain/check-items';
 import type { MissingReference } from '@/lib/views/types';
 
@@ -37,14 +39,14 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
                   <td className="px-2 py-2 text-right"><MagnitudeCount value={g.count} max={maxCount} /></td>
                   <td className="num px-2 py-2 text-pretty">{g.prices}</td>
                   <td className="px-2 py-2 text-xs">
-                    {g.examples.map((e, i) => (
-                      <span key={e.handle}>
-                        {i > 0 ? ', ' : ''}
-                        <a href={productPageUrl(storefrontUrl, e.handle)} target="_blank" rel="noopener noreferrer" title={e.title ?? undefined} className="num">
+                    <span className="flex flex-wrap gap-1">
+                      {g.examples.map((e) => (
+                        <a key={e.handle} href={productPageUrl(storefrontUrl, e.handle)} target="_blank" rel="noopener noreferrer" title={e.title ?? undefined} className={`num ${LINK_CHIP} ${LINK_CHIP_EXTERNAL}`}>
                           {e.sku || e.handle}
+                          <ArrowUpRight aria-hidden="true" className="size-3" />
                         </a>
-                      </span>
-                    ))}
+                      ))}
+                    </span>
                   </td>
                 </tr>
               ))}

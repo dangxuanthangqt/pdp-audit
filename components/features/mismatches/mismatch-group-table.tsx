@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { LINK_CHIP, LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { createDataTableColumnHelper, DataTable } from '@/components/data-table/data-table';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { MismatchGroup } from '@/lib/views/types';
@@ -12,9 +13,9 @@ const COLUMNS = col.columns([
   col.accessor((i) => i.title ?? i.handle, {
     id: 'title',
     header: 'Sản phẩm',
-    // Same name link as /collections (collections-table.tsx): medium weight, underline on hover only.
+    // Same name chip as /collections (collections-table.tsx).
     cell: ({ row: { original: i } }) => (
-      <Link href={`/products/${encodeURIComponent(i.handle)}`} className="font-medium text-pretty hover:underline">
+      <Link href={`/products/${encodeURIComponent(i.handle)}`} title={i.title ?? i.handle} className={LINK_CHIP_NAME}>
         {i.title ?? i.handle}
       </Link>
     ),
@@ -25,12 +26,12 @@ const COLUMNS = col.columns([
     id: 'collections',
     header: 'Collection',
     enableSorting: false,
-    // Each link is 24px tall (py-1) so it can be hit at 375px; -my-1 gives the row back the padding of the first and last line.
+    // Each chip is 24px tall so it can be hit at 375px.
     cell: ({ row: { original: i } }) => (
-      <span className="-my-1 flex flex-wrap gap-x-3 text-xs">
+      <span className="flex flex-wrap gap-1 text-xs">
         {i.collections.length
           ? i.collections.map((c) => (
-              <Link key={c} href={`/collections/${encodeURIComponent(c)}`} className="inline-block py-1 hover:underline">
+              <Link key={c} href={`/collections/${encodeURIComponent(c)}`} title={c} className={LINK_CHIP}>
                 {c}
               </Link>
             ))

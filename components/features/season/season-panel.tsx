@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LINK_CHIP, LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { ChevronRight } from 'lucide-react';
 import { Banner } from '@/components/shell/banner';
 import { formatDay, percent } from '@/components/features/shared/format';
@@ -33,7 +34,7 @@ function CollectionsCell({ s }: { s: SeasonSummary }) {
         {s.collections.length ? (
           s.collections.map((c) => (
             <li key={c.handle} className="text-pretty">
-              <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="font-medium hover:underline">{c.title}</Link>
+              <Link href={`/collections/${encodeURIComponent(c.handle)}`} title={c.title} className={cn(LINK_CHIP_NAME, 'text-xs leading-5')}>{c.title}</Link>
               {/* nbsp keeps the "·" on the name's line (it fell to the start of a line at 375–1024). */}
               <span className="num text-muted-foreground">{c.scanned ? ` · ${c.products ?? 0} sản phẩm, ${c.fail} lỗi, ${c.done} Done` : ' · chưa quét'}</span>
             </li>
@@ -100,7 +101,7 @@ export function SeasonPanel({ panel, jobDisabledReason }: SeasonPanelProps) {
                 <tr key={s.slug} className={cn('border-b border-border align-top', NARROW_ROW)}>
                   <td className={cn(TD, 'whitespace-nowrap @max-4xl:col-start-1 @max-4xl:row-start-1')}>
                     {/* Truncated with the full name in title: a long occasion must not push the table wider. */}
-                    <Link href={`/season/${encodeURIComponent(s.slug)}`} title={label} className="-my-0.5 block max-w-56 truncate py-0.5 font-medium hover:underline">{label}</Link>
+                    <Link href={`/season/${encodeURIComponent(s.slug)}`} title={label} className={cn(LINK_CHIP, 'max-w-56 truncate align-top')}>{label}</Link>
                   </td>
                   <td className={cn(TD, 'whitespace-nowrap @max-4xl:col-span-2 @max-4xl:row-start-2')} title={`Nguồn: ${u.source}${u.other_sources ? `. Nguồn khác: ${u.other_sources}` : ''}`}>
                     {date_label}
@@ -112,7 +113,7 @@ export function SeasonPanel({ panel, jobDisabledReason }: SeasonPanelProps) {
                     {/* Column name in the two-tier row only: the header row is hidden there. Not aria-hidden: WebKit drops
                         table roles once `display` is overridden, and then this is the only context for the bare number. */}
                     <span className="mr-1 text-xs text-muted-foreground @4xl:hidden">{ODOO_HEADER}:</span>
-                    <Link href={`/season/${encodeURIComponent(s.slug)}`} className="num -my-0.5 inline-block min-w-6 py-0.5 text-right font-medium @max-4xl:text-left hover:underline">{s.part_b.toLocaleString('en-US')}</Link>
+                    <Link href={`/season/${encodeURIComponent(s.slug)}`} className={cn(LINK_CHIP, 'num min-w-6 text-center')}>{s.part_b.toLocaleString('en-US')}</Link>
                     {s.not_loaded || s.stale ? <span className="ml-1 text-xs text-muted-foreground" title="Có danh sách collection chưa tải hoặc cũ hơn 24 giờ: mở trang mùa và bấm Làm mới">(xấp xỉ)</span> : null}
                   </td>
                 </tr>

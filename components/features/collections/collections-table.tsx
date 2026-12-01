@@ -2,6 +2,7 @@
 
 import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import { LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { useMemo } from 'react';
 import { createDataTableColumnHelper, DataTable } from '@/components/data-table/data-table';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
@@ -19,12 +20,12 @@ const buildColumns = (now: Date) => col.columns([
   col.accessor('title', {
     header: 'Tên',
     cell: ({ row: { original: c } }) => (
-      <div className="flex flex-col">
-        {/* py-0.5 lifts the hit area to 24px on a one-line name (probe P4–P17, 375px). */}
-        <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="inline-block self-start py-0.5 font-medium text-pretty hover:underline">
+      <div>
+        {/* Clickable = chip (link-chip-classes.ts). Plain block parent: a flex parent would blockify the inline chip. */}
+        <Link href={`/collections/${encodeURIComponent(c.handle)}`} title={c.title} className={LINK_CHIP_NAME}>
           {c.title}
         </Link>
-        {c.via?.[0] ? <span className="text-xs text-pretty text-foreground-muted">bubble “{c.via[0][1] ?? '–'}” trên {c.via[0][0]}</span> : null}
+        {c.via?.[0] ? <span className="block text-xs text-pretty text-foreground-muted">bubble “{c.via[0][1] ?? '–'}” trên {c.via[0][0]}</span> : null}
       </div>
     ),
   }),
