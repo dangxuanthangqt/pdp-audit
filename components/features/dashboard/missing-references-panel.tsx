@@ -1,7 +1,9 @@
+import { useTranslations } from 'next-intl';
 import { MagnitudeCount } from '@/components/features/shared/magnitude-count';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { ArrowUpRight } from 'lucide-react';
 import { LINK_CHIP, LINK_CHIP_EXTERNAL } from '@/components/ui/link-chip-classes';
+import { formatInteger } from '@/i18n/format-integer';
 import { AREAS } from '@/lib/domain/check-items';
 import type { MissingReference } from '@/lib/views/types';
 
@@ -14,21 +16,22 @@ export const productPageUrl = (storefrontUrl: string, handle: string): string =>
  * `storefrontUrl` is read on the server (baseUrl() in the page) and passed down: this file stays free of node-only imports.
  */
 export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: readonly MissingReference[]; storefrontUrl: string }) {
+  const t = useTranslations('dashboard.missingRefs');
   const maxCount = Math.max(0, ...groups.map((g) => g.count));
   return (
-    <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references" className="dash-enter dash-i-7 scroll-mt-24">
+    <Panel title={<>{t('title')}<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={t('count', { n: groups.length, shown: formatInteger(groups.length) })} id="missing-references" className="dash-enter dash-i-7 scroll-mt-24">
       {groups.length ? (
-        <div role="region" aria-label="Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
+        <div role="region" aria-label={t('tableRegion')} tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full min-w-[48rem] border-collapse text-sm">
-            <caption className="sr-only">Các nhóm thiếu giá hoặc quy tắc tham chiếu</caption>
+            <caption className="sr-only">{t('caption')}</caption>
             <thead>
               {/* Header row as the shared DataTable (phase 03): muted 12px/500, hairline --border; first column pinned under sm. */}
               <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
-                <th scope="col" className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">Nhóm check</th>
-                <th scope="col" className="px-2 py-2">Đang thiếu</th>
-                <th scope="col" className="px-2 py-2 text-right">SKU</th>
-                <th scope="col" className="px-2 py-2">Giá trên site</th>
-                <th scope="col" className="px-2 py-2">Ví dụ</th>
+                <th scope="col" className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">{t('columns.area')}</th>
+                <th scope="col" className="px-2 py-2">{t('columns.missing')}</th>
+                <th scope="col" className="px-2 py-2 text-right">{t('columns.sku')}</th>
+                <th scope="col" className="px-2 py-2">{t('columns.sitePrices')}</th>
+                <th scope="col" className="px-2 py-2">{t('columns.examples')}</th>
               </tr>
             </thead>
             <tbody>
@@ -54,7 +57,7 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
           </table>
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">Không có trường hợp nào trong các collection đã quét.</p>
+        <p className="text-sm text-foreground-body">{t('empty')}</p>
       )}
     </Panel>
   );

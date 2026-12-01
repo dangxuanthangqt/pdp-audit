@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { CatalogHealthPanel } from '@/components/features/dashboard/catalog-health-panel';
 import { CollectionHeatmap } from '@/components/features/dashboard/collection-heatmap';
 import { DataAgeBar } from '@/components/features/dashboard/data-age-bar';
@@ -22,7 +23,8 @@ export const dynamic = 'force-dynamic';
 export default async function DashboardPage() {
   const loaded = await loadDashboard({ showAll: false });
   const rules = readRuleStatus();
-  const header = <PageHeader title="Dashboard" description="Tổng quan kết quả kiểm tra PDP và việc nên làm trước." />;
+  const t = await getTranslations('dashboard');
+  const header = <PageHeader title={t('title')} description={t('description')} />;
   if (loaded.state !== 'ok') {
     return (
       <>
@@ -39,9 +41,9 @@ export default async function DashboardPage() {
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        description="Tổng quan kết quả kiểm tra PDP và việc nên làm trước."
-        actions={<ExcelDownloadLink href="/api/export" label="Xuất Excel mọi collection đã quét" />}
+        title={t('title')}
+        description={t('description')}
+        actions={<ExcelDownloadLink href="/api/export" label={t('exportAll')} />}
       />
       <RuleProblemNotice status={dataRules} />
       <DataAgeBar
@@ -54,7 +56,7 @@ export default async function DashboardPage() {
       <UnknownOdooValuesBanner />
       <JobStrip />
       {/* One region for every summary number: E2E and axe find the tiles by this name. */}
-      <section aria-label="Số liệu tổng" className="dash-stats flex flex-col gap-5">
+      <section aria-label={t('statsRegion')} className="dash-stats flex flex-col gap-5">
         <div className="dash-row grid gap-5">
           <CatalogHealthPanel audited={d.tiles.audited} health={d.health} />
           <ReviewTiles reviews={d.reviews} tiles={d.tiles} />

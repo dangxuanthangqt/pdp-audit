@@ -21,10 +21,11 @@ interface Tile {
  * right before the label <p>: tests/e2e/dashboard.spec.ts reads `preceding-sibling::p[1]` of each label.
  */
 export function ReviewTiles({ reviews, tiles }: { reviews: Dashboard['reviews']; tiles: Dashboard['tiles'] }) {
+  const t = useTranslations('dashboard.tiles');
   const tReview = useTranslations('common.review');
   const items: Tile[] = [
     {
-      label: `Review ${tReview('OK')}`,
+      label: t('reviewOk', { status: tReview('OK') }),
       value: reviews.ok,
       icon: REVIEW_META.OK.icon,
       tone: REVIEW_META.OK.tone,
@@ -36,13 +37,13 @@ export function ReviewTiles({ reviews, tiles }: { reviews: Dashboard['reviews'];
       tone: REVIEW_META.FIXED.tone,
     },
     {
-      label: `Dòng đã đánh dấu “${tReview('NEEDS_FIX')}”`,
+      label: t('needsFix', { status: tReview('NEEDS_FIX') }),
       value: tiles.needs_fix,
       icon: REVIEW_META.NEEDS_FIX.icon,
       tone: REVIEW_META.NEEDS_FIX.tone,
     },
     {
-      label: 'Sản phẩm đã Done',
+      label: t('done'),
       value: tiles.done,
       icon: CheckCircle2,
       tone: STATUS_META.PASS.tone,

@@ -1,1 +1,70 @@
-{}
+{
+  "title": "Dashboard",
+  "description": "Tổng quan kết quả kiểm tra PDP và việc nên làm trước.",
+  "exportAll": "Xuất Excel mọi collection đã quét",
+  "statsRegion": "Số liệu tổng",
+  "dataAge": {
+    "region": "Tuổi dữ liệu",
+    "catalog": "Catalog",
+    "odoo": "Odoo",
+    "odooWithSource": "Odoo ({source})",
+    "homeLinks": "Link trang chủ",
+    "holidays": "Lịch lễ",
+    "catalogCount": "Catalog: <num>{count}</num> sản phẩm",
+    "rulesModified": "Quy tắc đổi lần cuối: <num>{at}</num>",
+    "refreshCatalog": "Làm mới catalog"
+  },
+  "health": {
+    "title": "Sức khoẻ catalog",
+    "audited": "Sản phẩm đã kiểm tra",
+    "buckets": {
+      "clean": "Không cần xử lý",
+      "manual_only": "Còn kiểm thủ công",
+      "fail": "Có lỗi",
+      "noref_only": "Chỉ thiếu tham chiếu"
+    },
+    "ringLabel": "{percent}% không cần xử lý",
+    "ringCaption": "không cần xử lý",
+    "note": "Số liệu tính trên các sản phẩm đã quét và chưa Done."
+  },
+  "tiles": {
+    "reviewOk": "Review {status}",
+    "needsFix": "Dòng đã đánh dấu “{status}”",
+    "done": "Sản phẩm đã Done"
+  },
+  "heatmap": {
+    "title": "Collection nhiều lỗi nhất",
+    "allCollections": "{n, plural, other {Xem {shown} collection đang bán}}",
+    "cellCount": "{fail}/{products} lỗi",
+    "scale": "≥ 20% sản phẩm có lỗi"
+  },
+  "todo": {
+    "title": "Việc cần làm",
+    "fail": "Có dòng Lỗi",
+    "failHint": "Sửa trên site hoặc đánh dấu quy tắc sai",
+    "manual": "Có dòng Kiểm thủ công",
+    "manualHint": "Quy tắc không tự kết luận được",
+    "noReference": "Có dòng Thiếu tham chiếu",
+    "noReferenceHint": "Nạp lại file Odoo ở Nguồn dữ liệu",
+    "pendingImages": "Kiểm tra ảnh đang chờ"
+  },
+  "reopened": {
+    "title": "Done bị mở lại vì site đổi",
+    "count": "{n, plural, other {{shown} sản phẩm}}",
+    "reopenedOn": "mở lại {day}: "
+  },
+  "missingRefs": {
+    "title": "Thiếu giá tham chiếu",
+    "count": "{n, plural, other {{shown} nhóm}}",
+    "tableRegion": "Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các nhóm thiếu giá hoặc quy tắc tham chiếu",
+    "columns": {
+      "area": "Nhóm check",
+      "missing": "Đang thiếu",
+      "sku": "SKU",
+      "sitePrices": "Giá trên site",
+      "examples": "Ví dụ"
+    },
+    "empty": "Không có trường hợp nào trong các collection đã quét."
+  }
+}

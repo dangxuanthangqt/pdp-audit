@@ -1,14 +1,17 @@
 import { History } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { formatDay } from '@/components/features/shared/format';
+import { formatInteger } from '@/i18n/format-integer';
 import type { Dashboard } from '@/lib/views/types';
 
 /** Products marked Done whose page changed afterwards: they are open again and show what changed. */
 export function ReopenedPanel({ items }: { items: Dashboard['reopened'] }) {
+  const t = useTranslations('dashboard.reopened');
   if (!items.length) return null;
   return (
-    <Panel title="Done bị mở lại vì site đổi" hint={`${items.length} sản phẩm`} id="reopened" className="dash-enter dash-i-6">
+    <Panel title={t('title')} hint={t('count', { n: items.length, shown: formatInteger(items.length) })} id="reopened" className="dash-enter dash-i-6">
       {/* Tone in the icon tile only (Mint sương): an orange fill on every row made this list the loudest block of the page. */}
       <ul className="flex flex-col divide-y divide-border">
         {items.map((r) => (
@@ -19,7 +22,7 @@ export function ReopenedPanel({ items }: { items: Dashboard['reopened'] }) {
             <span className="min-w-0 self-center text-pretty">
               {r.handle ? <Link href={`/products/${encodeURIComponent(r.handle)}`} className="font-medium underline underline-offset-2">{r.title ?? r.key}</Link> : (r.title ?? r.key)}
               {' · '}
-              <span>mở lại {formatDay(r.reopened_at)}: </span>
+              <span>{t('reopenedOn', { day: formatDay(r.reopened_at) })}</span>
               <span lang="en" className="text-muted-foreground">{r.reopen_diff.join('; ')}</span>
             </span>
           </li>

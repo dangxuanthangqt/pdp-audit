@@ -1,1 +1,70 @@
-{}
+{
+  "title": "Dashboard",
+  "description": "Overview of the PDP check results and what to do first.",
+  "exportAll": "Export Excel of every scanned collection",
+  "statsRegion": "Summary figures",
+  "dataAge": {
+    "region": "Data age",
+    "catalog": "Catalog",
+    "odoo": "Odoo",
+    "odooWithSource": "Odoo ({source})",
+    "homeLinks": "Home page links",
+    "holidays": "Holiday calendar",
+    "catalogCount": "Catalog: <num>{count}</num> products",
+    "rulesModified": "Rules last changed: <num>{at}</num>",
+    "refreshCatalog": "Refresh catalog"
+  },
+  "health": {
+    "title": "Catalog health",
+    "audited": "Products checked",
+    "buckets": {
+      "clean": "Nothing to do",
+      "manual_only": "Manual check left",
+      "fail": "Has Fail",
+      "noref_only": "No reference only"
+    },
+    "ringLabel": "{percent}% need nothing",
+    "ringCaption": "need nothing",
+    "note": "Figures cover products that are scanned and not Done."
+  },
+  "tiles": {
+    "reviewOk": "Review {status}",
+    "needsFix": "Rows marked “{status}”",
+    "done": "Products Done"
+  },
+  "heatmap": {
+    "title": "Collections with most Fail",
+    "allCollections": "{n, plural, one {View {shown} collection on sale} other {View {shown} collections on sale}}",
+    "cellCount": "{fail}/{products} Fail",
+    "scale": "≥ 20% of products Fail"
+  },
+  "todo": {
+    "title": "To do",
+    "fail": "Rows with Fail",
+    "failHint": "Fix on the site or mark the rule as wrong",
+    "manual": "Rows with Manual check",
+    "manualHint": "The rule cannot decide on its own",
+    "noReference": "Rows with No reference",
+    "noReferenceHint": "Reload the Odoo file in Data sources",
+    "pendingImages": "Image checks pending"
+  },
+  "reopened": {
+    "title": "Done reopened because the site changed",
+    "count": "{n, plural, one {{shown} product} other {{shown} products}}",
+    "reopenedOn": "reopened {day}: "
+  },
+  "missingRefs": {
+    "title": "Missing reference prices",
+    "count": "{n, plural, one {{shown} group} other {{shown} groups}}",
+    "tableRegion": "Missing references table (scroll sideways if needed)",
+    "caption": "Groups missing a reference price or rule",
+    "columns": {
+      "area": "Check group",
+      "missing": "Missing",
+      "sku": "SKU",
+      "sitePrices": "Site price",
+      "examples": "Examples"
+    },
+    "empty": "No cases in the scanned collections."
+  }
+}

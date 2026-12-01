@@ -1,7 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { formatInteger } from '@/i18n/format-integer';
 import { fetchJobSnapshot, isTerminal, jobSnapshotSchema, type JobSnapshot } from '@/lib/ui/job-snapshot';
 
 const POLL_MS = 2000;
@@ -28,6 +30,7 @@ async function findRunningJob(signal: AbortSignal): Promise<JobSnapshot | null> 
  */
 export function JobStrip() {
   const router = useRouter();
+  const t = useTranslations('common.job');
   const [job, setJob] = useState<JobSnapshot | null>(null);
 
   useEffect(() => {
@@ -75,7 +78,8 @@ export function JobStrip() {
   const total = job.progress_total;
   const determinate = total !== null && total > 0;
   const percent = determinate ? Math.min(100, Math.round((job.progress_current / total) * 100)) : null;
-  const text = `Đang chạy${determinate ? ` · ${job.progress_current}/${total}` : ''}`;
+  const running = t('status.running');
+  const text = determinate ? t('progressText', { status: running, current: formatInteger(job.progress_current), total: formatInteger(total) }) : running;
 
   return (
     <div className="dash-enter dash-i-1 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card bg-surface px-4 py-3.5 shadow-card sm:px-5">
@@ -86,7 +90,7 @@ export function JobStrip() {
       </p>
       <div
         role="progressbar"
-        aria-label={`Tiến độ job #${job.id}`}
+        aria-label={t('progressLabel', { id: String(job.id) })}
         aria-valuemin={0}
         aria-valuemax={determinate ? total : undefined}
         aria-valuenow={determinate ? job.progress_current : undefined}

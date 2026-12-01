@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import type { LucideIcon } from 'lucide-react';
 import { Panel } from '@/components/features/shared/panel';
 import { STATUS_META } from '@/lib/ui/status-meta';
@@ -22,33 +23,34 @@ interface Todo {
  * count on the right. "Review đang chờ sửa" of the mock is not repeated here: it is the "Cần sửa" tile beside it.
  */
 export function TodoQueue({ tiles }: { tiles: Dashboard['tiles'] }) {
+  const t = useTranslations('dashboard.todo');
   const items: Todo[] = [
     {
-      label: 'Có dòng Lỗi',
-      hint: 'Sửa trên site hoặc đánh dấu quy tắc sai',
+      label: t('fail'),
+      hint: t('failHint'),
       value: tiles.fail,
       href: '/collections?scanned=1',
       icon: STATUS_META.FAIL.icon,
       tone: STATUS_META.FAIL.tone,
     },
     {
-      label: 'Có dòng Kiểm thủ công',
-      hint: 'Quy tắc không tự kết luận được',
+      label: t('manual'),
+      hint: t('manualHint'),
       value: tiles.manual,
       href: '/collections?scanned=1',
       icon: STATUS_META.MANUAL.icon,
       tone: STATUS_META.MANUAL.tone,
     },
     {
-      label: 'Có dòng Thiếu tham chiếu',
-      hint: 'Nạp lại file Odoo ở Nguồn dữ liệu',
+      label: t('noReference'),
+      hint: t('noReferenceHint'),
       value: tiles.no_reference,
       href: '#missing-references',
       icon: STATUS_META.NO_REFERENCE.icon,
       tone: STATUS_META.NO_REFERENCE.tone,
     },
     {
-      label: 'Kiểm tra ảnh đang chờ',
+      label: t('pendingImages'),
       value: tiles.pending_images,
       href: '/image-check',
       icon: STATUS_META.PENDING.icon,
@@ -56,7 +58,7 @@ export function TodoQueue({ tiles }: { tiles: Dashboard['tiles'] }) {
     },
   ];
   return (
-    <Panel id="todo-queue" title="Việc cần làm" className="dash-enter dash-i-5 self-start">
+    <Panel id="todo-queue" title={t('title')} className="dash-enter dash-i-5 self-start">
       <ul className="-mx-2 flex flex-col gap-1">
         {items.map(({ label, hint, value, href, icon: Icon, tone }) => (
           <li key={label}>

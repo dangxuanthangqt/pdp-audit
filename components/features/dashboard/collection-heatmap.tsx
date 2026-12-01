@@ -1,8 +1,10 @@
 import { Library } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { buttonVariants } from '@/components/ui/button';
+import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import type { DashboardCollection } from '@/lib/views/types';
 
@@ -41,10 +43,11 @@ export function worstCollections(rows: readonly DashboardCollection[], limit = M
 
 /** "Xem N collection đang bán": the link that used to sit alone at the end of the page (existing copy). */
 function AllCollectionsLink({ onSite }: { onSite: number }) {
+  const t = useTranslations('dashboard.heatmap');
   return (
     <Link href="/collections" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
       <Library aria-hidden="true" />
-      Xem {onSite} collection đang bán
+      {t('allCollections', { n: onSite, shown: formatInteger(onSite) })}
     </Link>
   );
 }
@@ -55,6 +58,7 @@ function AllCollectionsLink({ onSite }: { onSite: number }) {
  * is not drawn and only the collections link stays (no new empty-state copy).
  */
 export function CollectionHeatmap({ collections, onSite }: { collections: readonly DashboardCollection[]; onSite: number }) {
+  const t = useTranslations('dashboard.heatmap');
   const cells = worstCollections(collections);
   if (!cells.length) {
     return (
@@ -64,7 +68,7 @@ export function CollectionHeatmap({ collections, onSite }: { collections: readon
     );
   }
   return (
-    <Panel id="collection-heatmap" title="Collection nhiều lỗi nhất" actions={<AllCollectionsLink onSite={onSite} />} className="dash-enter dash-i-4">
+    <Panel id="collection-heatmap" title={t('title')} actions={<AllCollectionsLink onSite={onSite} />} className="dash-enter dash-i-4">
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.25rem,1fr))] gap-2.5">
         {cells.map((c, i) => (
           <li key={c.handle} className="min-w-0">
@@ -78,7 +82,7 @@ export function CollectionHeatmap({ collections, onSite }: { collections: readon
               <span className="truncate text-xs text-muted-foreground">{c.title}</span>
               <strong className="num mt-1.5 text-xl font-bold">{pct(c.rate)}</strong>
               <span className="num truncate text-xs text-muted-foreground">
-                {c.fail}/{c.products.toLocaleString('en-US')} lỗi
+                {t('cellCount', { fail: formatInteger(c.fail), products: formatInteger(c.products) })}
               </span>
             </Link>
           </li>
@@ -87,7 +91,7 @@ export function CollectionHeatmap({ collections, onSite }: { collections: readon
       <div aria-hidden="true" className="flex items-center gap-2 text-xs text-muted-foreground">
         <span>0%</span>
         <i className="dash-heat-scale h-1.5 max-w-56 flex-1 rounded-full" />
-        <span>≥ 20% sản phẩm có lỗi</span>
+        <span>{t('scale')}</span>
       </div>
     </Panel>
   );
