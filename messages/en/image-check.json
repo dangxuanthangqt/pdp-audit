@@ -66,7 +66,7 @@
   "grade": {
     "title": "Run /check-images in Claude Code",
     "stateNeedsPrepare": "Needs step 1 first",
-    "stateResults": "{n, plural, one {{shown} results file} other {{shown} results files}}",
+    "stateResults": "{n, plural, one {{shown} result file} other {{shown} results files}}",
     "stateWaiting": "Waiting for Claude Code",
     "openClaude": "Open Claude Code in the app folder (the folder that holds <code>ai-queue/</code>).",
     "typeCommand": "Type the command below. Claude Code looks at the images, grades them and writes the results to <code>ai-queue/{collection}/results/</code>.",
@@ -81,7 +81,7 @@
   },
   "import": {
     "title": "Import results",
-    "stateFiles": "{n, plural, one {{shown} results file} other {{shown} results files}}",
+    "stateFiles": "{n, plural, one {{shown} result file} other {{shown} results files}}",
     "stateNone": "No results file",
     "intro": "The app reads <code>ai-queue/{collection}/results/*.json</code>, checks each file, then stores them. One error in any file and nothing is stored.",
     "file": "File to import",
@@ -112,15 +112,15 @@
     "reading": "Reading progress…",
     "factsLabel": "Overall progress",
     "checked": "Checked",
-    "pending": "Waiting",
-    "pendingSentiment": "Waiting · sentiment",
-    "pendingOther": "Waiting · other",
+    "pending": "Pending",
+    "pendingSentiment": "Pending · sentiment",
+    "pendingOther": "Pending · other",
     "tableRegion": "Progress per collection (scroll sideways if needed)",
     "caption": "Image check progress of the collection and its bubbles",
     "columns": {
       "collection": "Collection",
       "products": "Products",
-      "pending": "Waiting",
+      "pending": "Pending",
       "checked": "Checked"
     },
     "main": "Main page",
@@ -142,7 +142,7 @@
       "byCheck": "<en>{check}</en> (correct/incorrect)"
     },
     "noVersion": "No version",
-    "legend": "Accuracy colours: green from {good}%, amber from {fair}%, red below {fair}%."
+    "legend": "Accuracy colors: green from {good}%, amber from {fair}%, red below {fair}%."
   },
   "feedback": {
     "heading": "Was Claude Code right or wrong?",

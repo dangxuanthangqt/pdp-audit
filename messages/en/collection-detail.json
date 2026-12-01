@@ -23,7 +23,7 @@
     "done": "<num>{shown}</num> Done",
     "lastScanned": "last scanned {at}",
     "neverScanned": "not scanned",
-    "gridSource": "Product list = live collection page ({grid} products, from Constructor <num>{constructorId}</num>) · Shopify: {shopify} products",
+    "gridSource": "Product list = live collection page ({gridN, plural, one {{grid} product} other {{grid} products}}, from Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, one {{shopify} product} other {{shopify} products}}",
     "gridOnly": "{n, plural, one {{shown} only on the live page} other {{shown} only on the live page}}",
     "shopifyOnly": "{n, plural, one {{shown} in Shopify but not on the live page} other {{shown} in Shopify but not on the live page}}",
     "gridError": "Could not read the live product grid",

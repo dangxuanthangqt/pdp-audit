@@ -9,6 +9,16 @@
     "category": "Danh mục",
     "product_type": "Loại sản phẩm"
   },
+  "fieldsInline": {
+    "product_configuration": "cấu hình",
+    "recipient": "người nhận",
+    "occasion": "dịp",
+    "license_name": "license",
+    "shopify_status": "trạng thái Shopify",
+    "sales_channels": "kênh bán",
+    "category": "danh mục",
+    "product_type": "loại sản phẩm"
+  },
   "banner": {
     "title": "{n, plural, other {Odoo có {shown} giá trị chưa có trong quy tắc}}",
     "value": "{n, plural, other {Odoo có giá trị {field} mới: ''<en>{value}</en>'' (<num>{shown}</num> sản phẩm)}}",

@@ -86,7 +86,7 @@
     "undo": "Undo Done",
     "undoTitle": "Undo Done?",
     "undoDescription": "{title} will be checked again on the next scan.",
-    "undone": "Done undone",
+    "undone": "Done removed",
     "noteLabel": "Done note of {title}",
     "draftLabel": "Note for Done on {title}",
     "notePlaceholder": "Done note",

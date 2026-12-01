@@ -9,6 +9,16 @@
     "category": "Category",
     "product_type": "Product type"
   },
+  "fieldsInline": {
+    "product_configuration": "configuration",
+    "recipient": "recipient",
+    "occasion": "occasion",
+    "license_name": "license",
+    "shopify_status": "Shopify status",
+    "sales_channels": "sales channels",
+    "category": "category",
+    "product_type": "product type"
+  },
   "banner": {
     "title": "{n, plural, one {Odoo has {shown} value the rules do not name yet} other {Odoo has {shown} values the rules do not name yet}}",
     "value": "{n, plural, one {Odoo has a new {field} value: ''<en>{value}</en>'' (<num>{shown}</num> product)} other {Odoo has a new {field} value: ''<en>{value}</en>'' (<num>{shown}</num> products)}}",

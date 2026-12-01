@@ -23,7 +23,7 @@
     "done": "<num>{shown}</num> đã Done",
     "lastScanned": "quét lần cuối {at}",
     "neverScanned": "chưa quét",
-    "gridSource": "Danh sách sản phẩm = trang collection live ({grid} sản phẩm, từ Constructor <num>{constructorId}</num>) · Shopify: {shopify} sản phẩm",
+    "gridSource": "Danh sách sản phẩm = trang collection live ({gridN, plural, other {{grid} sản phẩm}}, từ Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, other {{shopify} sản phẩm}}",
     "gridOnly": "{n, plural, other {{shown} chỉ có trên trang live}}",
     "shopifyOnly": "{n, plural, other {{shown} có trong Shopify nhưng không có trên trang live}}",
     "gridError": "Không đọc được lưới sản phẩm live",

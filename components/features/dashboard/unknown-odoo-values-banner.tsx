@@ -12,7 +12,6 @@ const SHOWN = 3;
 /** The loader lists 50 by default; the title counts every new value, so all rows are read (a few dozen at most). */
 const ALL_ROWS = Number.MAX_SAFE_INTEGER;
 /** Field label inside a sentence: lower-case first letter ("license", "trạng thái Shopify"). */
-const fieldInSentence = (label: string) => label.charAt(0).toLocaleLowerCase('vi') + label.slice(1);
 
 /**
  * Dashboard notice (plan 261201-1558 phase 10, user decision): only the values an Odoo load saw as new (`isNew`) and no
@@ -33,7 +32,7 @@ export async function UnknownOdooValuesBanner() {
         {fresh.slice(0, SHOWN).map((v) => (
           <li key={`${v.field}\u0000${v.value}`}>
             {t.rich('banner.value', {
-              field: fieldInSentence(t(`fields.${v.field}`)),
+              field: t(`fieldsInline.${v.field}`),
               value: v.value,
               n: v.products,
               shown: formatInteger(v.products),

@@ -40,7 +40,9 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
           : d.show_all
             ? t('scope.all', { n: d.collections_total, shown: formatInteger(d.collections_total) })
             : t('scope.onSite', {
+                onSiteN: d.collections_on_site,
                 onSite: formatInteger(d.collections_on_site),
+                hiddenN: d.collections_total - d.collections_on_site,
                 at: formatTimestamp(d.site_links_refreshed_at),
                 hidden: formatInteger(d.collections_total - d.collections_on_site),
               })}{' '}

@@ -59,8 +59,10 @@ function ListSource({ view }: { view: CollectionView }) {
     return (
       <p>
         {t.rich('gridSource', {
+          gridN: view.grid_count,
           grid: formatInteger(view.grid_count),
           constructorId: view.constructor_id ?? '–',
+          shopifyN: view.shopify_count ?? 0,
           shopify: formatInteger(view.shopify_count ?? 0),
           num: (chunks) => <span className="num">{chunks}</span>,
         })}
