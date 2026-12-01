@@ -169,6 +169,38 @@
   to { opacity: 1; scale: 1; }
 }
 
+/* Phase 02 shell motion (layouts/overlay.md "Chuyển động"). Drawer: translate only from the right edge, its scrim fades on the
+   same beat (both drive Radix Presence, which waits for keyframes). Toasts slide their own height from the nearest screen
+   edge: top under sm, bottom from sm. The reduced-motion block below shortens all of them to ~0. */
+@keyframes drawer-slide-in {
+  from { translate: 100% 0; }
+  to { translate: 0 0; }
+}
+@keyframes drawer-slide-out {
+  from { translate: 0 0; }
+  to { translate: 100% 0; }
+}
+@keyframes scrim-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes toast-in-bottom {
+  from { translate: 0 100%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes toast-in-top {
+  from { translate: 0 -100%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes toast-out-bottom {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 100%; opacity: 0; }
+}
+@keyframes toast-out-top {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 -100%; opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

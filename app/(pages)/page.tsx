@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { DataAgeBar } from '@/components/features/dashboard/data-age-bar';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import { MissingReferencesPanel } from '@/components/features/dashboard/missing-references-panel';
-import { OpenCollectionForm } from '@/components/features/dashboard/open-collection-form';
 import { ReopenedPanel } from '@/components/features/dashboard/reopened-panel';
 import { SummaryTiles } from '@/components/features/dashboard/summary-tiles';
 import { SeasonPanel } from '@/components/features/season/season-panel';
@@ -45,7 +44,6 @@ export default async function DashboardPage() {
       <ReopenedPanel items={d.reopened} />
       <MissingReferencesPanel groups={d.missing_refs} storefrontUrl={baseUrl()} />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <OpenCollectionForm />
         <Link href="/collections" className={cn(buttonVariants({ variant: 'secondary' }))}>
           <Library aria-hidden="true" />
           Xem {d.collections_on_site} collection đang bán

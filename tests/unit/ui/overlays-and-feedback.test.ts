@@ -150,7 +150,7 @@ describe('Toast cap (L4)', () => {
     const { toast } = useToast();
     return h('button', { onClick: () => variants.forEach((variant, i) => toast({ title: `T${i}`, variant })) }, 'Bắn');
   }
-  const shown = () => Array.from(document.querySelectorAll('[aria-label="Thông báo"] p.font-semibold')).map((p) => p.textContent);
+  const shown = () => Array.from(document.querySelectorAll('[aria-label="Thông báo"] p.font-medium')).map((p) => p.textContent);
 
   it('drops the oldest non-error toast first, so an unread error survives the cap', async () => {
     renderUi(h(Many, { variants: ['error', 'info', 'info', 'info', 'info', 'info', 'success'] }));

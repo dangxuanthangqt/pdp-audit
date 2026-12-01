@@ -6,6 +6,7 @@ import { CardAndListRow } from '@/components/features/design-system/card-and-lis
 import { ColorSwatches } from '@/components/features/design-system/color-swatches';
 import { ContrastTable } from '@/components/features/design-system/contrast-table';
 import { DesignSystemSection } from '@/components/features/design-system/design-system-section';
+import { DrawerAndToastDemo } from '@/components/features/design-system/drawer-and-toast-demo';
 import { EmptyAndLoadingStates } from '@/components/features/design-system/empty-and-loading-states';
 import { FormControlStates } from '@/components/features/design-system/form-control-states';
 import { Foundations } from '@/components/features/design-system/foundations';
@@ -55,6 +56,9 @@ export default function DesignSystemPage() {
         </DesignSystemSection>
         <DesignSystemSection id="hop-thoai" title="Hộp thoại">
           <ModalPreview />
+        </DesignSystemSection>
+        <DesignSystemSection id="lop-noi" title="Drawer và toast">
+          <DrawerAndToastDemo />
         </DesignSystemSection>
         <DesignSystemSection id="rong" title="Trạng thái rỗng và đang tải">
           <EmptyAndLoadingStates />

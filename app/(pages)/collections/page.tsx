@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { CollectionsTable } from '@/components/features/collections/collections-table';
 import { CollectionsToolbar } from '@/components/features/collections/collections-toolbar';
 import { filterCollections, parseCollectionFilters } from '@/components/features/collections/collections-filters';
-import { OpenCollectionForm } from '@/components/features/dashboard/open-collection-form';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import type { SearchParamsInput } from '@/components/features/listing/listing-filters';
 import { LoadProblem } from '@/components/features/shared/load-problem';
@@ -26,7 +25,6 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
   return (
     <>
       {header}
-      <OpenCollectionForm />
       {d.site_links_error ? <Banner variant="warning" title="Lần đọc trang chủ gần nhất bị lỗi"><span lang="en">{d.site_links_error}</span></Banner> : null}
       <p className="text-sm text-foreground-body">
         {!d.links_known

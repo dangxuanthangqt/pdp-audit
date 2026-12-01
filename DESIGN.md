@@ -33,3 +33,4 @@ Skill evon:ui-ux đọc file này trước khi dựng. Sửa tay được; file 
 - Đầu trang có thanh "Mở collection" dạng ô tìm kiếm bo tròn (thay ô nhập trong dashboard)
 
 ## Màn đã dựng
+- Khung app (phase 02): sidebar card trắng nổi bo 24px, rộng 248px, dính cách mép 20px; đầu sidebar dấu tim Lovepop (`next/image` `unoptimized`, vì bộ chặn Host làm `/_next/image` trả 403) + "PDP Audit" xanh rừng; mục đang chọn nền `secondary` chữ 600, không vạch trái. Thanh trên có ô "Mở collection" dạng viên thuốc (viền `border-control` để đạt tương phản). Dưới `lg` menu là panel trượt từ trái dưới thanh trên, lớp phủ `scrim/15`. Cột nội dung tối đa 1600px. Drawer trượt ngang 500ms vào / 350ms ra; toast trượt cả chiều cao 300ms, dưới `sm` nằm đỉnh giữa. Banner: chỉ icon + tiêu đề mang màu

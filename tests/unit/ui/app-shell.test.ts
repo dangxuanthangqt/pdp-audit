@@ -79,6 +79,26 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: 'Đóng menu' }).getAttribute('aria-expanded')).toBe('true');
   });
 
+  it('makes the page behind the open menu inert and hands focus back to the toggle on Escape', async () => {
+    const { container } = renderUi(shell());
+    const content = container.querySelector('main')!.closest('aside ~ div')!;
+    await userEvent.click(screen.getByRole('button', { name: 'Mở menu' }));
+    expect(content.hasAttribute('inert')).toBe(true);
+    within(container.querySelector('#primary-nav') as HTMLElement).getAllByRole('link')[1]?.focus();
+    await userEvent.keyboard('{Escape}');
+    const toggle = screen.getByRole('button', { name: 'Mở menu' });
+    expect(document.activeElement).toBe(toggle);
+    expect(content.hasAttribute('inert')).toBe(false);
+  });
+
+  it('closes the menu when the route changes without a link click (back / forward)', async () => {
+    const { rerender } = renderUi(shell());
+    await userEvent.click(screen.getByRole('button', { name: 'Mở menu' }));
+    nav.pathname = '/collections';
+    rerender(shell());
+    expect(screen.getByRole('button', { name: 'Mở menu' }).getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('has one h1 and no serious or critical axe violations', async () => {
     nav.pathname = '/collections';
     const { container } = renderUi(shell({ banners: h(Banner, { variant: 'error', title: 'Scan thất bại' }) }));

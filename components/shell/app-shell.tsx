@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavSidebar } from './nav-sidebar';
+import { OpenCollectionBar } from './open-collection-bar';
 
 interface AppShellProps {
   children: ReactNode;
@@ -7,7 +8,11 @@ interface AppShellProps {
   banners?: ReactNode;
 }
 
-/** Skip link + navigation + banner region + main landmark. Same placement on every page. */
+/**
+ * Skip link + navigation + top bar (open a collection) + banner region + main landmark. Same placement on every page.
+ * Mint sương frame (DESIGN.md): from lg the sidebar card floats 20 px from the edges and the column sits next to it; the
+ * column is capped at 1600 px and stays left-aligned (layouts/app/shell.md: content hugs the sidebar on wide screens).
+ */
 export function AppShell({ children, banners }: AppShellProps) {
   return (
     <>
@@ -17,13 +22,19 @@ export function AppShell({ children, banners }: AppShellProps) {
       >
         Bỏ qua điều hướng, tới nội dung chính
       </a>
-      <div className="min-h-dvh lg:flex">
+      <div className="min-h-dvh lg:flex lg:items-start lg:gap-5 lg:p-5">
         <NavSidebar />
-        <div className="min-w-0 flex-1">
-          {banners ? <div className="flex flex-col gap-2 px-4 pt-4 empty:hidden sm:px-6">{banners}</div> : null}
-          <main id="main-content" tabIndex={-1} className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 outline-none sm:px-6">
-            {children}
-          </main>
+        <div className="flex max-w-[1600px] min-w-0 flex-1 flex-col gap-5 px-4 py-5 sm:px-6 lg:p-0">
+          <div className="flex justify-end">
+            <OpenCollectionBar />
+          </div>
+          {/* Banner region + main share one wrapper: the region stays main's previous sibling (tests rely on that order). */}
+          <div className="flex flex-col gap-5">
+            {banners ? <div className="flex flex-col gap-2 empty:hidden">{banners}</div> : null}
+            <main id="main-content" tabIndex={-1} className="flex flex-col gap-4 outline-none">
+              {children}
+            </main>
+          </div>
         </div>
       </div>
     </>
