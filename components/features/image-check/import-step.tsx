@@ -45,7 +45,7 @@ export function ImportStep({ collection, batch, onFinished }: ImportStepProps) {
   }
 
   return (
-    <StepPanel step={3} title="Nhập kết quả" state={results.length ? `${results.length} file kết quả` : 'Chưa có file kết quả'} done={results.length > 0}>
+    <StepPanel step={3} title="Nhập kết quả" state={results.length ? `${results.length} file kết quả` : 'Chưa có file kết quả'} done={settled?.status === 'done'}>
       <p className="max-w-prose text-sm text-pretty text-foreground">
         App đọc <code>ai-queue/{collection}/results/*.json</code>, kiểm tra từng file rồi lưu. Một lỗi trong bất kỳ file nào thì không lưu gì cả.
       </p>

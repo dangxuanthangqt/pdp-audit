@@ -24,7 +24,7 @@ interface ItemProps {
 
 const VERDICT_TEXT: Record<CheckVerdict, string> = { correct: 'Đúng', incorrect: 'Sai' };
 // Hover never takes the chosen key's colour away (rê vào ô đã chọn giữ màu); the idle key only darkens its text.
-const SEGMENT_PRESSED = 'bg-secondary text-heading not-disabled:not-aria-busy:hover:bg-secondary-hover not-disabled:not-aria-busy:hover:text-heading';
+const SEGMENT_PRESSED = 'bg-secondary font-semibold text-heading not-disabled:not-aria-busy:hover:bg-secondary-hover not-disabled:not-aria-busy:hover:text-heading';
 const SEGMENT_IDLE = 'text-foreground/70 not-disabled:not-aria-busy:hover:bg-item-hover';
 
 /** One AI check with its Đúng/Sai buttons (the pressed one is the verdict; pressing it again removes it) and an optional note. */

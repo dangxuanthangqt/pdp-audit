@@ -1,7 +1,8 @@
 import { Loader2 } from 'lucide-react';
 import { Panel } from '@/components/features/shared/panel';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
-import { ScrollFadeRegion, TABLE_NUM_TD, TABLE_ROW_TH, TABLE_TH } from './scroll-fade-region';
+import { TABLE_NUM_TD, TABLE_ROW_TH, TABLE_TH } from './image-check-table-classes';
+import { ScrollFadeRegion } from './scroll-fade-region';
 import { FACTS_CLASS, Fact } from './step-panel';
 import type { ImageCheckStatusState } from './use-image-check-status';
 

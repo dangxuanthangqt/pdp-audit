@@ -1,7 +1,8 @@
 import { Panel } from '@/components/features/shared/panel';
 import { percent } from '@/components/features/shared/format';
 import type { AccuracyRow } from '@/lib/image-check/feedback';
-import { ScrollFadeRegion, TABLE_NUM_TD, TABLE_ROW_TH, TABLE_TH } from './scroll-fade-region';
+import { TABLE_NUM_TD, TABLE_ROW_TH, TABLE_TH } from './image-check-table-classes';
+import { ScrollFadeRegion } from './scroll-fade-region';
 
 // Short labels of the six checks, in the order of lib/views/image-row.ts IMAGE_CHECK_LABELS (not imported: that module reads the database).
 const CHECK_COLUMNS = [

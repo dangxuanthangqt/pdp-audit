@@ -96,11 +96,11 @@ export function PrepareStep({ collections, collection, onCollection, batch, onFi
           </div>
         </div>
         <div className="-ml-3 flex flex-wrap gap-x-6">
-          <div className="flex items-center">
+          <div className="flex items-center [&>label:first-child]:shrink-0">
             <Checkbox id="image-only-changed" aria-label={ONLY_CHANGED} checked={onlyChanged} onChange={(e) => setOnlyChanged(e.target.checked)} />
             <label htmlFor="image-only-changed" className={`${FIELD_LABEL} cursor-pointer text-pretty`}>{ONLY_CHANGED}</label>
           </div>
-          <div className="flex items-center">
+          <div className="flex items-center [&>label:first-child]:shrink-0">
             <Checkbox id="image-bubbles" aria-label={BUBBLES} checked={bubbles} onChange={(e) => setBubbles(e.target.checked)} />
             <label htmlFor="image-bubbles" className={`${FIELD_LABEL} cursor-pointer text-pretty`}>{BUBBLES}</label>
           </div>
