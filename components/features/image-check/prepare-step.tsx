@@ -1,10 +1,11 @@
 'use client';
 
 import { PackageOpen } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { prepareImageCheck, type ImagePreparePayload } from '@/components/features/shared/api-client';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Combobox } from '@/components/ui/combobox';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { useToast } from '@/components/ui/toast';
@@ -40,6 +41,7 @@ export function PrepareStep({ collections, collection, onCollection, batch, onFi
   const [limit, setLimit] = useState('');
   const [limitError, setLimitError] = useState<string | null>(null);
   const [requesting, setRequesting] = useState(false);
+  const collectionOptions = useMemo(() => collections.map((c) => ({ value: c.handle, label: `${c.title} (${c.handle}) · ${c.products} sản phẩm` })), [collections]);
   const { running, follow, reset, settled, panel } = useImageJob({ onSettled: onFinished });
 
   /** The outcome shown belongs to the collection it was prepared for: a new collection starts clean. */
@@ -77,9 +79,16 @@ export function PrepareStep({ collections, collection, onCollection, batch, onFi
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-auto sm:min-w-64 sm:flex-1 sm:max-w-md">
             <label htmlFor="image-collection" className={FIELD_LABEL}>Collection</label>
-            <Select id="image-collection" value={collection} onChange={(e) => changeCollection(e.target.value)} disabled={running}>
-              {collections.map((c) => <option key={c.handle} value={c.handle}>{`${c.title} (${c.handle}) · ${c.products} sản phẩm`}</option>)}
-            </Select>
+            <Combobox
+              id="image-collection"
+              value={collection}
+              onChange={changeCollection}
+              options={collectionOptions}
+              placeholder="Chưa có collection"
+              searchPlaceholder="Tìm collection"
+              emptyText="Không tìm thấy collection nào"
+              disabled={running}
+            />
           </div>
           <div className="flex w-full flex-col gap-1.5 sm:w-44">
             <label htmlFor="image-sentiment" className={FIELD_LABEL}>Sản phẩm sentiment</label>

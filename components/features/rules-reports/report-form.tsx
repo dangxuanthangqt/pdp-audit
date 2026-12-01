@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { API } from '@/components/features/shared/api-client';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Combobox } from '@/components/ui/combobox';
 import { Select } from '@/components/ui/select';
 import { AREAS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
@@ -41,6 +42,9 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
   const [status, setStatus] = useState('');
   const [review, setReview] = useState('');
   const href = useMemo(() => exportHref({ scope, collection, season, issues, area, status, review }), [scope, collection, season, issues, area, status, review]);
+  // No '' option: an unpicked value matches nothing, so the button shows the muted placeholder (choice-controls.md "Select").
+  const collectionOptions = useMemo(() => collections.map((c) => ({ value: c.handle, label: c.title })), [collections]);
+  const seasonOptions = useMemo(() => seasons.map((s) => ({ value: s.slug, label: s.occasion })), [seasons]);
   const needsPick = (scope === 'collection' && !collection) || (scope === 'season' && !season);
   const label = 'w-fit text-sm font-medium text-foreground';
 
@@ -57,19 +61,29 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
       {scope === 'collection' ? (
         <div className="flex flex-col gap-1">
           <label htmlFor={ids.collection} className={label}>Collection</label>
-          <Select id={ids.collection} value={collection} onChange={(e) => setCollection(e.target.value)}>
-            <option value="">Chọn collection…</option>
-            {collections.map((c) => <option key={c.handle} value={c.handle}>{c.title}</option>)}
-          </Select>
+          <Combobox
+            id={ids.collection}
+            value={collection}
+            onChange={setCollection}
+            options={collectionOptions}
+            placeholder="Chọn collection…"
+            searchPlaceholder="Tìm collection"
+            emptyText="Không tìm thấy collection nào"
+          />
         </div>
       ) : null}
       {scope === 'season' ? (
         <div className="flex flex-col gap-1">
           <label htmlFor={ids.season} className={label}>Mùa</label>
-          <Select id={ids.season} value={season} onChange={(e) => setSeason(e.target.value)}>
-            <option value="">Chọn mùa…</option>
-            {seasons.map((s) => <option key={s.slug} value={s.slug}>{s.occasion}</option>)}
-          </Select>
+          <Combobox
+            id={ids.season}
+            value={season}
+            onChange={setSeason}
+            options={seasonOptions}
+            placeholder="Chọn mùa…"
+            searchPlaceholder="Tìm mùa"
+            emptyText="Không tìm thấy mùa nào"
+          />
         </div>
       ) : null}
       <div className="flex flex-col gap-1">

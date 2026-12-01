@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Combobox } from '@/components/ui/combobox';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/ui/cn';
@@ -90,6 +91,15 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
                 placeholder={field.placeholder}
                 value={drafts[field.key] ?? values[field.key] ?? ''}
                 onChange={(e) => onSearchChange(field.key, e.target.value)}
+              />
+            ) : field.searchable ? (
+              <Combobox
+                id={id}
+                value={values[field.key] ?? ''}
+                onChange={(value) => setFilters({ [field.key]: value })}
+                options={[{ value: '', label: 'Tất cả' }, ...(field.options ?? [])]}
+                searchPlaceholder={`Tìm ${field.label.toLowerCase()}`}
+                emptyText={`Không tìm thấy ${field.label.toLowerCase()} nào`}
               />
             ) : (
               <Select id={id} value={values[field.key] ?? ''} onChange={(e) => setFilters({ [field.key]: e.target.value })}>

@@ -5,6 +5,7 @@
 import { expect, test } from './support/e2e-test';
 import { brokenResults, IMAGES_PER_PRODUCT, pointImagesAtCdnStub, readManifest, validResults, writeResultsFile } from './support/image-check-batch';
 import { JOB_TIMEOUT_MS } from './support/job-panel';
+import { dashboardReadModel } from './support/read-models';
 import { stubRequests } from './support/stub-control';
 import { queryAll } from './support/test-database';
 
@@ -20,7 +21,10 @@ test('prepare with the CDN stub, refuse a broken results file, import the valid 
   const step = (n: number) => page.getByRole('region', { name: new RegExp(`^Bước ${n}/3`) });
 
   await page.goto(`/image-check?collection=${COLLECTION}`);
-  await expect(page.getByRole('combobox', { name: 'Collection' })).toHaveValue(COLLECTION);
+  // The button shows the option's label, built the way the page builds it, from the same read model the page loads.
+  const shown = (await dashboardReadModel()).collections.find((c) => c.handle === COLLECTION);
+  expect(shown, `${COLLECTION} is on the dashboard read model`).toBeTruthy();
+  await expect(page.getByRole('combobox', { name: 'Collection', exact: true })).toHaveText(`${shown!.title} (${COLLECTION}) · ${shown!.products} sản phẩm`);
   await page.getByRole('textbox', { name: 'Tối đa (để trống = hết)' }).fill(String(BATCH_SIZE));
   await step(1).getByRole('button', { name: 'Chuẩn bị' }).click();
   await expect(step(1).getByRole('status')).toHaveText(/^Hoàn tất/, { timeout: JOB_TIMEOUT_MS });

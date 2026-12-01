@@ -21,7 +21,7 @@ export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: Listi
   const fields = useMemo<FilterField[]>(() => {
     const list: FilterField[] = [
       { key: 'area', label: 'Nhóm check', type: 'select', options: Object.entries(AREAS).filter(([k]) => seasonPage || k !== 'season').map(([value, label]) => ({ value, label })) },
-      { key: 'item', label: 'Check', type: 'select', options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
+      { key: 'item', label: 'Check', type: 'select', searchable: true, options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
       { key: 'status', label: 'Kết quả', type: 'select', options: STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label })) },
       {
         key: 'review',
@@ -29,7 +29,7 @@ export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: Listi
         type: 'select',
         options: [{ value: 'blank', label: 'Chưa review (có vấn đề)' }, ...REVIEW_STATUSES.map((s) => ({ value: s, label: REVIEW_META[s].label }))],
       },
-      { key: 'config', label: 'Configuration', type: 'select', options: configs.map((c) => ({ value: c, label: c })) },
+      { key: 'config', label: 'Configuration', type: 'select', searchable: true, options: configs.map((c) => ({ value: c, label: c })) },
     ];
     if (hasListingSplit) {
       list.push({

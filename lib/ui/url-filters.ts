@@ -18,6 +18,8 @@ export interface FilterField {
   type: FilterFieldType;
   options?: readonly FilterOption[];
   placeholder?: string;
+  /** `select` only: render the searchable Combobox instead of a native select. For long or data-driven lists. */
+  searchable?: boolean;
 }
 
 /** A `toggle` field is on as "1" and absent when off. */

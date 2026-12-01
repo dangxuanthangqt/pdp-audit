@@ -17,6 +17,7 @@ import SourcesPage from '@/app/(pages)/sources/page';
 import { brokenThresholdsSource } from '../../fixtures/rules-standard/broken-unit';
 import { importedRuleSource } from '../../helpers/use-imported-rule-source';
 import { currentSearch } from './navigation-mock';
+import { pickComboboxOption } from '../ui/helpers';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
 
 vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => h('img', { src, alt }) }));
@@ -69,7 +70,11 @@ describe('Pages that read tables and files directly', () => {
     expect(screen.getByRole('link', { name: 'Tải Excel' }).getAttribute('href')).toBe('/api/export?issues=1&status=FAIL');
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Phạm vi' }), 'season');
     expect(screen.queryByRole('link', { name: 'Tải Excel' })).toBeNull(); // pick a season first
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Mùa' }), 'christmas');
+    // Nothing picked yet: the button shows the muted placeholder, not a "Chọn mùa…" option in foreground colour.
+    const seasonButton = screen.getByRole('combobox', { name: 'Mùa' });
+    expect(seasonButton.textContent).toBe('Chọn mùa…');
+    expect(seasonButton.querySelector('span')?.className).toContain('text-muted-foreground');
+    await pickComboboxOption(userEvent.setup(), 'Mùa', 'Christmas');
     expect(screen.getByRole('link', { name: 'Tải Excel' }).getAttribute('href')).toBe('/api/export?season=christmas&issues=1&status=FAIL');
     expect(screen.getByText(/Chưa ai báo quy tắc sai/)).toBeTruthy();
     await noViolations(view.container);

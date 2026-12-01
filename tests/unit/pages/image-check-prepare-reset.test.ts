@@ -5,6 +5,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api, BATCH, job, mount, resetImageCheckState, state } from './image-check-test-kit';
+import { pickComboboxOption } from '../ui/helpers';
 import { setupVirtualViewport } from './render-helpers';
 
 vi.mock('next/navigation', async (orig) => (await import('./navigation-mock')).navigationMock(await orig<object>()));
@@ -29,7 +30,7 @@ describe('step 1 after a finished prepare', () => {
     expect(screen.getByText(/Batch mới của pop-up-christmas-cards có 18 sản phẩm/)).toBeTruthy();
 
     state.batch = null; // the other collection has no batch folder
-    await user.selectOptions(screen.getByLabelText('Collection'), 'holiday-card-packs');
+    await pickComboboxOption(user, 'Collection', /^Holiday Card Packs \(holiday-card-packs\)/);
     await waitFor(() => expect(screen.queryByText(/Batch mới của pop-up-christmas-cards/)).toBeNull());
     expect(screen.queryByText(/^Hoàn tất/)).toBeNull();
   });

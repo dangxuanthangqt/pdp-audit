@@ -5,6 +5,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BATCH, api, job, mount, resetImageCheckState, state } from './image-check-test-kit';
+import { pickComboboxOption } from '../ui/helpers';
 import { setupVirtualViewport } from './render-helpers';
 
 vi.mock('next/navigation', async (orig) => (await import('./navigation-mock')).navigationMock(await orig<object>()));
@@ -38,7 +39,10 @@ describe('step 3: Nhập kết quả', () => {
     });
     await mount();
     await screen.findByText('2 file kết quả');
+    expect(screen.getByRole('combobox', { name: 'File nhập' }).textContent).toBe('Tất cả 2 file');
+    await userEvent.click(screen.getByRole('combobox', { name: 'File nhập' }));
     expect(screen.getByRole('option', { name: 'Tất cả 2 file' })).toBeTruthy();
+    await userEvent.keyboard('{Escape}');
     await userEvent.click(screen.getByRole('button', { name: 'Nhập kết quả' }));
     expect(fetchApi.callsTo('POST', '/api/image-check/import')[0]?.body).toEqual({ batch: 'pop-up-christmas-cards' });
     const counts = await screen.findByLabelText('Kết quả nhập');
@@ -55,7 +59,7 @@ describe('step 3: Nhập kết quả', () => {
     const fetchApi = api({ 'POST /api/image-check/import': { status: 202, body: { job: { id: 12 } } }, 'GET /api/jobs/12': { body: job(12, { status: 'running' }) } });
     await mount();
     await screen.findByText('2 file kết quả');
-    await userEvent.selectOptions(screen.getByLabelText('File nhập'), 'part-2.json');
+    await pickComboboxOption(userEvent.setup(), 'File nhập', /^part-2\.json/);
     await userEvent.click(screen.getByRole('button', { name: 'Nhập kết quả' }));
     expect(fetchApi.callsTo('POST', '/api/image-check/import')[0]?.body).toEqual({ batch: 'pop-up-christmas-cards', file: 'part-2.json' });
   });

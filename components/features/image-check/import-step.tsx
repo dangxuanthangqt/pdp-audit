@@ -1,11 +1,11 @@
 'use client';
 
 import { FileInput } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { importImageResults } from '@/components/features/shared/api-client';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { Button } from '@/components/ui/button';
-import { Select } from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { useToast } from '@/components/ui/toast';
 import type { BatchSummary } from './image-check-api';
 import { ImportOutcome } from './import-outcome';
@@ -28,7 +28,11 @@ export function ImportStep({ collection, batch, onFinished }: ImportStepProps) {
   const [file, setFile] = useState(ALL_FILES);
   const [requesting, setRequesting] = useState(false);
   const { running, follow, settled, panel } = useImageJob({ onSettled: onFinished, ownsFailure: true });
-  const results = batch?.results ?? [];
+  const results = useMemo(() => batch?.results ?? [], [batch]);
+  const fileOptions = useMemo(
+    () => [{ value: ALL_FILES, label: `Tất cả ${results.length} file` }, ...results.map((r) => ({ value: r.file, label: `${r.file} · ${formatTimestamp(r.modified_at)}` }))],
+    [results],
+  );
   const chosen = results.some((r) => r.file === file) ? file : ALL_FILES;
 
   async function start() {
@@ -52,10 +56,15 @@ export function ImportStep({ collection, batch, onFinished }: ImportStepProps) {
       {results.length > 1 ? (
         <div className="flex w-full max-w-md flex-col gap-1.5">
           <label htmlFor="image-results-file" className="text-sm font-medium text-foreground">File nhập</label>
-          <Select id="image-results-file" value={chosen} onChange={(e) => setFile(e.target.value)} disabled={running}>
-            <option value={ALL_FILES}>{`Tất cả ${results.length} file`}</option>
-            {results.map((r) => <option key={r.file} value={r.file}>{`${r.file} · ${formatTimestamp(r.modified_at)}`}</option>)}
-          </Select>
+          <Combobox
+            id="image-results-file"
+            value={chosen}
+            onChange={setFile}
+            options={fileOptions}
+            searchPlaceholder="Tìm file"
+            emptyText="Không tìm thấy file nào"
+            disabled={running}
+          />
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">

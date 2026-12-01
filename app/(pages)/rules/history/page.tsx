@@ -32,7 +32,7 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
 
   const h = loaded.data;
   const fields: FilterField[] = [
-    { key: 'unit', label: 'Đơn vị', type: 'select', options: h.units.map((u) => ({ value: u.unit, label: u.unit })) },
+    { key: 'unit', label: 'Đơn vị', type: 'select', searchable: true, options: h.units.map((u) => ({ value: u.unit, label: u.unit })) },
     { key: 'source', label: 'Nguồn', type: 'select', options: h.sources.map((s) => ({ value: s, label: CHANGE_SOURCE_LABEL[s] })) },
   ];
   const query = new URLSearchParams();

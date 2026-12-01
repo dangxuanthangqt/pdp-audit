@@ -10,6 +10,7 @@ import { AccuracyTable } from '@/components/features/image-check/accuracy-table'
 import { loadImageCheck } from '@/components/features/image-check/load-image-check';
 import { failed, ok } from '@/components/features/shared/load-result';
 import { ACCURACY, BATCH, api, job, mount, resetImageCheckState, state } from './image-check-test-kit';
+import { pickComboboxOption } from '../ui/helpers';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
 
 vi.mock('next/navigation', async (orig) => (await import('./navigation-mock')).navigationMock(await orig<object>()));
@@ -52,7 +53,7 @@ describe('/image-check layout', () => {
     api();
     await mount();
     const user = userEvent.setup();
-    await user.selectOptions(screen.getByLabelText('Collection'), 'holiday-card-packs');
+    await pickComboboxOption(user, 'Collection', /^Holiday Card Packs \(holiday-card-packs\)/);
     expect(screen.getByText('/check-images holiday-card-packs')).toBeTruthy();
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).includes('collection=holiday-card-packs'))).toBe(true));
     await user.click(screen.getByRole('button', { name: 'Sao chép lệnh /check-images holiday-card-packs' }));

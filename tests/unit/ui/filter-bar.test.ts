@@ -7,7 +7,7 @@ import { FilterBar } from '@/components/data-table/filter-bar';
 import { STATUSES } from '@/lib/checks/model';
 import { STATUS_META } from '@/lib/ui/status-meta';
 import type { FilterField } from '@/lib/ui/url-filters';
-import { renderUi, seriousViolations } from './helpers';
+import { pickComboboxOption, renderUi, seriousViolations } from './helpers';
 
 // In-memory stand-in for the Next.js router: replace() updates the URL and re-renders subscribers.
 const nav = vi.hoisted(() => {
@@ -111,6 +111,38 @@ describe('FilterBar <-> URL', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Xóa bộ lọc' }));
     expect(current().searchParams.has('status')).toBe(false);
     expect(current().searchParams.get('sort')).toBe('name');
+  });
+
+  describe('searchable select', () => {
+    const searchable: FilterField[] = [
+      { key: 'item', label: 'Check', type: 'select', searchable: true, options: [{ value: 'alt_text', label: 'Alt text' }, { value: 'title', label: 'Tiêu đề' }] },
+    ];
+
+    it('renders a combobox button, not a <select>, showing "Tất cả" until a value is chosen', () => {
+      renderUi(h(FilterBar, { fields: searchable }));
+      const trigger = screen.getByRole('combobox', { name: 'Check' });
+      expect(trigger.tagName).toBe('BUTTON');
+      expect(trigger.textContent).toBe('Tất cả');
+    });
+
+    it('writes the chosen value to the URL, keeps foreign params and resets page; "Tất cả" removes the key', async () => {
+      nav.set('/collections?sort=name&page=3');
+      renderUi(h(FilterBar, { fields: searchable }));
+      const user = userEvent.setup();
+      await pickComboboxOption(user, 'Check', 'Tiêu đề');
+      expect(current().searchParams.get('item')).toBe('title');
+      expect(current().searchParams.get('sort')).toBe('name');
+      expect(current().searchParams.has('page')).toBe(false);
+      expect(screen.getByRole('combobox', { name: 'Check' }).textContent).toBe('Tiêu đề');
+      await pickComboboxOption(user, 'Check', 'Tất cả');
+      expect(current().searchParams.has('item')).toBe(false);
+    });
+
+    it('still ignores a URL value the field does not offer', () => {
+      nav.set('/collections?item=BOGUS');
+      renderUi(h(FilterBar, { fields: searchable }));
+      expect(screen.getByRole('combobox', { name: 'Check' }).textContent).toBe('Tất cả');
+    });
   });
 
   it('has no serious or critical axe violations', async () => {
