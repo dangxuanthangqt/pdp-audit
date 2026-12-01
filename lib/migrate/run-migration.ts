@@ -1,6 +1,7 @@
 // Migration of the Python tool's audit.db into the app database (phase 06, cutover step 4). One transaction for all
 // tables; a dry run does the same work and rolls it back. Before writing into a database that already holds data it
-// takes a VACUUM INTO backup. The source is opened read-only and never written.
+// takes a VACUUM INTO backup. The source is read through a private read-only copy (python-db-private-copy.ts): no
+// file in the Python folder is created or changed.
 // User decision 1: a target that holds data the new app wrote (app-written-data.ts) is refused unless `force`; a dry run
 // lists that data instead of refusing.
 

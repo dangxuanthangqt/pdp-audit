@@ -1,20 +1,21 @@
 // Read-only access to the Python tool's `audit.db` (schema of lovepop-pdp-audit `audit/db.py`). Rows become the
 // TS records exactly as Python `data._product_dict` builds its dicts: every `products` column, the JSON columns
 // decoded (`[]` / `{}` when empty), joined with the Odoo record of the SKU. Used by the parity harness (phase 04)
-// and by the migration (phase 06). The file is opened `readonly` and never written.
+// and by the migration (phase 06), and by compare:python. Opened through a private read-only copy
+// (python-db-private-copy.ts): nothing in the Python folder is ever created or changed.
 
-import Database from 'better-sqlite3';
+import type Database from 'better-sqlite3';
 import type { CatalogInput } from '@/lib/checks/context';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import type { ProductRecord } from '@/lib/domain/product';
 import { odooForSku } from '@/lib/matching/join-site-odoo';
 import type { PythonTypeName, PythonTypes } from '@/lib/py-compat/py-types';
+import { openPrivateCopy } from './python-db-private-copy';
 
 export type PythonDb = Database.Database;
 
-export function openPythonDb(file: string): PythonDb {
-  return new Database(file, { readonly: true, fileMustExist: true });
-}
+/** Read-only connection to a private copy of the Python audit.db (+ its -wal); close() deletes the copy. */
+export const openPythonDb = (file: string): PythonDb => openPrivateCopy(file);
 
 /** `db.get_meta`. */
 export function readMeta(db: PythonDb, key: string): string | null {

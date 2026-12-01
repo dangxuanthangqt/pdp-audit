@@ -2,9 +2,10 @@
 //
 //   npx tsx scripts/migrate-from-python.ts --from <audit.db> [--to <app db>] [--dry-run] [--force] [--http-cache <dir> | --no-http-cache]
 //
-// Idempotent (a second run inserts and updates nothing), one transaction, the source opened read-only. --to defaults
-// to the app database (env PDP_DATA_DIR). Writing into a database that already has data first takes a backup. A target
-// holding data the new app wrote (jobs, reviews or Done made in it) is refused unless --force (user decision 1).
+// Idempotent (a second run inserts and updates nothing), one transaction, the source read through a private copy (no
+// file in the Python folder is created or changed). --to defaults to the app database (env PDP_DATA_DIR). Writing into
+// a database that already has data first takes a backup. A target holding data the new app wrote (jobs, reviews or
+// Done made in it) is refused unless --force (user decision 1).
 // Exit code: 0 done, 1 failed (nothing written) or the review sample did not match, 2 usage / refused.
 
 import { IncompatibleSchemaError } from '@/lib/db/migrate';

@@ -59,7 +59,7 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
    (opens in Excel; a cell that starts with `=`, `+`, `-` or `@` gets a leading `'` so Excel shows it as text).
    The database is only read.
 3. Double-click the Python tool's `Start PDP Audit.bat`: it opens the Python database as it was at step 6 (the new app
-   never writes it; the migration opens it read-only).
+   never writes it; the migration and `compare:python` read a temporary copy and create no file in the Python folder).
 4. Re-enter in the Python tool, by hand, the reviews and Done marks from the CSV files that still matter. Image
    feedback ("Đúng/Sai") has no place in the Python tool; keep the CSV.
 

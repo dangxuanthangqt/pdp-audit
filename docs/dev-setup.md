@@ -195,7 +195,7 @@ Every command except `status`, `export` and `image-status` is a job. If a worker
 
 ## Cutover from the Python database
 
-`npm run db:migrate-python -- --from <audit.db> [--to <db>] [--dry-run] [--force] [--http-cache <dir> | --no-http-cache]` copies the Python tool's `audit.db` into the app database in one transaction. The source is opened read-only. Running it twice changes nothing the second time. `--to` defaults to `<data dir>/pdp-audit.db`.
+`npm run db:migrate-python -- --from <audit.db> [--to <db>] [--dry-run] [--force] [--http-cache <dir> | --no-http-cache]` copies the Python tool's `audit.db` into the app database in one transaction. The source is read through a private temporary copy of `audit.db` and its `-wal` (`lib/migrate/python-db-private-copy.ts`): even a read-only SQLite open of a WAL database creates `audit.db-wal` / `audit.db-shm` next to it, and `immutable=1` would miss rows still in the `-wal`, so no file in the Python folder is created or changed. The copy is retaken when the Python files change while they are copied (a scan running), and deleted at the end. Running it twice changes nothing the second time. `--to` defaults to `<data dir>/pdp-audit.db`.
 
 | Case | Result |
 |---|---|

@@ -3,7 +3,7 @@
 // of signoff-fingerprints.jsonl. Skipped where the snapshot is not available (CI, fresh clones).
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { openPythonDb, pythonTypesOfJson, readOdooRecords, toProductRecord, type PythonProductRow } from '@/lib/migrate/python-db-reader';
 import { fingerprint, storedSnapshotText } from '@/lib/signoff/fingerprint';
 import { contentFingerprint } from '@/lib/image-check/fingerprint';
@@ -14,6 +14,7 @@ const dbFile = process.env.PARITY_PYTHON_DB?.trim();
 
 describe.skipIf(!dbFile)('fingerprints from the golden Python audit.db', () => {
   const db = dbFile ? openPythonDb(dbFile) : null;
+  afterAll(() => db?.close()); // also deletes the private copy of the snapshot
   const odoo = db ? readOdooRecords(db).records : new Map();
   const row = (handle: string) => db!.prepare('SELECT * FROM products WHERE handle=?').get(handle) as PythonProductRow | undefined;
 

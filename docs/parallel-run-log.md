@@ -22,10 +22,11 @@ npm run compare:python
 ```
 
 It reads `..\lovepop-pdp-audit\data\audit.db` (other place: `-- --python <file>`) and the app database (other place:
-`-- --app <file>`), both read-only, so the Python tool may stay open. It prints, per collection, how many check rows
-are FAIL, MANUAL and NO_REFERENCE in each database, the totals, then each cell that differs with the products and
-checks involved (`handle · check`, first 10; `-- --details 50` shows more). Exit code 0 = same, 1 = differences,
-2 = a file could not be opened.
+`-- --app <file>`) and writes neither, so the Python tool may stay open. The Python database is read from a temporary
+copy (with its `-wal`, so rows not yet checkpointed count too): no file in the Python folder is created or changed.
+It prints, per collection, how many check rows are FAIL, MANUAL and NO_REFERENCE in each database, the totals, then
+each cell that differs with the products and checks involved (`handle · check`, first 10; `-- --details 50` shows
+more). Exit code 0 = same, 1 = differences, 2 = a file could not be opened.
 
 What it counts: check results (one row per product and check), Done ignored, so a product marked Done in only one tool
 is not a difference. Results of products in no collection are under `(no collection)`.

@@ -1,5 +1,7 @@
 // Parallel run, once a day: FAIL / MANUAL / NO_REFERENCE per collection in the Python tool's audit.db and in the app
-// database, side by side. Both files are opened read-only (the Python tool may keep running).
+// database, side by side. Nothing is written: the Python audit.db is read through a private copy (no file in the Python
+// folder is created or changed, see lib/migrate/python-db-private-copy.ts), the app database is opened read-only. The
+// Python tool may keep running.
 //
 //   npm run compare:python [-- --python <audit.db>] [--app <pdp-audit.db>] [--details <n>]
 //
@@ -9,6 +11,7 @@
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { getDbFilePath, getProjectRoot, loadLocalEnv } from '@/lib/db/paths';
+import { openPythonDb } from '@/lib/migrate/python-db-reader';
 import { compareStatusCounts, formatComparison, readStatusRows } from './compare-with-python/status-count-diff';
 
 const USAGE = 'usage: npm run compare:python -- [--python <audit.db>] [--app <pdp-audit.db>] [--details <n>]';
@@ -33,10 +36,10 @@ function parseArgs(argv: string[]): { python: string; app: string; detail: numbe
   return opts;
 }
 
-function readFile(label: string, file: string) {
+function readFile(label: string, file: string, open: (file: string) => Database.Database) {
   let db: Database.Database;
   try {
-    db = new Database(file, { readonly: true, fileMustExist: true });
+    db = open(file);
   } catch (err) {
     throw new UsageError(`Cannot open the ${label} database ${file}: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -51,7 +54,9 @@ function main(argv: string[]): number {
   loadLocalEnv();
   try {
     const opts = parseArgs(argv);
-    const result = compareStatusCounts(readFile('Python', opts.python), readFile('app', opts.app));
+    const python = readFile('Python', opts.python, openPythonDb);
+    const app = readFile('app', opts.app, (file) => new Database(file, { readonly: true, fileMustExist: true }));
+    const result = compareStatusCounts(python, app);
     console.log(`Python: ${opts.python}\napp:    ${opts.app}\n`);
     console.log(formatComparison(result, { detail: opts.detail }));
     return result.differing.length === 0 ? 0 : 1;
