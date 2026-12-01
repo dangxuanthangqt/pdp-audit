@@ -2,8 +2,15 @@ import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { AREAS } from '@/lib/domain/check-items';
 import type { MissingReference } from '@/lib/views/types';
 
-/** Every NO_REFERENCE case grouped by what is missing, so Vi can send the reference prices in one message. */
-export function MissingReferencesPanel({ groups }: { groups: readonly MissingReference[] }) {
+/** The product page on the configured storefront (`storefrontUrl` = LOVEPOP_BASE_URL, with or without a trailing slash). */
+export const productPageUrl = (storefrontUrl: string, handle: string): string =>
+  `${storefrontUrl.replace(/\/+$/, '')}/products/${encodeURIComponent(handle)}`;
+
+/**
+ * Every NO_REFERENCE case grouped by what is missing, so Vi can send the reference prices in one message.
+ * `storefrontUrl` is read on the server (baseUrl() in the page) and passed down: this file stays free of node-only imports.
+ */
+export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: readonly MissingReference[]; storefrontUrl: string }) {
   return (
     <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references">
       {groups.length ? (
@@ -30,7 +37,7 @@ export function MissingReferencesPanel({ groups }: { groups: readonly MissingRef
                     {g.examples.map((e, i) => (
                       <span key={e.handle}>
                         {i > 0 ? ', ' : ''}
-                        <a href={`https://www.lovepop.com/products/${encodeURIComponent(e.handle)}`} target="_blank" rel="noopener noreferrer" title={e.title ?? undefined} className="num">
+                        <a href={productPageUrl(storefrontUrl, e.handle)} target="_blank" rel="noopener noreferrer" title={e.title ?? undefined} className="num">
                           {e.sku || e.handle}
                         </a>
                       </span>

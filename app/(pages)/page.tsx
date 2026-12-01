@@ -9,6 +9,7 @@ import { SummaryTiles } from '@/components/features/dashboard/summary-tiles';
 import { SeasonPanel } from '@/components/features/season/season-panel';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { jobDisabledReason, readRuleStatus, ruleStatusFromData, RuleProblemNotice } from '@/components/features/shared/rule-status';
+import { baseUrl } from '@/lib/fetch/fetch-config';
 import { PageHeader } from '@/components/shell/page-header';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/ui/cn';
@@ -42,7 +43,7 @@ export default async function DashboardPage() {
       <SummaryTiles tiles={d.tiles} />
       <p className="text-sm text-foreground-muted">Số liệu tính trên các sản phẩm đã quét và chưa Done.</p>
       <ReopenedPanel items={d.reopened} />
-      <MissingReferencesPanel groups={d.missing_refs} />
+      <MissingReferencesPanel groups={d.missing_refs} storefrontUrl={baseUrl()} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <OpenCollectionForm />
         <Link href="/collections" className={cn(buttonVariants({ variant: 'secondary' }))}>
