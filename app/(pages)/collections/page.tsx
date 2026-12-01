@@ -37,7 +37,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
       <Suspense fallback={<Skeleton className="h-28" />}>
         <CollectionsToolbar />
       </Suspense>
-      <CollectionsTable rows={rows} />
+      <CollectionsTable rows={rows} now={new Date().getTime()} />
     </>
   );
 }

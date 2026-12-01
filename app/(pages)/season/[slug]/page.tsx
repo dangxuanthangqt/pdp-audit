@@ -53,7 +53,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
         <Link href="/season" className="font-medium text-foreground underline underline-offset-4">‹ Tất cả các dịp</Link> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index.
         Trang PDP chỉ được mở khi nhãn Flash Sale có thể đổi kết quả giá. Mở từng collection để quét và check sản phẩm riêng của nó.
       </p>
-      <SeasonPartA view={view} />
+      <SeasonPartA view={view} now={new Date()} />
       {/* Same heading as the Panel titles (panel.tsx): Part B's listing is its own card, so the heading sits above it. */}
       <h2 className="text-lg font-semibold text-heading">
         B. Chưa nằm trong collection {view.title} nào

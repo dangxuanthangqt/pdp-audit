@@ -44,7 +44,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
           Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code className="rounded-md bg-surface-hover px-1.5 py-0.5 text-xs text-foreground">/check-images {view.handle}</code>
         </p>
       </CollectionSummary>
-      <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} />
+      <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={new Date()} />
       {view.scanned ? (
         <ProductListing view={view} filters={filters} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
       ) : (

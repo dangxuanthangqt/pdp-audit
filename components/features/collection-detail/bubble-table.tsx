@@ -1,17 +1,19 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { formatTimestamp } from '@/components/features/shared/format';
 import { CountChip } from '@/components/status/count-chip';
+import { ScanAge } from '@/components/status/scan-age';
 import type { ChildRow } from '@/lib/views/types';
 
 interface BubbleTableProps {
   items: readonly ChildRow[];
   source: 'page' | 'manual' | null;
   parentTitle: string;
+  /** Request time from the server page, for the scan age (DataFreshness rule: no hidden `new Date()`). */
+  now: Date;
 }
 
 /** "Bubble X on Y": the sub-collections shown as round links on the collection page, with their own counts once scanned. */
-export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
+export function BubbleTable({ items, source, parentTitle, now }: BubbleTableProps) {
   if (!items.length) return null;
   return (
     <details open className="rounded-card bg-surface p-4 shadow-card sm:p-5">
@@ -49,7 +51,7 @@ export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
                     <td className="px-2 py-2 text-right"><CountChip value={k.fail ?? 0} tone="fail" label="lỗi" /></td>
                     <td className="px-2 py-2 text-right"><CountChip value={k.manual ?? 0} tone="manual" label="cần kiểm thủ công" /></td>
                     <td className="px-2 py-2 text-right"><CountChip value={k.pending ?? 0} tone="plain" label="ảnh chờ" /></td>
-                    <td className="px-2 py-2">{formatTimestamp(k.last_scanned_at)}</td>
+                    <td className="px-2 py-2"><ScanAge timestamp={k.last_scanned_at} now={now} /></td>
                   </>
                 ) : (
                   <td colSpan={5} className="px-2 py-2 text-foreground-muted">

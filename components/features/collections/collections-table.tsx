@@ -2,10 +2,11 @@
 
 import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { createDataTableColumnHelper, DataTable } from '@/components/data-table/data-table';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
-import { formatTimestamp } from '@/components/features/shared/format';
 import { CountChip } from '@/components/status/count-chip';
+import { ScanAge } from '@/components/status/scan-age';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { DashboardCollection } from '@/lib/views/types';
 
@@ -13,7 +14,8 @@ const col = createDataTableColumnHelper<DashboardCollection>();
 // Display only: thousands separator like the dashboard tiles (stat-tile.tsx). Sort keys below stay the raw numbers.
 const num = (n: number | null | undefined) => <span className="num block text-right whitespace-nowrap">{n == null ? '' : n.toLocaleString('en-US')}</span>;
 
-const COLUMNS = col.columns([
+/** Built per render time: the scan-age column needs the request time from the server page (no hidden `new Date()`). */
+const buildColumns = (now: Date) => col.columns([
   col.accessor('title', {
     header: 'Tên',
     cell: ({ row: { original: c } }) => (
@@ -32,12 +34,7 @@ const COLUMNS = col.columns([
   col.accessor((c) => c.last_scanned_at, {
     id: 'scanned',
     header: 'Lần quét cuối',
-    cell: ({ row: { original: c } }) =>
-      c.scanned ? (
-        <span className="num text-xs whitespace-nowrap">{formatTimestamp(c.last_scanned_at)}</span>
-      ) : (
-        <span className="text-xs whitespace-nowrap text-foreground-muted">Chưa quét</span>
-      ),
+    cell: ({ row: { original: c } }) => <ScanAge timestamp={c.scanned ? c.last_scanned_at : null} now={now} />,
   }),
   col.accessor((c) => (c.scanned ? (c.fail ?? 0) : -1), { id: 'fail', header: 'Lỗi', cell: ({ row: { original: c } }) => <span className="block text-right"><CountChip value={c.scanned ? (c.fail ?? 0) : null} tone="fail" label="lỗi" /></span> }),
   col.accessor((c) => (c.scanned ? (c.manual ?? 0) : -1), { id: 'manual', header: 'Kiểm thủ công', cell: ({ row: { original: c } }) => <span className="block text-right"><CountChip value={c.scanned ? (c.manual ?? 0) : null} tone="manual" label="cần kiểm thủ công" /></span> }),
@@ -69,11 +66,13 @@ const COLUMNS = col.columns([
 const WIDTHS = { title: 280, handle: 220, products: 88, scanned: 140, fail: 80, manual: 120, pending: 88, done: 170, live: 56 };
 const getId = (c: DashboardCollection) => c.handle;
 
-export function CollectionsTable({ rows }: { rows: readonly DashboardCollection[] }) {
+/** `now`: the request time from the server page, in ms (a Date prop would not survive the server-to-client boundary as-is). */
+export function CollectionsTable({ rows, now }: { rows: readonly DashboardCollection[]; now: number }) {
+  const columns = useMemo(() => buildColumns(new Date(now)), [now]);
   return (
     <DataTable<DashboardCollection>
       data={rows}
-      columns={COLUMNS}
+      columns={columns}
       getRowId={getId}
       label="Danh sách collection"
       columnWidths={WIDTHS}

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
-import { formatTimestamp } from '@/components/features/shared/format';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { CountChip } from '@/components/status/count-chip';
+import { ScanAge } from '@/components/status/scan-age';
 import { cn } from '@/lib/ui/cn';
 import type { SeasonView } from '@/lib/views/types';
 
@@ -13,7 +13,8 @@ const TD = 'px-3 py-2 whitespace-nowrap';
 const count = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('en-US'));
 
 /** Part A: seasonal collections (home-page collections whose title or handle matches an occasion keyword). */
-export function SeasonPartA({ view }: { view: SeasonView }) {
+/** `now`: request time from the server page, for the scan age (no hidden `new Date()`). */
+export function SeasonPartA({ view, now }: { view: SeasonView; now: Date }) {
   const collections = view.season.collections;
   return (
     <Panel id="season-part-a" title={<>A. Collection theo mùa<EnglishTerm>Seasonal collections</EnglishTerm></>}>
@@ -47,7 +48,7 @@ export function SeasonPartA({ view }: { view: SeasonView }) {
                   <td className={cn(TD, 'text-right')}><CountChip value={c.scanned ? c.fail : null} tone="fail" label="lỗi" /></td>
                   <td className={cn(TD, 'text-right')}><CountChip value={c.scanned ? c.manual : null} tone="manual" label="cần kiểm thủ công" /></td>
                   <td className={TD}>{c.loaded && c.products ? <ProgressBar done={c.done} total={c.products} label={`Tiến độ Done của ${c.title}`} /> : null}</td>
-                  <td className={cn(TD, 'num text-xs')}>{c.last_scanned_at ? formatTimestamp(c.last_scanned_at) : 'Chưa quét'}</td>
+                  <td className={TD}><ScanAge timestamp={c.last_scanned_at} now={now} /></td>
                   <td className={cn(TD, 'text-xs')}>{!c.loaded ? 'Chưa tải' : c.stale ? 'Cũ hơn 24 giờ' : 'Mới'}</td>
                 </tr>
               ))}
