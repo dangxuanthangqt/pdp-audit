@@ -26,7 +26,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
     <>
       {header}
       {d.site_links_error ? <Banner variant="warning" title="Lần đọc trang chủ gần nhất bị lỗi"><span lang="en">{d.site_links_error}</span></Banner> : null}
-      <p className="text-sm text-foreground-body">
+      <p className="max-w-[90ch] text-sm text-pretty text-muted-foreground">
         {!d.links_known
           ? 'Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới catalog ở Dashboard để đọc.'
           : d.show_all
