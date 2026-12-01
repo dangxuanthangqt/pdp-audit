@@ -21,6 +21,7 @@ it('a writer arriving after the import read a product does not break the import'
   const payload = {
     checked_at: '2026-11-26T10:00:00Z',
     get collection() {
+      if (outcome.webWrite !== 'not tried') return 'xmas'; // read again for the summary, after the commit
       try {
         exec(web, "UPDATE products SET title='edited on the web' WHERE handle='moose'");
         outcome.webWrite = 'written';
