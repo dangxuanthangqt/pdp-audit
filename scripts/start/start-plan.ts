@@ -48,18 +48,25 @@ export function appPort(env: Readonly<Record<string, string | undefined>>): numb
   return port;
 }
 
+/** One health probe may take this long: a program that accepts the connection but never answers must not hold the
+ * launcher (undici alone waits about 5 minutes for the response headers). */
+export const HEALTH_PROBE_TIMEOUT_MS = 2000;
+
+export type HealthFetch = (url: string, init: { signal: AbortSignal }) => Promise<Response>;
+
 export interface HealthWaitOptions {
-  fetch?: (url: string) => Promise<Response>;
+  fetch?: HealthFetch;
   timeoutMs: number;
   intervalMs?: number;
   /** Stop waiting (a child died, Ctrl+C). */
   aborted?: () => boolean;
 }
 
-/** One GET /api/health: true when the app answers `{ ok: true }`. Network errors (not started yet) are false. */
-export async function isHealthy(baseUrl: string, fetchFn: (url: string) => Promise<Response> = fetch): Promise<boolean> {
+/** One GET /api/health: true when the app answers `{ ok: true }`. Network errors (not started yet) and no answer
+ * within HEALTH_PROBE_TIMEOUT_MS (headers and body) are false. */
+export async function isHealthy(baseUrl: string, fetchFn: HealthFetch = fetch): Promise<boolean> {
   try {
-    const res = await fetchFn(`${baseUrl}/api/health`);
+    const res = await fetchFn(`${baseUrl}/api/health`, { signal: AbortSignal.timeout(HEALTH_PROBE_TIMEOUT_MS) });
     return res.ok && ((await res.json()) as { ok?: unknown }).ok === true;
   } catch {
     return false;

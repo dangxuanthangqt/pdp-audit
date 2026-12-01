@@ -1,8 +1,9 @@
 // The pure parts of scripts/start.ts (phase 10): the two child commands, when to build, how to open the browser,
 // the port setting and the health wait.
+import net from 'node:net';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { appPort, browserCommand, childSpecs, needsBuild, waitForHealthy } from '@/scripts/start/start-plan';
+import { appPort, browserCommand, childSpecs, isHealthy, needsBuild, waitForHealthy } from '@/scripts/start/start-plan';
 
 const ROOT = path.join('C:', 'Users', 'Vi', 'Lovepop audit', 'pdp-audit-web'); // a folder with spaces
 
@@ -64,4 +65,21 @@ describe('waitForHealthy', () => {
     await expect(waitForHealthy('http://127.0.0.1:3000', { fetch: counted, timeoutMs: 5000, intervalMs: 1, aborted: () => true })).resolves.toBe(false);
     expect(calls).toBe(0);
   });
+});
+
+describe('isHealthy', () => {
+  it('gives up after 2 s when a program on the port accepts the connection but never answers', async () => {
+    const sockets = new Set<net.Socket>();
+    const server = net.createServer((socket) => void sockets.add(socket)); // accepts, never writes a byte
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as net.AddressInfo;
+    try {
+      const started = Date.now();
+      await expect(isHealthy(`http://127.0.0.1:${port}`)).resolves.toBe(false); // the real fetch, not an injected one
+      expect(Date.now() - started).toBeLessThan(5000);
+    } finally {
+      for (const socket of sockets) socket.destroy();
+      await new Promise((resolve) => server.close(resolve));
+    }
+  }, 15_000);
 });
