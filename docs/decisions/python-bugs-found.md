@@ -1,6 +1,6 @@
 # Python quirks found during the port
 
-Status: recorded 2026-11-30, after phases 03 and 04. Python source: `lovepop-pdp-audit/audit/` (read-only reference). Parity result: 140,369 of 140,369 golden rows equal on all six fields, `tests/parity/allowed-diffs.yaml` empty (see `docs/dev-setup.md`, "Parity with Python").
+Status: recorded 2026-11-30, after phases 03 and 04; item 7 added 2026-12-01 (phase 09 review). Python source: `lovepop-pdp-audit/audit/` (read-only reference). Parity result: 140,369 of 140,369 golden rows equal on all six fields, `tests/parity/allowed-diffs.yaml` empty (see `docs/dev-setup.md`, "Parity with Python").
 
 Rule used for every item: where Python's behaviour is observable and deterministic, the port keeps it, even when it looks wrong. Where Python is non-deterministic (hash order), the port picks one deterministic order. Nothing here changes a golden row, except the open question at the end.
 
