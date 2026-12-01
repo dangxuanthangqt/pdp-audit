@@ -5,9 +5,9 @@
     "title": "Connection",
     "storeUrl": "Store URL",
     "rate": "Max request rate",
-    "rateValue": "<num>{rate}</num> requests per second (lovepop.com answered 429 when called faster)",
+    "rateValue": "{n, plural, one {<num>{rate}</num> request} other {<num>{rate}</num> requests}} per second (lovepop.com answered 429 when called faster)",
     "pdpHtml": "Keep PDP page HTML",
-    "pdpHtmlValue": "<num>{hours}</num> hours before reloading",
+    "pdpHtmlValue": "{n, plural, one {<num>{hours}</num> hour} other {<num>{hours}</num> hours}} before reloading",
     "secretHeader": "Cloudflare secret header",
     "secretNote": "Only the state is shown; the value is set in the environment variables CF_SECRET_HEADER_NAME / CF_SECRET_HEADER_VALUE and is never shown or logged.",
     "secret": {

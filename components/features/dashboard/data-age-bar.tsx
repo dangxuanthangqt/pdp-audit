@@ -25,7 +25,7 @@ export function DataAgeBar({ status, linksRefreshedAt, holidaysFetchedAt, now, j
         <DataFreshness label={status.odoo_source ? t('odooWithSource', { source: status.odoo_source }) : t('odoo')} timestamp={status.odoo_source_date} staleAfterHours={24 * 14} now={now} />
         <DataFreshness label={t('homeLinks')} timestamp={linksRefreshedAt} now={now} />
         <DataFreshness label={t('holidays')} timestamp={holidaysFetchedAt} staleAfterHours={24 * 7} now={now} />
-        {status.catalog_count ? <p className="py-1 text-sm">{t.rich('catalogCount', { count: String(status.catalog_count), num })}</p> : null}
+        {status.catalog_count ? <p className="py-1 text-sm">{t.rich('catalogCount', { n: status.catalog_count, count: String(status.catalog_count), num })}</p> : null}
         {rulesModified ? <p className="py-1 text-sm">{t.rich('rulesModified', { at: rulesModified.slice(0, 16).replace('T', ' '), num })}</p> : null}
       </div>
       <div className="shrink-0">

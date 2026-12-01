@@ -10,7 +10,7 @@
     "odooWithSource": "Odoo ({source})",
     "homeLinks": "Link trang chủ",
     "holidays": "Lịch lễ",
-    "catalogCount": "Catalog: <num>{count}</num> sản phẩm",
+    "catalogCount": "Catalog: {n, plural, other {<num>{count}</num> sản phẩm}}",
     "rulesModified": "Quy tắc đổi lần cuối: <num>{at}</num>",
     "refreshCatalog": "Làm mới catalog"
   },

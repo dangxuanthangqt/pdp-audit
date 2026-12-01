@@ -44,8 +44,8 @@ export function SettingsPanels({ view }: { view: SettingsView }) {
       <Panel title={t('connection.title')} id="settings-connection">
         <dl className={DL}>
           <Row term={t('connection.storeUrl')}><span className="num">{view.storeUrl}</span></Row>
-          <Row term={t('connection.rate')}>{t.rich('connection.rateValue', { rate: String(view.requestsPerSecond), num })}</Row>
-          <Row term={t('connection.pdpHtml')}>{t.rich('connection.pdpHtmlValue', { hours: String(view.pdpHtmlMaxAgeHours), num })}</Row>
+          <Row term={t('connection.rate')}>{t.rich('connection.rateValue', { n: view.requestsPerSecond, rate: String(view.requestsPerSecond), num })}</Row>
+          <Row term={t('connection.pdpHtml')}>{t.rich('connection.pdpHtmlValue', { n: view.pdpHtmlMaxAgeHours, hours: String(view.pdpHtmlMaxAgeHours), num })}</Row>
           <Row term={t('connection.secretHeader')}>
             <span className={`inline-flex items-center gap-1.5 font-medium ${secret.tone}`}>
               <SecretIcon aria-hidden="true" className="size-4" />

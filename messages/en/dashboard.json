@@ -10,7 +10,7 @@
     "odooWithSource": "Odoo ({source})",
     "homeLinks": "Home page links",
     "holidays": "Holiday calendar",
-    "catalogCount": "Catalog: <num>{count}</num> products",
+    "catalogCount": "Catalog: {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
     "rulesModified": "Rules last changed: <num>{at}</num>",
     "refreshCatalog": "Refresh catalog"
   },
@@ -18,13 +18,13 @@
     "title": "Catalog health",
     "audited": "Products checked",
     "buckets": {
-      "clean": "Nothing to do",
+      "clean": "No action needed",
       "manual_only": "Manual check left",
-      "fail": "Has Fail",
+      "fail": "With Fail",
       "noref_only": "No reference only"
     },
-    "ringLabel": "{percent}% need nothing",
-    "ringCaption": "need nothing",
+    "ringLabel": "{percent}% need no action",
+    "ringCaption": "need no action",
     "note": "Figures cover products that are scanned and not Done."
   },
   "tiles": {
@@ -33,7 +33,7 @@
     "done": "Products Done"
   },
   "heatmap": {
-    "title": "Collections with most Fail",
+    "title": "Collections with the most Fail",
     "allCollections": "{n, plural, one {View {shown} collection on sale} other {View {shown} collections on sale}}",
     "cellCount": "{fail}/{products} Fail",
     "scale": "≥ 20% of products Fail"

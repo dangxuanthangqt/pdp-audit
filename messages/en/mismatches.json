@@ -1,5 +1,5 @@
 {
-  "title": "Mismatched products",
+  "title": "Source mismatches",
   "description": "Products that appear in one source but do not match in another. SKUs that exist only in Odoo are not listed here.",
   "groupsNav": "Filter by group",
   "group": {

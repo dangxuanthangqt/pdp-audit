@@ -5,9 +5,9 @@
     "title": "Kết nối",
     "storeUrl": "URL cửa hàng",
     "rate": "Tốc độ gọi tối đa",
-    "rateValue": "<num>{rate}</num> request mỗi giây (lovepop.com từng trả 429 khi gọi nhanh hơn)",
+    "rateValue": "{n, plural, other {<num>{rate}</num> request}} mỗi giây (lovepop.com từng trả 429 khi gọi nhanh hơn)",
     "pdpHtml": "Giữ HTML trang PDP",
-    "pdpHtmlValue": "<num>{hours}</num> giờ trước khi tải lại",
+    "pdpHtmlValue": "{n, plural, other {<num>{hours}</num> giờ}} trước khi tải lại",
     "secretHeader": "Secret header Cloudflare",
     "secretNote": "Chỉ hiện trạng thái; giá trị đặt trong biến môi trường CF_SECRET_HEADER_NAME / CF_SECRET_HEADER_VALUE và không bao giờ hiện hay ghi log.",
     "secret": {

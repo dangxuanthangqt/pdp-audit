@@ -41,7 +41,7 @@
     "collections": "{n, plural, other {{shown} collection}}",
     "collectionsChecked": "{n, plural, other {{shown} collection}} ({pdps} PDP, {fail} lỗi, {percent}% đã Done)",
     "notLoaded": "· {n, plural, other {{shown} chưa tải danh sách}}",
-    "collectionScanned": "{products} sản phẩm, {fail} lỗi, {done} Done",
+    "collectionScanned": "{n, plural, other {{products} sản phẩm}}, {fail} lỗi, {done} Done",
     "collectionNotScanned": "chưa quét",
     "noCollections": "Không có collection nào khớp"
   },

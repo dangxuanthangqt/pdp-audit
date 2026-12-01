@@ -46,7 +46,7 @@ function CollectionsCell({ s }: { s: SeasonSummary }) {
               <span className="num text-muted-foreground">
                 {'\u00a0· '}
                 {c.scanned
-                  ? t('collectionScanned', { products: formatInteger(c.products ?? 0), fail: formatInteger(c.fail), done: formatInteger(c.done) })
+                  ? t('collectionScanned', { n: c.products ?? 0, products: formatInteger(c.products ?? 0), fail: formatInteger(c.fail), done: formatInteger(c.done) })
                   : t('collectionNotScanned')}
               </span>
             </li>

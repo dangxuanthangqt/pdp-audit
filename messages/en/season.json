@@ -28,7 +28,7 @@
     "columns": {
       "occasion": "Occasion",
       "date": "Date",
-      "left": "When",
+      "left": "Starts in",
       "collections": "Seasonal collections",
       "notInCollection": "Not in a collection (Odoo)"
     },
@@ -41,7 +41,7 @@
     "collections": "{n, plural, one {{shown} collection} other {{shown} collections}}",
     "collectionsChecked": "{n, plural, one {{shown} collection} other {{shown} collections}} ({pdps} PDP, {fail} Fail, {percent}% Done)",
     "notLoaded": "· {n, plural, one {{shown} list not loaded} other {{shown} lists not loaded}}",
-    "collectionScanned": "{products} products, {fail} Fail, {done} Done",
+    "collectionScanned": "{n, plural, one {{products} product} other {{products} products}}, {fail} Fail, {done} Done",
     "collectionNotScanned": "not scanned",
     "noCollections": "No matching collections"
   },

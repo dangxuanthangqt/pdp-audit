@@ -107,7 +107,7 @@
       "url": "URL",
       "body": "Response body"
     },
-    "empty": "Never blocked so far."
+    "empty": "No blocks logged yet."
   },
   "rateLimitBanner": {
     "title": "lovepop.com is blocking the tool (HTTP 429)",

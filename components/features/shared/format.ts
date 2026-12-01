@@ -8,8 +8,6 @@ export const formatDay = (value: string | null | undefined): string => (value ? 
 /** Whole-number percentage, 0 when there is nothing to divide by. */
 export const percent = (part: number, whole: number): number => (whole > 0 ? Math.round((100 * part) / whole) : 0);
 
-/** Vietnamese count with a unit: "3 collection". No plural form in Vietnamese. */
-export const count = (n: number, unit: string): string => `${n} ${unit}`;
 
 export type DurationUnit = 'seconds' | 'minutes' | 'minutesSeconds' | 'hours' | 'hoursMinutes';
 
