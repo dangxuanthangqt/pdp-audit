@@ -1,6 +1,6 @@
 import { Panel } from '@/components/features/shared/panel';
-import { percent } from '@/components/features/shared/format';
 import type { AccuracyRow } from '@/lib/image-check/feedback';
+import { ACCURACY_THRESHOLDS, AccuracyMeter, CorrectIncorrectSplit } from './accuracy-cells';
 import { TABLE_NUM_TD, TABLE_ROW_TH, TABLE_TH } from './image-check-table-classes';
 import { ScrollFadeRegion } from './scroll-fade-region';
 
@@ -40,11 +40,11 @@ export function AccuracyTable({ rows }: { rows: readonly AccuracyRow[] }) {
                   </th>
                   <td className={TABLE_NUM_TD}>{n(r.judged)}</td>
                   <td className={TABLE_NUM_TD}>{n(r.correct)}</td>
-                  <td className={TABLE_NUM_TD}>{n(r.incorrect)}</td>
-                  <td className={`${TABLE_NUM_TD} font-semibold`}>{percent(r.correct, r.judged)}%</td>
+                  <td className={`${TABLE_NUM_TD} ${r.incorrect > 0 ? 'text-status-fail' : ''}`}>{n(r.incorrect)}</td>
+                  <td className={TABLE_NUM_TD}><AccuracyMeter correct={r.correct} judged={r.judged} /></td>
                   {CHECK_COLUMNS.map(([key]) => {
                     const c = r.by_check[key];
-                    return <td key={key} className={TABLE_NUM_TD}>{c ? `${n(c.correct)}/${n(c.incorrect)}` : '–'}</td>;
+                    return <td key={key} className={TABLE_NUM_TD}>{c ? <CorrectIncorrectSplit correct={c.correct} incorrect={c.incorrect} /> : '–'}</td>;
                   })}
                 </tr>
               ))}
@@ -52,6 +52,11 @@ export function AccuracyTable({ rows }: { rows: readonly AccuracyRow[] }) {
           </table>
         </ScrollFadeRegion>
       )}
+      {rows.length ? (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Màu cột Chính xác: xanh từ {ACCURACY_THRESHOLDS.good}%, hổ phách từ {ACCURACY_THRESHOLDS.fair}%, đỏ dưới {ACCURACY_THRESHOLDS.fair}%.
+        </p>
+      ) : null}
     </Panel>
   );
 }
