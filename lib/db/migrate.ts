@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+import { migrate as drizzleMigrate } from 'drizzle-orm/better-sqlite3/migrator';
 import { readMigrationFiles } from 'drizzle-orm/migrator';
 import type { DbHandle } from './client';
 import { getMigrationsDir } from './paths';
@@ -80,6 +80,30 @@ function backupBeforeMigrate(handle: Pick<DbHandle, 'sqlite' | 'file'>): void {
   handle.sqlite.prepare('VACUUM INTO ?').run(path.join(dir, `pre-migrate-${stamp}-${process.pid}.db`));
 }
 
+/** Drizzle's migrator for better-sqlite3; injectable so the race branches can be tested deterministically. */
+export type MigrateFn = (db: DbHandle['db'], config: { migrationsFolder: string }) => void;
+
+export interface MigrateDeps {
+  migrate?: MigrateFn;
+  /** Back-off between busy retries (default: block the thread, startup only). */
+  sleep?: (ms: number) => void;
+}
+
+/**
+ * Drizzle reports "Failed to run the query '...'" and keeps the driver error (syntax error, disk full, locked) only in
+ * `cause`. Append the cause chain to the message so `db:migrate`, the worker and the web app print the real reason.
+ */
+function withCause(err: unknown): unknown {
+  if (!(err instanceof Error)) return err;
+  const causes: string[] = [];
+  for (let e = err.cause, depth = 0; e instanceof Error && depth < 5; e = e.cause, depth++) {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (!err.message.includes(e.message)) causes.push(code ? `${e.message} (${code})` : e.message);
+  }
+  if (causes.length) err.message = `${err.message}: ${causes.join(': ')}`;
+  return err;
+}
+
 /**
  * Apply pending migrations. Drizzle's migrator opens its own transaction (it cannot be nested), so
  * when the web app and the worker start together the loser of the race fails with "database is
@@ -91,7 +115,9 @@ function backupBeforeMigrate(handle: Pick<DbHandle, 'sqlite' | 'file'>): void {
 export function runMigrations(
   handle: Pick<DbHandle, 'db' | 'sqlite' | 'file'>,
   migrationsFolder: string = getMigrationsDir(),
+  deps: MigrateDeps = {},
 ): void {
+  const { migrate = drizzleMigrate, sleep = sleepSync } = deps;
   const bundled = readMigrationFiles({ migrationsFolder });
   assertCompatible(handle, bundled);
   const applied = () => appliedMigrations(handle).length;
@@ -104,8 +130,8 @@ export function runMigrations(
     } catch (err) {
       assertCompatible(handle, bundled);
       if (applied() === bundled.length) return; // verified complete: a concurrent starter applied it
-      if (!isBusyError(err) || attempt >= ATTEMPTS) throw err;
-      sleepSync(BACKOFF_MS * attempt);
+      if (!isBusyError(err) || attempt >= ATTEMPTS) throw withCause(err);
+      sleep(BACKOFF_MS * attempt);
     }
   }
 }

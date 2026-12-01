@@ -35,6 +35,7 @@ export const requiredSuites = [
   'tests/unit/web/web-routes-and-pages.test.ts', // phase 08 (ported: pages, /open, season, export)
   'tests/unit/image-check/**/*.test.ts', // phase 09 (ported test_image_desc.py)
   'tests/unit/image-check-extra/**/*.test.ts', // phase 09 (manifest vs Python, import boundary, jobs, routes, CLI, feedback, docs)
+  'tests/unit/packaging-extra/**/*.test.ts', // phase 10 (migrate failure paths, start supervisor, unlock, compare, export, nightly guard)
 ];
 
 export default defineConfig({
