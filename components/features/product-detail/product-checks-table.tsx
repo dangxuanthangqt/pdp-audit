@@ -6,6 +6,9 @@ import { useListing } from '@/components/features/listing/listing-context';
 import { Panel } from '@/components/features/shared/panel';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/components/ui/toast';
+import { cn } from '@/lib/ui/cn';
+import { DETAIL_PIN, DETAIL_TH, DETAIL_WRAP_TD } from './detail-table-classes';
+import { ScrollableArea } from './scrollable-area';
 import type { ProductDetail, ProductRow } from '@/lib/views/types';
 
 function RuleWrongToggle({ product, row }: { product: ProductDetail; row: ProductRow }) {
@@ -29,39 +32,64 @@ function RuleWrongToggle({ product, row }: { product: ProductDetail; row: Produc
   return <Checkbox aria-label={`Quy tắc sai: ${row.label}`} checked={shown.rule_wrong} disabled={pending} aria-busy={pending || undefined} onChange={(e) => void change(e.target.checked)} />;
 }
 
+/**
+ * Check rows are not clickable and are full of controls (select, note, Chi tiết, links), so they get no row hover: a hover
+ * fill would sit under those controls' own hover and swallow it. Same hairline and surface as DataTable rows.
+ */
+const CHECK_ROW = 'border-b border-border bg-surface';
+
+/**
+ * Fixed widths; "Kết quả tự động" takes the rest. Review fits ReviewStatusSelect (w-36), Ghi chú leaves ~184px for the
+ * note field. At 1280px the table scrolls sideways a little with Check pinned; on phones Check narrows to 7rem.
+ */
+const COLUMNS: readonly { label: string; width?: string }[] = [
+  { label: 'Check', width: 'w-28 sm:w-40' },
+  { label: 'Trên site', width: 'w-32' },
+  { label: 'Quy tắc', width: 'w-44' },
+  { label: 'Kết quả tự động' },
+  { label: 'Review', width: 'w-44' },
+  { label: 'Ghi chú', width: 'w-52' },
+  { label: 'Quy tắc sai', width: 'w-24' },
+];
+
 /** Every check of the product (all rows, nothing folded) with review, note and the "Quy tắc sai" flag. */
 export function ProductChecksTable({ product }: { product: ProductDetail }) {
   return (
     <Panel title="Các check" hint={`${product.rows.length} dòng`} id="product-checks">
-      <div role="region" aria-label="Bảng check (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
-        <table className="w-full min-w-[64rem] border-collapse text-sm">
+      <ScrollableArea role="region" label="Bảng check (cuộn ngang nếu thiếu chỗ)" className="relative overflow-x-auto">
+        <table className="w-full min-w-[72rem] table-fixed border-collapse text-sm">
           <caption className="sr-only">Các check của {product.title}</caption>
+          <colgroup>
+            {COLUMNS.map((c) => (
+              <col key={c.label} className={c.width} />
+            ))}
+          </colgroup>
           <thead>
-            <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
-              {['Check', 'Trên site', 'Quy tắc', 'Kết quả tự động', 'Review', 'Ghi chú', 'Quy tắc sai'].map((h) => (
-                <th key={h} scope="col" className="px-2 py-2">
-                  {h}
+            <tr>
+              {COLUMNS.map((c, i) => (
+                <th key={c.label} scope="col" className={cn(DETAIL_TH, i === 0 && 'sticky left-0 z-[2]')}>
+                  {c.label}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {product.rows.map((row) => (
-              <tr key={row.item} className="border-b border-border align-top">
-                <th scope="row" className="px-2 py-2 text-left font-semibold text-foreground">
+              <tr key={row.item} className={CHECK_ROW}>
+                <th scope="row" className={cn(DETAIL_WRAP_TD, DETAIL_PIN, 'text-left font-medium text-foreground')}>
                   {row.label}
                 </th>
-                <td className="px-2 py-2"><CheckSiteCell row={row} /></td>
-                <td className="px-2 py-2"><CheckRuleCell handle={product.handle} row={row} /></td>
-                <td className="px-2 py-2"><CheckResultCell product={product} row={row} /></td>
-                <td className="px-2 py-2"><CheckReviewCell product={product} row={row} /></td>
-                <td className="min-w-48 px-2 py-2"><CheckNoteCell product={product} row={row} /></td>
-                <td className="px-2 py-2"><RuleWrongToggle product={product} row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckSiteCell row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckRuleCell handle={product.handle} row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckResultCell product={product} row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckReviewCell product={product} row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckNoteCell product={product} row={row} /></td>
+                <td className={cn(DETAIL_WRAP_TD, 'py-0')}><RuleWrongToggle product={product} row={row} /></td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableArea>
     </Panel>
   );
 }

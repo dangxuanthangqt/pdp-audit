@@ -18,10 +18,17 @@ export function ProductWorkArea({ product }: { product: ProductDetail }) {
   return (
     <ListingProvider value={state.actions}>
       <Panel title="Done" id="product-done">
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
-          <ProductStatusCell product={product} />
-          <ProductDoneCell product={product} />
-          <ProductDoneNoteCell product={product} />
+        {/* One row from sm: status · Done · note (the note takes the rest); stacked on phones. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="shrink-0 sm:max-w-[40%]">
+            <ProductStatusCell product={product} />
+          </div>
+          <div className="shrink-0 [&>button]:w-full sm:[&>button]:w-auto">
+            <ProductDoneCell product={product} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <ProductDoneNoteCell product={product} />
+          </div>
         </div>
       </Panel>
       <ProductChecksTable product={product} />

@@ -44,6 +44,17 @@ export default async function ProductPage({ params }: Props) {
           </a>
         }
       />
+      {product.collections.length ? (
+        <p className="-mt-2 text-sm text-pretty text-muted-foreground">
+          Nằm trong collection:{' '}
+          {product.collections.map((c, i) => (
+            <span key={c.handle}>
+              {i > 0 ? ', ' : ''}
+              <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="text-foreground underline underline-offset-2 hover:decoration-2">{c.title}</Link>
+            </span>
+          ))}
+        </p>
+      ) : null}
       {product.reopened ? (
         <Banner variant="warning" title={`Đã đổi từ khi Done ngày ${product.reopened.done_at?.slice(0, 10) ?? ''}`}>
           <span lang="en">{product.reopened.reopen_diff.join('; ')}</span>
@@ -54,23 +65,13 @@ export default async function ProductPage({ params }: Props) {
           <span lang="en">{fixedStillFailing.map((r) => r.label).join(', ')}</span>
         </Banner>
       ) : null}
+      {/* Work first (record-detail.md): Done and the checks, then the image verdicts; images and raw data after. */}
+      <ProductWorkArea product={product} />
+      <ImageCheckSlot product={product} />
       <Panel title="Ảnh" id="product-images">
         <ProductGallery title={product.title} images={product.images} thumbs={product.thumbs} />
       </Panel>
       <SiteVsOdoo product={product} />
-      {product.collections.length ? (
-        <p className="text-sm text-foreground-body">
-          Nằm trong collection:{' '}
-          {product.collections.map((c, i) => (
-            <span key={c.handle}>
-              {i > 0 ? ', ' : ''}
-              <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="underline">{c.title}</Link>
-            </span>
-          ))}
-        </p>
-      ) : null}
-      <ProductWorkArea product={product} />
-      <ImageCheckSlot product={product} />
       <ProductHistory rows={product.rows} />
     </>
   );

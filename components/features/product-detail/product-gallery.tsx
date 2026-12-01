@@ -11,16 +11,19 @@ export function ProductGallery({ title, images, thumbs }: { title: string; image
   const lightbox = images.map((src, i) => ({ src, alt: `${title}, ảnh ${i + 1}` }));
   return (
     <>
-      <ul className="flex flex-wrap gap-2" aria-label={`Ảnh của ${title}`}>
+      {/* Every image stays; a fluid grid of ~80px tiles (four across at 375px) instead of fixed 96px squares. */}
+      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(5rem,1fr))]" aria-label={`Ảnh của ${title}`}>
         {images.map((src, i) => (
           <li key={src}>
             <button
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Xem ảnh ${i + 1} trên ${images.length}`}
-              className="relative block size-24 overflow-hidden rounded-control border border-border hover:border-border-strong"
+              className="group relative block aspect-square w-full overflow-hidden rounded-control border border-border"
             >
               <Image src={thumbs[i] ?? src} alt="" fill sizes="96px" className="object-cover" />
+              {/* Hover darkens the picture; the border stays (button.md: hover changes the fill, not the outline). */}
+              <span aria-hidden="true" className="absolute inset-0 bg-foreground/0 transition-colors group-hover:bg-foreground/8 motion-reduce:transition-none" />
             </button>
           </li>
         ))}
