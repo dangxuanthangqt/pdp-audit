@@ -7,14 +7,15 @@ Hai phần:
 - **B. Hình ảnh so với mô tả** (`image_desc`): AI (Claude Code) xem ảnh và so với mô tả; người dùng đánh giá lại Đúng/Sai.
 
 Mô hình kết quả, ý nghĩa các trạng thái: [README.md](README.md). Dữ liệu đầu vào và danh sách cấu hình bỏ qua:
-[01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md). Nhóm tên (dùng chung whitelist chính tả): [03-kiem-tra-ten.md](03-kiem-tra-ten.md).
+[01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md). Nhóm tên (dùng chung danh sách từ cho phép khi kiểm chính tả): [03-kiem-tra-ten.md](03-kiem-tra-ten.md).
 Thao tác vận hành kiểm tra hình ảnh: [../image-check/README.md](../image-check/README.md). Thêm/sửa quy tắc:
-[06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md).
+[06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md). Mỗi mục có mã quy tắc trong tiêu đề và dòng "Mục đích:" chép nguyên văn
+từ danh mục quy tắc.
 
 ## Mục lục
 
-**A.** [Dữ liệu và thứ tự](#1-dữ-liệu-và-thứ-tự) · [D1](#2-d1-desc_present) · [D2](#3-d2-desc_cover_inside) · [D3](#4-d3-desc_spelling)
-**B.** [Luồng nghiệp vụ](#5-luồng-nghiệp-vụ) · [Chọn sản phẩm](#6-chọn-sản-phẩm) · [Hướng dẫn chấm](#7-hướng-dẫn-chấm) · [Kết quả AI](#8-kết-quả-ai-và-nhập-kết-quả) · [Lỗi thời](#9-kết-quả-lỗi-thời) · [Trạng thái](#10-trạng-thái-người-dùng-thấy) · [Đúng/Sai](#11-đánh-giá-đúngsai)
+**A.** [Dữ liệu và thứ tự](#1-dữ-liệu-và-thứ-tự) · [D1](#2-d1-desc_present-desc-d1) · [D2](#3-d2-desc_cover_inside-desc-d2) · [D3](#4-d3-desc_spelling-desc-d3)
+**B.** [Luồng nghiệp vụ](#5-luồng-nghiệp-vụ) · [Chọn sản phẩm](#6-chọn-sản-phẩm) · [Hướng dẫn chấm](#7-hướng-dẫn-chấm) · [Kết quả AI](#8-kết-quả-ai-và-nhập-kết-quả) · [Lỗi thời](#9-kết-quả-lỗi-thời) · [Trạng thái](#10-trạng-thái-người-dùng-thấy-image-desc) · [Đúng/Sai](#11-đánh-giá-đúngsai)
 
 ---
 
@@ -33,21 +34,23 @@ Thứ tự quyết định:
    lý do `Skipped – configuration '<cấu hình>' is not audited`.
 2. Còn lại chạy ba mục. **Sản phẩm không có trong Odoo**: D1 và D3 vẫn chạy; D2 `SKIPPED`.
 
-Quy tắc nằm ở `rules/description_rules.yaml`:
+Quy tắc nằm trong cơ sở dữ liệu của app ([01, mục 6](01-du-lieu-dau-vao.md#6-quy-tắc-trong-cơ-sở-dữ-liệu)):
 
-| Khóa | Ý nghĩa | Giá trị hiện tại |
-|---|---|---|
-| `min_paragraph_words` | số từ tối thiểu của đoạn mô tả (D1) | 12 |
-| `cover_inside_exempt` | thẻ đơn không bao giờ có Cover/Inside (không báo) | Ornament Card, Nesting Card, Playpop Card, Moments Card, Lovepop Press Card |
-| `cover_inside_old_exempt` | cấu hình mà thẻ SKU cũ được miễn | Lovepop Card |
-| `front_required` | cấu hình dùng một dòng `Front:` thay Cover/Inside | Loooooong Card |
-| `cover_inside_extra` | cấu hình khác bắt buộc Cover/Inside | (rỗng) |
-| `spell_whitelist` | từ đúng mà từ điển không biết (D3, không phân biệt hoa/thường) | danh sách từ |
-| `old_sku_max` | ngưỡng SKU cũ; thiếu khóa thì lấy từ `config/settings.yaml` | 5000 |
+| Khóa | Nơi lưu | Ý nghĩa | Giá trị hiện tại |
+|---|---|---|---|
+| `min_paragraph_words` | tham số chung `thresholds` | số từ tối thiểu của đoạn mô tả (D1) | 12 |
+| `cover_inside: exempt` | hồ sơ loại sản phẩm, phần mô tả | thẻ đơn không bao giờ có Cover/Inside (không báo) | Ornament Card, Nesting Card, Playpop Card, Moments Card, Lovepop Press Card |
+| `cover_inside: old_exempt` | hồ sơ, phần mô tả | cấu hình mà thẻ SKU cũ được miễn | Lovepop Card |
+| `cover_inside: front` | hồ sơ, phần mô tả | cấu hình dùng một dòng `Front:` thay Cover/Inside | Loooooong Card |
+| `cover_inside: required` | hồ sơ, phần mô tả | cấu hình khác bắt buộc Cover/Inside | (không có) |
+| `description_words` | tham số chung `spelling` | từ đúng mà từ điển không biết (D3, không phân biệt hoa/thường) | danh sách từ |
+| `old_sku_max` | tham số chung `thresholds` | ngưỡng SKU cũ, chung với nhóm giá | 5000 |
 
-## 2. D1 `desc_present`
+Hồ sơ không ghi phần mô tả, hoặc ghi `cover_inside: auto`, thì để quy tắc "thẻ đơn" ở D2 quyết định.
 
-**Mục đích.** Mô tả phải có một đoạn mô tả sản phẩm thực sự, không chỉ dòng Size / Quantity.
+## 2. D1 `desc_present` (DESC-D1)
+
+Mục đích: Mô tả phải có một đoạn mô tả sản phẩm thực sự đủ số từ tối thiểu, không chỉ dòng Size, Quantity, Cover hay Inside.
 
 Duyệt từng dòng mô tả:
 
@@ -72,26 +75,27 @@ Ví dụ (minh họa): mô tả chỉ có `Size:` và `Quantity:` (LP5809) → `
 `Cover: … Inside: … Description: Introducing Plushpop – a greeting card that opens to reveal a 3D pop-up plush character! …`
 → `PASS`.
 
-## 3. D2 `desc_cover_inside`
+## 3. D2 `desc_cover_inside` (DESC-D2)
 
-**Mục đích.** Thẻ đơn phải có dòng `Cover:` và `Inside:` (thẻ `Loooooong Card`: dòng `Front:`, là chữ in trên thẻ). Thiếu =
-`MANUAL` (Vi 2026-11-27), không `FAIL`.
+Mục đích: Thẻ đơn phải có dòng Cover và Inside trong mô tả (Loooooong Card dùng dòng Front); thiếu thì chuyển người kiểm, không bao giờ lỗi.
+
+Dòng `Front:` là chữ in trên thẻ. Thiếu = `MANUAL` (Vi 2026-11-27), không `FAIL`.
 
 **Thứ tự quyết định:**
 
 | # | Điều kiện | Trạng thái | Lý do |
 |---|---|---|---|
 | 1 | không có bản ghi Odoo | `SKIPPED` | `Not in Odoo export – configuration unknown` |
-| 2 | cấu hình thuộc `front_required`: thiếu dòng `Front:` | `MANUAL` | `No 'Front:' line in the description` |
-| 2' | cấu hình thuộc `front_required`: có `Front:` | `PASS` | – |
-| 3 | cấu hình thuộc `cover_inside_exempt` | `SKIPPED` | `<cấu hình>: Cover/Inside lines not used for this product line` |
+| 2 | hồ sơ ghi `cover_inside: front`: thiếu dòng `Front:` | `MANUAL` | `No 'Front:' line in the description` |
+| 2' | hồ sơ ghi `cover_inside: front`: có `Front:` | `PASS` | – |
+| 3 | hồ sơ ghi `cover_inside: exempt` | `SKIPPED` | `<cấu hình>: Cover/Inside lines not used for this product line` |
 | 4 | không phải thẻ đơn | `SKIPPED` | `Not a single card (<cấu hình>)` |
-| 5 | cấu hình thuộc `cover_inside_old_exempt` và SKU cũ | `SKIPPED` | `Older card (SKU number ≤ 5000): cover described in prose` |
+| 5 | hồ sơ ghi `cover_inside: old_exempt` và SKU cũ | `SKIPPED` | `Older card (SKU number ≤ 5000): cover described in prose` |
 | 6 | thiếu Cover và/hoặc Inside | `MANUAL` | `No 'Cover:' and no 'Inside:' line in the description`, hoặc `No 'Cover:' line in the description`, hoặc `No 'Inside:' line in the description` |
 | 7 | có cả hai | `PASS` | – |
 
 - **Thẻ đơn**: cấu hình có tên kết thúc bằng `Card` và **không** chứa `Sentiment`, `Pack`, `Bundle` (nên bộ Sentiment,
-  pack, bundle `SKIPPED`); cấu hình trong `cover_inside_extra` luôn là thẻ đơn; trong `cover_inside_exempt` thì không.
+  pack, bundle `SKIPPED`); hồ sơ ghi `cover_inside: required` luôn là thẻ đơn; ghi `cover_inside: exempt` thì không.
 - **SKU cũ**: số đầu tiên trong SKU (`LP4283` → 4283) nhỏ hơn hoặc bằng `old_sku_max` (5000); lớn hơn là **SKU mới**. SKU không có số
   thì không được miễn. Lý do (Vi 2026-11-27): thẻ cũ mô tả bìa bằng văn xuôi, thẻ mới hầu hết có dòng Cover/Inside — "đời cũ thì
   không cần, đời mới thì báo". Chỉ `Lovepop Card` được miễn; các thẻ đơn khác báo bất kể tuổi.
@@ -113,12 +117,18 @@ Ví dụ (minh họa):
 
 Ghi chú (không phải quy tắc): sau các quyết định trên, số `MANUAL` D2 trên toàn catalog tập trung ở Lovepop Card, Suncatcher Card, Mini Bouquet Card và Loooooong Card. Số cụ thể đổi theo dữ liệu từng thời điểm; muốn con số mới nhất thì xem Bảng điều khiển hoặc xuất Excel.
 
-## 4. D3 `desc_spelling`
+## 4. D3 `desc_spelling` (DESC-D3)
 
-**Mục đích.** Gợi ý từ nghi sai chính tả trong mô tả. Chỉ `MANUAL`, không `FAIL`.
+Mục đích: Gợi ý từ nghi sai chính tả trong mô tả; chỉ kiểm từ viết thường hoặc viết hoa toàn bộ dài, bỏ qua tên riêng; chỉ báo người kiểm.
 
-Dùng từ điển tiếng Anh như N5. Từ được chấp nhận thêm: `spell_whitelist` của `description_rules.yaml`, `spellcheck_whitelist` của
-`naming_rules.yaml`, và các từ trong tên bản quyền của **toàn bộ** sản phẩm Odoo. Quy tắc, theo thứ tự cho mỗi từ:
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| bộ kiểm tra chính tả không có | `SKIPPED` | `Spell checker not available` |
+| có từ nghi sai | `MANUAL` | `Possible typo: 'A', 'B', …` |
+| không có từ nghi | `PASS` | – |
+
+Dùng từ điển tiếng Anh như N5. Từ được chấp nhận thêm: hai danh sách `description_words` và `brand_words` của tham số chung
+`spelling`, và các từ trong tên bản quyền của **toàn bộ** sản phẩm Odoo. Quy tắc, theo thứ tự cho mỗi từ:
 
 1. Bỏ URL (`http://…`, `https://…`, `www.…`); nháy cong coi là nháy thẳng.
 2. Từ có gạch nối **bỏ qua** (chơi chữ, từ ghép: `Purr-fect`, `sci-fi`); số không phải từ.
@@ -135,7 +145,7 @@ Không có → `PASS`. Câu quy tắc: `English dictionary + whitelist; capitali
 Ví dụ: `Hope your season is merry, bright, and only MIDLY unhinged. A wonderful scenerio.` → `MANUAL` với `MIDLY`, `scenerio`.
 Câu có `isn't`, `purr-fect`, `SOOOOOO`, `pinecones` (whitelist), `Grinch` (bản quyền), URL → `PASS`.
 
-Từ đúng bị báo thì thêm (chữ thường) vào `spell_whitelist`.
+Từ đúng bị báo thì thêm (chữ thường) vào `description_words`.
 
 ---
 
@@ -255,7 +265,9 @@ Kết quả ghi lại nội dung của sản phẩm lúc chấm, gồm: tiêu đ
 Odoo. Khi bất kỳ thứ nào trong đó đổi (kể cả đổi một ảnh), kết quả cũ **lỗi thời**: dòng `image_desc` quay về `PENDING` và sản phẩm
 vào lại lô kế tiếp. Quét lại mà nội dung không đổi thì kết quả vẫn hợp lệ. Kết quả không ghi nội dung đã chấm thì không bao giờ lỗi thời.
 
-## 10. Trạng thái người dùng thấy
+## 10. Trạng thái người dùng thấy (IMAGE-DESC)
+
+Mục đích: Ảnh trên PDP phải khớp tiêu đề, mô tả, Cover, Inside và cấu hình; Claude Code chấm theo từng collection rồi người dùng đánh giá Đúng hoặc Sai.
 
 Dòng `image_desc` luôn có câu quy tắc `Images match the title, description, Cover/Inside and configuration (docs/IMAGE_DESC_CHECK.md)`. Đoạn "(docs/IMAGE_DESC_CHECK.md)" là một phần chữ app đang hiển thị nên được trích nguyên văn; đổi hay bỏ nó là quyết định của chủ đặc tả và phải sửa đồng thời ở app và ở đây.
 

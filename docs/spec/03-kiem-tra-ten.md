@@ -2,22 +2,23 @@
 
 Nhóm kiểm tra tên đánh giá **tiêu đề sản phẩm trên site** (title của PDP). Có 9 mục kiểm tra. Mô hình kết quả, ý nghĩa các
 trạng thái: [README.md](README.md). Dữ liệu đầu vào, danh sách cấu hình bỏ qua, chỉ mục catalog:
-[01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md). Cách thêm/sửa quy tắc: [06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md).
+[01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md). Cách thêm/sửa quy tắc, hồ sơ loại sản phẩm và tham số chung: [06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md).
+Mỗi mục dưới có mã quy tắc trong tiêu đề và dòng "Mục đích:" chép nguyên văn từ danh mục quy tắc.
 Nhóm mô tả và hình ảnh: [04-kiem-tra-mo-ta-va-hinh-anh.md](04-kiem-tra-mo-ta-va-hinh-anh.md).
 
 ## Mục lục
 
 1. [Tổng quan](#1-tổng-quan)
-2. [Dữ liệu và file quy tắc](#2-dữ-liệu-và-file-quy-tắc)
-3. [N1 `name_pattern`](#3-n1-name_pattern)
-4. [N2 `name_pack_hyphen`](#4-n2-name_pack_hyphen)
-5. [N3 `name_trademark`](#5-n3-name_trademark)
-6. [N4 `name_format`](#6-n4-name_format)
-7. [N5 `name_spelling`](#7-n5-name_spelling)
-8. [N6 `name_recipient`](#8-n6-name_recipient)
-9. [N7 `name_license`](#9-n7-name_license)
-10. [N8 `name_duplicate`](#10-n8-name_duplicate)
-11. [N9 `name_odoo`](#11-n9-name_odoo)
+2. [Dữ liệu và quy tắc](#2-dữ-liệu-và-quy-tắc)
+3. [N1 `name_pattern`](#3-n1-name_pattern-name-n1)
+4. [N2 `name_pack_hyphen`](#4-n2-name_pack_hyphen-name-n2)
+5. [N3 `name_trademark`](#5-n3-name_trademark-name-n3)
+6. [N4 `name_format`](#6-n4-name_format-name-n4)
+7. [N5 `name_spelling`](#7-n5-name_spelling-name-n5)
+8. [N6 `name_recipient`](#8-n6-name_recipient-name-n6)
+9. [N7 `name_license`](#9-n7-name_license-name-n7)
+10. [N8 `name_duplicate`](#10-n8-name_duplicate-name-n8)
+11. [N9 `name_odoo`](#11-n9-name_odoo-name-n9)
 
 ## 1. Tổng quan
 
@@ -51,7 +52,7 @@ tiêu đề (giá trị trên site), quy tắc áp dụng và lý do (`reason`) 
 
 3. Còn lại: chạy cả 9 mục.
 
-## 2. Dữ liệu và file quy tắc
+## 2. Dữ liệu và quy tắc
 
 | Dữ liệu | Dùng ở |
 |---|---|
@@ -62,25 +63,28 @@ tiêu đề (giá trị trên site), quy tắc áp dụng và lý do (`reason`) 
 | Odoo `x_front_end_name_edit` (tên front-end) | N9 |
 | Chỉ mục catalog (tiêu đề của mọi sản phẩm) | N8 |
 
-| File quy tắc | Khóa | Dùng ở |
+Quy tắc nằm trong cơ sở dữ liệu của app ([01, mục 6](01-du-lieu-dau-vao.md#6-quy-tắc-trong-cơ-sở-dữ-liệu)):
+
+| Nơi lưu | Khóa | Dùng ở |
 |---|---|---|
-| `rules/naming_rules.yaml` | `configurations` (mẫu tên theo cấu hình) | N1 |
-| `rules/naming_rules.yaml` | `trademarks` | N3 |
-| `rules/naming_rules.yaml` | `capitalization_whitelist` | N4 |
-| `rules/naming_rules.yaml` | `spellcheck_whitelist` (cũng dùng cho D3, file 04) | N5 |
-| `config/recipient_aliases.yaml` | `recipients`, `language_prefixes` | N6 |
+| hồ sơ loại sản phẩm, phần tên | `patterns`, `pattern_set` hoặc `rule: pass_all` | N1 |
+| tham số chung `naming` | `pattern_sets` (bộ mẫu tên dùng chung) | N1 |
+| tham số chung `naming` | `trademarks` | N3 |
+| tham số chung `naming` | `capitalization_whitelist` | N4 |
+| tham số chung `spelling` | `brand_words` (cũng dùng cho D3, file 04) | N5 |
+| tham số chung `recipients` | `recipients`, `language_prefixes` | N6 |
 
 Tên bản quyền dùng cho N5 và N7 lấy từ các sản phẩm Odoo đang **Active** (chỉ xét trạng thái Shopify `x_shopify_status`, không xét kênh bán; xem [01, mục 3.4](01-du-lieu-dau-vao.md#34-giá-trị-chưa-đặt)). Thương hiệu của một bản
 quyền = thương hiệu xuất hiện nhiều nhất trong Odoo cho bản quyền đó (hòa thì lấy thương hiệu gặp trước trong file Odoo).
 Bản quyền "không có" khi giá trị rỗng, `Not Applicable`, `Not Set`, `False`, `None` hoặc `-`.
 
-## 3. N1 `name_pattern`
+## 3. N1 `name_pattern` (NAME-N1)
 
-**Mục đích.** Mỗi cấu hình sản phẩm có một (hoặc vài) mẫu tên chuẩn; tiêu đề phải khớp.
+Mục đích: Mỗi cấu hình sản phẩm có một hoặc vài mẫu tên chuẩn; tiêu đề phải khớp một mẫu, không khớp thì giải thích phần khác biệt.
 
 ### 3.1 Cách ghi mẫu tên
 
-Trong `rules/naming_rules.yaml`, mỗi cấu hình có `patterns` (danh sách mẫu — khớp **một** mẫu là đạt) hoặc `rule`:
+Trong hồ sơ loại sản phẩm, phần tên có `patterns` (danh sách mẫu — khớp **một** mẫu là đạt), hoặc `pattern_set` (tên một bộ mẫu dùng chung trong tham số chung `naming`), hoặc `rule: pass_all`:
 
 | Ký hiệu trong mẫu | Nghĩa |
 |---|---|
@@ -91,8 +95,8 @@ Trong `rules/naming_rules.yaml`, mỗi cấu hình có `patterns` (danh sách m�
 | chữ còn lại | phải đúng từng ký tự: **phân biệt hoa/thường**, kể cả ™ ® dấu `:` ngoặc |
 
 Khoảng trắng đầu/cuối tiêu đề được bỏ qua khi so mẫu (N4 sẽ báo chúng). `rule: pass_all` = cấu hình không có quy tắc
-tên (luôn đạt); `rule: skip` = không kiểm tra. Nhiều cấu hình có thể dùng chung một mẫu (ví dụ mọi cấu hình
-`… & Sentiment Card` dùng `{name} Sentiment Set[ for {recipient}]`).
+tên (luôn đạt); loại không audit (`audited: false`) thì không kiểm tra (`rule: skip`). Nhiều cấu hình dùng chung một
+mẫu qua một bộ mẫu dùng chung (ví dụ mọi cấu hình `… & Sentiment Card` dùng `{name} Sentiment Set[ for {recipient}]`).
 
 Ví dụ: `{name} Pop-Up Card` (Lovepop Card); `Stickerpop™: {name} ({n}-Pack)` hoặc
 `Stickerpop™: {name} (Assorted {n}-Pack)` (Stickerpop); `{name} Loooooong Card™ (Expands to 2 feet)` hoặc
@@ -107,8 +111,8 @@ Ghi chú theo Vi (2026-11-13): `Playpop Card`, `Playpop Explorers` và `Stickerp
 
 | # | Điều kiện | Trạng thái | Lý do / câu quy tắc |
 |---|---|---|---|
-| 1 | cấu hình chưa có trong file quy tắc | `NO_REFERENCE` | `No naming rule for configuration '<cấu hình>' – please provide` |
-| 2 | `rule: skip` | `SKIPPED` | `Not audited: <cấu hình>` |
+| 1 | cấu hình chưa có hồ sơ, hoặc hồ sơ chưa có phần tên | `NO_REFERENCE` | `No naming rule for configuration '<cấu hình>' – please provide` |
+| 2 | `rule: skip` (hồ sơ `audited: false`) | `SKIPPED` | `Not audited: <cấu hình>` |
 | 3 | `rule: pass_all` | `PASS` | câu quy tắc `<cấu hình>: any title` |
 | 4 | khớp ít nhất một mẫu | `PASS` | câu quy tắc liệt kê các mẫu |
 | 5 | không khớp mẫu nào | `FAIL` | câu giải thích (3.3); căn cứ `Configuration: <cấu hình> (Odoo)` |
@@ -143,20 +147,22 @@ Ví dụ (minh họa):
 | `Stickerpop™ Monarch Butterfly` | `Stickerpop` | `FAIL`: `Stickerpop titles should start with 'Stickerpop™:', but this one starts with 'Stickerpop™'. Other accepted forms: 'Stickerpop™: … (Assorted 3-Pack)'` (Stickerpop có hai mẫu; mẫu giống tiêu đề nhất được dùng để giải thích, mẫu còn lại liệt kê sau `Other accepted forms`) |
 | `Anything At All` | `Assorted Pack` | `PASS` |
 
-## 4. N2 `name_pack_hyphen`
+## 4. N2 `name_pack_hyphen` (NAME-N2)
 
-**Mục đích.** Thống nhất cách viết: luôn `#-Pack`.
+Mục đích: Cỡ gói luôn viết có gạch nối, ví dụ 12-Pack; số, dấu cách rồi Pack là lỗi.
 
-- Chỉ cần tiêu đề. Chạy với mọi cấu hình, kể cả khi không có Odoo.
-- Bất kỳ chỗ nào có "số + dấu cách + Pack" (không phân biệt hoa/thường, nên `4 pack` cũng lỗi) → `FAIL`, lý do mỗi chỗ một
-  đoạn `Missing hyphen: use '12-Pack' (found '12 Pack')`, nối bằng `; `.
-- Không có chỗ nào → `PASS`. Câu quy tắc: `Always '#-Pack'`.
+Chỉ cần tiêu đề. Chạy với mọi cấu hình, kể cả khi không có Odoo. Câu quy tắc: `Always '#-Pack'`.
 
-## 5. N3 `name_trademark`
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| có chỗ viết "số + dấu cách + Pack" (không phân biệt hoa/thường, nên `4 pack` cũng lỗi) | `FAIL` | mỗi chỗ một đoạn `Missing hyphen: use '12-Pack' (found '12 Pack')`, nối bằng `; ` |
+| không có chỗ nào | `PASS` | – |
 
-**Mục đích.** Từ thương hiệu luôn đi kèm ký hiệu đúng; không có ký hiệu đôi hoặc cách rời.
+## 5. N3 `name_trademark` (NAME-N3)
 
-Dữ liệu: `trademarks` trong `rules/naming_rules.yaml` — từ → dạng đầy đủ. Hiện có: `Loooooong Card™`,
+Mục đích: Từ thương hiệu luôn đi kèm đúng ký hiệu ™ hoặc ®; không có ký hiệu đôi hay cách rời.
+
+Dữ liệu: `trademarks` trong tham số chung `naming` — từ → dạng đầy đủ. Hiện có: `Loooooong Card™`,
 `HeartFelt Charm Card™`, `Petal Pressed™`, `PopPals™`, `Paperpop®`, `Lovepop Press™`, `Lovepop Moments™`,
 `Playpop Card™`, `Playpop Explorers™`, `Stickerpop™`, `Slicegami Ornament Card™`.
 
@@ -173,7 +179,12 @@ Mỗi lần từ thương hiệu xuất hiện trong tiêu đề (phân biệt h
 Ngoài ra, ở **toàn tiêu đề** (kể cả tên bản quyền): ký hiệu đôi → `Doubled ™/® symbol`; có dấu cách đứng trước ™/® (và chưa
 có lỗi `Space before…` ở trên) → `Space before ™/®`.
 
-Có lỗi → `FAIL`, các lỗi (bỏ trùng) nối bằng `; `; không → `PASS`. Câu quy tắc: `Required: <dạng đầy đủ của các từ
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| có ít nhất một lỗi ở trên | `FAIL` | các lỗi (bỏ trùng) nối bằng `; ` |
+| không có lỗi | `PASS` | – |
+
+Câu quy tắc: `Required: <dạng đầy đủ của các từ
 có trong tiêu đề>`, nếu tiêu đề không chứa từ nào thì `Brand words keep their ™/®; no doubled or spaced symbols`.
 
 Ví dụ: `Heavenly Angel HeartFelt Charm Card` → `Missing ™ after HeartFelt Charm Card`; `… Card®` →
@@ -181,9 +192,15 @@ Ví dụ: `Heavenly Angel HeartFelt Charm Card` → `Missing ™ after HeartFelt
 
 N3 không biết cấu hình: `… Paperpop Card®` trượt cả N1 và N3 (`Missing ® after Paperpop`).
 
-## 6. N4 `name_format`
+## 6. N4 `name_format` (NAME-N4)
 
-**Mục đích.** Bắt lỗi trình bày; chữ hoa đầu từ chỉ là gợi ý.
+Mục đích: Bắt lỗi trình bày cứng (khoảng trắng, dấu câu, ngoặc) là lỗi, còn chữ đầu từ viết thường chỉ là gợi ý cho người kiểm.
+
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| có lỗi trình bày (bước 1) | `FAIL` | các lỗi nối bằng `; ` |
+| bước 1 sạch, có từ nghi viết thường (bước 2) | `MANUAL` | `Possible capitalization issue: '<từ>', …` |
+| không có lỗi và không có từ nghi | `PASS` | – |
 
 **Bước 1 — lỗi cứng (`FAIL`).** Gom mọi lỗi, nối bằng `; `:
 
@@ -215,11 +232,19 @@ Tách từ chỉ theo dấu cách, nên `Mother-in-law` là một từ. Có nghi
 Ví dụ: `The real MVP Birthday Cat Pop-Up Card` → `MANUAL`, `Possible capitalization issue: 'real'`;
 `Love is the Way Pop-Up Card` → `PASS`.
 
-## 7. N5 `name_spelling`
+## 7. N5 `name_spelling` (NAME-N5)
 
-**Mục đích.** Gợi ý từ nghi sai chính tả. Chỉ ra `MANUAL`, không bao giờ `FAIL`, không tự sửa.
+Mục đích: Gợi ý từ nghi sai chính tả bằng từ điển tiếng Anh cộng danh sách cho phép và từ trong tên bản quyền; chỉ báo người kiểm, không bao giờ lỗi.
 
-Từ điển: danh sách từ tiếng Anh kèm ứng dụng, cộng whitelist `spellcheck_whitelist` và các từ trong tên bản quyền. Quy tắc:
+Không tự sửa.
+
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| bộ kiểm tra chính tả không có | `SKIPPED` | `Spell checker not available` |
+| có từ nghi sai | `MANUAL` | `Possible typo: 'A', 'B'` |
+| không có từ nghi | `PASS` | – |
+
+Từ điển: danh sách từ tiếng Anh kèm ứng dụng, cộng danh sách từ cho phép `brand_words` (tham số chung `spelling`; công cụ Python gọi là `spellcheck_whitelist`) và các từ trong tên bản quyền. Quy tắc:
 
 1. Bỏ qua các đoạn trong ngoặc kép và các từ bị kiểm duyệt có dấu `*` (ví dụ `Sh*t`).
 2. Mỗi từ gồm chữ cái (kể cả có dấu), nháy giữa từ và gạch nối (`Pop-Up`, `Mother's`). Số không được kiểm tra.
@@ -239,14 +264,14 @@ Ví dụ: `Happy Birhtday Cake Pop-Up Card` → `Possible typo: 'Birhtday'`; `Pu
 Whitelist được nạp từ kho tiêu đề thật ngày 2026-11-12 (tên riêng, nhân vật bản quyền, tiếng Tây Ban Nha, chơi chữ cố ý);
 Vi có thể bỏ từ nào khỏi danh sách.
 
-## 8. N6 `name_recipient`
+## 8. N6 `name_recipient` (NAME-N6)
 
-**Mục đích.** Với bộ Sentiment, "for X" trong tiêu đề phải khớp người nhận trong Odoo.
+Mục đích: Với bộ Sentiment, người nhận sau chữ for trong tiêu đề phải khớp nhãn người nhận trong Odoo, chấp nhận các từ gần nghĩa đã khai báo.
 
 **Phạm vi.** Chỉ cấu hình có `& Sentiment Card` trong tên; còn lại `SKIPPED` — `Not a sentiment set`.
 
 Người nhận trong tiêu đề = phần sau `Sentiment Set for ` (ví dụ `Mom`). Odoo dùng nhãn phân loại ("Any mom", "Grandmother"…), không
-phải từ trong tiêu đề, nên `config/recipient_aliases.yaml` → `recipients` ghi, cho mỗi nhãn Odoo, các từ được chấp nhận
+phải từ trong tiêu đề, nên tham số chung `recipients` ghi, cho mỗi nhãn Odoo, các từ được chấp nhận
 trong tiêu đề. Quy tắc theo Vi (2026-11-13): từ gần nghĩa được chấp nhận (Friend ~ Bestie, Best friend ~ Friend); người khác
 thì không (Grandfather → "Pop" sai; Wife → "Husband" sai). Từ so không phân biệt hoa/thường.
 
@@ -254,14 +279,16 @@ thì không (Grandfather → "Pop" sai; Wife → "Husband" sai). Từ so không 
 
 | # | Điều kiện | Trạng thái | Lý do |
 |---|---|---|---|
+| 0 | cấu hình không phải bộ Sentiment (phạm vi ở trên) | `SKIPPED` | `Not a sentiment set` |
 | 1 | tiêu đề không có "Sentiment Set for …" | `PASS` | `No recipient in the title` |
 | 2 | (sau khi bỏ tiền tố ngôn ngữ) Odoo là người nhận chung: `Anyone`, `Anyone you love`, `Not Set`, `Not Applicable` hoặc rỗng | `MANUAL` | `Title says 'for <người nhận>', Odoo Recipient is generic (<giá trị Odoo hoặc empty>)` |
-| 3 | nhãn Odoo chưa có trong `recipient_aliases.yaml` | `MANUAL` | `Odoo Recipient '<nhãn>' is not in config/recipient_aliases.yaml` |
+| 3 | nhãn Odoo chưa có trong danh sách người nhận | `MANUAL` | `Odoo Recipient '<nhãn>' is not in config/recipient_aliases.yaml` |
 | 4 | cụm sau "for" nằm trong danh sách chấp nhận của nhãn | `PASS` | – |
 | 5 | còn lại | `FAIL` | `Title says 'for <người nhận>', Odoo Recipient = <nhãn>` |
 
 - **Tiền tố ngôn ngữ** (`language_prefixes`, hiện `Spanish`): đứng trước người nhận thì bỏ qua (`for Spanish Mom` = `Mom`,
   Vi 2026-11-13); khi đó kết quả ghi căn cứ `Language prefix 'Spanish' ignored`.
+- Câu ở bước 3 còn nhắc tên file cũ của công cụ Python; danh sách người nhận nay là tham số chung `recipients`.
 - So **cả cụm** sau "for", không tách từ: `for Mom and Dad` không khớp `Mom`.
 - Nhãn có danh sách rỗng (`In remembrance`, `LGBTQ`) → tiêu đề nào nêu người nhận cũng `FAIL`.
 - Câu quy tắc: `Odoo Recipient = <nhãn>` (hoặc `none`).
@@ -277,9 +304,9 @@ thì không (Grandfather → "Pop" sai; Wife → "Husband" sai). Từ so không 
 | nhãn chưa khai báo | `Mom` | `MANUAL` |
 | bất kỳ | (không có "for …") | `PASS` |
 
-## 9. N7 `name_license`
+## 9. N7 `name_license` (NAME-N7)
 
-**Mục đích.** Sản phẩm có bản quyền thì tiêu đề không được nêu **thương hiệu/nhân vật khác**.
+Mục đích: Sản phẩm có bản quyền thì tiêu đề chỉ được nêu thương hiệu hoặc nhân vật của bản quyền đó; chỉ nêu tên của thương hiệu khác mới là lỗi; tên khác cùng thương hiệu được chấp nhận.
 
 Quy tắc của Vi (2026-11-13, thay quy tắc "dạng viết phổ biến nhất"): tên bản quyền trong Odoo là cố định, tiêu đề site có
 thể biến thể một chút; **chỉ sai thương hiệu hoặc sai nhân vật mới là lỗi**.
@@ -321,9 +348,9 @@ Ví dụ (minh họa; thương hiệu: Harry Potter = Warner Bros, Mickey Mouse 
 Câu hỏi mở: ở bước 2 (tên bản quyền của chính sản phẩm) quy tắc gạch nối ở trên **không** áp dụng; nếu bản quyền của sản
 phẩm là một từ thường như `Up`, tiêu đề có `Pop-Up` vẫn được coi là "có tên đúng". Cần Vi xác nhận đây là hành vi mong muốn.
 
-## 10. N8 `name_duplicate`
+## 10. N8 `name_duplicate` (NAME-N8)
 
-**Mục đích.** Không hai sản phẩm trên site có cùng tiêu đề.
+Mục đích: Không có hai sản phẩm trên site cùng tiêu đề, so không phân biệt hoa thường, khoảng trắng và kiểu nháy.
 
 - **Phạm vi so sánh:** mọi sản phẩm trong chỉ mục catalog (lần làm mới catalog gần nhất), trừ sản phẩm có cấu hình thuộc
   danh sách bỏ qua. Sản phẩm không có trong Odoo vẫn được tính và vẫn được kiểm tra N8.
@@ -340,9 +367,11 @@ Mỗi `<ai>` = `<SKU hoặc "no SKU"> · <giá> (/products/<handle>)`; giá dạ
 Ví dụ: `Santa Down the Chimney Christmas Pop-Up Card` (LP5809) và `Santa Down the  Chimney christmas Pop-Up Card` (LP5758, $13)
 → sản phẩm đầu `FAIL`: `Another product has exactly the same title: LP5758 · $13 (/products/santa-chimney-1)`.
 
-## 11. N9 `name_odoo`
+## 11. N9 `name_odoo` (NAME-N9)
 
-**Mục đích.** Phát hiện lệch đồng bộ giữa Odoo và site: tiêu đề site phải bằng tên front-end (`x_front_end_name_edit`) trong Odoo.
+Mục đích: Tiêu đề trên site phải bằng tên front-end trong Odoo, lệch là nghi ngờ đồng bộ chưa chạy.
+
+Tên front-end là trường Odoo `x_front_end_name_edit`.
 
 | Điều kiện | Trạng thái | Lý do |
 |---|---|---|

@@ -1,7 +1,7 @@
 # 01. Dữ liệu đầu vào
 
 Tài liệu này nêu app dùng dữ liệu nào để đánh giá sản phẩm: dữ liệu từ web lovepop.com, file xuất Odoo, cách ghép hai bên
-theo SKU, những sản phẩm không được audit, các file quy tắc và danh sách toàn bộ sản phẩm đang bán. Tổng quan ở
+theo SKU, những sản phẩm không được audit, quy tắc trong cơ sở dữ liệu của app và danh sách toàn bộ sản phẩm đang bán. Tổng quan ở
 [README](README.md).
 
 ## Mục lục
@@ -11,7 +11,7 @@ theo SKU, những sản phẩm không được audit, các file quy tắc và da
 3. [Dữ liệu từ Odoo](#3-dữ-liệu-từ-odoo)
 4. [Ghép web với Odoo theo SKU](#4-ghép-web-với-odoo-theo-sku)
 5. [Sản phẩm không được audit](#5-sản-phẩm-không-được-audit)
-6. [File quy tắc](#6-file-quy-tắc)
+6. [Quy tắc trong cơ sở dữ liệu](#6-quy-tắc-trong-cơ-sở-dữ-liệu)
 7. [Danh sách toàn bộ sản phẩm đang bán](#7-danh-sách-toàn-bộ-sản-phẩm-đang-bán)
 8. [Câu hỏi mở cho nghiệp vụ](#8-câu-hỏi-mở-cho-nghiệp-vụ)
 
@@ -21,7 +21,7 @@ theo SKU, những sản phẩm không được audit, các file quy tắc và da
 |---|---|---|
 | Web lovepop.com | tên, giá, mô tả, ảnh, Flash Sale của từng sản phẩm; danh sách bộ sưu tập | khi quét một bộ sưu tập, khi làm mới catalog |
 | File xuất Odoo (`.xlsx`) | loại sản phẩm, giá chuẩn, bản quyền, dịp, người nhận, thành phần bundle | khi có file Odoo mới |
-| File quy tắc (YAML) | giá chuẩn, mẫu tên, ngưỡng, danh sách từ cho phép | khi người phụ trách sửa file |
+| Quy tắc (cơ sở dữ liệu của app) | giá chuẩn, mẫu tên, ngưỡng, danh sách từ cho phép, bảng cột Odoo, mùa vụ | tới ngày chuyển: khi đồng bộ từ công cụ Python; sau đó: khi lập trình viên đổi theo yêu cầu (mục 6) |
 
 App chỉ **đọc** web, không ghi gì lên web. Mọi thời điểm ghi nhận (lần quét, lần nạp Odoo…) là giờ địa phương của máy chạy
 app.
@@ -121,11 +121,11 @@ có file mới hơn hoặc yêu cầu nạp lại bằng tay.
 File tải lên được kiểm tra trước, bị từ chối khi: không phải `.xlsx` hợp lệ hoặc quá lớn (quá 100 MB, hoặc quá 200 MB sau
 khi giải nén, hoặc quá 1000 phần); thiếu cột đã ánh xạ; không có sản phẩm nào có SKU (`The export has no product with a SKU.`);
 không có sản phẩm nào Active trên Online Store (`No product is Active on the Online Store: wrong export or wrong columns.`).
-Thiếu cột: `Odoo export is missing mapped column(s): <cột> (for <khóa>), … File: <tên>. Check config/odoo_columns.yaml.`
+Thiếu cột: `Odoo export is missing mapped column(s): <cột> (for <khóa>), … File: <tên>. Check config/odoo_columns.yaml.` (câu thông báo còn nhắc tên file cũ của công cụ Python; bảng cột nay nằm trong cơ sở dữ liệu, mục 3.3).
 
 ### 3.2 Cách đọc file
 
-Đọc sheet đầu tiên; dòng đầu là tiêu đề. Mọi cột trong `config/odoo_columns.yaml` đều bắt buộc có trong file.
+Đọc sheet đầu tiên; dòng đầu là tiêu đề. Mọi cột trong bảng cột Odoo (mục 3.3) đều bắt buộc có trong file.
 
 - Dòng có `id` không rỗng là một sản phẩm mới. Dòng có `id` rỗng là **dòng nối tiếp**: thêm một thành phần bundle (SKU và
   số lượng) cho sản phẩm ngay phía trên.
@@ -135,7 +135,7 @@ Thiếu cột: `Odoo export is missing mapped column(s): <cột> (for <khóa>), 
 
 ### 3.3 Các trường Odoo và cách dùng
 
-Tên cột Odoo ánh xạ ở `config/odoo_columns.yaml`. Bảng dưới là trường theo nghĩa nghiệp vụ.
+Tên cột Odoo của từng trường nằm trong **bảng cột Odoo**, lưu trong cơ sở dữ liệu của app (tham số chung `odoo-columns`, có lịch sử thay đổi). Tới ngày chuyển, bảng này được đồng bộ từ công cụ Python; sửa trên màn hình là việc của plan sau (CHƯA LÀM). Bảng dưới là trường theo nghĩa nghiệp vụ.
 
 | Trường | Cột Odoo | Ý nghĩa | Dùng ở |
 |---|---|---|---|
@@ -144,7 +144,7 @@ Tên cột Odoo ánh xạ ở `config/odoo_columns.yaml`. Bảng dưới là tr�
 | `product_type` | `lpus_product_type_id` | mịn hơn cấu hình (`Removable Plushpop Card`, `Metal Ornament Card`, `Ornament`, `Light-Up Pop-Up Card`…) | giá (biến thể) |
 | `shopify_status` | `x_shopify_status` | `Active` / `Draft` / `Archived` | mùa vụ, tên bản quyền |
 | `sales_channels` | `x_shopify_sales_channel` | danh sách kênh bán, phải chứa `Online Store` | mùa vụ |
-| `front_end_name` | `x_front_end_name_edit` | tiêu đề trong Odoo (hàng ngừng bán có thể kết thúc ` - EOL`; đuôi này không bị bỏ khi so tên, xem [03, mục 11](03-kiem-tra-ten.md#11-n9-name_odoo)) | N9 `name_odoo`; giá (thành phần bundle) |
+| `front_end_name` | `x_front_end_name_edit` | tiêu đề trong Odoo (hàng ngừng bán có thể kết thúc ` - EOL`; đuôi này không bị bỏ khi so tên, xem [03, mục 11](03-kiem-tra-ten.md#11-n9-name_odoo-name-n9)) | N9 `name_odoo`; giá (thành phần bundle) |
 | `retail_price` | `retail_price` | giá bán | `odoo_retail`, nhóm cùng loại, kiểm tra Flash Sale |
 | `compare_at_price` | `x_compare_at_price` | giá gạch ngang (trống khi không giảm) | `odoo_compare_at` |
 | `original_msrp` | `x_original_msrp_price` | giá gốc | `odoo_msrp` |
@@ -170,6 +170,19 @@ Trong các trường chữ của Odoo, các giá trị sau nghĩa là **chưa đ
 | Active trên Online Store | `shopify_status` là `Active` **và** `sales_channels` có chứa `Online Store` |
 | Active (đứng một mình) | chỉ `shopify_status` là `Active`, không xét kênh bán. Dùng cho danh sách tên bản quyền (N5, N7, `price_signals`) và tên dịp của Nesting Card. Chỉ Part B của mùa vụ mới dùng cả hai điều kiện ("Active trên Online Store") |
 
+### 3.5 Giá trị Odoo mới
+
+Sau mỗi lần nạp file Odoo, app ghi lại các giá trị đang có của 8 trường: loại sản phẩm (`product_configuration`), người nhận (`recipient`), dịp (`occasion`), tên bản quyền (`license_name`), trạng thái Shopify (`shopify_status`), kênh bán (`sales_channels`, tách theo dấu phẩy), `category` và `product_type`. Mục đích: biết sớm khi Odoo có giá trị mà quy tắc chưa biết, trước khi nó làm kết quả `NO_REFERENCE` hay `MANUAL` hàng loạt.
+
+| Khi nào | Điều gì xảy ra |
+|---|---|
+| Lần nạp đầu tiên | mọi giá trị đang có được coi là đã biết (mốc ban đầu), không báo gì |
+| Các lần nạp sau | một giá trị chưa từng gặp được báo là **giá trị mới** khi quy tắc hiện hành chưa nhắc tới nó: loại sản phẩm chưa có hồ sơ, nhãn người nhận chưa có trong danh sách người nhận, dịp chưa có trong mùa vụ (kể cả danh sách loại trừ); với 5 trường còn lại, mọi giá trị chưa từng gặp. Kết quả của lần nạp ghi số giá trị mới |
+| Quy tắc đang bị chặn (mục 6.2) | không ghi gì; lần nạp kế tiếp khi quy tắc đã tốt sẽ ghi bù |
+| Quy tắc thêm giá trị đó sau này | giá trị tự rời khỏi danh sách giá trị mới |
+
+Giá trị "chưa đặt" (mục 3.4) không bao giờ là giá trị mới. Danh sách giá trị mới sẽ hiện trên trang Quy tắc và Bảng điều khiển (đang làm). Người xác nhận một giá trị mới (để nó thôi bị báo) hiện là lập trình viên; Vi tự xác nhận trên màn hình là việc của plan sau (CHƯA LÀM). Giá trị mới **không đổi kết quả kiểm tra** nào: nó chỉ là lời nhắc bổ sung quy tắc.
+
 ## 4. Ghép web với Odoo theo SKU
 
 Khóa ghép là **SKU**, so khớp từng ký tự (không đổi hoa thường, không bỏ khoảng trắng giữa).
@@ -193,7 +206,10 @@ Khi sản phẩm **không có trong Odoo**, mỗi nhóm cho kết quả sau (ph�
 ## 5. Sản phẩm không được audit
 
 Sáu loại sản phẩm (Product Configuration) **không được audit**: `Subscription Pack`, `Service-Other`, `Service-SAS`,
-`Unassigned`, `Other (Do Not Use)`, `Not Applicable`.
+`Unassigned`, `Other (Do Not Use)`, `Not Applicable`. Mỗi loại có một hồ sơ với `audited: false` (nhóm `not-audited`),
+không có phần giá và tên. Danh sách này hiện còn được giữ thêm trong chương trình; hai nơi phải khớp nhau (lệch là cảnh
+báo, sau ngày chuyển là lỗi chặn; xem [06, mục 8](06-mo-rong-quy-tac.md#8-app-kiểm-gì-khi-nạp-quy-tắc)). Đổi danh sách là
+việc của lập trình viên. Quy tắc tương ứng: `PRE-NOT-AUDITED` ([02, mục 3.1](02-kiem-tra-gia.md#31-loại-sản-phẩm-không-audit-pre-not-audited)).
 
 Điều kiện: sản phẩm **có** trong Odoo và loại sản phẩm thuộc danh sách. Sản phẩm không có trong Odoo thì không bao giờ
 "không audit". Hệ quả:
@@ -205,43 +221,78 @@ Sáu loại sản phẩm (Product Configuration) **không được audit**: `Sub
 | So giá nhóm cùng loại, phát hiện trùng tên | sản phẩm không được tính |
 | Khoảng trống mùa vụ | sản phẩm không được tính |
 
-## 6. File quy tắc
+## 6. Quy tắc trong cơ sở dữ liệu
 
-Chín file chứa quy tắc và cấu hình. Chi tiết nghiệp vụ từng khóa ở các spec 02, 03, 04; ở đây là file nào chứa gì.
+Mọi quy tắc chấm sản phẩm nằm trong **cơ sở dữ liệu của app**; khi chấm, app không đọc file quy tắc nào. Cách tổ chức và
+cách thêm/sửa/xoá: [06](06-mo-rong-quy-tac.md). Ở đây là phần nào chứa gì.
 
-| File | Chứa | Dùng cho |
+| Phần | Chứa | Dùng cho |
 |---|---|---|
-| `rules/retail_prices.yaml` (file quy tắc giá) | giá chuẩn theo loại sản phẩm; biến thể; từ khóa tiêu đề cho giá khác; giá được phép cao hơn quy tắc (`MANUAL`); trường hợp đặc biệt theo tiêu đề (`title_edge_cases`) | giá |
-| `rules/bundle_prices.yaml` | giá pack theo loại, cỡ, bản quyền; giá thẻ kèm bouquet | giá |
-| `rules/naming_rules.yaml` | mẫu tên cho từng loại sản phẩm; từ có ký hiệu ™/®; từ cho phép khi kiểm tra chính tả; từ được viết thường | tên (chính tả cũng dùng cho mô tả) |
-| `rules/description_rules.yaml` | số từ tối thiểu của đoạn mô tả; loại sản phẩm không cần / cần `Cover`/`Inside` hoặc `Front`; từ cho phép khi kiểm tra chính tả | mô tả |
-| `config/settings.yaml` | ngưỡng SKU cũ và ngưỡng vòng hoa mới | giá, mô tả |
-| `config/recipient_aliases.yaml` | giá trị người nhận Odoo → các từ được chấp nhận sau `Sentiment Set for …` | N6 |
-| `config/odoo_columns.yaml` | tên cột Odoo cho từng trường | đọc file Odoo |
-| `config/seasons.yaml` | các dịp, nguồn ngày lễ, từ khóa nhận diện bộ sưu tập, thời gian dữ liệu được coi là cũ | mùa vụ |
-| `config/collection_children.yaml` | danh sách bộ sưu tập con (bong bóng) nhập tay, chỉ dùng khi chưa đọc được trang cha | quét bộ sưu tập |
+| Hồ sơ loại sản phẩm (mỗi loại một hồ sơ) | cách tính và các giá chuẩn; giá gói và giá thẻ kèm bó hoa; mẫu tên; yêu cầu `Cover`/`Inside` hoặc `Front`; có audit hay không; quyết định (ai, ngày, nguồn) | giá, tên, mô tả |
+| Tham số chung `thresholds` | ngưỡng SKU cũ, ngưỡng vòng hoa mới, số từ tối thiểu của đoạn mô tả | giá, mô tả |
+| Tham số chung `title-keywords` | từ khóa tiêu đề biến sản phẩm thành trường hợp biên ở mọi loại (`title_edge_cases`) | giá |
+| Tham số chung `naming` | bộ mẫu tên dùng chung, từ có ký hiệu ™/®, từ được viết thường | tên |
+| Tham số chung `spelling` | từ cho phép khi kiểm tra chính tả tên (cũng dùng cho mô tả) và mô tả | tên, mô tả |
+| Tham số chung `recipients` | nhãn người nhận Odoo → các từ được chấp nhận sau `Sentiment Set for …`; tiền tố ngôn ngữ | N6 |
+| Tham số chung `odoo-columns` | bảng cột Odoo: tên cột cho từng trường (mục 3.3) | đọc file Odoo |
+| Tham số chung `seasons` | các dịp, nguồn ngày lễ, từ khóa nhận diện collection, thời gian dữ liệu được coi là cũ | mùa vụ ([05, mục 9](05-ket-qua-review-va-done.md#9-collection-của-một-dịp-lễ-part-a-và-lịch-dịp)) |
+| Tham số chung `collection-children` | danh sách collection con (bubble) nhập tay, chỉ dùng khi chưa đọc được trang cha | quét collection |
+| Lịch sử thay đổi | mỗi lần thay đổi: lúc nào, ai, nguồn (ví dụ "đồng bộ từ Python"), lý do; từng giá trị cũ → mới | tra lại ai đổi gì |
+
+**Không còn file cấu hình nào ngoài cơ sở dữ liệu**: mùa vụ, bubble nhập tay và bảng cột Odoo cũng nằm trong cơ sở dữ
+liệu, có lịch sử như mọi quy tắc khác. Bản sao lưu cơ sở dữ liệu gồm cả quy tắc. **Danh mục quy tắc** (mã, mục đích,
+kết quả có thể ra của từng quy tắc) không nằm trong cơ sở dữ liệu mà nằm cùng chương trình, do lập trình viên giữ
+([06, mục 3](06-mo-rong-quy-tac.md#3-mã-quy-tắc)).
+
+**Hiện tại (tới ngày chuyển hẳn sang app mới)**: công cụ Python vẫn là nguồn. Chín file quy tắc của nó được chép nguyên
+văn vào thư mục `rules/` và `config/` của app và chỉ là **đầu vào của bước đồng bộ**: app nhập chúng vào cơ sở dữ liệu,
+không đọc chúng khi chấm.
+
+| Bản sao từ Python | Đi vào |
+|---|---|
+| `rules/retail_prices.yaml` | phần giá của hồ sơ; `title-keywords` |
+| `rules/bundle_prices.yaml` | giá gói và giá thẻ kèm bó hoa trong hồ sơ |
+| `rules/naming_rules.yaml` | phần tên của hồ sơ; `naming`; `spelling` (từ cho phép khi kiểm chính tả tên) |
+| `rules/description_rules.yaml` | phần mô tả của hồ sơ; `thresholds` (số từ tối thiểu); `spelling` (từ cho phép khi kiểm chính tả mô tả) |
+| `config/settings.yaml` | `thresholds` |
+| `config/recipient_aliases.yaml` | `recipients` |
+| `config/odoo_columns.yaml` | `odoo-columns` |
+| `config/seasons.yaml` | `seasons` |
+| `config/collection_children.yaml` | `collection-children` |
+
+Nhóm hiển thị của hồ sơ và các quyết định ghi sẵn (ai, ngày, nguồn) không có trong file Python; lập trình viên ghi chúng
+một lần trong một file bổ sung đi kèm bước đồng bộ.
 
 ### 6.1 Các tham số và giá trị hiện tại
 
-| Tham số | Giá trị hiện tại | Ý nghĩa |
-|---|---|---|
-| `old_sku_max` (`settings.yaml`) | 5000 | SKU cũ = phần số của SKU ≤ 5000 (Vi, 2026-11-12). Ngưỡng chỉ xấp xỉ: ≤ 5000 chắc chắn cũ; SKU khác có giá thấp hơn giá tham chiếu thì `MANUAL`, không `FAIL`. Nếu file không đặt, giá dùng 5000 còn mô tả coi như không có ngưỡng (không miễn SKU cũ) |
-| `wreath_new_min` (`settings.yaml`) | 5000 | vòng hoa (SKU bắt đầu `CP`): số CP ≥ 5000 là vòng hoa mới, nhỏ hơn là cũ (Vi đổi từ 5500 sang 5000, 2026-11-27). Nếu file không đặt, dùng 5500 |
-| `min_paragraph_words` (`description_rules.yaml`) | 12 | D1: đoạn mô tả sản phẩm cần ít nhất 12 từ |
-| `cover_inside_exempt` | `Ornament Card`, `Nesting Card`, `Playpop Card`, `Moments Card`, `Lovepop Press Card` | không cần `Cover`/`Inside` (Vi, 2026-11-27) |
-| `cover_inside_old_exempt` | `Lovepop Card` | SKU cũ (≤ `old_sku_max`) mô tả cover bằng văn xuôi, không báo; SKU mới thì báo |
-| `front_required` | `Loooooong Card` | dùng một dòng `Front:` thay cho `Cover`/`Inside` |
-| `title_edge_cases` | `OK Go` (`MANUAL`), `Gilded Gold` (`NO_REFERENCE`) | từ khóa trong tiêu đề biến sản phẩm thành trường hợp đặc biệt ở mọi loại sản phẩm; mỗi mục có `status` (`MANUAL` nếu không ghi) và `reason` |
+Giá trị lúc viết đặc tả. Giá trị đang dùng sẽ xem được trên trang Quy tắc của app (đang làm).
 
-### 6.2 Khi file quy tắc sai
+| Tham số | Nơi lưu | Giá trị hiện tại | Ý nghĩa |
+|---|---|---|---|
+| `old_sku_max` | `thresholds` | 5000 | SKU cũ = phần số của SKU ≤ 5000 (Vi, 2026-11-12). Ngưỡng chỉ xấp xỉ: ≤ 5000 chắc chắn cũ; SKU khác có giá thấp hơn giá tham chiếu thì `MANUAL`, không `FAIL`. Nếu không đặt, giá dùng 5000 còn mô tả coi như không có ngưỡng (không miễn SKU cũ) |
+| `wreath_new_min` | `thresholds` | 5000 | vòng hoa (SKU bắt đầu `CP`): số CP ≥ 5000 là vòng hoa mới, nhỏ hơn là cũ (Vi đổi từ 5500 sang 5000, 2026-11-27). Nếu không đặt, dùng 5500 |
+| `min_paragraph_words` | `thresholds` | 12 | D1: đoạn mô tả sản phẩm cần ít nhất 12 từ |
+| `cover_inside: exempt` | hồ sơ, phần mô tả | `Ornament Card`, `Nesting Card`, `Playpop Card`, `Moments Card`, `Lovepop Press Card` | không cần `Cover`/`Inside` (Vi, 2026-11-27) |
+| `cover_inside: old_exempt` | hồ sơ, phần mô tả | `Lovepop Card` | SKU cũ (≤ `old_sku_max`) mô tả cover bằng văn xuôi, không báo; SKU mới thì báo |
+| `cover_inside: front` | hồ sơ, phần mô tả | `Loooooong Card` | dùng một dòng `Front:` thay cho `Cover`/`Inside` |
+| `title_edge_cases` | `title-keywords` | `OK Go` (`MANUAL`), `Gilded Gold` (`NO_REFERENCE`) | từ khóa trong tiêu đề biến sản phẩm thành trường hợp đặc biệt ở mọi loại sản phẩm; mỗi mục có `status` (`MANUAL` nếu không ghi) và `reason` |
 
-- File phải đúng cú pháp và đúng cấu trúc. **Khóa lạ cũng là lỗi**, để gõ sai tên khóa không âm thầm thành "không có giá".
-- Thông báo lỗi nêu file, vị trí khóa và lý do, ví dụ:
-  `rules/retail_prices.yaml: configurations["Lovepop Card"].prices.license: Invalid input: expected number`; file không đọc
-  được: `<file>: cannot read file (<mã lỗi>)`. Các lỗi hiện ở màn hình quy tắc.
-- Khi có file lỗi, việc **kiểm tra bị từ chối** (quét bộ sưu tập, kiểm tra lại, làm mới mùa vụ):
-  `The rule files have errors; fix them before running checks:` kèm các dòng lỗi. Làm mới catalog và nạp Odoo vẫn chạy.
-- Sửa file quy tắc có hiệu lực ngay ở lần kiểm tra kế tiếp. App không chặn việc sửa file (xem [06, mục 1](06-mo-rong-quy-tac.md#1-đổi-dữ-liệu-quy-tắc-không-cần-lập-trình)).
+### 6.2 Khi quy tắc sai
+
+- Quy tắc phải đúng cấu trúc. **Khóa lạ cũng là lỗi**, để gõ sai tên khóa không âm thầm thành "không có giá". Mỗi lần
+  nạp, app kiểm cả bộ; danh sách lỗi chặn, cảnh báo và việc nào bị dừng ở [06, mục 8](06-mo-rong-quy-tac.md#8-app-kiểm-gì-khi-nạp-quy-tắc).
+- Mỗi dòng lỗi nêu đơn vị (một hồ sơ hoặc một nhóm tham số chung), vị trí khóa và lý do, ví dụ
+  `product-types/lovepop-card › price.prices.license: <lý do>`.
+- Khi có lỗi chặn, việc **kiểm tra bị từ chối** (quét collection, kiểm tra lại, làm mới mùa vụ):
+  `The rule files have errors; fix them before running checks:` kèm các dòng lỗi (câu thông báo giữ chữ "rule files"
+  của công cụ Python).
+- **Nạp Odoo vẫn chạy khi lỗi nằm ở quy tắc khác**, bằng bảng cột Odoo tốt gần nhất; lịch lễ và làm mới danh sách sản
+  phẩm cũng vậy với nhóm của mình. Ngoại lệ: cơ sở dữ liệu chưa có bảng cột (chưa có quy tắc nào), hoặc quy tắc do bản
+  app mới hơn ghi; khi đó nạp Odoo cũng dừng.
+- Bản cập nhật quy tắc mới (ví dụ sau khi đồng bộ từ Python, hoặc bản app mới mang quy tắc khác) không nạp được: mọi
+  việc kiểm tra tạm dừng, quy tắc đang dùng vẫn xem được, app hiện thông báo tiếng Việt kèm dòng lỗi để Vi gửi lập trình
+  viên, hoặc khôi phục bản sao lưu mới nhất.
+- Đổi quy tắc có hiệu lực ở lần kiểm tra kế tiếp; kết quả đã có không tự đổi ([06, mục 7](06-mo-rong-quy-tac.md#7-thêm-sửa-xoá-ai-làm-ở-đâu)).
 
 ## 7. Danh sách toàn bộ sản phẩm đang bán
 
@@ -256,14 +307,14 @@ Danh sách dùng cho hai việc:
 
 | Việc | Sản phẩm bị loại khỏi phép so sánh khi |
 |---|---|
-| So giá với **nhóm cùng loại** (`price`) | không có trong Odoo; không có giá; có nhiều hơn 1 variant; đang Flash Sale; thuộc loại không audit; giá trên web khác `retail_price` của Odoo (có thể là giá khuyến mãi); loại sản phẩm không dùng phương thức giá "mode" hoặc "pack" trong `retail_prices.yaml`; không xác định được nhóm |
+| So giá với **nhóm cùng loại** (`price`) | không có trong Odoo; không có giá; có nhiều hơn 1 variant; đang Flash Sale; thuộc loại không audit; giá trên web khác `retail_price` của Odoo (có thể là giá khuyến mãi); loại sản phẩm không dùng cách tính giá `peer_mode` hoặc `pack`; không xác định được nhóm |
 | Phát hiện **trùng tên** (N8) | thuộc loại không audit (nếu có trong Odoo). Sản phẩm không có trong Odoo **vẫn được tính**; tên so sánh không phân biệt hoa thường và sau khi chuẩn hóa |
 
 **Khi chưa có danh sách** (chưa từng làm mới catalog):
 
 | Mục | Kết quả |
 |---|---|
-| `price` của sản phẩm chỉ so với nhóm cùng loại (cấu hình `mode`; bó hoa/bundle không rõ thành phần, `Bundle components unknown; …`) | `MANUAL`, `Catalog index missing – run 'refresh-catalog' to compare with peer prices` |
+| `price` của sản phẩm chỉ so với nhóm cùng loại (cấu hình `peer_mode`; bó hoa/bundle không rõ thành phần, `Bundle components unknown; …`) | `MANUAL`, `Catalog index missing – run 'refresh-catalog' to compare with peer prices` |
 | `price` của gói/bundle chưa có giá cố định | `NO_REFERENCE`, `No fixed price on file for <…>; compared to peer mode: Catalog index missing – run 'refresh-catalog' to compare with peer prices` |
 | `name_duplicate` | `MANUAL`, `Catalog index missing – run 'refresh-catalog'` |
 

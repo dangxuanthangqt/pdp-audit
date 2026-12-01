@@ -36,6 +36,12 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
 | `npm run db:backup [-- --keep <n>]` | Back up the app database, see [Backup and restore](#backup-and-restore) |
+| `npm run db:rollback-rules [-- --db <file>] [--force]` | Undo migration 0001 (rule tables) before going back to a build without it, see [Database](#database) |
+| `npm run db:check-migrations -- --db <copy of pdp-audit.db>` | Read-only pre-flight before releasing a build with a new migration, see [Database](#database) |
+| `npm run rules:sync [-- --python <folder>] [--root <folder>] [--overwrite-app-changes]` | Until the cutover: Python rule files → copies → one `python-sync` change set, see [Rules](#npm-run-rulessync-until-the-cutover) |
+| `npm run rules:check [-- --warnings]` | Read-only check of the rules import on this checkout (CI) |
+| `npm run rules:export [-- --out <file>] [--exported-at <YYYY-MM-DDTHH:MM:SS>]` | The rules of the app database as the interchange JSON, see [Rule file format](#rule-file-format) |
+| `npm run odoo:ack-values -- --field <f> --value <v> [--note <t>]` or `-- --all-new` | Acknowledge new Odoo values, see [New Odoo values](#new-odoo-values) |
 | `npm run db:migrate-python -- --from <audit.db> [--to <db>] [--dry-run] [--force] [--http-cache <dir> \| --no-http-cache]` | Copy the Python tool's database in (cutover), see [Cutover from the Python database](#cutover-from-the-python-database) |
 | `npm run cli -- <command> [options]` | The command line (`scripts/cli.ts`), see [Command line](#command-line) |
 | `npm run compare:python [-- --python <audit.db>] [--app <db>] [--details <n>]` | Parallel run: FAIL / MANUAL / NO_REFERENCE per collection in both databases, see `docs/parallel-run-log.md` |
@@ -94,9 +100,71 @@ Which file the other jobs (catalog, scan, season, `odoo`) use: the newer by file
 
 ## Files copied from the Python tool
 
-`rules/**`, `config/**` and `docs/business-rules/**` are byte-identical copies, pinned by sha256 in `tests/unit/rules/copied-files-sha256.json`. Do not edit or reformat them here. `.gitattributes` forces LF (`text eol=lf`) on these folders and on `lib/db/migrations/**`, so a Windows checkout does not turn them into CRLF and break the hashes. The YAML is also compared with the live Python original when `../lovepop-pdp-audit` sits next to this checkout; the business-rule docs are pinned by the committed hash only (they change daily in Python).
+The 9 rule files (`rules/retail_prices.yaml`, `rules/bundle_prices.yaml`, `rules/naming_rules.yaml`, `rules/description_rules.yaml`, `config/*.yaml`) and `docs/business-rules/**` are byte-identical copies, pinned by sha256 in `tests/unit/rules/copied-files-sha256.json`. Do not edit or reformat them here: the 9 YAML copies change only through `npm run rules:sync`, which rewrites them and their hashes together. They are the **input of the rules import**, not what the app checks with: the app runs on the rules in its database (`docs/decisions/python-deviations.md` entry 16). `rules/catalog/*.yaml` is not a copy: it is the rule catalog, written in this repo (see [Rules](#rules-database-sync-and-checks)). `.gitattributes` forces LF (`text eol=lf`) on these folders and on `lib/db/migrations/**`, so a Windows checkout does not turn them into CRLF and break the hashes. `tests/unit/rules/rule-files-load.test.ts` also compares each YAML copy with the live Python original when `../lovepop-pdp-audit` sits next to this checkout, and skips that comparison when it does not (CI); the business-rule docs are pinned by the committed hash only (they change daily in Python).
 
 `AGENTS.md` and `.claude/` are git-ignored (generated agent instructions and local agent memory); do not commit them.
+
+## Rules: database, sync and checks
+
+What the app checks with (plan 261201-1055; business view: `docs/spec/06-mo-rong-quy-tac.md`):
+
+| Part | Where | Owner |
+|---|---|---|
+| Product types (one unit per Odoo Product Configuration: price method and prices, name patterns, Cover/Inside, `audited`) and the 8 shared units (`thresholds`, `title-keywords`, `naming`, `spelling`, `recipients`, `odoo-columns`, `seasons`, `collection-children`) | Database tables `rule_product_types`, `rule_shared`; `meta.rules_version` | Until the cutover: imported from the Python copies. After: edited in the app |
+| History | `rule_change_sets` (at, actor, source, reason, source ref) and `rule_changes` (unit, path, old → new, schema version of each side) | Written with every change; kept by database backups |
+| Rule catalog (code, purpose, outcomes, code anchor, status of each rule) | `rules/catalog/*.yaml` | Developers, in the same commit as the checker code and `docs/spec` (`tests/unit/rules/spec-and-catalog-in-sync.test.ts`) |
+| Groups and dated decisions the Python files do not hold | `rules-sync/annotations.yaml` | Developers; written once, kept in step with the Python files until the cutover |
+
+### `npm run rules:sync` (until the cutover)
+
+`npm run rules:sync [-- --python <folder>] [--root <folder>] [--overwrite-app-changes]` copies the 9 rule files of the Python tool (default `../lovepop-pdp-audit`; the Python folder is only ever read) into `rules/` and `config/` (CRLF → LF; a file is written only when its bytes differ, its pinned hash with it), imports them and writes **one** change set with source `python-sync` (reason "Đồng bộ từ Python") into the app database (`PDP_DATA_DIR`; its path is printed first). Nothing changed → "No rule changes", nothing written, no history row. The change set's actor is `PDP_RULES_ACTOR`, else the OS user name. The import is all or nothing: one blocking issue refuses it and the database keeps its rules. When the latest change set was made in the app (not by a sync), the sync refuses unless `--overwrite-app-changes` is given. Exit codes: 0 synced or nothing to do; 1 the importer, the pre-write check or the database refused (the copies may have changed, the database did not); 2 bad usage or the Python folder (or one of its 9 files) missing.
+
+Vi sends edited Python rule files through the shared folder (Drive/OneDrive). A developer (a person, not a script) copies them into `../lovepop-pdp-audit` on the Mac dev machine, then runs the sync procedure there. During the parallel run, compare the sha256 of the shared-folder files with `copied-files-sha256.json` once a week.
+
+**Sync procedure** (acceptance machine: the Mac dev machine, which has `tests/fixtures/golden/large/`, the pristine Python database and a Python venv for `run-all.py`; CI proves the sample only):
+
+1. `npm run rules:sync`, then review the diff of the copies and the change set it printed.
+2. `npm run test:parity`: it must turn red exactly where the rule change is expected to change results, and nowhere else.
+3. Re-export the golden data: `python scripts/python/run-all.py --twice` (see `scripts/python/README.md`), then `npm run test:parity` is green again.
+4. One commit: the 9 copies, `tests/unit/rules/copied-files-sha256.json` and the new golden files together. If the golden data cannot be re-exported, postpone the sync: copies are never committed without their golden data.
+
+`npm run rules:check [-- --warnings]` (read only; CI, and `npm test` through `rules-import-annotations.test.ts`): the importer runs clean on the copies of this checkout, every annotation lands, and the model passes the pre-write check. `--warnings` also prints the warnings of the rules check grouped by code; they never change the exit code (0 clean, 1 at least one error).
+
+### The app imports by itself
+
+Each process brings its database up to date with the copies of its build before the first rules read (`lib/rules/app-rule-source.ts`): lazily in the web app and the CLI, at worker start, and in `npm run db:migrate`. The import fingerprint (`lib/rules/import/rules-import-fingerprint.ts`) covers the 9 copies, `rules-sync/annotations.yaml`, `IMPORTER_VERSION` and the schema version of every unit kind, kept in `meta.rules_import_fingerprint`; an unchanged fingerprint does nothing. So shipping a build with new copies is enough for Vi's machine to take them at its next start. A failed import is recorded once per fingerprint in `meta.rules_import_error` and not retried per request; it is retried when the fingerprint changes (a new build) or after a successful `rules:sync`.
+
+| Block | When | What Vi sees | What the developer does |
+|---|---|---|---|
+| `RULES_STALE` | the import failed; the tables still hold older rules | checks (scan, check, season refresh) stop with a Vietnamese message: the rules update could not be loaded, the rules in use stay readable, tell the developer or restore the latest backup | read `meta.rules_import_error` (also shown under the message), fix the copies or the annotations, then ship a new build or run `npm run rules:sync` |
+| `RULES_EMPTY` | the import failed and the tables hold no rule at all | every rules consumer stops (checks, Odoo load, season pages, holidays, catalog), same kind of message | as above |
+| `RULE_SCHEMA_TOO_NEW` | the stored rules were written by a newer app | every rules consumer stops; message: install the newer build or restore a backup made by this build | install the newer build, or restore |
+
+With `RULES_STALE` the Odoo load, the season pages, the holidays job and the catalog job keep the last good value of their own unit; each of them is blocked only by a blocking issue of its own unit (`UNITS_BY_JOB` in `lib/rules/standard/issue-severity.ts`). Which issue codes block, before and after the cutover: `ISSUE_SEVERITY` in the same file (business wording: `docs/spec/06-mo-rong-quy-tac.md` section 8).
+
+### Changing the shape of the rules
+
+Every stored unit carries the schema version of its kind (`lib/rules/schema-upgrades/rule-schema-versions.ts`; kinds: `product-type` and the 8 shared units). To change a kind's shape:
+
+1. Change the zod schema of the kind (`lib/rules/standard/schemas-*.ts`).
+2. Bump `CURRENT_SCHEMA_VERSION[kind]`.
+3. Append exactly one step `{ kind, from, to, upgrade }` to `RULE_UPGRADE_STEPS` in `lib/rules/schema-upgrades/rule-upgrade-steps.ts`. `upgrade` is pure (no I/O, never mutates its input).
+4. Add a test for the step fed with a real payload of the old version (from `npm run rules:export`, or a copy of a real database).
+5. Bump `IMPORTER_VERSION` (`lib/rules/import/importer-version.ts`) when the importer's output changes. A step always stays inside one kind: splitting or merging units means a new kind plus an importer change.
+6. `npm test`, the equivalence gate (`tests/unit/rules/standard-equivalence.test.ts`) and parity.
+7. The first start of the new build on each machine writes one change set with source `upgrade`. Never edit or delete a released step. An older build that meets newer stored rules stops checking with `RULE_SCHEMA_TOO_NEW` (restore a backup made by that build, or update the app).
+
+### Rule file format
+
+The JSON written by `npm run rules:export [-- --out <file>] [--exported-at <YYYY-MM-DDTHH:MM:SS>]` (`lib/rules/rule-file/rule-file-format.ts`) is the one export/import format for rules: `format: "pdp-audit-rules"`, `format_version`, `scope`, `exported_at`, `rules_version`, then `units` (product types by slug, then the 8 shared units in their fixed order), each with `unit`, `kind`, `schema_version` and `value` (an item carries its `decision` when it has one), in a stable order: two exports of the same database with the same `--exported-at` are byte-identical. `scope: full` = all the rules (an import may remove a unit absent from the file); `scope: partial` = only the units in the file (never removes anything). The file's `rules_version` is for reference only. A newer `format_version` is refused. The catalog (code) and the history (database backups) are not part of it.
+
+Today the file serves for backups and reading by hand; the reader (`lib/rules/rule-file/read-rule-file.ts`) checks a file and never writes the database. The import is a later plan: merge the file's units into the current model → validate the whole set → one change set with source `import`; it compares with the database `rules_version` read when the file was read, and a unit from the file replaces the stored unit whole (no field-level merge).
+
+### New Odoo values
+
+After each `odoo-load` job the values of 8 tracked fields (`product_configuration`, `recipient`, `occasion`, `license_name`, `shopify_status`, `sales_channels`, `category`, `product_type`; `lib/odoo-values/tracked-odoo-fields.ts`) are recorded in `odoo_known_values`. The first time (no `meta.odoo_values_baseline_at`) every value present is stored as acknowledged (`ack_source: baseline`) and nothing is reported. After that, a value never seen that the current rules do not name is `new`, and the job result carries the count and the first 50. Nothing is recorded while the rules are blocked; the next load with good rules catches up. "Not set" values (`''`, `Not Applicable`, `Not Set`, …) never count. New values never change a check result. The list (with the configurations that have no product type) is read by `lib/views/unknown-odoo-values-read-model.ts`, for the rules pages and the dashboard banner.
+
+Acknowledge (developer; Vi on a page in a later plan): `npm run odoo:ack-values -- --field <field> --value <value> [--note <text>]`, or `-- --all-new [--note <text>]` (one UPDATE of the rows still `new`, `ack_source: developer`; exit 0 also when nothing was left).
 
 ## Environment
 
@@ -112,18 +180,19 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 | `CONSTRUCTOR_KEY` | Optional override of the Constructor.io fallback key, used only when a page shows none (`lib/fetch/fetch-config.ts`; Python `CONSTRUCTOR_KEY`) |
 | `CONSTRUCTOR_URL` | Optional: Constructor.io origin (default `https://ac.cnstrc.com`), e.g. a local stub to run an offline scan end to end without network. Read when `lib/fetch/fetch-config.ts` loads; the worker and the CLI load the local env files first (`lib/db/load-local-env-on-import.ts`). The Cloudflare secret header is never sent there |
 | `PDP_BACKUP_KEEP` | Optional: how many backups of one kind to keep when a backup is written (default 10). Must be a whole number >= 1, else the backup fails (`lib/migrate/backup.ts`). `db:backup -- --keep <n>` overrides it for one run |
-| `PDP_COLLECTION_CHILDREN_FILE` | Optional: path (relative to the project root) of the manual "bubble" list used for parent collections whose page was never read; default `config/collection_children.yaml`. A missing file means no manual lists (`lib/scan/bubbles.ts`). `vitest.config.ts` points it at an empty fixture so tests never read the real list |
+| `PDP_RULES_ACTOR` | Developer only: who `npm run rules:sync` records as the author of its change set (default: the OS user name) |
+| `PDP_COLLECTION_CHILDREN_FILE` | Retired: the manual bubble lists are the rule unit `shared/collection-children` in the database. If still set, it only causes a warning (logged once at start by the web app and the worker, and a notice on the data status) and is otherwise ignored; remove it from the local env file (`lib/rules/retired-children-env.ts`) |
 | `PDP_HOLIDAYS_OFFLINE` | Set to `1` to read only the built-in rule provider for the holiday calendar and skip Google, Hebcal and Nager.Date, so the `holidays` job runs with no network (`defaultProviders` in `lib/season/holiday-providers.ts`). Any other value means all four sources |
 | `PDP_PORT`, `PDP_NO_BROWSER` | Launcher only (`scripts/start.ts`): port of the web app on 127.0.0.1 (default 3000; a value that is not a port from 1024 to 65535 is refused), and `1` = do not open the browser |
 | `PDP_ODOO_XLSX` | Test only: path of the real Odoo export for `tests/unit/sources-extra/odoo-golden-parity.test.ts`. Default `../lovepop-pdp-audit/data/odoo/Product_product.template_2026-11-11.xlsx`; the test skips when the file or `large/odoo-parse.jsonl` is missing |
 | `PARITY_PYTHON_DB` | Test only: golden `audit.db` snapshot for the DB-reader parity run, see below |
 | `PDP_REQUIRE_LARGE` | Test only: `1` makes the golden-data suites fail instead of skipping when their data is missing (nightly CI), see [Nightly golden run](#nightly-golden-run) |
 
-`.env.example` must stay free of real values; it is the only tracked env file. It lists every variable above; `tests/unit/packaging-extra/env-example-lists-every-variable.test.ts` fails when the code reads one it does not list.
+`.env.example` must stay free of real values; it is the only tracked env file. It lists every variable above except the retired `PDP_COLLECTION_CHILDREN_FILE`; `tests/unit/packaging-extra/env-example-lists-every-variable.test.ts` fails when the code reads one it does not list.
 
 ## Database
 
-- Schema lives in `lib/db/schema/*.ts` (13 tables). Change the schema, then `npm run db:generate` and commit the SQL in `lib/db/migrations/`.
+- Schema lives in `lib/db/schema/*.ts` (18 tables; the 5 of migration `0001_rules_tables` are `rule_product_types`, `rule_shared`, `rule_change_sets`, `rule_changes`, `odoo_known_values`). Change the schema, then `npm run db:generate` and commit the SQL in `lib/db/migrations/`.
 - Pragmas on every connection: `journal_mode=WAL`, `busy_timeout=5000`, `foreign_keys=ON`, `synchronous=NORMAL`. WAL refuses to start on a network share; keep `PDP_DATA_DIR` on a local disk.
 - One connection per process (`getDbHandle()` in `lib/db/client.ts`, cached on `globalThis` for HMR, opened lazily so `next build` never touches the file). Use Drizzle (`getDb()`); the raw handle (`getSqlite()`) is only for pragma, `VACUUM INTO` and the job claim.
 - Web and worker starting together on a fresh file is safe: the WAL switch and the migration both retry on `SQLITE_BUSY` (covered by a test).
@@ -131,7 +200,8 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 - Keys: `products` is keyed by `handle` (like Python); `sku` is an indexed, non-unique column with the real SKU (NULL if none), so two handles may share a SKU. `collection_products` is keyed by `(collection, handle)`. `check_results` is keyed by `(handle, check_item)` and `image_checks` by `handle`, exactly as Python (the handle survives SKU edits and duplicate SKUs). Only `reviews` (`product_key`) and `signoffs` (`sku`) use the product key `sku || handle` (Python `signoff.product_key`, an empty SKU counts as missing), derived in code.
 - `products.price` / `compare_at_price` are always floats in Python (`19.0`); the fingerprint must format them as floats by field name. `odoo_products.data_types` records the Python type of every field as a path map (`int|float|str|bool|None`, keys like `retail_price` or `components[0].qty`, same as the fixtures' `python_types`) because JSON loses `19.0` vs `19`; phase 06 must derive it from Python's raw values before `JSON.parse` (see the comment in `lib/db/schema/odoo.ts`).
 - Before applying a pending migration to a database that already has data, `runMigrations` copies it to `<data dir>/backups/pre-migrate-<time>-<pid>.db` (`VACUUM INTO`). Drizzle is forward-only. To restore: stop the web app and the worker, delete `<db>-wal` and `<db>-shm` next to the database (stale WAL frames would be replayed onto the restored file), then copy the backup over the database file.
-- Until the first release there is no production database, so `0000_init` is edited in place (and regenerated) when the schema changes. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp) and refuses a mismatch with "created by an incompatible pre-release schema": back up and delete the database (and its `-wal` / `-shm`), then run `npm run db:migrate`. After the first release, schema changes are new numbered migrations only. Only lock/busy errors are retried during migration (5 attempts, 150 ms x attempt back-off); every other migration error is thrown, and its message ends with the driver's cause (Drizzle alone says only "Failed to run the query '...'"). Both branches, and the "accepted because a concurrent starter completed it" one, have deterministic tests (`tests/unit/packaging-extra/migrate-failure-and-race.test.ts`).
+- **`0000_init` is frozen** (from plan 261201-1055 on): schema changes are new numbered migrations only, and a numbered migration is never edited once committed. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp, in order) and refuses any mismatch with `IncompatibleSchemaError`, so every database that applied the draft of an edited migration would stop opening. Before releasing a build that adds a migration, run `npm run db:check-migrations -- --db <copy>` on a copy of each real database (the dev Mac, Vi's parallel-run database from the shared folder); make the copy with `npm run db:backup` **of the build installed on that machine** (the new build would apply the migration before copying; a raw file copy of a running app misses the WAL frames). Exit 0 OK, 1 MISMATCH (do not release this build to that machine).
+- Going back to a build without migration 0001: stop the web app and the worker → `npm run db:rollback-rules` **with this build** (it backs up to `pre-rules-rollback-*`, drops the 5 tables of 0001, the rules meta keys and the 0001 row of `__drizzle_migrations`; refused while the web app answers or a worker holds its lock, and refused without `--force` when a change set came from elsewhere than the Python sync, a seed or a schema upgrade, or after the cutover) → `git revert`. A later build re-applies 0001 as empty tables and imports the rules again; the history is lost (the backup keeps it). `pre-rules-rollback-*` backups are pruned like `db:backup` ones (only the newest `PDP_BACKUP_KEEP` of that prefix stay, default 10, each time one is written); `pre-migrate-*` backups are never pruned automatically. Only lock/busy errors are retried during migration (5 attempts, 150 ms x attempt back-off); every other migration error is thrown, and its message ends with the driver's cause (Drizzle alone says only "Failed to run the query '...'"). Both branches, and the "accepted because a concurrent starter completed it" one, have deterministic tests (`tests/unit/packaging-extra/migrate-failure-and-race.test.ts`).
 
 ## Request guards (pages and API)
 
@@ -223,7 +293,7 @@ Restore (there is no restore command): stop the web app and the worker, delete `
 
 ## Holiday calendar
 
-The dashboard and `/season` only read the cached calendar. When it is stale (never fetched, 7 or more days old by `calendar_max_age_days` in `config/seasons.yaml`, or a needed year missing) they show "Lịch lễ cũ" with a button that queues the `holidays` job; the worker then asks Google, Hebcal, Nager.Date and the built-in rules for last, this and next year. A source that fails keeps its cached dates and is listed in the job result. `npm run cli -- holidays` does the same from the terminal; `PDP_HOLIDAYS_OFFLINE=1` limits it to the built-in rules. Why a page render never fetches: `docs/decisions/python-deviations.md` entry 1.
+The dashboard and `/season` only read the cached calendar. When it is stale (never fetched, 7 or more days old by `calendar_max_age_days` of the rule unit `shared/seasons`, or a needed year missing) they show "Lịch lễ cũ" with a button that queues the `holidays` job; the worker then asks Google, Hebcal, Nager.Date and the built-in rules for last, this and next year. A source that fails keeps its cached dates and is listed in the job result. `npm run cli -- holidays` does the same from the terminal; `PDP_HOLIDAYS_OFFLINE=1` limits it to the built-in rules. Why a page render never fetches: `docs/decisions/python-deviations.md` entry 1.
 
 ## better-sqlite3
 

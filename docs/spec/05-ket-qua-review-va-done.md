@@ -13,9 +13,9 @@ Phần này nói về những gì xảy ra với kết quả sau khi các nhóm 
 
 ### Khi nào kiểm tra lại
 - Khi quét một collection (có đọc lại site), khi kiểm tra lại một collection đã quét (không đọc site), và khi làm mới một dịp lễ (chỉ các sản phẩm Part B, xem mục 8).
-- Không chạy khi có file quy tắc bị lỗi: việc dừng lại và báo lỗi, không kiểm tra theo quy tắc cũ hay thiếu.
+- Không chạy khi quy tắc có lỗi chặn ([06, mục 8](06-mo-rong-quy-tac.md#8-app-kiểm-gì-khi-nạp-quy-tắc)): việc dừng lại và báo lỗi, không kiểm tra theo quy tắc cũ hay thiếu.
 - Sản phẩm đang Done không được kiểm tra lại (mục 7). Kết quả của nó đứng yên, kể cả khi quy tắc đã đổi.
-- Sửa file quy tắc không tự đổi kết quả đã có; phải kiểm tra lại.
+- Đổi quy tắc không tự đổi kết quả đã có; phải kiểm tra lại.
 - Làm mới dịp lễ: chỉ mở trang sản phẩm để biết nhãn Flash Sale khi chưa biết nhãn đó và có ít nhất một trong năm mục giá đang `FAIL` hoặc `MANUAL` (kể cả `price_signals` hoặc `odoo_msrp`, những mục không bị đổi theo Flash Sale); sau đó kiểm tra lại với nhãn mới. Sản phẩm chỉ có mục giá `NO_REFERENCE` thì không mở trang.
 
 ## 2. Trạng thái tổng hợp
@@ -141,25 +141,33 @@ chưa kiểm tra (PENDING) → kiểm tra → duyệt (OK / NEEDS_FIX / FIXED, g
         └──── mở lại ◄──────────── Done (không kiểm tra lại) ── Bỏ Done → quay lại kiểm tra
 ```
 
-## 8. Dòng season_gap (Part B)
+## 8. Dòng season_gap (Part B) (SEASON-GAP)
+
+Mục đích: Sản phẩm có dịp lễ này trong Odoo mà không nằm trong collection nào của dịp thì hiện ở Part B để người kiểm xem; dòng không lưu, tự mất khi sản phẩm vào collection.
+
+| Điều kiện | Trạng thái | Lý do |
+|---|---|---|
+| Sản phẩm thuộc Part B của một dịp (đủ ba điều kiện dưới) | `MANUAL` | `Not yet in any <dịp lễ> collection` |
+
+Dịp lễ lấy từ tham số chung `seasons` (danh sách `occasions`).
 
 Trên trang một dịp lễ, ngoài các collection của dịp đó (Part A) còn có danh sách Part B: sản phẩm có dịp lễ này trong Odoo nhưng không nằm trong collection nào của dịp. Cách nhận biết collection của một dịp (Part A) và lịch dịp ở mục 9.
 
 - Một sản phẩm thuộc Part B khi đủ ba điều kiện: (1) là SKU đang bán trên Online Store trong Odoo, cấu hình thuộc diện audit, có dịp lễ này; (2) đang có trên site theo danh sách toàn bộ sản phẩm mới nhất (sản phẩm bị báo 404 coi như không còn trên site cho tới lần làm mới catalog); (3) không thuộc collection Part A nào. SKU có dịp lễ nhưng không có trên site chỉ được đếm là "không có trên site".
-- Mỗi sản phẩm Part B có thêm dòng mục `season_gap` (nhãn "Seasonal collection"): trạng thái luôn `MANUAL`, lý do `Not yet in any <dịp lễ> collection`, quy tắc `Odoo occasion is this season, but the product is in none of its collections (docs/SEASONS.md)`. Đoạn "(docs/SEASONS.md)" là một phần chữ app đang hiển thị nên được trích nguyên văn; đổi hay bỏ nó là quyết định của chủ đặc tả và phải sửa đồng thời ở app và ở đây (cùng vấn đề với câu quy tắc của `image_desc` ở [04, mục 10](04-kiem-tra-mo-ta-va-hinh-anh.md#10-trạng-thái-người-dùng-thấy)). Dòng này không lưu như kết quả kiểm tra: nó tự mất khi sản phẩm được đưa vào một collection của dịp.
+- Mỗi sản phẩm Part B có thêm dòng mục `season_gap` (nhãn "Seasonal collection"): trạng thái luôn `MANUAL`, lý do `Not yet in any <dịp lễ> collection`, quy tắc `Odoo occasion is this season, but the product is in none of its collections (docs/SEASONS.md)`. Đoạn "(docs/SEASONS.md)" là một phần chữ app đang hiển thị nên được trích nguyên văn; đổi hay bỏ nó là quyết định của chủ đặc tả và phải sửa đồng thời ở app và ở đây (cùng vấn đề với câu quy tắc của `image_desc` ở [04, mục 10](04-kiem-tra-mo-ta-va-hinh-anh.md#10-trạng-thái-người-dùng-thấy-image-desc)). Dòng này không lưu như kết quả kiểm tra: nó tự mất khi sản phẩm được đưa vào một collection của dịp.
 - Vì `MANUAL` là "có vấn đề", sản phẩm Part B chưa Done luôn có vấn đề cho tới khi vào collection hoặc Done. Có thể duyệt dòng này như dòng khác (trạng thái tự động lúc duyệt là `MANUAL`).
 - Lần làm mới dịp lễ kiểm tra đủ 17 mục tự động (giá, tên, mô tả) cho sản phẩm Part B. Kiểm tra ảnh không nằm trong lần làm mới này: dòng ảnh của sản phẩm Part B ở trạng thái `PENDING` cho tới khi sản phẩm được chấm ảnh qua một collection chứa nó.
 
 ## 9. Collection của một dịp lễ (Part A) và lịch dịp
 
-Part B phụ thuộc vào việc collection nào được coi là thuộc dịp, nên quy tắc nhận biết nằm ở đây. Danh sách dịp, từ khóa và thời hạn nằm trong file `config/seasons.yaml` (xem [01, mục 6](01-du-lieu-dau-vao.md#6-file-quy-tắc)).
+Part B phụ thuộc vào việc collection nào được coi là thuộc dịp, nên quy tắc nhận biết nằm ở đây. Danh sách dịp, từ khóa và thời hạn nằm trong tham số chung `seasons` của cơ sở dữ liệu, có lịch sử thay đổi (xem [01, mục 6](01-du-lieu-dau-vao.md#6-quy-tắc-trong-cơ-sở-dữ-liệu)).
 
 **Một collection thuộc dịp khi:**
 
 1. Một từ khóa của dịp là **nguyên một từ** (hoặc cụm từ nối bằng gạch ngang) trong handle hoặc tiêu đề của collection. Không phân biệt hoa thường, dấu nháy bị bỏ (`Mother's Day` thành `mothers-day`), cho phép thêm "s" (`ornament` khớp `ornaments`). Từ khóa nằm giữa một từ dài hơn thì không khớp.
 2. Collection **không** khớp từ khóa loại trừ của dịp. Ví dụ `christmas-in-july` không thuộc Christmas, `lunar-new-year` không thuộc New Year (Vi, 2026-11-19).
 3. Collection đang được trang chủ lovepop.com giới thiệu (Vi, 2026-11-20). Chỉ khi chưa từng đọc trang chủ lần nào thì mọi collection đều được tính.
-4. Cộng thêm mọi **collection con** (bubble) của collection đã khớp, dù tên là gì (Vi, 2026-11-27). Danh sách collection con lấy từ trang của collection cha; khi chưa đọc được trang cha thì dùng danh sách nhập tay.
+4. Cộng thêm mọi **collection con** (bubble) của collection đã khớp, dù tên là gì (Vi, 2026-11-27). Danh sách collection con lấy từ trang của collection cha; khi chưa đọc được trang cha thì dùng danh sách nhập tay (tham số chung `collection-children`, cũng trong cơ sở dữ liệu).
 
 **Lịch dịp:**
 

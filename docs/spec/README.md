@@ -28,7 +28,7 @@ quả, ghi nhận duyệt và đánh dấu Done. Ngoài ra có kiểm tra ảnh 
 flowchart LR
   S["Web lovepop.com<br/>(sản phẩm, giá, mô tả, Flash Sale)"]
   O["File xuất Odoo<br/>(loại sản phẩm, giá, bản quyền…)"]
-  R["File quy tắc<br/>(giá chuẩn, mẫu tên, ngưỡng…)"]
+  R["Quy tắc trong CSDL của app<br/>(hồ sơ loại sản phẩm, tham số chung)"]
   S --> J{"Ghép theo SKU"}
   O --> J
   J --> KG["Kiểm tra giá"]
@@ -75,7 +75,7 @@ Xếp từ nặng đến nhẹ. Trạng thái chung của sản phẩm là trạ
 |---|---|---|---|
 | 1 | `FAIL` | Lỗi | Vi phạm một quy tắc rõ ràng (giá sai, tên sai mẫu, trùng tên…). Cần sửa |
 | 2 | `MANUAL` | Kiểm thủ công | Máy không kết luận được hoặc có dấu hiệu bất thường (không có trong Odoo, nhiều variant, không có giá phổ biến duy nhất…). Người phải xem |
-| 3 | `NO_REFERENCE` | Thiếu tham chiếu | Chưa có quy tắc hay giá chuẩn cho trường hợp này. Cần bổ sung vào file quy tắc |
+| 3 | `NO_REFERENCE` | Thiếu tham chiếu | Chưa có quy tắc hay giá chuẩn cho trường hợp này. Cần bổ sung vào quy tắc (hồ sơ loại sản phẩm hoặc tham số chung) |
 | 4 | `PENDING` | Chờ xử lý | Chưa có kết quả hoặc kết quả đã cũ, cần chạy lại |
 | 5 | `PASS` | Đạt | Đúng quy tắc |
 | 6 | `SKIPPED` | Bỏ qua | Không áp dụng: cấu hình không audit, đang Flash Sale, sản phẩm không có trong Odoo (với mục cần Odoo), mục không dùng cho loại sản phẩm này |
@@ -96,7 +96,7 @@ duyệt). Đây là quyết định của người, độc lập với trạng t
 
 ## 4. Các mục kiểm tra
 
-17 mục tự động cộng 2 mục chỉ để hiển thị. Cột "Mã" là mã cố định.
+17 mục tự động cộng 2 mục chỉ để hiển thị. Cột "Mã" là mã cố định của mục kiểm tra. Mỗi mục do một hay nhiều quy tắc cho kết quả; mã quy tắc (ví dụ `NAME-N6`) nằm trong tiêu đề mục tương ứng ở 02–05 ([06, mục 3](06-mo-rong-quy-tac.md#3-mã-quy-tắc)).
 
 | Mã | Tên hiển thị | Nhóm | Mô tả ở |
 |---|---|---|---|
@@ -122,15 +122,16 @@ duyệt). Đây là quyết định của người, độc lập với trạng t
 
 - `image_desc` do Claude Code chấm riêng, không do bộ kiểm tra tự động. Cấu hình không audit thì `SKIPPED`
   (`Skipped – configuration '<cấu hình>' is not audited`).
-- `season_gap` chỉ hiện trên trang mùa vụ, cho sản phẩm Part B, luôn `MANUAL` với `Not yet in any <mùa> collection`. Cách nhận biết collection của một dịp (Part A) và Part B: [05, mục 8 và 9](05-ket-qua-review-va-done.md#8-dòng-season_gap-part-b).
+- `season_gap` chỉ hiện trên trang mùa vụ, cho sản phẩm Part B, luôn `MANUAL` với `Not yet in any <mùa> collection`. Cách nhận biết collection của một dịp (Part A) và Part B: [05, mục 8 và 9](05-ket-qua-review-va-done.md#8-dòng-season_gap-part-b-season-gap).
 
 ## 5. Khi nào kiểm tra chạy
 
 - Kiểm tra chạy khi **quét một bộ sưu tập**, khi **kiểm tra lại** một bộ sưu tập đã quét, và khi **làm mới mùa vụ**.
   Mỗi lần, sản phẩm được chấm theo thứ tự nhóm: giá, rồi tên, rồi mô tả. Kết quả mới của nhóm thay hoàn toàn kết quả cũ.
 - Cập nhật file Odoo hoặc làm mới danh sách sản phẩm trên web **không tự chấm lại**; kết quả chỉ đổi ở lần kiểm tra kế tiếp.
-- Mỗi lần kiểm tra dùng file quy tắc hiện hành: sửa file quy tắc rồi kiểm tra lại là có hiệu lực. Nếu một file quy tắc
-  bị lỗi thì việc kiểm tra **bị từ chối** để không chấm theo quy tắc cũ hoặc thiếu ([01, mục 6](01-du-lieu-dau-vao.md#6-file-quy-tắc)).
+- Mỗi lần kiểm tra dùng quy tắc hiện hành trong cơ sở dữ liệu của app: đổi quy tắc rồi kiểm tra lại là có hiệu lực. Nếu
+  quy tắc có lỗi chặn thì việc kiểm tra **bị từ chối** để không chấm theo quy tắc cũ hoặc thiếu ([01, mục 6.2](01-du-lieu-dau-vao.md#62-khi-quy-tắc-sai)).
+  Quy tắc nằm ở đâu, ai đổi và đổi thế nào: [06](06-mo-rong-quy-tac.md).
 - Trước khi kiểm tra, nếu có file Odoo mới hơn thì được nạp. Quét, kiểm tra lại và làm mới mùa vụ: nếu thiếu file Odoo,
   thiếu cột hoặc file hỏng thì dừng với `ODOO PROBLEM: …`. Làm mới danh sách toàn bộ sản phẩm và chuẩn bị lô ảnh không
   dừng vì lỗi Odoo: chỉ báo `ODOO PROBLEM: …` và dùng dữ liệu Odoo đã nạp trước đó.
@@ -149,7 +150,10 @@ duyệt). Đây là quyết định của người, độc lập với trạng t
 | SKU cũ / SKU mới | phần số của SKU ≤ ngưỡng `old_sku_max` (hiện 5000) là cũ |
 | nhóm cùng loại | các SKU cùng cấu hình, cỡ pack, loại bản quyền; so giá với giá phổ biến nhất của nhóm |
 | bản quyền | hàng có tên bản quyền thật ở `license_name` trong Odoo |
-| file quy tắc | file YAML chứa giá chuẩn, mẫu tên, ngưỡng |
+| quy tắc | giá chuẩn, mẫu tên, ngưỡng, danh sách từ…; nằm trong cơ sở dữ liệu của app, mọi thay đổi có lịch sử ([01, mục 6](01-du-lieu-dau-vao.md#6-quy-tắc-trong-cơ-sở-dữ-liệu)) |
+| hồ sơ loại sản phẩm | mọi quy tắc của một cấu hình sản phẩm: cách tính và giá, mẫu tên, yêu cầu Cover/Inside, có audit hay không |
+| tham số chung | giá trị dùng chung cho mọi loại sản phẩm (8 nhóm: ngưỡng, từ khóa tiêu đề, đặt tên, chính tả, người nhận, cột Odoo, mùa vụ, bubble nhập tay) |
+| danh mục quy tắc, mã quy tắc | danh sách các quy tắc chấm do lập trình viên giữ cùng chương trình; mỗi quy tắc một mã cố định như `PRICE-ODOO-MSRP`, một câu mục đích và các kết quả có thể ra |
 | lần quét | đọc một bộ sưu tập từ web rồi kiểm tra |
 | duyệt | người ghi `OK` / `NEEDS_FIX` / `FIXED` kèm ghi chú cho một mục |
 | đánh dấu Done | người xác nhận sản phẩm đã xong, theo SKU (không có SKU thì theo handle) |
@@ -163,11 +167,13 @@ duyệt). Đây là quyết định của người, độc lập với trạng t
 | File | Nội dung |
 |---|---|
 | [README.md](README.md) | Tổng quan, kết quả, trạng thái, các mục kiểm tra, khi nào chạy (file này) |
-| [01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md) | Dữ liệu từ web và Odoo, ghép theo SKU, không audit, file quy tắc, danh sách toàn bộ sản phẩm |
+| [01-du-lieu-dau-vao.md](01-du-lieu-dau-vao.md) | Dữ liệu từ web và Odoo, giá trị Odoo mới, ghép theo SKU, không audit, quy tắc trong cơ sở dữ liệu, danh sách toàn bộ sản phẩm |
 | [02-kiem-tra-gia.md](02-kiem-tra-gia.md) | Năm mục kiểm tra giá |
 | [03-kiem-tra-ten.md](03-kiem-tra-ten.md) | Chín mục kiểm tra tên |
 | [04-kiem-tra-mo-ta-va-hinh-anh.md](04-kiem-tra-mo-ta-va-hinh-anh.md) | Ba mục mô tả và kiểm tra ảnh |
 | [05-ket-qua-review-va-done.md](05-ket-qua-review-va-done.md) | Lưu kết quả, trạng thái chung, duyệt, Done, mùa vụ (Part A và Part B), xuất Excel |
-| [06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md) | Cách mở rộng quy tắc |
+| [06-mo-rong-quy-tac.md](06-mo-rong-quy-tac.md) | Chuẩn quy tắc chung: quy tắc nằm ở đâu, mã quy tắc, hồ sơ loại sản phẩm, tham số chung, thêm/sửa/xoá hôm nay và sau này, kiểm tra khi nạp, đặc tả mục kiểm tra mới |
+
+Liên kết tới các trang Quy tắc của app sẽ được thêm khi các trang đó ra mắt.
 
 Tài liệu nghiệp vụ gốc (viết từ thời tool Python: quy tắc giá, tên, mô tả, kiểm tra ảnh, mùa vụ) nằm trong thư mục tài liệu của dự án.
