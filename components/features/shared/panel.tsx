@@ -1,3 +1,4 @@
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/ui/cn';
 
@@ -31,8 +32,12 @@ export function Panel({ title, hint, actions, children, className, id }: PanelPr
   );
 }
 
-/** Old (English) name of a section, kept beside the Vietnamese title so the team recognises it. Marked as English. */
+/**
+ * Old (English) name of a section, kept beside the Vietnamese title so the team recognises it. Marked as English.
+ * Not shown in the English UI, where the title already is the English name.
+ */
 export function EnglishTerm({ children }: { children: string }) {
+  if (useLocale() === 'en') return null;
   return (
     <span lang="en" className="ml-2 text-sm font-normal text-muted-foreground">
       ({children})

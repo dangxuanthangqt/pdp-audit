@@ -1,22 +1,29 @@
+import { useTranslations } from 'next-intl';
 import { Banner } from '@/components/shell/banner';
+import { formatInteger } from '@/i18n/format-integer';
 import type { SeasonView } from '@/lib/views/types';
 
 /** Warns that Part B may be incomplete and lists Odoo SKUs of the occasion that are not in the catalog index. */
 export function SeasonPartBNotice({ view }: { view: SeasonView }) {
+  const t = useTranslations('season.partB');
   const s = view.season;
   const lateStale = s.stale - s.not_loaded;
+  const notLoaded = { notLoaded: s.not_loaded, notLoadedShown: formatInteger(s.not_loaded) };
   return (
     <>
       {s.not_loaded || s.stale ? (
-        <Banner variant="warning" title="Danh sách này có thể chưa đầy đủ">
-          {s.not_loaded} danh sách collection theo mùa chưa tải
-          {lateStale > 0 ? ` và ${lateStale} danh sách cũ hơn 24 giờ` : ''}. Bấm Làm mới danh sách và check.
+        <Banner variant="warning" title={t('incompleteTitle')}>
+          {lateStale > 0 ? t('incompleteStale', { ...notLoaded, stale: lateStale, staleShown: formatInteger(lateStale) }) : t('incomplete', notLoaded)}
         </Banner>
       ) : null}
       {s.not_on_site.length ? (
         <p className="text-sm text-pretty text-muted-foreground">
-          {s.not_on_site.length} SKU Odoo có dịp này không có trong catalog index (không bán trên site, hoặc index cũ):{' '}
-          <span className="num">{s.not_on_site.slice(0, 15).join(', ')}</span>
+          {t.rich('notOnSite', {
+            n: s.not_on_site.length,
+            shown: formatInteger(s.not_on_site.length),
+            skus: s.not_on_site.slice(0, 15).join(', '),
+            num: (chunks) => <span className="num">{chunks}</span>,
+          })}
           {s.not_on_site.length > 15 ? ' …' : ''}
         </p>
       ) : null}

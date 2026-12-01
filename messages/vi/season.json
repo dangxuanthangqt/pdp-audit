@@ -1,1 +1,77 @@
-{}
+{
+  "index": {
+    "title": "Season",
+    "description": "Các dịp sắp tới trong 90 ngày và việc cần kiểm tra cho từng dịp."
+  },
+  "detail": {
+    "title": "Mùa {title}",
+    "description": "{nCollections, plural, other {{collections} collection theo mùa}} ({pdps} PDP) · {nPartB, plural, other {{partB} sản phẩm Odoo}} “{title}” chưa nằm trong collection nào",
+    "descriptionChecked": "{nCollections, plural, other {{collections} collection theo mùa}} ({pdps} PDP) · {nPartB, plural, other {{partB} sản phẩm Odoo}} “{title}” chưa nằm trong collection nào · check lần cuối {checkedAt}",
+    "refresh": "Làm mới danh sách và check",
+    "export": "Xuất Excel",
+    "intro": "<back>‹ Tất cả các dịp</back> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index. Trang PDP chỉ được mở khi nhãn Flash Sale có thể đổi kết quả giá. Mở từng collection để quét và check sản phẩm riêng của nó.",
+    "partBTitle": "B. Chưa nằm trong collection {title} nào",
+    "partBScope": "(dịp Odoo = {title}, đang bán trên site)"
+  },
+  "panel": {
+    "title": "Ưu tiên mùa sắp tới",
+    "lookahead": "{n, plural, other {{shown} ngày tới}}",
+    "refresh": "Làm mới lịch lễ",
+    "staleTitle": "Lịch lễ cũ",
+    "staleFetched": "Lấy lần cuối ngày {day}; ngày của các dịp có thể đã đổi hoặc thiếu năm tới. Làm mới lịch lễ để cập nhật ngày các dịp.",
+    "staleNever": "Chưa lấy lịch lễ lần nào. Làm mới lịch lễ để cập nhật ngày các dịp.",
+    "sources": "Nguồn: <en>{sources}</en>",
+    "sourcesFetched": "Nguồn: <en>{sources}</en>, lấy ngày {day}",
+    "errorsTitle": "Một số ngày lễ chưa lấy được",
+    "tableRegion": "Bảng mùa sắp tới (cuộn ngang nếu thiếu chỗ)",
+    "caption": "{n, plural, other {Các dịp sắp tới trong {shown} ngày}}",
+    "columns": {
+      "occasion": "Dịp",
+      "date": "Ngày",
+      "left": "Còn",
+      "collections": "Collection theo mùa",
+      "notInCollection": "Chưa nằm trong collection (Odoo)"
+    },
+    "dateSource": "Nguồn: {source}",
+    "dateSources": "Nguồn: {source}. Nguồn khác: {others}",
+    "approxTitle": "Có danh sách collection chưa tải hoặc cũ hơn 24 giờ: mở trang mùa và bấm Làm mới",
+    "approx": "(xấp xỉ)",
+    "noneInWindow": "{n, plural, other {Không có dịp nào có ngày trong {shown} ngày tới.}}",
+    "undated": "<label>Dịp chưa có ngày, cần kiểm tra:</label> <en>{occasions}</en> (không nguồn nào trả ngày cho năm nay hoặc năm sau).",
+    "collections": "{n, plural, other {{shown} collection}}",
+    "collectionsChecked": "{n, plural, other {{shown} collection}} ({pdps} PDP, {fail} lỗi, {percent}% đã Done)",
+    "notLoaded": "· {n, plural, other {{shown} chưa tải danh sách}}",
+    "collectionScanned": "{products} sản phẩm, {fail} lỗi, {done} Done",
+    "collectionNotScanned": "chưa quét",
+    "noCollections": "Không có collection nào khớp"
+  },
+  "partA": {
+    "title": "A. Collection theo mùa",
+    "tableRegion": "Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Collection theo mùa của {title}",
+    "columns": {
+      "collection": "Collection",
+      "products": "Sản phẩm",
+      "fail": "Lỗi",
+      "manual": "Kiểm thủ công",
+      "done": "Done",
+      "lastScan": "Lần quét cuối",
+      "list": "Danh sách sản phẩm"
+    },
+    "failChip": "lỗi",
+    "manualChip": "cần kiểm thủ công",
+    "doneProgress": "Tiến độ Done của {title}",
+    "list": {
+      "notLoaded": "Chưa tải",
+      "stale": "Cũ hơn 24 giờ",
+      "fresh": "Mới"
+    },
+    "empty": "Không có collection nào có tên hoặc handle khớp từ khóa của mùa này (trang Quy tắc)."
+  },
+  "partB": {
+    "incompleteTitle": "Danh sách này có thể chưa đầy đủ",
+    "incomplete": "{notLoaded, plural, other {{notLoadedShown} danh sách collection theo mùa chưa tải}}. Bấm Làm mới danh sách và check.",
+    "incompleteStale": "{notLoaded, plural, other {{notLoadedShown} danh sách collection theo mùa chưa tải}} và {stale, plural, other {{staleShown} danh sách cũ hơn 24 giờ}}. Bấm Làm mới danh sách và check.",
+    "notOnSite": "{n, plural, other {{shown} SKU Odoo}} có dịp này không có trong catalog index (không bán trên site, hoặc index cũ): <num>{skus}</num>"
+  }
+}
