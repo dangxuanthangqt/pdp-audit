@@ -90,7 +90,7 @@ describe('createDatabaseRuleSource', () => {
     sql(h, "update rule_product_types set audited = 2 where slug = 'lovepop-card'");
     expect(createDatabaseRuleSource(h).load().issues.map((i) => [i.code, i.unit, i.path])).toEqual([
       ['UNIT_SCHEMA_INVALID', 'product-types/lovepop-card', 'audited'],
-      ['UNIT_SCHEMA_INVALID', 'shared/seasons', 'occasions[0].keywords'],
+      ['UNIT_SCHEMA_INVALID', 'shared/seasons', 'occasions[occasion=Thanksgiving].keywords'],
     ]);
   });
 

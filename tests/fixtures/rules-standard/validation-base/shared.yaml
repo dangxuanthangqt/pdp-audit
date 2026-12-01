@@ -1,0 +1,56 @@
+# The 8 shared units of the clean validation model (see product-types.yaml). Every key a catalog rule names has a
+# value; odoo-columns maps every record field and the 2 bundle component fields.
+thresholds: { old_sku_max: 5000, wreath_new_min: 5000, min_paragraph_words: 12 }
+title-keywords:
+  title_edge_cases: [{ keyword: OK Go, status: MANUAL, reason: "Edge case: OK Go collaboration" }]
+naming:
+  pattern_sets:
+    sentiment: { patterns: ["{name} Sentiment Set[ for {recipient}]"] }
+    pack: { patterns: ["{name} {n}-Pack"] }
+    bundle: { patterns: ["{name} Bundle"] }
+  trademarks: [{ word: Paperpop, form: Paperpop® }]
+  capitalization_whitelist: [feet, inches]
+spelling: { brand_words: [Lovepop, Pop-Up], description_words: [pinecone] }
+recipients:
+  language_prefixes: [Spanish]
+  recipients: [{ recipient: Any mom, words: [Mom, Mother] }]
+odoo-columns:
+  columns:
+    - { field: record_id, header: id }
+    - { field: sku, header: default_code }
+    - { field: product_type, header: lpus_product_type_id }
+    - { field: category, header: lpus_category_id }
+    - { field: product_configuration, header: x_taxonomy_product_line }
+    - { field: shopify_sync, header: x_shopify_sync }
+    - { field: shopify_status, header: x_shopify_status }
+    - { field: sales_channels, header: x_shopify_sales_channel }
+    - { field: front_end_name, header: x_front_end_name_edit }
+    - { field: retail_price, header: retail_price }
+    - { field: compare_at_price, header: x_compare_at_price }
+    - { field: original_msrp, header: x_original_msrp_price }
+    - { field: launch_date, header: x_launch_date }
+    - { field: bundle_component_sku, header: virtual_bundle_ids/x_default_code }
+    - { field: bundle_component_qty, header: virtual_bundle_ids/x_product_uom_qty }
+    - { field: description_html, header: x_shopify_description_html }
+    - { field: tags, header: x_shopify_tags }
+    - { field: occasion, header: x_taxonomy_occasion }
+    - { field: recipient, header: x_taxonomy_recipient }
+    - { field: unit_count, header: lp_unit_sku }
+    - { field: is_licensed, header: lp_licensed_product }
+    - { field: license_name, header: x_taxonomy_license }
+    - { field: license_brand, header: lp_licensed_brand_id }
+    - { field: license_property_old, header: x_licensed_property }
+    - { field: license_characters, header: x_license_characters }
+seasons:
+  lookahead_days: 90
+  membership_max_age_hours: 24
+  calendar_max_age_days: 7
+  occasions:
+    - { occasion: Christmas, google: ["Christmas Day"], fixed: "12-25", keywords: [christmas, xmas] }
+    - { occasion: Kwanzaa, range: ["12-26", "01-01"], keywords: [kwanzaa] }
+    - { occasion: Mother’s Day, rule: "2nd sun may", keywords: [mothers-day, mom] }
+  excluded: [Birthday, Anniversary]
+collection-children:
+  parents:
+    - parent: pop-up-christmas-cards
+      children: [{ handle: christmas-light-up-cards, label: Christmas Light-Up }, { handle: funny-christmas-cards, label: Funny }]

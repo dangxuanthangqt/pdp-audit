@@ -1,0 +1,62 @@
+# Clean standard model for the cross-unit checks (phase 05): with the real catalog (rules/catalog/) it gives no error
+# and no warning, only info (no decision is recorded anywhere). Each test changes one thing and expects one issue.
+# Not real prices. The 6 product types that are not audited are exactly SKIP_CONFIGURATIONS.
+- { configuration: Subscription Pack, group: not-audited, audited: false }
+- { configuration: Service-Other, group: not-audited, audited: false }
+- { configuration: Service-SAS, group: not-audited, audited: false }
+- { configuration: Unassigned, group: not-audited, audited: false }
+- { configuration: Other (Do Not Use), group: not-audited, audited: false }
+- { configuration: Not Applicable, group: not-audited, audited: false }
+- configuration: Lovepop Card
+  group: card
+  audited: true
+  price: { method: fixed, single_item: true, prices: { non_license: 13, license: 15 } }
+  name: { patterns: ["{name} Pop-Up Card"] }
+  description: { cover_inside: old_exempt }
+- configuration: Lovepop & Sentiment Card
+  group: sentiment-set
+  audited: true
+  price: { method: fixed, prices: { non_license: 15, license: 17 } }
+  name: { pattern_set: sentiment }
+- configuration: Bouquet & Sentiment Card
+  group: sentiment-set
+  audited: true
+  price: { method: fixed, prices: { non_license: 23, license: 26 } }
+  name: { pattern_set: sentiment }
+- configuration: Wreaths
+  group: floral
+  audited: true
+  price: { method: wreath_age, variants: { new: { non_license: 19, license: 26 }, old: { non_license: 24, license: 30 } } }
+  name: { patterns: ["{name} Wreath"] }
+- configuration: Little Blooms
+  group: floral
+  audited: true
+  price: { method: peer_mode, fixed_by_pack_size: [{ size: 5, non_license: 20 }] }
+  name: { patterns: ["{name} Little Blooms (Notecard {n}-Pack)"] }
+- configuration: Lovepop Card Pack
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    packs:
+      - { name: Pop-Up Card 3-Pack, size: 3, non_license: 34, license: 41 }
+      - { name: Pop-Up Card 5-Pack, size: 5, non_license: 50, license: 60 }
+  name: { pattern_set: pack }
+- configuration: Light & Music Card Pack
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    packs:
+      - { name: Music & Lights Card 3-Pack, subtype: music_lights, size: 3, non_license: 50, license: not-sold }
+      - { name: Light-Up Card 3-Pack, subtype: light_up, size: 3, non_license: 46, license: 52 }
+  name: { pattern_set: pack }
+- configuration: Bouquet & Card Bundle
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    card_bouquet_bundles:
+      - { name: "Pop-Up Card & Bouquet", card: lovepop, bouquet: bouquet, non_license: 29, license: 33 }
+      - { name: "Pop-Up Card & Flower Buds Bouquet", card: lovepop, bouquet: flower_buds, non_license: not-sold, license: 34 }
+  name: { pattern_set: bundle }

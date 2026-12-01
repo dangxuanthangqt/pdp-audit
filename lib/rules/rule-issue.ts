@@ -3,8 +3,14 @@
 // `standard/`), the database source (phase 03) and the cross-unit checks (phase 05).
 //
 //   unit    = unit key: `product-types/<slug>`, `shared/<name>`, `catalog/<ID>`
-//   path    = field inside the unit, `price.prices.non_license`, `price.packs[1].size` ('' = the whole unit)
+//   path    = field inside the unit in the history's grammar (history/rule-path.ts, keyedIssuePath): list elements by
+//             their natural key when it is unique, else by index: `price.prices.non_license`,
+//             `price.packs[size=3,subtype=light_up].size`, `occasions[occasion=Kwanzaa].range`, `trademarks[1].word`
+//             ('' = the whole unit)
 //   message = short English sentence for the reader
+//
+// A problem about a configuration that has no unit (yet): unit WHOLE_RULES_UNIT (`rules`) and path = the configuration
+// name as is (not a field path), e.g. `rules › Unassigned: …`. An issue never names a unit that does not exist.
 //
 // There is no file path here: where a unit is stored is added only when it is displayed.
 //
@@ -13,6 +19,7 @@
 // must never resolve it to one: show it as is (it means a compiler bug, the checks are blocked).
 
 import type { z } from 'zod';
+import { keyedIssuePath } from './history/keyed-issue-path';
 
 /** `error` blocks (no checking on these rules), `warning` is shown, `info` is only counted. */
 export type RuleIssueSeverity = 'error' | 'warning' | 'info';
@@ -80,17 +87,12 @@ export function formatIssue(issue: Pick<RuleIssue, 'unit' | 'path' | 'message'>)
   return issue.path ? `${issue.unit} › ${issue.path}: ${issue.message}` : `${issue.unit}: ${issue.message}`;
 }
 
-/** Zod issue path → `price.packs[1].size`: keys joined with `.`, array indexes as `[n]`, keys are not quoted. */
+/** Structured path → path text without the value at hand: list elements by index, keys escaped (keyedIssuePath). */
 export function issuePath(parts: readonly PropertyKey[]): string {
-  let out = '';
-  for (const p of parts) {
-    if (typeof p === 'number') out += `[${p}]`;
-    else out += out ? `.${String(p)}` : String(p);
-  }
-  return out;
+  return keyedIssuePath(undefined, parts);
 }
 
-/** Joins a parent path and a child path made by `issuePath`. */
+/** Joins a parent path and a child path, both path texts (rule-path.ts grammar). */
 export function joinIssuePath(parent: string, child: string): string {
   if (!parent) return child;
   if (!child) return parent;
@@ -114,13 +116,58 @@ function flatten(issue: ZodIssue, base: readonly PropertyKey[]): { path: readonl
   return [{ path: at, message: issue.message }];
 }
 
-/** Every problem of a failed `safeParse`, as `RuleIssue`s of one unit (`pathPrefix` = where the parsed value sits). */
+/**
+ * Every problem of a failed `safeParse`, as `RuleIssue`s of one unit (`pathPrefix` = where the parsed value sits).
+ * `value` = the input that was parsed: list elements are then named by their key (keyedIssuePath), else by index.
+ */
 export function ruleIssuesFromZod(
   error: z.ZodError,
-  opts: { unit: string; code?: string; severity?: RuleIssueSeverity; pathPrefix?: string },
+  opts: { unit: string; code?: string; severity?: RuleIssueSeverity; pathPrefix?: string; value?: unknown },
 ): RuleIssue[] {
-  const { unit, code = UNIT_SCHEMA_INVALID, severity = 'error', pathPrefix = '' } = opts;
+  const { unit, code = UNIT_SCHEMA_INVALID, severity = 'error', pathPrefix = '', value } = opts;
   return error.issues.flatMap((issue) =>
-    flatten(issue, []).map((f) => ({ severity, code, unit, path: joinIssuePath(pathPrefix, issuePath(f.path)), message: f.message })),
+    flatten(issue, []).map((f) => ({ severity, code, unit, path: joinIssuePath(pathPrefix, keyedIssuePath(value, f.path)), message: f.message })),
   );
 }
+
+// Cross-unit checks (phase 05, lib/rules/standard/validate-*.ts). Blocking or not: lib/rules/standard/issue-severity.ts.
+/** shared/odoo-columns has no column for a field Python reads with `ix[...]` (record_id, the 2 bundle component fields). */
+export const ODOO_COLUMN_REQUIRED_MISSING = 'ODOO_COLUMN_REQUIRED_MISSING';
+/** shared/odoo-columns has no column for another record field: that field is always empty (no sku: every row skipped). */
+export const ODOO_COLUMN_FIELD_MISSING = 'ODOO_COLUMN_FIELD_MISSING';
+/** Two fields of shared/odoo-columns read the same header. */
+export const ODOO_COLUMN_DUPLICATE_HEADER = 'ODOO_COLUMN_DUPLICATE_HEADER';
+/** An occasion's `fixed`, `range` or `rule` that the calendar's date reader refuses (that occasion gets no date from it). */
+export const SEASON_DATE_RULE_INVALID = 'SEASON_DATE_RULE_INVALID';
+/** A word of `excluded` that is also an occasion of shared/seasons. */
+export const SEASON_OCCASION_ALSO_EXCLUDED = 'SEASON_OCCASION_ALSO_EXCLUDED';
+/** One bubble twice under one parent (handles compared in lower case, as stored). */
+export const CHILDREN_DUPLICATE_HANDLE = 'CHILDREN_DUPLICATE_HANDLE';
+/** A word list holding one word twice (`"a"` and `{value: "a"}` are the same word). */
+export const DUPLICATE_LIST_VALUE = 'DUPLICATE_LIST_VALUE';
+/** A pack of a product type that an earlier pack always shadows (same size, same or no subtype first). */
+export const PACK_KEY_OVERLAP = 'PACK_KEY_OVERLAP';
+/** A card + bouquet pair priced twice (the checks take the first one). */
+export const CARD_BOUQUET_DUPLICATE = 'CARD_BOUQUET_DUPLICATE';
+/** The product types that are not audited differ from SKIP_CONFIGURATIONS (lib/domain/skip-configurations.ts). */
+export const SKIP_LIST_MISMATCH = 'SKIP_LIST_MISMATCH';
+/** An active catalog rule names a shared key (`shared:<unit>.<key>`) that has no value. */
+export const CATALOG_PARAM_DANGLING = 'CATALOG_PARAM_DANGLING';
+/** Packs on a product type whose price method is not `pack`: never read. */
+export const UNUSED_PACKS = 'UNUSED_PACKS';
+/** A shared key with a value that no active catalog rule names. */
+export const UNUSED_SHARED_PARAM = 'UNUSED_SHARED_PARAM';
+/** One title pattern in two product types that do not share it through a pattern set. */
+export const NAME_PATTERN_OVERLAP = 'NAME_PATTERN_OVERLAP';
+/** An audited product type without a price rule (its products get NO_REFERENCE). */
+export const NO_PRICE_RULE = 'NO_PRICE_RULE';
+/** An audited product type without a name rule (its titles get NO_REFERENCE). */
+export const NO_NAME_RULE = 'NO_NAME_RULE';
+/** A price method used by a product type without exactly one active PRICE-REF-* rule (unit WHOLE_CATALOG_UNIT). */
+export const PRICE_METHOD_RULE = 'PRICE_METHOD_RULE';
+/** Info: a price nobody confirmed yet (`unknown`). */
+export const NULL_PRICE_UNCONFIRMED = 'NULL_PRICE_UNCONFIRMED';
+/** Info: a unit, or an entry of one of its lists, without a `decision`. */
+export const RULE_WITHOUT_DECISION = 'RULE_WITHOUT_DECISION';
+/** A configuration of the Odoo products without a product type (rules page only: it needs the database). */
+export const CONFIGURATION_WITHOUT_PROFILE = 'CONFIGURATION_WITHOUT_PROFILE';

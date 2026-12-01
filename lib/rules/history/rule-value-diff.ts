@@ -31,7 +31,7 @@ export interface RuleValueChange {
 }
 
 /** List name → its natural key fields, in path order. Names are unique across the model's units. */
-const KEYED_LISTS: Readonly<Record<string, readonly string[]>> = {
+export const KEYED_LISTS: Readonly<Record<string, readonly string[]>> = {
   packs: ['size', 'subtype'],
   by_pack_size: ['size'],
   fixed_by_pack_size: ['size'],
@@ -48,7 +48,7 @@ const KEYED_LISTS: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Lists of words (string or `{value, decision}`) or name patterns, addressed by the word itself. */
-const WORD_LISTS: ReadonlySet<string> = new Set([
+export const WORD_LISTS: ReadonlySet<string> = new Set([
   'keywords',
   'exclude_keywords',
   'excluded',
@@ -82,7 +82,7 @@ export function sameRuleValue(a: unknown, b: unknown): boolean {
 }
 
 /** The selector of a list element, or null when the element has no usable key. */
-function selectorOf(listName: string | undefined, element: unknown): RulePathSegment | null {
+export function selectorOf(listName: string | undefined, element: unknown): RulePathSegment | null {
   if (listName === undefined) return null;
   const fields = KEYED_LISTS[listName];
   if (fields) {

@@ -35,7 +35,7 @@ export function productTypeUnitOf(raw: unknown): string {
 /** `unit`: the key the caller already knows (database row, file entry); derived from `configuration` otherwise. */
 export function parseProductType(raw: unknown, unit: string = productTypeUnitOf(raw)): UnitParseResult<ProductType> {
   const res = ProductType.safeParse(raw);
-  return res.success ? { value: res.data } : { issues: ruleIssuesFromZod(res.error, { unit }) };
+  return res.success ? { value: res.data } : { issues: ruleIssuesFromZod(res.error, { unit, value: raw }) };
 }
 
 export function parseSharedUnit<N extends SharedUnitName>(name: N, raw: unknown): UnitParseResult<SharedParams[N]>;
@@ -43,7 +43,7 @@ export function parseSharedUnit(name: string, raw: unknown): UnitParseResult<unk
 export function parseSharedUnit(name: string, raw: unknown): UnitParseResult<unknown> {
   if (!isSharedUnitName(name)) return { issues: [unknownSharedUnit(name)] };
   const res = SHARED_UNIT_SCHEMAS[name].safeParse(raw);
-  return res.success ? { value: res.data } : { issues: ruleIssuesFromZod(res.error, { unit: sharedUnitKey(name) }) };
+  return res.success ? { value: res.data } : { issues: ruleIssuesFromZod(res.error, { unit: sharedUnitKey(name), value: raw }) };
 }
 
 /** Parsed value of a unit kind. */

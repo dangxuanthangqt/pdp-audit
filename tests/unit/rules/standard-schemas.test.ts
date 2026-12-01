@@ -81,7 +81,7 @@ describe('parse one unit: value, or issues with the unit key and the path inside
     ['misspelt key', { price: { method: 'fixed', prices: { non_lisence: 13 } } }, /^product-types\/lovepop-card › price\.prices: Unrecognized key: "non_lisence"/],
     ['unknown method', { price: { method: 'mode' } }, /^product-types\/lovepop-card › price\.method: Invalid discriminator value/],
     ['field of another method', { price: { method: 'pack', prices: { non_license: 1 } } }, /^product-types\/lovepop-card › price: Unrecognized key: "prices"/],
-    ['pack entry', { price: { method: 'pack', packs: [{ name: 'P', size: 0, non_license: 1, license: 'unknown' }] } }, /^product-types\/lovepop-card › price\.packs\[0\]\.size: Too small/],
+    ['pack entry', { price: { method: 'pack', packs: [{ name: 'P', size: 0, non_license: 1, license: 'unknown' }] } }, /^product-types\/lovepop-card › price\.packs\[size=0\]\.size: Too small/],
     ['null instead of a token', { price: { method: 'fixed', prices: { license: null } } }, /^product-types\/lovepop-card › price\.prices\.license: expected a price/],
     ['{old,new} incomplete', { price: { method: 'fixed', prices: { license: { old: 26 } } } }, /^product-types\/lovepop-card › price\.prices\.license\.new: Invalid input/],
     ['two name rules', { name: { patterns: ['{name} Card'], rule: 'pass_all' } }, /^product-types\/lovepop-card › name: exactly one of patterns, pattern_set or rule/],
@@ -92,7 +92,7 @@ describe('parse one unit: value, or issues with the unit key and the path inside
     ['not audited with a price', { audited: false }, /^product-types\/lovepop-card › price: a product type that is not audited has no price/],
     ['empty slug', { configuration: '!!!' }, /^product-types\/\? › configuration: /],
     ['integer-like map key', { price: { method: 'variants', variants: { '12': { non_license: 1 } } } }, /^product-types\/lovepop-card › price\.variants\.12: a key may not be a plain number/],
-    ['empty map key', { price: { method: 'by_variant_keyword', by_variant_keyword: { '': { non_license: 1 } } } }, /^product-types\/lovepop-card › price\.by_variant_keyword\.: a key may not be empty/],
+    ['empty map key', { price: { method: 'by_variant_keyword', by_variant_keyword: { '': { non_license: 1 } } } }, /^product-types\/lovepop-card › price\.by_variant_keyword: a key may not be empty/],
   ])('%s', (_name, over, line) => {
     const got = lines(issuesOf(parseProductType(card(over))));
     expect(got.length, got.join('\n')).toBeGreaterThan(0);
@@ -106,22 +106,22 @@ describe('parse one unit: value, or issues with the unit key and the path inside
 
   it('a word-list entry is a string or { value, decision } (decision required in the object form)', () => {
     const bad = parseSharedUnit('spelling', { brand_words: ['Lovepop', { value: 'Plushpop' }] });
-    expect(lines(issuesOf(bad))).toEqual(['shared/spelling › brand_words[1].decision: Invalid input: expected object, received undefined']);
+    expect(lines(issuesOf(bad))).toEqual(['shared/spelling › brand_words[=Plushpop].decision: Invalid input: expected object, received undefined']);
     expect(issuesOf(parseSharedUnit('spelling', { brand_words: ['Lovepop', { value: 'Plushpop', decision: { decided_by: 'Vi', source: 'chat' } }] }))).toEqual([]);
   });
 
   it.each<[string, unknown, string]>([
     ['thresholds', { old_sku_max: 'x' }, 'shared/thresholds › old_sku_max'],
-    ['title-keywords', { title_edge_cases: [{ keyword: 'OK Go', status: 'FAIL', reason: 'r' }] }, 'shared/title-keywords › title_edge_cases[0].status'],
+    ['title-keywords', { title_edge_cases: [{ keyword: 'OK Go', status: 'FAIL', reason: 'r' }] }, 'shared/title-keywords › title_edge_cases[keyword=OK Go].status'],
     ['naming', { pattern_sets: { pack: { patterns: [] } } }, 'shared/naming › pattern_sets.pack.patterns'],
     ['naming', { pattern_sets: { '7': { patterns: ['{name}'] } } }, 'shared/naming › pattern_sets.7'],
-    ['naming', { trademarks: [{ word: '', form: 'x™' }] }, 'shared/naming › trademarks[0].word'],
+    ['naming', { trademarks: [{ word: '', form: 'x™' }] }, 'shared/naming › trademarks[word=].word'],
     ['naming', { trademarks: { Paperpop: 'Paperpop®' } }, 'shared/naming › trademarks'],
-    ['recipients', { recipients: [{ recipient: 'Dr. Who', words: 'Doctor' }] }, 'shared/recipients › recipients[0].words'],
+    ['recipients', { recipients: [{ recipient: 'Dr. Who', words: 'Doctor' }] }, 'shared/recipients › recipients[recipient=Dr. Who].words'],
     ['recipients', { recipients: { 'Any mom': ['Mom'] } }, 'shared/recipients › recipients'],
-    ['odoo-columns', { columns: [{ field: 'sku' }] }, 'shared/odoo-columns › columns[0].header'],
-    ['seasons', { occasions: [{ occasion: 'Kwanzaa', range: ['12-26'] }] }, 'shared/seasons › occasions[0].range'],
-    ['collection-children', { parents: [{ parent: 'p', children: [{ handle: '' }] }] }, 'shared/collection-children › parents[0].children[0].handle'],
+    ['odoo-columns', { columns: [{ field: 'sku' }] }, 'shared/odoo-columns › columns[field=sku].header'],
+    ['seasons', { occasions: [{ occasion: 'Kwanzaa', range: ['12-26'] }] }, 'shared/seasons › occasions[occasion=Kwanzaa].range'],
+    ['collection-children', { parents: [{ parent: 'p', children: [{ handle: '' }] }] }, 'shared/collection-children › parents[parent=p].children[handle=].handle'],
   ])('shared/%s: %j', (name, raw, prefix) => {
     const got = lines(issuesOf(parseSharedUnit(name, raw)));
     expect(got.length).toBeGreaterThan(0);
