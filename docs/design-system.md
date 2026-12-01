@@ -143,5 +143,4 @@ The skill's checklist targets native apps; items that do not apply to web are ma
 
 ## Known gaps
 
-- No favicon (`/favicon.ico` 404s in the browser console).
 - No theme toggle.

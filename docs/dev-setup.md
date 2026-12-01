@@ -16,7 +16,7 @@ Check: `curl http://127.0.0.1:3000/api/health` returns `{"ok":true,"db":{"journa
 
 Opening the database (web or worker) also applies pending migrations, so `db:migrate` is only needed to prepare the file ahead of time.
 
-Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the queue until a worker runs; the [CLI](#command-line) runs its own jobs when no worker is up. For a production build run `npm run build` once, then `npm start` (same address, `127.0.0.1:3000`) next to `npm run worker`.
+Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the queue until a worker runs; the [CLI](#command-line) runs its own jobs when no worker is up. For a production build run `npm run build` once, then `npm start` (same address, `127.0.0.1:3000`) next to `npm run worker`, or `npm run start:all`, which does all of it in one window (see [Launcher](#launcher-start-pdp-auditbat-and-npm-run-startall)).
 
 ## Scripts
 
@@ -24,18 +24,22 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 |---|---|
 | `npm run dev` / `start` | Next.js on 127.0.0.1:3000 |
 | `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
+| `npm run start:all [-- --build] [-- --no-browser]` | The launcher (`scripts/start.ts`, what `Start PDP Audit.bat` runs): migrate, build if there is none, web + worker, browser. See [Launcher](#launcher-start-pdp-auditbat-and-npm-run-startall) |
+| `npm run worker:unlock [-- --force]` | Clear a worker lock left by a crash or a reboot, see [Worker](#worker) |
 | `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate. Includes the parity suites (`tests/parity`): the committed sample always, the full golden set too where `tests/fixtures/golden/large/` exists (whole run ~35 s) |
 | `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. All of them pass since phase 09 (the last red ones were the 8 image-check tests); anything red is a regression |
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
-| `npm run test:e2e` | Playwright (suites arrive in phase 10) |
+| `npm run test:e2e` | Playwright E2E (`tests/e2e`, offline) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
 | `npm run db:backup [-- --keep <n>]` | Back up the app database, see [Backup and restore](#backup-and-restore) |
 | `npm run db:migrate-python -- --from <audit.db> [--to <db>] [--dry-run] [--force] [--http-cache <dir> \| --no-http-cache]` | Copy the Python tool's database in (cutover), see [Cutover from the Python database](#cutover-from-the-python-database) |
 | `npm run cli -- <command> [options]` | The command line (`scripts/cli.ts`), see [Command line](#command-line) |
+| `npm run compare:python [-- --python <audit.db>] [--app <db>] [--details <n>]` | Parallel run: FAIL / MANUAL / NO_REFERENCE per collection in both databases, see `docs/parallel-run-log.md` |
+| `npm run export:reviews [-- --since <date>] [--out <folder>]` | Rollback aid: reviews, Done and image feedback made in the app to CSV, see `docs/cutover-checklist.md` |
 
 A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.required.ts` once it is green. Required today:
 
@@ -50,6 +54,7 @@ A new suite joins `npm test` by adding its glob to `requiredSuites` in `vitest.r
 | `tests/unit/{signoff-extra,views-extra,migrate-extra}/**`, `tests/unit/web/web-done-and-reviews.test.ts`, `tests/unit/web/web-filters-dashboard-export.test.ts` | 06 |
 | `tests/unit/pages/**`, `tests/unit/web/web-routes-and-pages.test.ts` | 08 |
 | `tests/unit/{image-check,image-check-extra}/**` | 09 |
+| `tests/unit/packaging-extra/**` | 10 |
 
 Every ported suite is required now. A ported assertion is never weakened to turn green; a deliberate difference from Python is recorded in `_deviations` of `tests/port-map.json` (see its `_rule`).
 
@@ -100,18 +105,21 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 | Variable | Status |
 |---|---|
 | `PDP_DATA_DIR`, `PDP_TIMEZONE` | Read today (`lib/db/paths.ts`, `lib/db/time.ts`). Empty = default |
-| `PDP_AI_QUEUE_DIR` | Optional: the folder of the image-check batches, default `<project root>/ai-queue` (git-ignored; Claude Code's `/check-images` works in `ai-queue/`). Tests point it at a temp folder (`lib/image-check/queue-paths.ts`). Not in `.env.example` |
+| `PDP_AI_QUEUE_DIR` | Optional: the folder of the image-check batches, default `<project root>/ai-queue` (git-ignored; Claude Code's `/check-images` works in `ai-queue/`). Tests point it at a temp folder (`lib/image-check/queue-paths.ts`) |
+| `PDP_IMAGE_HOSTS` | Optional: comma list of the hosts the image check may download pictures from (default `cdn.shopify.com`); only https is used (`lib/image-check/image-download-guard.ts`) |
 | `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | Storefront origin for `lib/fetch` (staging or a local fake); read in `lib/fetch/fetch-config.ts` |
 | `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. Read by `PoliteClient` and sent only to the `LOVEPOP_BASE_URL` origin (https; plain http only to localhost). Either one empty = no header. Set but malformed (name not an HTTP token, value not printable ASCII / over 1024 characters) = `SecretHeaderConfigError` when the client is created, naming the variable and never echoing the value. Keep the value only in the git-ignored local env file; never commit or log it |
 | `CONSTRUCTOR_KEY` | Optional override of the Constructor.io fallback key, used only when a page shows none (`lib/fetch/fetch-config.ts`; Python `CONSTRUCTOR_KEY`) |
-| `CONSTRUCTOR_URL` | Optional: Constructor.io origin (default `https://ac.cnstrc.com`), e.g. a local stub to run an offline scan end to end without network. Read when `lib/fetch/fetch-config.ts` loads; the worker and the CLI load the local env files first (`lib/db/load-local-env-on-import.ts`). The Cloudflare secret header is never sent there. Not in `.env.example` |
-| `PDP_BACKUP_KEEP` | Optional: how many backups of one kind to keep when a backup is written (default 10). Must be a whole number >= 1, else the backup fails (`lib/migrate/backup.ts`). `db:backup -- --keep <n>` overrides it for one run. Not in `.env.example` |
-| `PDP_COLLECTION_CHILDREN_FILE` | Optional: path (relative to the project root) of the manual "bubble" list used for parent collections whose page was never read; default `config/collection_children.yaml`. A missing file means no manual lists (`lib/scan/bubbles.ts`). `vitest.config.ts` points it at an empty fixture so tests never read the real list. Not in `.env.example` |
-| `PDP_HOLIDAYS_OFFLINE` | Set to `1` to read only the built-in rule provider for the holiday calendar and skip Google, Hebcal and Nager.Date, so the `holidays` job runs with no network (`defaultProviders` in `lib/season/holiday-providers.ts`). Any other value means all four sources. Not in `.env.example` |
+| `CONSTRUCTOR_URL` | Optional: Constructor.io origin (default `https://ac.cnstrc.com`), e.g. a local stub to run an offline scan end to end without network. Read when `lib/fetch/fetch-config.ts` loads; the worker and the CLI load the local env files first (`lib/db/load-local-env-on-import.ts`). The Cloudflare secret header is never sent there |
+| `PDP_BACKUP_KEEP` | Optional: how many backups of one kind to keep when a backup is written (default 10). Must be a whole number >= 1, else the backup fails (`lib/migrate/backup.ts`). `db:backup -- --keep <n>` overrides it for one run |
+| `PDP_COLLECTION_CHILDREN_FILE` | Optional: path (relative to the project root) of the manual "bubble" list used for parent collections whose page was never read; default `config/collection_children.yaml`. A missing file means no manual lists (`lib/scan/bubbles.ts`). `vitest.config.ts` points it at an empty fixture so tests never read the real list |
+| `PDP_HOLIDAYS_OFFLINE` | Set to `1` to read only the built-in rule provider for the holiday calendar and skip Google, Hebcal and Nager.Date, so the `holidays` job runs with no network (`defaultProviders` in `lib/season/holiday-providers.ts`). Any other value means all four sources |
+| `PDP_PORT`, `PDP_NO_BROWSER` | Launcher only (`scripts/start.ts`): port of the web app on 127.0.0.1 (default 3000; a value that is not a port from 1024 to 65535 is refused), and `1` = do not open the browser |
 | `PDP_ODOO_XLSX` | Test only: path of the real Odoo export for `tests/unit/sources-extra/odoo-golden-parity.test.ts`. Default `../lovepop-pdp-audit/data/odoo/Product_product.template_2026-11-11.xlsx`; the test skips when the file or `large/odoo-parse.jsonl` is missing |
 | `PARITY_PYTHON_DB` | Test only: golden `audit.db` snapshot for the DB-reader parity run, see below |
+| `PDP_REQUIRE_LARGE` | Test only: `1` makes the golden-data suites fail instead of skipping when their data is missing (nightly CI), see [Nightly golden run](#nightly-golden-run) |
 
-`.env.example` must stay free of real values; it is the only tracked env file. It lists `PDP_DATA_DIR`, `LOVEPOP_BASE_URL`, the two `CF_SECRET_HEADER_*` names, `PDP_TIMEZONE`, `CONSTRUCTOR_KEY` and `PDP_ODOO_XLSX`; the variables marked "Not in `.env.example`" are read by the code but not listed there yet.
+`.env.example` must stay free of real values; it is the only tracked env file. It lists every variable above; `tests/unit/packaging-extra/env-example-lists-every-variable.test.ts` fails when the code reads one it does not list.
 
 ## Database
 
@@ -123,7 +131,7 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 - Keys: `products` is keyed by `handle` (like Python); `sku` is an indexed, non-unique column with the real SKU (NULL if none), so two handles may share a SKU. `collection_products` is keyed by `(collection, handle)`. `check_results` is keyed by `(handle, check_item)` and `image_checks` by `handle`, exactly as Python (the handle survives SKU edits and duplicate SKUs). Only `reviews` (`product_key`) and `signoffs` (`sku`) use the product key `sku || handle` (Python `signoff.product_key`, an empty SKU counts as missing), derived in code.
 - `products.price` / `compare_at_price` are always floats in Python (`19.0`); the fingerprint must format them as floats by field name. `odoo_products.data_types` records the Python type of every field as a path map (`int|float|str|bool|None`, keys like `retail_price` or `components[0].qty`, same as the fixtures' `python_types`) because JSON loses `19.0` vs `19`; phase 06 must derive it from Python's raw values before `JSON.parse` (see the comment in `lib/db/schema/odoo.ts`).
 - Before applying a pending migration to a database that already has data, `runMigrations` copies it to `<data dir>/backups/pre-migrate-<time>-<pid>.db` (`VACUUM INTO`). Drizzle is forward-only. To restore: stop the web app and the worker, delete `<db>-wal` and `<db>-shm` next to the database (stale WAL frames would be replayed onto the restored file), then copy the backup over the database file.
-- Until the first release there is no production database, so `0000_init` is edited in place (and regenerated) when the schema changes. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp) and refuses a mismatch with "created by an incompatible pre-release schema": back up and delete the database (and its `-wal` / `-shm`), then run `npm run db:migrate`. After the first release, schema changes are new numbered migrations only. Only lock/busy errors are retried during migration; every other migration error is thrown.
+- Until the first release there is no production database, so `0000_init` is edited in place (and regenerated) when the schema changes. `runMigrations` compares the applied migrations with the bundled ones (hash and timestamp) and refuses a mismatch with "created by an incompatible pre-release schema": back up and delete the database (and its `-wal` / `-shm`), then run `npm run db:migrate`. After the first release, schema changes are new numbered migrations only. Only lock/busy errors are retried during migration (5 attempts, 150 ms x attempt back-off); every other migration error is thrown, and its message ends with the driver's cause (Drizzle alone says only "Failed to run the query '...'"). Both branches, and the "accepted because a concurrent starter completed it" one, have deterministic tests (`tests/unit/packaging-extra/migrate-failure-and-race.test.ts`).
 
 ## Request guards (pages and API)
 
@@ -145,8 +153,8 @@ The Odoo upload is multipart, not JSON: it requires `Content-Length` (411) and a
 ## Worker
 
 - `worker/claim.ts`: one atomic `UPDATE ... RETURNING` claims the oldest queued job, and only when no job is running.
-- Singleton: `start()` takes a lock row in `meta` (`worker_lock`: pid + heartbeat). A second worker is refused (`Another worker is already running (pid N, last heartbeat ...)`, exit code 1); the message also says how to clear a lock left by a crash (wait for the 10 minute expiry, or run `DELETE FROM meta WHERE key = 'worker_lock'` with the web app stopped).
-- Clearing a stale lock by hand needs a SQLite client opened on `<data dir>/pdp-audit.db`. The repo provides no script or npm command for it, and Windows does not ship the `sqlite3` CLI. Without a client, waiting out the 10 minute expiry always works (a lock whose pid is dead is taken over at once anyway). A lock whose pid is dead is taken over at once; a live pid with a heartbeat older than 10 minutes counts as a recycled pid.
+- Singleton: `start()` takes a lock row in `meta` (`worker_lock`: pid + heartbeat). A second worker is refused (`Another worker is already running (pid N, last heartbeat ...)`, exit code 1); the message also says how to clear a lock left by a crash (wait for the 10 minute expiry, or run `npm run worker:unlock`).
+- `npm run worker:unlock` clears a stale lock without any SQLite client (Windows ships none). It removes the lock when its pid is dead or its heartbeat is older than 30 s (three missed beats: no worker is holding it, e.g. a pid recycled after a reboot), and refuses (exit 1) while the holder is alive and beat in the last 30 s, i.e. a worker really runs; `-- --force` removes it anyway. The web app never takes this lock, so it can stay open. Without the command, a lock whose pid is dead is taken over at once at the next start, and a live pid with a heartbeat older than 10 minutes counts as a recycled pid.
 - Recovery happens once, at startup, after the lock is held: every job still `running` belonged to a dead worker and is failed (`worker restarted`). The poll loop never recovers anything, so a live job with a starved heartbeat timer is never failed.
 - Heartbeat every 10 s while a handler runs; `progress()` also writes `heartbeat_at`. If a heartbeat or progress update touches 0 rows (job failed externally), or the heartbeat fails 3 times in a row, the handler's `AbortSignal` fires (a single transient `SQLITE_BUSY` is logged and retried), `progress()` throws, and a result that cannot be saved is logged ("no longer running"), not dropped silently.
 - Stop signals: SIGINT, SIGTERM, SIGHUP and (Windows) SIGBREAK mark the running job `failed` ("stopped"), fire the handler's `AbortSignal`, release the lock and close the DB. A second signal exits immediately.
@@ -225,11 +233,69 @@ Catch: `npm ci` still runs `node-gyp rebuild` for it (npm ignores `gypfile: fals
 
 If a future bump breaks the prebuilds, fall back to `node:sqlite` (built into Node 24) or Drizzle's libsql driver.
 
-## Windows smoke check (not yet run)
+## ESLint peers
 
-Status: **not yet run.** There is no Windows machine or GitHub remote yet. The CI workflow (`.github/workflows/ci.yml`) already runs the same checks on `windows-latest`; it gives this result as soon as the repo is pushed.
+`eslint-config-next` 16 pulls `eslint-plugin-import`, `eslint-plugin-jsx-a11y` and `eslint-plugin-react`, whose newest releases still declare `eslint` up to 9 as peer, while this repo runs ESLint 10 (lint is green with it). ESLint 9 is end of life (npm marks it deprecated), so instead of downgrading, `package.json` `overrides` points those three plugins' `eslint` peer at the root version (`"eslint": "$eslint"`). Result: `npm ls --all` reports no invalid dependency (CI checks it after `npm ci`), and a clean `npm ci` prints no peer warning. Drop the overrides once the plugins declare ESLint 10.
 
-To run it by hand on a Windows machine (PowerShell, Node 24 installed):
+## Launcher: Start PDP Audit.bat and npm run start:all
+
+`Start PDP Audit.bat` (double-click, Windows) checks Node 24, runs `setup.bat` on the first start (no `node_modules\tsx` yet), then runs `node --import tsx scripts\start.ts`. `setup.bat` (first time, and after every update of the app) runs `npm ci`, `npm run db:migrate` and `npm run build`; it needs internet (packages, Google Fonts at build time) but no compiler (`.npmrc` `ignore-scripts=true`, better-sqlite3 ships its prebuilt binary). Both `.bat` files use `cd /d "%~dp0"` and quote every path, so a folder with spaces works; `.gitattributes` keeps them CRLF.
+
+`scripts/start.ts` (`npm run start:all`, same on every OS):
+
+1. Changes to the project folder (so the local env files, `rules/`, `config/`, `assets/spelling` and `data/` resolve from any cwd) and loads the local env files.
+2. If `http://127.0.0.1:<PDP_PORT>/api/health` already answers, says so, opens the browser and exits 0 (a second double-click just brings the app back).
+3. Opens the database once, which applies pending migrations (with the pre-migrate backup); an error stops here with the driver's cause.
+4. Runs `next build` when there is no `.next/BUILD_ID` (first start) or `-- --build` is given.
+5. Starts two children with node itself (no shell, no npx): `next start --hostname 127.0.0.1 --port <PDP_PORT>` and `worker/main.ts` through tsx, both with the project folder as cwd. Every output line is prefixed `web   |` or `worker|`.
+6. Waits for `/api/health` (up to 60 s), prints the start time, opens the browser (`open` / `cmd /c start "" <url>` / `xdg-open`) unless `PDP_NO_BROWSER=1` or `--no-browser`.
+7. Stops both together: when one child exits the other is stopped and the launcher exits with the dead child's code; Ctrl+C, SIGTERM, SIGHUP (console/terminal closed) and SIGBREAK (Ctrl+Break) stop both with exit code 0. A child still running 10 s later is killed; a second Ctrl+C kills at once.
+
+Signals: the worker exits at once on a second stop signal (before it releases its singleton lock), so no child may get two. On macOS/Linux the children run in their own process group (`detached`), so a terminal Ctrl+C reaches only the launcher, which sends each child exactly one SIGTERM. On Windows, Ctrl+C, Ctrl+Break and closing the console reach every process on that console, so the launcher only waits; `kill()` on Windows is TerminateProcess, which it uses only when the other child died. A worker killed that way leaves its lock with a dead pid, which the next start takes over at once (and fails the job it left `running`). The supervisor's ordering is tested with fake children (`tests/unit/packaging-extra/start-supervisor.test.ts`).
+
+### Launcher run on macOS (2026-12-01)
+
+macOS 14.4 (Darwin 23.4), Node 24.14.1, existing production build, data dir = a migrated copy of the golden `audit.db` in a folder with spaces (`.../p10/smoke data dir`), launcher started from another cwd (the scratch folder) with `PDP_PORT=3123 PDP_NO_BROWSER=1`:
+
+| Step | Result |
+|---|---|
+| Start to `/api/health` ok | 1.8 s (second start 1.4 s); `next start` itself "Ready in 155 ms" |
+| Worker claims a queued `noop` job | done after ~1.0 s (poll 2 s) |
+| `check` job on `holiday-card-packs` through `POST /api/jobs` | done in 2 s, 63 products; reads `assets/spelling`, `rules/`, `config/` from the project folder although the launcher was started elsewhere; `/api/rules` lists the rule files |
+| SIGINT to the launcher | both children stopped in 0.2 s; worker logged "SIGTERM received, stopping" then "stopped"; `meta.worker_lock` removed; launcher exit 0 |
+| Second launcher while the first runs | "already running", exit 0, nothing started |
+| Worker killed with SIGKILL | launcher stopped the web app, exit code 1 |
+
+### Packaging: run from another folder
+
+Not a standalone build: `next start` and the worker read `rules/**`, `config/**` and `assets/spelling/**` from the project folder (`getProjectRoot()` = cwd), so no `outputFileTracingIncludes` is needed and `next.config.ts` is unchanged. Starting `next start` by hand from another folder is not supported (the files would be looked up in that folder); the launcher and every npm script run from the project folder. Verified in the run above: launcher started from another cwd, check job with spelling + rules green.
+
+## Nightly golden run
+
+`.github/workflows/nightly.yml` (02:00 Viet Nam time, or by hand) runs every suite (`npm run test:ported`) with the golden data restored and `PDP_REQUIRE_LARGE=1`, so a missing input fails `tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts` (it lists what is missing) instead of letting the golden suites skip. Set up once:
+
+1. On a machine that has the data: `tar -czf golden.tar.gz -C <folder> large audit-golden-pristine.db odoo-export.xlsx`, where `large/` is `tests/fixtures/golden/large/`, `audit-golden-pristine.db` the snapshot `large/MANIFEST.json` names, and `odoo-export.xlsx` the Odoo export of `PDP_ODOO_XLSX`. Then `shasum -a 256 golden.tar.gz`.
+2. Upload the archive to private storage that gives a download URL (it holds Odoo data: never a public place).
+3. GitHub repo settings: secret `GOLDEN_LARGE_URL` = that URL, variable `GOLDEN_LARGE_SHA256` = the hash. The job checks the hash, then keeps the files in the Actions cache (key = the hash), so the download happens once per archive.
+
+Without the secret or the variable the job fails at the download step. Not yet run: there is no GitHub remote yet.
+
+## Windows: still to verify (needs a Windows machine)
+
+Status: **not yet run.** There is no Windows machine or GitHub remote yet. The CI workflow (`.github/workflows/ci.yml`) already runs the install, test and build checks on `windows-latest`; it gives that part of the result as soon as the repo is pushed. What only a real Windows desktop can show (Vi's machine, or any Windows 10/11 with Node 24 and no Visual Studio / Python):
+
+1. Clean install: copy the folder to a path with spaces (e.g. `C:\Users\Vi\Lovepop audit\pdp-audit-web`), double-click `setup.bat`: it ends with "Setup done.", no node-gyp / compiler step, `node_modules\better-sqlite3\build` does not exist. Run it a second time: same result (migrate is idempotent).
+2. Double-click `Start PDP Audit.bat`: the browser opens `http://127.0.0.1:3000` in under 60 s (a later start in a few seconds); the window shows `web   |` and `worker|` lines.
+3. Queue anything (e.g. a rescan or the holiday calendar from the dashboard): the worker picks it up.
+4. Ctrl+C in the window: both stop ("SIGINT received" in the worker); cmd may ask "Terminate batch job (Y/N)?" (either answer is fine). Then `npm run worker:unlock` says "No worker lock is set".
+5. Start again, close the window with the X (SIGHUP); start again, press Ctrl+Break (SIGBREAK). After each, `npm run worker:unlock` should say "No worker lock is set" (if it removes a lock, the console close killed the worker before its cleanup: write it down; the next start would take the lock over anyway).
+6. Double-click `Start PDP Audit.bat` twice: the second window says "already running" and opens the browser.
+7. The favicon (red square with a white tick) shows in the browser tab.
+8. `npm run cli -- check-access` (needs network): the PowerShell / `Invoke-WebRequest` side of check-access (phase 10 follow-up).
+
+Record the date, Windows version, Node version and each result here.
+
+Developer checks on the same machine (PowerShell, Node 24 installed), what CI runs on `windows-latest`:
 
 ```powershell
 git clone <repo> pdp-audit-web; cd pdp-audit-web
@@ -247,5 +313,3 @@ Optional manual worker check (`npm test` already covers the claim path with a re
 $env:PDP_DATA_DIR = "$env:TEMP\pdp-smoke"
 npm run worker        # expect "[worker ...] starting, database ...\pdp-smoke\pdp-audit.db"; Ctrl+C should log "stopping", then "stopped"
 ```
-
-Record the date, Windows version, Node version and result here when done.

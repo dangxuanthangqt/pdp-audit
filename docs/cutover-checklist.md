@@ -1,0 +1,79 @@
+# Cutover checklist: from the Python tool to PDP Audit (the new app)
+
+Phase 10, steps 6 and 7. Work through it top to bottom on Vi's Windows computer, tick each box, write the result next
+to it. The Python folder (`lovepop-pdp-audit`) is never changed or deleted by any step: it is the way back.
+
+Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepop-pdp-audit` and
+`...\Lovepop_audit\pdp-audit-web`. Commands run in a terminal opened in `pdp-audit-web`.
+
+## Before the day
+
+- [ ] Parallel run done for the period Vi chose, logged in `docs/parallel-run-log.md`: every day either "0 differences"
+      or each difference explained (rule changed on purpose / newer data in one tool).
+- [ ] Windows checks of `docs/dev-setup.md` ("Windows: still to verify") done and written down there.
+- [ ] Pick a quiet day (not in the middle of a holiday season).
+
+## Step 6: just before the cutover
+
+1. [ ] **Stop the Python tool**: close its black window. Nothing may write `audit.db` from now on.
+2. [ ] **Stop the new app**: close the "PDP Audit" window (or Ctrl+C in it).
+3. [ ] **Back up both databases**
+   - Python: copy `lovepop-pdp-audit\data\audit.db` (and `audit.db-wal` / `audit.db-shm` if they exist) to a
+     safe folder, e.g. `Desktop\pdp-backup-<date>\`.
+   - New app: `npm run db:backup`, then also copy the file it prints (`data\backups\audit-<time>.db`) to the same safe
+     folder.
+4. [ ] **Bring the latest Python reviews, Done marks and image results over** (the migration is idempotent):
+   - First look, change nothing: `npm run db:migrate-python -- --from ..\lovepop-pdp-audit\data\audit.db --dry-run`
+   - Then the real run: the same command without `--dry-run`.
+   - **Migration guard (`--force`).** The real run is refused (exit 2, nothing changed) when the app database holds
+     data the new app wrote: any job row (every scan, check, refresh or Odoo load done in the app during the parallel
+     run), a review Python does not have or that is newer than Python's or flagged "rule wrong", or a Done that Python
+     does not have or that is newer. The dry run lists exactly that data. Choose one:
+     - Only test data was made in the app (normal for the parallel run, where Python stayed the real tool): run again
+       with `--force`. Python's rows come over; for reviews and Done the app's row is kept only when it is strictly
+       newer than Python's (same time: the app's wins). Scan results come from Python. A backup
+       (`data\backups\pre-python-migration-<time>.db`) is taken first.
+     - Real work was done in the app that must win everywhere: do not use `--force`; ask the maintainer.
+     - Want Python's data only, nothing from the parallel run: migrate into a new file,
+       `--to data\pdp-audit-new.db`, then (app stopped) replace `data\pdp-audit.db` with it (delete
+       `pdp-audit.db-wal` and `pdp-audit.db-shm` first).
+   - The report must end with "Review sample: 20/20 reviews show on the right product".
+5. [ ] **Full checks** (maintainer):
+   - `npm test`, `npm run check:port-map` (249/249 ported tests), `npm run test:parity` with `PARITY_PYTHON_DB` set
+     (0 unexplained differences), the 742 image fingerprints (golden suites, see `docs/dev-setup.md`).
+   - `npm run compare:python`: 0 differences right after the migration (both sides hold the same results).
+6. [ ] Write the numbers here: reviews ___ , Done ___ , image checks ___ , compare: ___ differences.
+
+## Step 7: cutover
+
+1. [ ] Vi starts the new app with `Start PDP Audit.bat` and works only there from now on.
+2. [ ] Keep the Python folder exactly as it is (do not delete, do not update) for at least 2 weeks.
+3. [ ] Write the cutover date here: ________ (needed for the rollback export below).
+
+## Rollback (only if the new app has to be abandoned)
+
+1. Close the "PDP Audit" window.
+2. Export what Vi decided in the new app since the cutover:
+   `npm run export:reviews -- --since <cutover date, YYYY-MM-DD>`
+   It writes `reviews.csv`, `signoffs.csv` (Done) and `image-feedback.csv` into `data\exports\rollback-<time>\`
+   (opens in Excel; a cell that starts with `=`, `+`, `-` or `@` gets a leading `'` so Excel shows it as text).
+   The database is only read.
+3. Double-click the Python tool's `Start PDP Audit.bat`: it opens the Python database as it was at step 6 (the new app
+   never writes it; the migration opens it read-only).
+4. Re-enter in the Python tool, by hand, the reviews and Done marks from the CSV files that still matter. Image
+   feedback ("Đúng/Sai") has no place in the Python tool; keep the CSV.
+
+## Accepted low debts (reviewer group D, recorded, not blocking)
+
+- **S5** The Odoo export in use is the newer by file time of the latest valid upload and the newest file dropped in
+  `data\odoo\` (`docs/decisions/python-deviations.md` entry 6): use one way (upload in the app) and it never matters.
+- **S6** Re-running `db:migrate-python`: reviews and Done keep the app row unless Python's is strictly newer, and meta
+  stamps move only forward (entry 2); step 6 migrates once from a stopped Python after a dry run, so a same-second edit
+  in both tools cannot happen.
+- **S11** Marking Done on a product that vanished from the database between page load and click is skipped (the API
+  returns it under `skipped`) without a message; a reload shows the real state.
+
+## Vi's written confirmation
+
+<!-- Left empty on purpose: Vi writes the date, her name and "I confirm the switch to the new app" here herself. -->
+
