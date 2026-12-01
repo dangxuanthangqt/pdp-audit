@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Mismatched products",
+  "description": "Products that appear in one source but do not match in another. SKUs that exist only in Odoo are not listed here.",
+  "groupsNav": "Filter by group",
+  "group": {
+    "grid_only": "Only on the live page",
+    "shopify_only": "Only in Shopify",
+    "not_in_odoo": "On the site, not in Odoo",
+    "duplicate_title": "Duplicate titles"
+  },
+  "productCount": "{n, plural, one {{shown} product} other {{shown} products}}",
+  "columns": {
+    "product": "Product",
+    "sku": "SKU",
+    "handle": "Handle",
+    "collection": "Collection",
+    "detail": "Details"
+  },
+  "emptyGroup": "No products in this group"
+}

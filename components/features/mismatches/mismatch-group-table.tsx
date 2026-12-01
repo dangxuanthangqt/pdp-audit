@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { LINK_CHIP, LINK_CHIP_NAME } from '@/components/ui/link-chip-classes';
 import { createDataTableColumnHelper, DataTable } from '@/components/data-table/data-table';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -9,10 +11,12 @@ import type { MismatchGroup } from '@/lib/views/types';
 type Item = MismatchGroup['items'][number];
 const col = createDataTableColumnHelper<Item>();
 
-const COLUMNS = col.columns([
+type Translate = ReturnType<typeof useTranslations<'mismatches.columns'>>;
+
+const buildColumns = (t: Translate) => col.columns([
   col.accessor((i) => i.title ?? i.handle, {
     id: 'title',
-    header: 'Sản phẩm',
+    header: t('product'),
     // Same name chip as /collections (collections-table.tsx).
     cell: ({ row: { original: i } }) => (
       <Link href={`/products/${encodeURIComponent(i.handle)}`} title={i.title ?? i.handle} className={LINK_CHIP_NAME}>
@@ -20,11 +24,11 @@ const COLUMNS = col.columns([
       </Link>
     ),
   }),
-  col.accessor((i) => i.sku ?? '', { id: 'sku', header: 'SKU', cell: ({ row: { original: i } }) => <span className="num">{i.sku ?? '–'}</span> }),
-  col.accessor('handle', { header: 'Handle', cell: (i) => <span className="num text-xs text-muted-foreground">{i.getValue()}</span> }),
+  col.accessor((i) => i.sku ?? '', { id: 'sku', header: t('sku'), cell: ({ row: { original: i } }) => <span className="num">{i.sku ?? '–'}</span> }),
+  col.accessor('handle', { header: t('handle'), cell: (i) => <span className="num text-xs text-muted-foreground">{i.getValue()}</span> }),
   col.display({
     id: 'collections',
-    header: 'Collection',
+    header: t('collection'),
     enableSorting: false,
     // Each chip is 24px tall so it can be hit at 375px.
     cell: ({ row: { original: i } }) => (
@@ -39,7 +43,7 @@ const COLUMNS = col.columns([
       </span>
     ),
   }),
-  col.accessor('detail', { header: 'Chi tiết', enableSorting: false, cell: (i) => <span lang="en" className="text-xs">{i.getValue()}</span> }),
+  col.accessor('detail', { header: t('detail'), enableSorting: false, cell: (i) => <span lang="en" className="text-xs">{i.getValue()}</span> }),
 ]);
 
 // The pinned name column takes at most 40% of a phone screen; the rest keeps fixed widths so cells do not jump on scroll.
@@ -61,17 +65,20 @@ const FLAT_IN_PANEL = [
 ].join(' ');
 
 export function MismatchGroupTable({ group }: { group: MismatchGroup }) {
+  const t = useTranslations('mismatches');
+  const tColumn = useTranslations('mismatches.columns');
+  const columns = useMemo(() => buildColumns(tColumn), [tColumn]);
   return (
     <DataTable<Item>
       data={group.items}
-      columns={COLUMNS}
+      columns={columns}
       getRowId={getId}
       label={group.label}
       columnWidths={WIDTHS}
       rowHeight={52}
       stickyFirstColumn
       className={FLAT_IN_PANEL}
-      emptyState={<EmptyState title="Không có sản phẩm nào trong nhóm này" />}
+      emptyState={<EmptyState title={t('emptyGroup')} />}
     />
   );
 }

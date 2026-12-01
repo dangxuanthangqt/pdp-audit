@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Sản phẩm lệch nguồn",
+  "description": "Sản phẩm xuất hiện ở nguồn này nhưng không khớp ở nguồn kia. SKU chỉ có trong Odoo không nằm trong danh sách này.",
+  "groupsNav": "Lọc theo nhóm",
+  "group": {
+    "grid_only": "Chỉ có trên trang live",
+    "shopify_only": "Chỉ có trong Shopify",
+    "not_in_odoo": "Có trên site, không có trong Odoo",
+    "duplicate_title": "Trùng tên"
+  },
+  "productCount": "{n, plural, other {{shown} sản phẩm}}",
+  "columns": {
+    "product": "Sản phẩm",
+    "sku": "SKU",
+    "handle": "Handle",
+    "collection": "Collection",
+    "detail": "Chi tiết"
+  },
+  "emptyGroup": "Không có sản phẩm nào trong nhóm này"
+}
