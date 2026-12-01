@@ -34,6 +34,8 @@ export interface TableSpec {
   /** Source rows to leave out (counted as skipped, with the reason). */
   skip?: (row: Row) => string | null;
   conflict: ConflictPolicy;
+  /** Target-only columns set to NULL when an existing row is overwritten (they described the row that is gone). */
+  clearOnOverwrite?: readonly string[];
 }
 
 const SOURCE_WINS: ConflictPolicy = { kind: 'source-wins' };
@@ -103,7 +105,9 @@ export const TABLES: readonly TableSpec[] = [
   { table: 'check_results', key: ['handle', 'check_item'], conflict: SOURCE_WINS, columns: [
     'handle', 'check_item', 'site_value', 'rule_text', 'status', 'reason', 'basis', 'detail', 'checked_at'] },
   { table: 'image_checks', key: ['handle'], columns: ['handle', 'result', 'checked_at', 'model_note'],
-    computed: { fingerprint: imageFingerprintOf }, conflict: SOURCE_WINS },
+    computed: { fingerprint: imageFingerprintOf }, conflict: SOURCE_WINS,
+    // prompt_version and feedback belong to the result the app imported; once Python's result replaces it they are wrong
+    clearOnOverwrite: ['prompt_version', 'feedback'] },
   { table: 'reviews', key: ['product_key', 'check_item'], conflict: { kind: 'newer-wins', column: 'updated_at' },
     columns: ['product_key', 'check_item', 'review_status', 'note', 'status_at_review', 'updated_at'] },
   { table: 'signoffs', key: ['sku'], conflict: { kind: 'newer-wins', column: 'done_at' },

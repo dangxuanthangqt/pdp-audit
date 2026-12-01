@@ -91,6 +91,23 @@ describe('migrate-python over data the new app wrote', () => {
     expect(formatMigrationReport(r)).toContain('--force');
   });
 
+  it('--force: a Python image result that replaces the app\'s clears the prompt version and feedback that belonged to it', () => {
+    const { from, to } = migrated();
+    const stamp = "UPDATE image_checks SET prompt_version = 'v-app', feedback = '{\"verdict\":\"wrong\"}'";
+    onTarget(to, `${stamp}, result = '{"status":"FAIL"}', checked_at = '2026-12-01T09:00:00' WHERE handle = 'moose'`);
+    migrateFromPython({ from, to, httpCache: false, force: true });
+    expect(read(to, (h) => one(h, "SELECT checked_at, prompt_version, feedback FROM image_checks WHERE handle = 'moose'")))
+      .toEqual({ checked_at: '2026-11-20T10:00:00', prompt_version: null, feedback: null });
+  });
+
+  it('a rerun that leaves the image result as it is keeps its prompt version and feedback', () => {
+    const { from, to } = migrated();
+    onTarget(to, "UPDATE image_checks SET prompt_version = 'v-app', feedback = '{\"verdict\":\"right\"}' WHERE handle = 'moose'");
+    migrateFromPython({ from, to, httpCache: false });
+    expect(read(to, (h) => one(h, "SELECT prompt_version, feedback FROM image_checks WHERE handle = 'moose'")))
+      .toEqual({ prompt_version: 'v-app', feedback: '{"verdict":"right"}' });
+  });
+
   it('meta: a freshness stamp and its group never go back; an older target group is updated', () => {
     const { from, to } = migrated("INSERT INTO meta VALUES ('holidays_fetched_at', '2026-11-27T09:00:00'), ('holidays_errors', '[]'), ('catalog_count', '8256');");
     onTarget(to, `UPDATE meta SET value = '2026-12-01T08:00:00' WHERE key = 'catalog_refreshed_at';

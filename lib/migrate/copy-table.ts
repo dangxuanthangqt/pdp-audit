@@ -80,9 +80,10 @@ export function copyTable(src: Db, dst: Db, spec: TableSpec): TableCount {
   const keyWhere = spec.key.map((k) => `${q(k)} = ?`).join(' AND ');
   const existing = dst.prepare(`SELECT ${cols.map(q).join(', ')} FROM ${q(spec.table)} WHERE ${keyWhere}`);
   const nonKey = cols.filter((c) => !spec.key.includes(c));
+  const sets = [...nonKey.map((c) => `${q(c)} = excluded.${q(c)}`), ...(spec.clearOnOverwrite ?? []).map((c) => `${q(c)} = NULL`)];
   const upsert = dst.prepare(
     `INSERT INTO ${q(spec.table)} (${cols.map(q).join(', ')}) VALUES (${cols.map(() => '?').join(', ')}) ` +
-      `ON CONFLICT (${spec.key.map(q).join(', ')}) DO ${nonKey.length ? `UPDATE SET ${nonKey.map((c) => `${q(c)} = excluded.${q(c)}`).join(', ')}` : 'NOTHING'}`,
+      `ON CONFLICT (${spec.key.map(q).join(', ')}) DO ${sets.length ? `UPDATE SET ${sets.join(', ')}` : 'NOTHING'}`,
   );
   const keepTarget = keepTargetRule(src, dst, spec);
   for (const row of src.prepare(`SELECT * FROM ${q(spec.table)} ORDER BY rowid`).iterate() as Iterable<Row>) {
