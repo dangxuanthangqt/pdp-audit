@@ -1,0 +1,35 @@
+// axe-core on the three busiest pages (dashboard, collection detail, image check): no serious or critical violation.
+// The script is injected from the local axe-core package (no network).
+
+import { createRequire } from 'node:module';
+import type { Page } from '@playwright/test';
+import type { AxeResults } from 'axe-core';
+import { expect, test } from './support/e2e-test';
+
+const AXE_SCRIPT = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+
+/** Each page with the state that says its data is on screen (server-rendered, or fetched by a client component). */
+const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
+  { path: '/', ready: (page) => expect(page.getByRole('region', { name: 'Số liệu tổng' })).toBeVisible() },
+  {
+    path: '/collections/holiday-card-packs',
+    ready: (page) => expect(page.getByRole('table', { name: 'Sản phẩm của collection Holiday Card Packs' }).getByRole('link').first()).toBeVisible(),
+  },
+  {
+    path: '/image-check?collection=holiday-card-packs',
+    ready: (page) => expect(page.getByRole('region', { name: 'Tiến độ kiểm tra ảnh' })).not.toContainText('Đang đọc tiến độ'),
+  },
+];
+
+for (const { path, ready } of PAGES) {
+  test(`axe: no serious or critical violation on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await ready(page);
+    await page.addScriptTag({ path: AXE_SCRIPT });
+    const results = await page.evaluate(() => (window as unknown as { axe: { run: (ctx: Document) => Promise<AxeResults> } }).axe.run(document));
+    const blocking = results.violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.impact} ${v.id}: ${v.help} (${v.nodes.length}×, e.g. ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')})`);
+    expect(blocking).toEqual([]);
+  });
+}
