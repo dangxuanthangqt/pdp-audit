@@ -1,0 +1,35 @@
+# Thiết kế giao diện
+
+Skill evon:ui-ux đọc file này trước khi dựng. Sửa tay được; file trái với code thì code thắng.
+
+## Sản phẩm
+- Sản phẩm: PDP Audit, công cụ nội bộ soát trang sản phẩm (PDP) lovepop.com theo bộ quy tắc
+- Người dùng: Vi (người soát, ký Done) và lập trình viên; một người dùng, chạy cục bộ, không đăng nhập
+- Việc chính: xem lỗi theo collection, review từng sản phẩm, ký Done, chạy job quét / kiểm ảnh / nạp Odoo
+- Nền tảng: máy tính là chính, ít khi dùng điện thoại
+- Dữ liệu: bảng dài (hàng nghìn dòng), nhiều trạng thái kiểm tra, ngồi soát cả ngày
+
+## Giao diện
+- Bộ mặt: **Mint sương** (người dùng chốt, ngoài mười bộ của skill): nền trang mint rất nhạt `#f1faf6` có vệt sáng `#dff5ea` loang ở góc; sidebar là card trắng nổi bo 24px; card trắng bo 20px, bóng mềm, không viền; nút bo tròn hẳn; font Inter
+- Màu mint sương: nền chọn/rê `#e3f6ec`, mục menu đang chọn `#d4f1e3` chữ `#14532d`, đường kẻ `#dcefe5`, ô icon nhạt `#c9eedb`, khối chính gradient `#d9f5e7` → `#cdeee9`; chữ chính `#10231a`, chữ phụ `#52645b`, tiêu đề xanh rừng `#14532d`
+- Màu nhấn: Xanh lá `#15803d` (người dùng chốt), token `--color-primary` ở `styles/tokens.css`. Nút chính gradient `#15803d` → `#0f766e` (`--accent-to`); link, viền focus dùng trung tính để không lẫn với PASS
+- Ô icon, trạng thái, bản đồ nhiệt: tông pastel; đỏ chỉ cho Lỗi và nút xoá, cam cho Cần sửa / Kiểm thủ công
+- Nền tối: không, chỉ chế độ sáng
+
+## Người dùng dặn
+- Dựng lại hoàn toàn theo gu skill, không giữ gì của theme cũ: không màu lovepop trong giao diện, không font cũ
+- Logo: dấu hộp-trái-tim chính thức của Lovepop (lấy từ lovepop.com), **giữ đỏ gốc, không tô lại**; sidebar = dấu tim + chữ "PDP Audit"; favicon `app/icon.png`, dấu cho sidebar `public/brand/lovepop-mark.png`. Đỏ của logo là ngoại lệ duy nhất; trong giao diện đỏ vẫn chỉ cho Lỗi và nút xoá
+- Giữ tên "PDP Audit"
+- Chỉ chế độ sáng: không dark mode, không nút đổi theme
+- Trạng thái kiểm tra (PASS, FAIL, MANUAL…) luôn icon + nhãn; FAIL dùng token `--status-fail-*` riêng, không trùng màu nút nguy hiểm
+- Tiếng Việt có dấu cho nhãn giao diện; chữ quy tắc và lý do giữ tiếng Anh vì là dữ liệu
+- Nghiệp vụ giữ 1:1: không đổi handler, loader, API, câu chữ; không viết chữ mới
+- Hợp đồng hành vi component (DataTable, FilterBar, Toast…) ở `docs/design-system.md`, đổi dáng không đổi hành vi
+- Cỡ chỗ bấm: từ 768px nút và ô nhập cao 40px, nút nhỏ 32px (theo skill); dưới 768px giữ 44px. Vẫn trên chuẩn WCAG 2.2 AA (24px)
+- Thanh cuộn: 8px, luôn thấy (mờ khi đứng yên, đậm khi rê), không ẩn hẳn như mặc định của skill, vì Vi dùng chuột trên Windows và bảng dài
+- Trang `/design-system` là trang tạm để duyệt, không giao cho Vi, không vào menu
+- Dashboard `/` theo hướng B (đè F23, F22): khối hiện dần, số đếm lên, thanh trạng thái và thanh mọc ra, bản đồ nhiệt collection theo tỉ lệ lỗi, rê vào card/ô thì nhấc, chấm job nhịp + thanh tiến độ ánh chạy. Chỉ dashboard; màn khác theo luật thường. Tắt hết khi `prefers-reduced-motion`. Chỉ CSS + JS thuần, không thêm thư viện; mọi nguồn tham khảo phải miễn phí (MIT)
+- Mẫu đã duyệt (bố cục, màu, chuyển động): `plans/261201-1558-evondevkit-ui-ux-redesign/visuals/mint-dashboard-suggestion.html`, tab **Mint sương**. Thay cho mẫu "khung xanh" và B+ trước đó
+- Đầu trang có thanh "Mở collection" dạng ô tìm kiếm bo tròn (thay ô nhập trong dashboard)
+
+## Màn đã dựng
