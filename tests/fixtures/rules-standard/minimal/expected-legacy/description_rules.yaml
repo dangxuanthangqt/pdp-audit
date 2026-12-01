@@ -1,0 +1,13 @@
+# Expected compileStandardRules(minimal).descriptionRules (no old_sku_max: the file never sets it).
+min_paragraph_words: 12
+cover_inside_exempt:
+  - Nesting Card
+cover_inside_old_exempt:
+  - Lovepop Card
+front_required:
+  - Loooooong Card
+cover_inside_extra:
+  - Plushpop Card
+spell_whitelist:
+  - pinecone
+  - pinecones

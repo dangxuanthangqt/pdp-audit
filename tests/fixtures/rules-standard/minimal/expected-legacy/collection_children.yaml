@@ -1,0 +1,5 @@
+pop-up-christmas-cards:
+  - {handle: religious-christmas-cards-decor, label: Religious}
+  - {handle: christmas-light-up-cards}
+  - {handle: advent-countdown-calendars, label: null}
+empty-parent:

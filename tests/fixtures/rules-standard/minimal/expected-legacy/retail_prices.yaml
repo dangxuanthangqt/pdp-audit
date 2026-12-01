@@ -1,0 +1,65 @@
+# Expected compileStandardRules(minimal).retailPrices, in the old format and in slug order of the product types.
+configurations:
+  Advent Calendar:
+    by_variant_keyword:
+      12_day:     { non_license: 34, license: 39 }
+      24_day:     { non_license: 42, license: 49 }
+      suncatcher: { non_license: 49, license: null }
+  Assorted Pack: { method: pack }
+  Bouquet:
+    prices: { non_license: 21, license: { old: 26, new: 24 } }
+    title_variants:
+      - { keyword: "Grand Bouquet", name: "Grand Bouquet", prices: { non_license: 29, license: null } }
+  Bouquet & Card Bundle: { method: pack }
+  Bouquet & Sentiment Card:
+    prices: { non_license: 23, license: 26 }
+    title_variants:
+      - { keyword: "Grand Bouquet", name: "Grand Bouquet", prices: { non_license: 31, license: null } }
+    manual_prices:
+      non_license: { 26: "Priced $26 – may be an old bouquet line", 28: "Priced $28 – check manually" }
+      license: { 30: "Licensed $30 – check manually" }
+  Centerpiece: { method: mode }
+  Flower Bud Bouquet: { prices: { non_license: null, license: 24 } }
+  Gift Card Holder: { prices: { non_license: 20, license: null } }
+  Light & Music Card Pack: { method: pack }
+  Little Blooms: { method: mode, fixed_by_pack_size: { 5: { non_license: 20 } } }
+  Loooooong Card: { prices: { non_license: 15, license: 15 }, single_item: true }
+  Lovepop & Sentiment Card: { prices: { non_license: 15, license: 17 } }
+  Lovepop Card:
+    prices: { non_license: 13, license: 15 }
+    single_item: true
+    title_variants:
+      - { keyword: "Gilded Gold", name: "Gilded Gold", prices: { non_license: 15, license: null } }
+  Lovepop Card Pack: { method: pack }
+  Nesting Card:
+    method: nesting
+    allowed: { non_license: [19, 24], license: 24 }
+  Paperpop Card Pack:
+    by_pack_size:
+      36: { non_license: 134, license: null }
+      12: { non_license: 49,  license: 54 }
+  Plushpop & Sentiment Card:
+    variants:
+      standard:  { non_license: 21, license: 23 }
+      removable: { non_license: 26, license: null }
+  Plushpop Card:
+    variants:
+      standard:  { non_license: 19, license: 21 }
+      removable: { non_license: 24, license: null }
+  Subscription Pack: { method: skip }
+  Suncatcher Bouquet:
+    prices: { non_license: 29, license: null }
+    title_variants:
+      - { keyword: "Gilded Gold", name: "Gilded Gold", prices: { non_license: 34, license: null } }
+  Suncatcher Card: { prices: { non_license: 15, license: null }, single_item: true }
+  Wreath & Card Bundle: { method: pack }
+  Wreaths:
+    method: wreath_age
+    variants:
+      new: { non_license: 19, license: 26 }
+      old: { non_license: 24, license: null }
+
+title_edge_cases:
+  - { keyword: "OK Go", status: MANUAL, reason: "Edge case: OK Go collaboration – own pricing, check manually" }
+  - { keyword: "Gilded Gold", status: NO_REFERENCE, reason: "Gilded Gold upgrade – no Gilded Gold price on file for this configuration yet" }
+  - { keyword: "Grand", reason: "No status: Python defaults to MANUAL" }

@@ -1,0 +1,42 @@
+# Expected compileStandardRules(minimal).namingRules. Anchors here are the pattern sets of the model.
+configurations:
+  Advent Calendar:            { patterns: ["{name} Advent Calendar"] }
+  Assorted Pack:              { rule: pass_all }
+  Bouquet:                    { patterns: ["{name} Bouquet"] }
+  Bouquet & Card Bundle:      &bundle { patterns: ["{name} Bundle"] }
+  Bouquet & Sentiment Card:   &sentiment { patterns: ["{name} Sentiment Set[ for {recipient}]"] }
+  Centerpiece:                { patterns: ["{name} Pop-Up Gift"] }
+  Flower Bud Bouquet:         { patterns: ["{name} Flower Buds Bouquet"] }
+  Gift Card Holder:           { patterns: ["{name} Gift Card Holders {n}-Pack"] }
+  Gift Tag:                   { patterns: ["Gift Tag {name}"] }
+  Light & Music Card Pack:    &pack { patterns: ["{name} {n}-Pack"] }
+  Little Blooms:              { patterns: ["{name} Little Blooms (Notecard {n}-Pack)"] }
+  Loooooong Card:
+    patterns:
+      - "{name} Loooooong Card™ (Expands to 2 feet)"
+      - "{name} Loooooong Card™ (Expands to 18 inches)"
+    note: "Which size is correct depends on the product image; accept either."
+  Lovepop & Sentiment Card:   *sentiment
+  Lovepop Card:               { patterns: ["{name} Pop-Up Card"] }
+  Lovepop Card Pack:          *pack
+  Nesting Card:               { patterns: ["{name} 4-in-1 Nesting Card"] }
+  Paperpop Card Pack:
+    patterns:
+      - "{name} {n}-Pack"
+      - "{name} Box Set ({n}-Pack): Paperpop® Card"
+  Plushpop & Sentiment Card:  *sentiment
+  Plushpop Card:              { patterns: ["{name} Plushpop Card"] }
+  Subscription Pack:          { rule: skip }
+  Suncatcher Bouquet:         { patterns: ["{name} Suncatcher Bouquet"] }
+  Suncatcher Card:            { patterns: ["{name} Suncatcher Card"] }
+  Wreath & Card Bundle:       *bundle
+  Wreaths:                    { patterns: ["{name} Wreath"] }
+
+trademarks:
+  "Loooooong Card": "Loooooong Card™"
+  "Paperpop": "Paperpop®"
+  "PopPals": "PopPals™"
+
+spellcheck_whitelist: [Lovepop, Plushpop, Pop-Up, 4-in-1]
+
+capitalization_whitelist: [feet, inches, x]

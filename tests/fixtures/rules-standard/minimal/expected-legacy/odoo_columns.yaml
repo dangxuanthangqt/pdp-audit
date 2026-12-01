@@ -1,0 +1,9 @@
+# `resolution` is prose only: the app reads `columns` (loadOdooColumns), so the model keeps it as `notes`.
+columns:
+  record_id:            id
+  sku:                  default_code
+  bundle_component_sku: virtual_bundle_ids/x_default_code
+  bundle_component_qty: virtual_bundle_ids/x_product_uom_qty
+  license_name:         x_taxonomy_license
+resolution:
+  pack_size: "unit_count"

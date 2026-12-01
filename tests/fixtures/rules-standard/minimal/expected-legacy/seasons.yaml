@@ -1,0 +1,10 @@
+lookahead_days: 90
+membership_max_age_hours: 24
+calendar_max_age_days: 7
+occasions:
+  Christmas:      { google: ["Christmas Day"], fixed: "12-25", keywords: [christmas, xmas, holiday], exclude_keywords: [christmas-in-july] }
+  Kwanzaa:        { range: ["12-26", "01-01"], keywords: [kwanzaa] }
+  Mother’s Day:   { google: ["Mother's Day"], rule: "2nd sun may", keywords: [mothers-day, mom], exclude_keywords: null }
+  Lunar New Year: { google: ["Chinese New Year"], nager_sg: ["Chinese New Year"], keywords: [lunar-new-year] }
+  Hanukkah:       { google: ["Hanukkah"], hebcal: ["Chanukah"], keywords: [hanukkah, chanukah] }
+excluded: [Birthday, Divorce/Breakup, Bar/Bat Mitzvah]

@@ -1,0 +1,189 @@
+# Minimal standard model: one product type per row of the shape survey (phase 02), deliberately NOT in slug order so
+# the tests prove the compiler sorts by slug. The expected legacy output is in ../expected-legacy/ (old file format,
+# read with the old loaders). Not real prices: change freely, but keep every shape and the matching expected file.
+- configuration: Wreaths
+  group: floral
+  audited: true
+  price:
+    method: wreath_age
+    variants:
+      new: { non_license: 19, license: 26 }
+      old: { non_license: 24, license: unknown }
+  name: { patterns: ["{name} Wreath"] }
+- configuration: Lovepop Card
+  group: card
+  audited: true
+  price:
+    method: fixed
+    single_item: true
+    prices: { non_license: 13, license: 15 }
+    title_variants:
+      - keyword: Gilded Gold
+        name: Gilded Gold
+        prices: { non_license: 15, license: unknown }
+        decision: { decided_by: Vi, decided_on: 2026-11-12, source: chat, note: "Upgraded version, price = current site price" }
+  name: { patterns: ["{name} Pop-Up Card"] }
+  description: { cover_inside: old_exempt }
+  decision: { decided_by: Python tool, source: "Port 1:1 từ Python" }
+- configuration: Suncatcher Card
+  group: card
+  audited: true
+  price: { method: fixed, single_item: true, prices: { non_license: 15, license: not-sold } }
+  name: { patterns: ["{name} Suncatcher Card"] }
+  description: { cover_inside: auto }
+- configuration: Gift Card Holder
+  group: card
+  audited: true
+  price: { method: fixed, prices: { non_license: 20, license: unknown, decision: { decided_by: Vi, source: About_Retail_Price.xlsx } } }
+  name: { patterns: ["{name} Gift Card Holders {n}-Pack"] }
+- configuration: Bouquet & Sentiment Card
+  group: sentiment-set
+  audited: true
+  price:
+    method: fixed
+    prices: { non_license: 23, license: 26 }
+    title_variants:
+      - { keyword: Grand Bouquet, name: Grand Bouquet, prices: { non_license: 31, license: not-sold } }
+    manual_prices:
+      - { license: non_license, price: 26, note: "Priced $26 – may be an old bouquet line", decision: { decided_by: Vi, decided_on: 2026-11-12, source: chat } }
+      - { license: license, price: 30, note: "Licensed $30 – check manually" }
+      - { license: non_license, price: 28, note: "Priced $28 – check manually" }
+  name: { pattern_set: sentiment }
+- configuration: Bouquet
+  group: floral
+  audited: true
+  price:
+    method: fixed
+    prices: { non_license: 21, license: { old: 26, new: 24 } }
+    title_variants:
+      - { keyword: Grand Bouquet, name: Grand Bouquet, prices: { non_license: 29, license: unknown } }
+  name: { patterns: ["{name} Bouquet"] }
+- configuration: Flower Bud Bouquet
+  group: floral
+  audited: true
+  price: { method: fixed, prices: { non_license: not-sold, license: 24 } }
+  name: { patterns: ["{name} Flower Buds Bouquet"] }
+- configuration: Suncatcher Bouquet
+  group: floral
+  audited: true
+  price:
+    method: fixed
+    prices: { non_license: 29, license: unknown }
+    title_variants:
+      - { keyword: Gilded Gold, name: Gilded Gold, prices: { non_license: 34, license: unknown } }
+  name: { patterns: ["{name} Suncatcher Bouquet"] }
+- configuration: Plushpop Card
+  group: card
+  audited: true
+  price:
+    method: variants
+    variants:
+      standard: { non_license: 19, license: 21 }
+      removable: { non_license: 24, license: unknown, decision: { decided_by: Vi, decided_on: 2026-11-12, source: chat } }
+  name: { patterns: ["{name} Plushpop Card"] }
+  description: { cover_inside: required }
+- configuration: Nesting Card
+  group: card
+  audited: true
+  price: { method: nesting, allowed: { non_license: [19, 24], license: 24 } }
+  name: { patterns: ["{name} 4-in-1 Nesting Card"] }
+  description: { cover_inside: exempt }
+- configuration: Centerpiece
+  group: floral
+  audited: true
+  price: { method: peer_mode }
+  name: { patterns: ["{name} Pop-Up Gift"] }
+- configuration: Little Blooms
+  group: floral
+  audited: true
+  price:
+    method: peer_mode
+    fixed_by_pack_size: [ { size: 5, non_license: 20 } ]
+    packs: [ { name: Little Blooms (Notecard 5-Pack), size: 5, non_license: 20, license: unknown } ]
+  name: { patterns: ["{name} Little Blooms (Notecard {n}-Pack)"] }
+- configuration: Paperpop Card Pack
+  group: sized
+  audited: true
+  price:
+    method: by_pack_size
+    by_pack_size:
+      - { size: 36, non_license: 134, license: unknown }
+      - { size: 12, non_license: 49, license: 54, decision: { decided_by: Vi, source: chat, note: "non-license 12-pack added by Vi" } }
+  name: { patterns: ["{name} {n}-Pack", "{name} Box Set ({n}-Pack): Paperpop® Card"] }
+- configuration: Advent Calendar
+  group: sized
+  audited: true
+  price:
+    method: by_variant_keyword
+    by_variant_keyword:
+      12_day: { non_license: 34, license: 39 }
+      24_day: { non_license: 42, license: 49 }
+      suncatcher: { non_license: 49, license: not-sold }
+  name: { patterns: ["{name} Advent Calendar"] }
+  notes: ["Same prices as Adventure Boxes (one YAML anchor in Python)."]
+- configuration: Lovepop Card Pack
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    packs:
+      - { name: Pop-Up Card 3-Pack, size: 3, non_license: 34, license: 41 }
+      - { name: Pop-Up Card 5-Pack, size: 5, non_license: 50, license: unknown }
+  name: { pattern_set: pack }
+- configuration: Light & Music Card Pack
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    packs:
+      - { name: Music & Lights Card 3-Pack, subtype: music_lights, size: 3, non_license: 50, license: not-sold }
+      - { name: Light-Up Card 3-Pack, subtype: light_up, size: 3, non_license: 46, license: unknown }
+  name: { pattern_set: pack }
+- configuration: Bouquet & Card Bundle
+  group: pack-bundle
+  audited: true
+  price:
+    method: pack
+    card_bouquet_bundles:
+      - { name: "Pop-Up Card & Bouquet", card: lovepop, bouquet: bouquet, non_license: 29, license: unknown }
+      - { name: "Pop-Up Card & Flower Buds Bouquet", card: lovepop, bouquet: flower_buds, non_license: not-sold, license: 34 }
+  name: { pattern_set: bundle }
+- configuration: Wreath & Card Bundle
+  group: pack-bundle
+  audited: true
+  price: { method: pack }
+  name: { pattern_set: bundle }
+- configuration: Assorted Pack
+  group: pack-bundle
+  audited: true
+  price: { method: pack }
+  name: { rule: pass_all }
+- configuration: Loooooong Card
+  group: card
+  audited: true
+  price: { method: fixed, single_item: true, prices: { non_license: 15, license: 15 } }
+  name:
+    patterns: ["{name} Loooooong Card™ (Expands to 2 feet)", "{name} Loooooong Card™ (Expands to 18 inches)"]
+    note: Which size is correct depends on the product image; accept either.
+  description: { cover_inside: front }
+- configuration: Lovepop & Sentiment Card
+  group: sentiment-set
+  audited: true
+  price: { method: fixed, prices: { non_license: 15, license: 17 } }
+  name: { pattern_set: sentiment }
+- configuration: Plushpop & Sentiment Card
+  group: sentiment-set
+  audited: true
+  price:
+    method: variants
+    variants:
+      standard: { non_license: 21, license: 23 }
+      removable: { non_license: 26, license: unknown }
+  name: { pattern_set: sentiment }
+- configuration: Gift Tag
+  group: ungrouped
+  audited: true
+  name: { patterns: ["Gift Tag {name}"] }
+- configuration: Subscription Pack
+  group: not-audited
+  audited: false
