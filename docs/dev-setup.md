@@ -264,7 +264,8 @@ macOS 14.4 (Darwin 23.4), Node 24.14.1, existing production build, data dir = a 
 | Clean `npm ci` (separate folder, same lockfile) | about 2 min with a warm npm cache, exit 0, deprecation notices only, no peer warning; `npm ls --all` exit 0 |
 | Worker claims a queued `noop` job | done after ~1.0 s (poll 2 s) |
 | `check` job on `holiday-card-packs` through `POST /api/jobs` | done in 2 s, 63 products; reads `assets/spelling`, `rules/`, `config/` from the project folder although the launcher was started elsewhere; `/api/rules` lists the rule files |
-| SIGINT to the launcher | both children stopped in 0.2 s; worker logged "SIGTERM received, stopping" then "stopped"; `meta.worker_lock` removed; launcher exit 0 |
+| SIGINT to the launcher | both children stopped in 0.2 s; worker logged "SIGTERM received, stopping" then "stopped"; `meta.worker_lock` removed; launcher exit 0. Rerun after the IPC stop (reviewer W3): worker logged "shutdown requested by the launcher, stopping" then "stopped"; lock removed; exit 0 |
+| Web app killed with SIGKILL (after the IPC stop) | launcher: "web was killed (SIGKILL): stopping"; worker logged "shutdown requested by the launcher" then "stopped"; lock removed; launcher exit 1 |
 | Second launcher while the first runs | "already running", exit 0, nothing started |
 | Worker killed with SIGKILL | launcher stopped the web app, exit code 1 |
 
