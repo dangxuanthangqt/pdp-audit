@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ODOO_FIELD_LABEL } from '@/components/features/rules-reports/labels/rule-label-text-vi';
 import { loadUnknownOdooValues } from '@/components/features/rules-reports/load-unknown-odoo-values';
+import { UNKNOWN_ODOO_VALUES_ANCHOR } from '@/components/features/rules-reports/unknown-odoo-values-block';
 import { Banner } from '@/components/shell/banner';
 import { buttonVariants } from '@/components/ui/button';
 
@@ -32,7 +33,7 @@ export async function UnknownOdooValuesBanner() {
           </li>
         ))}
       </ul>
-      <Link href="/rules/history#unknown-odoo-values" className={`${buttonVariants({ variant: 'secondary', size: 'sm' })} mt-3`}>
+      <Link href={`/rules/history#${UNKNOWN_ODOO_VALUES_ANCHOR}`} className={`${buttonVariants({ variant: 'secondary', size: 'sm' })} mt-3`}>
         Xem đủ ở Quy tắc › Lịch sử
       </Link>
     </Banner>

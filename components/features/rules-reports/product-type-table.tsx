@@ -3,6 +3,7 @@ import { TABLE_TH } from '@/components/features/image-check/image-check-table-cl
 import { IN_ROW_HOVER, SUMMARY, SUMMARY_CHEVRON } from '@/components/features/listing/check-details';
 import { cn } from '@/lib/ui/cn';
 import { COVER_INSIDE_LABEL, PRICE_METHOD_LABEL, PRODUCT_TYPE_GROUP_LABEL } from './labels/rule-label-text-vi';
+import { OpenTargetRow } from './open-target-row';
 import { ProductTypeRowDetail } from './product-type-row-detail';
 import type { ProductTypeRowView } from './rule-standard-view-model';
 
@@ -34,12 +35,12 @@ function WarningCell({ row }: { row: ProductTypeRowView }) {
 
 /**
  * One `<tbody id=<slug>>` per product type: the row, then its expanded detail. The <details> in the first cell is the
- * toggle (keyboard and screen readers get its state); CSS shows the detail row while it is open, or while the tbody is
- * the URL target (a link from another Rules page). No client JavaScript.
+ * toggle (keyboard and screen readers get its state); CSS shows the detail row while it is open. A link from another
+ * Rules page (`#<slug>`) opens it through OpenTargetRow, the table's only client code.
  */
 function ProductTypeBody({ row, withGroup, columns }: { row: ProductTypeRowView; withGroup: boolean; columns: number }) {
   return (
-    <tbody id={row.anchorId} className="scroll-mt-24 [&:has(details[open])>tr:first-child]:bg-item-hover [&:has(details[open])>tr[data-detail]]:table-row target:[&>tr[data-detail]]:table-row">
+    <tbody id={row.anchorId} className="scroll-mt-24 [&:has(details[open])>tr:first-child]:bg-item-hover [&:has(details[open])>tr[data-detail]]:table-row">
       <tr className="transition-colors hover:bg-item-hover">
         <th scope="row" className={cn(TD, 'text-left font-normal')}>
           <details>
@@ -69,18 +70,21 @@ function ProductTypeBody({ row, withGroup, columns }: { row: ProductTypeRowView;
 export function ProductTypeTable({ rows, withGroup, labelledBy }: { rows: readonly ProductTypeRowView[]; withGroup: boolean; labelledBy: string }) {
   const columns = withGroup ? 6 : 5;
   return (
-    <table aria-labelledby={labelledBy} className="w-full min-w-[58rem] border-collapse text-sm">
-      <thead>
-        <tr>
-          <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cấu hình</th>
-          {withGroup ? <th scope="col" className={cn(TABLE_TH, 'text-left')}>Nhóm</th> : null}
-          <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cách tính giá</th>
-          <th scope="col" className={cn(TABLE_TH, 'text-left')}>Mẫu tên</th>
-          <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cover / Inside</th>
-          <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cảnh báo</th>
-        </tr>
-      </thead>
-      {rows.map((row) => <ProductTypeBody key={row.slug} row={row} withGroup={withGroup} columns={columns} />)}
-    </table>
+    <>
+      <OpenTargetRow />
+      <table aria-labelledby={labelledBy} className="w-full min-w-[58rem] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cấu hình</th>
+            {withGroup ? <th scope="col" className={cn(TABLE_TH, 'text-left')}>Nhóm</th> : null}
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cách tính giá</th>
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}>Mẫu tên</th>
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cover / Inside</th>
+            <th scope="col" className={cn(TABLE_TH, 'text-left')}>Cảnh báo</th>
+          </tr>
+        </thead>
+        {rows.map((row) => <ProductTypeBody key={row.slug} row={row} withGroup={withGroup} columns={columns} />)}
+      </table>
+    </>
   );
 }

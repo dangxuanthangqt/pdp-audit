@@ -28,6 +28,19 @@ test('/rules: the pack-bundle tab, Lovepop Card Pack opened, its 3-Pack prices a
   await expect(page.getByRole('navigation', { name: 'Quy tắc' }).getByRole('link', { name: 'Danh mục quy tắc' })).toHaveAttribute('aria-current', 'page');
 });
 
+test('/rules#<slug>: arriving by link opens that row, focuses its toggle, and it still collapses', async ({ page }) => {
+  await page.goto('/rules#lovepop-card-pack');
+  const pack = page.locator('tbody#lovepop-card-pack');
+  const toggle = pack.locator('details');
+  const threePack = pack.getByRole('row', { name: /^Pop-Up Card 3-Pack/ });
+  await expect(toggle).toHaveJSProperty('open', true);
+  await expect(threePack).toBeVisible();
+  await expect(pack.locator('summary')).toBeFocused();
+  await pack.locator('summary').click();
+  await expect(toggle).toHaveJSProperty('open', false);
+  await expect(threePack).toBeHidden();
+});
+
 test('/rules/catalog: the shared:seasons.occasions param opens the seasons key, occasions in their stored order', async ({ page }) => {
   const stored = Object.keys((parse(fs.readFileSync(path.join(PROJECT_ROOT, 'config', 'seasons.yaml'), 'utf8')) as { occasions: Record<string, unknown> }).occasions);
 

@@ -11,12 +11,15 @@ const TD = 'border-b border-border px-3 py-2 align-top';
 const IN_ROW_LINK = 'inline-flex min-h-6 items-center rounded-button px-1 font-medium underline underline-offset-4 transition-colors hover:bg-foreground/8';
 const sourceLabel = (s: string) => CHANGE_SOURCE_LABEL[s as keyof typeof CHANGE_SOURCE_LABEL] ?? s;
 
+/** Past this many characters a cell overflows its max-h-40 (about 640 at text-xs), so only then it takes Tab (keyboard scroll). */
+const SCROLLS_AT = 400;
+
 /** A stored JSON value as written (null = absent), scrollable when long; `v<n>` is its structure version. */
 function JsonCell({ json, version, position, label }: { json: string | null; version: number | null; position: number | null; label: string }) {
   if (json === null) return <span className="text-muted-foreground">(chưa có)</span>;
   return (
     <div className="flex flex-col gap-1">
-      <pre lang="en" tabIndex={0} aria-label={label} className="max-h-40 max-w-[32rem] overflow-auto rounded-lg bg-item-hover p-2 font-mono text-xs whitespace-pre-wrap wrap-anywhere">{json}</pre>
+      <pre lang="en" tabIndex={json.length > SCROLLS_AT ? 0 : undefined} aria-label={label} className="max-h-40 max-w-[32rem] overflow-auto rounded-lg bg-item-hover p-2 font-mono text-xs whitespace-pre-wrap wrap-anywhere">{json}</pre>
       <span className="font-mono text-xs text-muted-foreground">{[version !== null ? `v${version}` : '', position !== null ? `#${position}` : ''].filter(Boolean).join(' · ')}</span>
     </div>
   );
@@ -84,7 +87,7 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
                 <td className={cn(TD, 'text-pretty')}>{s.reason ?? '–'}</td>
                 <td className={cn(TD, 'num text-right')}>{s.changeCount}</td>
                 <td className={TD}>
-                  <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} className={IN_ROW_LINK}>
+                  <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} aria-label={`${s.open ? 'Đóng' : 'Mở'} lần thay đổi #${s.id}`} className={IN_ROW_LINK}>
                     {s.open ? 'Đóng' : 'Mở'}
                   </Link>
                 </td>

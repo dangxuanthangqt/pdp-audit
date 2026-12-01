@@ -18,6 +18,11 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
       migrate the file before copying it; never copy the raw file while the app runs: the WAL part would be missing),
       bring that backup to the dev Mac, then `npm run db:check-migrations -- --db <that copy>` with the new build. It
       must print `OK`; `MISMATCH` (exit 1) = do not install this build on her machine.
+- [ ] Rule history wording (2026-12-02): a database that synced the rules before commit `14369ef` keeps change sets
+      whose reason and old decision values name the previous tool, and they show on `/rules/history`. Before Vi uses
+      the build with the rules pages: stop the app and the worker, `npm run db:rollback-rules` (it refuses if any
+      change set was made in the app, and writes a backup first), then start the app: the rule tables are re-created
+      and filled by one clean sync. Only automatic syncs exist before the cutover, so nothing of Vi's is lost.
 - [ ] The last rule files Vi sent through the shared folder are the ones in `..\lovepop-pdp-audit` (sha256 compared
       with `tests/unit/rules/copied-files-sha256.json`, as every week of the parallel run).
 
