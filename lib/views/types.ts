@@ -155,6 +155,10 @@ export const Dashboard = z.object({
   links_known: z.boolean(), site_links_refreshed_at: ts, site_links_error: z.string().nullable(),
   status: DataStatus, seasons: SeasonPanel,
   reopened: z.array(z.object({ key: z.string(), handle: z.string().nullable(), title: z.string().nullable(), reopened_at: z.string(), reopen_diff: z.array(z.string()) })), // NEW
+  /** NEW: audited products in non-overlapping buckets (fail > manual > no reference, else clean; Done = clean). Sum = tiles.audited. */
+  health: z.object({ clean: z.number().int(), fail: z.number().int(), manual_only: z.number().int(), noref_only: z.number().int() }),
+  /** NEW: review rows per status; needs_fix = tiles.needs_fix. */
+  reviews: z.object({ ok: z.number().int(), fixed: z.number().int(), needs_fix: z.number().int() }),
 });
 
 /** /mismatches (NEW page): grid-only, Shopify-only, on the site but not in Odoo, duplicate titles. */

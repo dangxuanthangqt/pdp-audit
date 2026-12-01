@@ -102,5 +102,7 @@ export function dashboard(products: ProductView[]): DashboardDto {
       undated: ['Diwali'], lookahead: 90, fetched_at: '2026-11-17T09:00:00', errors: [], web_sources: ['Google (United States)'],
     },
     reopened: [{ key: 'LP1', handle: 'a-wreath', title: 'A Wreath', reopened_at: '2026-11-18T10:00:00', reopen_diff: ['price $19 → $24'] }],
+    health: { clean: products.length - failing, fail: failing, manual_only: 0, noref_only: 0 },
+    reviews: { ok: 0, fixed: 0, needs_fix: 1 },
   });
 }

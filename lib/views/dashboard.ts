@@ -1,11 +1,11 @@
 // Dashboard read model (Python `views.dashboard`): tiles, the collections table (only the ones linked from the
 // home page unless showAll), missing references, data status and the upcoming-seasons panel. NEW: the list of
-// re-opened Done products with their change list.
+// re-opened Done products with their change list, and (phase 04) the health buckets + review counts (dashboard-health.ts).
 
-import { asc, eq, isNotNull, sql } from 'drizzle-orm';
+import { asc, isNotNull, sql } from 'drizzle-orm';
 import { FAIL, MANUAL, NO_REFERENCE } from '@/lib/checks/model';
 import type { DbHandle } from '@/lib/db/client';
-import { collectionProducts, collections, products, reviews, signoffs } from '@/lib/db/schema';
+import { collectionProducts, collections, products, signoffs } from '@/lib/db/schema';
 import { nowIso } from '@/lib/db/time';
 import type { HolidayProvider, IsoDate } from '@/lib/domain/season';
 import { parentsOf } from '@/lib/scan/bubbles';
@@ -14,6 +14,7 @@ import { siteLinksKnown } from '@/lib/scan/site-links';
 import { panel } from '@/lib/season/panel';
 import { toSignoff } from '@/lib/signoff/done';
 import { dataStatus } from './data-status';
+import { healthBuckets, reviewCounts } from './dashboard-health';
 import { imagePendingHandles } from './image-row';
 import { collectionUrl } from './items';
 import { missingReferences } from './missing-references';
@@ -83,14 +84,14 @@ export async function dashboard(h: DbHandle, opts: DashboardOptions = {}): Promi
   const { rows, byHandle, done, imgPending, scannedHandles, linksKnown } = collectionsOverview(h);
   const audited = [...byHandle.keys()];
   const activeAudited = audited.filter((x) => !done.isDoneHandle(x));
-  const needsFix = h.db.select({ n: sql<number>`count(*)` }).from(reviews).where(eq(reviews.reviewStatus, 'NEEDS_FIX')).get()?.n ?? 0;
+  const reviews = reviewCounts(h.db);
   const tiles = {
     audited: audited.length,
     fail: activeAudited.filter((x) => countOf(byHandle, x, FAIL)).length,
     manual: activeAudited.filter((x) => countOf(byHandle, x, MANUAL)).length,
     no_reference: activeAudited.filter((x) => countOf(byHandle, x, NO_REFERENCE)).length,
     pending_images: [...scannedHandles].filter((x) => imgPending.has(x) && !done.isDoneHandle(x)).length,
-    needs_fix: needsFix,
+    needs_fix: reviews.needs_fix,
     done: new Set(audited.map((x) => done.keyOf.get(x)).filter((k) => k !== undefined && done.doneKeys.has(k))).size,
   };
   const skuOf = Object.fromEntries(done.keyOf);
@@ -101,5 +102,6 @@ export async function dashboard(h: DbHandle, opts: DashboardOptions = {}): Promi
     status: dataStatus(h.db),
     seasons: await panel(h, opts.today ?? nowIso().slice(0, 10), { doneKeys: done.doneKeys, skuOf, providers: opts.providers }),
     reopened: reopenedList(h),
+    health: healthBuckets(byHandle, done.isDoneHandle), reviews,
   };
 }
