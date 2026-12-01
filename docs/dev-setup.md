@@ -275,7 +275,7 @@ Not a standalone build: `next start` and the worker read `rules/**`, `config/**`
 
 ## E2E
 
-`npm run test:e2e` (= `playwright test`, specs in `tests/e2e`) drives the real app in Chromium through the daily flows, the API host guard and axe checks on three pages. It runs fully offline: no request reaches lovepop.com, Constructor.io, the Shopify CDN or Google. Nothing touches your own `data/`.
+`npm run test:e2e` (= `playwright test`, specs in `tests/e2e`) drives the real app in Chromium through the daily flows, the API host guard and axe checks on three pages. It runs fully offline: no request reaches lovepop.com, Constructor.io, the Shopify CDN or Google. Nothing touches your own `data/`. What "no request" means is defined under [What "no request" means](#what-no-request-means).
 
 ```
 E2E_PYTHON_DB=<path to audit-golden-snapshot.db> npx playwright test
@@ -292,6 +292,25 @@ Needs `openssl` on PATH (the https CDN stub gets a throw-away self-signed certif
 How it stays offline (`tests/e2e/support/`): `global-setup.ts` makes a temp folder with the migrated database copy, starts a local stub server (`network-stub-server.ts`: one http port answering as the storefront and Constructor.io, one https port as the Shopify CDN, fixtures in `tests/e2e/fixtures`), builds the app, then starts `next start` and the worker on a free port of 127.0.0.1 (never a server you already run) with `LOVEPOP_BASE_URL` / `CONSTRUCTOR_URL` pointed at the stub. Both processes preload `egress-guard.mjs`, which refuses every TCP connection to a non-local host and logs it; a refused connection or a request to a path the stub does not know fails the test that caused it. A spec can switch the storefront to HTTP 429 (`stub-control.ts`). One Playwright worker, files in order: all specs share one app and one database.
 
 CI does not run it on every push (its setup needs the golden database): the nightly job does, see below.
+
+### What "no request" means
+
+- **Server side**: 0 egress. The egress guard refused no connection (no `egress-blocked.log`), and 0 requests reached `lovepop.com`; every storefront and Constructor.io call goes to the local stub.
+- **Browser side**: the product pictures (`<img>` pointing at `cdn.shopify.com`) and Google Fonts are requested by the pages, but the test's browser route aborts them (`tolerated` in `tests/e2e/support/e2e-test.ts`) before any network I/O, so nothing leaves the machine. Measured on 2026-12-01 (identical in two runs): 438 aborted `cdn.shopify.com` requests per run, all tolerated, none failed a test. Seeing that count in `stub-summary.json` is not a leak; a request to any other outside host fails the test.
+
+## Measurements in a real browser
+
+2026-12-01, production build (`npm run build`, `npm start`) on a copy of the golden `audit.db` migrated with `db:migrate-python`, Chromium from the Playwright cache.
+
+| Check | Result |
+|---|---|
+| Lighthouse 13.6.0, accessibility only: Dashboard `/` | 100 |
+| Lighthouse 13.6.0, accessibility only: collection detail (`christmas-cards-for-friends`, 758 products) | 100 |
+| Filter: "Chỉ sản phẩm có vấn đề" checkbox | 106 to 120 ms (3 samples) |
+| Filter: "Kết quả" select | 98 to 137 ms (3 samples) |
+| Filter: typed search | 319 to 382 ms (7 samples), of which 250 ms is the intended debounce (`searchDebounceMs` in `components/data-table/filter-bar.tsx`) |
+
+Filter times run from the input event to the result count changing (`performance.now()` plus `requestAnimationFrame`, in the page), on the 758-product collection: no collection has 480 to 520 products, and this is the nearest one above 500 (the largest, `holiday-cards`, has 1240). The 200 ms target is measured **after the debounce**: typed search spends 69 to 132 ms on the work itself. Lower `searchDebounceMs` if the wait itself should shrink, then measure again. The "Nhóm check" select was not timed: it does not change the 758 count.
 
 ## Nightly golden run
 
