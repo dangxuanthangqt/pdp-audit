@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import { API } from '@/components/features/shared/api-client';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select';
 import { AREAS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
@@ -15,6 +16,8 @@ interface ReportFormProps {
 }
 
 type Scope = 'all' | 'collection' | 'season';
+
+const ISSUES = 'Chỉ sản phẩm có vấn đề';
 
 /** The link that downloads the workbook (GET /api/export, same query keys as the listing filters). Pure: tested directly. */
 export function exportHref(opts: { scope: Scope; collection: string; season: string; issues: boolean; area: string; status: string; review: string }): string {
@@ -39,7 +42,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
   const [review, setReview] = useState('');
   const href = useMemo(() => exportHref({ scope, collection, season, issues, area, status, review }), [scope, collection, season, issues, area, status, review]);
   const needsPick = (scope === 'collection' && !collection) || (scope === 'season' && !season);
-  const label = 'text-xs font-semibold text-foreground';
+  const label = 'w-fit text-sm font-medium text-foreground';
 
   return (
     <form onSubmit={(e) => e.preventDefault()} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -91,11 +94,12 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
           {REVIEW_STATUSES.map((s) => <option key={s} value={s}>{REVIEW_META[s].label}</option>)}
         </Select>
       </div>
-      <div className="flex min-h-11 items-center gap-2 self-end">
-        <input id="report-issues" type="checkbox" checked={issues} onChange={(e) => setIssues(e.target.checked)} className="size-[18px] accent-primary" />
-        <label htmlFor="report-issues" className="text-sm font-semibold text-foreground">Chỉ sản phẩm có vấn đề</label>
-      </div>
-      <div className="sm:col-span-2 lg:col-span-3">
+      {/* One action row closes the form: the "issues only" choice, then the download (or what to pick first). */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2 lg:col-span-3">
+        <div className="-ml-3 flex items-center [&>label:first-child]:shrink-0">
+          <Checkbox id="report-issues" aria-label={ISSUES} checked={issues} onChange={(e) => setIssues(e.target.checked)} />
+          <label htmlFor="report-issues" className={`${label} cursor-pointer text-pretty`}>{ISSUES}</label>
+        </div>
         {needsPick ? (
           <p className="text-sm text-foreground-body">Chọn {scope === 'collection' ? 'collection' : 'mùa'} để tải Excel.</p>
         ) : (
