@@ -272,9 +272,29 @@ macOS 14.4 (Darwin 23.4), Node 24.14.1, existing production build, data dir = a 
 
 Not a standalone build: `next start` and the worker read `rules/**`, `config/**` and `assets/spelling/**` from the project folder (`getProjectRoot()` = cwd), so no `outputFileTracingIncludes` is needed and `next.config.ts` is unchanged. Starting `next start` by hand from another folder is not supported (the files would be looked up in that folder); the launcher and every npm script run from the project folder. Verified in the run above: launcher started from another cwd, check job with spelling + rules green.
 
+## E2E
+
+`npm run test:e2e` (= `playwright test`, specs in `tests/e2e`) drives the real app in Chromium through the daily flows, the API host guard and axe checks on three pages. It runs fully offline: no request reaches lovepop.com, Constructor.io, the Shopify CDN or Google. Nothing touches your own `data/`.
+
+```
+E2E_PYTHON_DB=<path to audit-golden-snapshot.db> npx playwright test
+```
+
+| Variable | Meaning |
+|---|---|
+| `E2E_PYTHON_DB` | Required. The golden Python `audit.db` snapshot (`source.audit_db` of `tests/fixtures/golden/MANIFEST.json`); its sha256 is checked, a different file is refused because the specs rely on its data. It is only read: the run copies it and migrates the copy with the cutover script. `PARITY_PYTHON_DB` is accepted when `E2E_PYTHON_DB` is not set (the nightly job sets only that one) |
+| `E2E_SKIP_BUILD=1` | Reuse the current `.next` build instead of running `next build` (a build needs network for `next/font`) |
+| `E2E_KEEP_RUN_DIR=1` | Keep the temp run folder (`pdp-e2e-*` in the OS temp dir: database copy, `next-build.log`, `next-start.log`, `worker.log`, `stub-requests.jsonl`, `stub-summary.json`); otherwise it is deleted at the end |
+
+Needs `openssl` on PATH (the https CDN stub gets a throw-away self-signed certificate; Git for Windows ships one) and the Playwright browser once: `npx playwright install chromium`.
+
+How it stays offline (`tests/e2e/support/`): `global-setup.ts` makes a temp folder with the migrated database copy, starts a local stub server (`network-stub-server.ts`: one http port answering as the storefront and Constructor.io, one https port as the Shopify CDN, fixtures in `tests/e2e/fixtures`), builds the app, then starts `next start` and the worker on a free port of 127.0.0.1 (never a server you already run) with `LOVEPOP_BASE_URL` / `CONSTRUCTOR_URL` pointed at the stub. Both processes preload `egress-guard.mjs`, which refuses every TCP connection to a non-local host and logs it; a refused connection or a request to a path the stub does not know fails the test that caused it. A spec can switch the storefront to HTTP 429 (`stub-control.ts`). One Playwright worker, files in order: all specs share one app and one database.
+
+CI does not run it on every push (its setup needs the golden database): the nightly job does, see below.
+
 ## Nightly golden run
 
-`.github/workflows/nightly.yml` (02:00 Viet Nam time, or by hand) runs every suite (`npm run test:ported`) with the golden data restored and `PDP_REQUIRE_LARGE=1`, so a missing input fails `tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts` (it lists what is missing) instead of letting the golden suites skip. Set up once:
+`.github/workflows/nightly.yml` (02:00 Viet Nam time, or by hand) runs every suite (`npm run test:ported`) with the golden data restored and `PDP_REQUIRE_LARGE=1`, so a missing input fails `tests/unit/packaging-extra/nightly-golden-inputs-required.test.ts` (it lists what is missing) instead of letting the golden suites skip. After the suites it runs the [E2E](#e2e) (`PARITY_PYTHON_DB` points at the restored snapshot) and keeps the Playwright report of a failed run. Set up once:
 
 1. On a machine that has the data: `tar -czf golden.tar.gz -C <folder> large audit-golden-pristine.db odoo-export.xlsx`, where `large/` is `tests/fixtures/golden/large/`, `audit-golden-pristine.db` the snapshot `large/MANIFEST.json` names, and `odoo-export.xlsx` the Odoo export of `PDP_ODOO_XLSX`. Then `shasum -a 256 golden.tar.gz`.
 2. Upload the archive to private storage that gives a download URL (it holds Odoo data: never a public place).
