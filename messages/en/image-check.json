@@ -1,1 +1,167 @@
-{}
+{
+  "title": "Image check",
+  "description": "Compares product images with the title, description, Cover/Inside and configuration. Claude Code grades; the app prepares the data and stores the results.",
+  "empty": {
+    "title": "No collection scanned yet",
+    "description": "Scan a collection on the Data sources · Jobs page first, then come back here to prepare images."
+  },
+  "stepsLabel": "Image check steps",
+  "stepTitle": "Step {step}/3 · {title}",
+  "retry": "Retry",
+  "errors": {
+    "badStatus": "The server sent image check progress in the wrong shape.",
+    "badFeedback": "The server sent Correct/Incorrect verdicts in the wrong shape."
+  },
+  "prepare": {
+    "title": "Prepare",
+    "stateReady": "Batch ready",
+    "stateNone": "Not prepared",
+    "intro": "Choose the scope, then press Prepare: the app downloads the product images to <code>ai-queue/</code> and writes a manifest for Claude Code.",
+    "formLabel": "Prepare scope",
+    "collection": "Collection",
+    "collectionOption": "{title} ({handle}) · {n, plural, one {{shown} product} other {{shown} products}}",
+    "collectionPlaceholder": "No collection",
+    "collectionSearch": "Search collections",
+    "collectionEmpty": "No collection found",
+    "sentiment": "Sentiment products",
+    "sentimentOptions": {
+      "all": "All",
+      "only": "Sentiment only",
+      "exclude": "No sentiment"
+    },
+    "limit": "Max (empty = all)",
+    "limitPlaceholder": "e.g. 25",
+    "limitInvalid": "The max number of products is a whole number from 1 to {max}, or leave it empty.",
+    "onlyChanged": "Only products never checked or changed since the last check",
+    "bubbles": "Include the collection bubbles",
+    "submit": "Prepare",
+    "attached": "Prepare job #{id} is already running for this collection, following it",
+    "queued": "Prepare job #{id} queued: {collection}",
+    "createFailed": "Could not create the prepare job"
+  },
+  "prepareOutcome": {
+    "none": "No products to grade.",
+    "batch": "New batch of {collection} has {n, plural, one {{shown} product} other {{shown} products}}.",
+    "batchThisCollection": "New batch of this collection has {n, plural, one {{shown} product} other {{shown} products}}.",
+    "skipped": "Skipped: {list}.",
+    "skippedReasons": {
+      "done": "{n, plural, other {{shown} Done}}",
+      "configuration": "{n, plural, other {{shown} not checked by configuration}}",
+      "already_checked": "{n, plural, other {{shown} checked, unchanged}}",
+      "no_images": "{n, plural, other {{shown} without images}}"
+    },
+    "imageErrors": "{n, plural, one {{shown} image could not be downloaded, so Claude Code will not see it. Press Prepare again to retry.} other {{shown} images could not be downloaded, so Claude Code will not see them. Press Prepare again to retry.}}"
+  },
+  "batch": {
+    "unreadable": "The batch folder exists, but manifest.json cannot be read. Press Prepare to create it again.",
+    "preparedAt": "Batch prepared at <num>{at}</num> · images {width}px wide · folder <code>{dir}</code>",
+    "preparedAtWithPrompt": "Batch prepared at <num>{at}</num> · prompt <code>{prompt}</code> · images {width}px wide · folder <code>{dir}</code>",
+    "factsLabel": "Batch summary",
+    "products": "Products",
+    "images": "Images",
+    "uniqueImages": "Distinct images",
+    "parts": "Parts for sub-agents",
+    "noParts": "Not split"
+  },
+  "grade": {
+    "title": "Run /check-images in Claude Code",
+    "stateNeedsPrepare": "Needs step 1 first",
+    "stateResults": "{n, plural, one {{shown} results file} other {{shown} results files}}",
+    "stateWaiting": "Waiting for Claude Code",
+    "openClaude": "Open Claude Code in the app folder (the folder that holds <code>ai-queue/</code>).",
+    "typeCommand": "Type the command below. Claude Code looks at the images, grades them and writes the results to <code>ai-queue/{collection}/results/</code>.",
+    "comeBack": "When it reports done, come back here and press Import results. Until then the app knows nothing about the results.",
+    "copyLabel": "Copy command {command}",
+    "copy": "Copy",
+    "copied": "Command copied",
+    "copyFailed": "Could not copy",
+    "copyByHand": "Select and copy by hand: {command}",
+    "parts": "{n, plural, one {The batch has {shown} part, one sub-agent per part in parallel.} other {The batch has {shown} parts, one sub-agent per part in parallel.}}",
+    "noBatch": "No batch for this collection yet: do step 1 first, otherwise the command has nothing to grade."
+  },
+  "import": {
+    "title": "Import results",
+    "stateFiles": "{n, plural, one {{shown} results file} other {{shown} results files}}",
+    "stateNone": "No results file",
+    "intro": "The app reads <code>ai-queue/{collection}/results/*.json</code>, checks each file, then stores them. One error in any file and nothing is stored.",
+    "file": "File to import",
+    "allFiles": "{n, plural, one {All {shown} file} other {All {shown} files}}",
+    "fileSearch": "Search files",
+    "fileEmpty": "No file found",
+    "submit": "Import results",
+    "noFilesHint": "Once step 2 is done, the results files show up here.",
+    "attached": "Import job #{id} is already running for this collection, following it",
+    "queued": "Import job #{id} queued: {collection}",
+    "createFailed": "Could not create the import job",
+    "failedNoMessage": "The import job failed without an error message.",
+    "refused": "Import failed: the whole file was rejected and no result was stored. Fix the errors below (ask Claude Code to rewrite the file), then import again.",
+    "problemsLabel": "Errors in the results file"
+  },
+  "importOutcome": {
+    "factsLabel": "Import result",
+    "imported": "Imported",
+    "from": "From: {files}",
+    "issues": "Products not passing ({shown})",
+    "moreIssues": "{n, plural, one {… and {shown} more product (see the collection).} other {… and {shown} more products (see the collection).}}"
+  },
+  "progress": {
+    "title": "Image check progress",
+    "hint": "{n, plural, one {{checked}/{shown} product checked} other {{checked}/{shown} products checked}}",
+    "readFailed": "Could not read the progress: {error}",
+    "unreadable": "Could not read the progress",
+    "reading": "Reading progress…",
+    "factsLabel": "Overall progress",
+    "checked": "Checked",
+    "pending": "Waiting",
+    "pendingSentiment": "Waiting · sentiment",
+    "pendingOther": "Waiting · other",
+    "tableRegion": "Progress per collection (scroll sideways if needed)",
+    "caption": "Image check progress of the collection and its bubbles",
+    "columns": {
+      "collection": "Collection",
+      "products": "Products",
+      "pending": "Waiting",
+      "checked": "Checked"
+    },
+    "main": "Main page",
+    "checkedIn": "Images checked in {handle}",
+    "notScanned": "This collection is not scanned yet, so its product count is unknown."
+  },
+  "accuracy": {
+    "title": "Accuracy per prompt version",
+    "hint": "From the Correct/Incorrect verdicts on product pages",
+    "empty": "No Correct/Incorrect verdicts yet. Open a product that had an image check and press Correct or Incorrect for each check.",
+    "tableRegion": "Accuracy per prompt version (scroll sideways if needed)",
+    "caption": "Correct and Incorrect verdicts per prompt version, and per check (correct/incorrect)",
+    "columns": {
+      "version": "Prompt version",
+      "judged": "Judged",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "accuracy": "Accuracy",
+      "byCheck": "<en>{check}</en> (correct/incorrect)"
+    },
+    "noVersion": "No version",
+    "legend": "Accuracy colours: green from {good}%, amber from {fair}%, red below {fair}%."
+  },
+  "feedback": {
+    "heading": "Was Claude Code right or wrong?",
+    "reading": "Reading verdicts…",
+    "readFailed": "Could not read the verdicts: {error}",
+    "intro": "Press Correct or Incorrect for each check so the app can work out the accuracy per prompt version. Verdicts belong to the current check; a new check starts over.",
+    "introWithVersion": "Press Correct or Incorrect for each check so the app can work out the accuracy per prompt version (<code>{version}</code>). Verdicts belong to the current check; a new check starts over.",
+    "verdict": {
+      "correct": "Correct",
+      "incorrect": "Incorrect"
+    },
+    "verdictLabel": "{verdict}: {check}",
+    "groupLabel": "Verdict on {check}",
+    "yours": "Your verdict: {verdict}",
+    "none": "No verdict yet",
+    "noteLabel": "Note for {check} (optional)",
+    "saveNote": "Save note",
+    "saved": "Saved: {verdict} for {check}",
+    "removed": "Removed the verdict on {check}",
+    "saveFailed": "Could not save the verdict on {check}"
+  }
+}

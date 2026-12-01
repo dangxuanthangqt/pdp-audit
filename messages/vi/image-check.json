@@ -1,1 +1,167 @@
-{}
+{
+  "title": "Kiểm tra ảnh",
+  "description": "So ảnh sản phẩm với tiêu đề, mô tả, Cover/Inside và cấu hình. Claude Code chấm; app chuẩn bị dữ liệu và lưu kết quả.",
+  "empty": {
+    "title": "Chưa có collection nào được quét",
+    "description": "Quét một collection ở trang Nguồn dữ liệu · Jobs trước, rồi quay lại đây để chuẩn bị ảnh."
+  },
+  "stepsLabel": "Các bước kiểm tra ảnh",
+  "stepTitle": "Bước {step}/3 · {title}",
+  "retry": "Thử lại",
+  "errors": {
+    "badStatus": "Máy chủ trả về tiến độ kiểm tra ảnh sai dạng.",
+    "badFeedback": "Máy chủ trả về đánh giá Đúng/Sai sai dạng."
+  },
+  "prepare": {
+    "title": "Chuẩn bị",
+    "stateReady": "Đã có batch",
+    "stateNone": "Chưa chuẩn bị",
+    "intro": "Chọn phạm vi rồi bấm Chuẩn bị: app tải ảnh sản phẩm về thư mục <code>ai-queue/</code> và viết manifest cho Claude Code.",
+    "formLabel": "Phạm vi chuẩn bị",
+    "collection": "Collection",
+    "collectionOption": "{title} ({handle}) · {n, plural, other {{shown} sản phẩm}}",
+    "collectionPlaceholder": "Chưa có collection",
+    "collectionSearch": "Tìm collection",
+    "collectionEmpty": "Không tìm thấy collection nào",
+    "sentiment": "Sản phẩm sentiment",
+    "sentimentOptions": {
+      "all": "Tất cả",
+      "only": "Chỉ sentiment",
+      "exclude": "Bỏ sentiment"
+    },
+    "limit": "Tối đa (để trống = hết)",
+    "limitPlaceholder": "ví dụ 25",
+    "limitInvalid": "Số sản phẩm tối đa là số nguyên từ 1 đến {max}, hoặc để trống.",
+    "onlyChanged": "Chỉ sản phẩm chưa check hoặc đã đổi từ lần check trước",
+    "bubbles": "Gồm cả các bubble của collection",
+    "submit": "Chuẩn bị",
+    "attached": "Đang có job chuẩn bị #{id} cho collection này, theo dõi job đó",
+    "queued": "Đã xếp job chuẩn bị #{id}: {collection}",
+    "createFailed": "Không tạo được job chuẩn bị"
+  },
+  "prepareOutcome": {
+    "none": "Không có sản phẩm nào cần chấm.",
+    "batch": "Batch mới của {collection} có {n, plural, other {{shown} sản phẩm}}.",
+    "batchThisCollection": "Batch mới của collection này có {n, plural, other {{shown} sản phẩm}}.",
+    "skipped": "Bỏ qua: {list}.",
+    "skippedReasons": {
+      "done": "{n, plural, other {{shown} đã Done}}",
+      "configuration": "{n, plural, other {{shown} cấu hình không kiểm tra}}",
+      "already_checked": "{n, plural, other {{shown} đã check, chưa đổi}}",
+      "no_images": "{n, plural, other {{shown} không có ảnh}}"
+    },
+    "imageErrors": "{n, plural, other {{shown} ảnh không tải được nên Claude Code sẽ không thấy chúng. Bấm Chuẩn bị lần nữa để thử tải lại.}}"
+  },
+  "batch": {
+    "unreadable": "Thư mục batch có, nhưng manifest.json không đọc được. Bấm Chuẩn bị để tạo lại.",
+    "preparedAt": "Batch chuẩn bị lúc <num>{at}</num> · ảnh rộng {width}px · thư mục <code>{dir}</code>",
+    "preparedAtWithPrompt": "Batch chuẩn bị lúc <num>{at}</num> · prompt <code>{prompt}</code> · ảnh rộng {width}px · thư mục <code>{dir}</code>",
+    "factsLabel": "Tóm tắt batch",
+    "products": "Sản phẩm",
+    "images": "Ảnh",
+    "uniqueImages": "Ảnh khác nhau",
+    "parts": "Part cho sub-agent",
+    "noParts": "Không chia"
+  },
+  "grade": {
+    "title": "Chạy /check-images trong Claude Code",
+    "stateNeedsPrepare": "Cần bước 1 trước",
+    "stateResults": "{n, plural, other {Đã có {shown} file kết quả}}",
+    "stateWaiting": "Chờ Claude Code chấm",
+    "openClaude": "Mở Claude Code trong thư mục của app (thư mục chứa <code>ai-queue/</code>).",
+    "typeCommand": "Gõ lệnh dưới đây. Claude Code xem ảnh, chấm và ghi kết quả vào <code>ai-queue/{collection}/results/</code>.",
+    "comeBack": "Khi nó báo xong, quay lại đây bấm Nhập kết quả. Chưa nhập thì app chưa biết gì về kết quả.",
+    "copyLabel": "Sao chép lệnh {command}",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép lệnh",
+    "copyFailed": "Không sao chép được",
+    "copyByHand": "Chọn và copy tay: {command}",
+    "parts": "{n, plural, other {Batch chia {shown} part, mỗi part một sub-agent chạy song song.}}",
+    "noBatch": "Chưa có batch cho collection này: làm bước 1 trước, nếu không lệnh sẽ không có gì để chấm."
+  },
+  "import": {
+    "title": "Nhập kết quả",
+    "stateFiles": "{n, plural, other {{shown} file kết quả}}",
+    "stateNone": "Chưa có file kết quả",
+    "intro": "App đọc <code>ai-queue/{collection}/results/*.json</code>, kiểm tra từng file rồi lưu. Một lỗi trong bất kỳ file nào thì không lưu gì cả.",
+    "file": "File nhập",
+    "allFiles": "{n, plural, other {Tất cả {shown} file}}",
+    "fileSearch": "Tìm file",
+    "fileEmpty": "Không tìm thấy file nào",
+    "submit": "Nhập kết quả",
+    "noFilesHint": "Chạy bước 2 xong thì file kết quả xuất hiện ở đây.",
+    "attached": "Đang có job nhập #{id} cho collection này, theo dõi job đó",
+    "queued": "Đã xếp job nhập #{id}: {collection}",
+    "createFailed": "Không tạo được job nhập",
+    "failedNoMessage": "Job nhập thất bại, không có thông báo lỗi.",
+    "refused": "Nhập thất bại: file bị từ chối cả file, chưa có kết quả nào được lưu. Sửa các lỗi dưới đây (nhờ Claude Code ghi lại file) rồi nhập lại.",
+    "problemsLabel": "Các lỗi của file kết quả"
+  },
+  "importOutcome": {
+    "factsLabel": "Kết quả nhập",
+    "imported": "Đã nhập",
+    "from": "Từ: {files}",
+    "issues": "Sản phẩm không đạt ({shown})",
+    "moreIssues": "{n, plural, other {… và {shown} sản phẩm khác (xem trong collection).}}"
+  },
+  "progress": {
+    "title": "Tiến độ kiểm tra ảnh",
+    "hint": "{n, plural, other {{checked}/{shown} sản phẩm đã check}}",
+    "readFailed": "Không đọc được tiến độ: {error}",
+    "unreadable": "Không đọc được tiến độ",
+    "reading": "Đang đọc tiến độ…",
+    "factsLabel": "Tổng tiến độ",
+    "checked": "Đã check",
+    "pending": "Chờ check",
+    "pendingSentiment": "Chờ check · sentiment",
+    "pendingOther": "Chờ check · khác",
+    "tableRegion": "Tiến độ theo collection (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Tiến độ kiểm tra ảnh của collection và các bubble",
+    "columns": {
+      "collection": "Collection",
+      "products": "Sản phẩm",
+      "pending": "Chờ check",
+      "checked": "Đã check"
+    },
+    "main": "Trang chính",
+    "checkedIn": "Đã check ảnh trong {handle}",
+    "notScanned": "Chưa quét collection này, chưa biết có bao nhiêu sản phẩm."
+  },
+  "accuracy": {
+    "title": "Độ chính xác theo phiên bản prompt",
+    "hint": "Từ các đánh giá Đúng/Sai trên trang sản phẩm",
+    "empty": "Chưa có đánh giá Đúng/Sai nào. Mở một sản phẩm đã được kiểm tra ảnh và bấm Đúng hoặc Sai cho từng check.",
+    "tableRegion": "Độ chính xác theo phiên bản prompt (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Số đánh giá Đúng và Sai mỗi phiên bản prompt, và theo từng check (đúng/sai)",
+    "columns": {
+      "version": "Phiên bản prompt",
+      "judged": "Đã đánh giá",
+      "correct": "Đúng",
+      "incorrect": "Sai",
+      "accuracy": "Chính xác",
+      "byCheck": "<en>{check}</en> (đúng/sai)"
+    },
+    "noVersion": "Không có phiên bản",
+    "legend": "Màu cột Chính xác: xanh từ {good}%, hổ phách từ {fair}%, đỏ dưới {fair}%."
+  },
+  "feedback": {
+    "heading": "Kết quả của Claude Code đúng hay sai?",
+    "reading": "Đang đọc đánh giá…",
+    "readFailed": "Không đọc được đánh giá: {error}",
+    "intro": "Bấm Đúng hoặc Sai cho từng check để app tính độ chính xác theo phiên bản prompt. Đánh giá gắn với lần check hiện tại; check lại thì bắt đầu từ đầu.",
+    "introWithVersion": "Bấm Đúng hoặc Sai cho từng check để app tính độ chính xác theo phiên bản prompt (<code>{version}</code>). Đánh giá gắn với lần check hiện tại; check lại thì bắt đầu từ đầu.",
+    "verdict": {
+      "correct": "Đúng",
+      "incorrect": "Sai"
+    },
+    "verdictLabel": "{verdict}: {check}",
+    "groupLabel": "Đánh giá kết quả {check}",
+    "yours": "Bạn đã đánh giá: {verdict}",
+    "none": "Chưa đánh giá",
+    "noteLabel": "Ghi chú cho {check} (không bắt buộc)",
+    "saveNote": "Lưu ghi chú",
+    "saved": "Đã ghi: {verdict} cho {check}",
+    "removed": "Đã bỏ đánh giá của {check}",
+    "saveFailed": "Không lưu được đánh giá của {check}"
+  }
+}

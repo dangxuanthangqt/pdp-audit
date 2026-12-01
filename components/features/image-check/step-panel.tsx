@@ -1,4 +1,5 @@
 import { CheckCircle2, Circle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { cn } from '@/lib/ui/cn';
@@ -18,6 +19,7 @@ interface StepPanelProps {
  * region is still named "Bước n/3 …"). Icon + words carry the state; the tone only repeats it. The steps sit in one ordered list.
  */
 export function StepPanel({ step, title, state, done = false, children }: StepPanelProps) {
+  const t = useTranslations('imageCheck');
   const Icon = done ? CheckCircle2 : Circle;
   const pill = (
     <span
@@ -32,7 +34,7 @@ export function StepPanel({ step, title, state, done = false, children }: StepPa
   );
   return (
     <li className="list-none">
-      <Panel title={`Bước ${step}/3 · ${title}`} hint={pill} id={`image-step-${step}`}>
+      <Panel title={t('stepTitle', { step: String(step), title })} hint={pill} id={`image-step-${step}`}>
         {children}
       </Panel>
     </li>

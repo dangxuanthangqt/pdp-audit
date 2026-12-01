@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Banner } from '@/components/shell/banner';
 
 interface Group {
@@ -21,13 +22,11 @@ function groupsOf(error: string): Group[] {
  * The approved error Banner (role alert): only the icon and the headline carry the red, the problems stay dark text.
  */
 export function ImportRefusal({ error }: { error: string }) {
+  const t = useTranslations('imageCheck.import');
   const groups = groupsOf(error);
   return (
-    <Banner
-      variant="error"
-      title="Nhập thất bại: file bị từ chối cả file, chưa có kết quả nào được lưu. Sửa các lỗi dưới đây (nhờ Claude Code ghi lại file) rồi nhập lại."
-    >
-      <ul lang="en" aria-label="Các lỗi của file kết quả" className="mt-2 flex list-none flex-col gap-2 pl-0">
+    <Banner variant="error" title={t('refused')}>
+      <ul lang="en" aria-label={t('problemsLabel')} className="mt-2 flex list-none flex-col gap-2 pl-0">
         {groups.map((g, i) => (
           <li key={i} className="wrap-anywhere">
             <span className="font-medium text-foreground">{g.title}</span>

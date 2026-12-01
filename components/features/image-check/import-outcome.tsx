@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { z } from 'zod';
 import { StatusBadge } from '@/components/status/status-badge';
+import { formatInteger } from '@/i18n/format-integer';
 import { FACTS_CLASS, Fact } from './step-panel';
 
 const Outcome = z.object({
@@ -17,21 +19,23 @@ const MAX_ISSUES = 20;
  * products are one list split by hairlines (list-row), the name medium weight like the other rebuilt pages.
  */
 export function ImportOutcome({ result }: { result: unknown }) {
+  const t = useTranslations('imageCheck.importOutcome');
+  const tStatus = useTranslations('common.status');
   const r = Outcome.safeParse(result);
   if (!r.success) return null;
   const { imported, counts, files, issues } = r.data;
   return (
     <div className="flex flex-col gap-3">
-      <dl aria-label="Kết quả nhập" className={FACTS_CLASS}>
-        <Fact label="Đã nhập" value={imported} />
-        <Fact label="Đạt" value={counts.PASS} />
-        <Fact label="Lỗi" value={counts.FAIL} />
-        <Fact label="Kiểm thủ công" value={counts.MANUAL} />
+      <dl aria-label={t('factsLabel')} className={FACTS_CLASS}>
+        <Fact label={t('imported')} value={imported} />
+        <Fact label={tStatus('PASS')} value={counts.PASS} />
+        <Fact label={tStatus('FAIL')} value={counts.FAIL} />
+        <Fact label={tStatus('MANUAL')} value={counts.MANUAL} />
       </dl>
-      {files.length ? <p className="text-sm wrap-anywhere text-muted-foreground">Từ: {files.join(', ')}</p> : null}
+      {files.length ? <p className="text-sm wrap-anywhere text-muted-foreground">{t('from', { files: files.join(', ') })}</p> : null}
       {issues.length ? (
         <div className="flex flex-col gap-1">
-          <h3 className="text-sm font-semibold text-foreground">Sản phẩm không đạt ({issues.length.toLocaleString('en-US')})</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('issues', { shown: formatInteger(issues.length) })}</h3>
           <ul className="flex flex-col text-sm">
             {issues.slice(0, MAX_ISSUES).map((i) => (
               <li key={i.handle} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border py-2 last:border-b-0">
@@ -41,7 +45,7 @@ export function ImportOutcome({ result }: { result: unknown }) {
               </li>
             ))}
           </ul>
-          {issues.length > MAX_ISSUES ? <p className="text-sm text-muted-foreground">… và {(issues.length - MAX_ISSUES).toLocaleString('en-US')} sản phẩm khác (xem trong collection).</p> : null}
+          {issues.length > MAX_ISSUES ? <p className="text-sm text-muted-foreground">{t('moreIssues', { n: issues.length - MAX_ISSUES, shown: formatInteger(issues.length - MAX_ISSUES) })}</p> : null}
         </div>
       ) : null}
     </div>

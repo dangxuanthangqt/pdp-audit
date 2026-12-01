@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import type { AccuracyRow } from '@/lib/image-check/feedback';
 import { ACCURACY_THRESHOLDS, AccuracyMeter, CorrectIncorrectSplit } from './accuracy-cells';
@@ -14,29 +16,31 @@ const n = (value: number) => value.toLocaleString('en-US');
 
 /** How often the reviewer agreed with Claude Code, per prompt version (every Đúng/Sai ever given counts for the version it judged). */
 export function AccuracyTable({ rows }: { rows: readonly AccuracyRow[] }) {
+  const t = useTranslations('imageCheck.accuracy');
+  const en = (chunks: ReactNode) => <span lang="en">{chunks}</span>;
   return (
-    <Panel title="Độ chính xác theo phiên bản prompt" hint="Từ các đánh giá Đúng/Sai trên trang sản phẩm" id="image-accuracy">
+    <Panel title={t('title')} hint={t('hint')} id="image-accuracy">
       {rows.length === 0 ? (
-        <p className="text-sm text-pretty text-muted-foreground">Chưa có đánh giá Đúng/Sai nào. Mở một sản phẩm đã được kiểm tra ảnh và bấm Đúng hoặc Sai cho từng check.</p>
+        <p className="text-sm text-pretty text-muted-foreground">{t('empty')}</p>
       ) : (
-        <ScrollFadeRegion label="Độ chính xác theo phiên bản prompt (cuộn ngang nếu thiếu chỗ)">
+        <ScrollFadeRegion label={t('tableRegion')}>
           <table className="w-full min-w-4xl border-collapse text-sm">
-            <caption className="sr-only">Số đánh giá Đúng và Sai mỗi phiên bản prompt, và theo từng check (đúng/sai)</caption>
+            <caption className="sr-only">{t('caption')}</caption>
             <thead>
               <tr>
-                <th scope="col" className={`${TABLE_TH} sticky left-0 z-[2] text-left`}>Phiên bản prompt</th>
-                <th scope="col" className={`${TABLE_TH} text-right`}>Đã đánh giá</th>
-                <th scope="col" className={`${TABLE_TH} text-right`}>Đúng</th>
-                <th scope="col" className={`${TABLE_TH} text-right`}>Sai</th>
-                <th scope="col" className={`${TABLE_TH} text-right`}>Chính xác</th>
-                {CHECK_COLUMNS.map(([key, label]) => <th key={key} scope="col" className={`${TABLE_TH} text-right`}><span lang="en">{label}</span> (đúng/sai)</th>)}
+                <th scope="col" className={`${TABLE_TH} sticky left-0 z-[2] text-left`}>{t('columns.version')}</th>
+                <th scope="col" className={`${TABLE_TH} text-right`}>{t('columns.judged')}</th>
+                <th scope="col" className={`${TABLE_TH} text-right`}>{t('columns.correct')}</th>
+                <th scope="col" className={`${TABLE_TH} text-right`}>{t('columns.incorrect')}</th>
+                <th scope="col" className={`${TABLE_TH} text-right`}>{t('columns.accuracy')}</th>
+                {CHECK_COLUMNS.map(([key, label]) => <th key={key} scope="col" className={`${TABLE_TH} text-right`}>{t.rich('columns.byCheck', { check: label, en })}</th>)}
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.prompt_version ?? 'none'} className="border-b border-border align-top last:border-b-0">
                   <th scope="row" className={`${TABLE_ROW_TH} max-w-[min(14rem,40vw)] text-pretty`}>
-                    {r.prompt_version ? <code>{r.prompt_version}</code> : 'Không có phiên bản'}
+                    {r.prompt_version ? <code>{r.prompt_version}</code> : t('noVersion')}
                   </th>
                   <td className={TABLE_NUM_TD}>{n(r.judged)}</td>
                   <td className={TABLE_NUM_TD}>{n(r.correct)}</td>
@@ -54,7 +58,7 @@ export function AccuracyTable({ rows }: { rows: readonly AccuracyRow[] }) {
       )}
       {rows.length ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          Màu cột Chính xác: xanh từ {ACCURACY_THRESHOLDS.good}%, hổ phách từ {ACCURACY_THRESHOLDS.fair}%, đỏ dưới {ACCURACY_THRESHOLDS.fair}%.
+          {t('legend', { good: String(ACCURACY_THRESHOLDS.good), fair: String(ACCURACY_THRESHOLDS.fair) })}
         </p>
       ) : null}
     </Panel>
