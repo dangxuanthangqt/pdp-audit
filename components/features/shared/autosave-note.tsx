@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertTriangle, Check, Loader2 } from 'lucide-react';
+import { AlertTriangle, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
@@ -90,20 +90,20 @@ export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1
   return (
     <div className="flex flex-col gap-1">
       <Input value={draft} aria-label={label} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onBlur={() => void save(draft)} />
-      <p role="status" aria-live="polite" className="flex min-h-4 items-center gap-1 text-xs text-foreground-muted">
+      <p role="status" aria-live="polite" className="flex min-h-4 items-center gap-1 text-xs text-muted-foreground">
         {state === 'saving' ? (
           <>
-            <Loader2 aria-hidden="true" className="size-3 animate-spin motion-reduce:animate-none" /> Đang lưu…
+            Đang lưu…
           </>
         ) : null}
         {state === 'saved' ? (
           <>
-            <Check aria-hidden="true" className="size-3" /> Đã lưu
+            <Check aria-hidden="true" className="size-3.5" /> Đã lưu
           </>
         ) : null}
         {state === 'error' ? (
           <span className="flex items-center gap-1 text-status-fail">
-            <AlertTriangle aria-hidden="true" className="size-3" /> Chưa lưu được, nội dung vẫn còn trong ô. Bấm ra ngoài để thử lại.
+            <AlertTriangle aria-hidden="true" className="size-3.5 shrink-0" /> Chưa lưu được, nội dung vẫn còn trong ô. Bấm ra ngoài để thử lại.
           </span>
         ) : null}
       </p>

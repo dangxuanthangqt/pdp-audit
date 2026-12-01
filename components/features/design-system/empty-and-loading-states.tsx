@@ -1,10 +1,11 @@
-import { AlertTriangle } from 'lucide-react';
+import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DemoCard, StateExample } from './design-system-section';
 
-// Empty states (one quiet line where the data would be, icon only for a page-level error) and the loading skeleton.
+// Empty states (one quiet line where the data would be), the real LoadProblem block and the loading skeleton. The empty
+// DataTable is in the Bảng section.
 
 export function EmptyAndLoadingStates() {
   return (
@@ -24,8 +25,8 @@ export function EmptyAndLoadingStates() {
         </StateExample>
       </DemoCard>
       <DemoCard title="Lỗi tải, cả trang">
-        <StateExample label="Có icon">
-          <EmptyState icon={AlertTriangle} title="Không đọc được dữ liệu" description="ENOENT: không tìm thấy file results.jsonl" />
+        <StateExample label="LoadProblem: chuyện gì hỏng, rồi vì sao">
+          <LoadProblem problem={{ state: 'error', message: 'ENOENT: không tìm thấy file results.jsonl' }} />
         </StateExample>
       </DemoCard>
       <DemoCard title="Đang tải: khung chờ đúng hình dòng thật" className="lg:col-span-3">

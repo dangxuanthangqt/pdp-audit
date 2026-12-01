@@ -12,6 +12,8 @@ import { cn } from '@/lib/ui/cn';
 //   destructive -> danger (I4): rose 10% fill + rose text, always visible, no border; NOT the FAIL red (M30)
 // Mint sương: every button is a full pill (rounded-full). 44px on touch screens, 40px from md (budgets.md). Labels may wrap
 // (T15), never overflow.
+// Disabled or busy buttons never react to hover (reviewer S1): `not-disabled:not-aria-busy:hover:`. Not `enabled:`, which
+// never matches the <a> links that reuse these classes (ExcelDownloadLink, asChild).
 // Focus: one neutral ring here (I14, the project needs WCAG AA) instead of the global outline.
 const buttonVariants = cva(
   [
@@ -24,10 +26,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary bg-linear-to-br from-primary to-accent-to text-primary-foreground shadow-primary transition-[filter] hover:brightness-90',
-        secondary: 'border border-border bg-surface text-heading hover:bg-button-hover',
-        ghost: 'bg-transparent text-muted-foreground hover:bg-item-hover hover:text-foreground',
-        destructive: 'bg-danger-bg text-danger hover:bg-danger-bg-hover',
+        default: 'bg-primary bg-linear-to-br from-primary to-accent-to text-primary-foreground shadow-primary transition-[filter] not-disabled:not-aria-busy:hover:brightness-90',
+        secondary: 'border border-border bg-surface text-heading not-disabled:not-aria-busy:hover:bg-button-hover',
+        ghost: 'bg-transparent text-muted-foreground not-disabled:not-aria-busy:hover:bg-item-hover not-disabled:not-aria-busy:hover:text-foreground',
+        destructive: 'bg-danger-bg text-danger not-disabled:not-aria-busy:hover:bg-danger-bg-hover',
       },
       size: {
         default: 'min-h-11 px-4 py-2 md:min-h-10',

@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/ui/cn';
@@ -62,24 +63,24 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
       {fields.map((field) => {
         const id = `filter-${field.key}`;
         if (field.type === 'toggle') {
+          // evon:ui-ux checkbox (choice-controls.md) instead of the native accent-colour box; the visible label stays tied by id.
           return (
-            <div key={field.key} className="flex min-h-11 items-center gap-2">
-              <input
+            <div key={field.key} className="flex h-11 items-center md:h-10">
+              <Checkbox
                 id={id}
-                type="checkbox"
+                aria-label={field.label}
                 checked={values[field.key] === TOGGLE_ON}
                 onChange={(e) => setFilters({ [field.key]: e.target.checked ? TOGGLE_ON : '' })}
-                className="size-[18px] accent-primary"
               />
-              <label htmlFor={id} className="text-sm font-semibold text-foreground">
+              <label htmlFor={id} className="-ml-1.5 cursor-pointer text-sm font-medium text-foreground">
                 {field.label}
               </label>
             </div>
           );
         }
         return (
-          <div key={field.key} className="flex min-w-40 flex-1 flex-col gap-1 sm:max-w-xs">
-            <label htmlFor={id} className="text-xs font-semibold text-foreground">
+          <div key={field.key} className="flex min-w-40 flex-1 flex-col gap-1.5 sm:max-w-xs">
+            <label htmlFor={id} className="w-fit cursor-pointer text-sm font-medium text-foreground">
               {field.label}
             </label>
             {field.type === 'search' ? (

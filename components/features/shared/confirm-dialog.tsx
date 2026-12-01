@@ -3,6 +3,14 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from '@/components/ui/dialog';
+import {
+  dialogDescriptionClasses,
+  dialogFooterClasses,
+  dialogPanelClasses,
+  dialogPositionClasses,
+  dialogTitleClasses,
+} from '@/components/ui/dialog-classes';
+import { cn } from '@/lib/ui/cn';
 import { keepModalOpenForToasts, useToast } from '@/components/ui/toast';
 
 interface ConfirmDialogProps {
@@ -40,13 +48,14 @@ export function ConfirmDialog({ open, onOpenChange, title, description, confirmL
         <DialogPrimitive.Content
           {...restoreFocus}
           onInteractOutside={keepModalOpenForToasts}
-          className="fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-card border border-border-strong bg-card p-6 shadow-lg"
+          // The modal box approved at gate D9 (dialog-classes.ts): one frame for every modal. Footer stacks under sm.
+          className={cn(dialogPanelClasses, dialogPositionClasses)}
         >
-          <DialogTitle className="font-heading text-lg font-semibold text-foreground">{title}</DialogTitle>
-          <DialogDescription className="text-sm text-foreground-body">{description}</DialogDescription>
-          <div className="flex justify-end gap-2">
+          <DialogTitle className={dialogTitleClasses}>{title}</DialogTitle>
+          <DialogDescription className={dialogDescriptionClasses}>{description}</DialogDescription>
+          <div className={dialogFooterClasses}>
             <DialogClose asChild>
-              <Button variant="ghost" disabled={pending}>
+              <Button variant="secondary" disabled={pending}>
                 Hủy
               </Button>
             </DialogClose>

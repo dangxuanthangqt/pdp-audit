@@ -21,7 +21,8 @@ interface JobProgressProps {
 
 const STATUS_VIEW: Record<JobStatus, { label: string; icon: typeof Clock; tone: string }> = {
   queued: { label: 'Đang chờ worker nhận job', icon: Clock, tone: 'text-status-pending bg-status-pending-bg' },
-  running: { label: 'Đang chạy', icon: Loader2, tone: 'text-status-noref bg-status-noref-bg' },
+  // Neutral: running, nobody has to act yet (M7). Amber means a person must look; green is kept for "done".
+  running: { label: 'Đang chạy', icon: Loader2, tone: 'text-status-pending bg-status-pending-bg' },
   done: { label: 'Hoàn tất', icon: CheckCircle2, tone: 'text-status-pass bg-status-pass-bg' },
   failed: { label: 'Thất bại', icon: XCircle, tone: 'text-status-fail bg-status-fail-bg' },
 };
@@ -93,7 +94,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
 
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <p role="status" aria-atomic="true" className={cn('inline-flex w-fit items-center gap-2 rounded-button px-3 py-1 font-semibold', view.tone)}>
+      <p role="status" aria-atomic="true" className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ring-1 ring-foreground/5 ring-inset', view.tone)}>
         <Icon aria-hidden="true" className={cn('size-4', job.status === 'running' && 'animate-spin motion-reduce:animate-none')} />
         {text}
       </p>
@@ -105,15 +106,15 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           aria-valuemax={determinate ? total : undefined}
           aria-valuenow={determinate ? current : undefined}
           aria-valuetext={text}
-          className="h-2 w-full overflow-hidden rounded-button bg-muted"
+          className="h-2 w-full overflow-hidden rounded-full bg-muted"
         >
           <div
-            className={cn('h-full bg-primary transition-[width] duration-[var(--motion-base)]', percent === null && 'w-1/3 animate-pulse motion-reduce:animate-none')}
+            className={cn('h-full rounded-full bg-primary transition-[width] duration-[var(--motion-base)]', percent === null && 'w-1/3 animate-pulse motion-reduce:animate-none')}
             style={percent === null ? undefined : { width: `${percent}%` }}
           />
         </div>
       ) : null}
-      {job.progress_message ? <p className="wrap-anywhere text-foreground-muted">{job.progress_message}</p> : null}
+      {job.progress_message ? <p className="wrap-anywhere text-muted-foreground">{job.progress_message}</p> : null}
       {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
       {isTerminal(job.status) && onDismiss ? (

@@ -4,7 +4,6 @@ import { Download, Loader2 } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 import { buttonVariants, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
-import { cn } from '@/lib/ui/cn';
 import { apiGetFile } from './api-client';
 
 interface ExcelDownloadLinkProps {
@@ -48,10 +47,11 @@ export function ExcelDownloadLink({ href, label, variant = 'secondary' }: ExcelD
     }
   }
 
+  // Busy like Button: not faded, no hover (buttonVariants skips hover while aria-busy), progress cursor.
   const Icon = pending ? Loader2 : Download;
   return (
-    <a href={href} download onClick={(e) => void download(e)} aria-busy={pending || undefined} className={cn(buttonVariants({ variant }), pending && 'opacity-70')}>
-      <Icon aria-hidden="true" className={cn(pending && 'animate-spin motion-reduce:animate-none')} />
+    <a href={href} download onClick={(e) => void download(e)} aria-busy={pending || undefined} className={buttonVariants({ variant })}>
+      <Icon aria-hidden="true" className={pending ? 'animate-spin motion-reduce:animate-none' : undefined} />
       {label}
     </a>
   );

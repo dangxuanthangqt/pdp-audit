@@ -54,9 +54,10 @@ export function BulkActionBar({ selectedCount, actions, onClear }: BulkActionBar
       {selectedCount > 0 ? (
         <section
           aria-label="Thao tác hàng loạt"
-          className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-card border border-border-strong bg-card px-4 py-2 shadow-md"
+          // A floating layer (overlay.md): hairline + popover shadow, the only shadow tier for small floating bars (M15).
+          className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-card border border-border bg-surface px-4 py-2 shadow-popover"
         >
-          <p aria-hidden="true" className="mr-auto text-sm font-semibold text-foreground">
+          <p aria-hidden="true" className="mr-auto text-sm font-medium text-foreground">
             Đã chọn {selectedCount} dòng
           </p>
           {actions.map(({ id, label, icon: Icon, variant, onAction }) => (

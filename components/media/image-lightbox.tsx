@@ -2,9 +2,12 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import type { KeyboardEvent } from 'react';
-import { keepModalOpenForToasts } from '@/components/ui/toast';
+import { useState, type KeyboardEvent } from 'react';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogCloseButton, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from '@/components/ui/dialog';
+import { dialogTitleClasses } from '@/components/ui/dialog-classes';
+import { Skeleton } from '@/components/ui/skeleton';
+import { keepModalOpenForToasts } from '@/components/ui/toast';
 
 export interface LightboxImage {
   src: string;
@@ -26,6 +29,8 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
   const current = open ? images[index] : undefined;
   const last = images.length - 1;
   const restoreFocus = useRestoreFocus();
+  // The full-size image takes a moment: show its placeholder until this src has loaded (loading.md, khung chờ).
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   function go(next: number) {
     onIndexChange(Math.min(Math.max(next, 0), last));
@@ -43,47 +48,37 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onIndexChange(null)}>
       <DialogPrimitive.Portal>
-        <DialogOverlay className="bg-scrim/80" />
+        <DialogOverlay className="bg-scrim/60" />
+        {/* evon:ui-ux modal frame (overlay.md): surface, hairline, modal shadow, opens with opacity + scale 95 -> 100. */}
         <DialogPrimitive.Content
           onKeyDown={onKeyDown}
           {...restoreFocus}
           onInteractOutside={keepModalOpenForToasts}
-          className="fixed inset-4 z-50 flex flex-col gap-3 rounded-card border border-border-strong bg-card p-4 text-card-foreground shadow-lg sm:inset-8"
+          className="fixed inset-4 z-50 flex animate-[dialog-in_var(--motion-base)_var(--motion-ease)] flex-col gap-3 rounded-card border border-border bg-surface p-4 text-foreground shadow-modal sm:inset-8"
         >
           <header className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <DialogTitle className="font-heading text-base font-semibold text-foreground">Xem ảnh</DialogTitle>
-              <DialogDescription className="text-sm text-foreground-muted wrap-anywhere">
-                {current?.caption ?? current?.alt}
-              </DialogDescription>
+              <DialogTitle className={dialogTitleClasses}>Xem ảnh</DialogTitle>
+              <DialogDescription className="text-sm text-muted-foreground wrap-anywhere">{current?.caption ?? current?.alt}</DialogDescription>
             </div>
             <DialogCloseButton />
           </header>
-          <div className="relative min-h-0 flex-1 bg-muted">
-            {current ? <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" /> : null}
+          <div aria-busy={current ? loadedSrc !== current.src : undefined} className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-background">
+            {current && loadedSrc !== current.src ? <Skeleton className="absolute inset-0 rounded-xl" /> : null}
+            {current ? (
+              <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" onLoad={() => setLoadedSrc(current.src)} onError={() => setLoadedSrc(current.src)} />
+            ) : null}
           </div>
           <footer className="flex items-center justify-center gap-4">
-            <button
-              type="button"
-              aria-label="Ảnh trước"
-              disabled={index === 0}
-              onClick={() => index !== null && go(index - 1)}
-              className="inline-flex size-11 items-center justify-center rounded-button border border-border-strong text-foreground hover:bg-muted disabled:opacity-40"
-            >
+            <Button variant="secondary" size="icon" aria-label="Ảnh trước" disabled={index === 0} onClick={() => index !== null && go(index - 1)}>
               <ChevronLeft aria-hidden="true" />
-            </button>
-            <p role="status" aria-atomic="true" className="min-w-16 text-center text-sm font-semibold tabular-nums text-foreground">
+            </Button>
+            <p role="status" aria-atomic="true" className="min-w-16 text-center text-sm font-medium tabular-nums text-foreground">
               {index !== null ? index + 1 : 0} / {images.length}
             </p>
-            <button
-              type="button"
-              aria-label="Ảnh sau"
-              disabled={index === last}
-              onClick={() => index !== null && go(index + 1)}
-              className="inline-flex size-11 items-center justify-center rounded-button border border-border-strong text-foreground hover:bg-muted disabled:opacity-40"
-            >
+            <Button variant="secondary" size="icon" aria-label="Ảnh sau" disabled={index === last} onClick={() => index !== null && go(index + 1)}>
               <ChevronRight aria-hidden="true" />
-            </button>
+            </Button>
           </footer>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

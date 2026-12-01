@@ -1,11 +1,11 @@
-import { AlertTriangle, CheckCircle2, Eye, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, XCircle } from 'lucide-react';
 import { Panel } from '@/components/features/shared/panel';
 import { StatTile } from '@/components/features/shared/stat-tile';
 import { Button } from '@/components/ui/button';
 import { DemoCard, StateExample } from './design-system-section';
 import { ListRowTableDemo } from './list-row-table-demo';
 
-// Card = the project's Panel and StatTile (components/features/shared, restyled by tokens only; phase 03 reshapes them).
+// Card = the project's Panel and StatTile (components/features/shared, Mint sương cards since phase 03).
 // List row = DataTable row, live.
 
 export function CardAndListRow() {
@@ -29,10 +29,6 @@ export function CardAndListRow() {
       </div>
       <DemoCard title="Dòng danh sách (dòng bảng): thường, đã chọn, tên dài, rê chuột để xem nền rê">
         <ListRowTableDemo />
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <AlertTriangle aria-hidden="true" className="size-3.5" />
-          Bảng thật dựng lại theo khuôn dòng của skill ở phase 03; ở đây chỉ đổi token.
-        </p>
       </DemoCard>
     </div>
   );

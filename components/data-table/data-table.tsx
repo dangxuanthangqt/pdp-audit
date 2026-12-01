@@ -2,8 +2,7 @@
 
 import { useTable, type RowData, type SortingState } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { EmptyState } from '@/components/ui/empty-state';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/ui/cn';
 import {
   DEFAULT_ROW_HEIGHT,
@@ -14,46 +13,12 @@ import {
   type DataTableColumn,
   type RowSelectionState,
 } from './data-table-features';
-import { SELECT_COLUMN_ID, SpacerRow, createSelectionColumn } from './selection-column';
+import { EmptyBodyRow, ROW_CLASSES, SELECT_COLUMN_ID, SpacerRow, createSelectionColumn, stickyCellClass } from './selection-column';
+import type { DataTableProps } from './data-table-props';
 import { SortHeader, ariaSort } from './sort-header';
 
 export { createDataTableColumnHelper };
-export type { DataTableColumn, RowSelectionState };
-
-export interface DataTableProps<T extends RowData> {
-  data: readonly T[];
-  columns: readonly DataTableColumn<T>[];
-  /** Stable id per row (selection and React keys depend on it). */
-  getRowId: (row: T, index: number) => string;
-  /** Accessible name of the table, also used for the scroll region. */
-  label: string;
-  enableSelection?: boolean;
-  /** Controlled selection; omit to let the table keep it. */
-  rowSelection?: RowSelectionState;
-  onRowSelectionChange?: (next: RowSelectionState) => void;
-  /** Accessible name suffix for a row checkbox: "Chọn <label>". Defaults to the row number. */
-  getRowLabel?: (row: T) => string;
-  /**
-   * Minimum and first-guess height of a row in px. Rows are measured once rendered (`measureElement`), so a row with
-   * wrapped text, an image or a note simply grows; the guess only positions rows that were never rendered. Give images
-   * a fixed size or aspect ratio so a row does not change height when the image loads.
-   */
-  rowHeight?: number;
-  overscan?: number;
-  /** Keep the first data column visible while scrolling sideways. */
-  stickyFirstColumn?: boolean;
-  /** Column id -> CSS width; switches the table to fixed layout so cells do not jump while scrolling. */
-  columnWidths?: Record<string, string | number>;
-  /**
-   * Content for a row that spans every column after the selection checkbox (a group header, a "7 rows folded" line).
-   * Return `undefined` for ordinary rows. The row is still selectable and measured like any other.
-   */
-  renderFullRow?: (row: T) => ReactNode | undefined;
-  /** Extra classes for a body row (tint a group header, mark a done row). */
-  getRowClassName?: (row: T) => string | undefined;
-  emptyState?: ReactNode;
-  className?: string;
-}
+export type { DataTableColumn, DataTableProps, RowSelectionState };
 
 const SELECT_WIDTH = 44;
 
@@ -127,22 +92,16 @@ export function DataTable<T extends RowData>({
     initialRect: { width: 1024, height: 640 },
   });
 
-  if (data.length === 0) {
-    return <div className={cn('rounded-card border border-border bg-card', className)}>{emptyState ?? <EmptyState title="Không có dữ liệu" />}</div>;
-  }
-
   const items = virtualizer.getVirtualItems();
   const padTop = items[0]?.start ?? 0;
   const padBottom = items.length ? virtualizer.getTotalSize() - items[items.length - 1]!.end : 0;
   const colCount = table.getAllLeafColumns().length;
+  const isEmpty = rows.length === 0;
 
-  const stickyFor = (index: number): string => {
-    const firstData = enableSelection ? 1 : 0;
-    if (enableSelection && index === 0) return 'sticky left-0 z-[1]';
-    if (stickyFirstColumn && index === firstData) return cn('sticky z-[1]', enableSelection ? 'left-11' : 'left-0');
-    return '';
-  };
-  const widthFor = (id: string): string | number | undefined => (id === SELECT_COLUMN_ID ? SELECT_WIDTH : columnWidths?.[id]);
+  const stickyFor = (index: number): string => stickyCellClass(index, enableSelection, stickyFirstColumn);
+  // No rows: no fixed widths either, the header fits its card instead of scrolling sideways over one empty line.
+  const fixedWidths = isEmpty ? undefined : columnWidths;
+  const widthFor = (id: string): string | number | undefined => (id === SELECT_COLUMN_ID ? SELECT_WIDTH : fixedWidths?.[id]);
 
   return (
     <div
@@ -150,9 +109,10 @@ export function DataTable<T extends RowData>({
       role="region"
       aria-label={`${label} (cuộn để xem thêm)`}
       tabIndex={0}
-      className={cn('relative max-h-[70dvh] overflow-auto rounded-card border border-border bg-card', className)}
+      // evon:ui-ux card (Mint sương): white, no border, soft shadow. `relative` keeps sr-only labels inside the clip.
+      className={cn('relative max-h-[70dvh] overflow-auto rounded-card bg-surface shadow-card', className)}
     >
-      <table aria-rowcount={rows.length + 1} className={cn('w-full border-collapse text-sm', columnWidths && 'table-fixed')}>
+      <table aria-rowcount={rows.length + 1} className={cn('w-full border-collapse text-sm', fixedWidths && 'table-fixed')}>
         <caption className="sr-only">{label}</caption>
         <thead>
           {table.getHeaderGroups().map((group) => (
@@ -163,9 +123,10 @@ export function DataTable<T extends RowData>({
                   scope="col"
                   aria-sort={header.column.getCanSort() ? ariaSort(header.column.getIsSorted()) : undefined}
                   style={{ width: widthFor(header.column.id) }}
-                  className={cn('sticky top-0 z-[2] border-b border-border-strong bg-muted px-3 text-left font-heading text-xs text-foreground', stickyFor(i), stickyFor(i) && 'z-[3]')}
+                  className={cn('sticky top-0 z-[2] border-b border-border bg-surface px-3 text-left text-xs font-medium text-muted-foreground', stickyFor(i), stickyFor(i) && 'z-[3]')}
                 >
-                  {header.isPlaceholder ? null : (
+                  {/* No rows: hide "select all" (it would select nothing) but keep the column so nothing shifts. */}
+                  {header.isPlaceholder || (isEmpty && header.column.id === SELECT_COLUMN_ID) ? null : (
                     <SortHeader canSort={header.column.getCanSort()} sorted={header.column.getIsSorted()} onToggle={header.column.getToggleSortingHandler()}>
                       <table.FlexRender header={header} />
                     </SortHeader>
@@ -176,6 +137,7 @@ export function DataTable<T extends RowData>({
           ))}
         </thead>
         <tbody>
+          {isEmpty ? <EmptyBodyRow colSpan={colCount}>{emptyState}</EmptyBodyRow> : null}
           {padTop > 0 ? <SpacerRow height={padTop} colSpan={colCount} /> : null}
           {items.map((item) => {
             const row = rows[item.index]!;
@@ -192,7 +154,7 @@ export function DataTable<T extends RowData>({
                 aria-rowindex={item.index + 2}
                 aria-selected={enableSelection ? selected : undefined}
                 style={{ height: rowHeight }} // a <tr> height is a minimum: taller content grows the row
-                className={cn('border-b border-border data-[selected]:bg-primary-tint/40 hover:bg-muted/60', getRowClassName?.(row.original))}
+                className={cn(ROW_CLASSES, getRowClassName?.(row.original))}
               >
                 {full !== undefined ? (
                   <>
@@ -207,7 +169,7 @@ export function DataTable<T extends RowData>({
                   </>
                 ) : (
                   cells.map((cell, i) => (
-                    <td key={cell.id} className={cn('px-3 py-1 align-middle wrap-anywhere', stickyFor(i) && 'bg-card', stickyFor(i))}>
+                    <td key={cell.id} className={cn('px-3 py-1 align-middle wrap-anywhere', stickyFor(i) && 'bg-inherit', stickyFor(i))}>
                       <table.FlexRender cell={cell} />
                     </td>
                   ))

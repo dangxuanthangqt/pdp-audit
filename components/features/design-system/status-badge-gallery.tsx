@@ -4,8 +4,8 @@ import { StatusBadge } from '@/components/status/status-badge';
 import { STATUSES } from '@/lib/checks/model';
 import { DemoCard, StateExample } from './design-system-section';
 
-// The project's own badges (components/status/*), untouched here: only the tokens changed. Phase 03 reshapes them to M7
-// (pill, ring-inset). Four tones; statuses sharing a tone differ by icon.
+// The project's own badges (components/status/*), M7 pills since phase 03 (medium weight, ring-inset). Four tones;
+// statuses sharing a tone differ by icon.
 
 const NOW = new Date('2026-12-01T09:00:00');
 
