@@ -1,3 +1,4 @@
+import { MagnitudeCount } from '@/components/features/shared/magnitude-count';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { AREAS } from '@/lib/domain/check-items';
 import type { MissingReference } from '@/lib/views/types';
@@ -11,6 +12,7 @@ export const productPageUrl = (storefrontUrl: string, handle: string): string =>
  * `storefrontUrl` is read on the server (baseUrl() in the page) and passed down: this file stays free of node-only imports.
  */
 export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: readonly MissingReference[]; storefrontUrl: string }) {
+  const maxCount = Math.max(0, ...groups.map((g) => g.count));
   return (
     <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references" className="dash-enter dash-i-7 scroll-mt-24">
       {groups.length ? (
@@ -32,7 +34,7 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
                 <tr key={`${g.area}|${g.what}`} className="border-b border-border align-top">
                   <td className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">{(AREAS as Record<string, string>)[g.area] ?? g.area}</td>
                   <td lang="en" className="px-2 py-2 text-pretty">{g.what}</td>
-                  <td className="num px-2 py-2 text-right">{g.count}</td>
+                  <td className="px-2 py-2 text-right"><MagnitudeCount value={g.count} max={maxCount} /></td>
                   <td className="num px-2 py-2 text-pretty">{g.prices}</td>
                   <td className="px-2 py-2 text-xs">
                     {g.examples.map((e, i) => (
