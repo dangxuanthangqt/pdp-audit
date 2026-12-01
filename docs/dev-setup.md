@@ -260,6 +260,8 @@ macOS 14.4 (Darwin 23.4), Node 24.14.1, existing production build, data dir = a 
 | Step | Result |
 |---|---|
 | Start to `/api/health` ok | 1.8 s (second start 1.4 s); `next start` itself "Ready in 155 ms" |
+| Same after a fresh `npm run build` | 1.0 s; `/icon.svg` served (`image/svg+xml`) and linked from every page (`<link rel="icon" href="/icon.svg?...">`) |
+| Clean `npm ci` (separate folder, same lockfile) | about 2 min with a warm npm cache, exit 0, deprecation notices only, no peer warning; `npm ls --all` exit 0 |
 | Worker claims a queued `noop` job | done after ~1.0 s (poll 2 s) |
 | `check` job on `holiday-card-packs` through `POST /api/jobs` | done in 2 s, 63 products; reads `assets/spelling`, `rules/`, `config/` from the project folder although the launcher was started elsewhere; `/api/rules` lists the rule files |
 | SIGINT to the launcher | both children stopped in 0.2 s; worker logged "SIGTERM received, stopping" then "stopped"; `meta.worker_lock` removed; launcher exit 0 |
