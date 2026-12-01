@@ -54,7 +54,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
         </div>
         {/* The controls sit level with the input (label height + gap above them from sm). */}
         <div className="flex items-center gap-3 sm:mt-[1.625rem]">
-          <div className="-ml-3 flex items-center">
+          <div className="-ml-3 flex items-center md:h-10">
             <Checkbox id="scan-offline" aria-label={OFFLINE} checked={offline} onChange={(e) => setOffline(e.target.checked)} />
             <label htmlFor="scan-offline" className={FIELD_LABEL}>{OFFLINE}</label>
           </div>

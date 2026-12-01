@@ -74,7 +74,7 @@ export function OdooUploadForm() {
         // Drop zone (file-upload.md): thin dashed hairline on a faint page tint; dragging a file in darkens both a step.
         className={cn(
           'flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors sm:px-6 sm:py-8',
-          dragging ? 'border-foreground/40 bg-background' : 'border-border-strong bg-background/60',
+          dragging ? 'border-foreground/40 bg-background' : 'border-foreground/25 bg-background/60',
         )}
       >
         <FileSpreadsheet aria-hidden="true" className="size-6 text-muted-foreground" />

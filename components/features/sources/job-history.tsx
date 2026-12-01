@@ -36,7 +36,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
     <Panel title="Lịch sử job" hint={`${jobs.length} job gần nhất`} id="job-history">
       {jobs.length ? (
         <ScrollFadeRegion label="Lịch sử job (cuộn ngang nếu thiếu chỗ)">
-          <table className="w-full min-w-[58rem] border-collapse text-sm">
+          <table className="w-full min-w-[57.5rem] border-collapse text-sm">
             <caption className="sr-only">Các job gần nhất, mới nhất trước</caption>
             <thead>
               <tr>
