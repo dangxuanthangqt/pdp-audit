@@ -17,15 +17,15 @@ export function ruleStatusFromData(rules: readonly { error?: string }[]): RuleSt
 }
 
 /** Why scan and check buttons are off while a rule file is invalid (scan/check jobs refuse to run anyway). */
-export const RULES_INVALID_REASON = 'Không quét hoặc kiểm tra được vì file luật đang sai. Sửa file YAML trước.';
+export const RULES_INVALID_REASON = 'Không quét hoặc kiểm tra được vì quy tắc đang có lỗi. Xem chi tiết ở trang Quy tắc.';
 export const jobDisabledReason = (status: RuleStatus): string | undefined => (status.ok ? undefined : RULES_INVALID_REASON);
 
-/** Banner + the exact YAML problems, shown instead of crashing the page. */
+/** Banner + the exact rule problems (one line per unit and key), shown instead of crashing the page. */
 export function RuleProblemNotice({ status }: { status: RuleStatus }) {
   if (status.ok) return null;
   return (
-    <Banner variant="error" title="File luật hoặc cấu hình bị sai định dạng">
-      Quét và kiểm tra tạm dừng cho đến khi các file hợp lệ. Chi tiết (tiếng Anh, theo từng file và khóa):
+    <Banner variant="error" title="Quy tắc đang có lỗi, quét và kiểm tra tạm dừng">
+      Quét và kiểm tra chạy lại khi quy tắc hợp lệ. Chi tiết (tiếng Anh, theo từng quy tắc và khóa):
       <RuleErrorsPanel lines={status.lines} className="mt-2" />
     </Banner>
   );

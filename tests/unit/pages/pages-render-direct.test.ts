@@ -92,7 +92,7 @@ describe('Pages that read tables and files directly', () => {
     setDefaultRuleSourceForTests(() => source);
     try {
       mounted(await SourcesPage());
-      expect(screen.getByText('File luật hoặc cấu hình bị sai định dạng')).toBeTruthy();
+      expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
       expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/^shared\/thresholds › /);
       expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toHaveProperty('disabled', true);
       expect(screen.getByRole('button', { name: 'Quét' })).toHaveProperty('disabled', true);
