@@ -5,6 +5,7 @@ import { closeHandle, openDatabase } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { nowIso } from '@/lib/db/time';
 import { createWorker, WorkerLockError } from './index';
+import { isShutdownMessage } from './shutdown-message';
 
 const log = (msg: string) => console.log(`[worker ${nowIso()}] ${msg}`);
 
@@ -18,20 +19,33 @@ async function main(): Promise<void> {
   const worker = createWorker({ handle });
 
   let stopping = false;
+  const stop = (why: string) => {
+    if (stopping) return;
+    stopping = true;
+    log(`${why}, stopping`);
+    worker.stop();
+  };
+  let signalled = false;
   for (const signal of STOP_SIGNALS) {
     process.on(signal, () => {
-      if (stopping) process.exit(1); // second signal: do not wait for the handler
-      stopping = true;
-      log(`${signal} received, stopping`);
-      worker.stop();
+      if (signalled) process.exit(1); // second signal: do not wait for the handler
+      signalled = true;
+      stop(`${signal} received`);
     });
   }
+  // The launcher's stop request (scripts/start.ts, IPC channel): the same graceful path on every OS. Not a "second
+  // signal": on Windows a Ctrl+C reaches the worker both as SIGINT and as this message, in either order.
+  const onMessage = (message: unknown) => {
+    if (isShutdownMessage(message)) stop('shutdown requested by the launcher');
+  };
+  process.on('message', onMessage);
 
   try {
     log(`starting, database ${file}`);
     await worker.start();
     log('stopped');
   } finally {
+    process.off('message', onMessage); // a listened-to IPC channel would keep the process alive
     closeHandle(handle);
   }
 }

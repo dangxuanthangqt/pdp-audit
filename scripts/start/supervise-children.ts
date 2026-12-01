@@ -1,6 +1,7 @@
 // Keep the web app and the worker alive together: when one exits the other is stopped, and a stop request (Ctrl+C,
-// console closed) stops both. No child is signalled twice in the normal path: the worker treats a second stop signal as
-// "exit now", which would skip releasing its singleton lock.
+// console closed) stops both. The worker is asked through its IPC channel (requestStop), on every OS and for every
+// reason: on Windows kill() is TerminateProcess, which skips releasing its singleton lock, and on POSIX it treats a
+// second stop signal as "exit now". No child is signalled twice in the normal path.
 
 export interface ChildExit {
   code: number | null;
@@ -13,13 +14,18 @@ export interface SupervisedChild {
   exited: Promise<ChildExit>;
   isRunning(): boolean;
   kill(signal: NodeJS.Signals): void;
+  /**
+   * Ask the child to stop by itself through its IPC channel (the worker: the same graceful path as its SIGINT handler).
+   * False when the channel is closed: the supervisor then falls back to a signal. Absent for a child without a channel.
+   */
+  requestStop?(): boolean;
 }
 
 export interface SupervisorOptions {
   /**
    * Windows: Ctrl+C, Ctrl+Break and closing the console reach every process attached to the console, so on such a
-   * stop the supervisor only waits (child.kill() there is TerminateProcess, which would skip the worker's cleanup).
-   * POSIX: the children run in their own process group and get exactly one SIGTERM from the supervisor.
+   * stop a child without IPC is not signalled (child.kill() there is TerminateProcess). POSIX: the children run in
+   * their own process group; a child without IPC gets exactly one SIGTERM from the supervisor.
    */
   consoleSignalsReachChildren: boolean;
   /** After this, a child still running is killed (SIGKILL). */
@@ -43,6 +49,13 @@ export function superviseChildren(children: SupervisedChild[], opts: SupervisorO
   const killAll = (signal: NodeJS.Signals) => {
     for (const c of running()) c.kill(signal);
   };
+  /** First stop request: IPC when the child has a channel, else one SIGTERM unless it got the console event itself. */
+  const askToStop = (source: 'signal' | 'internal') => {
+    for (const c of running()) {
+      if (c.requestStop?.()) continue;
+      if (!(source === 'signal' && opts.consoleSignalsReachChildren)) c.kill('SIGTERM');
+    }
+  };
 
   function stop(reason: string, source: 'signal' | 'internal'): void {
     if (stopping) {
@@ -52,7 +65,7 @@ export function superviseChildren(children: SupervisedChild[], opts: SupervisorO
     }
     stopping = true;
     opts.log(`${reason}: stopping the web app and the worker`);
-    if (!(source === 'signal' && opts.consoleSignalsReachChildren)) killAll('SIGTERM');
+    askToStop(source);
     graceTimer = setTimeout(() => {
       const late = running();
       if (late.length === 0) return;

@@ -11,6 +11,8 @@ export interface ChildSpec {
   name: 'web' | 'worker';
   command: string;
   args: string[];
+  /** Spawned with an IPC channel, through which the supervisor asks it to stop (worker/shutdown-message.ts). */
+  ipc?: true;
 }
 
 /**
@@ -20,7 +22,7 @@ export interface ChildSpec {
 export function childSpecs(opts: { root: string; execPath: string; nextBin: string; port: number }): ChildSpec[] {
   return [
     { name: 'web', command: opts.execPath, args: [opts.nextBin, 'start', '--hostname', APP_HOST, '--port', String(opts.port)] },
-    { name: 'worker', command: opts.execPath, args: ['--import', 'tsx', path.join(opts.root, 'worker', 'main.ts')] },
+    { name: 'worker', command: opts.execPath, args: ['--import', 'tsx', path.join(opts.root, 'worker', 'main.ts')], ipc: true },
   ];
 }
 

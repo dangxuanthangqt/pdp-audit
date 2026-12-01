@@ -8,11 +8,11 @@ import { appPort, browserCommand, childSpecs, isHealthy, needsBuild, waitForHeal
 const ROOT = path.join('C:', 'Users', 'Vi', 'Lovepop audit', 'pdp-audit-web'); // a folder with spaces
 
 describe('childSpecs', () => {
-  it('web = next start on 127.0.0.1:<port>, worker = worker/main.ts through tsx; both run node itself (no shell, no npx)', () => {
+  it('web = next start on 127.0.0.1:<port>, worker = worker/main.ts through tsx with an IPC channel; both run node itself (no shell, no npx)', () => {
     const nextBin = path.join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next');
-    expect(childSpecs({ root: ROOT, execPath: '/node', nextBin, port: 3000 })).toEqual([
+    expect(childSpecs({ root: ROOT, execPath: '/node', nextBin, port: 3000 })).toStrictEqual([
       { name: 'web', command: '/node', args: [nextBin, 'start', '--hostname', '127.0.0.1', '--port', '3000'] },
-      { name: 'worker', command: '/node', args: ['--import', 'tsx', path.join(ROOT, 'worker', 'main.ts')] },
+      { name: 'worker', command: '/node', args: ['--import', 'tsx', path.join(ROOT, 'worker', 'main.ts')], ipc: true },
     ]);
   });
 });
