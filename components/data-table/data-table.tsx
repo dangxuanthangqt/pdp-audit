@@ -2,6 +2,7 @@
 
 import { useTable, type RowData, type SortingState } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/ui/cn';
 import {
@@ -40,6 +41,7 @@ export function DataTable<T extends RowData>({
   emptyState,
   className,
 }: DataTableProps<T>) {
+  const t = useTranslations('common.table');
   const scrollRef = useRef<HTMLDivElement>(null);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [ownSelection, setOwnSelection] = useState<RowSelectionState>({});
@@ -107,7 +109,7 @@ export function DataTable<T extends RowData>({
     <div
       ref={scrollRef}
       role="region"
-      aria-label={`${label} (cuộn để xem thêm)`}
+      aria-label={t('scrollable', { label })}
       tabIndex={0}
       // evon:ui-ux card (Mint sương): white, no border, soft shadow. `relative` keeps sr-only labels inside the clip.
       className={cn('relative max-h-[70dvh] overflow-auto rounded-card bg-surface shadow-card', className)}

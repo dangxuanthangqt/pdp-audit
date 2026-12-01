@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, Info, X, XCircle, type LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/ui/cn';
 
@@ -24,6 +25,7 @@ interface BannerProps {
 
 /** Page-level notice. Icon + text carry the meaning; colour only reinforces it. Action and ✕ share one cluster, centred. */
 export function Banner({ variant = 'info', title, children, action, onDismiss }: BannerProps) {
+  const t = useTranslations('common.notifications');
   const { icon: Icon, frame, tone, role } = VARIANTS[variant];
   const hasCluster = Boolean(action || onDismiss);
   return (
@@ -39,7 +41,7 @@ export function Banner({ variant = 'info', title, children, action, onDismiss }:
           {onDismiss ? (
             <button
               type="button"
-              aria-label="Đóng thông báo"
+              aria-label={t('dismiss')}
               onClick={onDismiss}
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground md:size-10"
             >

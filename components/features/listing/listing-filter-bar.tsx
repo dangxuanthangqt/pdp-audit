@@ -1,11 +1,10 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { AREAS, ITEMS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
-import { REVIEW_META } from '@/lib/ui/review-meta';
-import { STATUS_META } from '@/lib/ui/status-meta';
 import type { FilterField } from '@/lib/ui/url-filters';
 
 interface ListingFilterBarProps {
@@ -18,16 +17,17 @@ interface ListingFilterBarProps {
 
 /** Filters of the collection and season listings, kept in the URL (FilterBar: selects, search and the two toggles). */
 export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: ListingFilterBarProps) {
+  const t = useTranslations('common');
   const fields = useMemo<FilterField[]>(() => {
     const list: FilterField[] = [
       { key: 'area', label: 'Nhóm check', type: 'select', options: Object.entries(AREAS).filter(([k]) => seasonPage || k !== 'season').map(([value, label]) => ({ value, label })) },
       { key: 'item', label: 'Check', type: 'select', searchable: true, options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
-      { key: 'status', label: 'Kết quả', type: 'select', options: STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label })) },
+      { key: 'status', label: 'Kết quả', type: 'select', options: STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })) },
       {
         key: 'review',
         label: 'Review',
         type: 'select',
-        options: [{ value: 'blank', label: 'Chưa review (có vấn đề)' }, ...REVIEW_STATUSES.map((s) => ({ value: s, label: REVIEW_META[s].label }))],
+        options: [{ value: 'blank', label: 'Chưa review (có vấn đề)' }, ...REVIEW_STATUSES.map((s) => ({ value: s, label: t(`review.${s}`) }))],
       },
       { key: 'config', label: 'Configuration', type: 'select', searchable: true, options: configs.map((c) => ({ value: c, label: c })) },
     ];
@@ -45,7 +45,7 @@ export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: Listi
       { key: 'show_done', label: 'Hiện sản phẩm đã Done', type: 'toggle' },
     );
     return list;
-  }, [configs, seasonPage, hasListingSplit]);
+  }, [configs, seasonPage, hasListingSplit, t]);
 
   return <FilterBar fields={fields} />;
 }

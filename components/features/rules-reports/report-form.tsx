@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useId, useMemo, useState } from 'react';
 import { API } from '@/components/features/shared/api-client';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -7,8 +8,6 @@ import { Combobox } from '@/components/ui/combobox';
 import { Select } from '@/components/ui/select';
 import { AREAS } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
-import { REVIEW_META } from '@/lib/ui/review-meta';
-import { STATUS_META } from '@/lib/ui/status-meta';
 import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
 interface ReportFormProps {
@@ -33,6 +32,7 @@ export function exportHref(opts: { scope: Scope; collection: string; season: str
 
 /** Filters for the Excel report. A plain download link is built from the choices, so nothing is lost if the download fails: retry the same link. */
 export function ReportForm({ collections, seasons }: ReportFormProps) {
+  const t = useTranslations('common');
   const ids = { scope: useId(), collection: useId(), season: useId(), area: useId(), status: useId(), review: useId() };
   const [scope, setScope] = useState<Scope>('all');
   const [collection, setCollection] = useState('');
@@ -97,7 +97,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
         <label htmlFor={ids.status} className={label}>Kết quả</label>
         <Select id={ids.status} value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">Tất cả</option>
-          {STATUSES.map((s) => <option key={s} value={s}>{STATUS_META[s].label}</option>)}
+          {STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
         </Select>
       </div>
       <div className="flex flex-col gap-1">
@@ -105,7 +105,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
         <Select id={ids.review} value={review} onChange={(e) => setReview(e.target.value)}>
           <option value="">Tất cả</option>
           <option value="blank">Chưa review (có vấn đề)</option>
-          {REVIEW_STATUSES.map((s) => <option key={s} value={s}>{REVIEW_META[s].label}</option>)}
+          {REVIEW_STATUSES.map((s) => <option key={s} value={s}>{t(`review.${s}`)}</option>)}
         </Select>
       </div>
       {/* One action row closes the form: the "issues only" choice, then the download (or what to pick first). */}

@@ -1,10 +1,28 @@
 import type { RowData } from '@tanstack/react-table';
-import type { ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import type { ChangeEventHandler, ReactNode } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/ui/cn';
 import { createDataTableColumnHelper, type DataTableColumn } from './data-table-features';
 
 export const SELECT_COLUMN_ID = '__select';
+
+interface SelectBoxProps {
+  checked: boolean;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+}
+
+function SelectAllBox({ indeterminate, ...props }: SelectBoxProps & { indeterminate: boolean }) {
+  const t = useTranslations('common.table');
+  return <Checkbox aria-label={t('selectAll')} indeterminate={indeterminate} {...props} />;
+}
+
+/** `label` names the row ("Chọn <label>"); without it the row is named by its 1-based position. */
+function SelectRowBox({ label, position, ...props }: SelectBoxProps & { label: string | undefined; position: number }) {
+  const t = useTranslations('common.table');
+  const name = label !== undefined ? t('selectRow', { label }) : t('selectRowNumber', { shown: String(position) });
+  return <Checkbox aria-label={name} {...props} />;
+}
 
 /** Checkbox column: header toggles every row (not just the rendered window), cells toggle one row. */
 export function createSelectionColumn<T extends RowData>(getRowLabel?: (row: T) => string): DataTableColumn<T> {
@@ -12,16 +30,16 @@ export function createSelectionColumn<T extends RowData>(getRowLabel?: (row: T) 
   return col.display({
     id: SELECT_COLUMN_ID,
     header: ({ table }) => (
-      <Checkbox
-        aria-label="Chọn tất cả dòng"
+      <SelectAllBox
         checked={table.getIsAllRowsSelected()}
         indeterminate={table.getIsSomeRowsSelected()}
         onChange={table.getToggleAllRowsSelectedHandler()}
       />
     ),
     cell: ({ row }) => (
-      <Checkbox
-        aria-label={`Chọn ${getRowLabel ? getRowLabel(row.original) : `dòng ${row.index + 1}`}`}
+      <SelectRowBox
+        label={getRowLabel?.(row.original)}
+        position={row.index + 1}
         checked={row.getIsSelected()}
         onChange={row.getToggleSelectedHandler()}
       />
@@ -54,10 +72,11 @@ export function stickyCellClass(index: number, enableSelection: boolean, stickyF
 
 /** No rows: the header stays (the user still sees which table), the body is one quiet line (empty-state.md). */
 export function EmptyBodyRow({ colSpan, children }: { colSpan: number; children?: ReactNode }) {
+  const t = useTranslations('common.table');
   return (
     <tr aria-rowindex={2}>
       <td colSpan={colSpan} className="px-3">
-        {children ?? <p className="py-6 text-center text-sm text-muted-foreground">Không có dữ liệu</p>}
+        {children ?? <p className="py-6 text-center text-sm text-muted-foreground">{t('empty')}</p>}
       </td>
     </tr>
   );

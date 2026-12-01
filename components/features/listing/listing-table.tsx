@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckCircle2, Wrench } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 import { BulkActionBar, type BulkAction } from '@/components/data-table/bulk-action-bar';
 import { DataTable, type RowSelectionState } from '@/components/data-table/data-table';
@@ -8,7 +9,6 @@ import { ImageLightbox } from '@/components/media/image-lightbox';
 import { Checkbox } from '@/components/ui/checkbox';
 import { EmptyState } from '@/components/ui/empty-state';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
-import { REVIEW_META } from '@/lib/ui/review-meta';
 import type { ProductView } from '@/lib/views/types';
 import { SummaryCell } from './check-row-cells';
 import { LISTING_COLUMNS, LISTING_COLUMN_WIDTHS } from './listing-columns';
@@ -38,6 +38,7 @@ const renderFullRow = (r: ListingRow) =>
 const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-surface-hover' : undefined);
 
 export function ListingTable({ products, showDone, label, toolbarStart, toolbarEnd }: ListingTableProps) {
+  const tReview = useTranslations('common.review');
   const { collapse, setCollapse } = useCollapsePreference();
   const state = useListingState(products, showDone);
   const [selection, setSelection] = useState<RowSelectionState>({});
@@ -51,7 +52,7 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
   if (picked.checks.length > 0) {
     const targets = picked.checks.map((r) => ({ product: r.product, row: r.row }));
     for (const status of REVIEW_STATUSES) {
-      actions.push({ id: `review-${status}`, label: `Review: ${REVIEW_META[status].label} (${targets.length} dòng)`, icon: Wrench, onAction: () => state.bulkReview(targets, status as ReviewStatus) });
+      actions.push({ id: `review-${status}`, label: `Review: ${tReview(status)} (${targets.length} dòng)`, icon: Wrench, onAction: () => state.bulkReview(targets, status as ReviewStatus) });
     }
     actions.push({ id: 'review-clear', label: 'Xóa review', variant: 'ghost', onAction: () => state.bulkReview(targets, '') });
   }

@@ -1,11 +1,12 @@
 'use client';
 
 import { Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
+import { useErrorText } from '@/components/features/shared/use-error-text';
 import { Select } from '@/components/ui/select';
 import { useToast } from '@/components/ui/toast';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
-import { NOT_REVIEWED_LABEL, REVIEW_META } from '@/lib/ui/review-meta';
 
 interface ReviewStatusSelectProps {
   value: ReviewStatus | null;
@@ -20,6 +21,8 @@ interface ReviewStatusSelectProps {
 
 export function ReviewStatusSelect({ value, onChange, label, disabled = false, className = 'w-36' }: ReviewStatusSelectProps) {
   const id = useId();
+  const t = useTranslations('common.review');
+  const errorText = useErrorText();
   const { toast } = useToast();
   const [pending, setPending] = useState<ReviewStatus | null | undefined>(undefined);
   const shown = pending !== undefined ? pending : value;
@@ -29,11 +32,11 @@ export function ReviewStatusSelect({ value, onChange, label, disabled = false, c
     setPending(next);
     try {
       await onChange(next);
-      toast({ title: 'Đã lưu review', variant: 'success' });
+      toast({ title: t('saved'), variant: 'success' });
     } catch (error) {
       toast({
-        title: 'Không lưu được review',
-        description: error instanceof Error ? error.message : 'Lỗi không xác định',
+        title: t('saveFailed'),
+        description: errorText(error, true),
         variant: 'error',
       });
     } finally {
@@ -54,10 +57,10 @@ export function ReviewStatusSelect({ value, onChange, label, disabled = false, c
         onChange={(e) => void handleChange(e.target.value)}
         className={className}
       >
-        <option value="">{NOT_REVIEWED_LABEL}</option>
+        <option value="">{t('none')}</option>
         {REVIEW_STATUSES.map((s) => (
           <option key={s} value={s}>
-            {REVIEW_META[s].label}
+            {t(s)}
           </option>
         ))}
       </Select>

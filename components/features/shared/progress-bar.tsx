@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl';
+import { formatInteger } from '@/i18n/format-integer';
 import { percent } from './format';
 
 interface ProgressBarProps {
@@ -9,6 +11,7 @@ interface ProgressBarProps {
 
 /** Done / total with the numbers in text, so the bar is never the only signal. */
 export function ProgressBar({ done, total, label }: ProgressBarProps) {
+  const t = useTranslations('common.progress');
   const pct = percent(done, total);
   return (
     <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -18,7 +21,7 @@ export function ProgressBar({ done, total, label }: ProgressBarProps) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={done}
-        aria-valuetext={`${done} trên ${total}`}
+        aria-valuetext={t('valueText', { done: formatInteger(done), total: formatInteger(total) })}
         className="h-2 w-20 overflow-hidden rounded-button bg-muted"
       >
         <span className="block h-full bg-status-pass" style={{ width: `${pct}%` }} />

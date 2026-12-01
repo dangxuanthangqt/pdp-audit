@@ -1,6 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -20,6 +21,7 @@ interface FilterBarProps {
 
 /** Filters live in the URL query: shareable, survive reload, restored by Back. */
 export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterBarProps) {
+  const t = useTranslations('common.filter');
   const { values, setFilters, clear } = useUrlFilters(fields);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
@@ -34,7 +36,7 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
 
   useEffect(() => {
     const pending = timers.current;
-    return () => pending.forEach((t) => clearTimeout(t));
+    return () => pending.forEach((timer) => clearTimeout(timer));
   }, []);
 
   function onSearchChange(key: string, value: string) {
@@ -51,7 +53,7 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
   }
 
   function onClear() {
-    timers.current.forEach((t) => clearTimeout(t));
+    timers.current.forEach((timer) => clearTimeout(timer));
     timers.current.clear();
     setDrafts({});
     clear();
@@ -97,13 +99,13 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
                 id={id}
                 value={values[field.key] ?? ''}
                 onChange={(value) => setFilters({ [field.key]: value })}
-                options={[{ value: '', label: 'Tất cả' }, ...(field.options ?? [])]}
-                searchPlaceholder={`Tìm ${field.label.toLowerCase()}`}
-                emptyText={`Không tìm thấy ${field.label.toLowerCase()} nào`}
+                options={[{ value: '', label: t('all') }, ...(field.options ?? [])]}
+                searchPlaceholder={t('searchIn', { field: field.label.toLowerCase() })}
+                emptyText={t('noMatch', { field: field.label.toLowerCase() })}
               />
             ) : (
               <Select id={id} value={values[field.key] ?? ''} onChange={(e) => setFilters({ [field.key]: e.target.value })}>
-                <option value="">Tất cả</option>
+                <option value="">{t('all')}</option>
                 {field.options?.map((o) => (
                   <option key={o.value} value={o.value}>
                     {o.label}
@@ -117,7 +119,7 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
       {active ? (
         <Button variant="ghost" onClick={onClear}>
           <X aria-hidden="true" />
-          Xóa bộ lọc
+          {t('clear')}
         </Button>
       ) : null}
     </form>

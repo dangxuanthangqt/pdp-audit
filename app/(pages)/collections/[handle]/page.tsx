@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { CollectionActions, DoneAllPassAction } from '@/components/features/collection-detail/collection-actions';
 import { BubbleTable } from '@/components/features/collection-detail/bubble-table';
 import { CollectionSummary } from '@/components/features/collection-detail/collection-summary';
@@ -29,13 +30,14 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   if (loaded.state !== 'ok') return <><PageHeader title={handle} /><LoadProblem problem={loaded} /></>;
 
   const view = loaded.data;
+  const tSection = await getTranslations('shell.sections');
   const rules = readRuleStatus();
   const exportHref = `/api/export?collection=${encodeURIComponent(view.handle)}${filtersToQuery(filters, { page: 1 }) ? `&${filtersToQuery(filters, { page: 1 })}` : ''}`;
   return (
     <>
       <PageHeader
         title={view.title}
-        crumbs={detailCrumbs({ label: 'Collections', href: '/collections' }, view.title)}
+        crumbs={detailCrumbs({ label: tSection('collections'), href: '/collections' }, view.title, (key) => tSection(key))}
         actions={<CollectionActions handle={view.handle} scanned={view.scanned} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} />}
       />
       <RuleProblemNotice status={rules} />

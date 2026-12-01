@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 
 interface StatTileProps {
@@ -18,7 +19,7 @@ export function StatTile({ label, value, icon: Icon, tone }: StatTileProps) {
       <span className={cn('flex size-9 items-center justify-center rounded-xl', tone ?? 'bg-item-hover text-heading')}>
         <Icon aria-hidden="true" className="size-5" />
       </span>
-      <p className="num min-w-0 text-2xl font-semibold tabular-nums [overflow-wrap:anywhere]">{value.toLocaleString('en-US')}</p>
+      <p className="num min-w-0 text-2xl font-semibold tabular-nums [overflow-wrap:anywhere]">{formatInteger(value)}</p>
       <p className="text-sm text-muted-foreground">{label}</p>
     </div>
   );

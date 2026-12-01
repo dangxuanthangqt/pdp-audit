@@ -1,9 +1,11 @@
 'use client';
 
 import { AlertTriangle, Check } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
+import { useErrorText } from './use-error-text';
 
 interface AutosaveNoteProps {
   /** Saved value from the server (or the last saved one). */
@@ -24,15 +26,17 @@ type SaveState = 'idle' | 'saving' | 'saved' | 'error';
  * with an unsaved draft (a virtualised row scrolled away inside the debounce) saves it at once; a failure is a toast.
  */
 export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1000 }: AutosaveNoteProps) {
+  const t = useTranslations('common.autosave');
+  const errorText = useErrorText();
   const { toast } = useToast();
   const [draft, setDraft] = useState(value);
   const [state, setState] = useState<SaveState>('idle');
   const [saved, setSaved] = useState(value);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const seqRef = useRef(0);
-  const latest = useRef({ onSave, toast });
+  const latest = useRef({ onSave, toast, t, errorText });
   useEffect(() => {
-    latest.current = { onSave, toast };
+    latest.current = { onSave, toast, t, errorText };
   });
 
   // The server value changed (refresh after a rescan) and there is nothing unsaved: take it.
@@ -55,7 +59,8 @@ export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1
       const { draft: unsaved, saved: stored } = texts.current;
       if (unsaved === stored || unsaved === inFlight.current) return;
       latest.current.onSave(unsaved).catch((error: unknown) => {
-        latest.current.toast({ title: 'Không lưu được ghi chú', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+        const { toast: show, t: tr, errorText: describe } = latest.current;
+        show({ title: tr('toastFailed'), description: describe(error), variant: 'error' });
       });
     },
     [],
@@ -74,7 +79,7 @@ export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1
       if (seq === seqRef.current) setState('saved');
     } catch (error) {
       if (seq === seqRef.current) setState('error');
-      latest.current.toast({ title: 'Không lưu được ghi chú', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+      latest.current.toast({ title: latest.current.t('toastFailed'), description: latest.current.errorText(error), variant: 'error' });
     } finally {
       if (inFlight.current === text) inFlight.current = null;
     }
@@ -93,17 +98,17 @@ export function AutosaveNote({ value, label, placeholder, onSave, debounceMs = 1
       <p role="status" aria-live="polite" className="flex min-h-4 items-center gap-1 text-xs text-muted-foreground">
         {state === 'saving' ? (
           <>
-            Đang lưu…
+            {t('saving')}
           </>
         ) : null}
         {state === 'saved' ? (
           <>
-            <Check aria-hidden="true" className="size-3.5" /> Đã lưu
+            <Check aria-hidden="true" className="size-3.5" /> {t('saved')}
           </>
         ) : null}
         {state === 'error' ? (
           <span className="flex items-center gap-1 text-status-fail">
-            <AlertTriangle aria-hidden="true" className="size-3.5 shrink-0" /> Chưa lưu được, nội dung vẫn còn trong ô. Bấm ra ngoài để thử lại.
+            <AlertTriangle aria-hidden="true" className="size-3.5 shrink-0" /> {t('failed')}
           </span>
         ) : null}
       </p>

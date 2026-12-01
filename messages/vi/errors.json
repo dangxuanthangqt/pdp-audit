@@ -1,1 +1,35 @@
-{}
+{
+  "app": {
+    "title": "Có lỗi khi hiển thị trang",
+    "body": "Thử tải lại. Nếu vẫn lỗi, gửi chi tiết bên dưới cho người phụ trách.",
+    "rulesBody": "Chi tiết từng lỗi ở bên dưới. Quét và kiểm tra sẽ không chạy cho đến khi quy tắc hợp lệ.",
+    "digest": "Mã lỗi: <num>{digest}</num>",
+    "retry": "Thử lại"
+  },
+  "global": {
+    "title": "Ứng dụng gặp lỗi nghiêm trọng",
+    "body": "Thử tải lại. Nếu vẫn lỗi, gửi mã lỗi bên dưới cho người phụ trách.",
+    "digestLabel": "Mã lỗi",
+    "retry": "Thử lại"
+  },
+  "load": {
+    "title": "Không đọc được dữ liệu"
+  },
+  "rules": {
+    "noticeTitle": "Quy tắc đang có lỗi, quét và kiểm tra tạm dừng",
+    "noticeBody": "Quét và kiểm tra chạy lại khi quy tắc hợp lệ. Chi tiết (tiếng Anh, theo từng quy tắc và khóa):",
+    "invalidReason": "Không quét hoặc kiểm tra được vì quy tắc đang có lỗi. Xem chi tiết ở trang Quy tắc.",
+    "detailsLabel": "Chi tiết lỗi"
+  },
+  "client": {
+    "unknown": "Lỗi không xác định",
+    "network": "Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.",
+    "httpStatus": "Máy chủ trả về lỗi {status}",
+    "badDoneResult": "Máy chủ trả về kết quả Done sai dạng.",
+    "badDoneAllPassResult": "Máy chủ trả về dữ liệu \"Done mọi sản phẩm PASS\" sai dạng.",
+    "noJobId": "Máy chủ không trả về mã job.",
+    "badBackupResult": "Máy chủ trả về kết quả sao lưu sai dạng.",
+    "jobHttpStatus": "GET /api/jobs/{jobId} trả về {status}",
+    "jobBadShape": "GET /api/jobs/{jobId}: dữ liệu job sai dạng tại \"{path}\": {issue}"
+  }
+}

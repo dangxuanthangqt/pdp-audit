@@ -5,8 +5,8 @@ import { createElement as h } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { STATUSES } from '@/lib/checks/model';
-import { STATUS_META } from '@/lib/ui/status-meta';
 import type { FilterField } from '@/lib/ui/url-filters';
+import viMessages from '@/messages/vi/index.ts';
 import { pickComboboxOption, renderUi, seriousViolations } from './helpers';
 
 // In-memory stand-in for the Next.js router: replace() updates the URL and re-renders subscribers.
@@ -37,7 +37,7 @@ vi.mock('next/navigation', async () => {
 
 const fields: FilterField[] = [
   { key: 'q', label: 'Tìm kiếm', type: 'search', placeholder: 'SKU, handle hoặc tên' },
-  { key: 'status', label: 'Trạng thái', type: 'select', options: STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label })) },
+  { key: 'status', label: 'Trạng thái', type: 'select', options: STATUSES.map((s) => ({ value: s, label: viMessages.common.status[s] })) },
 ];
 const current = () => new URL(nav.get(), 'http://local');
 

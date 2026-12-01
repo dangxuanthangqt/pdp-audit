@@ -1,9 +1,9 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { GroupTabsScroller } from '@/components/features/mismatches/group-tabs-scroller';
 import { PageHeader } from '@/components/shell/page-header';
 import { cn } from '@/lib/ui/cn';
-import { NAV_ITEMS } from '@/lib/ui/nav-items';
 import { RULES_PAGE_DESCRIPTION, RULES_PAGE_TITLE, RULES_TAB_LABEL, type RulesTab } from './labels/rule-label-text-vi';
 import { RULES_ROUTES } from './rule-links';
 
@@ -32,9 +32,10 @@ export function RulesSectionTabs({ current }: { current: RulesTab }) {
 
 /** Header + tabs of a Rules page, then its content (the state banner and the blocks). */
 export function RulesPageFrame({ current, children }: { current: RulesTab; children?: ReactNode }) {
+  const tSection = useTranslations('shell.sections');
   const crumbs = current === 'productTypes'
     ? undefined
-    : [{ label: NAV_ITEMS[0]!.label, href: '/' }, { label: RULES_PAGE_TITLE, href: RULES_ROUTES.productTypes }, { label: RULES_TAB_LABEL[current] }];
+    : [{ label: tSection('dashboard'), href: '/' }, { label: RULES_PAGE_TITLE, href: RULES_ROUTES.productTypes }, { label: RULES_TAB_LABEL[current] }];
   return (
     <>
       <PageHeader title={RULES_PAGE_TITLE} description={RULES_PAGE_DESCRIPTION} crumbs={crumbs} />

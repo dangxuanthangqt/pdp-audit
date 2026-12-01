@@ -1,6 +1,8 @@
 import { Clock, HelpCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/ui/cn';
-import { formatAge, parseLocalTimestamp } from '@/lib/ui/relative-time';
+import { parseLocalTimestamp } from '@/lib/ui/relative-time';
+import { useRelativeAge } from './use-relative-age';
 
 interface DataFreshnessProps {
   /** What the timestamp describes, e.g. "Catalog", "Odoo export". */
@@ -18,12 +20,14 @@ const PILL = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm 
 
 /** Age of a data source. Stale or missing data is flagged with an icon and words, not colour alone. */
 export function DataFreshness({ label, timestamp, staleAfterHours = 24, now }: DataFreshnessProps) {
+  const t = useTranslations('common.freshness');
+  const age = useRelativeAge();
   const date = timestamp ? parseLocalTimestamp(timestamp) : null;
   if (!date) {
     return (
       <span className={cn(PILL, 'text-status-noref bg-status-noref-bg')}>
         <HelpCircle aria-hidden="true" className="size-3.5 shrink-0" />
-        {label}: chưa có dữ liệu
+        {t('missing', { label })}
       </span>
     );
   }
@@ -31,8 +35,7 @@ export function DataFreshness({ label, timestamp, staleAfterHours = 24, now }: D
   return (
     <span className={cn(stale ? cn(PILL, 'text-status-manual bg-status-manual-bg') : 'inline-flex items-center gap-1.5 py-1 text-sm text-foreground')}>
       <Clock aria-hidden="true" className="size-3.5 shrink-0" />
-      {label}: <time dateTime={date.toISOString()}>{formatAge(date, now)}</time>
-      {stale ? ' (đã cũ)' : null}
+      {t.rich(stale ? 'stale' : 'fresh', { label, age: age(date, now), time: (chunks) => <time dateTime={date.toISOString()}>{chunks}</time> })}
     </span>
   );
 }

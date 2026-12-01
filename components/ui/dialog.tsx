@@ -2,6 +2,7 @@
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useRef, type ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/ui/cn';
 
@@ -25,9 +26,10 @@ export function DialogOverlay({ className, ...props }: ComponentPropsWithoutRef<
 
 /** Close button: icon-only ghost, 44px hit area on touch / 40px from md, accessible name. */
 export function DialogCloseButton({ className }: { className?: string }) {
+  const t = useTranslations('common.actions');
   return (
     <DialogPrimitive.Close
-      aria-label="Đóng"
+      aria-label={t('close')}
       className={cn(
         'inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors md:size-10',
         'hover:bg-item-hover hover:text-foreground',

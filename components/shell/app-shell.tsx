@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { NavSidebar } from './nav-sidebar';
 import { OpenCollectionBar } from './open-collection-bar';
@@ -14,13 +15,14 @@ interface AppShellProps {
  * column is capped at 1600 px and stays left-aligned (layouts/app/shell.md: content hugs the sidebar on wide screens).
  */
 export function AppShell({ children, banners }: AppShellProps) {
+  const t = useTranslations('shell');
   return (
     <>
       <a
         href="#main-content"
         className="sr-only rounded-button bg-primary px-4 py-2 font-heading font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
       >
-        Bỏ qua điều hướng, tới nội dung chính
+        {t('skipLink')}
       </a>
       <div className="min-h-dvh lg:flex lg:items-start lg:gap-5 lg:p-5">
         <NavSidebar />

@@ -3,10 +3,12 @@
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/ui/cn';
 import { NAV_ITEMS, isActivePath } from '@/lib/ui/nav-items';
+import { LocaleSwitch } from './locale-switch';
 
 // Below lg the menu is a panel that slides in from the left under the top bar (layouts/app/shell.md: 500 ms in / 350 ms out
 // on the sheet curve, translate only, light scrim). `visibility` flips after the slide-out so closed links leave the Tab order.
@@ -16,8 +18,10 @@ const SHEET_OPEN = 'max-lg:visible max-lg:translate-x-0 max-lg:[transition:trans
 /**
  * Primary navigation (DESIGN.md Mint sương): from lg a floating white card (radius 24, soft shadow, no border) with the
  * Lovepop mark; below lg a top bar whose toggle opens the same list as a left sheet. Same items and order everywhere.
+ * The VI / EN switch follows the list: in the card footer from lg, at the bottom of the sheet below it.
  */
 export function NavSidebar() {
+  const t = useTranslations('shell');
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
@@ -73,7 +77,7 @@ export function NavSidebar() {
           className="inline-flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-item-hover lg:hidden"
           aria-expanded={open}
           aria-controls="primary-nav"
-          aria-label={open ? 'Đóng menu' : 'Mở menu'}
+          aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -89,14 +93,14 @@ export function NavSidebar() {
       />
       <nav
         id="primary-nav"
-        aria-label="Điều hướng chính"
+        aria-label={t('nav.label')}
         className={cn(
           'max-lg:fixed max-lg:top-14 max-lg:bottom-0 max-lg:left-0 max-lg:z-40 max-lg:w-72 max-lg:overflow-y-auto max-lg:bg-surface max-lg:p-3 max-lg:shadow-modal',
           open ? SHEET_OPEN : SHEET_CLOSED,
         )}
       >
         <ul className="flex flex-col gap-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {NAV_ITEMS.map(({ href, key, icon: Icon }) => {
             const active = isActivePath(pathname, href);
             return (
               <li key={href}>
@@ -110,12 +114,13 @@ export function NavSidebar() {
                   )}
                 >
                   <Icon aria-hidden="true" className="size-[18px] shrink-0" />
-                  {label}
+                  {t(`sections.${key}`)}
                 </Link>
               </li>
             );
           })}
         </ul>
+        <LocaleSwitch className="mt-3 border-t border-border px-1.5 pt-3" />
       </nav>
     </aside>
   );

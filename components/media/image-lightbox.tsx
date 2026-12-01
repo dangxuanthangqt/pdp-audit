@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { useState, type KeyboardEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogCloseButton, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from '@/components/ui/dialog';
@@ -28,6 +29,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
   const open = index !== null && images[index] !== undefined;
   const current = open ? images[index] : undefined;
   const last = images.length - 1;
+  const t = useTranslations('common.lightbox');
   const restoreFocus = useRestoreFocus();
   // The full-size image takes a moment: show its placeholder until this src has loaded (loading.md, khung chờ).
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
         >
           <header className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <DialogTitle className={dialogTitleClasses}>Xem ảnh</DialogTitle>
+              <DialogTitle className={dialogTitleClasses}>{t('title')}</DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground wrap-anywhere">{current?.caption ?? current?.alt}</DialogDescription>
             </div>
             <DialogCloseButton />
@@ -70,13 +72,13 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
             ) : null}
           </div>
           <footer className="flex items-center justify-center gap-4">
-            <Button variant="secondary" size="icon" aria-label="Ảnh trước" disabled={index === 0} onClick={() => index !== null && go(index - 1)}>
+            <Button variant="secondary" size="icon" aria-label={t('previous')} disabled={index === 0} onClick={() => index !== null && go(index - 1)}>
               <ChevronLeft aria-hidden="true" />
             </Button>
             <p role="status" aria-atomic="true" className="min-w-16 text-center text-sm font-medium tabular-nums text-foreground">
               {index !== null ? index + 1 : 0} / {images.length}
             </p>
-            <Button variant="secondary" size="icon" aria-label="Ảnh sau" disabled={index === last} onClick={() => index !== null && go(index + 1)}>
+            <Button variant="secondary" size="icon" aria-label={t('next')} disabled={index === last} onClick={() => index !== null && go(index + 1)}>
               <ChevronRight aria-hidden="true" />
             </Button>
           </footer>

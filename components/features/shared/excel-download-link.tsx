@@ -1,10 +1,12 @@
 'use client';
 
 import { Download, Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState, type MouseEvent } from 'react';
 import { buttonVariants, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { apiGetFile } from './api-client';
+import { useErrorText } from './use-error-text';
 
 interface ExcelDownloadLinkProps {
   href: string;
@@ -21,6 +23,8 @@ const fileNameOf = (disposition: string | null): string | null => /filename="([^
  * stays a plain download link, and a failed download can simply be clicked again.
  */
 export function ExcelDownloadLink({ href, label, variant = 'secondary' }: ExcelDownloadLinkProps) {
+  const t = useTranslations('common.excel');
+  const errorText = useErrorText();
   const { toast } = useToast();
   const [pending, setPending] = useState(false);
 
@@ -39,9 +43,9 @@ export function ExcelDownloadLink({ href, label, variant = 'secondary' }: ExcelD
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast({ title: `Đã tải ${name}`, variant: 'success' });
+      toast({ title: t('downloaded', { name }), variant: 'success' });
     } catch (error) {
-      toast({ title: 'Không tải được file Excel', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+      toast({ title: t('failed'), description: errorText(error), variant: 'error' });
     } finally {
       setPending(false);
     }

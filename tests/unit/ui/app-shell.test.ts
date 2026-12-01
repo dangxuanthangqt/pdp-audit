@@ -7,6 +7,7 @@ import { AppShell } from '@/components/shell/app-shell';
 import { Banner } from '@/components/shell/banner';
 import { PageHeader } from '@/components/shell/page-header';
 import { NAV_ITEMS } from '@/lib/ui/nav-items';
+import viMessages from '@/messages/vi/index.ts';
 import { renderUi, seriousViolations } from './helpers';
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
@@ -34,7 +35,7 @@ describe('AppShell', () => {
   it('lists every top-level page once, with icon + label, in a labelled nav', () => {
     renderUi(shell());
     const links = within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(NAV_ITEMS.map((i) => i.label));
+    expect(links.map((a) => a.textContent)).toEqual(NAV_ITEMS.map((i) => viMessages.shell.sections[i.key]));
     for (const a of links) expect(a.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
 

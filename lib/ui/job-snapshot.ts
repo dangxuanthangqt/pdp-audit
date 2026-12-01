@@ -1,6 +1,7 @@
 import type { JobStatus } from '@/lib/domain/job-status';
 import type { z } from 'zod';
 import { Job } from '@/lib/views/types';
+import { clientError } from './client-error';
 
 export type { JobStatus };
 
@@ -17,16 +18,19 @@ export const isTerminal = (status: JobStatus): boolean => status === 'done' || s
 
 export type JobFetcher = (jobId: number | string, signal: AbortSignal) => Promise<JobSnapshot>;
 
-/** Default fetcher: validates the response instead of trusting it. Accepts `{...job}` or `{ job: {...} }`. */
+/**
+ * Default fetcher: validates the response instead of trusting it. Accepts `{...job}` or `{ job: {...} }`. Rejects with a
+ * ClientError (`jobHttpStatus`, `jobBadShape`) that components translate.
+ */
 export const fetchJobSnapshot: JobFetcher = async (jobId, signal) => {
   const res = await fetch(`/api/jobs/${encodeURIComponent(String(jobId))}`, { signal, cache: 'no-store' });
-  if (!res.ok) throw new Error(`GET /api/jobs/${jobId} trả về ${res.status}`);
+  if (!res.ok) throw clientError('jobHttpStatus', { jobId: String(jobId), status: String(res.status) });
   const body: unknown = await res.json();
   const candidate = typeof body === 'object' && body !== null && 'job' in body ? (body as { job: unknown }).job : body;
   const parsed = jobSnapshotSchema.safeParse(candidate);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
-    throw new Error(`GET /api/jobs/${jobId}: dữ liệu job sai dạng tại "${issue?.path.join('.') ?? ''}": ${issue?.message ?? 'không hợp lệ'}`);
+    throw clientError('jobBadShape', { jobId: String(jobId), path: issue?.path.join('.') ?? '', issue: issue?.message ?? '' });
   }
   return parsed.data;
 };

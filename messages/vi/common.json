@@ -1,1 +1,108 @@
-{}
+{
+  "status": {
+    "PASS": "Đạt",
+    "FAIL": "Lỗi",
+    "MANUAL": "Kiểm thủ công",
+    "NO_REFERENCE": "Thiếu tham chiếu",
+    "SKIPPED": "Bỏ qua",
+    "PENDING": "Chờ xử lý"
+  },
+  "review": {
+    "OK": "Ổn",
+    "NEEDS_FIX": "Cần sửa",
+    "FIXED": "Đã sửa",
+    "none": "Chưa review",
+    "resultChanged": "Kết quả đã đổi từ lúc review",
+    "saved": "Đã lưu review",
+    "saveFailed": "Không lưu được review"
+  },
+  "relativeTime": {
+    "justNow": "vừa xong",
+    "minutes": "{n, plural, other {{shown} phút trước}}",
+    "hours": "{n, plural, other {{shown} giờ trước}}",
+    "days": "{n, plural, other {{shown} ngày trước}}"
+  },
+  "freshness": {
+    "missing": "{label}: chưa có dữ liệu",
+    "fresh": "{label}: <time>{age}</time>",
+    "stale": "{label}: <time>{age}</time> (đã cũ)"
+  },
+  "scanAge": {
+    "never": "Chưa quét",
+    "stale": "{age} · cũ"
+  },
+  "actions": {
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "failed": "Không thực hiện được: {action}"
+  },
+  "notifications": {
+    "region": "Thông báo",
+    "dismiss": "Đóng thông báo"
+  },
+  "table": {
+    "scrollable": "{label} (cuộn để xem thêm)",
+    "selectAll": "Chọn tất cả dòng",
+    "selectRow": "Chọn {label}",
+    "selectRowNumber": "Chọn dòng {shown}",
+    "empty": "Không có dữ liệu"
+  },
+  "filter": {
+    "all": "Tất cả",
+    "searchIn": "Tìm {field}",
+    "noMatch": "Không tìm thấy {field} nào",
+    "clear": "Xóa bộ lọc"
+  },
+  "bulk": {
+    "region": "Thao tác hàng loạt",
+    "selected": "{n, plural, other {Đã chọn {shown} dòng}}",
+    "clear": "Bỏ chọn",
+    "done": "Hoàn tất: {action}"
+  },
+  "job": {
+    "status": {
+      "queued": "Đang chờ worker nhận job",
+      "running": "Đang chạy",
+      "done": "Hoàn tất",
+      "failed": "Thất bại"
+    },
+    "progressText": "{status} · {current}/{total}",
+    "toastDone": "Job hoàn tất",
+    "toastFailed": "Job thất bại",
+    "reading": "Đang đọc trạng thái job #{id}…",
+    "readFailed": "Chưa đọc được trạng thái job #{id}: {error}",
+    "unreadable": "Không đọc được trạng thái job",
+    "progressLabel": "Tiến độ job #{id}",
+    "dismissLabel": "Đóng kết quả job #{id}",
+    "retrying": "Mất kết nối khi đọc tiến độ, đang thử lại: {error}",
+    "queued": "Đã xếp job #{id}: {label}",
+    "attached": "Đang có job #{id} cùng loại, theo dõi job đó",
+    "createFailed": "Không tạo được job: {label}"
+  },
+  "jobResult": {
+    "details": "{n, plural, other {Chi tiết ({shown} dòng)}}",
+    "odooValues": {
+      "heading": "Giá trị Odoo mới ({shown}):",
+      "value": "Odoo có giá trị {field} mới: ''{value}'' ({shown} sản phẩm)",
+      "more": "… và {shown} giá trị khác"
+    }
+  },
+  "lightbox": {
+    "title": "Xem ảnh",
+    "previous": "Ảnh trước",
+    "next": "Ảnh sau"
+  },
+  "autosave": {
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "failed": "Chưa lưu được, nội dung vẫn còn trong ô. Bấm ra ngoài để thử lại.",
+    "toastFailed": "Không lưu được ghi chú"
+  },
+  "excel": {
+    "downloaded": "Đã tải {name}",
+    "failed": "Không tải được file Excel"
+  },
+  "progress": {
+    "valueText": "{done} trên {total}"
+  }
+}

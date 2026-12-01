@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { filtersToQuery, parseListingFilters, type SearchParamsInput } from '@/components/features/listing/listing-filters';
 import { ProductListing } from '@/components/features/listing/product-listing';
 import { loadSeason } from '@/components/features/season/load-season';
@@ -32,6 +33,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
   if (loaded.state !== 'ok') return <><PageHeader title={slug} /><LoadProblem problem={loaded} /></>;
 
   const view = loaded.data;
+  const tSection = await getTranslations('shell.sections');
   const rules = readRuleStatus();
   const query = filtersToQuery(filters, { page: 1 });
   const exportHref = `/api/export?season=${encodeURIComponent(view.slug)}${query ? `&${query}` : ''}`;
@@ -39,7 +41,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
     <>
       <PageHeader
         title={`Mùa ${view.title}`}
-        crumbs={detailCrumbs({ label: 'Season', href: '/season' }, `Mùa ${view.title}`)}
+        crumbs={detailCrumbs({ label: tSection('season'), href: '/season' }, `Mùa ${view.title}`, (key) => tSection(key))}
         description={`${view.season.collections.length} collection theo mùa (${view.season.pdps} PDP) · ${view.season.part_b} sản phẩm Odoo “${view.title}” chưa nằm trong collection nào${view.last_checked_at ? ` · check lần cuối ${formatTimestamp(view.last_checked_at)}` : ''}`}
         actions={
           <>

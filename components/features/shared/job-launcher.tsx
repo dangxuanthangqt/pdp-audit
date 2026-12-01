@@ -1,11 +1,14 @@
 'use client';
 
 import { CalendarSync, Database, RefreshCw, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { createJob, type JobType } from './api-client';
+import { RULES_INVALID_REASON } from './rules-invalid-reason';
+import { useErrorText } from './use-error-text';
 
 /**
  * Icons are chosen by name: a Server Component page cannot pass a component (a function) to this Client Component,
@@ -33,7 +36,12 @@ interface JobLauncherProps {
  */
 export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason }: JobLauncherProps) {
   const Icon = icon ? ICONS[icon] : undefined;
+  const t = useTranslations('common.job');
+  const tRules = useTranslations('errors.rules');
+  const errorText = useErrorText();
   const { toast } = useToast();
+  // The rules-invalid reason arrives in the default locale (a page passes a plain string): show it in the UI language.
+  const reason = disabledReason === RULES_INVALID_REASON ? tRules('invalidReason') : disabledReason;
   const [requesting, setRequesting] = useState(false);
   const { running, follow, panel } = useFollowedJob();
 
@@ -43,11 +51,11 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
       const ticket = await createJob(type, payload);
       follow(ticket.id);
       toast({
-        title: ticket.existing ? `Đang có job #${ticket.id} cùng loại, theo dõi job đó` : `Đã xếp job #${ticket.id}: ${label}`,
+        title: ticket.existing ? t('attached', { id: String(ticket.id) }) : t('queued', { id: String(ticket.id), label }),
         variant: 'info',
       });
     } catch (error) {
-      toast({ title: `Không tạo được job: ${label}`, description: error instanceof Error ? error.message : undefined, variant: 'error' });
+      toast({ title: t('createFailed', { label }), description: errorText(error), variant: 'error' });
     } finally {
       setRequesting(false);
     }
@@ -55,11 +63,11 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Button variant={variant} size={size} loading={requesting} disabled={running || disabledReason !== undefined} onClick={() => void start()} title={disabledReason}>
+      <Button variant={variant} size={size} loading={requesting} disabled={running || reason !== undefined} onClick={() => void start()} title={reason}>
         {Icon && !requesting ? <Icon aria-hidden="true" /> : null}
         {label}
       </Button>
-      {disabledReason ? <p className="text-xs text-foreground-muted">{disabledReason}</p> : null}
+      {reason ? <p className="text-xs text-foreground-muted">{reason}</p> : null}
       {panel}
     </div>
   );

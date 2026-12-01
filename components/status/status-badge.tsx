@@ -1,4 +1,5 @@
 import { MinusCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/ui/cn';
 import { isCheckStatus, STATUS_META, type CheckStatus } from '@/lib/ui/status-meta';
 
@@ -17,6 +18,7 @@ const SIZE = { sm: 'px-2 py-0.5 text-xs [&_svg]:size-3.5', md: 'px-2.5 py-1 text
  * external data render neutrally with their raw text instead of being coerced to a real status.
  */
 export function StatusBadge({ status, size = 'md', className }: StatusBadgeProps) {
+  const t = useTranslations('common.status');
   const base = cn('inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap ring-1 ring-foreground/5 ring-inset', SIZE[size], className);
   if (!isCheckStatus(status)) {
     // A raw value from external data can be long: let it wrap inside its column instead of widening the page.
@@ -27,11 +29,11 @@ export function StatusBadge({ status, size = 'md', className }: StatusBadgeProps
       </span>
     );
   }
-  const { icon: Icon, label, tone } = STATUS_META[status];
+  const { icon: Icon, tone } = STATUS_META[status];
   return (
     <span className={cn(base, tone)} data-status={status}>
       <Icon aria-hidden="true" className="shrink-0" />
-      {label}
+      {t(status)}
     </span>
   );
 }

@@ -1,26 +1,34 @@
 // Browser side of the mutation API (route handlers of phases 05/06). Every endpoint the pages call is named here and
 // nowhere else, so wiring or renaming a route is a one-file change. A rejected call carries a readable message; callers
-// keep the user's input and show the message in a toast.
+// keep the user's input and show the message in a toast. A message this file words itself carries an `errors.client`
+// code (ClientError), translated by useErrorText; `message` is its default-locale text. The API's own words are data.
 
 import { z } from 'zod';
+import { ClientError, clientErrorText, type ClientErrorCode, type ClientErrorValues } from '@/lib/ui/client-error';
 
-export class ApiError extends Error {
+export class ApiError extends ClientError {
   constructor(
     message: string,
     readonly status: number,
     readonly body: unknown,
+    code: ClientErrorCode | null = null,
+    values: ClientErrorValues = {},
   ) {
-    super(message);
+    super(message, code, values);
     this.name = 'ApiError';
   }
 }
 
+/** An ApiError worded by the client (`errors.client.<code>`), not by the API. */
+const clientApiError = (code: ClientErrorCode, status: number, body: unknown, values: ClientErrorValues = {}): ApiError =>
+  new ApiError(clientErrorText(code, values), status, body, code, values);
+
 const ErrorBody = z.object({ error: z.string().optional(), detail: z.string().optional(), message: z.string().optional() });
 
-function messageOf(status: number, body: unknown): string {
+/** The message the API sent (`{error}`, `{detail}` or `{message}`), if any. */
+function messageOf(body: unknown): string | undefined {
   const parsed = ErrorBody.safeParse(body);
-  const text = parsed.success ? (parsed.data.error ?? parsed.data.detail ?? parsed.data.message) : undefined;
-  return text ?? `Máy chủ trả về lỗi ${status}`;
+  return parsed.success ? (parsed.data.error ?? parsed.data.detail ?? parsed.data.message) : undefined;
 }
 
 async function readBody(res: Response): Promise<unknown> {
@@ -34,7 +42,8 @@ async function readBody(res: Response): Promise<unknown> {
 /** The ApiError of a non-2xx answer, with the message the API sent (`{error}`), else the status. */
 async function errorFromResponse(res: Response): Promise<ApiError> {
   const body = await readBody(res);
-  return new ApiError(messageOf(res.status, body), res.status, body);
+  const sent = messageOf(body);
+  return sent !== undefined ? new ApiError(sent, res.status, body) : clientApiError('httpStatus', res.status, body, { status: String(res.status) });
 }
 
 /** fetch() whose network failure is an ApiError with a readable message. */
@@ -42,7 +51,7 @@ async function reach(url: string, init?: RequestInit): Promise<Response> {
   try {
     return await fetch(url, init);
   } catch {
-    throw new ApiError('Không kết nối được tới máy chủ. Kiểm tra app còn chạy rồi thử lại.', 0, null);
+    throw clientApiError('network', 0, null);
   }
 }
 
@@ -105,7 +114,7 @@ const DoneResult = z.object({ done: z.number().int(), skipped: z.array(z.string(
 export async function markDone(handles: readonly string[], note?: string): Promise<z.infer<typeof DoneResult>> {
   const body = await apiSend(API.signoffs, { action: 'done', handles, ...(note ? { note } : {}) });
   const parsed = DoneResult.safeParse(body);
-  if (!parsed.success) throw new ApiError('Máy chủ trả về kết quả Done sai dạng.', 200, body);
+  if (!parsed.success) throw clientApiError('badDoneResult', 200, body);
   return parsed.data;
 }
 export const undoDone = (key: string, handle: string) => apiSend(API.signoffs, { action: 'undo', key, handle });
@@ -115,7 +124,7 @@ const DoneAllPassResult = z.object({ done: z.number().int() });
 export async function doneAllPass(handle: string): Promise<number> {
   const body = await apiSend(API.doneAllPass(handle), {});
   const parsed = DoneAllPassResult.safeParse(body);
-  if (!parsed.success) throw new ApiError('Máy chủ trả về dữ liệu "Done mọi sản phẩm PASS" sai dạng.', 200, body);
+  if (!parsed.success) throw clientApiError('badDoneAllPassResult', 200, body);
   return parsed.data.done;
 }
 
@@ -150,7 +159,7 @@ export async function createJob(type: JobType, payload: Record<string, unknown> 
   try {
     const body = await sendJobRequest(type, payload);
     const id = jobIdFrom(body);
-    if (id === null) throw new ApiError('Máy chủ không trả về mã job.', 200, body);
+    if (id === null) throw clientApiError('noJobId', 200, body);
     return { id, existing: false };
   } catch (error) {
     if (error instanceof ApiError && error.status === 409) {
@@ -183,6 +192,6 @@ export type BackupResult = z.infer<typeof BackupResult>;
 export async function createBackup(): Promise<BackupResult> {
   const body = await apiSend(API.backup, {});
   const parsed = BackupResult.safeParse(body);
-  if (!parsed.success) throw new ApiError('Máy chủ trả về kết quả sao lưu sai dạng.', 200, body);
+  if (!parsed.success) throw clientApiError('badBackupResult', 200, body);
   return parsed.data;
 }

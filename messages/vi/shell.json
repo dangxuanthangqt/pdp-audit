@@ -1,5 +1,37 @@
 {
   "metadata": {
     "description": "Kiểm tra trang sản phẩm lovepop.com so với dữ liệu Odoo."
+  },
+  "skipLink": "Bỏ qua điều hướng, tới nội dung chính",
+  "nav": {
+    "label": "Điều hướng chính",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "sections": {
+    "dashboard": "Dashboard",
+    "collections": "Collections",
+    "season": "Season",
+    "mismatches": "Sản phẩm lệch nguồn",
+    "sources": "Nguồn dữ liệu · Jobs",
+    "imageCheck": "Kiểm tra ảnh",
+    "rules": "Quy tắc",
+    "reports": "Báo cáo",
+    "settings": "Cài đặt",
+    "products": "Sản phẩm"
+  },
+  "breadcrumb": "Breadcrumb",
+  "openCollection": {
+    "label": "Mở collection theo URL hoặc handle",
+    "placeholder": "https://www.lovepop.com/collections/… hoặc handle",
+    "submit": "Mở"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "names": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "option": "{code} ({name})"
   }
 }

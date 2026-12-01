@@ -1,1 +1,108 @@
-{}
+{
+  "status": {
+    "PASS": "Pass",
+    "FAIL": "Fail",
+    "MANUAL": "Manual check",
+    "NO_REFERENCE": "No reference",
+    "SKIPPED": "Skipped",
+    "PENDING": "Pending"
+  },
+  "review": {
+    "OK": "OK",
+    "NEEDS_FIX": "Needs fix",
+    "FIXED": "Fixed",
+    "none": "Not reviewed",
+    "resultChanged": "Result changed since the review",
+    "saved": "Review saved",
+    "saveFailed": "Could not save the review"
+  },
+  "relativeTime": {
+    "justNow": "just now",
+    "minutes": "{n, plural, one {{shown} minute ago} other {{shown} minutes ago}}",
+    "hours": "{n, plural, one {{shown} hour ago} other {{shown} hours ago}}",
+    "days": "{n, plural, one {{shown} day ago} other {{shown} days ago}}"
+  },
+  "freshness": {
+    "missing": "{label}: no data yet",
+    "fresh": "{label}: <time>{age}</time>",
+    "stale": "{label}: <time>{age}</time> (stale)"
+  },
+  "scanAge": {
+    "never": "Not scanned",
+    "stale": "{age} · stale"
+  },
+  "actions": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "failed": "Could not complete: {action}"
+  },
+  "notifications": {
+    "region": "Notifications",
+    "dismiss": "Dismiss notification"
+  },
+  "table": {
+    "scrollable": "{label} (scroll for more)",
+    "selectAll": "Select all rows",
+    "selectRow": "Select {label}",
+    "selectRowNumber": "Select row {shown}",
+    "empty": "No data"
+  },
+  "filter": {
+    "all": "All",
+    "searchIn": "Search {field}",
+    "noMatch": "No {field} found",
+    "clear": "Clear filters"
+  },
+  "bulk": {
+    "region": "Bulk actions",
+    "selected": "{n, plural, one {{shown} row selected} other {{shown} rows selected}}",
+    "clear": "Clear selection",
+    "done": "Done: {action}"
+  },
+  "job": {
+    "status": {
+      "queued": "Waiting for the worker",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "progressText": "{status} · {current}/{total}",
+    "toastDone": "Job done",
+    "toastFailed": "Job failed",
+    "reading": "Reading the status of job #{id}…",
+    "readFailed": "Could not read the status of job #{id} yet: {error}",
+    "unreadable": "Could not read the job status",
+    "progressLabel": "Progress of job #{id}",
+    "dismissLabel": "Close the result of job #{id}",
+    "retrying": "Connection lost while reading progress, retrying: {error}",
+    "queued": "Queued job #{id}: {label}",
+    "attached": "Job #{id} of the same type is already running, following it",
+    "createFailed": "Could not create the job: {label}"
+  },
+  "jobResult": {
+    "details": "Details ({n, plural, one {{shown} line} other {{shown} lines}})",
+    "odooValues": {
+      "heading": "New Odoo values ({shown}):",
+      "value": "Odoo has a new {field} value: ''{value}'' (products: {shown})",
+      "more": "… and {shown} more"
+    }
+  },
+  "lightbox": {
+    "title": "View image",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
+  "autosave": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "failed": "Not saved yet, your text is still in the field. Click outside to try again.",
+    "toastFailed": "Could not save the note"
+  },
+  "excel": {
+    "downloaded": "Downloaded {name}",
+    "failed": "Could not download the Excel file"
+  },
+  "progress": {
+    "valueText": "{done} of {total}"
+  }
+}

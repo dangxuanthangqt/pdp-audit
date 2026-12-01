@@ -1,5 +1,37 @@
 {
   "metadata": {
     "description": "Checks lovepop.com product pages against Odoo data."
+  },
+  "skipLink": "Skip navigation, go to the main content",
+  "nav": {
+    "label": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "sections": {
+    "dashboard": "Dashboard",
+    "collections": "Collections",
+    "season": "Season",
+    "mismatches": "Source mismatches",
+    "sources": "Data sources · Jobs",
+    "imageCheck": "Image check",
+    "rules": "Rules",
+    "reports": "Reports",
+    "settings": "Settings",
+    "products": "Products"
+  },
+  "breadcrumb": "Breadcrumb",
+  "openCollection": {
+    "label": "Open a collection by URL or handle",
+    "placeholder": "https://www.lovepop.com/collections/… or handle",
+    "submit": "Open"
+  },
+  "language": {
+    "label": "Language",
+    "names": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "option": "{code} ({name})"
   }
 }

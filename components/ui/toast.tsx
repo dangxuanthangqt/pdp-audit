@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckCircle2, Info, X, XCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/ui/cn';
 
@@ -67,6 +68,7 @@ export function useToast(): { toast: (input: ToastInput) => void } {
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const tn = useTranslations('common.notifications');
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
   const timers = useRef(new Map<number, ReturnType<typeof setTimeout>[]>());
@@ -103,7 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           3.5 rem top bar so a persistent error toast never covers the menu toggle or a Drawer's close button. */}
       <div
         role="region"
-        aria-label="Thông báo"
+        aria-label={tn('region')}
         {...{ [REGION_ATTRIBUTE]: '' }}
         aria-live="polite"
         className="pointer-events-none fixed inset-x-4 top-[4.5rem] z-[60] flex flex-col-reverse items-center gap-2 sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-4 sm:flex-col sm:items-end"
@@ -125,7 +127,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </div>
               <button
                 type="button"
-                aria-label="Đóng thông báo"
+                aria-label={tn('dismiss')}
                 onClick={() => dismiss(t.id)}
                 className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-item-hover hover:text-foreground md:size-8"
               >

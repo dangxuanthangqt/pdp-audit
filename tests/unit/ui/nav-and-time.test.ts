@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
-import { screen } from '@testing-library/react';
+import { renderHook, screen } from '@testing-library/react';
 import { createElement as h } from 'react';
 import { describe, expect, it } from 'vitest';
 import { DataFreshness } from '@/components/status/data-freshness';
-import { NAV_ITEMS, breadcrumbsForPath, isActivePath } from '@/lib/ui/nav-items';
-import { formatAge } from '@/lib/ui/relative-time';
+import { useRelativeAge } from '@/components/status/use-relative-age';
+import { NAV_ITEMS, breadcrumbsForPath, isActivePath, type SectionKey } from '@/lib/ui/nav-items';
+import viMessages from '@/messages/vi/index.ts';
 import { renderUi, seriousViolations } from './helpers';
+
+const sectionLabel = (key: SectionKey) => viMessages.shell.sections[key];
 
 describe('navigation model', () => {
   it('covers the nine top-level pages from the blueprint, each with a unique route', () => {
@@ -19,14 +22,14 @@ describe('navigation model', () => {
   });
 
   it('builds breadcrumbs for list, detail and unknown routes (last crumb has no link)', () => {
-    expect(breadcrumbsForPath('/')).toEqual([{ label: 'Dashboard' }]);
-    expect(breadcrumbsForPath('/collections/gift%20sets')).toEqual([
+    expect(breadcrumbsForPath('/', sectionLabel)).toEqual([{ label: 'Dashboard' }]);
+    expect(breadcrumbsForPath('/collections/gift%20sets', sectionLabel)).toEqual([
       { label: 'Dashboard', href: '/' },
       { label: 'Collections', href: '/collections' },
       { label: 'gift sets' },
     ]);
-    expect(breadcrumbsForPath('/products/VB12268').map((c) => c.label)).toEqual(['Dashboard', 'Sản phẩm', 'VB12268']);
-    expect(breadcrumbsForPath('/%E0%A4%A').at(-1)).toEqual({ label: '%E0%A4%A' });
+    expect(breadcrumbsForPath('/products/VB12268', sectionLabel).map((c) => c.label)).toEqual(['Dashboard', 'Sản phẩm', 'VB12268']);
+    expect(breadcrumbsForPath('/%E0%A4%A', sectionLabel).at(-1)).toEqual({ label: '%E0%A4%A' });
   });
 });
 
@@ -34,6 +37,7 @@ describe('formatAge / DataFreshness', () => {
   const now = new Date('2026-11-30T12:00:00');
 
   it('formats minutes, hours and days in Vietnamese', () => {
+    const formatAge = renderHook(() => useRelativeAge()).result.current;
     expect(formatAge(new Date('2026-11-30T11:59:40'), now)).toBe('vừa xong');
     expect(formatAge(new Date('2026-11-30T11:15:00'), now)).toBe('45 phút trước');
     expect(formatAge(new Date('2026-11-30T09:00:00'), now)).toBe('3 giờ trước');

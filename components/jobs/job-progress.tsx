@@ -1,9 +1,12 @@
 'use client';
 
 import { AlertTriangle, CheckCircle2, Clock, Loader2, X, XCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
+import { useErrorText } from '@/components/features/shared/use-error-text';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
+import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import { fetchJobSnapshot, isTerminal, type JobFetcher, type JobSnapshot, type JobStatus } from '@/lib/ui/job-snapshot';
 import { JobResultBlock } from './job-result-block';
@@ -19,12 +22,13 @@ interface JobProgressProps {
   onDismiss?: () => void;
 }
 
-const STATUS_VIEW: Record<JobStatus, { label: string; icon: typeof Clock; tone: string }> = {
-  queued: { label: 'Đang chờ worker nhận job', icon: Clock, tone: 'text-status-pending bg-status-pending-bg' },
+// Label: `common.job.status.<status>`.
+const STATUS_VIEW: Record<JobStatus, { icon: typeof Clock; tone: string }> = {
+  queued: { icon: Clock, tone: 'text-status-pending bg-status-pending-bg' },
   // Neutral: running, nobody has to act yet (M7). Amber means a person must look; green is kept for "done".
-  running: { label: 'Đang chạy', icon: Loader2, tone: 'text-status-pending bg-status-pending-bg' },
-  done: { label: 'Hoàn tất', icon: CheckCircle2, tone: 'text-status-pass bg-status-pass-bg' },
-  failed: { label: 'Thất bại', icon: XCircle, tone: 'text-status-fail bg-status-fail-bg' },
+  running: { icon: Loader2, tone: 'text-status-pending bg-status-pending-bg' },
+  done: { icon: CheckCircle2, tone: 'text-status-pass bg-status-pass-bg' },
+  failed: { icon: XCircle, tone: 'text-status-fail bg-status-fail-bg' },
 };
 
 /**
@@ -32,13 +36,16 @@ const STATUS_VIEW: Record<JobStatus, { label: string; icon: typeof Clock; tone: 
  * job shows its result (message, report lines); with `onDismiss` the finished panel has a close button.
  */
 export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJobSnapshot, onDismiss }: JobProgressProps) {
+  const t = useTranslations('common.job');
+  const tAction = useTranslations('common.actions');
+  const errorText = useErrorText();
   const { toast } = useToast();
   const [job, setJob] = useState<JobSnapshot | null>(null);
   const [pollError, setPollError] = useState<string | null>(null);
   // Latest callbacks without restarting the polling loop when the parent re-renders.
-  const latest = useRef({ onFinish, toast });
+  const latest = useRef({ onFinish, toast, t, errorText });
   useEffect(() => {
-    latest.current = { onFinish, toast };
+    latest.current = { onFinish, toast, t, errorText };
   });
 
   useEffect(() => {
@@ -54,7 +61,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
         if (isTerminal(snapshot.status)) {
           const failed = snapshot.status === 'failed';
           latest.current.toast({
-            title: failed ? 'Job thất bại' : 'Job hoàn tất',
+            title: failed ? latest.current.t('toastFailed') : latest.current.t('toastDone'),
             description: failed ? (snapshot.error ?? undefined) : undefined,
             variant: failed ? 'error' : 'success',
           });
@@ -63,7 +70,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
         }
       } catch (error) {
         if (controller.signal.aborted) return;
-        setPollError(error instanceof Error ? error.message : 'Không đọc được trạng thái job');
+        setPollError(latest.current.errorText(error) ?? latest.current.t('unreadable'));
       }
       timer = setTimeout(() => void tick(), pollMs);
     }
@@ -79,7 +86,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
     return (
       <p role="status" className="flex items-center gap-2 text-sm text-foreground-muted">
         <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
-        {pollError ? `Chưa đọc được trạng thái job #${jobId}: ${pollError}` : `Đang đọc trạng thái job #${jobId}…`}
+        {pollError ? t('readFailed', { id: String(jobId), error: pollError }) : t('reading', { id: String(jobId) })}
       </p>
     );
   }
@@ -90,7 +97,8 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
   const current = job.progress_current;
   const determinate = total !== null && total > 0;
   const percent = determinate ? Math.min(100, Math.round((current / total) * 100)) : null;
-  const text = `${view.label}${determinate ? ` · ${current}/${total}` : ''}`;
+  const label = t(`status.${job.status}`);
+  const text = determinate ? t('progressText', { status: label, current: formatInteger(current), total: formatInteger(total) }) : label;
 
   return (
     <div className="flex flex-col gap-2 text-sm">
@@ -101,7 +109,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
       {!isTerminal(job.status) ? (
         <div
           role="progressbar"
-          aria-label={`Tiến độ job #${job.id}`}
+          aria-label={t('progressLabel', { id: String(job.id) })}
           aria-valuemin={0}
           aria-valuemax={determinate ? total : undefined}
           aria-valuenow={determinate ? current : undefined}
@@ -118,15 +126,15 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
       {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
       {isTerminal(job.status) && onDismiss ? (
-        <Button variant="ghost" size="sm" className="w-fit" onClick={onDismiss} aria-label={`Đóng kết quả job #${job.id}`}>
+        <Button variant="ghost" size="sm" className="w-fit" onClick={onDismiss} aria-label={t('dismissLabel', { id: String(job.id) })}>
           <X aria-hidden="true" />
-          Đóng
+          {tAction('close')}
         </Button>
       ) : null}
       {pollError ? (
         <p className="flex items-center gap-2 text-status-manual">
           <AlertTriangle aria-hidden="true" className="size-4" />
-          Mất kết nối khi đọc tiến độ, đang thử lại: {pollError}
+          {t('retrying', { error: pollError })}
         </p>
       ) : null}
     </div>

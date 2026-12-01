@@ -12,6 +12,7 @@ import { PageHeader } from '@/components/shell/page-header';
 import { ReviewStatusSelect } from '@/components/status/review-status-select';
 import { detailCrumbs } from '@/lib/ui/nav-items';
 import { parseFilters, type FilterField } from '@/lib/ui/url-filters';
+import viMessages from '@/messages/vi/index.ts';
 import { renderUi, seriousViolations } from './helpers';
 
 const nav = vi.hoisted(() => {
@@ -133,7 +134,7 @@ describe('PageHeader breadcrumbs', () => {
   });
 
   it('shows the name of the item when the page passes its own trail', () => {
-    renderUi(h(PageHeader, { title: 'Holiday Card Packs', crumbs: detailCrumbs({ label: 'Collections', href: '/collections' }, 'Holiday Card Packs') }));
+    renderUi(h(PageHeader, { title: 'Holiday Card Packs', crumbs: detailCrumbs({ label: 'Collections', href: '/collections' }, 'Holiday Card Packs', (key) => viMessages.shell.sections[key]) }));
     const crumbs = screen.getByRole('navigation', { name: 'Breadcrumb' });
     expect(within(crumbs).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Dashboard', 'Collections', 'Holiday Card Packs']);
     expect(within(crumbs).getByRole('link', { name: 'Collections' }).getAttribute('href')).toBe('/collections');

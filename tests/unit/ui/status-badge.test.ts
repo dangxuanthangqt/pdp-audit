@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { StatusBadge } from '@/components/status/status-badge';
 import { STATUSES } from '@/lib/checks/model';
 import { STATUS_META } from '@/lib/ui/status-meta';
+import viMessages from '@/messages/vi/index.ts';
 import { loadCheckRows } from './fixture-rows';
 import { renderUi, seriousViolations } from './helpers';
 
@@ -12,7 +13,7 @@ describe('StatusBadge', () => {
   it.each(STATUSES)('%s shows an icon, a text label and its own token colour', (status) => {
     const { container } = renderUi(h(StatusBadge, { status }));
     const badge = container.querySelector(`[data-status="${status}"]`)!;
-    expect(badge.textContent).toBe(STATUS_META[status].label);
+    expect(badge.textContent).toBe(viMessages.common.status[status]);
     expect(badge.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(badge.className).toContain(STATUS_META[status].tone.split(' ')[0]!);
   });

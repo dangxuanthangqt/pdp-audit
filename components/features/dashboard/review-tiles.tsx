@@ -1,4 +1,5 @@
 import { CheckCircle2, type LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { REVIEW_META } from '@/lib/ui/review-meta';
 import { STATUS_META } from '@/lib/ui/status-meta';
 import { cn } from '@/lib/ui/cn';
@@ -20,21 +21,22 @@ interface Tile {
  * right before the label <p>: tests/e2e/dashboard.spec.ts reads `preceding-sibling::p[1]` of each label.
  */
 export function ReviewTiles({ reviews, tiles }: { reviews: Dashboard['reviews']; tiles: Dashboard['tiles'] }) {
+  const tReview = useTranslations('common.review');
   const items: Tile[] = [
     {
-      label: `Review ${REVIEW_META.OK.label}`,
+      label: `Review ${tReview('OK')}`,
       value: reviews.ok,
       icon: REVIEW_META.OK.icon,
       tone: REVIEW_META.OK.tone,
     },
     {
-      label: REVIEW_META.FIXED.label,
+      label: tReview('FIXED'),
       value: reviews.fixed,
       icon: REVIEW_META.FIXED.icon,
       tone: REVIEW_META.FIXED.tone,
     },
     {
-      label: `Dòng đã đánh dấu “${REVIEW_META.NEEDS_FIX.label}”`,
+      label: `Dòng đã đánh dấu “${tReview('NEEDS_FIX')}”`,
       value: tiles.needs_fix,
       icon: REVIEW_META.NEEDS_FIX.icon,
       tone: REVIEW_META.NEEDS_FIX.tone,
