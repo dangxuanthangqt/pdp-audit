@@ -1,12 +1,11 @@
-// Seed of one E2E run: a fresh temp folder holding the app database (a COPY of the golden Python audit.db, migrated with
-// the cutover script), an empty AI queue and a self-signed certificate for the https CDN stub. The golden file is only
-// read: it is hashed, then copied; the migration reads the copy.
+// Seed of one E2E run, into the fresh temp folder the global setup made (and deletes on failure): the app database (a
+// COPY of the golden Python audit.db, migrated with the cutover script), an empty AI queue and a self-signed certificate
+// for the https CDN stub. The golden file is only read: it is hashed, then copied; the migration reads the copy.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import os from 'node:os';
 import path from 'node:path';
 import { runPaths } from './run-info';
 
@@ -56,19 +55,17 @@ function makeTlsCertificate(runDir: string): { key: Buffer; cert: Buffer; certFi
 }
 
 export interface SeededRun {
-  runDir: string;
   tls: { key: Buffer; cert: Buffer; certFile: string };
 }
 
-export function seedRunDirectory(): SeededRun {
+export function seedRunDirectory(runDir: string): SeededRun {
   const golden = goldenDbPath();
   assertGoldenSnapshot(golden);
-  const runDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-e2e-'));
   const { dataDir, dbFile, queueDir } = runPaths(runDir);
   fs.mkdirSync(dataDir, { recursive: true });
   fs.mkdirSync(queueDir, { recursive: true });
   const copy = path.join(runDir, 'python-audit-copy.db');
   fs.copyFileSync(golden, copy);
   migrateCopy(copy, dbFile, dataDir);
-  return { runDir, tls: makeTlsCertificate(runDir) };
+  return { tls: makeTlsCertificate(runDir) };
 }

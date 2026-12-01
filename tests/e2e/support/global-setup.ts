@@ -1,9 +1,11 @@
 // Playwright global setup. Playwright starts `webServer` entries BEFORE the global setup, and the app needs the migrated
 // temp database and the stub URLs at start, so this setup starts everything itself, in order: seed the run dir, start
 // the network stub, build, start `next start` + worker (fresh port, never a server the user may have running), then
-// export the run info to the test workers. The returned function is the teardown.
+// export the run info to the test workers. The returned function is the teardown. The temp run dir (a copy of the golden
+// database, the stub's private TLS key) is deleted at the teardown AND when any setup step fails.
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { appEnvironment, buildApp, startApp } from './app-under-test-processes';
 import { startNetworkStub } from './network-stub-server';
@@ -34,20 +36,38 @@ function summarize(runDir: string, requests: { path: string; known: boolean; ser
   return JSON.stringify(summary);
 }
 
-export default async function globalSetup(): Promise<() => Promise<void>> {
-  const started = Date.now();
-  const { runDir, tls } = seedRunDirectory();
+/** Deleted unless E2E_KEEP_RUN_DIR=1 (then its logs can be read). */
+function removeRunDir(runDir: string): void {
+  if (process.env.E2E_KEEP_RUN_DIR === '1') console.log(`[e2e] run dir kept: ${runDir}`);
+  else fs.rmSync(runDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); // Windows frees files late
+}
+
+/** Seed, stub, build, app; the stub is closed again when a later step fails. */
+async function startEverything(runDir: string) {
   const paths = runPaths(runDir);
+  const { tls } = seedRunDirectory(runDir);
   const stub = await startNetworkStub({ fixturesDir: FIXTURES, tls, logFile: path.join(runDir, 'stub-requests.jsonl') });
-  const env = appEnvironment({ dataDir: paths.dataDir, queueDir: paths.queueDir, stubUrl: stub.httpUrl, certFile: tls.certFile, egressLog: paths.egressLog });
-  let app;
   try {
+    const env = appEnvironment({ dataDir: paths.dataDir, queueDir: paths.queueDir, stubUrl: stub.httpUrl, certFile: tls.certFile, egressLog: paths.egressLog });
     if (process.env.E2E_SKIP_BUILD !== '1') buildApp(env, runDir);
-    app = await startApp(env, runDir, paths.dbFile);
+    return { paths, stub, app: await startApp(env, runDir, paths.dbFile) };
   } catch (e) {
     await stub.close();
     throw e;
   }
+}
+
+export default async function globalSetup(): Promise<() => Promise<void>> {
+  const started = Date.now();
+  const runDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-e2e-'));
+  let running: Awaited<ReturnType<typeof startEverything>>;
+  try {
+    running = await startEverything(runDir);
+  } catch (e) {
+    removeRunDir(runDir);
+    throw e;
+  }
+  const { paths, stub, app } = running;
   Object.assign(process.env, {
     [RUN_ENV.baseUrl]: app.baseUrl, [RUN_ENV.runDir]: runDir, [RUN_ENV.stubUrl]: stub.httpUrl, [RUN_ENV.cdnUrl]: stub.httpsUrl,
   });
@@ -57,7 +77,6 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
     await app.stop();
     await stub.close();
     console.log(`[e2e] stub log: ${summarize(runDir, stub.requests, paths.egressLog)}`);
-    if (process.env.E2E_KEEP_RUN_DIR === '1') console.log(`[e2e] run dir kept: ${runDir}`);
-    else fs.rmSync(runDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); // Windows frees files late
+    removeRunDir(runDir);
   };
 }
