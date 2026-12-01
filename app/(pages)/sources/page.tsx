@@ -36,11 +36,12 @@ export default async function SourcesPage() {
       <ActiveJobs ids={active} />
       <Panel title="File Odoo" id="odoo-upload">
         <OdooUploadForm />
-        <h3 className="font-heading text-sm font-semibold text-foreground">Lịch sử tải lên và kết quả kiểm tra</h3>
+        <h3 className="mt-2 text-sm font-semibold text-heading">Lịch sử tải lên và kết quả kiểm tra</h3>
         <ImportHistory imports={imports} />
       </Panel>
       <Panel title="Chạy job" id="job-actions">
-        <div className="flex flex-wrap items-start gap-3">
+        {/* One column, three equal columns from xl (narrower, "Kiểm tra truy cập lovepop.com" would wrap inside its button): each launcher keeps its progress panel under its own button. */}
+        <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3">
           <JobLauncher type="catalog" label="Làm mới catalog" icon="catalog" variant="secondary" disabledReason={reason} />
           <JobLauncher type="holidays" label="Làm mới lịch lễ" icon="calendar" variant="secondary" disabledReason={reason} />
           <JobLauncher type="check-access" label="Kiểm tra truy cập lovepop.com" icon="access" variant="secondary" />

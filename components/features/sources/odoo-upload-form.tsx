@@ -71,10 +71,14 @@ export function OdooUploadForm() {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={cn('flex flex-col items-center gap-2 rounded-card border-2 border-dashed px-4 py-6 text-center', dragging ? 'border-primary bg-primary-tint' : 'border-border-input bg-muted')}
+        // Drop zone (file-upload.md): thin dashed hairline on a faint page tint; dragging a file in darkens both a step.
+        className={cn(
+          'flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors sm:px-6 sm:py-8',
+          dragging ? 'border-foreground/40 bg-background' : 'border-border-strong bg-background/60',
+        )}
       >
-        <FileSpreadsheet aria-hidden="true" className="size-8 text-foreground-muted" />
-        <p className="text-sm text-foreground">Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.</p>
+        <FileSpreadsheet aria-hidden="true" className="size-6 text-muted-foreground" />
+        <p className="text-sm font-medium text-pretty text-foreground">Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.</p>
         {/* Not a tab stop: invisible, it would take focus with nothing on screen; the button below opens it. */}
         <input ref={input} id="odoo-file" type="file" tabIndex={-1} accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" onChange={(e) => choose(e.target.files?.[0] ?? null)} />
         <Button variant="secondary" onClick={() => input.current?.click()}>
@@ -85,12 +89,12 @@ export function OdooUploadForm() {
         </label>
       </div>
       {file ? (
-        <p className="text-sm text-foreground">
+        <p className="text-sm wrap-anywhere text-foreground">
           Đã chọn: <span className="num">{file.name}</span> ({(file.size / 1024).toFixed(0)} KB)
         </p>
       ) : null}
       {problem ? (
-        <p role="alert" className="text-sm font-semibold text-status-fail">
+        <p role="alert" className="text-sm font-medium text-pretty text-status-fail">
           {problem}
         </p>
       ) : null}

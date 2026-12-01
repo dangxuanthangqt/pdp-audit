@@ -4,10 +4,15 @@ import { ScanSearch } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
 import { createJob } from '@/components/features/shared/api-client';
 import { isHandle } from './handle';
+
+const OFFLINE = 'Offline (dùng cache)';
+/** One label style for the fields and the checkbox (as the image-check form): text-sm medium, only as wide as its text. */
+const FIELD_LABEL = 'w-fit cursor-pointer text-sm font-medium text-foreground';
 
 /** Scan one collection by handle (or the live URL), online or offline. The typed handle stays in the box when the API fails. */
 export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
@@ -40,21 +45,25 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
 
   return (
     <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-2" noValidate>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex min-w-64 flex-1 flex-col gap-1 sm:max-w-md">
-          <label htmlFor="scan-ref" className="text-xs font-semibold text-foreground">Quét collection (handle hoặc URL)</label>
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+        <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-auto sm:min-w-64 sm:flex-1 sm:max-w-md">
+          <label htmlFor="scan-ref" className={FIELD_LABEL}>Quét collection (handle hoặc URL)</label>
           <Input id="scan-ref" value={ref} onChange={(e) => setRef(e.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? 'scan-ref-error' : undefined} autoComplete="off" placeholder="holiday-card-packs" />
+          {/* Under its own field; --error-strong (status-fail) reads 6:1 on the white panel and on the mint page (W6). */}
+          {error ? <p id="scan-ref-error" role="alert" className="text-sm font-medium text-pretty text-status-fail">{error}</p> : null}
         </div>
-        <div className="flex min-h-11 items-center gap-2">
-          <input id="scan-offline" type="checkbox" checked={offline} onChange={(e) => setOffline(e.target.checked)} className="size-[18px] accent-primary" />
-          <label htmlFor="scan-offline" className="text-sm font-semibold text-foreground">Offline (dùng cache)</label>
+        {/* The controls sit level with the input (label height + gap above them from sm). */}
+        <div className="flex items-center gap-3 sm:mt-[1.625rem]">
+          <div className="-ml-3 flex items-center">
+            <Checkbox id="scan-offline" aria-label={OFFLINE} checked={offline} onChange={(e) => setOffline(e.target.checked)} />
+            <label htmlFor="scan-offline" className={FIELD_LABEL}>{OFFLINE}</label>
+          </div>
+          <Button type="submit" variant="secondary" loading={pending} disabled={running || disabledReason !== undefined} title={disabledReason}>
+            {pending ? null : <ScanSearch aria-hidden="true" />}
+            Quét
+          </Button>
         </div>
-        <Button type="submit" variant="secondary" loading={pending} disabled={running || disabledReason !== undefined} title={disabledReason}>
-          {pending ? null : <ScanSearch aria-hidden="true" />}
-          Quét
-        </Button>
       </div>
-      {error ? <p id="scan-ref-error" role="alert" className="text-sm font-semibold text-status-fail">{error}</p> : null}
       {disabledReason ? <p className="text-xs text-foreground-muted">{disabledReason}</p> : null}
       {panel}
     </form>

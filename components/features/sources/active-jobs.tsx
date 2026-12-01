@@ -19,11 +19,12 @@ export function ActiveJobs({ ids }: { ids: readonly number[] }) {
   }
   if (!shown.length) return null;
   return (
-    <section aria-label="Job đang chạy" className="flex flex-col gap-3 rounded-card border border-border bg-card p-4">
-      <h2 className="font-heading text-lg font-semibold text-foreground">Đang chạy</h2>
+    // Panel look (white card, soft shadow, forest-green title) while keeping its own region name "Job đang chạy".
+    <section aria-label="Job đang chạy" className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5">
+      <h2 className="text-lg font-semibold text-heading">Đang chạy</h2>
       {shown.map((id) => (
         <div key={id} className="flex flex-col gap-1">
-          <p className="text-xs font-semibold text-foreground">Job #{id}</p>
+          <p className="num text-sm font-medium text-foreground">Job #{id}</p>
           <JobProgress jobId={id} onFinish={() => router.refresh()} onDismiss={() => setShown((prev) => prev.filter((x) => x !== id))} />
         </div>
       ))}

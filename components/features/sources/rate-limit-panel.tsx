@@ -2,9 +2,14 @@ import { Download } from 'lucide-react';
 import { API } from '@/components/features/shared/api-client';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { Panel } from '@/components/features/shared/panel';
+import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
+import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/ui/cn';
 import type { RateLimitEntry } from './rate-limit-log';
+
+const COLUMNS = ['Lúc', 'Mã', 'URL', 'server', 'cf-ray', 'retry-after', 'Nội dung trả về'] as const;
+const TD = 'px-3 py-2';
 
 /** Every HTTP 429 lovepop.com sent us (time, URL, Cloudflare headers): the evidence IT asks for. */
 export function RateLimitPanel({ entries, total }: { entries: readonly RateLimitEntry[]; total: number }) {
@@ -23,37 +28,33 @@ export function RateLimitPanel({ entries, total }: { entries: readonly RateLimit
       }
     >
       {entries.length ? (
-        <div role="region" aria-label="Log 429 (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
+        <ScrollFadeRegion label="Log 429 (cuộn ngang nếu thiếu chỗ)">
           <table className="w-full min-w-[56rem] border-collapse text-xs">
             <caption className="sr-only">Các lần bị chặn 429, mới nhất trước</caption>
             <thead>
-              <tr className="border-b border-border-strong text-left font-heading text-foreground">
-                <th scope="col" className="px-2 py-2">Lúc</th>
-                <th scope="col" className="px-2 py-2">Mã</th>
-                <th scope="col" className="px-2 py-2">URL</th>
-                <th scope="col" className="px-2 py-2">server</th>
-                <th scope="col" className="px-2 py-2">cf-ray</th>
-                <th scope="col" className="px-2 py-2">retry-after</th>
-                <th scope="col" className="px-2 py-2">Nội dung trả về</th>
+              <tr>
+                {COLUMNS.map((c) => (
+                  <th key={c} scope="col" className={`${TABLE_TH} text-left`}>{c}</th>
+                ))}
               </tr>
             </thead>
             <tbody lang="en">
               {entries.map((e) => (
-                <tr key={`${e.time}|${e.url}|${e.cfRay}`} className="border-b border-border align-top">
-                  <td className="num px-2 py-2">{formatTimestamp(e.time)}</td>
-                  <td className="num px-2 py-2">{e.status}</td>
-                  <td className="num px-2 py-2 wrap-anywhere">{e.url}</td>
-                  <td className="px-2 py-2">{e.server}</td>
-                  <td className="num px-2 py-2">{e.cfRay}</td>
-                  <td className="num px-2 py-2">{e.retryAfter}</td>
-                  <td className="px-2 py-2 wrap-anywhere">{e.body}</td>
+                <tr key={`${e.time}|${e.url}|${e.cfRay}`} className="border-b border-border align-top last:border-b-0">
+                  <td className={`num ${TD} whitespace-nowrap`}>{formatTimestamp(e.time)}</td>
+                  <td className={`num ${TD}`}>{e.status}</td>
+                  <td className={`num ${TD} min-w-48 wrap-anywhere`}>{e.url}</td>
+                  <td className={TD}>{e.server}</td>
+                  <td className={`num ${TD}`}>{e.cfRay}</td>
+                  <td className={`num ${TD}`}>{e.retryAfter}</td>
+                  <td className={`${TD} min-w-48 wrap-anywhere`}>{e.body}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollFadeRegion>
       ) : (
-        <p className="text-sm text-foreground-body">Chưa có lần bị chặn nào.</p>
+        <p className="text-sm text-foreground">Chưa có lần bị chặn nào.</p>
       )}
     </Panel>
   );
