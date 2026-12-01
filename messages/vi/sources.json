@@ -1,1 +1,117 @@
-{}
+{
+  "title": "Nguồn dữ liệu · Jobs",
+  "description": "Nạp file Odoo, làm mới catalog, quét collection và theo dõi các job.",
+  "blocked": {
+    "title": "{n, plural, other {lovepop.com đã chặn {shown} lần (HTTP 429)}}",
+    "body": "Lần gần nhất: <num>{at}</num>. Xem log bên dưới và gửi cho IT."
+  },
+  "odoo": {
+    "title": "File Odoo",
+    "historyTitle": "Lịch sử tải lên và kết quả kiểm tra"
+  },
+  "jobs": {
+    "title": "Chạy job",
+    "refreshCatalog": "Làm mới catalog",
+    "refreshHolidays": "Làm mới lịch lễ",
+    "checkAccess": "Kiểm tra truy cập lovepop.com"
+  },
+  "activeJobs": {
+    "region": "Job đang chạy",
+    "title": "Đang chạy",
+    "job": "Job #{id}"
+  },
+  "scan": {
+    "label": "Quét collection (handle hoặc URL)",
+    "offline": "Offline (dùng cache)",
+    "submit": "Quét",
+    "invalidHandle": "Nhập handle collection (ví dụ holiday-card-packs) hoặc URL collection trên lovepop.com.",
+    "queued": "Đã xếp job quét #{id}: {handle}",
+    "createFailed": "Không tạo được job quét"
+  },
+  "upload": {
+    "dropHint": "Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.",
+    "choose": "Chọn file .xlsx",
+    "fileLabel": "File Odoo .xlsx",
+    "chosen": "Đã chọn: <num>{name}</num> ({size} KB)",
+    "submit": "Tải lên và kiểm tra",
+    "uploaded": "Đã tải {name} lên, đang kiểm tra (job #{id})",
+    "failed": "Không tải được file Odoo",
+    "noJobId": "Máy chủ nhận file nhưng không trả mã job kiểm tra.",
+    "problem": {
+      "notXlsx": "Chỉ nhận file Excel .xlsx (bản xuất từ Odoo).",
+      "empty": "File rỗng.",
+      "tooLarge": "File lớn hơn {mb} MB."
+    }
+  },
+  "imports": {
+    "empty": "Chưa có file Odoo nào được tải lên qua trang này.",
+    "valid": "Hợp lệ",
+    "rejected": "Bị từ chối",
+    "uploadedAt": "tải lúc {at}",
+    "rows": "{n, plural, other {{shown} dòng}}",
+    "activeOnline": "{n, plural, other {{shown} đang bán online}}",
+    "exportedOn": "xuất ngày {day}",
+    "loadedAt": "đã nạp {at}",
+    "notLoaded": "chưa nạp"
+  },
+  "history": {
+    "title": "Lịch sử job",
+    "count": "{n, plural, other {{shown} job gần nhất}}",
+    "region": "Lịch sử job (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các job gần nhất, mới nhất trước",
+    "columns": {
+      "type": "Loại",
+      "status": "Trạng thái",
+      "progress": "Tiến độ",
+      "createdAt": "Tạo lúc",
+      "duration": "Thời gian chạy",
+      "result": "Kết quả",
+      "error": "Lỗi"
+    },
+    "empty": "Chưa có job nào. Bấm một nút ở trên để bắt đầu."
+  },
+  "jobTypes": {
+    "catalog": "Làm mới catalog",
+    "check": "Check lại collection",
+    "scan": "Quét collection",
+    "season": "Làm mới mùa",
+    "holidays": "Làm mới lịch lễ",
+    "checkAccess": "Kiểm tra truy cập",
+    "odooValidate": "Kiểm tra file Odoo",
+    "odooLoad": "Nạp file Odoo",
+    "imagePrepare": "Chuẩn bị kiểm tra ảnh",
+    "imageImport": "Nhập kết quả kiểm tra ảnh"
+  },
+  "jobStatus": {
+    "queued": "Đang chờ",
+    "running": "Đang chạy",
+    "done": "Hoàn tất",
+    "failed": "Thất bại"
+  },
+  "duration": {
+    "seconds": "{s, plural, other {{sShown} giây}}",
+    "minutes": "{m, plural, other {{mShown} phút}}",
+    "minutesSeconds": "{m, plural, other {{mShown} phút}} {s, plural, other {{sShown} giây}}",
+    "hours": "{h, plural, other {{hShown} giờ}}",
+    "hoursMinutes": "{h, plural, other {{hShown} giờ}} {m, plural, other {{mShown} phút}}"
+  },
+  "rateLimits": {
+    "title": "Log chặn 429",
+    "hint": "{n, plural, other {{shown} lần, hiện {entries} gần nhất}}",
+    "download": "Tải log để gửi IT",
+    "region": "Log 429 (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các lần bị chặn 429, mới nhất trước",
+    "columns": {
+      "time": "Lúc",
+      "status": "Mã",
+      "url": "URL",
+      "body": "Nội dung trả về"
+    },
+    "empty": "Chưa có lần bị chặn nào."
+  },
+  "rateLimitBanner": {
+    "title": "lovepop.com đang chặn công cụ (HTTP 429)",
+    "viewLog": "Xem log",
+    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Quét online sẽ thất bại; dùng quét offline hoặc đợi rồi thử lại."
+  }
+}

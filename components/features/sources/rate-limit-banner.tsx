@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { connection } from 'next/server';
+import { getTranslations } from 'next-intl/server';
 import { Banner } from '@/components/shell/banner';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { readLatestRateLimit } from './load-sources';
@@ -26,17 +27,18 @@ export async function rateLimitBanner() {
   await connection(); // read per request: a banner baked into a prerendered page would never go away
   const latest = await recentBlock(Date.now());
   if (!latest) return null;
+  const t = await getTranslations('sources.rateLimitBanner');
   return (
     <Banner
       variant="warning"
-      title="lovepop.com đang chặn công cụ (HTTP 429)"
+      title={t('title')}
       action={
         <Link href="/sources#rate-limits" className="inline-flex min-h-11 items-center font-semibold">
-          Xem log
+          {t('viewLog')}
         </Link>
       }
     >
-      Lần chặn gần nhất lúc <span className="num">{formatTimestamp(latest.time)}</span>. Quét online sẽ thất bại; dùng quét offline hoặc đợi rồi thử lại.
+      {t.rich('body', { at: formatTimestamp(latest.time), num: (chunks) => <span className="num">{chunks}</span> })}
     </Banner>
   );
 }

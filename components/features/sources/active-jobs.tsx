@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { JobProgress } from '@/components/jobs/job-progress';
 
@@ -11,6 +12,7 @@ import { JobProgress } from '@/components/jobs/job-progress';
  */
 export function ActiveJobs({ ids }: { ids: readonly number[] }) {
   const router = useRouter();
+  const t = useTranslations('sources.activeJobs');
   const [seenIds, setSeenIds] = useState(ids);
   const [shown, setShown] = useState<readonly number[]>(ids);
   if (seenIds !== ids) {
@@ -20,11 +22,11 @@ export function ActiveJobs({ ids }: { ids: readonly number[] }) {
   if (!shown.length) return null;
   return (
     // Panel look (white card, soft shadow, forest-green title) while keeping its own region name "Job đang chạy".
-    <section aria-label="Job đang chạy" className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5">
-      <h2 className="text-lg font-semibold text-heading">Đang chạy</h2>
+    <section aria-label={t('region')} className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5">
+      <h2 className="text-lg font-semibold text-heading">{t('title')}</h2>
       {shown.map((id) => (
         <div key={id} className="flex flex-col gap-1">
-          <p className="num text-sm font-medium text-foreground">Job #{id}</p>
+          <p className="num text-sm font-medium text-foreground">{t('job', { id: String(id) })}</p>
           <JobProgress jobId={id} onFinish={() => router.refresh()} onDismiss={() => setShown((prev) => prev.filter((x) => x !== id))} />
         </div>
       ))}

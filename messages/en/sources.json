@@ -1,1 +1,117 @@
-{}
+{
+  "title": "Data sources · Jobs",
+  "description": "Load the Odoo file, refresh the catalog, scan collections and follow the jobs.",
+  "blocked": {
+    "title": "{n, plural, one {lovepop.com blocked us {shown} time (HTTP 429)} other {lovepop.com blocked us {shown} times (HTTP 429)}}",
+    "body": "Latest: <num>{at}</num>. See the log below and send it to IT."
+  },
+  "odoo": {
+    "title": "Odoo file",
+    "historyTitle": "Upload history and check results"
+  },
+  "jobs": {
+    "title": "Run a job",
+    "refreshCatalog": "Refresh catalog",
+    "refreshHolidays": "Refresh holiday calendar",
+    "checkAccess": "Check access to lovepop.com"
+  },
+  "activeJobs": {
+    "region": "Running jobs",
+    "title": "Running",
+    "job": "Job #{id}"
+  },
+  "scan": {
+    "label": "Scan a collection (handle or URL)",
+    "offline": "Offline (use cache)",
+    "submit": "Scan",
+    "invalidHandle": "Enter a collection handle (for example holiday-card-packs) or a collection URL on lovepop.com.",
+    "queued": "Queued scan job #{id}: {handle}",
+    "createFailed": "Could not create the scan job"
+  },
+  "upload": {
+    "dropHint": "Drop the Odoo .xlsx file here, or choose it with the button below.",
+    "choose": "Choose .xlsx file",
+    "fileLabel": "Odoo .xlsx file",
+    "chosen": "Selected: <num>{name}</num> ({size} KB)",
+    "submit": "Upload and check",
+    "uploaded": "Uploaded {name}, checking it (job #{id})",
+    "failed": "Could not upload the Odoo file",
+    "noJobId": "The server received the file but returned no check job id.",
+    "problem": {
+      "notXlsx": "Only Excel .xlsx files are accepted (the Odoo export).",
+      "empty": "The file is empty.",
+      "tooLarge": "The file is larger than {mb} MB."
+    }
+  },
+  "imports": {
+    "empty": "No Odoo file has been uploaded on this page yet.",
+    "valid": "Valid",
+    "rejected": "Rejected",
+    "uploadedAt": "uploaded {at}",
+    "rows": "{n, plural, one {{shown} row} other {{shown} rows}}",
+    "activeOnline": "{n, plural, other {{shown} on sale online}}",
+    "exportedOn": "exported {day}",
+    "loadedAt": "loaded {at}",
+    "notLoaded": "not loaded"
+  },
+  "history": {
+    "title": "Job history",
+    "count": "{n, plural, one {latest job} other {latest {shown} jobs}}",
+    "region": "Job history (scroll sideways if needed)",
+    "caption": "Latest jobs, newest first",
+    "columns": {
+      "type": "Type",
+      "status": "Status",
+      "progress": "Progress",
+      "createdAt": "Created",
+      "duration": "Run time",
+      "result": "Result",
+      "error": "Error"
+    },
+    "empty": "No jobs yet. Press a button above to start one."
+  },
+  "jobTypes": {
+    "catalog": "Refresh catalog",
+    "check": "Re-check collection",
+    "scan": "Scan collection",
+    "season": "Refresh season",
+    "holidays": "Refresh holiday calendar",
+    "checkAccess": "Check access",
+    "odooValidate": "Check Odoo file",
+    "odooLoad": "Load Odoo file",
+    "imagePrepare": "Prepare image check",
+    "imageImport": "Import image check results"
+  },
+  "jobStatus": {
+    "queued": "Queued",
+    "running": "Running",
+    "done": "Done",
+    "failed": "Failed"
+  },
+  "duration": {
+    "seconds": "{s, plural, one {{sShown} second} other {{sShown} seconds}}",
+    "minutes": "{m, plural, one {{mShown} minute} other {{mShown} minutes}}",
+    "minutesSeconds": "{m, plural, one {{mShown} minute} other {{mShown} minutes}} {s, plural, one {{sShown} second} other {{sShown} seconds}}",
+    "hours": "{h, plural, one {{hShown} hour} other {{hShown} hours}}",
+    "hoursMinutes": "{h, plural, one {{hShown} hour} other {{hShown} hours}} {m, plural, one {{mShown} minute} other {{mShown} minutes}}"
+  },
+  "rateLimits": {
+    "title": "429 block log",
+    "hint": "{n, plural, one {{shown} time, showing the latest {entries}} other {{shown} times, showing the latest {entries}}}",
+    "download": "Download log for IT",
+    "region": "429 log (scroll sideways if needed)",
+    "caption": "Times we were blocked with 429, newest first",
+    "columns": {
+      "time": "Time",
+      "status": "Code",
+      "url": "URL",
+      "body": "Response body"
+    },
+    "empty": "Never blocked so far."
+  },
+  "rateLimitBanner": {
+    "title": "lovepop.com is blocking the tool (HTTP 429)",
+    "viewLog": "View log",
+    "body": "Last blocked at <num>{at}</num>. Online scans will fail; use an offline scan or wait and try again."
+  }
+}

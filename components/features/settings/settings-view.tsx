@@ -1,4 +1,5 @@
 import { CheckCircle2, CircleSlash, XCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { Banner } from '@/components/shell/banner';
@@ -25,43 +26,46 @@ function Row({ term, children, pair = false }: { term: string; children: ReactNo
 
 const DL = '@container';
 
-const SECRET: Record<SecretHeaderState, { icon: typeof CheckCircle2; label: string; tone: string }> = {
-  configured: { icon: CheckCircle2, label: 'Đã cấu hình', tone: 'text-status-pass' },
-  not_set: { icon: CircleSlash, label: 'Chưa cấu hình', tone: 'text-status-skipped' },
-  invalid: { icon: XCircle, label: 'Có cấu hình nhưng sai định dạng', tone: 'text-status-fail' },
-};
+const SECRET = {
+  configured: { icon: CheckCircle2, label: 'configured', tone: 'text-status-pass' },
+  not_set: { icon: CircleSlash, label: 'notSet', tone: 'text-status-skipped' },
+  invalid: { icon: XCircle, label: 'invalid', tone: 'text-status-fail' },
+} as const satisfies Record<SecretHeaderState, { icon: typeof CheckCircle2; label: string; tone: string }>;
+
+const num = (chunks: ReactNode) => <span className="num">{chunks}</span>;
 
 /** Settings are read-only here: values come from the environment (.env) and the rules in the database. The secret header shows only its state. */
 export function SettingsPanels({ view }: { view: SettingsView }) {
+  const t = useTranslations('settings');
   const secret = SECRET[view.secretHeader];
   const SecretIcon = secret.icon;
   return (
     <>
-      <Panel title="Kết nối" id="settings-connection">
+      <Panel title={t('connection.title')} id="settings-connection">
         <dl className={DL}>
-          <Row term="URL cửa hàng"><span className="num">{view.storeUrl}</span></Row>
-          <Row term="Tốc độ gọi tối đa"><span className="num">{view.requestsPerSecond}</span> request mỗi giây (lovepop.com từng trả 429 khi gọi nhanh hơn)</Row>
-          <Row term="Giữ HTML trang PDP"><span className="num">{view.pdpHtmlMaxAgeHours}</span> giờ trước khi tải lại</Row>
-          <Row term="Secret header Cloudflare">
+          <Row term={t('connection.storeUrl')}><span className="num">{view.storeUrl}</span></Row>
+          <Row term={t('connection.rate')}>{t.rich('connection.rateValue', { rate: String(view.requestsPerSecond), num })}</Row>
+          <Row term={t('connection.pdpHtml')}>{t.rich('connection.pdpHtmlValue', { hours: String(view.pdpHtmlMaxAgeHours), num })}</Row>
+          <Row term={t('connection.secretHeader')}>
             <span className={`inline-flex items-center gap-1.5 font-medium ${secret.tone}`}>
               <SecretIcon aria-hidden="true" className="size-4" />
-              {secret.label}
+              {t(`connection.secret.${secret.label}`)}
             </span>
-            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">Chỉ hiện trạng thái; giá trị đặt trong biến môi trường CF_SECRET_HEADER_NAME / CF_SECRET_HEADER_VALUE và không bao giờ hiện hay ghi log.</span>
+            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{t('connection.secretNote')}</span>
           </Row>
         </dl>
       </Panel>
-      <Panel title="Máy này" id="settings-machine">
+      <Panel title={t('machine.title')} id="settings-machine">
         <dl className={DL}>
-          <Row term="Múi giờ"><span className="num">{view.timezone}</span> (ngày lễ và cửa sổ 90 ngày tính theo múi giờ này)</Row>
-          <Row term="Thư mục dữ liệu"><span className="num">{view.dataDir}</span></Row>
-          <Row term="File database"><span className="num">{view.dbFile}</span></Row>
+          <Row term={t('machine.timezone')}>{t.rich('machine.timezoneValue', { zone: view.timezone, num })}</Row>
+          <Row term={t('machine.dataDir')}><span className="num">{view.dataDir}</span></Row>
+          <Row term={t('machine.dbFile')}><span className="num">{view.dbFile}</span></Row>
         </dl>
       </Panel>
-      <Panel title="Sao lưu" hint="data/backups, giữ các bản mới nhất" id="settings-backup">
+      <Panel title={t('backup.title')} hint={t('backup.hint')} id="settings-backup">
         <BackupButton />
       </Panel>
-      <Panel title="Cột trong file Odoo" hint="Bảng cột Odoo trong CSDL, chỉ đọc" id="settings-odoo-columns">
+      <Panel title={t('odooColumns.title')} hint={t('odooColumns.hint')} id="settings-odoo-columns">
         {view.odooColumns ? (
           <dl lang="en" className={DL}>
             {view.odooColumns.map(([field, column]) => (
@@ -69,14 +73,14 @@ export function SettingsPanels({ view }: { view: SettingsView }) {
             ))}
           </dl>
         ) : (
-          <Banner variant="error" title="Không đọc được vì bảng cột Odoo trong CSDL đang lỗi. Xem chi tiết ở trang Quy tắc." />
+          <Banner variant="error" title={t('odooColumns.unreadable')} />
         )}
       </Panel>
       {view.thresholds ? (
-        <Panel title="Ngưỡng chung" hint="Quy tắc trong CSDL, chỉ đọc" id="settings-thresholds">
+        <Panel title={t('thresholds.title')} hint={t('thresholds.hint')} id="settings-thresholds">
           <dl className={DL}>
-            <Row term="old_sku_max"><span className="num">{view.thresholds.oldSkuMax ?? '–'}</span> (SKU có phần số ≤ giá trị này là SKU cũ)</Row>
-            <Row term="wreath_new_min"><span className="num">{view.thresholds.wreathNewMin ?? '–'}</span> (wreath từ số CP này là giá mới)</Row>
+            <Row term="old_sku_max">{t.rich('thresholds.oldSkuMax', { value: String(view.thresholds.oldSkuMax ?? '–'), num })}</Row>
+            <Row term="wreath_new_min">{t.rich('thresholds.wreathNewMin', { value: String(view.thresholds.wreathNewMin ?? '–'), num })}</Row>
           </dl>
         </Panel>
       ) : null}

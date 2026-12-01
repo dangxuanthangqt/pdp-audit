@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createTranslator } from 'next-intl';
 import { createElement as h } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError, apiSend, createJob, jobIdFrom, saveReview } from '@/components/features/shared/api-client';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { OdooUploadForm, MAX_UPLOAD_BYTES, uploadProblem } from '@/components/features/sources/odoo-upload-form';
 import { ScanJobForm } from '@/components/features/sources/scan-job-form';
+import messages from '@/messages/vi/index.ts';
 import { mockFetch } from './fetch-mock';
 import { router } from './navigation-mock';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
@@ -88,13 +90,19 @@ describe('JobLauncher', () => {
 
 describe('Odoo upload form', () => {
   const file = (name: string, size = 10) => new File([new Uint8Array(size)], name, { type: 'application/octet-stream' });
+  const tProblem = createTranslator({ locale: 'vi', messages, namespace: 'sources.upload.problem' });
+  /** The Vietnamese text the form shows for uploadProblem's answer (null when the file is fine). */
+  const problemText = (f: { name: string; size: number }) => {
+    const problem = uploadProblem(f);
+    return problem ? tProblem(problem.code, problem.values) : null;
+  };
 
   it('validates the file name and size before sending', () => {
-    expect(uploadProblem({ name: 'odoo.xlsx', size: 10 })).toBeNull();
-    expect(uploadProblem({ name: 'ODOO.XLSX', size: 10 })).toBeNull();
-    expect(uploadProblem({ name: 'odoo.csv', size: 10 })).toMatch(/\.xlsx/);
-    expect(uploadProblem({ name: 'odoo.xlsx', size: 0 })).toBe('File rỗng.');
-    expect(uploadProblem({ name: 'odoo.xlsx', size: MAX_UPLOAD_BYTES + 1 })).toMatch(/50 MB/);
+    expect(problemText({ name: 'odoo.xlsx', size: 10 })).toBeNull();
+    expect(problemText({ name: 'ODOO.XLSX', size: 10 })).toBeNull();
+    expect(problemText({ name: 'odoo.csv', size: 10 })).toMatch(/\.xlsx/);
+    expect(problemText({ name: 'odoo.xlsx', size: 0 })).toBe('File rỗng.');
+    expect(problemText({ name: 'odoo.xlsx', size: MAX_UPLOAD_BYTES + 1 })).toMatch(/50 MB/);
   });
 
   it('refuses a non-.xlsx file with a message and does not call the API', async () => {

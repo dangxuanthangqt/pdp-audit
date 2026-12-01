@@ -1,5 +1,14 @@
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
-import { formatDuration } from '@/components/features/shared/format';
+import { durationParts } from '@/components/features/shared/format';
+import messages from '@/messages/vi/index.ts';
+
+const t = createTranslator({ locale: 'vi', messages, namespace: 'sources.duration' });
+/** The run time as the job history shows it in Vietnamese (durationParts + sources.duration). */
+const formatDuration = (seconds: number): string => {
+  const { unit, values } = durationParts(seconds);
+  return t(unit, values);
+};
 
 describe('formatDuration', () => {
   it('reads as seconds, minutes and seconds, or hours and minutes', () => {
