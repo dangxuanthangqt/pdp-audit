@@ -1,6 +1,6 @@
 # Deliberate deviations from the Python tool
 
-Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09). Python is the authority for business behaviour; each entry below is a
+Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09); entries 14 and 15 added 2026-12-01 after its review. Python is the authority for business behaviour; each entry below is a
 user decision to behave differently, with where it lives and how it is tested. Python quirks kept or dropped for parity
 are listed separately in `python-bugs-found.md`; changed ported test assertions in `_deviations` of `tests/port-map.json`.
 
