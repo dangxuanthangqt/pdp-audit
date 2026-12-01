@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { cn } from '@/lib/ui/cn';
@@ -34,26 +35,27 @@ function odooText(value: unknown): string {
 }
 
 export function SiteVsOdoo({ product }: { product: ProductDetail }) {
+  const t = useTranslations('productDetail.facts');
   const odoo = product.odoo ? Object.entries(product.odoo).sort(([a], [b]) => a.localeCompare(b)) : null;
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
-      <Panel title="Trên site (lovepop.com)" id="site-facts">
+      <Panel title={t('siteTitle')} id="site-facts">
         <dl className="@container">
-          <Fact term="Tên" mono={false}><span lang="en">{product.title}</span></Fact>
-          <Fact term="SKU" mono>{show(product.sku)}</Fact>
-          <Fact term="Handle" mono>{product.handle}</Fact>
-          <Fact term="Configuration">{show(product.configuration)}</Fact>
-          <Fact term="License">{show(product.license)}</Fact>
-          <Fact term="Giá bán" mono>{show(product.price)}</Fact>
-          <Fact term="Giá gạch" mono>{show(product.compare_at)}</Fact>
-          <Fact term="Tồn kho">{product.available ? 'Còn hàng' : 'Hết hàng'}</Fact>
-          <Fact term="Flash Sale">{product.flash_sale === null ? 'Chưa rõ (chưa tải trang PDP)' : product.flash_sale ? 'Có' : 'Không'}</Fact>
-          <Fact term="Cover"><span lang="en">{show(product.cover)}</span></Fact>
-          <Fact term="Inside"><span lang="en">{show(product.inside)}</span></Fact>
-          <Fact term="Mô tả" long={isLong(product.description_text)}><span lang="en" className="whitespace-pre-line">{show(product.description_text)}</span></Fact>
+          <Fact term={t('terms.name')} mono={false}><span lang="en">{product.title}</span></Fact>
+          <Fact term={t('terms.sku')} mono>{show(product.sku)}</Fact>
+          <Fact term={t('terms.handle')} mono>{product.handle}</Fact>
+          <Fact term={t('terms.configuration')}>{show(product.configuration)}</Fact>
+          <Fact term={t('terms.license')}>{show(product.license)}</Fact>
+          <Fact term={t('terms.price')} mono>{show(product.price)}</Fact>
+          <Fact term={t('terms.compareAt')} mono>{show(product.compare_at)}</Fact>
+          <Fact term={t('terms.stock')}>{product.available ? t('inStock') : t('outOfStock')}</Fact>
+          <Fact term={t('terms.flashSale')}>{product.flash_sale === null ? t('flashSaleUnknown') : product.flash_sale ? t('yes') : t('no')}</Fact>
+          <Fact term={t('terms.cover')}><span lang="en">{show(product.cover)}</span></Fact>
+          <Fact term={t('terms.inside')}><span lang="en">{show(product.inside)}</span></Fact>
+          <Fact term={t('terms.description')} long={isLong(product.description_text)}><span lang="en" className="whitespace-pre-line">{show(product.description_text)}</span></Fact>
         </dl>
       </Panel>
-      <Panel title="Trong Odoo" id="odoo-facts">
+      <Panel title={t('odooTitle')} id="odoo-facts">
         {odoo ? (
           <dl lang="en" className="@container">
             {odoo.map(([key, value]) => (
@@ -63,7 +65,7 @@ export function SiteVsOdoo({ product }: { product: ProductDetail }) {
             ))}
           </dl>
         ) : (
-          <p className="text-sm text-foreground-body">Sản phẩm này không có trong file Odoo đang nạp (hoặc chưa khớp SKU).</p>
+          <p className="text-sm text-foreground-body">{t('odooMissing')}</p>
         )}
       </Panel>
     </div>

@@ -1,16 +1,17 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
 import { ApiError, markDone, saveBulkReview, saveReview, saveSignoffNote, undoDone, type RowRef } from '@/components/features/shared/api-client';
 import { useToast } from '@/components/ui/toast';
+import { formatInteger } from '@/i18n/format-integer';
 import type { ReviewStatus } from '@/lib/checks/model';
 import type { ProductRow, ProductView } from '@/lib/views/types';
 import type { ListingActions, RowOverride } from './listing-context';
 
 const overrideKey = (handle: string, item: string) => `${handle}\u0000${item}`;
 const refOf = (product: ProductView, row: ProductRow): RowRef => ({ key: product.key, handle: product.handle, item: row.item });
-const GONE = 'không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.';
 
 /**
  * State the listing keeps on top of the server data: edits not yet visible in a refreshed render, products marked Done
@@ -19,6 +20,7 @@ const GONE = 'không còn trong dữ liệu (đã rời catalog từ lúc trang 
  * Every mutation resolves only after the API answered; a rejection leaves the state as it was.
  */
 export function useListingState(products: readonly ProductView[], showDone: boolean) {
+  const t = useTranslations('listing.done');
   const router = useRouter();
   const { toast } = useToast();
   const [seen, setSeen] = useState(products);
@@ -55,7 +57,7 @@ export function useListingState(products: readonly ProductView[], showDone: bool
       },
       async markDone(product) {
         const { skipped } = await markDone([product.handle], doneDrafts[product.handle]);
-        if (skipped.includes(product.handle)) throw new ApiError(`${product.title} ${GONE}`, 200, null);
+        if (skipped.includes(product.handle)) throw new ApiError(t('goneOne', { title: product.title }), 200, null);
         if (!showDone) setHidden((prev) => new Set(prev).add(product.handle));
         router.refresh();
       },
@@ -76,7 +78,7 @@ export function useListingState(products: readonly ProductView[], showDone: bool
         }),
       openImage: (product, index) => setImage({ handle: product.handle, index }),
     }),
-    [overrides, doneDrafts, showDone, patch, router],
+    [overrides, doneDrafts, showDone, patch, router, t],
   );
 
   /** Bulk review for check rows; marks each edited row so its badge refreshes without waiting for the server. */
@@ -94,10 +96,10 @@ export function useListingState(products: readonly ProductView[], showDone: bool
       const { skipped } = await markDone(handles);
       const gone = new Set(skipped);
       if (!showDone) setHidden((prev) => new Set([...prev, ...handles.filter((x) => !gone.has(x))]));
-      if (gone.size) toast({ title: `${gone.size} sản phẩm ${GONE}`, description: [...gone].join(', '), variant: 'error' });
+      if (gone.size) toast({ title: t('goneMany', { n: gone.size, shown: formatInteger(gone.size) }), description: [...gone].join(', '), variant: 'error' });
       router.refresh();
     },
-    [showDone, router, toast],
+    [showDone, router, toast, t],
   );
 
   return { actions, hidden, expanded, image, setImage, bulkReview, bulkDone };

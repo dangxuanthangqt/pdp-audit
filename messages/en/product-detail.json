@@ -1,1 +1,76 @@
-{}
+{
+  "openLive": "Open the page on lovepop.com",
+  "newTab": "(new tab)",
+  "inCollections": "In collections:",
+  "reopened": "Changed since Done on {day}",
+  "fixedStillFailing": "Some rows are marked Fixed, but the latest check still fails",
+  "images": "Images",
+  "done": "Done",
+  "imageCheck": {
+    "title": "Image verdicts",
+    "none": "This product has no image check result yet."
+  },
+  "checks": {
+    "title": "Checks",
+    "hint": "{n, plural, one {{shown} row} other {{shown} rows}}",
+    "region": "Check table (scroll sideways if needed)",
+    "caption": "Checks of {title}",
+    "columns": {
+      "check": "Check",
+      "site": "On site",
+      "rule": "Rule",
+      "result": "Automatic result",
+      "review": "Review",
+      "note": "Note",
+      "ruleWrong": "Wrong rule"
+    },
+    "ruleWrongLabel": "Wrong rule: {check}",
+    "ruleWrongOn": "Rule reported as wrong",
+    "ruleWrongOff": "Wrong-rule report removed",
+    "saveFailed": "Could not save"
+  },
+  "facts": {
+    "siteTitle": "On the site (lovepop.com)",
+    "odooTitle": "In Odoo",
+    "odooMissing": "This product is not in the loaded Odoo file (or its SKU does not match).",
+    "terms": {
+      "name": "Name",
+      "sku": "SKU",
+      "handle": "Handle",
+      "configuration": "Configuration",
+      "license": "License",
+      "price": "Price",
+      "compareAt": "Compare-at price",
+      "stock": "Stock",
+      "flashSale": "Flash Sale",
+      "cover": "Cover",
+      "inside": "Inside",
+      "description": "Description"
+    },
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "flashSaleUnknown": "Unknown (PDP page not loaded)",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "gallery": {
+    "none": "This product has no images yet.",
+    "imageAlt": "{title}, image {index}",
+    "listLabel": "Images of {title}",
+    "view": "View image {index} of {total}"
+  },
+  "history": {
+    "title": "History",
+    "hint": "latest check and latest review of each row",
+    "region": "Check history (scroll sideways if needed)",
+    "caption": "Check and review history",
+    "columns": {
+      "check": "Check",
+      "checkedAt": "Checked at",
+      "current": "Current result",
+      "review": "Review",
+      "reviewedAt": "Reviewed at",
+      "atReview": "Result at review"
+    }
+  }
+}

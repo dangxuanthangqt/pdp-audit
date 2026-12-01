@@ -1,17 +1,22 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { CheckNoteCell, CheckResultCell, CheckReviewCell, CheckRuleCell, CheckSiteCell, useEffectiveRow } from '@/components/features/listing/check-row-cells';
 import { useListing } from '@/components/features/listing/listing-context';
 import { Panel } from '@/components/features/shared/panel';
+import { useErrorText } from '@/components/features/shared/use-error-text';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/components/ui/toast';
+import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import { DETAIL_PIN, DETAIL_TH, DETAIL_WRAP_TD } from './detail-table-classes';
 import { ScrollableArea } from './scrollable-area';
 import type { ProductDetail, ProductRow } from '@/lib/views/types';
 
 function RuleWrongToggle({ product, row }: { product: ProductDetail; row: ProductRow }) {
+  const t = useTranslations('productDetail.checks');
+  const errorText = useErrorText();
   const listing = useListing();
   const { toast } = useToast();
   const shown = useEffectiveRow(product, row);
@@ -21,15 +26,15 @@ function RuleWrongToggle({ product, row }: { product: ProductDetail; row: Produc
     setPending(true);
     try {
       await listing.toggleRuleWrong(product, row, next);
-      toast({ title: next ? 'Đã báo quy tắc sai' : 'Đã bỏ báo quy tắc sai', variant: 'success' });
+      toast({ title: next ? t('ruleWrongOn') : t('ruleWrongOff'), variant: 'success' });
     } catch (error) {
-      toast({ title: 'Không lưu được', description: error instanceof Error ? error.message : undefined, variant: 'error' });
+      toast({ title: t('saveFailed'), description: errorText(error), variant: 'error' });
     } finally {
       setPending(false);
     }
   }
 
-  return <Checkbox aria-label={`Quy tắc sai: ${row.label}`} checked={shown.rule_wrong} disabled={pending} aria-busy={pending || undefined} onChange={(e) => void change(e.target.checked)} />;
+  return <Checkbox aria-label={t('ruleWrongLabel', { check: row.label })} checked={shown.rule_wrong} disabled={pending} aria-busy={pending || undefined} onChange={(e) => void change(e.target.checked)} />;
 }
 
 /**
@@ -42,33 +47,34 @@ const CHECK_ROW = 'border-b border-border bg-surface';
  * Fixed widths; "Kết quả tự động" takes the rest. Review fits ReviewStatusSelect (w-36), Ghi chú leaves ~184px for the
  * note field. At 1280px the table scrolls sideways a little with Check pinned; on phones Check narrows to 7rem.
  */
-const COLUMNS: readonly { label: string; width?: string }[] = [
-  { label: 'Check', width: 'w-28 sm:w-40' },
-  { label: 'Trên site', width: 'w-32' },
-  { label: 'Quy tắc', width: 'w-44' },
-  { label: 'Kết quả tự động' },
-  { label: 'Review', width: 'w-44' },
-  { label: 'Ghi chú', width: 'w-52' },
-  { label: 'Quy tắc sai', width: 'w-24' },
+const COLUMNS: readonly { key: 'check' | 'site' | 'rule' | 'result' | 'review' | 'note' | 'ruleWrong'; width?: string }[] = [
+  { key: 'check', width: 'w-28 sm:w-40' },
+  { key: 'site', width: 'w-32' },
+  { key: 'rule', width: 'w-44' },
+  { key: 'result' },
+  { key: 'review', width: 'w-44' },
+  { key: 'note', width: 'w-52' },
+  { key: 'ruleWrong', width: 'w-24' },
 ];
 
 /** Every check of the product (all rows, nothing folded) with review, note and the "Quy tắc sai" flag. */
 export function ProductChecksTable({ product }: { product: ProductDetail }) {
+  const t = useTranslations('productDetail.checks');
   return (
-    <Panel title="Các check" hint={`${product.rows.length} dòng`} id="product-checks">
-      <ScrollableArea role="region" label="Bảng check (cuộn ngang nếu thiếu chỗ)" className="relative overflow-x-auto">
+    <Panel title={t('title')} hint={t('hint', { n: product.rows.length, shown: formatInteger(product.rows.length) })} id="product-checks">
+      <ScrollableArea role="region" label={t('region')} className="relative overflow-x-auto">
         <table className="w-full min-w-[72rem] table-fixed border-collapse text-sm">
-          <caption className="sr-only">Các check của {product.title}</caption>
+          <caption className="sr-only">{t('caption', { title: product.title })}</caption>
           <colgroup>
             {COLUMNS.map((c) => (
-              <col key={c.label} className={c.width} />
+              <col key={c.key} className={c.width} />
             ))}
           </colgroup>
           <thead>
             <tr>
               {COLUMNS.map((c, i) => (
-                <th key={c.label} scope="col" className={cn(DETAIL_TH, i === 0 && 'sticky left-0 z-[2]')}>
-                  {c.label}
+                <th key={c.key} scope="col" className={cn(DETAIL_TH, i === 0 && 'sticky left-0 z-[2]')}>
+                  {t(`columns.${c.key}`)}
                 </th>
               ))}
             </tr>

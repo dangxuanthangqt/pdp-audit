@@ -1,1 +1,41 @@
-{}
+{
+  "title": "Collections",
+  "description": "Every collection on the site; the numbers fill in as they are scanned.",
+  "siteLinksError": "The last read of the home page failed",
+  "scope": {
+    "unknown": "Showing every published collection because the list of collections linked from the lovepop.com home page has not been read yet. Press Refresh catalog on the Dashboard to read it.",
+    "all": "{n, plural, one {Showing the {shown} published collection, including any not linked from the home page.} other {Showing all {shown} published collections, including those not linked from the home page.}}",
+    "onSite": "Showing only the collections on sale: {onSite} (linked from the lovepop.com home page, read at {at}). The other {hidden} are hidden.",
+    "counts": "Showing {rows}, scanned {scanned}."
+  },
+  "filters": {
+    "search": "Search by name or handle",
+    "searchPlaceholder": "Name or handle",
+    "scannedOnly": "Scanned collections only",
+    "showAll": "Show every published collection"
+  },
+  "table": {
+    "label": "Collection list",
+    "columns": {
+      "title": "Name",
+      "handle": "Handle",
+      "products": "Products",
+      "scanned": "Last scan",
+      "fail": "Fail",
+      "manual": "Manual check",
+      "pending": "Images pending",
+      "done": "Done progress",
+      "live": "Live"
+    },
+    "chips": {
+      "fail": "failing",
+      "manual": "need a manual check",
+      "pending": "images pending"
+    },
+    "via": "bubble “{label}” on {parent}",
+    "doneProgress": "Done progress of {title}",
+    "openLive": "Open {title} on lovepop.com (new tab)",
+    "emptyTitle": "No collection matches",
+    "emptyDescription": "Change the search or turn off the “Scanned collections only” filter."
+  }
+}

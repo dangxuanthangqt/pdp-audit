@@ -1,1 +1,53 @@
-{}
+{
+  "checkImagesHint": "To check the images against the description, type in Claude Code: <code>/check-images {handle}</code>",
+  "notScanned": {
+    "title": "This collection is not scanned yet",
+    "description": "Press Scan collection above (about 1 second per product)."
+  },
+  "actions": {
+    "rescan": "Rescan collection",
+    "scan": "Scan collection",
+    "scanOffline": "Scan offline (cached)",
+    "export": "Export Excel",
+    "doneAllPass": "Done all Pass products ({shown})",
+    "doneAllPassTitle": "{n, plural, one {Mark {shown} product Done?} other {Mark {shown} products Done?}}",
+    "doneAllPassDescription": "Only products with no Fail, Manual check or No reference result and no Needs fix review. Each product can be undone.",
+    "doneAllPassConfirm": "Mark Done",
+    "doneAllPassDone": "{n, plural, one {Marked {shown} product Done} other {Marked {shown} products Done}}"
+  },
+  "summary": {
+    "liveLink": "Collection on lovepop.com",
+    "newTab": "(new tab)",
+    "products": "{n, plural, one {<num>{shown}</num> product} other {<num>{shown}</num> products}}",
+    "withIssues": "<num>{shown}</num> with issues",
+    "done": "<num>{shown}</num> Done",
+    "lastScanned": "last scanned {at}",
+    "neverScanned": "not scanned",
+    "gridSource": "Product list = live collection page ({grid} products, from Constructor <num>{constructorId}</num>) · Shopify: {shopify} products",
+    "gridOnly": "{n, plural, one {{shown} only on the live page} other {{shown} only on the live page}}",
+    "shopifyOnly": "{n, plural, one {{shown} in Shopify but not on the live page} other {{shown} in Shopify but not on the live page}}",
+    "gridError": "Could not read the live product grid",
+    "shopifySource": "Product list = Shopify collection (this page has no Constructor grid).",
+    "beforeGrid": "Scanned before the live page comparison existed: rescan to compare with what the live collection page shows."
+  },
+  "bubbles": {
+    "heading": "Bubbles on the {parent} page ({shown})",
+    "manual": "list entered by hand (database), page not read yet",
+    "region": "Bubble table (scroll sideways if needed)",
+    "caption": "Bubbles of the {parent} collection",
+    "columns": {
+      "bubble": "Bubble",
+      "collection": "Collection",
+      "products": "Products",
+      "fail": "Fail",
+      "manual": "Manual check",
+      "pending": "Images pending",
+      "scanned": "Last scan"
+    },
+    "chips": {
+      "fail": "failing",
+      "manual": "need a manual check",
+      "pending": "images pending"
+    }
+  }
+}

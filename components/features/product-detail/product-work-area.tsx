@@ -1,8 +1,10 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { ListingProvider } from '@/components/features/listing/listing-context';
-import { ProductDoneCell, ProductDoneNoteCell, ProductStatusCell } from '@/components/features/listing/product-header-cells';
+import { ProductDoneCell, ProductDoneNoteCell } from '@/components/features/listing/product-done-cells';
+import { ProductStatusCell } from '@/components/features/listing/product-header-cells';
 import { useListingState } from '@/components/features/listing/use-listing-state';
 import { Panel } from '@/components/features/shared/panel';
 import type { ProductDetail } from '@/lib/views/types';
@@ -14,10 +16,11 @@ import { ProductChecksTable } from './product-checks-table';
  */
 export function ProductWorkArea({ product }: { product: ProductDetail }) {
   const products = useMemo(() => [product], [product]);
+  const t = useTranslations('productDetail');
   const state = useListingState(products, true);
   return (
     <ListingProvider value={state.actions}>
-      <Panel title="Done" id="product-done">
+      <Panel title={t('done')} id="product-done">
         {/* One row from sm: status · Done · note (the note takes the rest); stacked on phones. */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="shrink-0 sm:max-w-[40%]">

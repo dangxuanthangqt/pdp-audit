@@ -1,1 +1,41 @@
-{}
+{
+  "title": "Collections",
+  "description": "Mọi collection trên site, quét tới đâu thấy số tới đó.",
+  "siteLinksError": "Lần đọc trang chủ gần nhất bị lỗi",
+  "scope": {
+    "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới catalog ở Dashboard để đọc.",
+    "all": "{n, plural, other {Đang hiện cả {shown} collection đã publish, kể cả những cái không được link ở trang chủ.}}",
+    "onSite": "Chỉ hiện {onSite} collection đang bán (được link từ trang chủ lovepop.com, đọc lúc {at}). {hidden} collection còn lại bị ẩn.",
+    "counts": "Hiện {rows}, đã quét {scanned}."
+  },
+  "filters": {
+    "search": "Tìm theo tên hoặc handle",
+    "searchPlaceholder": "Tên hoặc handle",
+    "scannedOnly": "Chỉ collection đã quét",
+    "showAll": "Hiện tất cả collection đã publish"
+  },
+  "table": {
+    "label": "Danh sách collection",
+    "columns": {
+      "title": "Tên",
+      "handle": "Handle",
+      "products": "Sản phẩm",
+      "scanned": "Lần quét cuối",
+      "fail": "Lỗi",
+      "manual": "Kiểm thủ công",
+      "pending": "Ảnh chờ",
+      "done": "Tiến độ Done",
+      "live": "Live"
+    },
+    "chips": {
+      "fail": "lỗi",
+      "manual": "cần kiểm thủ công",
+      "pending": "ảnh chờ"
+    },
+    "via": "bubble “{label}” trên {parent}",
+    "doneProgress": "Tiến độ Done của {title}",
+    "openLive": "Mở {title} trên lovepop.com (tab mới)",
+    "emptyTitle": "Không có collection nào khớp",
+    "emptyDescription": "Đổi từ khóa tìm kiếm hoặc bỏ bộ lọc “Chỉ collection đã quét”."
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { z } from 'zod';
 import { ImageFeedback } from '@/components/features/image-check/image-feedback';
@@ -31,9 +32,10 @@ function imageCheckLines(detail: Record<string, unknown>): ImageCheckLine[] {
  * reviewer's Đúng/Sai on each of its six AI checks. Without a result the product simply has no image check yet.
  */
 export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
+  const t = useTranslations('productDetail.imageCheck');
   const row = product.rows.find((r) => r.item === IMAGE_ITEM);
   return (
-    <Panel title="Đúng/Sai ảnh" id="image-check-slot">
+    <Panel title={t('title')} id="image-check-slot">
       {row ? (
         <div className="flex flex-col items-start gap-2">
           <StatusBadge status={row.status} />
@@ -42,7 +44,7 @@ export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
           <ImageFeedback handle={product.handle} checks={imageCheckLines(row.detail)} />
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">Sản phẩm này chưa có kết quả kiểm tra ảnh.</p>
+        <p className="text-sm text-foreground-body">{t('none')}</p>
       )}
       {children}
     </Panel>

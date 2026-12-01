@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Wrench } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { BulkActionBar, type BulkAction } from '@/components/data-table/bulk-action-bar';
 import { DataTable, type RowSelectionState } from '@/components/data-table/data-table';
 import { ImageLightbox } from '@/components/media/image-lightbox';
@@ -10,8 +10,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { EmptyState } from '@/components/ui/empty-state';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import type { ProductView } from '@/lib/views/types';
+import { formatInteger } from '@/i18n/format-integer';
 import { SummaryCell } from './check-row-cells';
-import { LISTING_COLUMNS, LISTING_COLUMN_WIDTHS } from './listing-columns';
+import { buildListingColumns, LISTING_COLUMN_WIDTHS } from './listing-columns';
 import { ListingProvider } from './listing-context';
 import { flattenListing, getListingRowId, partitionSelection, type ListingRow } from './listing-rows';
 import { ProductHeaderRow } from './product-header-row';
@@ -28,9 +29,6 @@ interface ListingTableProps {
   toolbarEnd?: ReactNode;
 }
 
-const rowLabel = (row: ListingRow): string =>
-  row.kind === 'product' ? row.product.title : row.kind === 'check' ? `${row.row.label} của ${row.product.title}` : `${row.count} check đạt của ${row.product.title}`;
-
 /** Product headers and the folded-PASS line span the row; check rows use the columns. */
 const renderFullRow = (r: ListingRow) =>
   r.kind === 'product' ? <ProductHeaderRow product={r.product} /> : r.kind === 'summary' ? <SummaryCell product={r.product} count={r.count} expanded={r.expanded} /> : undefined;
@@ -39,6 +37,19 @@ const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-surface-hove
 
 export function ListingTable({ products, showDone, label, toolbarStart, toolbarEnd }: ListingTableProps) {
   const tReview = useTranslations('common.review');
+  const t = useTranslations('listing');
+  const tColumns = useTranslations('listing.columns');
+  const columns = useMemo(() => buildListingColumns(tColumns), [tColumns]);
+  // Stable per locale: DataTable rebuilds its selection column when the label function changes.
+  const rowLabel = useCallback(
+    (row: ListingRow): string =>
+      row.kind === 'product'
+        ? row.product.title
+        : row.kind === 'check'
+          ? t('table.checkRow', { check: row.row.label, product: row.product.title })
+          : t('table.summaryRow', { n: row.count, shown: formatInteger(row.count), product: row.product.title }),
+    [t],
+  );
   const { collapse, setCollapse } = useCollapsePreference();
   const state = useListingState(products, showDone);
   const [selection, setSelection] = useState<RowSelectionState>({});
@@ -52,19 +63,19 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
   if (picked.checks.length > 0) {
     const targets = picked.checks.map((r) => ({ product: r.product, row: r.row }));
     for (const status of REVIEW_STATUSES) {
-      actions.push({ id: `review-${status}`, label: `Review: ${tReview(status)} (${targets.length} dòng)`, icon: Wrench, onAction: () => state.bulkReview(targets, status as ReviewStatus) });
+      actions.push({ id: `review-${status}`, label: t('table.reviewAction', { status: tReview(status), n: targets.length, shown: formatInteger(targets.length) }), icon: Wrench, onAction: () => state.bulkReview(targets, status as ReviewStatus) });
     }
-    actions.push({ id: 'review-clear', label: 'Xóa review', variant: 'ghost', onAction: () => state.bulkReview(targets, '') });
+    actions.push({ id: 'review-clear', label: t('table.clearReview'), variant: 'ghost', onAction: () => state.bulkReview(targets, '') });
   }
   if (picked.products.length > 0) {
     const handles = picked.products.map((r) => r.product.handle);
-    actions.push({ id: 'done', label: `Đánh dấu Done (${handles.length} sản phẩm)`, icon: CheckCircle2, variant: 'default', onAction: () => state.bulkDone(handles) });
+    actions.push({ id: 'done', label: t('table.doneAction', { n: handles.length, shown: formatInteger(handles.length) }), icon: CheckCircle2, variant: 'default', onAction: () => state.bulkDone(handles) });
   }
 
   const images = useMemo(() => {
     const product = state.image ? products.find((p) => p.handle === state.image!.handle) : undefined;
-    return product ? product.images.map((src, i) => ({ src, alt: `${product.title}, ảnh ${i + 1}` })) : [];
-  }, [state.image, products]);
+    return product ? product.images.map((src, i) => ({ src, alt: t('table.imageAlt', { title: product.title, index: String(i + 1) }) })) : [];
+  }, [state.image, products, t]);
 
   return (
     <ListingProvider value={state.actions}>
@@ -73,9 +84,9 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
           <div className="min-w-0">{toolbarStart}</div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <div className="-ml-3 flex items-center">
-              <Checkbox id="collapse-pass" aria-label="Thu gọn các dòng đạt" checked={collapse} onChange={(e) => setCollapse(e.target.checked)} />
+              <Checkbox id="collapse-pass" aria-label={t('table.collapse')} checked={collapse} onChange={(e) => setCollapse(e.target.checked)} />
               <label htmlFor="collapse-pass" className="cursor-pointer text-sm font-medium text-foreground">
-                Thu gọn các dòng đạt
+                {t('table.collapse')}
               </label>
             </div>
             {toolbarEnd}
@@ -83,7 +94,7 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
         </div>
         <DataTable<ListingRow>
           data={rows}
-          columns={LISTING_COLUMNS}
+          columns={columns}
           getRowId={getListingRowId}
           getRowLabel={rowLabel}
           label={label}
@@ -95,7 +106,7 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
           getRowClassName={rowClassName}
           stickyFirstColumn
           rowHeight={64}
-          emptyState={<EmptyState title="Không có sản phẩm nào khớp bộ lọc" description="Bỏ bớt bộ lọc hoặc bấm Xóa bộ lọc." />}
+          emptyState={<EmptyState title={t('table.emptyTitle')} description={t('table.emptyDescription')} />}
         />
         <BulkActionBar selectedCount={selectedCount} actions={actions} onClear={() => setSelection({})} />
       </div>

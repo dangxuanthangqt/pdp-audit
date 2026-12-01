@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/ui/cn';
 
 /** One opcode of `charDiff` (lib/checks/naming/duplicate-odoo-name.ts): [op, odoo text, site text]. */
@@ -24,6 +25,7 @@ function splitEdges(text: string): [string, string, string] {
  * is a real difference. Text missing on this side shows as a thin red caret, so the gap stays visible.
  */
 export function TitleDiffText({ ops, side }: { ops: readonly TitleDiffOp[]; side: 'site' | 'odoo' }) {
+  const t = useTranslations('listing.check');
   return (
     <span className="wrap-anywhere" data-diff-side={side}>
       {ops.map(([op, odoo, site], i) => {
@@ -32,7 +34,7 @@ export function TitleDiffText({ ops, side }: { ops: readonly TitleDiffOp[]; side
         if (!text) {
           const missing = side === 'site' ? odoo : site;
           return (
-            <span key={i} role="img" aria-label={`thiếu “${missing}”`} title={`Thiếu “${missing}”`} className="mx-px inline-block h-[1em] w-0.5 rounded-full bg-status-fail align-[-0.125em]" />
+            <span key={i} role="img" aria-label={t('missing', { text: missing })} title={t('missingTitle', { text: missing })} className="mx-px inline-block h-[1em] w-0.5 rounded-full bg-status-fail align-[-0.125em]" />
           );
         }
         const [lead, core, trail] = splitEdges(text);

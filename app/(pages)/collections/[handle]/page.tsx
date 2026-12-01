@@ -31,6 +31,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
 
   const view = loaded.data;
   const tSection = await getTranslations('shell.sections');
+  const t = await getTranslations('collectionDetail');
   const rules = readRuleStatus();
   const exportHref = `/api/export?collection=${encodeURIComponent(view.handle)}${filtersToQuery(filters, { page: 1 }) ? `&${filtersToQuery(filters, { page: 1 })}` : ''}`;
   return (
@@ -43,7 +44,10 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       <RuleProblemNotice status={rules} />
       <CollectionSummary view={view}>
         <p>
-          Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code className="rounded-md bg-surface-hover px-1.5 py-0.5 text-xs text-foreground">/check-images {view.handle}</code>
+          {t.rich('checkImagesHint', {
+            handle: view.handle,
+            code: (chunks) => <code className="rounded-md bg-surface-hover px-1.5 py-0.5 text-xs text-foreground">{chunks}</code>,
+          })}
         </p>
       </CollectionSummary>
       <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={new Date()} />
@@ -51,7 +55,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
         <ProductListing view={view} filters={filters} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
       ) : (
         <div className="rounded-card bg-surface shadow-card">
-          <EmptyState title="Collection này chưa được quét" description="Bấm Quét collection ở trên (khoảng 1 giây mỗi sản phẩm)." />
+          <EmptyState title={t('notScanned.title')} description={t('notScanned.description')} />
         </div>
       )}
     </>

@@ -1,7 +1,8 @@
 'use client';
 
 import type { ProductView } from '@/lib/views/types';
-import { ProductDoneCell, ProductDoneNoteCell, ProductMetaCell, ProductStatusCell, ProductTitleCell, ThumbsCell } from './product-header-cells';
+import { ProductDoneCell, ProductDoneNoteCell } from './product-done-cells';
+import { ProductMetaCell, ProductStatusCell, ProductTitleCell, ThumbsCell } from './product-header-cells';
 
 /** A product's header (fits the 904 px row at 1280 px: 196 + 224 + 208 + 208 + gaps): thumbnails, title and facts, worst result with Done state, and the Done controls, across the whole row. */
 export function ProductHeaderRow({ product }: { product: ProductView }) {

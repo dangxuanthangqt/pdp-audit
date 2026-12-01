@@ -2,6 +2,7 @@
 
 import { CheckCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { doneAllPass } from '@/components/features/shared/api-client';
 import { ConfirmDialog } from '@/components/features/shared/confirm-dialog';
@@ -9,6 +10,7 @@ import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
+import { formatInteger } from '@/i18n/format-integer';
 
 interface CollectionActionsProps {
   handle: string;
@@ -22,11 +24,12 @@ interface CollectionActionsProps {
  * width (no lone wrapped button; PageHeader gives its action slot the full width under sm); from `sm` they sit on one row. "Done mọi sản phẩm PASS" lives in the listing tool row.
  */
 export function CollectionActions({ handle, scanned, exportHref, jobDisabledReason }: CollectionActionsProps) {
+  const t = useTranslations('collectionDetail.actions');
   return (
     <div className="grid w-full grid-cols-1 items-start gap-2 sm:flex sm:w-auto sm:flex-nowrap">
-      <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? 'Quét lại collection' : 'Quét collection'} icon="refresh" disabledReason={jobDisabledReason} />
-      <JobLauncher type="scan" payload={{ handle, offline: true }} label="Quét offline (dùng cache)" icon="offline" variant="secondary" disabledReason={jobDisabledReason} />
-      <ExcelDownloadLink href={exportHref} label="Xuất Excel" />
+      <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? t('rescan') : t('scan')} icon="refresh" disabledReason={jobDisabledReason} />
+      <JobLauncher type="scan" payload={{ handle, offline: true }} label={t('scanOffline')} icon="offline" variant="secondary" disabledReason={jobDisabledReason} />
+      <ExcelDownloadLink href={exportHref} label={t('export')} />
     </div>
   );
 }
@@ -39,25 +42,27 @@ interface DoneAllPassActionProps {
 
 /** "Done all PASS" with its confirmation and toast; shown in the tool row right above the product table. */
 export function DoneAllPassAction({ handle, allPassCount }: DoneAllPassActionProps) {
+  const t = useTranslations('collectionDetail.actions');
   const router = useRouter();
   const { toast } = useToast();
   const [confirmOpen, setConfirmOpen] = useState(false);
   if (allPassCount <= 0) return null;
+  const count = (n: number) => ({ n, shown: formatInteger(n) });
   return (
     <>
       <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(true)}>
         <CheckCheck aria-hidden="true" />
-        Done mọi sản phẩm PASS ({allPassCount})
+        {t('doneAllPass', { shown: formatInteger(allPassCount) })}
       </Button>
       <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title={`Đánh dấu Done ${allPassCount} sản phẩm?`}
-        description="Chỉ các sản phẩm không có lỗi, kiểm thủ công hay thiếu tham chiếu và không có review Cần sửa. Có thể hoàn tác từng sản phẩm."
-        confirmLabel="Đánh dấu Done"
+        title={t('doneAllPassTitle', count(allPassCount))}
+        description={t('doneAllPassDescription')}
+        confirmLabel={t('doneAllPassConfirm')}
         onConfirm={async () => {
           const done = await doneAllPass(handle);
-          toast({ title: `Đã đánh dấu Done ${done} sản phẩm`, variant: 'success' });
+          toast({ title: t('doneAllPassDone', count(done)), variant: 'success' });
           router.refresh();
         }}
       />

@@ -1,6 +1,8 @@
+import { useTranslations } from 'next-intl';
 import { Suspense, type ReactNode } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { CollectionView, Filters, SeasonView } from '@/lib/views/types';
+import { formatInteger } from '@/i18n/format-integer';
 import { filtersToQuery } from './listing-filters';
 import { ListingFilterBar } from './listing-filter-bar';
 import { ListingPager } from './listing-pager';
@@ -16,7 +18,9 @@ interface ProductListingProps {
 
 /** Filters, then one tool row (count left; collapse toggle and page actions right), the product table and the pager at its end, shared by the collection and season pages. The products go to the browser in the compact listing payload. */
 export function ProductListing({ view, filters, toolbarEnd }: ProductListingProps) {
+  const t = useTranslations('listing');
   const seasonPage = view.kind === 'season';
+  const counts = { n: view.total, shown: formatInteger(view.shown_count), total: formatInteger(view.total), page: formatInteger(view.page), pages: formatInteger(view.pages) };
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <Suspense fallback={<Skeleton className="h-24" />}>
@@ -25,10 +29,10 @@ export function ProductListing({ view, filters, toolbarEnd }: ProductListingProp
       <WireListingTable
         listing={encodeListing(view.products)}
         showDone={filters.show_done}
-        label={seasonPage ? `Sản phẩm của mùa ${view.title}` : `Sản phẩm của collection ${view.title}`}
+        label={t(seasonPage ? 'label.season' : 'label.collection', { title: view.title })}
         toolbarStart={
           <p aria-live="polite" className="text-sm text-muted-foreground tabular-nums">
-            Đang hiện {view.shown_count} / {view.total} sản phẩm{view.pages > 1 ? ` · trang ${view.page} / ${view.pages}` : ''}
+            {t(view.pages > 1 ? 'shownCountPaged' : 'shownCount', counts)}
           </p>
         }
         toolbarEnd={toolbarEnd}

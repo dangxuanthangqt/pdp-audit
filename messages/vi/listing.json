@@ -1,1 +1,96 @@
-{}
+{
+  "label": {
+    "season": "Sản phẩm của mùa {title}",
+    "collection": "Sản phẩm của collection {title}"
+  },
+  "shownCount": "{n, plural, other {Đang hiện {shown} / {total} sản phẩm}}",
+  "shownCountPaged": "{n, plural, other {Đang hiện {shown} / {total} sản phẩm · trang {page} / {pages}}}",
+  "columns": {
+    "item": "Check",
+    "site": "Trên site",
+    "rule": "Quy tắc",
+    "result": "Kết quả tự động",
+    "review": "Review",
+    "note": "Ghi chú"
+  },
+  "filters": {
+    "area": "Nhóm check",
+    "item": "Check",
+    "status": "Kết quả",
+    "review": "Review",
+    "reviewBlank": "Chưa review (có vấn đề)",
+    "config": "Configuration",
+    "listing": "Nguồn danh sách",
+    "gridOnly": "Chỉ có trên trang live",
+    "shopifyOnly": "Có trong Shopify, không có trên trang live",
+    "search": "Tìm theo SKU hoặc tên",
+    "searchPlaceholder": "SKU hoặc tên sản phẩm",
+    "issues": "Chỉ sản phẩm có vấn đề",
+    "showDone": "Hiện sản phẩm đã Done"
+  },
+  "pager": {
+    "label": "Phân trang",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "position": "Trang {page} / {pages}"
+  },
+  "table": {
+    "collapse": "Thu gọn các dòng đạt",
+    "checkRow": "{check} của {product}",
+    "summaryRow": "{n, plural, other {{shown} check đạt của {product}}}",
+    "reviewAction": "{n, plural, other {Review: {status} ({shown} dòng)}}",
+    "clearReview": "Xóa review",
+    "doneAction": "{n, plural, other {Đánh dấu Done ({shown} sản phẩm)}}",
+    "imageAlt": "{title}, ảnh {index}",
+    "emptyTitle": "Không có sản phẩm nào khớp bộ lọc",
+    "emptyDescription": "Bỏ bớt bộ lọc hoặc bấm Xóa bộ lọc."
+  },
+  "check": {
+    "details": "Chi tiết",
+    "fixedButFailing": "Đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi",
+    "ruleWrong": "Đã báo quy tắc sai",
+    "reviewLabel": "Review cho {check} của {product}",
+    "noteLabel": "Ghi chú cho {check} của {product}",
+    "hidePassing": "{n, plural, other {Ẩn {shown} check đạt hoặc không áp dụng}}",
+    "showPassing": "{n, plural, other {{shown} check đạt hoặc không áp dụng, bấm để hiện}}",
+    "missing": "thiếu “{text}”",
+    "missingTitle": "Thiếu “{text}”"
+  },
+  "deferred": {
+    "loading": "Đang tải chi tiết…",
+    "failed": "Không tải được chi tiết: {error}",
+    "retry": "Thử lại",
+    "gone": "Không còn chi tiết cho dòng này.",
+    "badAnswer": "Máy chủ trả về dữ liệu sản phẩm sai dạng.",
+    "unknownError": "lỗi không rõ"
+  },
+  "product": {
+    "openLive": "Mở trang trên lovepop.com",
+    "newTab": "(tab mới)",
+    "noImages": "Chưa có ảnh",
+    "viewImage": "Xem ảnh {index} của {title}",
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "flashSaleUnknown": "Flash Sale chưa rõ",
+    "flashSaleUnknownTitle": "Chưa tải trang PDP nên chưa biết nhãn Flash Sale",
+    "description": "Mô tả",
+    "descriptionWithFaces": "Mô tả · Cover: {cover} · Inside: {inside}",
+    "descriptionOf": "Mô tả của {title}",
+    "doneAt": "Done lúc {at}",
+    "reopened": "Đã đổi từ khi Done ngày {day}: <en>{diff}</en>"
+  },
+  "done": {
+    "button": "Done",
+    "marked": "Đã đánh dấu Done: {title}",
+    "markFailed": "Không đánh dấu Done được",
+    "undo": "Hoàn tác Done",
+    "undoTitle": "Hoàn tác Done?",
+    "undoDescription": "{title} sẽ được kiểm tra lại ở lần quét tiếp theo.",
+    "undone": "Đã hoàn tác Done",
+    "noteLabel": "Ghi chú Done của {title}",
+    "draftLabel": "Ghi chú khi Done cho {title}",
+    "notePlaceholder": "Ghi chú Done",
+    "goneOne": "{title} không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.",
+    "goneMany": "{n, plural, other {{shown} sản phẩm không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.}}"
+  }
+}

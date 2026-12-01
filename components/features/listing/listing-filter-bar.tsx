@@ -18,34 +18,35 @@ interface ListingFilterBarProps {
 /** Filters of the collection and season listings, kept in the URL (FilterBar: selects, search and the two toggles). */
 export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: ListingFilterBarProps) {
   const t = useTranslations('common');
+  const tf = useTranslations('listing.filters');
   const fields = useMemo<FilterField[]>(() => {
     const list: FilterField[] = [
-      { key: 'area', label: 'Nhóm check', type: 'select', options: Object.entries(AREAS).filter(([k]) => seasonPage || k !== 'season').map(([value, label]) => ({ value, label })) },
-      { key: 'item', label: 'Check', type: 'select', searchable: true, options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
-      { key: 'status', label: 'Kết quả', type: 'select', options: STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })) },
+      { key: 'area', label: tf('area'), type: 'select', options: Object.entries(AREAS).filter(([k]) => seasonPage || k !== 'season').map(([value, label]) => ({ value, label })) },
+      { key: 'item', label: tf('item'), type: 'select', searchable: true, options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
+      { key: 'status', label: tf('status'), type: 'select', options: STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })) },
       {
         key: 'review',
-        label: 'Review',
+        label: tf('review'),
         type: 'select',
-        options: [{ value: 'blank', label: 'Chưa review (có vấn đề)' }, ...REVIEW_STATUSES.map((s) => ({ value: s, label: t(`review.${s}`) }))],
+        options: [{ value: 'blank', label: tf('reviewBlank') }, ...REVIEW_STATUSES.map((s) => ({ value: s, label: t(`review.${s}`) }))],
       },
-      { key: 'config', label: 'Configuration', type: 'select', searchable: true, options: configs.map((c) => ({ value: c, label: c })) },
+      { key: 'config', label: tf('config'), type: 'select', searchable: true, options: configs.map((c) => ({ value: c, label: c })) },
     ];
     if (hasListingSplit) {
       list.push({
         key: 'listing',
-        label: 'Nguồn danh sách',
+        label: tf('listing'),
         type: 'select',
-        options: [{ value: 'grid_only', label: 'Chỉ có trên trang live' }, { value: 'shopify_only', label: 'Có trong Shopify, không có trên trang live' }],
+        options: [{ value: 'grid_only', label: tf('gridOnly') }, { value: 'shopify_only', label: tf('shopifyOnly') }],
       });
     }
     list.push(
-      { key: 'q', label: 'Tìm theo SKU hoặc tên', type: 'search', placeholder: 'SKU hoặc tên sản phẩm' },
-      { key: 'issues', label: 'Chỉ sản phẩm có vấn đề', type: 'toggle' },
-      { key: 'show_done', label: 'Hiện sản phẩm đã Done', type: 'toggle' },
+      { key: 'q', label: tf('search'), type: 'search', placeholder: tf('searchPlaceholder') },
+      { key: 'issues', label: tf('issues'), type: 'toggle' },
+      { key: 'show_done', label: tf('showDone'), type: 'toggle' },
     );
     return list;
-  }, [configs, seasonPage, hasListingSplit, t]);
+  }, [configs, seasonPage, hasListingSplit, t, tf]);
 
   return <FilterBar fields={fields} />;
 }

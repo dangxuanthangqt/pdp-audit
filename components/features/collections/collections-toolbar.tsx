@@ -1,14 +1,19 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import type { FilterField } from '@/lib/ui/url-filters';
 
-const FIELDS: FilterField[] = [
-  { key: 'q', label: 'Tìm theo tên hoặc handle', type: 'search', placeholder: 'Tên hoặc handle' },
-  { key: 'scanned', label: 'Chỉ collection đã quét', type: 'toggle' },
-  { key: 'all', label: 'Hiện tất cả collection đã publish', type: 'toggle' },
-];
-
 export function CollectionsToolbar() {
-  return <FilterBar fields={FIELDS} />;
+  const t = useTranslations('collections.filters');
+  const fields = useMemo<FilterField[]>(
+    () => [
+      { key: 'q', label: t('search'), type: 'search', placeholder: t('searchPlaceholder') },
+      { key: 'scanned', label: t('scannedOnly'), type: 'toggle' },
+      { key: 'all', label: t('showAll'), type: 'toggle' },
+    ],
+    [t],
+  );
+  return <FilterBar fields={fields} />;
 }

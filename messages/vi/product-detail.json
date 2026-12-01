@@ -1,1 +1,76 @@
-{}
+{
+  "openLive": "Mở trang trên lovepop.com",
+  "newTab": "(tab mới)",
+  "inCollections": "Nằm trong collection:",
+  "reopened": "Đã đổi từ khi Done ngày {day}",
+  "fixedStillFailing": "Có dòng đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi",
+  "images": "Ảnh",
+  "done": "Done",
+  "imageCheck": {
+    "title": "Đúng/Sai ảnh",
+    "none": "Sản phẩm này chưa có kết quả kiểm tra ảnh."
+  },
+  "checks": {
+    "title": "Các check",
+    "hint": "{n, plural, other {{shown} dòng}}",
+    "region": "Bảng check (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các check của {title}",
+    "columns": {
+      "check": "Check",
+      "site": "Trên site",
+      "rule": "Quy tắc",
+      "result": "Kết quả tự động",
+      "review": "Review",
+      "note": "Ghi chú",
+      "ruleWrong": "Quy tắc sai"
+    },
+    "ruleWrongLabel": "Quy tắc sai: {check}",
+    "ruleWrongOn": "Đã báo quy tắc sai",
+    "ruleWrongOff": "Đã bỏ báo quy tắc sai",
+    "saveFailed": "Không lưu được"
+  },
+  "facts": {
+    "siteTitle": "Trên site (lovepop.com)",
+    "odooTitle": "Trong Odoo",
+    "odooMissing": "Sản phẩm này không có trong file Odoo đang nạp (hoặc chưa khớp SKU).",
+    "terms": {
+      "name": "Tên",
+      "sku": "SKU",
+      "handle": "Handle",
+      "configuration": "Configuration",
+      "license": "License",
+      "price": "Giá bán",
+      "compareAt": "Giá gạch",
+      "stock": "Tồn kho",
+      "flashSale": "Flash Sale",
+      "cover": "Cover",
+      "inside": "Inside",
+      "description": "Mô tả"
+    },
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "flashSaleUnknown": "Chưa rõ (chưa tải trang PDP)",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "gallery": {
+    "none": "Sản phẩm chưa có ảnh.",
+    "imageAlt": "{title}, ảnh {index}",
+    "listLabel": "Ảnh của {title}",
+    "view": "Xem ảnh {index} trên {total}"
+  },
+  "history": {
+    "title": "Lịch sử",
+    "hint": "lần check gần nhất và lần review gần nhất của từng dòng",
+    "region": "Lịch sử check (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Lịch sử check và review",
+    "columns": {
+      "check": "Check",
+      "checkedAt": "Check lúc",
+      "current": "Kết quả hiện tại",
+      "review": "Review",
+      "reviewedAt": "Review lúc",
+      "atReview": "Kết quả lúc review"
+    }
+  }
+}

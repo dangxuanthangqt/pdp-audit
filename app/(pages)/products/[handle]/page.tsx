@@ -31,6 +31,7 @@ export default async function ProductPage({ params }: Props) {
 
   const product = loaded.data;
   const tSection = await getTranslations('shell.sections');
+  const t = await getTranslations('productDetail');
   const fixedStillFailing = product.rows.filter((r) => r.fixed_but_failing);
   return (
     <>
@@ -40,15 +41,15 @@ export default async function ProductPage({ params }: Props) {
         description={`SKU ${product.sku || '–'} · ${product.configuration || '–'} · ${product.license || '–'}`}
         actions={
           <a href={product.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">
-            Mở trang trên lovepop.com
+            {t('openLive')}
             <ExternalLink aria-hidden="true" className="size-4" />
-            <span className="sr-only">(tab mới)</span>
+            <span className="sr-only">{t('newTab')}</span>
           </a>
         }
       />
       {product.collections.length ? (
         <p className="-mt-2 text-sm text-pretty text-muted-foreground">
-          Nằm trong collection:{' '}
+          {t('inCollections')}{' '}
           {product.collections.map((c, i) => (
             <span key={c.handle}>
               {i > 0 ? ', ' : ''}
@@ -58,19 +59,19 @@ export default async function ProductPage({ params }: Props) {
         </p>
       ) : null}
       {product.reopened ? (
-        <Banner variant="warning" title={`Đã đổi từ khi Done ngày ${product.reopened.done_at?.slice(0, 10) ?? ''}`}>
+        <Banner variant="warning" title={t('reopened', { day: product.reopened.done_at?.slice(0, 10) ?? '' })}>
           <span lang="en">{product.reopened.reopen_diff.join('; ')}</span>
         </Banner>
       ) : null}
       {fixedStillFailing.length ? (
-        <Banner variant="warning" title="Có dòng đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi">
+        <Banner variant="warning" title={t('fixedStillFailing')}>
           <span lang="en">{fixedStillFailing.map((r) => r.label).join(', ')}</span>
         </Banner>
       ) : null}
       {/* Work first (record-detail.md): Done and the checks, then the image verdicts; images and raw data after. */}
       <ProductWorkArea product={product} />
       <ImageCheckSlot product={product} />
-      <Panel title="Ảnh" id="product-images">
+      <Panel title={t('images')} id="product-images">
         <ProductGallery title={product.title} images={product.images} thumbs={product.thumbs} />
       </Panel>
       <SiteVsOdoo product={product} />

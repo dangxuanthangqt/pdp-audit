@@ -1,1 +1,96 @@
-{}
+{
+  "label": {
+    "season": "Products of season {title}",
+    "collection": "Products of collection {title}"
+  },
+  "shownCount": "{n, plural, one {Showing {shown} / {total} product} other {Showing {shown} / {total} products}}",
+  "shownCountPaged": "{n, plural, one {Showing {shown} / {total} product · page {page} / {pages}} other {Showing {shown} / {total} products · page {page} / {pages}}}",
+  "columns": {
+    "item": "Check",
+    "site": "On site",
+    "rule": "Rule",
+    "result": "Automatic result",
+    "review": "Review",
+    "note": "Note"
+  },
+  "filters": {
+    "area": "Check area",
+    "item": "Check",
+    "status": "Result",
+    "review": "Review",
+    "reviewBlank": "Not reviewed (with issues)",
+    "config": "Configuration",
+    "listing": "List source",
+    "gridOnly": "Only on the live page",
+    "shopifyOnly": "In Shopify, not on the live page",
+    "search": "Search by SKU or name",
+    "searchPlaceholder": "SKU or product name",
+    "issues": "Products with issues only",
+    "showDone": "Show Done products"
+  },
+  "pager": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "position": "Page {page} / {pages}"
+  },
+  "table": {
+    "collapse": "Collapse passing rows",
+    "checkRow": "{check} of {product}",
+    "summaryRow": "{n, plural, one {{shown} passing check of {product}} other {{shown} passing checks of {product}}}",
+    "reviewAction": "{n, plural, one {Review: {status} ({shown} row)} other {Review: {status} ({shown} rows)}}",
+    "clearReview": "Clear review",
+    "doneAction": "{n, plural, one {Mark Done ({shown} product)} other {Mark Done ({shown} products)}}",
+    "imageAlt": "{title}, image {index}",
+    "emptyTitle": "No product matches the filters",
+    "emptyDescription": "Remove some filters or press Clear filters."
+  },
+  "check": {
+    "details": "Details",
+    "fixedButFailing": "Marked Fixed, but the latest check still fails",
+    "ruleWrong": "Rule reported as wrong",
+    "reviewLabel": "Review for {check} of {product}",
+    "noteLabel": "Note for {check} of {product}",
+    "hidePassing": "{n, plural, one {Hide {shown} check that passed or does not apply} other {Hide {shown} checks that passed or do not apply}}",
+    "showPassing": "{n, plural, one {{shown} check passed or does not apply, press to show} other {{shown} checks passed or do not apply, press to show}}",
+    "missing": "missing “{text}”",
+    "missingTitle": "Missing “{text}”"
+  },
+  "deferred": {
+    "loading": "Loading details…",
+    "failed": "Could not load the details: {error}",
+    "retry": "Retry",
+    "gone": "This row has no details any more.",
+    "badAnswer": "The server sent product data in the wrong shape.",
+    "unknownError": "unknown error"
+  },
+  "product": {
+    "openLive": "Open the page on lovepop.com",
+    "newTab": "(new tab)",
+    "noImages": "No images yet",
+    "viewImage": "View image {index} of {title}",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "flashSaleUnknown": "Flash Sale unknown",
+    "flashSaleUnknownTitle": "The PDP page was not loaded, so the Flash Sale label is unknown",
+    "description": "Description",
+    "descriptionWithFaces": "Description · Cover: {cover} · Inside: {inside}",
+    "descriptionOf": "Description of {title}",
+    "doneAt": "Done at {at}",
+    "reopened": "Changed since Done on {day}: <en>{diff}</en>"
+  },
+  "done": {
+    "button": "Done",
+    "marked": "Marked Done: {title}",
+    "markFailed": "Could not mark Done",
+    "undo": "Undo Done",
+    "undoTitle": "Undo Done?",
+    "undoDescription": "{title} will be checked again on the next scan.",
+    "undone": "Done undone",
+    "noteLabel": "Done note of {title}",
+    "draftLabel": "Note for Done on {title}",
+    "notePlaceholder": "Done note",
+    "goneOne": "{title} is no longer in the data (it left the catalog after the page was opened), not marked Done. Reload the page.",
+    "goneMany": "{n, plural, one {{shown} product is no longer in the data (it left the catalog after the page was opened), not marked Done. Reload the page.} other {{shown} products are no longer in the data (they left the catalog after the page was opened), not marked Done. Reload the page.}}"
+  }
+}

@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { z } from 'zod';
 import { cn } from '@/lib/ui/cn';
 import type { ProductRow } from '@/lib/views/types';
@@ -39,12 +40,13 @@ export function checkTitleDiff(row: Pick<ProductRow, 'detail'>): readonly TitleD
 
 /** Python `detail_block` in a "Chi tiết" disclosure: basis, peer group, price distribution, other products, image checks (the Odoo -> site diff sits in the cells). */
 export function CheckDetails({ row }: { row: DetailSource }) {
+  const t = useTranslations('listing.check');
   if (!hasCheckDetails(row)) return null;
   return (
     <details className="text-xs">
       <summary className={cn(SUMMARY, IN_ROW_HOVER)}>
         <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
-        Chi tiết
+        {t('details')}
       </summary>
       <CheckDetailsBody row={row} />
     </details>

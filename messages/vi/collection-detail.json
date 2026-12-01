@@ -1,1 +1,53 @@
-{}
+{
+  "checkImagesHint": "Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code>/check-images {handle}</code>",
+  "notScanned": {
+    "title": "Collection này chưa được quét",
+    "description": "Bấm Quét collection ở trên (khoảng 1 giây mỗi sản phẩm)."
+  },
+  "actions": {
+    "rescan": "Quét lại collection",
+    "scan": "Quét collection",
+    "scanOffline": "Quét offline (dùng cache)",
+    "export": "Xuất Excel",
+    "doneAllPass": "Done mọi sản phẩm PASS ({shown})",
+    "doneAllPassTitle": "{n, plural, other {Đánh dấu Done {shown} sản phẩm?}}",
+    "doneAllPassDescription": "Chỉ các sản phẩm không có lỗi, kiểm thủ công hay thiếu tham chiếu và không có review Cần sửa. Có thể hoàn tác từng sản phẩm.",
+    "doneAllPassConfirm": "Đánh dấu Done",
+    "doneAllPassDone": "{n, plural, other {Đã đánh dấu Done {shown} sản phẩm}}"
+  },
+  "summary": {
+    "liveLink": "Collection trên lovepop.com",
+    "newTab": "(tab mới)",
+    "products": "{n, plural, other {<num>{shown}</num> sản phẩm}}",
+    "withIssues": "<num>{shown}</num> có vấn đề",
+    "done": "<num>{shown}</num> đã Done",
+    "lastScanned": "quét lần cuối {at}",
+    "neverScanned": "chưa quét",
+    "gridSource": "Danh sách sản phẩm = trang collection live ({grid} sản phẩm, từ Constructor <num>{constructorId}</num>) · Shopify: {shopify} sản phẩm",
+    "gridOnly": "{n, plural, other {{shown} chỉ có trên trang live}}",
+    "shopifyOnly": "{n, plural, other {{shown} có trong Shopify nhưng không có trên trang live}}",
+    "gridError": "Không đọc được lưới sản phẩm live",
+    "shopifySource": "Danh sách sản phẩm = collection Shopify (trang này không có lưới Constructor).",
+    "beforeGrid": "Quét từ trước khi có bước so với trang live: quét lại để đối chiếu với những gì trang collection live đang hiện."
+  },
+  "bubbles": {
+    "heading": "Bubble trên trang {parent} ({shown})",
+    "manual": "danh sách nhập tay (CSDL), trang chưa được đọc",
+    "region": "Bảng bubble (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Bubble của collection {parent}",
+    "columns": {
+      "bubble": "Bubble",
+      "collection": "Collection",
+      "products": "Sản phẩm",
+      "fail": "Lỗi",
+      "manual": "Kiểm thủ công",
+      "pending": "Ảnh chờ",
+      "scanned": "Lần quét cuối"
+    },
+    "chips": {
+      "fail": "lỗi",
+      "manual": "cần kiểm thủ công",
+      "pending": "ảnh chờ"
+    }
+  }
+}
