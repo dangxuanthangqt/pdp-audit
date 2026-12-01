@@ -12,14 +12,15 @@ export const productPageUrl = (storefrontUrl: string, handle: string): string =>
  */
 export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: readonly MissingReference[]; storefrontUrl: string }) {
   return (
-    <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references">
+    <Panel title={<>Thiếu giá tham chiếu<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={`${groups.length} nhóm`} id="missing-references" className="dash-enter dash-i-7 scroll-mt-24">
       {groups.length ? (
         <div role="region" aria-label="Bảng thiếu tham chiếu (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-sm">
+          <table className="w-full min-w-[48rem] border-collapse text-sm">
             <caption className="sr-only">Các nhóm thiếu giá hoặc quy tắc tham chiếu</caption>
             <thead>
-              <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
-                <th scope="col" className="px-2 py-2">Nhóm check</th>
+              {/* Header row as the shared DataTable (phase 03): muted 12px/500, hairline --border; first column pinned under sm. */}
+              <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
+                <th scope="col" className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">Nhóm check</th>
                 <th scope="col" className="px-2 py-2">Đang thiếu</th>
                 <th scope="col" className="px-2 py-2 text-right">SKU</th>
                 <th scope="col" className="px-2 py-2">Giá trên site</th>
@@ -29,10 +30,10 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
             <tbody>
               {groups.map((g) => (
                 <tr key={`${g.area}|${g.what}`} className="border-b border-border align-top">
-                  <td className="px-2 py-2">{(AREAS as Record<string, string>)[g.area] ?? g.area}</td>
-                  <td lang="en" className="px-2 py-2">{g.what}</td>
+                  <td className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">{(AREAS as Record<string, string>)[g.area] ?? g.area}</td>
+                  <td lang="en" className="px-2 py-2 text-pretty">{g.what}</td>
                   <td className="num px-2 py-2 text-right">{g.count}</td>
-                  <td className="num px-2 py-2">{g.prices}</td>
+                  <td className="num px-2 py-2 text-pretty">{g.prices}</td>
                   <td className="px-2 py-2 text-xs">
                     {g.examples.map((e, i) => (
                       <span key={e.handle}>

@@ -209,3 +209,97 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Dashboard `/` only (phase 04): Mint sương layout + motion direction B =====
+   DESIGN.md "Người dùng dặn" overrides F22/F23 here and nowhere else: blocks fade in 70 ms apart, numbers count up
+   (components/features/dashboard/count-up-number.tsx), the health bar grows, the ring turns, heat cells pop in, clickable
+   blocks lift 2px, the job dot pulses and its bar shimmers. Every movement sits in `prefers-reduced-motion: no-preference`,
+   so reduced motion shows the final state at once. Colours are tokens only (styles/tokens.css). */
+@property --ring-p {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  .dash-stats { container-type: inline-size; }
+  .dash-row { grid-template-columns: minmax(0, 1fr); }
+  .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @container (min-width: 40rem) {
+    .dash-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  /* Two columns by the width of the content column, not the viewport (the sidebar takes 288px from 1024px up). */
+  @container (min-width: 58rem) {
+    .dash-row { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+    .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .dash-i-0 { --dash-i: 0; } .dash-i-1 { --dash-i: 1; } .dash-i-2 { --dash-i: 2; } .dash-i-3 { --dash-i: 3; }
+  .dash-i-4 { --dash-i: 4; } .dash-i-5 { --dash-i: 5; } .dash-i-6 { --dash-i: 6; } .dash-i-7 { --dash-i: 7; }
+
+  /* "Không cần xử lý" ring: conic fill to --ring-value percent, white hole with the number. */
+  .dash-ring {
+    --ring-value: 0; /* the panel sets the real share inline */
+    --ring-p: var(--ring-value);
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: 8.25rem;
+    height: 8.25rem;
+    border-radius: 9999px;
+    background: conic-gradient(var(--primary) calc(var(--ring-p) * 1%), color-mix(in srgb, var(--surface) 70%, transparent) 0);
+  }
+  .dash-ring-hole {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 6.625rem;
+    height: 6.625rem;
+    border-radius: 9999px;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .dash-heat-cell { background: var(--item-hover); }
+  .dash-heat-cell[data-heat='1'] { background: var(--heat-1); }
+  .dash-heat-cell[data-heat='2'] { background: var(--heat-2); }
+  .dash-heat-cell[data-heat='3'] { background: var(--heat-3); }
+  .dash-heat-cell[data-heat='4'] { background: var(--heat-4); }
+  .dash-heat-scale { background: linear-gradient(90deg, var(--item-hover), var(--heat-1), var(--heat-3), var(--heat-4)); }
+
+  /* Only clickable blocks react to hover (user, 01/12): heat cells and "Việc cần làm" rows. */
+  .dash-lift { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.15s ease; }
+  .dash-lift:hover { box-shadow: var(--elevation-card-hover); }
+
+  .dash-job-fill { position: relative; overflow: hidden; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dash-enter { animation: dash-enter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--dash-i, 0) * 70ms); }
+    .dash-seg { transform-origin: left; animation: dash-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+    .dash-ring { animation: dash-ring 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+    .dash-heat-cell { animation: dash-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(0.4s + var(--t, 0) * 35ms); }
+    .dash-lift:hover { transform: translateY(-2px); }
+    /* Count-up numbers wait for the script (count-up-number.tsx); without it they appear on their own after 2.5 s. */
+    .dash-count:not([data-ready]) { opacity: 0; animation: dash-reveal 0.01s linear 2.5s forwards; }
+    .dash-job-dot { animation: dash-pulse 1.8s infinite; }
+    .dash-job-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 45%, transparent), transparent);
+      animation: dash-shimmer 1.6s linear infinite;
+    }
+  }
+
+  @keyframes dash-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes dash-reveal { to { opacity: 1; } }
+  @keyframes dash-grow { from { transform: scaleX(0); } }
+  @keyframes dash-ring { from { --ring-p: 0; } }
+  @keyframes dash-pop { from { opacity: 0; transform: scale(0.94); } }
+  @keyframes dash-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @keyframes dash-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent); }
+    70% { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+}

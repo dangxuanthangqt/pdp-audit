@@ -8,16 +8,19 @@ import type { Dashboard } from '@/lib/views/types';
 export function ReopenedPanel({ items }: { items: Dashboard['reopened'] }) {
   if (!items.length) return null;
   return (
-    <Panel title="Done bị mở lại vì site đổi" hint={`${items.length} sản phẩm`} id="reopened">
-      <ul className="flex flex-col gap-2">
+    <Panel title="Done bị mở lại vì site đổi" hint={`${items.length} sản phẩm`} id="reopened" className="dash-enter dash-i-6">
+      {/* Tone in the icon tile only (Mint sương): an orange fill on every row made this list the loudest block of the page. */}
+      <ul className="flex flex-col divide-y divide-border">
         {items.map((r) => (
-          <li key={r.key} className="flex items-start gap-2 rounded-control bg-status-manual-bg px-3 py-2 text-sm text-status-manual">
-            <History aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            <span>
-              {r.handle ? <Link href={`/products/${encodeURIComponent(r.handle)}`} className="underline">{r.title ?? r.key}</Link> : (r.title ?? r.key)}
+          <li key={r.key} className="flex items-start gap-3 py-2.5 text-sm first:pt-0 last:pb-0">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-status-manual-bg text-status-manual">
+              <History aria-hidden="true" className="size-4" />
+            </span>
+            <span className="min-w-0 self-center text-pretty">
+              {r.handle ? <Link href={`/products/${encodeURIComponent(r.handle)}`} className="font-medium underline underline-offset-2">{r.title ?? r.key}</Link> : (r.title ?? r.key)}
               {' · '}
               <span>mở lại {formatDay(r.reopened_at)}: </span>
-              <span lang="en">{r.reopen_diff.join('; ')}</span>
+              <span lang="en" className="text-muted-foreground">{r.reopen_diff.join('; ')}</span>
             </span>
           </li>
         ))}

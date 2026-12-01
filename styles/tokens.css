@@ -93,6 +93,12 @@
   --hero-to: #cdeee9;
   --card-radius: 1.25rem;
   --sidebar-radius: 1.5rem;
+  /* Bản đồ nhiệt dashboard (mock heatBg, tỉ lệ sản phẩm có lỗi): bậc 0 = --item-hover; 1 ≥2%, 2 ≥4%, 3 ≥10%, 4 ≥20%.
+     Chữ trên đó --foreground / --muted-foreground (muted thấp nhất 4.6:1 trên --heat-4). */
+  --heat-1: #fff4d6;
+  --heat-2: #ffe9c7;
+  --heat-3: #ffe0c2;
+  --heat-4: #ffd4dc;
   /* ================================================================= */
 
   /* ===== SẮC, CHỈ KHI DỰ ÁN CHỌN TINTED HAY VIVID (P17 trong styles.md). NEUTRAL THÌ XOÁ CẢ KHỐI =====

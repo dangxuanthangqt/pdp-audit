@@ -10,7 +10,17 @@ const AXE_SCRIPT = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
 /** Each page with the state that says its data is on screen (server-rendered, or fetched by a client component). */
 const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
-  { path: '/', ready: (page) => expect(page.getByRole('region', { name: 'Số liệu tổng' })).toBeVisible() },
+  {
+    path: '/',
+    // The dashboard fades its blocks in (DESIGN.md direction B): measure contrast on the settled page, not mid-fade.
+    // Infinite animations (running-job pulse/shimmer) never finish and do not change text colour, so they are skipped.
+    ready: async (page) => {
+      await expect(page.getByRole('region', { name: 'Số liệu tổng' })).toBeVisible();
+      await page.waitForFunction(() =>
+        document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity),
+      );
+    },
+  },
   {
     path: '/collections/holiday-card-packs',
     ready: (page) => expect(page.getByRole('table', { name: 'Sản phẩm của collection Holiday Card Packs' }).getByRole('link').first()).toBeVisible(),
