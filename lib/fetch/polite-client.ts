@@ -13,14 +13,13 @@ import type { SecretHeader } from './fetch-config';
 import { readCache, writeCache } from './http-cache';
 import { FetchError, InvalidRequestPath, NotFound, RATE_LIMIT_MESSAGE, RateLimited } from './http-errors';
 import { logBlock } from './rate-limit-log';
-import { isValidPath, redirectTarget, sameOrigin, TransportFailure } from './request-guards';
-import { isTransportError, pyMax, pyMin, retryAfterSeconds } from './retry-math';
+import { isValidPath, TransportFailure } from './request-guards';
+import { pyMax, pyMin, retryAfterSeconds } from './retry-math';
+import { sendWithRedirects, type HttpResult, type SendOptions } from './send-with-redirects';
 
 export { FetchError, NotFound, RATE_LIMIT_MESSAGE, RateLimited };
 
 const RETRY_STATUSES = new Set([429, 500, 502, 503, 504]);
-const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
-const MAX_REDIRECTS = 20;
 /** Seconds between bulk .json pages. */
 export const JSON_LIST_INTERVAL = 1.5;
 /** Seconds between any requests once the site has answered 429. */
@@ -47,12 +46,6 @@ export interface PoliteClientOptions {
   secretHeader?: SecretHeader | null;
 }
 
-interface HttpResult {
-  status: number;
-  headers: Headers;
-  text: string;
-}
-
 const realSleep: SleepFn = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 const realClock: ClockFn = () => performance.now() / 1000;
 
@@ -65,29 +58,30 @@ export class PoliteClient {
   private lastRequest: number | null = null;
   private queue: Promise<unknown> = Promise.resolve();
   private readonly base: string;
-  private readonly doFetch: FetchLike;
   private readonly sleep: SleepFn;
   private readonly clock: ClockFn;
   private readonly cacheDir: string | null;
   private readonly maxRetries: number;
-  private readonly userAgent: string;
   private readonly logFile: string | null;
-  private readonly timeoutMs: number;
-  private readonly secret: SecretHeader | null;
+  /** How one GET is sent (fetch, User-Agent, the storefront-only secret header, timeout). */
+  private readonly sendOpts: SendOptions;
 
   constructor(baseUrlArg: string = baseUrl(), opts: PoliteClientOptions = {}) {
     this.base = baseUrlArg.replace(/\/+$/, '');
     new URL(this.base); // a malformed base fails here, once, instead of inside every request
-    this.doFetch = opts.fetch ?? defaultFetch;
     this.sleep = opts.sleep ?? realSleep;
     this.clock = opts.clock ?? realClock;
     this.minInterval = 1 / (opts.maxRps ?? MAX_REQUESTS_PER_SECOND);
     this.cacheDir = opts.cacheDir === undefined ? httpCacheDir() : opts.cacheDir;
     this.maxRetries = opts.maxRetries ?? 4;
-    this.userAgent = opts.userAgent ?? USER_AGENT;
     this.logFile = opts.rateLimitLog === undefined ? rateLimitLogPath() : opts.rateLimitLog;
-    this.timeoutMs = opts.timeoutMs ?? 60_000;
-    this.secret = resolveSecretHeader(opts.secretHeader, this.base);
+    this.sendOpts = {
+      fetch: opts.fetch ?? defaultFetch,
+      base: this.base,
+      userAgent: opts.userAgent ?? USER_AGENT,
+      secret: resolveSecretHeader(opts.secretHeader, this.base),
+      timeoutMs: opts.timeoutMs ?? 60_000,
+    };
   }
 
   get requestCount(): number {
@@ -128,7 +122,7 @@ export class PoliteClient {
       this.count++;
       let r: HttpResult;
       try {
-        r = await this.send(url);
+        r = await sendWithRedirects(url, this.sendOpts);
       } catch (e) {
         if (!(e instanceof TransportFailure)) throw e; // a bug or a config error: never retried, never rewritten
         lastError = e.message;
@@ -165,41 +159,5 @@ export class PoliteClient {
       throw new RateLimited(`${RATE_LIMIT_MESSAGE} (last page tried: ${path.split('?')[0]})`);
     }
     throw new FetchError(`Giving up on ${url} after ${this.maxRetries + 1} attempts (${lastError})`);
-  }
-
-  /** The request for one hop; built before the transport is touched, so a failure here is never taken for a network error. */
-  private buildRequest(url: string): Request {
-    const headers = new Headers({ 'User-Agent': this.userAgent });
-    if (this.secret && sameOrigin(url, this.base)) headers.set(this.secret.name, this.secret.value);
-    return new Request(url, { headers, redirect: 'manual', signal: AbortSignal.timeout(this.timeoutMs) });
-  }
-
-  /**
-   * One GET with redirects followed by hand: the secret header is dropped when a redirect leaves the storefront.
-   * Only the transport call and the body read can fail with TransportFailure (the one error the retry loop retries).
-   */
-  private async send(startUrl: string): Promise<HttpResult> {
-    let url = startUrl;
-    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const request = this.buildRequest(url);
-      let res: Response;
-      try {
-        res = await this.doFetch(request);
-      } catch (e) {
-        throw isTransportError(e) ? new TransportFailure(e) : e;
-      }
-      const location = res.headers.get('location');
-      if (REDIRECT_STATUSES.has(res.status) && location) {
-        await res.body?.cancel();
-        url = redirectTarget(url, location, startUrl);
-        continue;
-      }
-      try {
-        return { status: res.status, headers: res.headers, text: await res.text() };
-      } catch (e) {
-        throw isTransportError(e) ? new TransportFailure(e) : e;
-      }
-    }
-    throw new FetchError(`Too many redirects for ${startUrl}`);
   }
 }
