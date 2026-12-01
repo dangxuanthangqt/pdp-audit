@@ -49,15 +49,16 @@ export default async function SeasonPage({ params, searchParams }: Props) {
         }
       />
       <RuleProblemNotice status={rules} />
-      <p className="text-sm text-foreground-body">
-        <Link href="/season" className="underline">‹ Tất cả các dịp</Link> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index.
+      <p className="max-w-prose text-sm text-pretty text-muted-foreground">
+        <Link href="/season" className="font-medium text-foreground underline underline-offset-4">‹ Tất cả các dịp</Link> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index.
         Trang PDP chỉ được mở khi nhãn Flash Sale có thể đổi kết quả giá. Mở từng collection để quét và check sản phẩm riêng của nó.
       </p>
       <SeasonPartA view={view} />
-      <h2 className="font-heading text-lg font-semibold text-foreground">
+      {/* Same heading as the Panel titles (panel.tsx): Part B's listing is its own card, so the heading sits above it. */}
+      <h2 className="text-lg font-semibold text-heading">
         B. Chưa nằm trong collection {view.title} nào
         <EnglishTerm>{`Not yet in any ${view.title} collection`}</EnglishTerm>
-        <span className="ml-2 text-sm font-normal text-foreground-muted">(dịp Odoo = {view.title}, đang bán trên site)</span>
+        <span className="ml-2 text-sm font-normal text-muted-foreground">(dịp Odoo = {view.title}, đang bán trên site)</span>
       </h2>
       <SeasonPartBNotice view={view} />
       <ProductListing view={view} filters={filters} />

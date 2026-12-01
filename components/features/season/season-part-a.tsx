@@ -2,45 +2,52 @@ import Link from 'next/link';
 import { ProgressBar } from '@/components/features/shared/progress-bar';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { EnglishTerm, Panel } from '@/components/features/shared/panel';
+import { cn } from '@/lib/ui/cn';
 import type { SeasonView } from '@/lib/views/types';
+
+/** Header cells as the shared DataTable (data-table.tsx). Short columns hug their content; "Collection" takes the rest. */
+const TH = 'border-b border-border bg-surface px-3 py-2 text-left text-xs font-medium whitespace-nowrap text-muted-foreground';
+const TD = 'px-3 py-2 whitespace-nowrap';
+/** Thousands separator like /collections (collections-table.tsx). */
+const count = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('en-US'));
 
 /** Part A: seasonal collections (home-page collections whose title or handle matches an occasion keyword). */
 export function SeasonPartA({ view }: { view: SeasonView }) {
   const collections = view.season.collections;
   return (
-    <Panel
-      id="season-part-a"
-      title={<>A. Collection theo mùa<EnglishTerm>Seasonal collections</EnglishTerm></>}
-      hint={<span lang="en">title or handle matches: {view.keywords.join(', ')}</span>}
-    >
+    <Panel id="season-part-a" title={<>A. Collection theo mùa<EnglishTerm>Seasonal collections</EnglishTerm></>}>
+      {/* The keywords sat in the panel title and broke it over four lines at 375px: their own muted line now. */}
+      <p lang="en" className="-mt-1 text-xs text-pretty text-muted-foreground">title or handle matches: {view.keywords.join(', ')}</p>
       {collections.length ? (
-        <div role="region" aria-label="Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative overflow-x-auto">
-          <table className="w-full min-w-[44rem] border-collapse text-sm">
+        <div role="region" aria-label="Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)" tabIndex={0} className="relative @container overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
             <caption className="sr-only">Collection theo mùa của {view.title}</caption>
             <thead>
-              <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
-                <th scope="col" className="px-2 py-2">Collection</th>
-                <th scope="col" className="px-2 py-2 text-right">Sản phẩm</th>
-                <th scope="col" className="px-2 py-2 text-right">Lỗi</th>
-                <th scope="col" className="px-2 py-2 text-right">Kiểm thủ công</th>
-                <th scope="col" className="px-2 py-2">Done</th>
-                <th scope="col" className="px-2 py-2">Lần quét cuối</th>
-                <th scope="col" className="px-2 py-2">Danh sách sản phẩm</th>
+              <tr>
+                {/* Pinned while the table scrolls sideways (R9), at most ~40% of a narrow frame. */}
+                <th scope="col" className={cn(TH, 'sticky left-0 z-[1] min-w-40')}>Collection</th>
+                <th scope="col" className={cn(TH, 'w-px text-right')}>Sản phẩm</th>
+                <th scope="col" className={cn(TH, 'w-px text-right')}>Lỗi</th>
+                <th scope="col" className={cn(TH, 'w-px text-right')}>Kiểm thủ công</th>
+                <th scope="col" className={cn(TH, 'w-px')}>Done</th>
+                <th scope="col" className={cn(TH, 'w-px')}>Lần quét cuối</th>
+                <th scope="col" className={cn(TH, 'w-px')}>Danh sách sản phẩm</th>
               </tr>
             </thead>
             <tbody>
               {collections.map((c) => (
-                <tr key={c.handle} className="border-b border-border">
-                  <td className="px-2 py-2">
-                    <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="font-semibold">{c.title}</Link>
-                    <span className="num ml-2 text-xs text-foreground-muted">{c.handle}</span>
+                <tr key={c.handle} className="border-b border-border align-top">
+                  {/* Two tiers: name over handle. A thin edge marks the pinned column while it scrolls (below @4xl). */}
+                  <td className="sticky left-0 z-[1] max-w-64 bg-surface px-3 py-2 @max-2xl:max-w-40 @max-4xl:shadow-[inset_-1px_0_0_var(--color-border)]">
+                    <Link href={`/collections/${encodeURIComponent(c.handle)}`} className="font-medium text-pretty hover:underline">{c.title}</Link>
+                    <span className="num block truncate text-xs text-muted-foreground" title={c.handle}>{c.handle}</span>
                   </td>
-                  <td className="num px-2 py-2 text-right">{c.products ?? ''}</td>
-                  <td className="num px-2 py-2 text-right">{c.scanned ? c.fail : ''}</td>
-                  <td className="num px-2 py-2 text-right">{c.scanned ? c.manual : ''}</td>
-                  <td className="px-2 py-2">{c.loaded && c.products ? <ProgressBar done={c.done} total={c.products} label={`Tiến độ Done của ${c.title}`} /> : null}</td>
-                  <td className="px-2 py-2 text-xs">{c.last_scanned_at ? formatTimestamp(c.last_scanned_at) : 'Chưa quét'}</td>
-                  <td className="px-2 py-2 text-xs">{!c.loaded ? 'Chưa tải' : c.stale ? 'Cũ hơn 24 giờ' : 'Mới'}</td>
+                  <td className={cn(TD, 'num text-right')}>{count(c.products)}</td>
+                  <td className={cn(TD, 'num text-right')}>{c.scanned ? count(c.fail) : ''}</td>
+                  <td className={cn(TD, 'num text-right')}>{c.scanned ? count(c.manual) : ''}</td>
+                  <td className={TD}>{c.loaded && c.products ? <ProgressBar done={c.done} total={c.products} label={`Tiến độ Done của ${c.title}`} /> : null}</td>
+                  <td className={cn(TD, 'num text-xs')}>{c.last_scanned_at ? formatTimestamp(c.last_scanned_at) : 'Chưa quét'}</td>
+                  <td className={cn(TD, 'text-xs')}>{!c.loaded ? 'Chưa tải' : c.stale ? 'Cũ hơn 24 giờ' : 'Mới'}</td>
                 </tr>
               ))}
             </tbody>
