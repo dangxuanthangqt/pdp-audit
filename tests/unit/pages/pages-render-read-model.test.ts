@@ -25,6 +25,8 @@ import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-
 vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => h('img', { src, alt }) }));
 vi.mock('next/navigation', async (orig) => (await import('./navigation-mock')).navigationMock(await orig<object>()));
 vi.mock('@/components/features/dashboard/load-dashboard', () => ({ loadDashboard: vi.fn() }));
+// The new-Odoo-values banner is an async server component that reads the database (own test: unknown-odoo-values-banner.test.ts).
+vi.mock('@/components/features/dashboard/unknown-odoo-values-banner', () => ({ UnknownOdooValuesBanner: () => null }));
 vi.mock('@/components/features/collection-detail/load-collection', () => ({ loadCollection: vi.fn() }));
 vi.mock('@/components/features/product-detail/load-product', () => ({ loadProduct: vi.fn() }));
 vi.mock('@/components/features/season/load-season', () => ({ loadSeason: vi.fn(), loadSeasonPanel: vi.fn() }));

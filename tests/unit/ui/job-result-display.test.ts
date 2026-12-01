@@ -44,6 +44,32 @@ describe('jobResultView', () => {
     expect(jobResultView(null)).toEqual({ message: null, lines: [] });
     expect(jobResultView({ message: 42, lines: 'x', check: { reopened: 'nope' }, summary: [] })).toEqual({ message: null, lines: [] });
   });
+
+  it('odoo-load: one Vietnamese line per new Odoo value, then how many more the job saw', () => {
+    const v = jobResultView({
+      message: 'Odoo export loaded',
+      unknownValues: [{ field: 'license_name', value: 'Bluey', products: 12 }, { field: 'recipient', value: 'For Grandpa', products: 1 }],
+      unknownValuesTotal: 5,
+    });
+    expect(v.lines).toEqual([
+      'Giá trị Odoo mới (5):',
+      "  Odoo có giá trị license_name mới: 'Bluey' (12 sản phẩm)",
+      "  Odoo có giá trị recipient mới: 'For Grandpa' (1 sản phẩm)",
+      '  … và 3 giá trị khác',
+    ]);
+  });
+
+  it('odoo-load: at most 50 value lines; no "more" line when the job listed them all; an older result adds nothing', () => {
+    const many = Array.from({ length: 60 }, (_, i) => ({ field: 'category', value: `c${i}`, products: 1 }));
+    const capped = jobResultView({ unknownValues: many, unknownValuesTotal: 60 }).lines;
+    expect(capped.filter((l) => l.startsWith('  Odoo có giá trị'))).toHaveLength(50);
+    expect(capped.at(-1)).toBe('  … và 10 giá trị khác');
+    const all = jobResultView({ unknownValues: [{ field: 'occasion', value: 'Diwali', products: 3 }], unknownValuesTotal: 1 }).lines;
+    expect(all).toEqual(['Giá trị Odoo mới (1):', "  Odoo có giá trị occasion mới: 'Diwali' (3 sản phẩm)"]);
+    expect(jobResultView({ message: 'Odoo export loaded', unknownValues: [], unknownValuesTotal: 0 }).lines).toEqual([]);
+    expect(jobResultView({ message: 'Odoo export loaded' }).lines).toEqual([]);
+    expect(jobResultView({ unknownValues: 'nope', unknownValuesTotal: 'x' }).lines).toEqual([]);
+  });
 });
 
 describe('the snapshot carries the result', () => {

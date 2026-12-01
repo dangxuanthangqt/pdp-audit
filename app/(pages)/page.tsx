@@ -7,6 +7,7 @@ import { MissingReferencesPanel } from '@/components/features/dashboard/missing-
 import { ReopenedPanel } from '@/components/features/dashboard/reopened-panel';
 import { ReviewTiles } from '@/components/features/dashboard/review-tiles';
 import { TodoQueue } from '@/components/features/dashboard/todo-queue';
+import { UnknownOdooValuesBanner } from '@/components/features/dashboard/unknown-odoo-values-banner';
 import { SeasonPanel } from '@/components/features/season/season-panel';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { jobDisabledReason, readRuleStatus, ruleStatusFromData, RuleProblemNotice } from '@/components/features/shared/rule-status';
@@ -50,6 +51,7 @@ export default async function DashboardPage() {
         now={new Date()}
         jobDisabledReason={reason}
       />
+      <UnknownOdooValuesBanner />
       <JobStrip />
       {/* One region for every summary number: E2E and axe find the tiles by this name. */}
       <section aria-label="Số liệu tổng" className="dash-stats flex flex-col gap-5">
