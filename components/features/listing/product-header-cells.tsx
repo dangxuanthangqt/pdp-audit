@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, ExternalLink, History, Undo2 } from 'lucide-react';
+import { CheckCircle2, ChevronRight, ExternalLink, History, Undo2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import { useToast } from '@/components/ui/toast';
 import { StatusBadge } from '@/components/status/status-badge';
 import { cn } from '@/lib/ui/cn';
 import type { ProductView } from '@/lib/views/types';
+import { IN_ROW_HOVER, SUMMARY, SUMMARY_CHEVRON } from './check-details';
 import { useListing } from './listing-context';
 
 const WORST_BORDER: Record<string, string> = {
@@ -29,10 +30,10 @@ const THUMB_COUNT = 5;
 export function ProductTitleCell({ product }: { product: ProductView }) {
   return (
     <div className={cn('flex flex-col gap-1 border-l-4 pl-2', WORST_BORDER[product.worst] ?? 'border-border', product.done && 'opacity-70')}>
-      <Link href={`/products/${encodeURIComponent(product.handle)}`} className="font-heading text-sm font-semibold wrap-anywhere text-foreground hover:underline">
+      <Link href={`/products/${encodeURIComponent(product.handle)}`} className="inline-block py-0.5 font-heading text-sm font-semibold text-pretty wrap-anywhere text-foreground underline-offset-2 hover:underline">
         {product.title}
       </Link>
-      <a href={product.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 w-fit items-center gap-1 text-xs">
+      <a href={product.url} target="_blank" rel="noopener noreferrer" className={cn('-mx-1 inline-flex min-h-6 w-fit items-center gap-1 rounded-button px-1 text-xs text-muted-foreground hover:text-foreground', IN_ROW_HOVER)}>
         Mở trang trên lovepop.com
         <ExternalLink aria-hidden="true" className="size-3" />
         <span className="sr-only">(tab mới)</span>
@@ -46,14 +47,14 @@ export function ThumbsCell({ product }: { product: ProductView }) {
   const listing = useListing();
   if (!product.thumbs.length) return <span className="text-xs text-foreground-muted">Chưa có ảnh</span>;
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="flex flex-nowrap gap-1">
       {product.thumbs.slice(0, THUMB_COUNT).map((src, i) => (
         <button
           key={src}
           type="button"
           onClick={() => listing.openImage(product, i)}
           aria-label={`Xem ảnh ${i + 1} của ${product.title}`}
-          className="relative size-9 shrink-0 overflow-hidden rounded-control border border-border hover:border-border-strong"
+          className="relative size-9 shrink-0 overflow-hidden rounded-control border border-border transition-[filter] hover:brightness-95"
         >
           {/* unoptimized: `thumbs` already asks the Shopify CDN for a 240 px rendition; a srcset of every device width would add ~3 KB of HTML per thumbnail */}
           <Image src={src} alt="" fill unoptimized className="object-cover" />
@@ -63,17 +64,18 @@ export function ThumbsCell({ product }: { product: ProductView }) {
   );
 }
 
-const PILL = 'inline-flex items-center rounded-button px-2 py-0.5 text-xs font-semibold';
+/** Local pills share the StatusBadge recipe (M7: pill, weight 500, hairline ring), each keeping its own colour. */
+export const PILL = 'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-foreground/5 ring-inset';
 
 /** SKU · configuration · license · price · stock · Flash Sale, then the membership note and the description. */
 export function ProductMetaCell({ product }: { product: ProductView }) {
   return (
-    <div className="flex flex-col gap-1 text-xs text-foreground-body">
+    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
       <p className="wrap-anywhere">
         <span className="num">SKU {product.sku || '–'}</span> · {product.configuration || '–'} · {product.license || '–'}
       </p>
       <p className="flex flex-wrap items-center gap-1.5">
-        <span className="num font-semibold text-foreground">{product.price}</span>
+        <span className="num font-semibold text-foreground tabular-nums">{product.price}</span>
         {product.compare_at ? <span className="num line-through">{product.compare_at}</span> : null}
         {product.available ? <span>Còn hàng</span> : <span className={cn(PILL, 'bg-status-manual-bg text-status-manual')}>Hết hàng</span>}
         {product.flash_sale ? <span className={cn(PILL, 'bg-status-pending-bg text-status-pending')}>Flash Sale</span> : null}
@@ -89,10 +91,11 @@ export function ProductMetaCell({ product }: { product: ProductView }) {
         </p>
       ) : null}
       <details>
-        <summary className="inline-flex min-h-6 items-center font-semibold text-link">
+        <summary className={cn(SUMMARY, IN_ROW_HOVER)}>
+          <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
           Mô tả{product.cover || product.inside ? ` · Cover: ${product.cover || '–'} · Inside: ${product.inside || '–'}` : ''}
         </summary>
-        <p lang="en" role="region" aria-label={`Mô tả của ${product.title}`} tabIndex={0} className="mt-1 max-h-40 overflow-auto whitespace-pre-line text-foreground-body">
+        <p lang="en" role="region" aria-label={`Mô tả của ${product.title}`} tabIndex={0} className="mt-1.5 max-h-40 overflow-auto rounded-lg bg-surface-hover p-2 whitespace-pre-line text-muted-foreground">
           {product.description_text || '(no description)'}
         </p>
       </details>

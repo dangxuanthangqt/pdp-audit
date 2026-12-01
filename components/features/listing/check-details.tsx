@@ -1,4 +1,6 @@
+import { ChevronRight } from 'lucide-react';
 import { z } from 'zod';
+import { cn } from '@/lib/ui/cn';
 import type { ProductRow } from '@/lib/views/types';
 
 // `detail` is free-form JSON written by the checks. Only the keys the Python UI showed are read, and each is validated:
@@ -15,6 +17,13 @@ const Detail = z.object({
 
 type DetailSource = Pick<ProductRow, 'basis' | 'detail'>;
 
+/** Disclosure toggle in a table row ("Chi tiết", "Mô tả"): weight 500, muted, hover a step over the row hover (I10). */
+export const SUMMARY = 'list-none [&::-webkit-details-marker]:hidden -mx-1 inline-flex min-h-6 w-fit cursor-pointer items-center gap-1 rounded-button px-1 font-medium text-muted-foreground hover:text-foreground';
+/** Chevron of SUMMARY, turned down while its <details> is open. */
+export const SUMMARY_CHEVRON = 'size-3.5 shrink-0 transition-transform motion-reduce:transition-none [details[open]>summary>&]:rotate-90';
+/** In-row controls hover a step darker than the row's own hover (I10: --item-hover would vanish into it). */
+export const IN_ROW_HOVER = 'transition-colors hover:bg-foreground/8';
+
 /** Whether `detail_block` has anything to show for this row. */
 export function hasCheckDetails(row: DetailSource): boolean {
   const d = Detail.parse(row.detail);
@@ -26,7 +35,10 @@ export function CheckDetails({ row }: { row: DetailSource }) {
   if (!hasCheckDetails(row)) return null;
   return (
     <details className="text-xs">
-      <summary className="inline-flex min-h-6 items-center font-semibold text-link">Chi tiết</summary>
+      <summary className={cn(SUMMARY, IN_ROW_HOVER)}>
+        <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
+        Chi tiết
+      </summary>
       <CheckDetailsBody row={row} />
     </details>
   );
@@ -36,7 +48,7 @@ export function CheckDetails({ row }: { row: DetailSource }) {
 export function CheckDetailsBody({ row }: { row: DetailSource }) {
   const d = Detail.parse(row.detail);
   return (
-    <div lang="en" className="mt-1 flex flex-col gap-1 text-foreground-body">
+    <div lang="en" className="mt-1.5 space-y-1 text-muted-foreground">
       {row.basis.length ? <p>Basis: {row.basis.join(' · ')}</p> : null}
       {d.peer_group ? <p>Peer group: {d.peer_group}</p> : null}
       {d.words?.length ? <p>Words to check: {d.words.join(', ')}</p> : null}
@@ -55,7 +67,7 @@ export function CheckDetailsBody({ row }: { row: DetailSource }) {
           {d.handles.map((h, i) => (
             <span key={h}>
               {i > 0 ? ', ' : ''}
-              <a href={`https://www.lovepop.com/products/${encodeURIComponent(h)}`} target="_blank" rel="noopener noreferrer" className="underline">
+              <a href={`https://www.lovepop.com/products/${encodeURIComponent(h)}`} target="_blank" rel="noopener noreferrer" className="underline decoration-foreground/30 underline-offset-2 hover:decoration-foreground">
                 {h}
               </a>
             </span>

@@ -1,10 +1,12 @@
 'use client';
 
+import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { ApiError, apiGet } from '@/components/features/shared/api-client';
-import { CheckDetailsBody } from './check-details';
+import { cn } from '@/lib/ui/cn';
+import { CheckDetailsBody, IN_ROW_HOVER, SUMMARY, SUMMARY_CHEVRON } from './check-details';
 
 const ProductRows = z.object({
   rows: z.array(z.object({ item: z.string(), basis: z.array(z.string()), detail: z.record(z.string(), z.unknown()) })),
@@ -33,15 +35,18 @@ export function DeferredCheckDetails({ handle, item }: { handle: string; item: s
 
   return (
     <details className="text-xs" onToggle={(e) => { if (e.currentTarget.open && state.kind === 'idle') void load(); }}>
-      <summary className="inline-flex min-h-6 items-center font-semibold text-link">Chi tiết</summary>
-      {state.kind === 'loading' ? <p role="status" className="mt-1 text-foreground-muted">Đang tải chi tiết…</p> : null}
+      <summary className={cn(SUMMARY, IN_ROW_HOVER)}>
+        <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
+        Chi tiết
+      </summary>
+      {state.kind === 'loading' ? <p role="status" className="mt-1.5 text-muted-foreground">Đang tải chi tiết…</p> : null}
       {state.kind === 'error' ? (
-        <div role="alert" className="mt-1 flex flex-wrap items-center gap-2 text-status-fail">
+        <div role="alert" className="mt-1.5 flex flex-wrap items-center gap-2 text-status-fail">
           Không tải được chi tiết: {state.message}
-          <Button variant="ghost" size="sm" onClick={() => void load()}>Thử lại</Button>
+          <Button variant="secondary" size="sm" className="not-disabled:not-aria-busy:hover:bg-foreground/8" onClick={() => void load()}>Thử lại</Button>
         </div>
       ) : null}
-      {state.kind === 'loaded' ? (state.row ? <CheckDetailsBody row={state.row} /> : <p className="mt-1 text-foreground-muted">Không còn chi tiết cho dòng này.</p>) : null}
+      {state.kind === 'loaded' ? (state.row ? <CheckDetailsBody row={state.row} /> : <p className="mt-1.5 text-muted-foreground">Không còn chi tiết cho dòng này.</p>) : null}
     </details>
   );
 }

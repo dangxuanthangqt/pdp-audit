@@ -20,5 +20,5 @@ export const LISTING_COLUMNS: readonly DataTableColumn<ListingRow>[] = col.colum
   col.display({ id: 'note', header: 'Ghi chú', enableSorting: false, cell: onlyCheck((r) => <CheckNoteCell product={r.product} row={r.row} />) }),
 ]) as unknown as readonly DataTableColumn<ListingRow>[];
 
-/** With the 44 px checkbox column: 1104 px, which fits the 1130 px of page content at 1440 px wide and scrolls sideways below that. */
-export const LISTING_COLUMN_WIDTHS = { item: 180, site: 150, rule: 190, result: 210, review: 180, note: 150 } as const;
+/** With the 44 px checkbox column: 956 px, the table card at 1280 px wide with the sidebar open minus its 8 px always-visible scrollbar (DESIGN.md); narrower screens scroll sideways. */
+export const LISTING_COLUMN_WIDTHS = { item: 140, site: 130, rule: 182, result: 182, review: 150, note: 128 } as const;

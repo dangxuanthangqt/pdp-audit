@@ -1,10 +1,11 @@
 'use client';
 
 import { CheckCircle2, Wrench } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { BulkActionBar, type BulkAction } from '@/components/data-table/bulk-action-bar';
 import { DataTable, type RowSelectionState } from '@/components/data-table/data-table';
 import { ImageLightbox } from '@/components/media/image-lightbox';
+import { Checkbox } from '@/components/ui/checkbox';
 import { EmptyState } from '@/components/ui/empty-state';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import { REVIEW_META } from '@/lib/ui/review-meta';
@@ -22,6 +23,9 @@ interface ListingTableProps {
   /** The "show Done products" filter is on: a product marked Done stays in the list. */
   showDone: boolean;
   label: string;
+  /** Tool row above the table: left side (the "Đang hiện …" count) and extra actions on the right. */
+  toolbarStart?: ReactNode;
+  toolbarEnd?: ReactNode;
 }
 
 const rowLabel = (row: ListingRow): string =>
@@ -30,9 +34,10 @@ const rowLabel = (row: ListingRow): string =>
 /** Product headers and the folded-PASS line span the row; check rows use the columns. */
 const renderFullRow = (r: ListingRow) =>
   r.kind === 'product' ? <ProductHeaderRow product={r.product} /> : r.kind === 'summary' ? <SummaryCell product={r.product} count={r.count} expanded={r.expanded} /> : undefined;
-const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-muted/50' : undefined);
+// Product rows on the page mint (--surface-hover), apart from the --item-hover a check row takes on hover (I10).
+const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-surface-hover' : undefined);
 
-export function ListingTable({ products, showDone, label }: ListingTableProps) {
+export function ListingTable({ products, showDone, label, toolbarStart, toolbarEnd }: ListingTableProps) {
   const { collapse, setCollapse } = useCollapsePreference();
   const state = useListingState(products, showDone);
   const [selection, setSelection] = useState<RowSelectionState>({});
@@ -63,11 +68,17 @@ export function ListingTable({ products, showDone, label }: ListingTableProps) {
   return (
     <ListingProvider value={state.actions}>
       <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex min-h-11 items-center gap-2">
-          <input id="collapse-pass" type="checkbox" checked={collapse} onChange={(e) => setCollapse(e.target.checked)} className="size-[18px] accent-primary" />
-          <label htmlFor="collapse-pass" className="text-sm font-semibold text-foreground">
-            Thu gọn các dòng đạt
-          </label>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="min-w-0">{toolbarStart}</div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="-ml-3 flex items-center">
+              <Checkbox id="collapse-pass" aria-label="Thu gọn các dòng đạt" checked={collapse} onChange={(e) => setCollapse(e.target.checked)} />
+              <label htmlFor="collapse-pass" className="cursor-pointer text-sm font-medium text-foreground">
+                Thu gọn các dòng đạt
+              </label>
+            </div>
+            {toolbarEnd}
+          </div>
         </div>
         <DataTable<ListingRow>
           data={rows}

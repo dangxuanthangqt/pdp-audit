@@ -7,7 +7,9 @@ import { ReviewStatusSelect } from '@/components/status/review-status-select';
 import { StatusBadge } from '@/components/status/status-badge';
 import { REVIEW_STATUSES, type ReviewStatus } from '@/lib/checks/model';
 import type { ProductRow, ProductView } from '@/lib/views/types';
-import { CheckDetails } from './check-details';
+import { cn } from '@/lib/ui/cn';
+import { CheckDetails, IN_ROW_HOVER } from './check-details';
+import { PILL } from './product-header-cells';
 import { DeferredCheckDetails } from './deferred-check-details';
 import { effectiveRow, useListing } from './listing-context';
 
@@ -20,7 +22,7 @@ export function useEffectiveRow(product: ProductView, row: ProductRow): ProductR
 }
 
 export function CheckItemCell({ row }: { row: ProductRow }) {
-  return <span className="block pl-4 font-semibold text-foreground">{row.label}</span>;
+  return <span className="block pl-4 font-medium text-foreground">{row.label}</span>;
 }
 
 export function CheckSiteCell({ row }: { row: ProductRow }) {
@@ -30,7 +32,7 @@ export function CheckSiteCell({ row }: { row: ProductRow }) {
 /** The rule text and its "Chi tiết"; a row whose detail the page left out (`detail_deferred`) loads it when opened. */
 export function CheckRuleCell({ handle, row }: { handle: string; row: ProductRow }) {
   return (
-    <div lang="en" className="flex flex-col gap-1 text-xs text-foreground-body">
+    <div lang="en" className="flex flex-col gap-1 text-xs text-muted-foreground">
       <span className="wrap-anywhere">{row.rule_text || '–'}</span>
       {row.detail_deferred ? <DeferredCheckDetails handle={handle} item={row.item} /> : <CheckDetails row={row} />}
     </div>
@@ -44,19 +46,19 @@ export function CheckResultCell({ product, row }: { product: ProductView; row: P
     <div className="flex flex-col items-start gap-1">
       <StatusBadge status={shown.status} size="sm" />
       {shown.reason ? (
-        <span lang="en" className="text-xs wrap-anywhere text-foreground-body">
+        <span lang="en" className="text-xs wrap-anywhere text-muted-foreground">
           {shown.reason}
         </span>
       ) : null}
       {shown.changed_since_review ? <ResultChangedBadge /> : null}
       {shown.fixed_but_failing ? (
-        <span className="inline-flex items-center gap-1.5 rounded-button bg-status-fail-bg px-2 py-0.5 text-xs font-semibold text-status-fail">
+        <span className={cn(PILL, 'bg-status-fail-bg text-status-fail')}>
           <AlertTriangle aria-hidden="true" className="size-3.5 shrink-0" />
           Đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi
         </span>
       ) : null}
       {shown.rule_wrong ? (
-        <span className="inline-flex items-center gap-1.5 rounded-button bg-status-skipped-bg px-2 py-0.5 text-xs font-semibold text-status-skipped">
+        <span className={cn(PILL, 'bg-status-skipped-bg text-status-skipped')}>
           <Ban aria-hidden="true" className="size-3.5 shrink-0" />
           Đã báo quy tắc sai
         </span>
@@ -92,7 +94,7 @@ export function SummaryCell({ product, count, expanded }: { product: ProductView
       type="button"
       aria-expanded={expanded}
       onClick={() => listing.toggleExpanded(product.handle)}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-control pl-4 text-left text-sm font-semibold text-status-pass hover:underline"
+      className={cn('ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-button px-2 text-left text-sm font-medium text-status-pass', IN_ROW_HOVER)}
     >
       <Icon aria-hidden="true" className="size-4 shrink-0" />
       {expanded ? `Ẩn ${count} check đạt hoặc không áp dụng` : `${count} check đạt hoặc không áp dụng, bấm để hiện`}

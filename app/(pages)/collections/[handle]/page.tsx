@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CollectionActions } from '@/components/features/collection-detail/collection-actions';
+import { CollectionActions, DoneAllPassAction } from '@/components/features/collection-detail/collection-actions';
 import { BubbleTable } from '@/components/features/collection-detail/bubble-table';
 import { CollectionSummary } from '@/components/features/collection-detail/collection-summary';
 import { loadCollection } from '@/components/features/collection-detail/load-collection';
@@ -36,18 +36,19 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       <PageHeader
         title={view.title}
         crumbs={detailCrumbs({ label: 'Collections', href: '/collections' }, view.title)}
-        actions={<CollectionActions handle={view.handle} scanned={view.scanned} allPassCount={view.all_pass_keys.length} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} />}
+        actions={<CollectionActions handle={view.handle} scanned={view.scanned} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} />}
       />
       <RuleProblemNotice status={rules} />
-      <CollectionSummary view={view} />
-      <p className="text-sm text-foreground-body">
-        Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code>/check-images {view.handle}</code>
-      </p>
+      <CollectionSummary view={view}>
+        <p>
+          Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code className="rounded-md bg-surface-hover px-1.5 py-0.5 text-xs text-foreground">/check-images {view.handle}</code>
+        </p>
+      </CollectionSummary>
       <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} />
       {view.scanned ? (
-        <ProductListing view={view} filters={filters} />
+        <ProductListing view={view} filters={filters} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
       ) : (
-        <div className="rounded-card border border-border bg-card">
+        <div className="rounded-card bg-surface shadow-card">
           <EmptyState title="Collection này chưa được quét" description="Bấm Quét collection ở trên (khoảng 1 giây mỗi sản phẩm)." />
         </div>
       )}

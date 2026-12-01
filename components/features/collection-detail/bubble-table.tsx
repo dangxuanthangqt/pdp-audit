@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { formatTimestamp } from '@/components/features/shared/format';
 import type { ChildRow } from '@/lib/views/types';
@@ -12,16 +13,17 @@ interface BubbleTableProps {
 export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
   if (!items.length) return null;
   return (
-    <details open className="rounded-card border border-border bg-card p-4">
-      <summary className="min-h-6 font-heading font-semibold text-foreground">
+    <details open className="rounded-card bg-surface p-4 shadow-card sm:p-5">
+      <summary className="-mx-1 flex min-h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-button px-1 font-heading font-semibold text-heading transition-colors hover:bg-foreground/8 [&::-webkit-details-marker]:hidden">
+        <ChevronRight aria-hidden="true" className="size-4 shrink-0 transition-transform motion-reduce:transition-none [details[open]>summary>&]:rotate-90" />
         Bubble trên trang {parentTitle} ({items.length})
         {source === 'manual' ? <span className="ml-2 text-sm font-normal text-foreground-muted">danh sách nhập tay (CSDL), trang chưa được đọc</span> : null}
       </summary>
       <div className="relative mt-3 overflow-x-auto" role="region" aria-label="Bảng bubble (cuộn ngang nếu thiếu chỗ)" tabIndex={0}>
-        <table className="w-full min-w-[40rem] border-collapse text-sm">
+        <table className="w-full min-w-[40rem] border-collapse text-sm [&_.num]:tabular-nums">
           <caption className="sr-only">Bubble của collection {parentTitle}</caption>
           <thead>
-            <tr className="border-b border-border-strong text-left font-heading text-xs text-foreground">
+            <tr className="border-b border-border text-left text-xs text-muted-foreground [&>th]:px-3 [&>th]:py-2.5 [&>th]:font-medium">
               <th scope="col" className="px-2 py-2">Bubble</th>
               <th scope="col" className="px-2 py-2">Collection</th>
               <th scope="col" className="px-2 py-2 text-right">Sản phẩm</th>
@@ -33,7 +35,7 @@ export function BubbleTable({ items, source, parentTitle }: BubbleTableProps) {
           </thead>
           <tbody>
             {items.map((k) => (
-              <tr key={k.handle} className="border-b border-border">
+              <tr key={k.handle} className="border-b border-border last:border-0 [&>td]:px-3 [&>td]:py-2.5">
                 <td className="px-2 py-2">{k.label ?? '–'}</td>
                 <td className="px-2 py-2">
                   <Link href={`/collections/${encodeURIComponent(k.handle)}`} className="num">

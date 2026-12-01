@@ -19,16 +19,16 @@ export function ListingPager({ basePath, query, page, pages }: ListingPagerProps
     if (p > 1) q.set('page', String(p));
     return hrefWithQuery(basePath, q.toString());
   };
-  const link = cn(buttonVariants({ variant: 'secondary', size: 'sm' }));
+  const link = cn(buttonVariants({ variant: 'ghost', size: 'sm' }));
   return (
-    <nav aria-label="Phân trang" className="flex items-center justify-center gap-3">
+    <nav aria-label="Phân trang" className="flex flex-wrap items-center justify-end gap-2">
       {page > 1 ? (
         <Link href={href(page - 1)} className={link}>
           <ChevronLeft aria-hidden="true" />
           Trang trước
         </Link>
       ) : null}
-      <p className="text-sm font-semibold text-foreground">
+      <p className="px-2 text-sm text-muted-foreground tabular-nums">
         Trang {page} / {pages}
       </p>
       {page < pages ? (
