@@ -28,6 +28,7 @@
     "db:backup": "tsx scripts/backup.ts",
     "db:migrate-python": "tsx scripts/migrate-from-python.ts",
     "compare:python": "tsx scripts/compare-with-python.ts",
+    "export:reviews": "tsx scripts/export-reviews.ts",
     "cli": "tsx scripts/cli.ts"
   },
   "dependencies": {
