@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { filterOdooRows, odooConfigurations, parseOdooDataFilters } from '@/components/features/odoo-data/odoo-data-filters';
-import { loadOdooData, loadOdooProduct } from '@/components/features/odoo-data/load-odoo-data';
+import { loadOdooData, loadOdooPreview, loadOdooProduct } from '@/components/features/odoo-data/load-odoo-data';
 import { closeDb, getDbHandle } from '@/lib/db/client';
 import { setMeta } from '@/lib/scan/meta';
 import { insertOdoo } from '../../helpers/builders';
@@ -47,6 +47,20 @@ describe('loadOdooData', () => {
       { sku: 'LP1', name: 'Holiday Penguin', configuration: 'Plushpop Card', product_type: 'Removable Plushpop Card', active_online: true, retail_price: 19, shopify_status: 'active', launch_date: '2026-01-05' },
       { sku: 'LP2', name: 'Tree Pop-Up', configuration: 'Lovepop Card', product_type: null, active_online: false, retail_price: 13.5, shopify_status: null, launch_date: null },
     ]);
+  });
+});
+
+describe('loadOdooPreview', () => {
+  it('counts every product and the active online ones but returns only the first rows, in file order', async () => {
+    seed();
+    const r = await loadOdooPreview(1);
+    if (r.state !== 'ok') throw new Error('not ok');
+    expect(r.data).toMatchObject({ total: 2, active_online: 1, source: { name: 'odoo-export.xlsx' } });
+    expect(r.data.rows.map((x) => x.sku)).toEqual(['LP1']);
+  });
+
+  it('is zero products, not an error, before any load', async () => {
+    expect(await loadOdooPreview(8)).toMatchObject({ state: 'ok', data: { total: 0, active_online: 0, rows: [] } });
   });
 });
 

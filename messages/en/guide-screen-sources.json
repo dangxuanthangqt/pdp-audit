@@ -14,9 +14,10 @@
     "jobsPanel": "Three buttons for jobs that fetch data, and a box to scan one collection. The job's progress, then its result, show right below the button you pressed.",
     "jobHistory": "A table of the latest 50 jobs, newest on top, including jobs started on the Dashboard, Season, inside a collection or on Image check.",
     "rateLimitLog": "The evidence of every time lovepop.com blocked the tool: when, which page, what the server answered. IT needs this table to find the cause.",
-    "odooDataLink": "The button in the corner of the Odoo file box: it opens the page that lists the products of the loaded file.",
+    "odooDataLink": "The button right under the preview table: it opens the full page with search and filters.",
     "odooDataPage": "A view-only page: the products of the most recently loaded Odoo file, with a line saying which file, exported when and loaded when. Every load replaces all earlier data, so only the latest file is here; older files cannot be browsed.",
-    "odooDataDetail": "Click a SKU in the table to open that product's page: every field taken from Odoo (column names stay in English) and the components if it is a bundle. The description is shown as the text in the file, not rendered as a web page."
+    "odooDataDetail": "Click a SKU in the table to open that product's page: every field taken from Odoo (column names stay in English) and the components if it is a bundle. The description is shown as the text in the file, not rendered as a web page.",
+    "odooDataPreview": "Under the upload history: the most recently loaded file, the number of products and the first few of them. Click a SKU to see every field of that product."
   },
   "columns": {
     "colJobNumber": "The job's number, growing in the order jobs were created. This column stays in place when you scroll the table sideways.",

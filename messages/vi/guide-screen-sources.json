@@ -14,9 +14,10 @@
     "jobsPanel": "Ba nút job lấy dữ liệu và ô quét một collection. Tiến độ rồi kết quả của job hiện ngay dưới nút vừa bấm.",
     "jobHistory": "Bảng 50 job gần nhất, mới nhất trên cùng, gồm cả job bấm ở Dashboard, Season, trong một collection hay ở Kiểm tra ảnh.",
     "rateLimitLog": "Bằng chứng từng lần lovepop.com chặn công cụ: lúc nào, trang nào, máy chủ trả gì. IT cần bảng này để tìm nguyên nhân.",
-    "odooDataLink": "Nút ở góc khung File Odoo, mở trang xem các sản phẩm của file đã nạp.",
+    "odooDataLink": "Nút ngay dưới bảng xem trước, mở trang đầy đủ có tìm kiếm và bộ lọc.",
     "odooDataPage": "Trang chỉ để xem: bảng sản phẩm của file Odoo nạp gần nhất, kèm dòng cho biết file nào, xuất ngày nào, nạp lúc nào. Mỗi lần nạp thay toàn bộ dữ liệu cũ nên chỉ có bản mới nhất, file cũ không xem lại ở đây.",
-    "odooDataDetail": "Bấm một SKU trong bảng để mở trang của sản phẩm đó: mọi trường lấy từ Odoo (tên cột giữ tiếng Anh) và các thành phần nếu là bộ. Mô tả hiện đúng như chữ trong file, không dựng thành trang web."
+    "odooDataDetail": "Bấm một SKU trong bảng để mở trang của sản phẩm đó: mọi trường lấy từ Odoo (tên cột giữ tiếng Anh) và các thành phần nếu là bộ. Mô tả hiện đúng như chữ trong file, không dựng thành trang web.",
+    "odooDataPreview": "Nằm dưới lịch sử tải lên: tên file nạp gần nhất, tổng số sản phẩm và vài sản phẩm đầu. Bấm một SKU để xem mọi trường của sản phẩm đó."
   },
   "columns": {
     "colJobNumber": "Số của job, tăng dần theo lúc tạo. Cột này đứng yên khi cuộn bảng sang ngang.",

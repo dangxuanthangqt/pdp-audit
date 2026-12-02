@@ -118,7 +118,6 @@
   "odooData": {
     "title": "Dữ liệu Odoo đã nạp",
     "description": "Xem các sản phẩm trong file Odoo đang dùng để so sánh. Chỉ xem, không sửa được ở đây.",
-    "open": "Xem dữ liệu đã nạp",
     "warnings": "{n, plural, other {Lần nạp này có {shown} cảnh báo}}",
     "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
     "source": {
@@ -161,6 +160,13 @@
       "empty": "(trống)",
       "components": "Thành phần trong bộ",
       "qty": "số lượng {qty}"
+    },
+    "preview": {
+      "title": "Dữ liệu đã nạp",
+      "none": "Chưa có dữ liệu Odoo: tải một file .xlsx lên ở trên.",
+      "summary": "{n, plural, other {File có {shown} sản phẩm, trong đó {online} đang bán online. Dưới đây là {first} sản phẩm đầu.}}",
+      "open": "Xem tất cả, tìm kiếm và lọc",
+      "hint": "Bấm một SKU để xem mọi trường của sản phẩm đó."
     }
   }
 }

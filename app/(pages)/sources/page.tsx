@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
 import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/components/features/shared/rule-status';
+import { loadOdooPreview } from '@/components/features/odoo-data/load-odoo-data';
+import { OdooDataPreview } from '@/components/features/odoo-data/odoo-data-preview';
 import { ActiveJobs } from '@/components/features/sources/active-jobs';
 import { ImportHistory } from '@/components/features/sources/import-history';
 import { JobHistory } from '@/components/features/sources/job-history';
@@ -14,8 +15,10 @@ import { RateLimitPanel } from '@/components/features/sources/rate-limit-panel';
 import { ScanJobForm } from '@/components/features/sources/scan-job-form';
 import { Banner } from '@/components/shell/banner';
 import { PageHeader } from '@/components/shell/page-header';
-import { buttonVariants } from '@/components/ui/button';
 import { formatInteger } from '@/i18n/format-integer';
+
+/** Products listed under the upload history; the rest is one click away on /sources/odoo. */
+const PREVIEW_ROWS = 8;
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SourcesPage() {
-  const loaded = await loadSources();
+  const [loaded, preview] = await Promise.all([loadSources(), loadOdooPreview(PREVIEW_ROWS)]);
   const rules = readRuleStatus();
   const t = await getTranslations('sources');
   const header = <PageHeader title={t('title')} description={t('description')} />;
@@ -47,14 +50,12 @@ export default async function SourcesPage() {
         </Banner>
       ) : null}
       <ActiveJobs ids={active} />
-      <Panel
-        title={t('odoo.title')}
-        id="odoo-upload"
-        actions={<Link href="/sources/odoo" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>{t('odooData.open')}</Link>}
-      >
+      <Panel title={t('odoo.title')} id="odoo-upload">
         <OdooUploadForm />
         <h3 className="mt-2 text-sm font-semibold text-heading">{t('odoo.historyTitle')}</h3>
         <ImportHistory imports={imports} />
+        <h3 id="odoo-data" className="mt-2 scroll-mt-20 text-sm font-semibold text-heading">{t('odooData.preview.title')}</h3>
+        {preview.state === 'ok' ? <OdooDataPreview preview={preview.data} /> : <LoadProblem problem={preview} />}
       </Panel>
       <Panel title={t('jobs.title')} id="job-actions">
         {/* One column, three equal columns from xl (narrower, "Kiểm tra truy cập lovepop.com" would wrap inside its button): each launcher keeps its progress panel under its own button. */}

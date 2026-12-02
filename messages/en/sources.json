@@ -118,7 +118,6 @@
   "odooData": {
     "title": "Imported Odoo data",
     "description": "Browse the products in the Odoo file used for comparison. View only: nothing can be edited here.",
-    "open": "View imported data",
     "warnings": "{n, plural, one {This load had {shown} warning} other {This load had {shown} warnings}}",
     "counts": "{n, plural, other {Showing {shown} of {total} products}}",
     "source": {
@@ -161,6 +160,13 @@
       "empty": "(empty)",
       "components": "Bundle components",
       "qty": "qty {qty}"
+    },
+    "preview": {
+      "title": "Loaded data",
+      "none": "No Odoo data yet: upload an .xlsx file above.",
+      "summary": "{n, plural, one {The file has {shown} product, {online} of them active online. Below is the first {first}.} other {The file has {shown} products, {online} of them active online. Below are the first {first}.}}",
+      "open": "View all, search and filter",
+      "hint": "Click a SKU to see every field of that product."
     }
   }
 }

@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { count, eq, sql } from 'drizzle-orm';
 import { getDb } from '@/lib/db/client';
 import { odooProducts } from '@/lib/db/schema/odoo';
 import { ODOO_RECORD_FIELDS, type OdooComponent } from '@/lib/domain/odoo-product';
@@ -58,25 +58,44 @@ function readSource(): OdooDataSource {
 
 const jsonField = <T>(key: string) => sql<T | null>`json_extract(${odooProducts.data}, ${`$.${key}`})`;
 
+const rowSelection = () => ({
+  sku: odooProducts.sku,
+  name: jsonField<string>('front_end_name'),
+  configuration: odooProducts.configuration,
+  product_type: odooProducts.productType,
+  active_online: odooProducts.activeOnline,
+  retail_price: jsonField<number>('retail_price'),
+  shopify_status: jsonField<string>('shopify_status'),
+  launch_date: jsonField<string>('launch_date'),
+});
+
+const toRow = (r: ReturnType<typeof readRows>[number]): OdooRow => ({ ...r, active_online: Boolean(r.active_online) });
+
+/** Products of the last load in file order (`rowid`), the first `limit` of them when given. */
+function readRows(limit?: number) {
+  const query = getDb().select(rowSelection()).from(odooProducts).orderBy(sql`rowid`);
+  return (limit === undefined ? query : query.limit(limit)).all();
+}
+
 /** Every product of the last Odoo load, in file order. */
 export async function loadOdooData(): Promise<Loaded<OdooData>> {
+  return guarded(() => ok({ source: readSource(), rows: readRows().map(toRow) }));
+}
+
+export interface OdooPreview {
+  source: OdooDataSource;
+  total: number;
+  active_online: number;
+  rows: OdooRow[];
+}
+
+/** The first `limit` products and the totals: what the data sources page shows without sending every row to the browser. */
+export async function loadOdooPreview(limit: number): Promise<Loaded<OdooPreview>> {
   return guarded(() => {
-    const rows = getDb()
-      .select({
-        sku: odooProducts.sku,
-        name: jsonField<string>('front_end_name'),
-        configuration: odooProducts.configuration,
-        product_type: odooProducts.productType,
-        active_online: odooProducts.activeOnline,
-        retail_price: jsonField<number>('retail_price'),
-        shopify_status: jsonField<string>('shopify_status'),
-        launch_date: jsonField<string>('launch_date'),
-      })
-      .from(odooProducts)
-      .orderBy(sql`rowid`)
-      .all()
-      .map((r) => ({ ...r, active_online: Boolean(r.active_online) }));
-    return ok({ source: readSource(), rows });
+    const db = getDb();
+    const total = db.select({ n: count() }).from(odooProducts).get()?.n ?? 0;
+    const active = db.select({ n: count() }).from(odooProducts).where(eq(odooProducts.activeOnline, true)).get()?.n ?? 0;
+    return ok({ source: readSource(), total, active_online: active, rows: readRows(limit).map(toRow) });
   });
 }
 
