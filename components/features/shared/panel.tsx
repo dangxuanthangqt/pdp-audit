@@ -19,7 +19,13 @@ interface PanelProps {
 export function Panel({ title, hint, actions, children, className, id }: PanelProps) {
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <section id={id} aria-labelledby={headingId} className={cn('flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5', className)}>
+    // An id makes the Panel a link target (#odoo-upload, #rate-limits, #settings-backup, the guide's parts): scroll-mt-20 keeps
+    // its title clear of the 56px sticky top bar below lg (a small gap from lg, where nothing is sticky above it).
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn('flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5', id && 'scroll-mt-20', className)}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         {/* `text-wrap` (greedy), not the global `balance`: balance pulled the title's last word down beside the hint ("A. Collection
             theo / mùa (Seasonal…)" at 375). Greedy fills the title line first; hint and English term move down whole. */}
