@@ -4,9 +4,12 @@
 //
 // Refused, nothing stored:
 //   UNDO_NOT_POSSIBLE  the change set was not written through a draft (seed, sync, upgrade, unknown id), or the images are unreadable
-//   UNDO_BLOCKED       a LATER change set (of any source, an upgrade included) touched one of the units: undoing would
-//                      silently drop its change; `blockedBy` names those sets
-//   UNDO_DRIFT         a unit is no longer as the change left it (edited outside the app): `units` lists them
+//   UNDO_BLOCKED       a unit is no longer as the change left it AND a LATER change set (of any source, an upgrade
+//                      included) touched it: undoing would silently drop that change; `blockedBy` names those sets and
+//                      lists only the drifted units they touched. A unit a later set touched but left as this change
+//                      wrote it (the later set was itself undone) does not block, so undoing newest first works.
+//   UNDO_DRIFT         a unit is no longer as the change left it and no change set explains it (edited outside the
+//                      app): `units` lists them
 
 import type { DbHandle } from '@/lib/db/client';
 import { sharedUnitKey } from '../rule-issue';
@@ -70,13 +73,17 @@ export function createUndoDraft(h: Handle, changeSetId: number, actor: string, d
   }
   const { beforeUnits, afterUnits } = applied;
   const units = Object.keys(beforeUnits);
-  const blockedBy = laterSetsTouching(h, changeSetId, units);
-  if (blockedBy.length) {
-    throw new RuleDraftError('UNDO_BLOCKED', `change set ${changeSetId} cannot be undone: a later change set touched the same units (${blockedBy.map((b) => b.id).join(', ')})`, { blockedBy });
-  }
   const now = readUnitImages(h, units);
   const drifted = units.filter((u) => !sameImage(now[u], afterUnits[u]));
-  if (drifted.length) throw new RuleDraftError('UNDO_DRIFT', `${drifted.join(', ')} no longer match what change set ${changeSetId} wrote`, { units: drifted });
+  if (drifted.length) {
+    // A later set only matters for a unit that is no longer as this change left it: a unit that is back to that image
+    // (a later set was itself undone) loses nothing when the before image is put back.
+    const blockedBy = laterSetsTouching(h, changeSetId, drifted);
+    if (blockedBy.length) {
+      throw new RuleDraftError('UNDO_BLOCKED', `change set ${changeSetId} cannot be undone: a later change set touched units that no longer match what it wrote (${blockedBy.map((b) => b.id).join(', ')})`, { blockedBy });
+    }
+    throw new RuleDraftError('UNDO_DRIFT', `${drifted.join(', ')} no longer match what change set ${changeSetId} wrote`, { units: drifted });
+  }
   const change: ChangedUnit[] = units.map((unit) => ({ unit, value: valueOf(unit, beforeUnits[unit]!, deps) }));
   return createRuleDraft(h, { change: { kind: 'units', units: change }, kind: 'undo', actor, undoOfSetId: changeSetId }, deps);
 }

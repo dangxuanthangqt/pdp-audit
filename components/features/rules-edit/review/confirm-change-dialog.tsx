@@ -90,7 +90,7 @@ export function ConfirmChangeDialog(props: ConfirmChangeDialogProps) {
             </>
           ) : (
             <>
-              <DialogTitle className={dialogTitleClasses}>{t('confirm.title')}</DialogTitle>
+              <DialogTitle className={dialogTitleClasses}>{copy?.title ?? t('confirm.title')}</DialogTitle>
               <DialogDescription className={dialogDescriptionClasses}>
                 {t('confirm.summary', {
                   n: summary.n, shown: formatInteger(summary.n), added: formatInteger(summary.added), changed: formatInteger(summary.changed), removed: formatInteger(summary.removed),
@@ -114,7 +114,7 @@ export function ConfirmChangeDialog(props: ConfirmChangeDialogProps) {
                   <Button variant="secondary" disabled={pending}>{tActions('cancel')}</Button>
                 </DialogClose>
                 <Button variant={removing > 0 ? 'destructive' : 'default'} loading={pending} onClick={submit}>
-                  {removing > 0 ? t('confirm.applyRemoving', { n: removing, shown: formatInteger(removing) }) : t('confirm.apply')}
+                  {removing > 0 ? (copy?.applyRemovingLabel ?? t('confirm.applyRemoving', { n: removing, shown: formatInteger(removing) })) : (copy?.applyLabel ?? t('confirm.apply'))}
                 </Button>
               </div>
             </>

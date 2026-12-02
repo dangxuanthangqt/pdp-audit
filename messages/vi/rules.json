@@ -60,6 +60,15 @@
   "history": {
     "unit": "Đơn vị",
     "source": "Nguồn",
+    "actor": "Người sửa",
+    "resultCount": "{n, plural, other {{shown} lần thay đổi khớp bộ lọc.}}",
+    "resultTotal": "{n, plural, other {{shown} lần thay đổi.}}",
+    "origin": {
+      "file": "Tệp <en>{name}</en> · sha <en>{hash}</en>",
+      "hash": "sha <en>{hash}</en>",
+      "undoOf": "Đưa lại như trước lần #{id}",
+      "undoneBy": "Đã hoàn tác bởi lần #{id}"
+    },
     "rejected": "Đã bỏ bộ lọc không hợp lệ",
     "changeSets": "Các lần thay đổi",
     "empty": "Chưa có thay đổi nào",

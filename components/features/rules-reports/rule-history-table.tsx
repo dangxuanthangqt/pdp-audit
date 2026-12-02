@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { Fragment, type ReactNode } from 'react';
+import { UndoChangeSetLink } from '@/components/features/rules-edit/history/undo-change-set-link';
+import { ChangeSetOrigin } from '@/components/features/rules-edit/history/change-set-origin';
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
 import { formatTimestamp } from '@/components/features/shared/format';
@@ -55,10 +57,11 @@ function LeafRows({ leaves }: { leaves: readonly LeafView[] }) {
   );
 }
 
-function OpenSet({ open }: { open: OpenChangeSetView }) {
+function OpenSet({ open, unitFiltered }: { open: OpenChangeSetView; unitFiltered: boolean }) {
   const t = useTranslations('rules.history');
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
+      <UndoChangeSetLink set={open.set} unitFiltered={unitFiltered} />
       <p className="text-sm font-medium text-heading">
         {t.rich('openSet', {
           shown: formatInteger(open.leaves.length),
@@ -71,7 +74,7 @@ function OpenSet({ open }: { open: OpenChangeSetView }) {
 }
 
 /** One page of change sets, newest first; the opened set (`?set=`) shows its leaves under its row. */
-export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, 'changeSets' | 'openSet'> }) {
+export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, 'changeSets' | 'openSet' | 'filter'> }) {
   const t = useTranslations('rules.history');
   const sourceLabel = useChangeSourceLabel();
   const { rows } = history.changeSets;
@@ -94,7 +97,7 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
                 <td className={cn(TD, 'font-mono text-xs')} lang="en">{s.actor}</td>
                 <td className={TD}>
                   {sourceLabel(s.source)}
-                  {s.sourceRef ? <span lang="en" className="block font-mono text-xs text-muted-foreground wrap-anywhere">{s.sourceRef}</span> : null}
+                  <ChangeSetOrigin sourceRef={s.sourceRef} undoneBy={s.undoneBy} />
                 </td>
                 <td className={cn(TD, 'text-pretty')}>{s.reason ? <ChangeReason source={s.source} reason={s.reason} /> : '–'}</td>
                 <td className={cn(TD, 'num text-right')}>{s.changeCount}</td>
@@ -106,7 +109,7 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
               </tr>
               {s.open && history.openSet ? (
                 <tr>
-                  <td colSpan={7} className="border-b border-border px-3 py-3"><OpenSet open={history.openSet} /></td>
+                  <td colSpan={7} className="border-b border-border px-3 py-3"><OpenSet open={history.openSet} unitFiltered={history.filter.unit !== null} /></td>
                 </tr>
               ) : null}
             </Fragment>

@@ -3,7 +3,7 @@
 //   /rules            id = <slug>                         a product type
 //   /rules/catalog    id = <ID>                           a catalog rule
 //   /rules/shared     id = shared-<unit>                  a shared unit; id = shared-<unit>--<key> one of its keys
-//   /rules/history    ?unit=<unit key>&source=…&page=…    filters (checked by rule-history-read-model.ts)
+//   /rules/history    ?unit=<unit key>&source=…&actor=…&page=…    filters (checked by rule-history-read-model.ts)
 
 import { isSharedUnitName } from '@/lib/rules/standard/schemas-shared';
 
@@ -27,15 +27,19 @@ export const sharedKeyHref = (name: string, key: string): string => `${RULES_ROU
 export const historyHref = (unit?: string): string => historyFilterHref({ unit: unit ?? null });
 
 /** The history page with these filters (page 1 and nulls left out), e.g. to open a set on the current page. */
-export function historyFilterHref(f: { unit?: string | null; source?: string | null; page?: number; set?: number | null }): string {
+export function historyFilterHref(f: { unit?: string | null; source?: string | null; actor?: string | null; page?: number; set?: number | null }): string {
   const q = new URLSearchParams();
   if (f.unit) q.set('unit', f.unit);
   if (f.source) q.set('source', f.source);
+  if (f.actor) q.set('actor', f.actor);
   if (f.page !== undefined && f.page > 1) q.set('page', String(f.page));
   if (f.set) q.set('set', String(f.set));
   const text = q.toString();
   return text ? `${RULES_ROUTES.history}?${text}` : RULES_ROUTES.history;
 }
+
+/** The screen that reviews and applies the undo of change set `id`. */
+export const undoHref = (id: number): string => `${RULES_ROUTES.history}/${id}/undo`;
 
 /**
  * Where a unit key is shown: a product type, a shared unit or a catalog rule. null for what has no page of its own:

@@ -15,7 +15,7 @@ import type { CheckResult, IssueView } from '../review/draft-api-types';
 import { ImpactPanel } from '../review/impact-panel';
 import { applyLockOf } from '../review/impact-view-model';
 import { REASON_MAX } from '../review/reason-field';
-import type { ReviewCopy } from '../review/review-copy';
+import type { ReviewCopy, ReviewStepsCopy } from '../review/review-copy';
 import { useImpactPoll } from '../review/use-impact-poll';
 import { getLastChange } from './profile-rules-api';
 
@@ -23,14 +23,16 @@ interface Props {
   check: CheckResult & { draftId: number };
   /** Back to the form (the draft is already dropped on the server). */
   onBack: () => void;
-  /** Written: the change set's number. */
-  onApplied: (changeSetId: number) => void;
+  /** Written: the change set's number, and the backup made before it (null: none). */
+  onApplied: (changeSetId: number, backup: string | null) => void;
   /** The server found errors in the draft at apply time: back to the form with them. */
   onBlocked: (issues: IssueView[]) => void;
   /** The rules moved: rebuild the form from the new rules. */
   onReopen: () => void;
   /** Drop this draft and make a new one from the same change (the number it showed is no longer true, or was never worked out). */
   onRecheck: () => Promise<void>;
+  /** Other words (the History's undo screen speaks of an undo, not of a change to a profile); each one left out keeps the profile form's. */
+  copy?: ReviewStepsCopy;
 }
 
 /** The words of the review blocks for "a change to this profile" (they were written for "a file"). */
@@ -61,7 +63,7 @@ function useProfileCopy(lastId: number | null): ReviewCopy {
  * every 2 s until final), then the confirm step. Apply opens only once the effect is known (or could not be worked out) and
  * is never open while it is stale. "Back to editing" drops the draft first, so no draft stays that the form no longer shows.
  */
-export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReopen, onRecheck }: Props) {
+export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReopen, onRecheck, copy: words }: Props) {
   const t = useTranslations('rulesProfileEdit.review');
   const tApply = useTranslations('rulesEdit.apply');
   const errorText = useErrorText();
@@ -78,7 +80,8 @@ export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReop
   const [rechecking, setRechecking] = useState(false);
   const [lastId, setLastId] = useState<number | null>(null);
   const focusRef = useRef<HTMLParagraphElement>(null);
-  const copy = useProfileCopy(lastId);
+  const own = useProfileCopy(lastId);
+  const copy = useMemo(() => ({ ...own, ...words }), [own, words]);
 
   useEffect(() => focusRef.current?.focus(), []);
   useEffect(() => {
@@ -117,7 +120,8 @@ export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReop
     setPending(true);
     setError(null);
     try {
-      onApplied((await applyDraft(check.draftId, why)).changeSetId);
+      const done = await applyDraft(check.draftId, why);
+      onApplied(done.changeSetId, done.backup);
     } catch (e) {
       const failure = applyFailureOf(e);
       if (failure.kind === 'conflict') setConflict(true);
@@ -136,11 +140,11 @@ export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReop
           <ImpactPanel impact={poll.impact} retrying={poll.retrying} onRecheck={() => void recheck()} rechecking={rechecking} copy={copy} />
         </div>
       </Panel>
-      <Panel title={t('applyPanel')} id="profile-apply">
-        <p className="max-w-prose text-sm text-pretty text-muted-foreground">{t('intro')}</p>
+      <Panel title={copy.applyPanel ?? t('applyPanel')} id="profile-apply">
+        <p className="max-w-prose text-sm text-pretty text-muted-foreground">{copy.intro ?? t('intro')}</p>
         <div className="flex flex-col items-start gap-2">
-          <Button disabled={lock !== null} onClick={() => setOpen(true)}>{tApply('open')}</Button>
-          {lock ? <p className="text-sm text-pretty text-muted-foreground">{lock === 'wait' ? tApply('waitImpact') : t('lockedStale')}</p> : null}
+          <Button disabled={lock !== null} onClick={() => setOpen(true)}>{copy.openLabel ?? tApply('open')}</Button>
+          {lock ? <p className="text-sm text-pretty text-muted-foreground">{lock === 'wait' ? (copy.waitImpact ?? tApply('waitImpact')) : (copy.lockedStale ?? t('lockedStale'))}</p> : null}
         </div>
       </Panel>
       <ConfirmChangeDialog

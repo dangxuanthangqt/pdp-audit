@@ -1,0 +1,77 @@
+{
+  "link": "Hoàn tác lần này",
+  "scope": "Lần #{id} đã đổi {units, plural, other {{unitsShown} đơn vị}} ({leaves, plural, other {{leavesShown} mục}}).",
+  "scopeFiltered": "Hoàn tác đưa lại cả các đơn vị đó, kể cả khi bảng bên dưới đang chỉ hiện một đơn vị.",
+  "notPossible": "Lần này do app tự ghi (dữ liệu gốc, đồng bộ hoặc nâng cấp) nên không hoàn tác được.",
+  "alreadyUndone": "Đã hoàn tác bởi lần #{id}.",
+  "page": {
+    "title": "Hoàn tác lần #{id}",
+    "description": "Đưa quy tắc về như trước lần này. Bạn xem thay đổi, ghi lý do, rồi mới áp dụng."
+  },
+  "intro": {
+    "title": "Lần thay đổi #{id}",
+    "summary": "Lần #{id} do <en>{actor}</en> làm lúc {at}. Nguồn: {source}.",
+    "reason": "Lý do khi đó: {reason}"
+  },
+  "redo": "Lần #{id} đã hoàn tác lần #{target}. Hoàn tác lần #{id} đưa lại thay đổi của lần #{target}.",
+  "starting": "Đang tính thay đổi…",
+  "failed": {
+    "title": "Chưa tính được thay đổi",
+    "retry": "Thử lại"
+  },
+  "blocked": {
+    "title": "Chưa hoàn tác được lần #{id}",
+    "body": "Sau lần #{id}, {units, plural, other {{unitsShown} đơn vị}} của lần này còn được đổi ở:",
+    "next": "Hoàn tác các lần này từ mới nhất về cũ nhất, rồi quay lại.",
+    "manual": "Muốn đưa về như trước lần #{id}, sửa tay hoặc nhập tệp; cột Cũ của lần #{id} cho thấy giá trị cũ.",
+    "item": "Lần #{id} · {source} · <en>{actor}</en> · {at}",
+    "open": "Mở lần #{id}",
+    "undo": "Hoàn tác lần #{id}",
+    "more": "và {n, plural, other {{shown} đơn vị khác}}"
+  },
+  "refusal": {
+    "title": {
+      "notPossible": "Lần #{id} không hoàn tác được",
+      "drift": "Dữ liệu sau lần #{id} đã bị sửa ngoài app",
+      "alreadyUndone": "Lần #{id} đã được hoàn tác"
+    }
+  },
+  "drift": "{units} không còn như lần #{id} để lại: nó bị sửa ngoài app. App không đoán nên không hoàn tác.",
+  "invalid": {
+    "title": "Hoàn tác lần #{id} làm quy tắc có lỗi",
+    "body": "Đưa lại như trước lần #{id} sẽ để lại các lỗi dưới đây. Sửa các lỗi này trước."
+  },
+  "nothing": {
+    "title": "Không còn gì để hoàn tác",
+    "body": "Quy tắc đang dùng đã giống như trước lần #{id}, không còn gì để hoàn tác."
+  },
+  "review": {
+    "back": "Không hoàn tác",
+    "backFailed": "Chưa bỏ được việc này. Kiểm tra app còn chạy rồi thử lại.",
+    "applyPanel": "Hoàn tác",
+    "intro": "Khi hoàn tác, app sao lưu dữ liệu trước, rồi ghi một lần thay đổi nguồn Hoàn tác vào Lịch sử kèm lý do bạn nhập.",
+    "open": "Hoàn tác…",
+    "waitImpact": "Chờ tính xong ảnh hưởng rồi hoàn tác.",
+    "lockedStale": "Bấm Xem thay đổi lại trước, rồi mới hoàn tác được.",
+    "reasonLabel": "Lý do hoàn tác",
+    "reasonHint": "Ghi vào Lịch sử cùng số lần bị hoàn tác (#{id}). Tối đa {max} ký tự.",
+    "removing": "{n, plural, other {Hoàn tác sẽ xóa {shown} hồ sơ}}"
+  },
+  "conflict": {
+    "title": "Quy tắc vừa đổi",
+    "body": "Có người sửa quy tắc sau lúc bạn mở trang này, nên thay đổi này không còn đúng. Tính lại để xem thay đổi trên quy tắc mới.",
+    "action": "Tính lại"
+  },
+  "confirm": {
+    "title": "Hoàn tác lần #{id}?",
+    "apply": "Hoàn tác",
+    "applyRemoving": "{n, plural, other {Hoàn tác và xóa {shown} hồ sơ}}"
+  },
+  "done": {
+    "title": "Đã hoàn tác lần #{id}",
+    "detail": "Lần thay đổi #{newId}: {units, plural, other {{shown} đơn vị đổi lại}}.",
+    "backup": "App đã sao lưu dữ liệu trước khi hoàn tác.",
+    "history": "Xem trong Lịch sử",
+    "toHistory": "Về Lịch sử"
+  }
+}

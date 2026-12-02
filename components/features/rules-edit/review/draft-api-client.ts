@@ -46,6 +46,11 @@ export async function postRulesFile(file: File): Promise<CheckResult> {
   return parsed(CheckResult, await call(DRAFTS, { method: 'POST', body: form }));
 }
 
+/** The reverse of change set `id` as a draft to review. A refused undo (blocked, drifted, not possible) rejects with an ApiError whose body carries the code and the sets or units in the way. */
+export async function postUndoOf(id: number): Promise<CheckResult> {
+  return parsed(CheckResult, await call(DRAFTS, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ undoOf: id }) }));
+}
+
 export async function getDraftState(id: number, signal?: AbortSignal): Promise<DraftState> {
   return parsed(DraftState, await call(`${DRAFTS}/${id}`, { signal }));
 }

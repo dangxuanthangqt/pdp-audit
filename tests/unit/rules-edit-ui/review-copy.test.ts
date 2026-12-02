@@ -37,6 +37,16 @@ describe('without copy: the words of the import screen', () => {
     expect(screen.getByRole('button', { name: 'Kiểm lại tệp' })).toBeTruthy();
   });
 
+  it('ConfirmChangeDialog: the title, the label of the reason and the apply buttons', () => {
+    const { unmount } = dialog({});
+    expect(screen.getByRole('dialog', { name: 'Áp dụng thay đổi này?' })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Lý do thay đổi' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Áp dụng' })).toBeTruthy();
+    unmount();
+    dialog({ removing: 3 });
+    expect(screen.getByRole('button', { name: 'Áp dụng và xóa 3 hồ sơ' })).toBeTruthy();
+  });
+
   it('ConfirmChangeDialog: refusal and deletion lines', () => {
     dialog({ removing: 2, error: { key: 'notOpen' } });
     expect(screen.getByText('Tệp là bộ đầy đủ: 2 hồ sơ sẽ bị xóa')).toBeTruthy();
@@ -50,6 +60,17 @@ describe('with copy: the profile form\'s own words, nothing of the file left', (
     reasonHint: 'Ghi vào Lịch sử cùng thay đổi này.', removingTitle: 'Hồ sơ này sẽ bị xóa', conflictTitle: 'Quy tắc vừa đổi bởi bộ #7', conflictBody: 'Có người đã sửa quy tắc.', conflictAction: 'Mở lại bản mới',
     applyErrors: { notOpen: 'Đã áp dụng hoặc đã hủy.' },
   };
+
+  it('ConfirmChangeDialog: the title, the apply buttons and the label of the reason (an undo\'s own)', () => {
+    const undo: ReviewCopy = { title: 'Hoàn tác lần #12?', applyLabel: 'Hoàn tác', applyRemovingLabel: 'Hoàn tác và xóa 3 hồ sơ', reasonLabel: 'Lý do hoàn tác' };
+    const { unmount } = dialog({ copy: undo });
+    expect(screen.getByRole('dialog', { name: 'Hoàn tác lần #12?' })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Lý do hoàn tác' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Hoàn tác' })).toBeTruthy();
+    unmount();
+    dialog({ removing: 3, copy: undo });
+    expect(screen.getByRole('button', { name: 'Hoàn tác và xóa 3 hồ sơ' })).toBeTruthy();
+  });
 
   it('DiffSummary and ImpactPanel', () => {
     renderUi(h(DiffSummary, { result: { diff, rulesVersion: 1 }, onDiscard: noop, discarding: false, discardFailed: true, copy }));

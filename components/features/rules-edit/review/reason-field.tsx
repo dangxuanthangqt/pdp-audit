@@ -13,8 +13,8 @@ interface ReasonFieldProps {
   /** The person tried to apply without a reason: the field says so and is marked invalid. */
   invalid: boolean;
   fieldRef: Ref<HTMLTextAreaElement>;
-  /** Other words for where the reason is written (the default says "with the file name"). */
-  copy?: Pick<ReviewCopy, 'reasonHint'>;
+  /** Other words for where the reason is written (the default says "with the file name") and its label. */
+  copy?: Pick<ReviewCopy, 'reasonHint' | 'reasonLabel'>;
 }
 
 /**
@@ -27,7 +27,7 @@ export function ReasonField({ value, onChange, invalid, fieldRef, copy }: Reason
   const id = useId();
   return (
     <div className="mt-4 flex flex-col gap-1.5">
-      <label htmlFor={`${id}-reason`} className="text-sm font-medium text-foreground">{t('reason')}</label>
+      <label htmlFor={`${id}-reason`} className="text-sm font-medium text-foreground">{copy?.reasonLabel ?? t('reason')}</label>
       <textarea
         id={`${id}-reason`}
         ref={fieldRef}

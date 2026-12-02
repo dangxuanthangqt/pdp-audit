@@ -60,8 +60,27 @@ describe('createUndoDraft', () => {
     const first = undo(h, set);
     expect(groupOf(h)).toBe('card');
     expect(refusal(() => createUndoDraft(h, set, 'Vi', deps))).toMatchObject({ code: 'UNDO_BLOCKED', extra: { blockedBy: [expect.objectContaining({ id: first.applied.changeSetId, source: 'undo' })] } });
-    undo(h, first.applied.changeSetId);
+    const redo = undo(h, first.applied.changeSetId);
     expect(groupOf(h)).toBe('floral');
+    // The redo put the unit back as `set` left it, so `set` can be undone again (before: blocked by the two later sets).
+    undo(h, set);
+    expect(groupOf(h)).toBe('card');
+    expect(redo.applied.changeSetId).toBeGreaterThan(first.applied.changeSetId);
+  });
+
+  it('two edits of one profile undone newest first: the second undo is allowed because the profile is again as the first edit left it', () => {
+    const h = seededDb(temp);
+    const original = exportedText(h);
+    const a = make(h, cardEdit('floral'));
+    const withNote = cardEdit('floral');
+    (withNote as { value: { notes?: string[] } }).value.notes = ['second edit'];
+    const b = make(h, withNote);
+    expect(refusal(() => createUndoDraft(h, a, 'Vi', deps))).toMatchObject({ code: 'UNDO_BLOCKED', extra: { blockedBy: [expect.objectContaining({ id: b, units: [CARD] })] } });
+    undo(h, b);
+    expect(groupOf(h)).toBe('floral');
+    undo(h, a);
+    expect(exportedText(h)).toBe(original);
+    expect(sets(h).map((s) => (s as { source: string }).source)).toEqual(['seed', 'ui', 'ui', 'undo', 'undo']);
   });
 
   it('an import that added a product type: undoing removes it; one that removed a product type: undoing brings it back', () => {
@@ -97,12 +116,51 @@ describe('createUndoDraft', () => {
     expect(getDraft(h, 1)).not.toBeNull();
   });
 
-  it('a later upgrade set that touched the unit blocks too', () => {
+  it('a multi-unit set: only a unit that really drifted blocks, and blockedBy names only that unit (a unit a later set touched but restored does not count)', () => {
+    const h = seededDb(temp);
+    const units = (card: string, wreaths: string) => {
+      const wreath = entryOf(realFileJson(), WREATHS);
+      wreath.value.group = wreaths;
+      return { kind: 'units' as const, units: [{ unit: CARD, value: (cardEdit(card) as { value: unknown }).value }, { unit: WREATHS, value: wreath.value }] };
+    };
+    const first = make(h, units('floral', 'sized'));
+    const later = make(h, units('sentiment-set', 'ungrouped')); // both units now differ from what `first` wrote
+    const wreath = entryOf(realFileJson(), WREATHS);
+    wreath.value.group = 'sized';
+    make(h, { kind: 'unit', unit: WREATHS, value: wreath.value }); // the wreaths are restored to exactly what `first` wrote: not drifted any more
+    const err = refusal(() => createUndoDraft(h, first, 'Vi', deps));
+    expect(err.code).toBe('UNDO_BLOCKED');
+    expect(err.extra.blockedBy).toEqual([{ id: later, at: expect.any(String), actor: 'Vi', source: 'ui', units: [CARD] }]);
+  });
+
+  it('CONSCIOUS DECISION: a later set that put a unit back BY HAND to exactly the image the first set wrote does not block the first set\'s undo (the review diff and the required reason are the guard)', () => {
+    const h = seededDb(temp);
+    const original = exportedText(h);
+    const first = make(h, cardEdit('floral'));
+    make(h, cardEdit('sized'));
+    make(h, cardEdit('floral')); // the person deliberately wrote the first set's value again
+    undo(h, first);
+    expect(groupOf(h)).toBe('card');
+    expect(exportedText(h)).toBe(original);
+  });
+
+  it('a later upgrade set that really changed the unit blocks too', () => {
+    const h = seededDb(temp);
+    const set = make(h, cardEdit('floral'));
+    // An upgrade that really changed the unit (the row differs from what `set` wrote), so the unit has drifted AND a later set touched it.
+    h.sqlite.prepare("insert into rule_change_sets(at, actor, source) values ('t', 'app', 'upgrade')").run();
+    h.sqlite.prepare("insert into rule_changes(change_set_id, unit, path, old_json, new_json) values (3, ?, 'group', '\"floral\"', '\"sized\"')").run(CARD);
+    h.sqlite.prepare("update rule_product_types set grp = 'sized' where slug = 'lovepop-card'").run();
+    expect(refusal(() => createUndoDraft(h, set, 'Vi', deps)).extra.blockedBy).toEqual([expect.objectContaining({ id: 3, source: 'upgrade' })]);
+  });
+
+  it('a later set that touched the unit but left it as the change wrote it does not block (the unit has not drifted)', () => {
     const h = seededDb(temp);
     const set = make(h, cardEdit('floral'));
     h.sqlite.prepare("insert into rule_change_sets(at, actor, source) values ('t', 'app', 'upgrade')").run();
-    h.sqlite.prepare("insert into rule_changes(change_set_id, unit, path, old_json, new_json) values (3, ?, 'group', '1', '2')").run(CARD);
-    expect(refusal(() => createUndoDraft(h, set, 'Vi', deps)).extra.blockedBy).toEqual([expect.objectContaining({ id: 3, source: 'upgrade' })]);
+    h.sqlite.prepare("insert into rule_changes(change_set_id, unit, path, old_json, new_json) values (3, ?, 'group', '1', '1')").run(CARD);
+    undo(h, set);
+    expect(groupOf(h)).toBe('card');
   });
 
   it('refused when the unit is not as the change left it (edited outside the app)', () => {
