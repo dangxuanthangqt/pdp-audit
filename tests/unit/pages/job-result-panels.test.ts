@@ -45,4 +45,10 @@ describe('JobHistory', () => {
     expect(document.querySelector('details pre')?.textContent).toBe('1) lovepop.com access (Cloudflare)\n   Tool (Node fetch):  HTTP 200');
     expect(screen.getByText('3 products scanned')).toBeTruthy();
   });
+
+  it('names the rule impact job by its label, not by its type', () => {
+    renderPageUi(h(JobHistory, { jobs: [job({ type: 'rules-impact', result: { outcome: 'done' } })] }));
+    expect(screen.getByText('Xem trước tác động quy tắc')).toBeTruthy();
+    expect(screen.queryByText('rules-impact')).toBeNull();
+  });
 });

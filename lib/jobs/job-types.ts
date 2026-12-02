@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { isValidHandle } from '@/lib/fetch/storefront';
 
-export const PHASE05_JOB_TYPES = ['catalog', 'scan', 'check', 'season', 'holidays', 'check-access', 'odoo-load'] as const;
+export const PHASE05_JOB_TYPES = ['catalog', 'scan', 'check', 'season', 'holidays', 'check-access', 'odoo-load', 'rules-impact'] as const;
 export type Phase05JobType = (typeof PHASE05_JOB_TYPES)[number];
 
 /** A Shopify handle as it may enter through an API (letters, digits, "_" and "-"; no "/", "%", "." or spaces). */
@@ -33,14 +33,18 @@ export const OdooUploadRef = z.strictObject({
 /** Worker side: an upload to judge and load, or (no upload) a load of the current export, forced or not. */
 export const OdooLoadPayload = z.strictObject({ force: z.boolean().default(false), upload: OdooUploadRef.nullable().default(null) });
 
+/** Worker side only: how a rules draft would change the checked products (rule editing plan, phase 03). Not in JobRequest. */
+export const RulesImpactPayload = z.strictObject({ draftId: z.number().int().positive() });
+
 export const WORKER_PAYLOADS = {
   catalog: CatalogPayload, scan: ScanPayload, check: CheckPayload, season: SeasonPayload, holidays: EmptyPayload,
-  'check-access': EmptyPayload, 'odoo-load': OdooLoadPayload,
+  'check-access': EmptyPayload, 'odoo-load': OdooLoadPayload, 'rules-impact': RulesImpactPayload,
 } as const satisfies Record<Phase05JobType, z.ZodType>;
 
 /**
  * What POST /api/jobs accepts. `odoo-load` only as a reload of the current export: an upload is enqueued by the upload
- * route alone, so a request can never point the worker at a file of its choosing.
+ * route alone, so a request can never point the worker at a file of its choosing. `rules-impact` is not here at all: the
+ * draft routes queue it.
  */
 export const JobRequest = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('catalog'), payload: CatalogPayload.default({ collectionsOnly: false }) }),

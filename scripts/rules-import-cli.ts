@@ -3,7 +3,9 @@
 // path goes to stderr) through the same draft → apply path as the import screen: the file is read and checked as a
 // whole (all or nothing), the difference is printed, then — after a `y` or with --yes — the database is backed up and ONE
 // change set (source import, with the file name and sha256) is written. The actor is PDP_RULES_ACTOR, else the machine user.
-//   --dry-run   print the difference and the problems; no draft and no rules-change backup, --reason is not needed. Opening
+//   --dry-run   print the difference and the problems, then the impact on the checked products (the real checkers run
+//               twice, on the rules now and on the rules with the file: up to a minute on the real catalog); no draft and
+//               no rules-change backup, --reason is not needed. Opening
 //               the database still migrates an old one (a pre-migrate backup first) and fills empty rules from the seed:
 //               each says so on stdout ("Database migrated to 0002", "[rules] empty rules filled ...")
 //   exit 0 written / nothing to write / --dry-run   1 blocking issue, refused, declined   2 bad usage   3 the rules changed meanwhile
@@ -18,6 +20,8 @@ import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { ensureRulesOnce } from '@/lib/rules/app-rule-source';
 import { applyRuleDraft, MAX_REASON_LENGTH } from '@/lib/rules/edit/apply-rule-draft';
 import { createRuleDraft } from '@/lib/rules/edit/create-rule-draft';
+import { computeDraftImpact } from '@/lib/rules/edit/draft-impact';
+import { impactLines } from '@/lib/rules/edit/format-impact-summary';
 import { EXIT_OK, EXIT_REFUSED, EXIT_USAGE, refusalExitCode, summaryLines } from '@/lib/rules/edit/format-draft-summary';
 import { cliActor } from '@/lib/rules/edit/rule-actor';
 import { discardDraft } from '@/lib/rules/edit/rule-drafts-store';
@@ -83,16 +87,18 @@ async function main(argv: string[]): Promise<number> {
     const change = { kind: 'file', text: upload.text, fileName: upload.fileName } as const;
     const out = createRuleDraft(h, { change, kind: 'import', actor: cliActor(), fileSha256: upload.sha256, check: dryRun });
     for (const line of summaryLines(out)) console.log(line);
-    console.log('Impact on the checked products: not available yet.');
     if (!out.canApply) return EXIT_REFUSED;
     if (out.nothingChanged) {
       console.log('The file holds the rules the app has now: nothing to import.');
       return EXIT_OK;
     }
     if (dryRun) {
+      console.error('Measuring the impact on the checked products ...');
+      for (const line of impactLines(await computeDraftImpact(h, change))) console.log(line);
       console.log('--dry-run: nothing was written.');
       return EXIT_OK;
     }
+    console.log('Impact on the checked products: run with --dry-run to see it.');
     if (!(await confirmed(flags.switches.has('--yes')))) {
       discardDraft(h, out.draftId!);
       console.error('Declined: nothing was written.');

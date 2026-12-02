@@ -79,6 +79,7 @@
     "checkAccess": "Kiểm tra truy cập",
     "odooValidate": "Kiểm tra file Odoo",
     "odooLoad": "Nạp file Odoo",
+    "rulesImpact": "Xem trước tác động quy tắc",
     "imagePrepare": "Chuẩn bị kiểm tra ảnh",
     "imageImport": "Nhập kết quả kiểm tra ảnh"
   },

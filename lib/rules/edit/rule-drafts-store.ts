@@ -10,6 +10,7 @@ import type { DbHandle } from '@/lib/db/client';
 import { ruleDrafts, type RuleDraftKind, type RuleDraftRow, type RuleDraftStatus } from '@/lib/db/schema/rule-drafts';
 import { nowIso } from '@/lib/db/time';
 import type { RuleChange } from './prepare-rule-change';
+import { cancelImpactJob } from './impact-job-queue';
 import { RuleDraftError } from './rule-draft-errors';
 import { parseUnitImages, unitImagesJson, type UnitImages } from './touched-unit-images';
 
@@ -47,6 +48,9 @@ export interface RuleDraft {
   readonly appliedChangeSetId: number | null;
   readonly beforeUnits: UnitImages | null;
   readonly afterUnits: UnitImages | null;
+  /** The impact job (phase 03) and the result it wrote (JSON text; read through impact-state.ts). */
+  readonly impactJobId: number | null;
+  readonly impactJson: string | null;
 }
 
 export function createDraft(h: Db, draft: NewDraft, at: string = nowIso()): number {
@@ -94,6 +98,8 @@ function fromRow(row: RuleDraftRow): RuleDraft {
     appliedChangeSetId: row.appliedChangeSetId,
     beforeUnits: parseUnitImages(row.beforeUnitsJson),
     afterUnits: parseUnitImages(row.afterUnitsJson),
+    impactJobId: row.impactJobId,
+    impactJson: row.impactJson,
   };
 }
 
@@ -110,10 +116,16 @@ export function findAppliedDraftBySet(h: Db, changeSetId: number): RuleDraft | n
 
 /** An open draft → discarded. DRAFT_NOT_FOUND / DRAFT_NOT_OPEN otherwise (an applied draft is never changed). */
 export function discardDraft(h: Db, id: number): void {
-  const done = h.db.update(ruleDrafts).set({ status: 'discarded' }).where(and(eq(ruleDrafts.id, id), eq(ruleDrafts.status, 'open'))).run();
-  if (done.changes === 1) return;
-  if (!h.db.select({ id: ruleDrafts.id }).from(ruleDrafts).where(eq(ruleDrafts.id, id)).get()) throw new RuleDraftError('DRAFT_NOT_FOUND', `draft ${id} not found`);
-  throw new RuleDraftError('DRAFT_NOT_OPEN', `draft ${id} is not open`);
+  // One transaction: the draft is never discarded with its impact job left running, nor the job cancelled with the draft still open.
+  h.db.transaction((tx) => {
+    const done = tx.update(ruleDrafts).set({ status: 'discarded' }).where(and(eq(ruleDrafts.id, id), eq(ruleDrafts.status, 'open'))).run();
+    if (done.changes === 1) {
+      cancelImpactJob(tx, id);
+      return;
+    }
+    if (!tx.select({ id: ruleDrafts.id }).from(ruleDrafts).where(eq(ruleDrafts.id, id)).get()) throw new RuleDraftError('DRAFT_NOT_FOUND', `draft ${id} not found`);
+    throw new RuleDraftError('DRAFT_NOT_OPEN', `draft ${id} is not open`);
+  });
 }
 
 /** In the applying transaction: the draft is applied as change set `changeSetId`, with the images of the touched units. */

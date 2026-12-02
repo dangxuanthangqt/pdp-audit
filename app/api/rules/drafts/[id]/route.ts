@@ -1,10 +1,13 @@
 // GET /api/rules/drafts/[id] → the draft (who, what kind, status; not its stored change nor the unit images kept for
-// undo) and, while it is open, how it stands on the rules now (`now`: stale, canApply, blocking, warnings, diff).
-// DELETE → discard an open draft ({ok: true}); an applied draft stays.
+// undo), how it stands on the rules now while it is open (`now`: stale, canApply, blocking, warnings, diff) and the
+// impact preview: `impact` {status: queued | running | done | stale | failed, summary? (done), code? (failed)}, see
+// lib/rules/edit/impact-state.ts and impact-summary.ts for the summary.
+// DELETE → discard an open draft ({ok: true}) and cancel its impact job; an applied draft stays.
 
 import { getDbHandle } from '@/lib/db/client';
 import { DraftId, draftSummary, issueViews, mapDraftErrors } from '@/lib/rules/edit/draft-api-boundary';
 import { evaluateRuleDraft } from '@/lib/rules/edit/evaluate-rule-draft';
+import { impactView } from '@/lib/rules/edit/impact-state';
 import { discardDraft } from '@/lib/rules/edit/rule-drafts-store';
 import { ensureRulesOnce } from '@/lib/rules/app-rule-source';
 import { handle, routeParam } from '@/lib/views/api-boundary';
@@ -22,6 +25,7 @@ export const GET = handle('api/rules/drafts/[id]', (_request, ctx) =>
     return Response.json({
       draft: draftSummary(draft),
       now: now && { ...rest, blocking: issueViews(blocking, fileUnits), warnings: issueViews(warnings, fileUnits) },
+      impact: impactView(h, draft, now?.rulesVersion ?? null),
     });
   }),
 );

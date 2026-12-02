@@ -18,6 +18,7 @@ const JOB_TYPE_KEY = {
   'check-access': 'checkAccess',
   'odoo-validate': 'odooValidate',
   'odoo-load': 'odooLoad',
+  'rules-impact': 'rulesImpact',
   'image-prepare': 'imagePrepare',
   'image-import': 'imageImport',
 } as const;
