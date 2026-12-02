@@ -71,7 +71,7 @@
     "nLoaded": "Lúc dữ liệu trong file vào app. <b>chưa nạp</b>: file hợp lệ nhưng đang nạp hoặc nạp bị dừng giữa chừng; đứng mãi như vậy thì tải file lên lại.",
     "nProgress": "Thanh tiến độ: số việc đã xong trên tổng; job chưa biết tổng thì thanh chạy qua lại. Trang tự đọc lại tiến độ mỗi 2 giây, không cần tải lại.",
     "nOdooCounts": "Số dòng đang hiện sau khi lọc, trên tổng số sản phẩm của file.",
-    "nOdooWarnings": "Cảnh báo (tiếng Anh) mà lần nạp ghi lại, như dòng thiếu SKU; hiện trong băng vàng đầu trang."
+    "nOdooWarnings": "Cảnh báo (tiếng Anh) mà lần nạp ghi lại, như dòng thiếu SKU; hiện thành một dòng chữ cam ở đầu trang, bấm vào để mở danh sách."
   },
   "states": {
     "stNoUpload": "Chưa tải file Odoo nào ở đây: tải bản xuất đầy đủ mới nhất lên. Nếu app chưa từng có dữ liệu Odoo, job quét sẽ thất bại với dòng lỗi báo thiếu file Odoo.",

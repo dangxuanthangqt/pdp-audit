@@ -50,6 +50,8 @@ export function OdooDataTable({ rows }: { rows: readonly OdooRow[] }) {
       alignEndColumns={['price']}
       rowHeight={48}
       stickyFirstColumn
+      // The rest of the screen under the header and filters (the default 70dvh ended below the fold), never under 20rem.
+      className="max-h-[max(20rem,calc(100dvh-29rem))]"
       emptyState={<EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />}
     />
   );

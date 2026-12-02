@@ -71,7 +71,7 @@
     "nLoaded": "When the file's data went into the app. <b>not loaded</b>: the file is valid but is still loading or the load stopped halfway; if it stays like that, upload the file again.",
     "nProgress": "The progress bar: tasks done out of the total; when the job does not know the total yet, the bar moves back and forth. The page reads the progress again every 2 seconds, no need to reload.",
     "nOdooCounts": "The rows shown after filtering, out of all the products in the file.",
-    "nOdooWarnings": "Warnings (in English) that the load recorded, such as a row without a SKU; shown in the yellow banner at the top."
+    "nOdooWarnings": "Warnings (in English) that the load recorded, such as a row without a SKU; shown as one orange line at the top of the page, click it to open the list."
   },
   "states": {
     "stNoUpload": "No Odoo file has been uploaded here yet: upload the latest full export. If the app has never had Odoo data, scan jobs will fail with an error line saying the Odoo file is missing.",

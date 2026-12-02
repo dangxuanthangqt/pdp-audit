@@ -9,7 +9,6 @@ import { OdooSourceLine } from '@/components/features/odoo-data/odoo-source-line
 import { loadOdooData } from '@/components/features/odoo-data/load-odoo-data';
 import type { SearchParamsInput } from '@/components/features/listing/listing-filters';
 import { LoadProblem } from '@/components/features/shared/load-problem';
-import { Banner } from '@/components/shell/banner';
 import { PageHeader } from '@/components/shell/page-header';
 import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -56,11 +55,15 @@ export default async function OdooDataPage({ searchParams }: { searchParams: Pro
       {header}
       <OdooSourceLine source={source} />
       {source.warnings.length ? (
-        <Banner variant="warning" title={t('warnings', { n: source.warnings.length, shown: formatInteger(source.warnings.length) })}>
-          <ul lang="en" className="list-disc pl-5">
+        // One line until opened: a banner would push the table below the fold.
+        <details className="text-sm">
+          <summary className="w-fit cursor-pointer font-medium text-status-manual">
+            {t('warnings', { n: source.warnings.length, shown: formatInteger(source.warnings.length) })}
+          </summary>
+          <ul lang="en" className="mt-1 list-disc pl-5 text-muted-foreground">
             {source.warnings.map((w) => <li key={w} className="wrap-anywhere">{w}</li>)}
           </ul>
-        </Banner>
+        </details>
       ) : null}
       <p className="text-sm text-muted-foreground">{t('counts', { n: rows.length, shown: formatInteger(rows.length), total: formatInteger(all.length) })}</p>
       <Suspense fallback={<Skeleton className="h-28" />}>
