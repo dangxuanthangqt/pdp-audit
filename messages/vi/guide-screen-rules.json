@@ -5,7 +5,7 @@
     "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
-    "origin": "Quy tắc lấy từ bộ <b>File quy tắc gốc</b>. Khi file gốc đổi, app tự nhập lại và ghi một dòng <b>Đồng bộ từ file gốc</b> ở thẻ <b>Lịch sử</b>.",
+    "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
     "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại."
   },
   "productTypes": {
@@ -91,8 +91,7 @@
     "blocks": {
       "hiIssues": "Mọi lỗi và cảnh báo hiện có của quy tắc, gộp theo mã; nhóm <b>Lỗi</b> đứng trước nhóm <b>Cảnh báo</b>. Bấm một nhóm để xem từng dòng; dòng có link tới đúng hồ sơ hay phần cấu hình.",
       "hiOdoo": "Giá trị trong file Odoo mà quy tắc chưa nhắc tới, và cấu hình chưa có hồ sơ. Dashboard dẫn tới đây khi báo có giá trị mới; dòng nhỏ đầu khung là file Odoo đang nạp.",
-      "hiSets": "Mọi lần quy tắc được đổi, mới nhất ở trên, 50 lần một trang.",
-      "hiSourceFiles": "Bộ file gốc app nhập quy tắc vào, chỉ để xem. Mỗi dòng: tên file, file chứa gì, <b>Hợp lệ</b> hay <b>Sai định dạng</b>, lúc sửa lần cuối; bấm để xem nội dung."
+      "hiSets": "Mọi lần quy tắc được đổi, mới nhất ở trên, 50 lần một trang."
     },
     "columns": {
       "colField": "Trường của Odoo: <b>Cấu hình</b>, <b>Người nhận</b>, <b>Dịp</b>, <b>License</b>…; dòng nhỏ bên dưới là tên trường gốc.",
@@ -101,8 +100,8 @@
       "colNote": "<b>Chưa có hồ sơ</b>: cấu hình chưa có ở <b>Hồ sơ sản phẩm</b>, sản phẩm của nó ra <b>Thiếu tham chiếu</b> ở giá và tên. <b>Mới</b>: lần nạp Odoo thấy giá trị mà quy tắc chưa nhắc; <b>Chỉ ở lần nạp cũ</b>: file đang nạp không còn giá trị này.",
       "colId": "Số thứ tự lần thay đổi.",
       "colAt": "Lúc ghi lần thay đổi.",
-      "colActor": "Ai đổi. Lần đồng bộ tự động ghi tên hệ thống thay cho tên người.",
-      "colSource": "<b>Đồng bộ từ file gốc</b>: app tự nhập khi file gốc đổi; <b>Nâng cấp</b>: app đổi cách lưu quy tắc sang dạng mới. Dòng mã nhỏ bên dưới để lập trình viên đối chiếu.",
+      "colActor": "Ai đổi. Lần nạp hoặc nâng cấp tự động ghi tên hệ thống thay cho tên người.",
+      "colSource": "<b>Dữ liệu gốc</b>: lần nạp đầu khi cơ sở dữ liệu còn trống; <b>Nâng cấp</b>: app đổi cách lưu quy tắc sang dạng mới; <b>Đồng bộ từ file gốc</b>: các lần nhập cũ, từ trước khi app là nơi lưu duy nhất. Dòng mã nhỏ bên dưới để lập trình viên đối chiếu.",
       "colReason": "Vì sao đổi. Lý do app tự ghi được dịch sang tiếng Việt; lý do người gõ giữ nguyên.",
       "colChangeCount": "Số chỗ bị đổi trong lần đó.",
       "colOpen": "Hiện chi tiết lần đó ngay dưới dòng; bấm <b>Đóng</b> để thu lại. Mỗi lúc mở được một lần thay đổi."
@@ -110,8 +109,7 @@
     "controls": {
       "ctlUnit": "Chọn một hồ sơ hay phần cấu hình chung (gõ để tìm) để chỉ xem các lần đổi có chạm tới nó; mở chi tiết cũng chỉ hiện phần đó.",
       "ctlSource": "Chỉ xem các lần đổi từ một nguồn.",
-      "ctlPager": "<b>Trang trước</b> và <b>Trang sau</b> chỉ hiện khi có hơn 50 lần thay đổi.",
-      "ctlSourceFile": "Bấm tên file để xem nội dung đúng như đang lưu, bấm lần nữa để đóng. File <b>Sai định dạng</b> tự mở sẵn kèm dòng lỗi."
+      "ctlPager": "<b>Trang trước</b> và <b>Trang sau</b> chỉ hiện khi có hơn 50 lần thay đổi."
     },
     "numbers": {
       "numIssues": "Số cạnh <b>Lỗi và cảnh báo hiện hành</b> là tổng số dòng lỗi và cảnh báo; số cạnh mỗi mã là số dòng của mã đó. Loại chỉ để thông tin không hiện ở đây.",
@@ -123,8 +121,7 @@
       "hiNewValues": "Có dòng ở <b>Giá trị Odoo mới</b>: nếu đó là hàng thật cần kiểm (nhất là dòng <b>Chưa có hồ sơ</b>), báo lập trình viên bổ sung quy tắc. Tới khi có quy tắc, sản phẩm đó ra <b>Thiếu tham chiếu</b>.",
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
-      "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc.",
-      "hiFileInvalid": "Một file gốc sai định dạng thì lần nhập sau không chạy và trang Quy tắc hiện băng vàng (xem tình huống chung bên dưới). Báo lập trình viên, gửi kèm dòng lỗi của file."
+      "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc."
     }
   },
   "states": {

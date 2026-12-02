@@ -97,7 +97,7 @@
     },
     "rulesStale": {
       "seen": "the Rules page says <b>Showing the last good rules, checks paused</b>.",
-      "action": "the latest rule update failed; the app pauses scans but can still load the Odoo file. Tell the developer and send the error lines in the box."
+      "action": "the stored rules cannot be used by this app version; the app pauses scans but can still load the Odoo file. Tell the developer and send the error lines in the box."
     },
     "odooRefused": {
       "seen": "<b>Only Excel .xlsx files are accepted…</b>, <b>The file is empty.</b>, <b>The file is larger than 50 MB.</b>, or a file labelled <b>Rejected</b>.",

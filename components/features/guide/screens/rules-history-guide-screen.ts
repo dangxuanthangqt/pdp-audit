@@ -10,7 +10,6 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'hiIssues', label: { key: 'rules.history.issuesTitle' }, to: '/rules/history#rule-issues' },
       { id: 'hiOdoo', label: { key: 'odooValues.block.title' }, to: '/rules/history#unknown-odoo-values' },
       { id: 'hiSets', label: { key: 'rules.history.changeSets' }, to: '/rules/history#change-sets' },
-      { id: 'hiSourceFiles', label: { key: 'rules.sourceFiles.title' }, to: '/rules/history#source-files' },
     ],
     columns: [
       {
@@ -41,7 +40,6 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'ctlUnit', label: { key: 'rules.history.unit' } },
       { id: 'ctlSource', label: { key: 'rules.history.source' } },
       { id: 'ctlPager' },
-      { id: 'ctlSourceFile', label: { key: 'rules.sourceFiles.valid' } },
     ],
     numbers: [
       { id: 'numIssues' },
@@ -54,7 +52,6 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'hiNoOdooValues', label: { key: 'odooValues.block.empty' } },
       { id: 'hiNoChanges', label: { key: 'rules.history.empty' } },
       { id: 'hiRejected', label: { key: 'rules.history.rejected' } },
-      { id: 'hiFileInvalid', label: { key: 'rules.sourceFiles.invalid' } },
     ],
   },
 };

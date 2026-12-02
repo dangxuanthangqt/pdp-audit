@@ -97,7 +97,7 @@
     },
     "rulesStale": {
       "seen": "trang Quy tắc báo <b>Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng</b>.",
-      "action": "lần cập nhật quy tắc mới bị lỗi; app tạm dừng quét nhưng vẫn nạp được file Odoo. Báo lập trình viên, gửi kèm các dòng lỗi trong khung."
+      "action": "quy tắc đang lưu không dùng được với bản app này; app tạm dừng quét nhưng vẫn nạp được file Odoo. Báo lập trình viên, gửi kèm các dòng lỗi trong khung."
     },
     "odooRefused": {
       "seen": "<b>Chỉ nhận file Excel .xlsx…</b>, <b>File rỗng.</b>, <b>File lớn hơn 50 MB.</b>, hoặc file có nhãn <b>Bị từ chối</b>.",

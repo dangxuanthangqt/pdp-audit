@@ -5,7 +5,7 @@
     "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
-    "origin": "The rules come from the <b>Original rules file</b> set. When an original file changes, the app imports it again and writes a <b>Synced from the original files</b> row in the <b>History</b> tab.",
+    "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
     "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again."
   },
   "productTypes": {
@@ -91,8 +91,7 @@
     "blocks": {
       "hiIssues": "Every current error and warning of the rules, grouped by code; the <b>Error</b> group comes before the <b>Warning</b> group. Press a group to see each row; rows link to the exact product type or settings part.",
       "hiOdoo": "Values in the Odoo file that the rules do not mention yet, and configurations without a product type. The Dashboard brings you here when it reports new values; the small line at the top is the Odoo file in use.",
-      "hiSets": "Every change to the rules, newest first, 50 per page.",
-      "hiSourceFiles": "The original files the app imports the rules from, read only. Each row: file name, what the file holds, <b>Valid</b> or <b>Wrong format</b>, last edit time; press it to see the content."
+      "hiSets": "Every change to the rules, newest first, 50 per page."
     },
     "columns": {
       "colField": "The Odoo field: <b>Configuration</b>, <b>Recipient</b>, <b>Occasion</b>, <b>License</b>…; the small line below is the original field name.",
@@ -101,8 +100,8 @@
       "colNote": "<b>No product type</b>: the configuration is not in <b>Product types</b> yet, so its products give <b>No reference</b> for price and title. <b>New</b>: an Odoo load found a value the rules do not mention; <b>Only in an older load</b>: the file in use no longer has this value.",
       "colId": "The change set's number.",
       "colAt": "When the change was recorded.",
-      "colActor": "Who made the change. An automatic sync shows the system's name instead of a person.",
-      "colSource": "<b>Synced from the original files</b>: imported automatically when an original file changes; <b>Upgrade</b>: the app moved the stored rules to a newer format. The small code line below is for the developer to compare.",
+      "colActor": "Who made the change. An automatic fill or upgrade shows the system's name instead of a person.",
+      "colSource": "<b>Seed data</b>: the first fill of an empty database; <b>Upgrade</b>: the app moved the stored rules to a newer format; <b>Synced from the original files</b>: older imports, from before the app became the only place the rules are stored. The small code line below is for the developer to compare.",
       "colReason": "Why it changed. Reasons the app writes itself follow the app language; reasons typed by a person stay as typed.",
       "colChangeCount": "How many places changed in that set.",
       "colOpen": "Shows the details of that set right under the row; press <b>Close</b> to fold it. One change set can be open at a time."
@@ -110,8 +109,7 @@
     "controls": {
       "ctlUnit": "Choose a product type or shared settings part (type to search) to see only the changes that touch it; opened details then show only that part.",
       "ctlSource": "Shows only the changes from one source.",
-      "ctlPager": "<b>Previous page</b> and <b>Next page</b> appear only when there are more than 50 change sets.",
-      "ctlSourceFile": "Press a file name to see its content exactly as stored, press again to close. A file in <b>Wrong format</b> opens by itself with its error line."
+      "ctlPager": "<b>Previous page</b> and <b>Next page</b> appear only when there are more than 50 change sets."
     },
     "numbers": {
       "numIssues": "The number next to <b>Current errors and warnings</b> is the total of error and warning rows; the number next to each code is its rows. Info-only items are not shown here.",
@@ -123,8 +121,7 @@
       "hiNewValues": "There are rows in <b>New Odoo values</b>: if one is a real item to check (above all a <b>No product type</b> row), ask the developer to add rules. Until then, those products give <b>No reference</b>.",
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
-      "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered.",
-      "hiFileInvalid": "An original file in the wrong format stops the next import, and the Rules page shows a yellow banner (see the shared situations below). Tell the developer and send the file's error line."
+      "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered."
     }
   },
   "states": {
