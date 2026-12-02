@@ -10,6 +10,7 @@ import { formatInteger } from '@/i18n/format-integer';
 import type { ProductType } from '@/lib/rules/standard/schemas-product-type';
 import { DecisionDefaults } from '../fields/decision-fields';
 import { FieldContext } from '../fields/field-context';
+import { LiveSamplePreview } from '../preview/live-sample-preview';
 import { IssueRow } from '../review/issue-row';
 import { hasRepeatedKeys } from './price-form-model';
 import { rowIndexOf } from './issue-field-map';
@@ -140,6 +141,7 @@ export function ProfileEditor(props: ProfileEditorProps) {
             <ProfileDescriptionSection description={form.description} onChange={(description) => patch({ description })} info={info} changedHint={hints.description} />
             <ProfileNotesSection notes={form.notes} onChange={(notes) => patch({ notes })} />
           </form>
+          {folded ? null : <LiveSamplePreview unit={saveUnit} value={value} baseVersion={baseVersion} />}
           {folded ? <p className="rounded-card bg-surface p-4 text-sm text-muted-foreground shadow-card">{t('review.folded')}</p> : null}
           {folded || flow.phase !== 'edit' ? null : (
             <>

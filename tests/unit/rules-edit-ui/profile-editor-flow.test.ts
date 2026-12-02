@@ -21,7 +21,8 @@ const UNIT = 'product-types/bouquet';
 const SENTENCE = viMessages.ruleIssues.field.priceToken;
 /** The first such group: the profile's own prices come before the rows of the title variants. */
 const group = (name: RegExp) => screen.getAllByRole('group', { name })[0]!;
-const status = () => screen.getAllByRole('status').find((s) => s.getAttribute('aria-live') === 'polite' && s.textContent && !s.classList.contains('sr-only'));
+/** The form's check line (the live preview block has a status line of its own). */
+const status = () => screen.getAllByRole('status').find((s) => s.getAttribute('aria-live') === 'polite' && s.textContent && !s.classList.contains('sr-only') && !s.closest('#live-sample-preview'));
 const nonLicenseAmount = () => within(group(/^Non-license/)).getByLabelText('Số tiền') as HTMLInputElement;
 
 describe('checking while typing', () => {

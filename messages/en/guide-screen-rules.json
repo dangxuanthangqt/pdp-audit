@@ -148,7 +148,8 @@
       "peLists": "Each row of a list has <b>Up</b>, <b>Down</b> and <b>Delete</b> buttons; <b>Add row</b> sits at the end. Row order is kept as you arrange it, and changing it is recorded in the History too.",
       "peName": "A name follows one of three kinds: own patterns, a shared set or no name check. Each [ in a pattern needs a matching ].",
       "peDecision": "The collapsed part records who settled a value, when and on what basis. <b>Fill in: me, today</b> fills it quickly. A row you change without a decision gets a warning on the Product types tab.",
-      "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part."
+      "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part.",
+      "pePreview": "The block under the form, above <b>Review the changes</b>: check results of a few real products of this type, products that <b>Fail</b> or need a <b>Manual check</b> first. The <b>Now</b> column follows the current rules, the <b>After the change</b> column what you are typing; a row whose result changes is tinted and marked <b>Changed</b>. The table updates shortly after you stop typing and saves nothing. A type with no product in the last check says so. A product signed off as Done carries <b>Done, will not change by itself</b>: its results do not follow the change by themselves."
     },
     "controls": {
       "ctlEdit": "Opens the edit page of the profile.",
