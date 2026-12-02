@@ -82,6 +82,9 @@ function walk(raw: Node, path: string, required: boolean, when: FormFieldDescrip
     return;
   }
   out.push(leaf(n, path, required, when));
+  // A list that may also be null (`anyOf [array, null]`): the entry above says so, and the elements of the list are fields too.
+  const list = Array.isArray(n.anyOf) ? (n.anyOf as Node[]).map(resolve).find((c) => c.type === 'array') : undefined;
+  if (list?.items && typeof list.items === 'object') walk(list.items as Node, `${path}[]`, true, when, out);
 }
 
 function walkProperties(n: Node, path: string, when: FormFieldDescriptor['when'], out: Out, skip: readonly string[] = []): void {
