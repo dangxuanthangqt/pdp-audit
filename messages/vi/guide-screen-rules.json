@@ -190,7 +190,7 @@
   "import": {
     "blocks": {
       "imFlow": "Nhập tệp đi bốn bước: chọn tệp, kiểm tra, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước cuối; đóng trang trước đó thì không có gì thay đổi.",
-      "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>.",
+      "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>. Muốn tự viết hoặc sửa tệp thì bấm <b>Cách viết tệp</b>: trang đó nói tệp gồm những phần nào, có tệp mẫu để tải và các lỗi thường gặp.",
       "imErrors": "Nhập là tất cả hoặc không: một lỗi thì cả tệp bị từ chối và chưa nhập gì. Mỗi lỗi có câu giải thích, chỗ lỗi và nút <b>Sao chép</b> dòng kỹ thuật để gửi cho lập trình viên. <b>Tải báo cáo lỗi</b> lưu mọi lỗi vào một tệp văn bản trên máy bạn.",
       "imDiff": "Ba thẻ <b>Thêm</b>, <b>Sửa</b>, <b>Xóa</b> đếm số đơn vị (một hồ sơ hoặc một phần cấu hình chung). Mở từng đơn vị để xem giá trị cũ và mới. Tệp là bộ đầy đủ thì hồ sơ không có trong tệp bị xóa: thẻ <b>Xóa</b> báo số đó và có khung cảnh báo ghi tên.",
       "imImpact": "App thử bộ quy tắc mới trên các sản phẩm đã kiểm và đếm sản phẩm đổi kết quả so với bộ quy tắc đang dùng, theo từng mục kiểm (ví dụ từ Đạt sang Lỗi). Kết quả trên các màn hình chỉ đổi theo sau khi quét hoặc kiểm tra lại. Bấm tên sản phẩm để mở. Sản phẩm đã Done vẫn được đếm và có nhãn riêng.",

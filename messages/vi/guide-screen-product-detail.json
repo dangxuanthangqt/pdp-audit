@@ -21,7 +21,7 @@
   "columns": {
     "colCheck": "Tên check, như ở bảng trong collection.",
     "colSite": "Như cột cùng tên trong collection.",
-    "colRule": "Như cột cùng tên trong collection, có <b>Chi tiết</b>.",
+    "colRule": "Như cột cùng tên trong collection, có <b>Chi tiết</b>. Dòng có trạng thái Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu có thêm nút <b>Sửa quy tắc này</b>, bấm là mở thẳng ô quy tắc đó trong màn sửa; nếu quy tắc có nhiều chỗ sửa thì chỗ cụ thể nhất hiện trước, các chỗ còn lại nằm trong mục xổ ra bên dưới. Quy tắc cố định trong app thì chỉ có dòng chữ nhỏ, không có nút.",
     "colResult": "Như cột cùng tên trong collection.",
     "colReview": "Chọn review, lưu ngay; giống hệt trong collection và hiện ở mọi collection có sản phẩm này.",
     "colNote": "Ghi chú dòng, tự lưu như trong collection.",

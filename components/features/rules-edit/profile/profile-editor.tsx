@@ -11,6 +11,7 @@ import type { ProductType } from '@/lib/rules/standard/schemas-product-type';
 import { DecisionDefaults } from '../fields/decision-fields';
 import { FieldContext } from '../fields/field-context';
 import { LiveSamplePreview } from '../preview/live-sample-preview';
+import { useFocusFieldFromUrl } from '../fields/use-focus-field-from-url';
 import { IssueRow } from '../review/issue-row';
 import { hasRepeatedKeys } from './price-form-model';
 import { rowIndexOf } from './issue-field-map';
@@ -72,6 +73,7 @@ export function ProfileEditor(props: ProfileEditorProps) {
   const [focusTick, setFocusTick] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLDivElement>(null);
+  useFocusFieldFromUrl(formRef);
   const patch = (p: Partial<ProfileForm>) => setForm((f) => ({ ...f, ...p }));
 
   const value = useMemo(() => toValue(form), [form]);

@@ -1,0 +1,56 @@
+{
+  "not-a-json-file": [
+    {"code": "RULE_FILE_INVALID", "unit": "rules", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "rules: not JSON (…)"}
+  ],
+  "wrong-format-name": [
+    {"code": "RULE_FILE_INVALID", "unit": "rules", "path": "format", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "rules › format: not a rules file (format must be \"pdp-audit-rules\")"}
+  ],
+  "format-version-too-new": [
+    {"code": "RULE_FILE_FORMAT_TOO_NEW", "unit": "rules", "path": "format_version", "sentenceKey": "ruleIssues.RULE_FILE_FORMAT_TOO_NEW", "params": {}, "technical": "rules › format_version: format_version 2 is newer than this app reads (1); update the app"}
+  ],
+  "schema-version-too-new": [
+    {"code": "RULE_SCHEMA_TOO_NEW", "unit": "product-types/example-card", "path": "", "sentenceKey": "ruleIssues.RULE_SCHEMA_TOO_NEW", "params": {}, "technical": "product-types/example-card: stored with schema version 99, this app reads up to version 1; update the app"}
+  ],
+  "missing-required-field": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "group", "sentenceKey": "ruleIssues.zod.required", "params": {}, "technical": "product-types/example-card › group: Invalid option: expected one of \"card\"|\"sentiment-set\"|\"floral\"|\"sized\"|\"pack-bundle\"|\"not-audited\"|\"ungrouped\""}
+  ],
+  "misspelled-field-name": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "", "sentenceKey": "ruleIssues.zod.unrecognized_keys", "params": {"keys": "\"prise\""}, "technical": "product-types/example-card: Unrecognized key: \"prise\""}
+  ],
+  "price-written-as-text": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "price.prices.non_license", "sentenceKey": "ruleIssues.field.priceToken", "params": {}, "technical": "product-types/example-card › price.prices.non_license: expected a price: a number, { old, new }, \"not-sold\" or \"unknown\""}
+  ],
+  "unknown-price-method": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "price.method", "sentenceKey": "ruleIssues.zod.invalid_value", "params": {"allowed": "\"fixed\", \"variants\", \"wreath_age\", \"nesting\", \"peer_mode\", \"by_pack_size\", \"by_variant_keyword\", \"pack\""}, "technical": "product-types/example-card › price.method: Invalid discriminator value. Expected 'fixed' | 'variants' | 'wreath_age' | 'nesting' | 'peer_mode' | 'by_pack_size' | 'by_variant_keyword' | 'pack'"}
+  ],
+  "two-name-sources": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "name", "sentenceKey": "ruleIssues.field.nameOneSource", "params": {}, "technical": "product-types/example-card › name: exactly one of patterns, pattern_set or rule is required"}
+  ],
+  "unknown-pattern-set": [
+    {"code": "UNKNOWN_PATTERN_SET", "unit": "product-types/example-card", "path": "name.pattern_set", "sentenceKey": "ruleIssues.UNKNOWN_PATTERN_SET", "params": {}, "technical": "product-types/example-card › name.pattern_set: no pattern set \"sentimental\" in shared/naming"}
+  ],
+  "unit-listed-twice": [
+    {"code": "RULE_FILE_INVALID", "unit": "product-types/example-card", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "product-types/example-card: listed twice in the file"}
+  ],
+  "kind-does-not-match-unit": [
+    {"code": "RULE_FILE_INVALID", "unit": "product-types/example-card", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "product-types/example-card: kind seasons does not match the unit (expected shared/seasons)"}
+  ],
+  "number-only-map-key": [
+    {"code": "UNIT_SCHEMA_INVALID", "unit": "product-types/example-card", "path": "price.variants.3", "sentenceKey": "ruleIssues.field.mapKeyNotNumber", "params": {}, "technical": "product-types/example-card › price.variants.3: a key may not be a plain number (JSON moves those first)"}
+  ],
+  "odoo-columns-without-record-id": [
+    {"code": "ODOO_COLUMN_REQUIRED_MISSING", "unit": "shared/odoo-columns", "path": "columns", "sentenceKey": "ruleIssues.ODOO_COLUMN_REQUIRED_MISSING", "params": {}, "technical": "shared/odoo-columns › columns: no column for record_id: the Odoo load cannot read the export"},
+    {"code": "ODOO_COLUMN_REQUIRED_MISSING", "unit": "shared/odoo-columns", "path": "columns", "sentenceKey": "ruleIssues.ODOO_COLUMN_REQUIRED_MISSING", "params": {}, "technical": "shared/odoo-columns › columns: no column for bundle_component_sku: the Odoo load cannot read the export"},
+    {"code": "ODOO_COLUMN_REQUIRED_MISSING", "unit": "shared/odoo-columns", "path": "columns", "sentenceKey": "ruleIssues.ODOO_COLUMN_REQUIRED_MISSING", "params": {}, "technical": "shared/odoo-columns › columns: no column for bundle_component_qty: the Odoo load cannot read the export"}
+  ],
+  "full-file-without-shared-units": [
+    {"code": "RULE_FILE_INVALID", "unit": "shared/collection-children", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/collection-children: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/naming", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/naming: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/odoo-columns", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/odoo-columns: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/recipients", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/recipients: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/seasons", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/seasons: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/spelling", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/spelling: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/thresholds", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/thresholds: a full rules file must hold every shared unit"},
+    {"code": "RULE_FILE_INVALID", "unit": "shared/title-keywords", "path": "", "sentenceKey": "ruleIssues.RULE_FILE_INVALID", "params": {}, "technical": "shared/title-keywords: a full rules file must hold every shared unit"}
+  ]
+}

@@ -75,6 +75,7 @@ const PAGES: { path: string | (() => string); /** Test name of a page whose path
   { path: '/rules/shared/thresholds/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu cấu hình chung' })).toBeVisible() },
   { path: '/rules/shared/odoo-columns/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu cấu hình chung' })).toBeVisible() },
   { path: '/guide', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Hướng dẫn' })).toBeVisible() },
+  { path: '/guide/rule-file', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Viết tệp quy tắc' })).toBeVisible() },
   // The 12 per-screen guide pages (static text, server-rendered).
   ...GUIDE_SCREEN_SLUGS.map((slug) => ({
     path: `/guide/${slug}`,

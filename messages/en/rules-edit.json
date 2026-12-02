@@ -3,7 +3,8 @@
     "import": "Import rules file",
     "export": "Download current rules",
     "schema": "Download schema",
-    "guide": "Read the guide"
+    "guide": "Read the guide",
+    "ruleFile": "How to write the file"
   },
   "page": {
     "description": "Change many rules at once with a file. The app checks the whole file, shows what changes and what it affects, and applies it only when you confirm.",

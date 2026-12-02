@@ -86,7 +86,7 @@ export function ProductChecksTable({ product }: { product: ProductDetail }) {
                   {row.label}
                 </th>
                 <td className={DETAIL_WRAP_TD}><CheckSiteCell row={row} /></td>
-                <td className={DETAIL_WRAP_TD}><CheckRuleCell handle={product.handle} row={row} /></td>
+                <td className={DETAIL_WRAP_TD}><CheckRuleCell handle={product.handle} configuration={product.configuration} row={row} /></td>
                 <td className={DETAIL_WRAP_TD}><CheckResultCell product={product} row={row} /></td>
                 <td className={DETAIL_WRAP_TD}><CheckReviewCell product={product} row={row} /></td>
                 <td className={DETAIL_WRAP_TD}><CheckNoteCell product={product} row={row} /></td>

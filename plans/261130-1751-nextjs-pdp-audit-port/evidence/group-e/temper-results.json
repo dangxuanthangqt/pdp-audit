@@ -1,0 +1,11 @@
+{
+  "commands": [
+    {"command": "npm run typecheck", "exitCode": 0, "status": "pass", "summary": "clean HEAD 886ae6c: tsc exit 0", "ts": "2026-12-01T01:41:11Z"},
+    {"command": "npm run lint", "exitCode": 0, "status": "pass", "summary": "eslint exit 0, clean", "ts": "2026-12-01T01:41:18Z"},
+    {"command": "npm test", "exitCode": 0, "status": "pass", "summary": "Tests 3736 passed | 21 skipped (3757), image-check suites required", "ts": "2026-12-01T01:41:52Z"},
+    {"command": "npm run test:ported", "exitCode": 0, "status": "pass", "summary": "Tests 3736 passed | 21 skipped, 8/8 ported image-check green", "ts": "2026-12-01T01:42:22Z"},
+    {"command": "npm run check:port-map", "exitCode": 0, "status": "pass", "summary": "249/249 pytest node ids mapped, 0 extra, 0 stale", "ts": "2026-12-01T01:42:26Z"},
+    {"command": "PARITY_PYTHON_DB=<golden copy> npm run test:parity", "exitCode": 0, "status": "pass", "summary": "Tests 1647 passed | 4 skipped; 742/742 image fingerprints", "ts": "2026-12-01T01:42:27Z"},
+    {"command": "npm run build", "exitCode": 0, "status": "pass", "summary": "Compiled successfully, image-check routes built", "ts": "2026-12-01T01:42:43Z"}
+  ]
+}

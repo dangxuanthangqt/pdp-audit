@@ -1,0 +1,41 @@
+{
+  "edit": "Sửa quy tắc này",
+  "editTarget": "Sửa quy tắc này: {target}",
+  "addProfile": "Thêm quy tắc cho loại này",
+  "others": "Chỗ khác ({shown})",
+  "othersList": "Các chỗ khác để sửa quy tắc này",
+  "fixed": "Quy tắc này cố định trong app",
+  "target": {
+    "profile": {
+      "price": "Giá của {configuration}",
+      "name": "Tên của {configuration}",
+      "description": "Mô tả của {configuration}"
+    },
+    "shared": {
+      "thresholds": {
+        "old_sku_max": "Ngưỡng chung: SKU cũ",
+        "wreath_new_min": "Ngưỡng chung: Wreath mới",
+        "min_paragraph_words": "Ngưỡng chung: số từ tối thiểu của đoạn mô tả"
+      },
+      "naming": {
+        "pattern_sets": "Bộ mẫu tên dùng chung",
+        "capitalization_whitelist": "Từ viết hoa được giữ",
+        "trademarks": "Nhãn hiệu trong tên"
+      },
+      "recipients": {
+        "recipients": "Người nhận trong tên",
+        "language_prefixes": "Tiền tố ngôn ngữ trong tên"
+      },
+      "seasons": {
+        "occasions": "Danh sách dịp"
+      },
+      "spelling": {
+        "brand_words": "Từ trong tên sản phẩm (chính tả)",
+        "description_words": "Từ trong mô tả (chính tả)"
+      },
+      "title-keywords": {
+        "title_edge_cases": "Từ khóa trong tên: trường hợp đặc biệt"
+      }
+    }
+  }
+}

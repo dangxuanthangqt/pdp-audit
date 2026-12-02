@@ -6,7 +6,9 @@ import { ListingProvider } from '@/components/features/listing/listing-context';
 import { ProductDoneCell, ProductDoneNoteCell } from '@/components/features/listing/product-done-cells';
 import { ProductStatusCell } from '@/components/features/listing/product-header-cells';
 import { useListingState } from '@/components/features/listing/use-listing-state';
+import { RuleLinksProvider } from '@/components/features/rules-edit/rule-links/rule-links-context';
 import { Panel } from '@/components/features/shared/panel';
+import type { WithRuleLinks } from '@/lib/rules/locate/rule-links-for-rows';
 import type { ProductDetail } from '@/lib/views/types';
 import { ProductChecksTable } from './product-checks-table';
 
@@ -14,7 +16,7 @@ import { ProductChecksTable } from './product-checks-table';
  * The interactive part of the product page: Done / Undo with its note and every check with its review. It reuses the
  * listing's cells and state, so a review saved here behaves exactly as in a collection (same API, same pending states).
  */
-export function ProductWorkArea({ product }: { product: ProductDetail }) {
+export function ProductWorkArea({ product }: { product: WithRuleLinks<ProductDetail> }) {
   const products = useMemo(() => [product], [product]);
   const t = useTranslations('productDetail');
   const state = useListingState(products, true);
@@ -34,7 +36,9 @@ export function ProductWorkArea({ product }: { product: ProductDetail }) {
           </div>
         </div>
       </Panel>
-      <ProductChecksTable product={product} />
+      <RuleLinksProvider value={product.ruleLinks}>
+        <ProductChecksTable product={product} />
+      </RuleLinksProvider>
     </ListingProvider>
   );
 }

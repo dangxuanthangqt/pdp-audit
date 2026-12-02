@@ -16,7 +16,7 @@ const onlyCheck = (render: (r: Extract<ListingRow, { kind: 'check' }>) => React.
 export const buildListingColumns = (t: Translate): readonly DataTableColumn<ListingRow>[] => col.columns([
   col.display({ id: 'item', header: t('item'), enableSorting: false, cell: onlyCheck((r) => <CheckItemCell row={r.row} />) }),
   col.display({ id: 'site', header: t('site'), enableSorting: false, cell: onlyCheck((r) => <CheckSiteCell row={r.row} />) }),
-  col.display({ id: 'rule', header: t('rule'), enableSorting: false, cell: onlyCheck((r) => <CheckRuleCell handle={r.product.handle} row={r.row} />) }),
+  col.display({ id: 'rule', header: t('rule'), enableSorting: false, cell: onlyCheck((r) => <CheckRuleCell handle={r.product.handle} configuration={r.product.configuration} row={r.row} />) }),
   col.display({ id: 'result', header: t('result'), enableSorting: false, cell: onlyCheck((r) => <CheckResultCell product={r.product} row={r.row} />) }),
   col.display({ id: 'review', header: t('review'), enableSorting: false, cell: onlyCheck((r) => <CheckReviewCell product={r.product} row={r.row} />) }),
   col.display({ id: 'note', header: t('note'), enableSorting: false, cell: onlyCheck((r) => <CheckNoteCell product={r.product} row={r.row} />) }),

@@ -1,0 +1,106 @@
+{
+  "score": 9,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "the Playwright E2E suite covering the 8 daily flows passes on a migrated copy of the golden database: harness reviewed (sha256-checked golden copy migrated with scripts/migrate-from-python.ts, specs for dashboard, collection review, done/reopen, export, image-check, jobs offline 429, Odoo upload, API guards, axe); run cleanup on setup failure reviewed in 73f6481 with its unit test; pass result 13/13 twice on HEAD 28c3433 comes from the tester report, I did not run the suite",
+    "E2E makes 0 requests to lovepop.com or any other real host: egress guard patches net.Socket.prototype.connect (non-loopback refused before DNS) in web and worker, browser route aborts non-loopback requests in-process and fails the test on anything but the tolerated hosts; tester report: 0 requests to lovepop.com, 0 server egress, 0 unknown stub paths, 438 browser attempts to cdn.shopify.com aborted before leaving the machine (judged not a leak, see findings)",
+    "scripts/start.ts starts the web app and the worker, and stopping it stops both and releases the worker lock: re-inspected after 8854c2b/28c3433: the worker is spawned with an IPC channel and stopped by a {type:'shutdown'} message on every stop path (signal or internal, every OS), falling back to SIGTERM only when the channel is closed; worker/main.ts stops once through the same graceful path and removes its message listener; health probe now has a 2 s AbortSignal timeout; packaging-extra suites (start-plan, start-supervisor, start-worker-graceful-stop) pass in my targeted run; Windows still never run on a real machine",
+    "compare-with-python reports 0 unexplained differences on the migrated golden database: re-run after 37d9212 on a migrated copy of the golden snapshot: 0 differences, exit 0, totals 156/696/112 both sides; the Python folder is now unchanged (audit.db and its -wal copied to a private temp dir with a stat stamp check, copy deleted on close, tested for a clean WAL db, rows only in the -wal, a read-only folder and a missing file); I confirmed no -wal/-shm appears next to the source and no temp copy is left",
+    "Start PDP Audit.bat and setup.bat quote every path and check Node 24: cd /d \"%~dp0\", every path quoted, v24 major check with errorlevel exits, CRLF via .gitattributes, static test green; better-sqlite3 13.2.0 ships win32 prebuilds and no install script so ignore-scripts=true still yields a working binary; not run on Windows",
+    "CI workflows pin actions by commit SHA and set timeout-minutes, and the nightly job fails when large fixtures are missing: four SHAs verified with gh against their tags; timeout-minutes everywhere; contents read only; secret used only in the download step with sha256 check; missing secret, variable, hash or fixtures fail the job (tester ran the two negative cases, actionlint clean); failed-run artifacts now kept 1 day; the positive path with real large data is unproven until the first real nightly run",
+    "README and cutover checklist with rollback exist, and the confirmation for Vi is left empty: both read; commands exist in package.json; the wording about the Python folder now matches the code (private copy); rollback uses the Python folder's own Start PDP Audit.bat; export:reviews CSV neutralises = + - @ TAB CR; the confirmation block is an empty comment",
+    "Lighthouse accessibility is at least 95 on Dashboard and Collection detail: not run by me; the tester report states 100/100 on both pages (source: tester-261201-1200-group-f-phase-10-final.md)",
+    "typecheck, lint, required tests, ported tests, parity and build pass: tester report on final HEAD 28c3433 on a clean export: all gates exit 0 (npm test 3819 passed x3, parity 1651/1651, port map 249/249, build, actionlint); I re-ran only the new and touched suites (private copy, packaging-extra: 14 files, 56 passed, 2 skipped) and compare:python"
+  ],
+  "regressionChecked": [
+    "private-copy reader used by migration, compare:python and parity: Python folder byte-identical before and after, rows only in the -wal still read, copy deleted on close and on open failure; cost is one temp copy of audit.db (about 100 MB) per run",
+    "worker stop contract: IPC shutdown and signal handlers share one graceful stop; a Ctrl+C on Windows reaching the worker as SIGINT and as the message in either order does not trigger the exit-now second-signal path (separate signalled flag)",
+    "launcher health probe: 2 s per probe covers headers and body; waitForHealthy deadline now reachable",
+    "E2E global setup: run dir created first and deleted on any failed step, stub closed, E2E_KEEP_RUN_DIR respected",
+    "eslint overrides: canary test lints known violations for jsx-a11y, react, import and react-hooks through the project config and passes",
+    "worker lock contract, migration guard and --force, npm scripts used by the bat files and docs: unchanged or still present",
+    "no NODE_TLS_REJECT_UNAUTHORIZED anywhere; NODE_EXTRA_CA_CERTS only in the app child env"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "riskGate": {
+    "touchesSensitiveArea": true,
+    "signoffRequired": true,
+    "humanSignedOff": false
+  },
+  "findings": [
+    {
+      "severity": "Medium",
+      "category": "Reliability",
+      "location": "scripts/start/start-plan.ts:62",
+      "summary": "health probe had no timeout; fixed in 8536165 (AbortSignal.timeout 2 s, test added)",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Medium",
+      "category": "Documentation",
+      "location": "lib/migrate/python-db-private-copy.ts:60",
+      "summary": "read-only open created -wal/-shm in the Python folder; fixed in 37d9212 by reading a private temp copy of audit.db plus -wal (retry on a torn copy, deleted on close), sha256 folder test",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Medium",
+      "category": "Concurrency",
+      "location": "scripts/start/supervise-children.ts:52",
+      "summary": "Windows hard kill skipped the worker lock release; fixed in 8854c2b/28c3433 with an IPC shutdown message on every stop path (Windows still unrun on a real machine)",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Resource",
+      "location": "tests/e2e/support/global-setup.ts:60",
+      "summary": "E2E temp run dir leaked when setup failed; fixed in 73f6481 with a test",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Build",
+      "location": "tests/unit/packaging-extra/eslint-plugins-still-report.test.ts:21",
+      "summary": "plugins forced onto eslint 10 could silently stop reporting; canary added in 193f250",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Data leakage",
+      "location": ".github/workflows/nightly.yml:109",
+      "summary": "failed-run artifacts carry golden data; retention cut to 1 day in b8dd0e1",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Reliability",
+      "location": "worker/main.ts:40",
+      "summary": "a SIGKILLed launcher still orphans the worker; the IPC channel now closes in that case, so a process.on('disconnect') handler calling the same stop() would close the gap cheaply (POSIX note added in docs, dev machines only)",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Medium",
+      "category": "Performance",
+      "location": "components/data-table/filter-bar.tsx:20",
+      "summary": "tester concern 1: typed search on a 758-product collection takes 319-382 ms against the phase-10 '< 200 ms' filter target, but 250 ms of that is the intended debounce, leaving 69-132 ms of filter work (checkbox and select 98-137 ms, all under 200 ms) on a collection bigger than the 500-product spec; not among the nine criteria of this group; record in docs/dev-setup.md that the target is measured after the debounce, or lower the debounce if Vi wants typed results sooner",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Security",
+      "location": "tests/e2e/support/e2e-test.ts:44",
+      "summary": "tester concern 2: 438 browser attempts per run to cdn.shopify.com are aborted by the Playwright route inside the browser before any network I/O, so nothing reaches a real host (0 to lovepop.com, 0 server egress); not a leak, but document the definition of 'no request' in docs/dev-setup.md so the count is not misread later",
+      "disposition": "Reject"
+    },
+    {
+      "severity": "Low",
+      "category": "Testing",
+      "location": ".github/workflows/nightly.yml:60",
+      "summary": "tester concern 3: the nightly positive path (large data present, all suites green) was not run because the Odoo export is not on the tester machine; the two failure paths are proven and the workflow was read step by step; first proof is a workflow_dispatch run once the secret and variable are set",
+      "disposition": "Defer"
+    }
+  ]
+}

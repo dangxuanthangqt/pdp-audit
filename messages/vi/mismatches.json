@@ -16,5 +16,6 @@
     "collection": "Nằm trong collection",
     "detail": "Chi tiết"
   },
+  "duplicateTitleRule": "Quy tắc tên trùng là cố định trong app; hãy đổi tên sản phẩm.",
   "emptyGroup": "Không có sản phẩm nào trong nhóm này"
 }

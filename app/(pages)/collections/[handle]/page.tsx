@@ -54,7 +54,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       </CollectionSummary>
       <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={new Date()} />
       {view.scanned ? (
-        <ProductListing view={view} filters={filters} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
+        <ProductListing view={view} filters={filters} ruleLinks={view.ruleLinks} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
       ) : (
         <div className="rounded-card bg-surface shadow-card">
           <EmptyState title={t('notScanned.title')} description={t('notScanned.description')} />

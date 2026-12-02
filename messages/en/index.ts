@@ -23,6 +23,7 @@ import rulesSharedEdit from './rules-shared-edit.json';
 import rulesOdooNotes from './rules-odoo-notes.json';
 import rulesUndo from './rules-undo.json';
 import rulesPreview from './rules-preview.json';
+import ruleLinks from './rule-links.json';
 import guideRuleFile from './guide-rule-file.json';
 import guideScreenDashboard from './guide-screen-dashboard.json';
 import guideScreenCollections from './guide-screen-collections.json';
@@ -63,6 +64,7 @@ const messages = {
   rulesOdooNotes,
   rulesUndo,
   rulesPreview,
+  ruleLinks,
   guideRuleFile,
   guideScreenDashboard,
   guideScreenCollections,

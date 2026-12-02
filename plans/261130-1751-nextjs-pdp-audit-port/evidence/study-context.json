@@ -1,0 +1,40 @@
+{
+  "task": "Group F of the Next.js port: phase 10 E2E Playwright, Windows packaging (start script, bat files), CI and nightly workflows, compare-with-python, export-reviews, cutover checklist, README, remaining follow-ups",
+  "mode": "auto",
+  "acceptanceCriteria": [
+    "the Playwright E2E suite covering the 8 daily flows passes on a migrated copy of the golden database",
+    "E2E makes 0 requests to lovepop.com or any other real host",
+    "scripts/start.ts starts the web app and the worker, and stopping it stops both and releases the worker lock",
+    "compare-with-python reports 0 unexplained differences on the migrated golden database",
+    "Start PDP Audit.bat and setup.bat quote every path and check Node 24",
+    "CI workflows pin actions by commit SHA and set timeout-minutes, and the nightly job fails when large fixtures are missing",
+    "README and cutover checklist with rollback exist, and the confirmation for Vi is left empty",
+    "Lighthouse accessibility is at least 95 on Dashboard and Collection detail",
+    "typecheck, lint, required tests, ported tests, parity and build pass"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/tests/e2e/**",
+    "pdp-audit-web/playwright.config.ts",
+    "pdp-audit-web/scripts/**",
+    "pdp-audit-web/.github/workflows/**",
+    "pdp-audit-web/Start PDP Audit.bat",
+    "pdp-audit-web/setup.bat",
+    "pdp-audit-web/README.md",
+    "pdp-audit-web/docs/**",
+    "pdp-audit-web/package.json",
+    "pdp-audit-web/lib/fetch/**",
+    "pdp-audit-web/lib/db/**"
+  ],
+  "blastRadius": [
+    "how Vi starts the app every day",
+    "database migration and the worker lock",
+    "CI and release workflows",
+    "requests to lovepop.com"
+  ],
+  "contracts": [
+    "npm scripts used by the bat files and docs",
+    "worker lock in the meta table",
+    "migration guard and --force",
+    "Python audit.db opened read-only by compare-with-python"
+  ]
+}

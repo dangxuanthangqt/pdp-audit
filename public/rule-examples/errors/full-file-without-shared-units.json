@@ -1,0 +1,36 @@
+{
+  "format": "pdp-audit-rules",
+  "format_version": 1,
+  "scope": "full",
+  "exported_at": "2026-12-02T10:00:00",
+  "rules_version": 1,
+  "units": [
+    {
+      "unit": "product-types/example-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 12.99,
+            "license": 14.99
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Example author",
+          "decided_on": "2026-12-02",
+          "source": "example file"
+        }
+      }
+    }
+  ]
+}

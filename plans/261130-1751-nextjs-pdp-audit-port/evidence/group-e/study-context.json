@@ -1,0 +1,39 @@
+{
+  "task": "Group E of the Next.js port: phase 09 image-check flow (ai-queue manifest, import with whole-file validation, staleness, prompt version, correct/incorrect feedback, /check-images command, image-check page)",
+  "mode": "auto",
+  "acceptanceCriteria": [
+    "the 8 ported image-check tests (test_image_desc) pass without changing assertions and run in vitest.required.ts",
+    "content fingerprint matches all 742 stored Python values",
+    "manifest equals the Python manifest for the same input except created_at, absolute paths and prompt_version (json.dumps indent=2 layout)",
+    "a results file with one error stores 0 rows and lists every error",
+    "image results go PENDING when content changes after the check",
+    "prompt_version is written top-level in the manifest and stored in image_checks",
+    "feedback API keyed by handle stores verdicts with prompt_version",
+    "import only reads inside ai-queue (no path traversal)",
+    "the image-check page renders on the migrated database",
+    "typecheck, lint, required tests and build pass"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/lib/image-check/**",
+    "pdp-audit-web/worker/jobs/image-*.ts",
+    "pdp-audit-web/worker/handler-registry.ts",
+    "pdp-audit-web/app/api/image-check/**",
+    "pdp-audit-web/app/(pages)/image-check/**",
+    "pdp-audit-web/components/features/image-check/**",
+    "pdp-audit-web/scripts/cli/image-*.ts",
+    "pdp-audit-web/.claude/commands/check-images.md",
+    "pdp-audit-web/docs/image-check/**"
+  ],
+  "blastRadius": [
+    "742 migrated image check results (stale fingerprint would force re-checking all of them)",
+    "files written under ai-queue",
+    "image downloads from the Shopify CDN",
+    "product detail page image rows"
+  ],
+  "contracts": [
+    "ai-queue manifest.json and results/*.json formats shared with the Python tool and the Claude Code sub-agent prompt",
+    "image_checks table keyed by handle",
+    "lib/views/types.ts read-model contract",
+    "Job wire shape and API routes under app/api"
+  ]
+}

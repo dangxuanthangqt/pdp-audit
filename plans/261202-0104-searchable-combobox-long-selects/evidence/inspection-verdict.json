@@ -1,0 +1,77 @@
+{
+  "score": 9,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "Combobox matches the input look and choice-controls.md Select spec (focus-visible, popover width = trigger, max-h-83, selected = font-medium + check, empty line without query echo)",
+    "search ignores case and Vietnamese diacritics including đ",
+    "keyboard: ArrowDown opens, typing filters, Enter selects, Esc closes and returns focus; trigger named by its label",
+    "exactly 7 long selects converted (Collection x2, Mùa, Check, Configuration, Đơn vị, File nhập); short selects stay native",
+    "FilterBar searchable flag keeps the URL contract (invalid values ignored, page reset, foreign keys kept)",
+    "no test assertion weakened; typecheck, lint, unit, build and related e2e pass with axe 0 serious/critical",
+    "no UI text contains Python or 1:1"
+  ],
+  "regressionChecked": [
+    "listing filters on collection and season pages: FilterBar searchable item/config, URL parse/page reset covered by filter-bar.test.ts",
+    "/rules/history filters: unit searchable, source stays native",
+    "/reports Excel export form and href: report-form without '' options, exportHref unchanged, pages-render-direct passes incl. muted placeholder assertion",
+    "/image-check prepare and import steps: disabled while running, useMemo on results stable, unit + e2e image-check green",
+    "/design-system demo: Combobox probed in Chromium (width = trigger, max-h 332, focus return, axe no serious)",
+    "URL filter parsing: parseFilters unchanged, unknown values still dropped"
+  ],
+  "contractStatus": "OK",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "findings": [
+    {
+      "severity": "Warning",
+      "category": "Design",
+      "location": "components/features/rules-reports/report-form.tsx:45-47",
+      "summary": "'' options made the placeholder dead and showed 'Chọn ...' in foreground colour; fixed by removing them, RED/GREEN assertion added",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "Testing",
+      "location": "tests/e2e/image-check.spec.ts:27",
+      "summary": "substring name match could hit the open search input; fixed with exact: true",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "A11y",
+      "location": "components/ui/combobox.tsx:78-79",
+      "summary": "aria-haspopup=listbox while aria-controls targets the dialog wrapper; matches skill markup, axe clean",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "Robustness",
+      "location": "components/ui/combobox.tsx:84",
+      "summary": "empty trigger text when value matches nothing and no placeholder; unreachable today",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "Robustness",
+      "location": "components/ui/combobox-panel.tsx:25",
+      "summary": "cmdk trims item values; option values with edge whitespace would not highlight; none exist",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "Structure",
+      "location": "components/features/design-system/form-control-states.tsx:1-3",
+      "summary": "whole demo file became use client for one stateful example",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Suggestion",
+      "category": "Testing",
+      "location": "tests/unit/ui/helpers.tsx:10-18",
+      "summary": "module-level jsdom polyfills apply to every importer; gap-fill only",
+      "disposition": "Defer"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "task": "Group A of the Next.js port: phase 00 golden fixtures exported from the Python tool and phase 01 Next.js + SQLite (WAL) + worker scaffold",
+  "mode": "interactive",
+  "acceptanceCriteria": [
+    "golden fixtures deterministic: run-all twice gives identical sha256",
+    "249 pytest ids exported",
+    "742/742 image fingerprints reproduced",
+    "golden check results cover 8,257 products x 17 checks",
+    "typecheck, lint, tests and build pass",
+    "only one worker claims a job and stale jobs recover at startup",
+    "database keys and timestamps match the Python tool",
+    "no data, secrets or revenue files tracked in git"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/scripts/python/**",
+    "pdp-audit-web/tests/fixtures/golden/**",
+    "pdp-audit-web/assets/spelling/**",
+    "pdp-audit-web/lib/db/**",
+    "pdp-audit-web/worker/**",
+    "pdp-audit-web/tests/unit/**",
+    "pdp-audit-web/package.json",
+    "pdp-audit-web/.gitignore",
+    "pdp-audit-web/.gitattributes",
+    "pdp-audit-web/.github/workflows/ci.yml",
+    "pdp-audit-web/docs/dev-setup.md"
+  ],
+  "blastRadius": [
+    "schema used by phases 02-10",
+    "worker job queue",
+    "golden fixtures consumed by parity in phase 04",
+    "read-only Python tool and its audit.db"
+  ],
+  "contracts": [
+    "npm run db:migrate",
+    "npm run worker",
+    "scripts/python/run-all.py --twice",
+    "SQLite schema 0000_init (13 tables)"
+  ]
+}

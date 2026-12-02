@@ -16,5 +16,6 @@
     "collection": "In collections",
     "detail": "Details"
   },
+  "duplicateTitleRule": "The duplicate-title rule is fixed in the app; rename the product instead.",
   "emptyGroup": "No products in this group"
 }

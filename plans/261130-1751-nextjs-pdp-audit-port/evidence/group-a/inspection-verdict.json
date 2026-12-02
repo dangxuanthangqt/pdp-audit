@@ -1,0 +1,63 @@
+{
+  "score": 9.6,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "golden fixtures deterministic: run-all twice gives identical sha256 (tester 2000: run-all --twice exit 0, 246 files identical on both runs, git status clean after regeneration; reviewer re-hashed the committed MANIFEST, 66 files, 0 mismatch; fixtures untouched by fix round 2)",
+    "249 pytest ids exported (tester 2000: pytest-ids.txt 249 lines, unchanged after regeneration)",
+    "742/742 image fingerprints reproduced (tester 2000: 742/742 recomputed == stored, mismatches [])",
+    "golden check results cover 8,257 products x 17 checks (tester 2000: 140,369 rows = 8,257 x 17; committed sample 111 products x 17 = 1,887 rows with FAIL/MANUAL/NO_REFERENCE coverage, reviewer verified stratification)",
+    "typecheck, lint, tests and build pass (reviewer ran tsc 0 errors, eslint 0 findings, npm test 65/65 three times on HEAD dcd5a78; tester ran build exit 0 on a fresh clone and temper-results records npm run build exit 0)",
+    "only one worker claims a job and stale jobs recover at startup (singleton lock in meta + recovery only after the lock; 8-process lock race gives 1 winner; spawn-based worker-process test; heartbeat aborts only on 0 rows or 3 consecutive errors; tester 2100 confirmed second worker exit 1 and SIGINT lock release)",
+    "database keys and timestamps match the Python tool (check_results PK (handle, check_item), image_checks PK handle, products PK handle, reviews/signoffs by product key as in audit/db.py; nowIso equals datetime.now().isoformat(timespec=seconds); drizzle drift gate reports no schema changes; migration hash stays stable on a CRLF checkout after dcd5a78)",
+    "no data, secrets or revenue files tracked in git (tester 2000: 0 tracked data/db/xlsx/csv/revenue/large files, only .env.example tracked; reviewer secret-pattern grep 0 hits and the 4 original public tokens absent from the tree)"
+  ],
+  "regressionChecked": [
+    "schema used by phases 02-10: round-2 key change walked against Python db.py and the golden fixtures; drizzle-kit generate reports no schema changes; schema-keys test covers PKs and two handles sharing one SKU; plan follow-ups for phases 04/05/06/08/09 listed in reviewer-261130-2100",
+    "worker job queue: heartbeat failure counter (reset on success, interval cleared on abort), lost-job abort, startup-only recovery, lock pid validation; heartbeat and worker-lock suites green",
+    "golden fixtures consumed by parity in phase 04: fixtures keyed by handle match the schema with no key translation; fixtures and MANIFEST not modified in fix round 2",
+    "read-only Python tool and its audit.db: tester 2000 confirmed audit.db and audit.db-wal size and mtime unchanged; only the -shm mtime moves on read",
+    "migration safety: incompatible or newer-than-build DB refused without touching it, real migration errors rethrown, concurrent first start 150 opens with 0 failures, DB with fewer applied than bundled applies the rest with one backup, CRLF checkout repro fixed (fresh autocrlf=true clone of dcd5a78 has 0 CR in migrations and opens an LF-built DB; the d375e45 clone has CRLF and is refused)"
+  ],
+  "contractStatus": "OK",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "findings": [
+    {
+      "severity": "Medium",
+      "category": "Compatibility",
+      "location": "pdp-audit-web/lib/db/migrate.ts:50-53",
+      "summary": "hash check rejected an unchanged migration checked out with CRLF (Windows autocrlf) and advised deleting the DB; fixed in dcd5a78 by .gitattributes eol=lf, verified on a fresh clone",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Error handling",
+      "location": "pdp-audit-web/worker/index.ts:102-107",
+      "summary": "progress() has no transient SQLITE_BUSY tolerance, so a busy blip can still fail a handler that reports progress often",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Error handling",
+      "location": "pdp-audit-web/lib/db/migrate.ts:26-33",
+      "summary": "IncompatibleSchemaError always says pre-release and advises deleting the DB; wrong advice once real data exists after the first release",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Observability",
+      "location": "pdp-audit-web/lib/db/migrate.ts:104-106",
+      "summary": "a rethrown Drizzle migration error hides the real cause (table already exists, duplicate column) in .cause; append cause.message",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Test coverage",
+      "location": "pdp-audit-web/tests/unit/db/migrate-compat.test.ts:1-72",
+      "summary": "no deterministic test for the busy-retry branch or for accepting a migrate error once a concurrent winner completed the migrations",
+      "disposition": "Defer"
+    }
+  ]
+}

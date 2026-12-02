@@ -13,7 +13,7 @@
     "ruleErrors": "Khi quy tắc lỗi, cuối trang có khung chữ tiếng Anh liệt kê từng lỗi; gửi khung này cho lập trình viên."
   },
   "controls": {
-    "backupButton": "Tạo ngay một bản sao toàn bộ dữ liệu app, kiểm tra bản sao có lành không, rồi xoá bớt bản cũ, chỉ giữ các bản mới nhất. Bấm được cả khi đang có job chạy.",
+    "backupButton": "Tạo ngay một bản sao toàn bộ dữ liệu app, kiểm tra bản sao có lành không, rồi xóa bớt bản cũ, chỉ giữ các bản mới nhất. Bấm được cả khi đang có job chạy.",
     "backupResult": "Xong thì dưới nút hiện tên bản sao, dung lượng và kết quả kiểm tra; \"ok\" là bản sao lành. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
   },
   "numbers": {

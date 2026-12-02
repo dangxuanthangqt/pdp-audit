@@ -1,0 +1,46 @@
+{
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "npm run typecheck exit 0, clean",
+      "ts": "2026-11-30T14:54:27.000Z"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "npm run lint exit 0, clean",
+      "ts": "2026-11-30T14:54:29.000Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "Tests  3137 passed | 1 skipped (3138)",
+      "ts": "2026-11-30T14:54:32.000Z"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "✓ Compiled successfully in 400ms",
+      "ts": "2026-11-30T14:54:52.000Z"
+    },
+    {
+      "command": "npm run check:port-map",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "port-map: 249/249 pytest node ids have a Vitest test, 0 extra, 0 duplicated, 0 stale in tests/port-map.json",
+      "ts": "2026-11-30T14:54:56.000Z"
+    },
+    {
+      "command": "npm run test:parity",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "Tests  1650 passed | 1 skipped (1651)",
+      "ts": "2026-11-30T14:54:59.000Z"
+    }
+  ]
+}
