@@ -20,6 +20,9 @@
 
 import type { z } from 'zod';
 import { keyedIssuePath } from './history/keyed-issue-path';
+import { withHiddenDetail, zodIssueDetail, type RuleIssueDetail } from './rule-issue-detail';
+
+export type { RuleIssueDetail } from './rule-issue-detail';
 
 /** `error` blocks (no checking on these rules), `warning` is shown, `info` is only counted. */
 export type RuleIssueSeverity = 'error' | 'warning' | 'info';
@@ -33,6 +36,8 @@ export interface RuleIssue {
   readonly message: string;
   /** Other units a cross-unit check involves (phase 05 filters `validateUnitChange` results with it). */
   readonly related?: readonly string[];
+  /** A schema problem: what Zod knew, so a screen can say it in the reader's language (see rule-issue-detail.ts). */
+  readonly detail?: RuleIssueDetail;
 }
 
 /** Codes raised by the model and the compiler; the cross-unit checks (phase 05) use the same ones for the same faults. */
@@ -106,14 +111,14 @@ type ZodIssue = z.core.$ZodIssue;
  * deeper than the union itself), that branch is what the author meant: report its problems instead. A refused record
  * key reports "Invalid key in record": report why the key was refused, at the key.
  */
-function flatten(issue: ZodIssue, base: readonly PropertyKey[]): { path: readonly PropertyKey[]; message: string }[] {
+function flatten(issue: ZodIssue, base: readonly PropertyKey[]): { path: readonly PropertyKey[]; leaf: ZodIssue }[] {
   const at = [...base, ...issue.path];
   if (issue.code === 'invalid_key' && issue.issues.length) return issue.issues.flatMap((i) => flatten(i, at));
   if (issue.code === 'invalid_union' && issue.errors.length) {
     const deeper = issue.errors.filter((branch) => !branch.some((i) => i.path.length === 0 && (i.code === 'invalid_type' || i.code === 'invalid_value')));
     if (deeper.length === 1) return deeper[0]!.flatMap((i) => flatten(i, at));
   }
-  return [{ path: at, message: issue.message }];
+  return [{ path: at, leaf: issue }];
 }
 
 /**
@@ -125,8 +130,11 @@ export function ruleIssuesFromZod(
   opts: { unit: string; code?: string; severity?: RuleIssueSeverity; pathPrefix?: string; value?: unknown },
 ): RuleIssue[] {
   const { unit, code = UNIT_SCHEMA_INVALID, severity = 'error', pathPrefix = '', value } = opts;
+  const found = 'value' in opts ? { value } : null;
   return error.issues.flatMap((issue) =>
-    flatten(issue, []).map((f) => ({ severity, code, unit, path: joinIssuePath(pathPrefix, keyedIssuePath(value, f.path)), message: f.message })),
+    flatten(issue, []).map((f) =>
+      withHiddenDetail({ severity, code, unit, path: joinIssuePath(pathPrefix, keyedIssuePath(value, f.path)), message: f.leaf.message }, zodIssueDetail(f.leaf, f.path, found)),
+    ),
   );
 }
 

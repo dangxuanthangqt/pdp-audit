@@ -1,0 +1,1376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pdp-audit-rules:format-1:schemas-9",
+  "title": "pdp-audit-rules (format 1)",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "pdp-audit-rules"
+    },
+    "format_version": {
+      "type": "number",
+      "const": 1
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "full",
+        "partial"
+      ]
+    },
+    "exported_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "pattern": "^product-types\\/[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "product-type"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/ProductType"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/thresholds"
+              },
+              "kind": {
+                "type": "string",
+                "const": "thresholds"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/Thresholds"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/title-keywords"
+              },
+              "kind": {
+                "type": "string",
+                "const": "title-keywords"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/TitleKeywords"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/naming"
+              },
+              "kind": {
+                "type": "string",
+                "const": "naming"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/Naming"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/spelling"
+              },
+              "kind": {
+                "type": "string",
+                "const": "spelling"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/Spelling"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/recipients"
+              },
+              "kind": {
+                "type": "string",
+                "const": "recipients"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/Recipients"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/odoo-columns"
+              },
+              "kind": {
+                "type": "string",
+                "const": "odoo-columns"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/OdooColumns"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/seasons"
+              },
+              "kind": {
+                "type": "string",
+                "const": "seasons"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/Seasons"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "shared/collection-children"
+              },
+              "kind": {
+                "type": "string",
+                "const": "collection-children"
+              },
+              "schema_version": {
+                "type": "number",
+                "const": 1
+              },
+              "value": {
+                "$ref": "#/$defs/CollectionChildren"
+              }
+            },
+            "required": [
+              "unit",
+              "kind",
+              "schema_version",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "format_version",
+    "scope",
+    "exported_at",
+    "rules_version",
+    "units"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ProductType": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "card",
+            "sentiment-set",
+            "floral",
+            "sized",
+            "pack-bundle",
+            "not-audited",
+            "ungrouped"
+          ]
+        },
+        "audited": {
+          "type": "boolean"
+        },
+        "price": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "fixed"
+                },
+                "prices": {
+                  "$ref": "#/$defs/LicensePrices"
+                },
+                "single_item": {
+                  "type": "boolean"
+                },
+                "title_variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "keyword": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "prices": {
+                        "$ref": "#/$defs/LicensePrices"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "keyword",
+                      "name",
+                      "prices"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "manual_prices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "license": {
+                        "type": "string",
+                        "enum": [
+                          "non_license",
+                          "license"
+                        ]
+                      },
+                      "price": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "note": {
+                        "type": "string"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "license",
+                      "price",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "prices"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "variants"
+                },
+                "variants": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/LicensePrices"
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "variants"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "wreath_age"
+                },
+                "variants": {
+                  "type": "object",
+                  "properties": {
+                    "new": {
+                      "$ref": "#/$defs/LicensePrices"
+                    },
+                    "old": {
+                      "$ref": "#/$defs/LicensePrices"
+                    }
+                  },
+                  "required": [
+                    "new",
+                    "old"
+                  ],
+                  "additionalProperties": false
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "variants"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "nesting"
+                },
+                "allowed": {
+                  "type": "object",
+                  "properties": {
+                    "non_license": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "license": {
+                      "$ref": "#/$defs/AmountToken"
+                    },
+                    "decision": {
+                      "$ref": "#/$defs/Decision"
+                    }
+                  },
+                  "required": [
+                    "non_license",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "allowed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "peer_mode"
+                },
+                "fixed_by_pack_size": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "size": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "non_license": {
+                        "$ref": "#/$defs/PriceToken"
+                      },
+                      "license": {
+                        "$ref": "#/$defs/PriceToken"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "size"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "packs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subtype": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "non_license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "size",
+                      "non_license",
+                      "license"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "by_pack_size"
+                },
+                "by_pack_size": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "size": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "non_license": {
+                        "$ref": "#/$defs/PriceToken"
+                      },
+                      "license": {
+                        "$ref": "#/$defs/PriceToken"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "size"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "by_pack_size"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "by_variant_keyword"
+                },
+                "by_variant_keyword": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/LicensePrices"
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method",
+                "by_variant_keyword"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "const": "pack"
+                },
+                "packs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subtype": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "non_license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "size",
+                      "non_license",
+                      "license"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "card_bouquet_bundles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "card": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "bouquet": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "non_license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "license": {
+                        "$ref": "#/$defs/AmountToken"
+                      },
+                      "decision": {
+                        "$ref": "#/$defs/Decision"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "card",
+                      "bouquet",
+                      "non_license",
+                      "license"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "decision": {
+                  "$ref": "#/$defs/Decision"
+                }
+              },
+              "required": [
+                "method"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "patterns": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "pattern_set": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rule": {
+              "type": "string",
+              "const": "pass_all"
+            },
+            "note": {
+              "type": "string"
+            },
+            "decision": {
+              "$ref": "#/$defs/Decision"
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": {
+          "type": "object",
+          "properties": {
+            "cover_inside": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "exempt",
+                "old_exempt",
+                "front",
+                "required"
+              ]
+            },
+            "decision": {
+              "$ref": "#/$defs/Decision"
+            }
+          },
+          "required": [
+            "cover_inside"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "required": [
+        "configuration",
+        "group",
+        "audited"
+      ],
+      "additionalProperties": false
+    },
+    "LicensePrices": {
+      "type": "object",
+      "properties": {
+        "non_license": {
+          "$ref": "#/$defs/PriceToken"
+        },
+        "license": {
+          "$ref": "#/$defs/PriceToken"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PriceToken": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "old": {
+              "type": "number"
+            },
+            "new": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "old",
+            "new"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "string",
+          "enum": [
+            "not-sold",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    "Decision": {
+      "type": "object",
+      "properties": {
+        "decided_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "decided_by",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "AmountToken": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "not-sold",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    "Thresholds": {
+      "type": "object",
+      "properties": {
+        "old_sku_max": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "wreath_new_min": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "min_paragraph_words": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TitleKeywords": {
+      "type": "object",
+      "properties": {
+        "title_edge_cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "MANUAL",
+                  "NO_REFERENCE"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "keyword",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Naming": {
+      "type": "object",
+      "properties": {
+        "pattern_sets": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "patterns": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "patterns"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trademarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "word": {
+                "type": "string",
+                "minLength": 1
+              },
+              "form": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "word",
+              "form"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "capitalization_whitelist": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextItem"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TextItem": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "decision": {
+              "$ref": "#/$defs/Decision"
+            }
+          },
+          "required": [
+            "value",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Spelling": {
+      "type": "object",
+      "properties": {
+        "brand_words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextItem"
+          }
+        },
+        "description_words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextItem"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Recipients": {
+      "type": "object",
+      "properties": {
+        "language_prefixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextItem"
+          }
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "recipient": {
+                "type": "string",
+                "minLength": 1
+              },
+              "words": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/TextItem"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "recipient",
+              "words"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OdooColumns": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "header": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "field",
+              "header"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "additionalProperties": false
+    },
+    "Seasons": {
+      "type": "object",
+      "properties": {
+        "lookahead_days": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "membership_max_age_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "calendar_max_age_days": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "occasions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "occasion": {
+                "type": "string"
+              },
+              "google": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TextItem"
+                }
+              },
+              "hebcal": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TextItem"
+                }
+              },
+              "nager_sg": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TextItem"
+                }
+              },
+              "fixed": {
+                "type": "string"
+              },
+              "range": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "rule": {
+                "type": "string"
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TextItem"
+                }
+              },
+              "exclude_keywords": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/TextItem"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "occasion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextItem"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "required": [
+        "occasions"
+      ],
+      "additionalProperties": false
+    },
+    "CollectionChildren": {
+      "type": "object",
+      "properties": {
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "string"
+              },
+              "children": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "decision": {
+                          "$ref": "#/$defs/Decision"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            },
+            "required": [
+              "parent",
+              "children"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        }
+      },
+      "required": [
+        "parents"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-schema-versions": {
+    "product-type": 1,
+    "thresholds": 1,
+    "title-keywords": 1,
+    "naming": 1,
+    "spelling": 1,
+    "recipients": 1,
+    "odoo-columns": 1,
+    "seasons": 1,
+    "collection-children": 1
+  },
+  "x-rules": [
+    {
+      "rule": "nameOneSource",
+      "at": [
+        "product-type › name"
+      ],
+      "sentenceKey": "ruleIssues.field.nameOneSource"
+    },
+    {
+      "rule": "configurationNeedsLetterOrDigit",
+      "at": [
+        "product-type › configuration"
+      ],
+      "sentenceKey": "ruleIssues.field.configurationNeedsLetterOrDigit"
+    },
+    {
+      "rule": "notAuditedNoPrice",
+      "at": [
+        "product-type › price"
+      ],
+      "sentenceKey": "ruleIssues.field.notAuditedNoPrice"
+    },
+    {
+      "rule": "notAuditedNoName",
+      "at": [
+        "product-type › name"
+      ],
+      "sentenceKey": "ruleIssues.field.notAuditedNoName"
+    },
+    {
+      "rule": "mapKeyNotNumber",
+      "at": [
+        "product-type › price.variants.*",
+        "product-type › price.by_variant_keyword.*",
+        "naming › pattern_sets.*"
+      ],
+      "sentenceKey": "ruleIssues.field.mapKeyNotNumber"
+    }
+  ]
+}

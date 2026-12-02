@@ -16,6 +16,12 @@ import rules from './rules.json';
 import reports from './reports.json';
 import odooValues from './odoo-values.json';
 import guide from './guide.json';
+import ruleIssues from './rule-issues.json';
+import rulesEdit from './rules-edit.json';
+import rulesProfileEdit from './rules-profile-edit.json';
+import rulesSharedEdit from './rules-shared-edit.json';
+import rulesOdooNotes from './rules-odoo-notes.json';
+import guideRuleFile from './guide-rule-file.json';
 
 const messages = {
   common,
@@ -35,6 +41,12 @@ const messages = {
   reports,
   odooValues,
   guide,
+  ruleIssues,
+  rulesEdit,
+  rulesProfileEdit,
+  rulesSharedEdit,
+  rulesOdooNotes,
+  guideRuleFile,
 };
 
 export default messages;
