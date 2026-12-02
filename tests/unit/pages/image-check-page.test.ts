@@ -66,6 +66,7 @@ describe('/image-check layout', () => {
     api();
     renderPageUi(h('div', null, await ImageCheckPage({ searchParams: Promise.resolve({}) })));
     expect(screen.getByText('Chưa có collection nào được quét')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' }).getAttribute('href')).toBe('/sources');
     expect(screen.getByText(/Chưa có đánh giá Đúng\/Sai nào/)).toBeTruthy();
     vi.mocked(loadImageCheck).mockResolvedValue(failed(new Error('no such table: image_checks')));
     renderPageUi(h('div', null, await ImageCheckPage({ searchParams: Promise.resolve({}) })));

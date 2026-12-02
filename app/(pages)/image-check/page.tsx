@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { AccuracyTable } from '@/components/features/image-check/accuracy-table';
 import { ImageCheckWorkflow } from '@/components/features/image-check/image-check-workflow';
 import { loadImageCheck } from '@/components/features/image-check/load-image-check';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { PageHeader } from '@/components/shell/page-header';
+import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 
 export const dynamic = 'force-dynamic';
@@ -26,7 +28,11 @@ export default async function ImageCheckPage({ searchParams }: { searchParams: P
     <>
       {header}
       {initial === null ? (
-        <EmptyState title={t('empty.title')} description={t('empty.description')} />
+        <EmptyState
+          title={t('empty.title')}
+          description={t('empty.description')}
+          action={<Link href="/sources" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>{t('empty.action')}</Link>}
+        />
       ) : (
         <ImageCheckWorkflow collections={collections} initial={initial} />
       )}

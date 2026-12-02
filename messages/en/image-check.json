@@ -3,7 +3,8 @@
   "description": "Compares product images with the title, description, Cover/Inside and configuration. Claude Code grades; the app prepares the data and stores the results.",
   "empty": {
     "title": "No collection scanned yet",
-    "description": "Scan a collection on the Data sources · Jobs page first, then come back here to prepare images."
+    "description": "Scan a collection on the Data sources · Jobs page first, then come back here to prepare images.",
+    "action": "Open Data sources · Jobs"
   },
   "stepsLabel": "Image check steps",
   "stepTitle": "Step {step}/3 · {title}",
