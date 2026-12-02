@@ -8,7 +8,7 @@
 - Spec `pdp-audit-web/docs/spec/06-mo-rong-quy-tac.md` §4–5 (nghĩa trường)
 
 ## Overview
-Priority P2 · 8h · pending. Tệp mẫu + test (lib, chạy được song song 04–08) rồi trang `/guide/rule-file` (chờ `/guide` của plan hướng dẫn).
+Priority P2 · 8h · completed. Tệp mẫu + test (lib, chạy được song song 04–08) rồi trang `/guide/rule-file` (chờ `/guide` của plan hướng dẫn).
 
 ## Key Insights
 - "Không bao giờ cũ": bảng giá trị cho phép (nhóm, `method`, `cover_inside`, `license`, trạng thái từ khoá…) dựng **lúc xem** từ JSON Schema; mã quy tắc từ catalog; tên bộ mẫu/khoá chung từ quy tắc hiện hành. Chỉ phần giải thích nghĩa là chữ viết tay (messages).

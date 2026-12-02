@@ -8,7 +8,7 @@
 - Phase 02 `apply-rule-draft.ts`, phase 05 form hồ sơ
 
 ## Overview
-Priority P2 · 8h · pending. Lib (RED trước) + 2 khối UI trên trang đã có.
+Priority P2 · 8h · completed. Lib (RED trước) + 2 khối UI trên trang đã có.
 
 ## Key Insights
 - Xác nhận hiện chỉ qua CLI (`ack_source: developer`, ghi chú nhét vào `acknowledged_by`). Thêm nguồn `app` + `ack_note` riêng; CLI giữ nguyên hành vi (chỉ chuyển ghi chú sang cột mới).

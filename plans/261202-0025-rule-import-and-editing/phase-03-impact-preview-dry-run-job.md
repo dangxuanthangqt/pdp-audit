@@ -8,7 +8,7 @@
 - Phase 02: `rule_drafts.impact_json`, `impact_job_id`
 
 ## Overview
-Priority P1 · 8h · xong 02/12 (chưa commit, chờ review). Lô-gic + worker, không UI. RED trước.
+Priority P1 · 8h · completed (merge 43eb0bf, 02/12). Lô-gic + worker, không UI. RED trước.
 
 ## Key Insights
 - Checker không đổi: biên dịch mô hình ứng viên qua `compileRuleSnapshot` (nguồn mô hình trong bộ nhớ) → `loadCheckRules(loaded)` → `buildCheckers(readCatalogInput(h), rules)`. Không chạm `lib/checks/**`.

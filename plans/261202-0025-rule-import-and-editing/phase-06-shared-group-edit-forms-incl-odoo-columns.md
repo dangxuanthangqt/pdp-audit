@@ -7,7 +7,7 @@
 - Phase 05 `components/features/rules-edit/fields/**`; khối duyệt 04; `page-phase-procedure.md`
 
 ## Overview
-Priority P2 · 12h · pending. Phase trang. Một route sửa cho cả 8 nhóm, mỗi nhóm một khối form riêng dựng từ `fields/**`.
+Priority P2 · 12h · completed. Phase trang. Một route sửa cho cả 8 nhóm, mỗi nhóm một khối form riêng dựng từ `fields/**`.
 
 ## Key Insights
 - 8 nhóm khác dáng: `thresholds` (số), `title-keywords` (danh sách đối tượng keyword/status/reason), `naming` (bộ mẫu `pattern_sets` theo khoá + danh sách từ), `spelling` (danh sách từ dài), `recipients` (danh sách có khoá), `odoo-columns` (bảng field → header), `seasons` (`occasions` + `excluded`, ngày `fixed|range|rule`), `collection-children` (parent → danh sách handle). Hầu hết quy về **danh sách đối tượng có khoá** + **danh sách từ** → `keyed-list-table` + `word-list-editor` của 05.

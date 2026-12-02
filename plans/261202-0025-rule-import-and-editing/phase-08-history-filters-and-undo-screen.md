@@ -6,7 +6,7 @@
 - Phase 02 `undo-draft.ts` (`POST /api/rules/drafts {undoOf}`), khối duyệt 04
 
 ## Overview
-Priority P2 · 6h · pending. Read model (RED trước) + UI trên trang có sẵn.
+Priority P2 · 6h · completed. Read model (RED trước) + UI trên trang có sẵn.
 
 ## Key Insights
 - Read model đã có lọc `source` theo `RULE_CHANGE_SOURCES` → nguồn mới (02) tự hợp lệ; thiếu lọc `actor` + danh sách người sửa (DISTINCT).

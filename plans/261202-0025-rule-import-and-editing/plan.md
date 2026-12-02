@@ -1,7 +1,7 @@
 ---
 title: "Nhập tệp quy tắc và sửa quy tắc trên màn hình (72 hồ sơ + 8 nhóm chung)"
 description: "Một định dạng (JSON của rules:export) + một quy trình kiểm cho cả nhập tệp lẫn sửa tay; xem khác biệt, xem trước tác động, lịch sử, hoàn tác, hướng dẫn + tệp mẫu."
-status: pending
+status: in-progress
 priority: P2
 effort: 93h
 branch: main
@@ -25,14 +25,14 @@ Lõi: **một định dạng** (tệp `pdp-audit-rules` của `rules:export`, `l
 | Phase | Name | Status |
 |---|---|---|
 | 01 | [Lược đồ JSON có phiên bản, quy trình kiểm chung, câu lỗi tiếng Việt](phase-01-json-schema-and-unified-validation-pipeline.md) (10h) | completed (`7814c49`, 02/12 — chạy sớm trước cutover vì chỉ lib) |
-| 02 | [Bản nháp, ghi bộ thay đổi, hoàn tác, sao lưu, migration 0002, `rules:import`](phase-02-draft-apply-undo-backup-and-import-cli.md) (12h) | completed (chưa commit) |
-| 03 | [Xem trước tác động (job worker chạy thử bộ quy tắc mới)](phase-03-impact-preview-dry-run-job.md) (8h) | pending |
-| 04 | [Màn nhập tệp `/rules/import` + khối duyệt dùng chung](phase-04-import-screen-and-shared-review-panel.md) (10h) | pending |
-| 05 | [Sửa tay hồ sơ loại sản phẩm: form, nhân bản, khoá phiên bản](phase-05-product-type-profile-edit-forms.md) (14h) | pending |
-| 06 | [Sửa tay 8 nhóm cấu hình chung (gồm bảng cột Odoo)](phase-06-shared-group-edit-forms-incl-odoo-columns.md) (12h) | pending |
-| 07 | [Giá trị Odoo mới: xác nhận, tạo hồ sơ một bước; ghi chú danh mục](phase-07-odoo-value-confirm-and-catalog-notes.md) (8h) | pending |
-| 08 | [Lịch sử: lọc người sửa / nguồn, hoàn tác trên màn hình](phase-08-history-filters-and-undo-screen.md) (6h) | pending |
-| 09 | [Trang hướng dẫn viết tệp + tệp mẫu có test](phase-09-rule-file-guide-and-example-files.md) (8h) | pending |
+| 02 | [Bản nháp, ghi bộ thay đổi, hoàn tác, sao lưu, migration 0002, `rules:import`](phase-02-draft-apply-undo-backup-and-import-cli.md) (12h) | completed (merge `49ff936`, 02/12) |
+| 03 | [Xem trước tác động (job worker chạy thử bộ quy tắc mới)](phase-03-impact-preview-dry-run-job.md) (8h) | completed (merge `43eb0bf`, 02/12) |
+| 04 | [Màn nhập tệp `/rules/import` + khối duyệt dùng chung](phase-04-import-screen-and-shared-review-panel.md) (10h) | completed (merge `d081ae2`, 02/12) |
+| 05 | [Sửa tay hồ sơ loại sản phẩm: form, nhân bản, khoá phiên bản](phase-05-product-type-profile-edit-forms.md) (14h) | completed (merge `c81921d`, 02/12) |
+| 06 | [Sửa tay 8 nhóm cấu hình chung (gồm bảng cột Odoo)](phase-06-shared-group-edit-forms-incl-odoo-columns.md) (12h) | completed (merge `8673eef`, 02/12) |
+| 07 | [Giá trị Odoo mới: xác nhận, tạo hồ sơ một bước; ghi chú danh mục](phase-07-odoo-value-confirm-and-catalog-notes.md) (8h) | completed (merge `9d246ee`, 02/12) |
+| 08 | [Lịch sử: lọc người sửa / nguồn, hoàn tác trên màn hình](phase-08-history-filters-and-undo-screen.md) (6h) | completed (merge `537ead0`, 02/12) |
+| 09 | [Trang hướng dẫn viết tệp + tệp mẫu có test](phase-09-rule-file-guide-and-example-files.md) (8h) | completed (merge `6b08933`, 02/12) |
 | 10 | [Spec nghiệp vụ, dev-setup, quét E2E + axe](phase-10-business-spec-docs-and-e2e-axe-sweep.md) (5h) | pending |
 
 ## Phụ thuộc

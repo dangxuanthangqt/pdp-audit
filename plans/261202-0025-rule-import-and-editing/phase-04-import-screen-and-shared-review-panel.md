@@ -7,7 +7,7 @@
 - API phase 02 (`/api/rules/drafts*`, `/api/rules/export`), tác động phase 03, khoá câu phase 01
 
 ## Overview
-Priority P1 · 10h · pending. Phase trang: chạy ở main session qua skill `evon:ui-ux` (cổng đề xuất). Dựng **khối duyệt dùng chung** (lỗi, khác biệt, tác động, xác nhận) mà 05–08 dùng lại.
+Priority P1 · 10h · completed. Phase trang: chạy ở main session qua skill `evon:ui-ux` (cổng đề xuất). Dựng **khối duyệt dùng chung** (lỗi, khác biệt, tác động, xác nhận) mà 05–08 dùng lại.
 
 ## Key Insights
 - Luồng một chiều, từng bước rõ: Chọn tệp → Kiểm tra (toàn tệp, tất cả hoặc không) → Lỗi **hoặc** Khác biệt + Tác động → Xác nhận có lý do → Xong (đường tới lịch sử + nút Hoàn tác).

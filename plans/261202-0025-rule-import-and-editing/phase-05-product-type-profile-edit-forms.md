@@ -7,7 +7,7 @@
 - Khối duyệt phase 04; `page-phase-procedure.md`; `DESIGN.md`
 
 ## Overview
-Priority P1 · 14h · pending. Phase trang + component trường dùng chung (`fields/**`, phase 06 dùng lại). Lô-gic chuyển đổi form ↔ giá trị là nghiệp vụ → RED trước.
+Priority P1 · 14h · completed. Phase trang + component trường dùng chung (`fields/**`, phase 06 dùng lại). Lô-gic chuyển đổi form ↔ giá trị là nghiệp vụ → RED trước.
 
 ## Key Insights
 - Hồ sơ có 8 cách tính giá (`fixed`, `variants`, `wreath_age`, `nesting`, `peer_mode`, `by_pack_size`, `by_variant_keyword`, `pack`), giá trống `null` = `not-sold`/`unknown` (nhãn đã có ở view model), `name` đúng một trong `patterns|pattern_set|rule`, `description.cover_inside`, `notes`, `decision` từng mục. Form tự sinh hoàn toàn từ schema sẽ khó dùng → **bố cục viết tay theo phần**, còn **lựa chọn, bắt buộc, kiểu** lấy từ `formFieldDescriptors` (một nguồn). Không kiểm ở client: gõ xong (debounce 400 ms) gửi `prepareRuleChange` → lỗi dưới đúng ô theo `path`.
