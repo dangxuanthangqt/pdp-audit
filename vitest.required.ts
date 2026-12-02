@@ -38,6 +38,7 @@ export const requiredSuites = [
   'tests/unit/packaging-extra/**/*.test.ts', // phase 10 (migrate failure paths, start supervisor, unlock, compare, export, nightly guard)
   'tests/unit/i18n/**/*.test.ts', // i18n 01 (catalog parity, locale cookie, test setup, Vietnamese literal scanner)
   'tests/unit/rules-edit/**/*.test.ts', // rule import and editing 01 (JSON Schema, prepareRuleChange, diff, issue sentences)
+  'tests/unit/rules-edit-ui/**/*.test.ts', // rule import and editing 04 (import screen state, review blocks, draft API contract)
 ];
 
 export default defineConfig({

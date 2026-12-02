@@ -24,7 +24,7 @@
       "imageCheck": "<b>Kiểm tra ảnh</b>: bấm <b>Chuẩn bị</b>, chạy lệnh trên trang trong Claude Code (nút <b>Sao chép</b>), rồi bấm <b>Nhập kết quả</b>. Sau đó bấm <b>Đúng</b> hoặc <b>Sai</b> ở trang sản phẩm để đánh giá kết quả.",
       "mismatches": "<b>Sản phẩm lệch nguồn</b>: sản phẩm chỉ có trên trang live, chỉ có trong Shopify, không có trong Odoo, hoặc trùng tên. Bấm tên để mở sản phẩm.",
       "reports": "<b>Báo cáo</b>: tải Excel theo phạm vi (mọi collection đã quét, một collection, một mùa) và bộ lọc; xem các dòng bị báo <b>Quy tắc sai</b>.",
-      "rules": "<b>Quy tắc</b>: chỉ xem, gồm 4 thẻ <b>Hồ sơ sản phẩm</b>, <b>Danh mục quy tắc</b>, <b>Cấu hình chung</b>, <b>Lịch sử</b>.",
+      "rules": "<b>Quy tắc</b>: xem 4 thẻ <b>Hồ sơ sản phẩm</b>, <b>Danh mục quy tắc</b>, <b>Cấu hình chung</b>, <b>Lịch sử</b>; nút <b>Nhập tệp quy tắc</b> đổi nhiều quy tắc một lần.",
       "backup": "<b>Cài đặt</b>: bấm <b>Sao lưu database ngay</b>; app giữ các bản mới nhất. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
     }
   },

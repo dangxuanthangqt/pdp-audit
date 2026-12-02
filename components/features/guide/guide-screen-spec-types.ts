@@ -27,7 +27,7 @@ export interface UiLabel {
 /** Pages without a parameter (a link to them always works). */
 type AppRoute =
   | '/' | '/collections' | '/season' | '/mismatches' | '/sources' | '/image-check' | '/rules' | '/rules/catalog'
-  | '/rules/shared' | '/rules/history' | '/reports' | '/settings';
+  | '/rules/shared' | '/rules/history' | '/rules/import' | '/reports' | '/settings';
 
 /**
  * Where an item points: a section of this page (`#states`), a part of /guide (`/guide#troubleshooting`), another

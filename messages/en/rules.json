@@ -1,6 +1,6 @@
 {
   "title": "Rules",
-  "description": "The check rules in use, read only. Rule names and values are in English; their explanations are written in Vietnamese.",
+  "description": "The check rules in use. To change many rules at once, import a file. Rule text stays in English.",
   "tabs": {
     "productTypes": "Product types",
     "catalog": "Rule catalog",
