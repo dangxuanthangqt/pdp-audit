@@ -78,14 +78,31 @@ describe('compiled globals.css', () => {
     '.bg-muted',
     '.bg-danger-bg',
     '.shadow-modal',
-    '.rounded-button',
-    '.font-heading',
+    '.rounded-card',
+    '.text-heading',
   ])(
     'generates the %s utility from tokens',
     (selector) => {
       expect(css).toContain(`${selector} {`);
     },
   );
+
+  // Phase 11 removed the legacy aliases kept for pages built before the redesign; a new use must take the token name.
+  it.each([
+    '--color-foreground-muted',
+    '--color-foreground-body',
+    '--color-border-input',
+    '--color-primary-tint',
+    '--color-on-primary-tint',
+    '--color-link:',
+    '--color-scrim',
+    '--font-heading',
+    '--radius-button',
+    '--radius-control',
+    '.bg-card *',
+  ])('no longer ships the legacy %s', (name) => {
+    expect(css).not.toContain(name);
+  });
 
   it('turns animation off under prefers-reduced-motion', () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*animation-duration: 0\.01ms !important/);

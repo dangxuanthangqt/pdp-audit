@@ -55,6 +55,18 @@ describe('JobProgress', () => {
     expect(screen.getAllByText('lovepop.com trả về 429').length).toBeGreaterThan(0);
   });
 
+  it('draws no moving fill for a queued job (it has not started), only for a running one without a total', async () => {
+    const queued = vi.fn().mockResolvedValue(snap({ status: 'queued', progress_total: null }));
+    const { unmount } = renderUi(h(JobProgress, { jobId: 7, fetchJob: queued }));
+    await advance(0);
+    expect(screen.getByRole('progressbar').firstElementChild).toBeNull();
+    unmount();
+    const running = vi.fn().mockResolvedValue(snap({ status: 'running', progress_total: null }));
+    renderUi(h(JobProgress, { jobId: 7, fetchJob: running }));
+    await advance(0);
+    expect(screen.getByRole('progressbar').firstElementChild?.className).toContain('animate-pulse');
+  });
+
   it('keeps polling after a network error and says so', async () => {
     const fetchJob = vi.fn().mockRejectedValueOnce(new Error('Failed to fetch')).mockResolvedValue(snap({}));
     renderUi(h(JobProgress, { jobId: 7, fetchJob }));

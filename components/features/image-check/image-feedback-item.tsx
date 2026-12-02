@@ -72,13 +72,13 @@ export function ImageFeedbackItem({ handle, check, current, onSaved }: ItemProps
         <span lang="en" className="font-semibold text-foreground">{check.label}</span>
         <StatusBadge status={check.status} size="sm" />
       </div>
-      {check.reason ? <p lang="en" className="text-sm text-foreground-body">{check.reason}</p> : null}
+      {check.reason ? <p lang="en" className="text-sm text-foreground">{check.reason}</p> : null}
       <div role="group" aria-label={t('groupLabel', { check: check.label })} className="flex flex-wrap items-center gap-2">
         <div className="inline-flex gap-1 rounded-full bg-background p-1 shadow-(--shadow-segment-track)">
           {button('correct', Check)}
           {button('incorrect', X)}
         </div>
-        <span className="text-sm text-foreground-muted">{current ? t('yours', { verdict: verdictText(current.verdict) }) : t('none')}</span>
+        <span className="text-sm text-muted-foreground">{current ? t('yours', { verdict: verdictText(current.verdict) }) : t('none')}</span>
       </div>
       {current ? (
         <div className="flex flex-wrap items-end gap-2">

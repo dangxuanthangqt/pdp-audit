@@ -84,7 +84,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
 
   if (!job) {
     return (
-      <p role="status" className="flex items-center gap-2 text-sm text-foreground-muted">
+      <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
         <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
         {pollError ? t('readFailed', { id: String(jobId), error: pollError }) : t('reading', { id: String(jobId) })}
       </p>
@@ -116,10 +116,13 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           aria-valuetext={text}
           className="h-2 w-full overflow-hidden rounded-full bg-muted"
         >
-          <div
-            className={cn('h-full rounded-full bg-primary transition-[width] duration-[var(--motion-base)]', percent === null && 'w-1/3 animate-pulse motion-reduce:animate-none')}
-            style={percent === null ? undefined : { width: `${percent}%` }}
-          />
+          {/* A queued job has not started: empty track, no fill. The pulsing third is only for a running job without a total. */}
+          {job.status === 'queued' && percent === null ? null : (
+            <div
+              className={cn('h-full rounded-full bg-primary transition-[width] duration-[var(--motion-base)]', percent === null && 'w-1/3 animate-pulse motion-reduce:animate-none')}
+              style={percent === null ? undefined : { width: `${percent}%` }}
+            />
+          )}
         </div>
       ) : null}
       {job.progress_message ? <p className="wrap-anywhere text-muted-foreground">{job.progress_message}</p> : null}

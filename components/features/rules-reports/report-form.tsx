@@ -114,7 +114,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
           <label htmlFor="report-issues" className={`${label} cursor-pointer text-pretty`}>{tf('issues')}</label>
         </div>
         {needsPick ? (
-          <p className="text-sm text-foreground-body">{tf(scope === 'collection' ? 'pickCollection' : 'pickSeason')}</p>
+          <p className="text-sm text-foreground">{tf(scope === 'collection' ? 'pickCollection' : 'pickSeason')}</p>
         ) : (
           <ExcelDownloadLink href={href} label={tf('download')} variant="default" />
         )}

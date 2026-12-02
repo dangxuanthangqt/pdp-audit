@@ -62,7 +62,7 @@ describe('ListingTable: layout and accessibility', () => {
 
   it('shows a helpful empty state when no product matches', () => {
     show([]);
-    expect(screen.getByRole('heading', { name: 'Không có sản phẩm nào khớp bộ lọc' })).toBeTruthy();
+    expect(screen.getByText('Không có sản phẩm nào khớp bộ lọc')).toBeTruthy();
   });
 });
 

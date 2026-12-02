@@ -82,7 +82,8 @@ export function FilterBar({ fields, searchDebounceMs = 250, className }: FilterB
           );
         }
         return (
-          <div key={field.key} className="flex min-w-40 flex-1 flex-col gap-1.5 sm:max-w-xs">
+          // A search box gets more room than a select so its placeholder is not cut ("SKU hoặc tên sản phẩm" at 375).
+          <div key={field.key} className={cn('flex flex-1 flex-col gap-1.5 sm:max-w-xs', field.type === 'search' ? 'min-w-56' : 'min-w-40')}>
             <label htmlFor={id} className="w-fit cursor-pointer text-sm font-medium text-foreground">
               {field.label}
             </label>

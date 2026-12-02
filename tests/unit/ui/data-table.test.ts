@@ -87,9 +87,27 @@ describe('DataTable', () => {
     expect(Object.keys(onChange.mock.lastCall![0] as object)).toHaveLength(10_000);
   });
 
-  it('shows the empty state instead of an empty grid', () => {
+  it('shows the empty state instead of an empty grid, and offers no sorting while there are no rows', () => {
     renderUi(h(TestTable, { data: [], emptyState: h('p', null, 'Không có dòng nào') }));
     expect(screen.getByText('Không có dòng nào')).toBeTruthy();
+    // The header row stays (the user still sees which table), but there is nothing to sort.
+    expect(screen.getByRole('columnheader', { name: 'Check' }).getAttribute('aria-sort')).toBeNull();
+    expect(within(screen.getByRole('table')).queryAllByRole('button')).toEqual([]);
+  });
+
+  it('right-aligns the headers of alignEndColumns and pins columns only from md', () => {
+    renderUi(h(TestTable, { alignEndColumns: ['sku'], stickyFirstColumn: true, enableSelection: true }));
+    const sku = screen.getByRole('columnheader', { name: /SKU/ });
+    expect(sku.className).toContain('text-right');
+    expect(screen.getByRole('columnheader', { name: /Check/ }).className).not.toContain('text-right');
+    // Pinned = the checkbox column and the first data column, `md:` only (a phone has no room for a pinned name column).
+    expect(sku.className).toMatch(/(^| )md:sticky( |$)/);
+    expect(sku.className).toMatch(/(^| )md:left-11( |$)/);
+    // Pinned header must stay above the other header cells (z-2) and the pinned body cells (md:z-1) from md up.
+    expect(sku.className).toMatch(/(^| )md:z-\[3\]( |$)/);
+    expect(sku.className).not.toMatch(/(^| )z-\[3\]( |$)/);
+    expect(sku.className).not.toMatch(/(^| )left-/);
+    expect(within(bodyRows()[0] as HTMLElement).getAllByRole('cell')[1]!.className).toMatch(/(^| )md:sticky( |$)/);
   });
 
   it('keeps the scroll region keyboard-reachable and has no serious axe violations', async () => {

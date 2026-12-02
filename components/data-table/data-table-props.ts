@@ -26,6 +26,8 @@ export interface DataTableProps<T extends RowData> {
   stickyFirstColumn?: boolean;
   /** Column id -> CSS width; switches the table to fixed layout so cells do not jump while scrolling. */
   columnWidths?: Record<string, string | number>;
+  /** Column ids whose cells are right-aligned (counts, amounts): their header text is right-aligned to match. */
+  alignEndColumns?: readonly string[];
   /**
    * Content for a row that spans every column after the selection checkbox (a group header, a "7 rows folded" line).
    * Return `undefined` for ordinary rows. The row is still selectable and measured like any other.

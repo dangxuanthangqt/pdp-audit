@@ -39,9 +39,9 @@ export function ImageFeedback({ handle, checks }: { handle: string; checks: read
   if (!hasChecks || settledNone) return null;
   return (
     <div className="flex w-full flex-col gap-2 border-t border-border pt-3">
-      <h3 className="font-heading text-sm font-semibold text-foreground">{t('feedback.heading')}</h3>
+      <h3 className="text-sm font-semibold text-foreground">{t('feedback.heading')}</h3>
       {loading && !feedback ? (
-        <p role="status" className="flex items-center gap-2 text-sm text-foreground-muted">
+        <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
           {t('feedback.reading')}
         </p>
@@ -54,7 +54,7 @@ export function ImageFeedback({ handle, checks }: { handle: string; checks: read
       ) : null}
       {feedback ? (
         <>
-          <p className="max-w-prose text-xs text-foreground-muted">
+          <p className="max-w-prose text-xs text-muted-foreground">
             {feedback.prompt_version
               ? t.rich('feedback.introWithVersion', { version: feedback.prompt_version, code: (chunks: ReactNode) => <code>{chunks}</code> })
               : t('feedback.intro')}

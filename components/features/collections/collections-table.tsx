@@ -27,11 +27,11 @@ const buildColumns = (now: Date, t: Translate) => col.columns([
         <Link href={`/collections/${encodeURIComponent(c.handle)}`} title={c.title} className={LINK_CHIP_NAME}>
           {c.title}
         </Link>
-        {c.via?.[0] ? <span className="block text-xs text-pretty text-foreground-muted">{t('via', { label: c.via[0][1] ?? '–', parent: c.via[0][0] })}</span> : null}
+        {c.via?.[0] ? <span className="block text-xs text-pretty text-muted-foreground">{t('via', { label: c.via[0][1] ?? '–', parent: c.via[0][0] })}</span> : null}
       </div>
     ),
   }),
-  col.accessor('handle', { header: t('columns.handle'), cell: (i) => <span className="num text-xs text-foreground-muted">{i.getValue()}</span> }),
+  col.accessor('handle', { header: t('columns.handle'), cell: (i) => <span className="num text-xs text-muted-foreground">{i.getValue()}</span> }),
   col.accessor((c) => c.products ?? -1, { id: 'products', header: t('columns.products'), cell: ({ row: { original: c } }) => num(c.products) }),
   // Right after "Sản phẩm": an unscanned row says why its counts are empty without scrolling sideways.
   col.accessor((c) => c.last_scanned_at, {
@@ -58,7 +58,7 @@ const buildColumns = (now: Date, t: Translate) => col.columns([
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('openLive', { title: c.title })}
-        className="-mx-0.5 inline-flex size-9 items-center justify-center rounded-full text-foreground-muted transition-colors hover:bg-foreground/8 hover:text-foreground"
+        className="-mx-0.5 inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
       >
         <ExternalLink aria-hidden="true" className="size-4" />
       </a>
@@ -68,6 +68,8 @@ const buildColumns = (now: Date, t: Translate) => col.columns([
 
 const WIDTHS = { title: 280, handle: 220, products: 88, scanned: 140, fail: 80, manual: 120, pending: 88, done: 170, live: 56 };
 const getId = (c: DashboardCollection) => c.handle;
+/** Count columns: their cells are right-aligned, so are their headers. */
+const ALIGN_END = ['products', 'fail', 'manual', 'pending'] as const;
 
 /** `now`: the request time from the server page, in ms (a Date prop would not survive the server-to-client boundary as-is). */
 export function CollectionsTable({ rows, now }: { rows: readonly DashboardCollection[]; now: number }) {
@@ -80,6 +82,7 @@ export function CollectionsTable({ rows, now }: { rows: readonly DashboardCollec
       getRowId={getId}
       label={t('label')}
       columnWidths={WIDTHS}
+      alignEndColumns={ALIGN_END}
       rowHeight={56}
       stickyFirstColumn
       emptyState={<EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />}

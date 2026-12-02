@@ -129,7 +129,7 @@ describe('Collection detail', () => {
   it('a collection never scanned says so and offers the first scan', async () => {
     vi.mocked(loadCollection).mockResolvedValue(ok(collectionView([], { scanned: false, last_scanned_at: null, grid_count: null, shopify_count: null, all_pass_keys: [] })));
     mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
-    expect(screen.getByRole('heading', { name: 'Collection này chưa được quét' })).toBeTruthy();
+    expect(screen.getByText('Collection này chưa được quét')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Quét collection' })).toBeTruthy();
     expect(screen.queryByRole('table', { name: /Sản phẩm của collection/ })).toBeNull();
   });

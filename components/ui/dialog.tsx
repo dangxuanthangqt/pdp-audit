@@ -18,7 +18,7 @@ export const DialogDescription = DialogPrimitive.Description;
 export function DialogOverlay({ className, ...props }: ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
-      className={cn('fixed inset-0 z-40 animate-[fade-in_var(--motion-base)_var(--motion-ease)] bg-scrim/40', className)}
+      className={cn('fixed inset-0 z-40 animate-[fade-in_var(--motion-base)_var(--motion-ease)] bg-foreground/40', className)}
       {...props}
     />
   );

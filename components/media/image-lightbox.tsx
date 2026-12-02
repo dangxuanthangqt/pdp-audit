@@ -50,7 +50,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onIndexChange(null)}>
       <DialogPrimitive.Portal>
-        <DialogOverlay className="bg-scrim/60" />
+        <DialogOverlay className="bg-foreground/60" />
         {/* evon:ui-ux modal frame (overlay.md): surface, hairline, modal shadow, opens with opacity + scale 95 -> 100. */}
         <DialogPrimitive.Content
           onKeyDown={onKeyDown}

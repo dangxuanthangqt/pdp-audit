@@ -17,7 +17,7 @@ interface DrawerProps {
 // Radix Presence waits for keyframes (not transitions) before unmounting, so both directions are @keyframes (app/globals.css).
 // Class strings stay literal so Tailwind can see them.
 const SCRIM_MOTION =
-  'bg-scrim/15 data-[state=open]:animate-[fade-in_500ms_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:animate-[scrim-fade-out_350ms_cubic-bezier(0.32,0.72,0,1)]';
+  'bg-foreground/15 data-[state=open]:animate-[fade-in_500ms_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:animate-[scrim-fade-out_350ms_cubic-bezier(0.32,0.72,0,1)]';
 const PANEL_MOTION =
   'data-[state=open]:animate-[drawer-slide-in_500ms_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:animate-[drawer-slide-out_350ms_cubic-bezier(0.32,0.72,0,1)]';
 

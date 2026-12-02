@@ -6,7 +6,7 @@
  * 1) shadcn variables are aliases of the skill tokens, so a shadcn component added later is already on-palette.
  *    Skill secondary text is `text-muted-foreground` (shadcn --muted is a BACKGROUND).
  * 2) @theme inline exposes them as utilities. tokens.css maps the skill names (bg-surface, border-border-strong,
- *    shadow-modal…); this file maps the shadcn names, the audit statuses and the legacy class names below.
+ *    shadow-modal…); this file maps the shadcn names and the audit statuses.
  * No raw hex belongs in this file or anywhere outside tokens.css (enforced by tests/unit/ui/no-raw-hex.test.ts).
  */
 :root {
@@ -64,27 +64,7 @@
   --color-status-skipped-bg: var(--status-skipped-bg);
   --color-status-pending: var(--status-pending-fg);
   --color-status-pending-bg: var(--status-pending-bg);
-
-  /*
-   * LEGACY class names, kept so pages not yet rebuilt (phases 02–10) render on the new palette.
-   * Values are skill tokens only. Phase 11 removes this block once nothing uses these names.
-   * Neutral mapping on purpose: selected tabs/nav ("primary-tint") and links are near-black, not the green accent.
-   */
-  --color-foreground-muted: var(--muted-foreground);
-  --color-foreground-body: var(--foreground);
-  --color-border-input: var(--border-control);
-  --color-primary-tint: var(--secondary);
-  --color-on-primary-tint: var(--heading);
-  --color-link: var(--foreground);
-  --color-scrim: var(--foreground);
-  --font-heading: var(--app-font);
-  --radius-button: 9999px; /* Mint sương: buttons and badges are full pills */
-  --radius-control: var(--radius);
-  /* --radius-card (20px) now comes from tokens.css (Mint sương), same utility name. */
 }
-
-/* Legacy `bg-card` blocks are white like `bg-surface`: outline buttons inside take the on-card hover (tokens.css). */
-.bg-card * { --button-hover: var(--button-hover-surface); }
 
 @layer base {
   html {

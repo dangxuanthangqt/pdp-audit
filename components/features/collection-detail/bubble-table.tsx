@@ -22,10 +22,10 @@ export function BubbleTable({ items, source, parentTitle, now }: BubbleTableProp
   if (!items.length) return null;
   return (
     <details open className="rounded-card bg-surface p-4 shadow-card sm:p-5">
-      <summary className="-mx-1 flex min-h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-button px-1 font-heading font-semibold text-heading transition-colors hover:bg-foreground/8 [&::-webkit-details-marker]:hidden">
+      <summary className="-mx-1 flex min-h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-full px-1 font-semibold text-heading transition-colors hover:bg-foreground/8 [&::-webkit-details-marker]:hidden">
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 transition-transform motion-reduce:transition-none [details[open]>summary>&]:rotate-90" />
         {t('heading', { parent: parentTitle, shown: formatInteger(items.length) })}
-        {source === 'manual' ? <span className="ml-2 text-sm font-normal text-foreground-muted">{t('manual')}</span> : null}
+        {source === 'manual' ? <span className="ml-2 text-sm font-normal text-muted-foreground">{t('manual')}</span> : null}
       </summary>
       <div className="relative mt-3 overflow-x-auto" role="region" aria-label={t('region')} tabIndex={0}>
         <table className="w-full min-w-[40rem] border-collapse text-sm [&_.num]:tabular-nums">
@@ -59,7 +59,7 @@ export function BubbleTable({ items, source, parentTitle, now }: BubbleTableProp
                     <td className="px-2 py-2"><ScanAge timestamp={k.last_scanned_at} now={now} /></td>
                   </>
                 ) : (
-                  <td colSpan={5} className="px-2 py-2 text-foreground-muted">
+                  <td colSpan={5} className="px-2 py-2 text-muted-foreground">
                     {tScan('never')}
                   </td>
                 )}

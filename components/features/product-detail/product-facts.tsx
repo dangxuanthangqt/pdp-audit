@@ -65,7 +65,7 @@ export function SiteVsOdoo({ product }: { product: ProductDetail }) {
             ))}
           </dl>
         ) : (
-          <p className="text-sm text-foreground-body">{t('odooMissing')}</p>
+          <p className="text-sm text-foreground">{t('odooMissing')}</p>
         )}
       </Panel>
     </div>

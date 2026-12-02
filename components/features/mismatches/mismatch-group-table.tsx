@@ -52,15 +52,16 @@ const getId = (i: Item) => i.handle;
 
 /**
  * Flat table inside its group Panel (like the tables of season-part-a.tsx): no second card shadow or radius. A hairline
- * marks the pinned name column while the table is wider than its card; from 2xl the five columns fit and it goes.
+ * marks the pinned name column (pinned from md) while the table is wider than its card; from 2xl the five columns fit and it goes.
  */
 // Full class names (Tailwind only sees literal strings). Data rows only, and the header only when there are rows: an
 // empty table gets no stray line.
 const FLAT_IN_PANEL = [
   // `!`: twMerge does not dedupe the shared rounded-card / shadow-card tokens, so do not depend on CSS order.
   'rounded-none! shadow-none!',
-  '[&_tr[data-row]>td:first-child]:shadow-[inset_-1px_0_0_var(--color-border)]',
-  '[&:has(tr[data-row])_th:first-child]:shadow-[inset_-1px_0_0_var(--color-border)]',
+  // From md only, like the pin itself (DataTable pins nothing under md).
+  'md:[&_tr[data-row]>td:first-child]:shadow-[inset_-1px_0_0_var(--color-border)]',
+  'md:[&:has(tr[data-row])_th:first-child]:shadow-[inset_-1px_0_0_var(--color-border)]',
   '2xl:[&_tr[data-row]>td:first-child]:shadow-none 2xl:[&:has(tr[data-row])_th:first-child]:shadow-none',
 ].join(' ');
 

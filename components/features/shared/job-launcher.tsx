@@ -67,7 +67,7 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
         {Icon && !requesting ? <Icon aria-hidden="true" /> : null}
         {label}
       </Button>
-      {reason ? <p className="text-xs text-foreground-muted">{reason}</p> : null}
+      {reason ? <p className="text-xs text-muted-foreground">{reason}</p> : null}
       {panel}
     </div>
   );

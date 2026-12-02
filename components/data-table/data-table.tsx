@@ -36,6 +36,7 @@ export function DataTable<T extends RowData>({
   overscan = 8,
   stickyFirstColumn = false,
   columnWidths,
+  alignEndColumns,
   renderFullRow,
   getRowClassName,
   emptyState,
@@ -101,6 +102,8 @@ export function DataTable<T extends RowData>({
   const isEmpty = rows.length === 0;
 
   const stickyFor = (index: number): string => stickyCellClass(index, enableSelection, stickyFirstColumn);
+  // No rows: nothing to sort, so the headers are plain text (no button, no arrow, no aria-sort) until rows arrive.
+  const canSort = (column: { getCanSort: () => boolean }): boolean => !isEmpty && column.getCanSort();
   // No rows: no fixed widths either, the header fits its card instead of scrolling sideways over one empty line.
   const fixedWidths = isEmpty ? undefined : columnWidths;
   const widthFor = (id: string): string | number | undefined => (id === SELECT_COLUMN_ID ? SELECT_WIDTH : fixedWidths?.[id]);
@@ -123,13 +126,18 @@ export function DataTable<T extends RowData>({
                 <th
                   key={header.id}
                   scope="col"
-                  aria-sort={header.column.getCanSort() ? ariaSort(header.column.getIsSorted()) : undefined}
+                  aria-sort={canSort(header.column) ? ariaSort(header.column.getIsSorted()) : undefined}
                   style={{ width: widthFor(header.column.id) }}
-                  className={cn('sticky top-0 z-[2] border-b border-border bg-surface px-3 text-left text-xs font-medium text-muted-foreground', stickyFor(i), stickyFor(i) && 'z-[3]')}
+                  className={cn(
+                    'sticky top-0 z-[2] border-b border-border bg-surface px-3 text-left text-xs font-medium text-muted-foreground',
+                    alignEndColumns?.includes(header.column.id) && 'text-right',
+                    stickyFor(i),
+                    stickyFor(i) && 'md:z-[3]',
+                  )}
                 >
                   {/* No rows: hide "select all" (it would select nothing) but keep the column so nothing shifts. */}
                   {header.isPlaceholder || (isEmpty && header.column.id === SELECT_COLUMN_ID) ? null : (
-                    <SortHeader canSort={header.column.getCanSort()} sorted={header.column.getIsSorted()} onToggle={header.column.getToggleSortingHandler()}>
+                    <SortHeader canSort={canSort(header.column)} sorted={header.column.getIsSorted()} onToggle={header.column.getToggleSortingHandler()}>
                       <table.FlexRender header={header} />
                     </SortHeader>
                   )}

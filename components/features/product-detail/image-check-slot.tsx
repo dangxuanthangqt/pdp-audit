@@ -44,7 +44,7 @@ export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
           <ImageFeedback handle={product.handle} checks={imageCheckLines(row.detail)} />
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">{t('none')}</p>
+        <p className="text-sm text-foreground">{t('none')}</p>
       )}
       {children}
     </Panel>

@@ -73,7 +73,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
           </Button>
         </div>
       </div>
-      {reason ? <p className="text-xs text-foreground-muted">{reason}</p> : null}
+      {reason ? <p className="text-xs text-muted-foreground">{reason}</p> : null}
       {panel}
     </form>
   );

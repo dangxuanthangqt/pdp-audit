@@ -25,7 +25,7 @@ export function PrepareOutcome({ result }: { result: unknown }) {
   const { products, collection, image_error_count: imageErrors } = r.data;
   const main = products === 0 ? t('none') : collection ? t('batch', { collection, ...count(products) }) : t('batchThisCollection', count(products));
   return (
-    <div className="flex flex-col gap-1 text-sm text-foreground-body">
+    <div className="flex flex-col gap-1 text-sm text-foreground">
       <p>{main}{skipped.length ? ` ${t('skipped', { list: skipped.join(', ') })}` : ''}</p>
       {imageErrors > 0 ? <p className="font-semibold text-status-manual">{t('imageErrors', count(imageErrors))}</p> : null}
     </div>

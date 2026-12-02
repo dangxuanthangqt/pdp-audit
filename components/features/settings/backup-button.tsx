@@ -36,7 +36,7 @@ export function BackupButton() {
         {t('button')}
       </Button>
       {last ? (
-        <p role="status" className="text-sm text-foreground-body">
+        <p role="status" className="text-sm text-foreground">
           {t.rich(last.integrity ? 'createdChecked' : 'created', {
             file: last.file,
             size: (last.bytes / 1024 / 1024).toFixed(1),

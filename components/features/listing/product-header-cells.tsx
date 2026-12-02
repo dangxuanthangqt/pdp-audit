@@ -27,10 +27,10 @@ export function ProductTitleCell({ product }: { product: ProductView }) {
   const t = useTranslations('listing.product');
   return (
     <div className={cn('flex flex-col gap-1 border-l-4 pl-2', WORST_BORDER[product.worst] ?? 'border-border', product.done && 'opacity-70')}>
-      <Link href={`/products/${encodeURIComponent(product.handle)}`} className="inline-block py-0.5 font-heading text-sm font-semibold text-pretty wrap-anywhere text-foreground underline-offset-2 hover:underline">
+      <Link href={`/products/${encodeURIComponent(product.handle)}`} className="inline-block py-0.5 text-sm font-semibold text-pretty wrap-anywhere text-foreground underline-offset-2 hover:underline">
         {product.title}
       </Link>
-      <a href={product.url} target="_blank" rel="noopener noreferrer" className={cn('-mx-1 inline-flex min-h-6 w-fit items-center gap-1 rounded-button px-1 text-xs text-muted-foreground hover:text-foreground', IN_ROW_HOVER)}>
+      <a href={product.url} target="_blank" rel="noopener noreferrer" className={cn('-mx-1 inline-flex min-h-6 w-fit items-center gap-1 rounded-full px-1 text-xs text-muted-foreground hover:text-foreground', IN_ROW_HOVER)}>
         {t('openLive')}
         <ExternalLink aria-hidden="true" className="size-3" />
         <span className="sr-only">{t('newTab')}</span>
@@ -43,7 +43,7 @@ export function ProductTitleCell({ product }: { product: ProductView }) {
 export function ThumbsCell({ product }: { product: ProductView }) {
   const t = useTranslations('listing.product');
   const listing = useListing();
-  if (!product.thumbs.length) return <span className="text-xs text-foreground-muted">{t('noImages')}</span>;
+  if (!product.thumbs.length) return <span className="text-xs text-muted-foreground">{t('noImages')}</span>;
   return (
     <div className="flex flex-nowrap gap-1">
       {product.thumbs.slice(0, THUMB_COUNT).map((src, i) => (
@@ -52,7 +52,7 @@ export function ThumbsCell({ product }: { product: ProductView }) {
           type="button"
           onClick={() => listing.openImage(product, i)}
           aria-label={t('viewImage', { index: String(i + 1), title: product.title })}
-          className="relative size-9 shrink-0 overflow-hidden rounded-control border border-border transition-[filter] hover:brightness-95"
+          className="relative size-9 shrink-0 overflow-hidden rounded-xl border border-border transition-[filter] hover:brightness-95"
         >
           {/* unoptimized: `thumbs` already asks the Shopify CDN for a 240 px rendition; a srcset of every device width would add ~3 KB of HTML per thumbnail */}
           <Image src={src} alt="" fill unoptimized className="object-cover" />
@@ -118,7 +118,7 @@ export function ProductStatusCell({ product }: { product: ProductView }) {
         </p>
       ) : null}
       {product.reopened ? (
-        <p className="flex items-start gap-1 rounded-control bg-status-manual-bg px-2 py-1 text-xs text-status-manual">
+        <p className="flex items-start gap-1 rounded-xl bg-status-manual-bg px-2 py-1 text-xs text-status-manual">
           <History aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
           <span>
             {t.rich('reopened', { day: formatDay(product.reopened.done_at), diff: product.reopened.reopen_diff.join('; '), en: (chunks: ReactNode) => <span lang="en">{chunks}</span> })}

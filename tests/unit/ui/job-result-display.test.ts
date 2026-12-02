@@ -99,3 +99,24 @@ describe('JobProgress when the job is done', () => {
     }
   });
 });
+
+describe('JobResultBlock folded in the job history', () => {
+  it('uses the chevron disclosure and tags only the English report lines as lang="en"', async () => {
+    const { JobResultBlock } = await import('@/components/jobs/job-result-block');
+    renderUi(
+      h(JobResultBlock, {
+        collapsed: true,
+        result: { message: 'Odoo export loaded', warnings: ['row 3: no SKU'], unknownValues: [{ field: 'occasion', value: 'Diwali', products: 3 }], unknownValuesTotal: 1 },
+      }),
+    );
+    const summary = document.querySelector('details > summary');
+    expect(summary?.querySelector('svg')).not.toBeNull();
+    expect(summary?.textContent).toContain('Chi tiết');
+    const pre = document.querySelector('pre')!;
+    expect(pre.getAttribute('lang')).toBeNull();
+    expect(pre.querySelector('[lang="en"]')?.textContent).toContain('row 3: no SKU');
+    const vietnamese = [...pre.querySelectorAll('span')].find((s) => s.textContent?.includes('Giá trị Odoo mới'));
+    expect(vietnamese?.closest('[lang="en"]')).toBeNull();
+    expect(pre.textContent).toBe(`Warnings (1):\n  row 3: no SKU\n${vietnamese?.textContent}`);
+  });
+});

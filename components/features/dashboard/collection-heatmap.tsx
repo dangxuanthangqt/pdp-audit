@@ -69,7 +69,8 @@ export function CollectionHeatmap({ collections, onSite }: { collections: readon
   }
   return (
     <Panel id="collection-heatmap" title={t('title')} actions={<AllCollectionsLink onSite={onSite} />} className="dash-enter dash-i-4">
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.25rem,1fr))] gap-2.5">
+      {/* pt-0.5 = the 2px hover lift (.dash-lift): a lifted first-row cell stays inside the list box, nothing can clip its top. */}
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.25rem,1fr))] gap-2.5 pt-0.5">
         {cells.map((c, i) => (
           <li key={c.handle} className="min-w-0">
             <Link

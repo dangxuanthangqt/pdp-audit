@@ -20,7 +20,7 @@ const Detail = z.object({
 type DetailSource = Pick<ProductRow, 'basis' | 'detail'>;
 
 /** Disclosure toggle in a table row ("Chi tiết", "Mô tả"): weight 500, muted, hover a step over the row hover (I10). */
-export const SUMMARY = 'list-none [&::-webkit-details-marker]:hidden -mx-1 inline-flex min-h-6 w-fit cursor-pointer items-center gap-1 rounded-button px-1 font-medium text-muted-foreground hover:text-foreground';
+export const SUMMARY = 'list-none [&::-webkit-details-marker]:hidden -mx-1 inline-flex min-h-6 w-fit cursor-pointer items-center gap-1 rounded-full px-1 font-medium text-muted-foreground hover:text-foreground';
 /** Chevron of SUMMARY, turned down while its <details> is open. */
 export const SUMMARY_CHEVRON = 'size-3.5 shrink-0 transition-transform motion-reduce:transition-none [details[open]>summary>&]:rotate-90';
 /** In-row controls hover a step darker than the row's own hover (I10: --item-hover would vanish into it). */
@@ -89,7 +89,7 @@ export function CheckDetailsBody({ row }: { row: DetailSource }) {
           {c.reason ? `: ${c.reason}` : ''}
         </p>
       ))}
-      {d.image_checks?.length ? <p className="text-foreground-muted">Checked by Claude Code from the images, a suggestion: please confirm.</p> : null}
+      {d.image_checks?.length ? <p className="text-muted-foreground">Checked by Claude Code from the images, a suggestion: please confirm.</p> : null}
     </div>
   );
 }

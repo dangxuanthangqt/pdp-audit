@@ -30,7 +30,7 @@ function CollectionsCell({ s }: { s: SeasonSummary }) {
   return (
     <details>
       {/* Same disclosure as "Chi tiết" / "Mô tả" of the listing: turning chevron, no browser triangle. */}
-      <summary className={cn('-mx-1 min-h-6 w-fit cursor-pointer list-none rounded-button px-1 text-pretty [&::-webkit-details-marker]:hidden', IN_ROW_HOVER)}>
+      <summary className={cn('-mx-1 min-h-6 w-fit cursor-pointer list-none rounded-full px-1 text-pretty [&::-webkit-details-marker]:hidden', IN_ROW_HOVER)}>
         <ChevronRight aria-hidden="true" className={cn(SUMMARY_CHEVRON, 'mr-1 inline-block align-[-2px] text-muted-foreground')} />
         {s.pdps
           ? t('collectionsChecked', { ...collections, pdps: formatInteger(s.pdps), fail: formatInteger(s.fail), percent: String(percent(s.done, s.pdps)) })

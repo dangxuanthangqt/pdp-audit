@@ -57,7 +57,7 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
           </table>
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">{t('empty')}</p>
+        <p className="text-sm text-foreground">{t('empty')}</p>
       )}
     </Panel>
   );

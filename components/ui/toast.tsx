@@ -116,7 +116,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={t.id}
               className={cn(
-                'pointer-events-auto flex w-auto max-w-md min-w-72 items-center gap-3 rounded-2xl border border-border bg-surface-overlay py-3 pr-3 pl-4 shadow-popover',
+                // Under sm: every toast is the full width of the stack (equal widths) and only the two newest show, so the stack
+                // never covers the page it reports on; older ones stay mounted and come back as the newer ones leave.
+                'pointer-events-auto flex w-full items-center gap-3 rounded-2xl border border-border bg-surface-overlay py-3 pr-3 pl-4 shadow-popover',
+                'max-sm:not-[:nth-last-child(-n+2)]:hidden sm:w-auto sm:max-w-md sm:min-w-72',
                 t.leaving ? LEAVE : ENTER,
               )}
             >

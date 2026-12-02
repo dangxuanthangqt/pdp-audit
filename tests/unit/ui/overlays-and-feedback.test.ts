@@ -203,7 +203,9 @@ describe('ReviewStatusSelect', () => {
 describe('EmptyState', () => {
   it('says what is empty and offers a next step', async () => {
     const { container } = renderUi(h(EmptyState, { title: 'Chưa có collection nào', description: 'Chạy Scan để tạo dữ liệu.', action: h('button', null, 'Mở Nguồn dữ liệu') }));
-    expect(screen.getByRole('heading', { name: 'Chưa có collection nào' })).toBeTruthy();
+    // A quiet line, not a heading: it lives inside a section or a table whose own title is the h2 (V6 row 10).
+    expect(screen.getByText('Chưa có collection nào').tagName).toBe('P');
+    expect(screen.queryByRole('heading')).toBeNull();
     expect(screen.getByRole('button', { name: 'Mở Nguồn dữ liệu' })).toBeTruthy();
     expect(await seriousViolations(container)).toEqual([]);
   });

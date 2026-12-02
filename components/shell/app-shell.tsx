@@ -20,7 +20,7 @@ export function AppShell({ children, banners }: AppShellProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only rounded-button bg-primary px-4 py-2 font-heading font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+        className="sr-only rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
       >
         {t('skipLink')}
       </a>

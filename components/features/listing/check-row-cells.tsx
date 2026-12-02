@@ -111,7 +111,7 @@ export function SummaryCell({ product, count, expanded }: { product: ProductView
       type="button"
       aria-expanded={expanded}
       onClick={() => listing.toggleExpanded(product.handle)}
-      className={cn('ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-button px-2 text-left text-sm font-medium text-status-pass', IN_ROW_HOVER)}
+      className={cn('ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-left text-sm font-medium text-status-pass', IN_ROW_HOVER)}
     >
       <Icon aria-hidden="true" className="size-4 shrink-0" />
       {t(expanded ? 'hidePassing' : 'showPassing', { n: count, shown: formatInteger(count) })}

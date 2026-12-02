@@ -60,7 +60,7 @@ export function SeasonPartA({ view, now }: { view: SeasonView; now: Date }) {
           </table>
         </div>
       ) : (
-        <p className="text-sm text-foreground-body">{t('empty')}</p>
+        <p className="text-sm text-foreground">{t('empty')}</p>
       )}
     </Panel>
   );

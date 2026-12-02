@@ -1,7 +1,6 @@
 'use client';
 
 import * as PopoverPrimitive from '@radix-ui/react-popover';
-import { ChevronDown } from 'lucide-react';
 import { useId, useState, type ComponentPropsWithoutRef, type KeyboardEvent } from 'react';
 import { cn } from '@/lib/ui/cn';
 import { ComboboxPanel, optionKey } from './combobox-panel';
@@ -29,7 +28,8 @@ export interface ComboboxProps extends Omit<ComponentPropsWithoutRef<'button'>, 
 // leave it looking open. Overrides the `focus:` classes that `controlClasses` shares with Input.
 const TRIGGER_CLASSES = cn(
   controlClasses,
-  'group flex cursor-pointer items-center justify-between gap-2 text-left',
+  // Same chevron as the native Select (`.select-chevron` in app/globals.css), so both kinds of select look alike side by side.
+  'select-chevron flex cursor-pointer items-center justify-between gap-2 pr-10 text-left',
   'focus:border-border-control focus:ring-0 focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus',
   'data-[state=open]:border-focus data-[state=open]:ring-2 data-[state=open]:ring-focus',
 );
@@ -87,17 +87,18 @@ export function Combobox({
           {...buttonProps}
         >
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>{selected ? selected.label : placeholder}</span>
-          <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
+        {/* Never wider or taller than the room Radix measured inside the 8px collision padding: the list scrolls instead
+            of the popover running past the screen edge at 375px. */}
         <PopoverPrimitive.Content
           align="start"
           sideOffset={8}
           collisionPadding={8}
           id={popupId}
           aria-label={searchPlaceholder}
-          className="z-50 w-(--radix-popover-trigger-width) overflow-hidden rounded-2xl border border-border bg-surface-overlay text-foreground shadow-popover outline-hidden"
+          className="z-50 flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) max-w-(--radix-popover-content-available-width) flex-col overflow-hidden rounded-2xl border border-border bg-surface-overlay text-foreground shadow-popover outline-hidden"
         >
           <ComboboxPanel
             options={options}

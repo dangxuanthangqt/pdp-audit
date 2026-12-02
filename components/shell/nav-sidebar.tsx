@@ -87,7 +87,7 @@ export function NavSidebar() {
         aria-hidden="true"
         onClick={close}
         className={cn(
-          'fixed inset-x-0 top-14 bottom-0 z-40 bg-scrim/15 transition-opacity lg:hidden',
+          'fixed inset-x-0 top-14 bottom-0 z-40 bg-foreground/15 transition-opacity lg:hidden',
           open ? 'opacity-100 duration-500' : 'pointer-events-none opacity-0 duration-350',
         )}
       />

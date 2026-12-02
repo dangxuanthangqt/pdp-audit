@@ -69,11 +69,18 @@ function unknownValuesBlock(values: readonly UnknownOdooValue[], total: number, 
   ];
 }
 
-export function jobResultView(result: unknown, odooWords: OdooValueWords = DEFAULT_ODOO_WORDS): JobResultView {
-  if (result === null || typeof result !== 'object' || Array.isArray(result)) return { message: null, lines: [] };
+/**
+ * The result split by language: `reportLines` are the worker's English wording, `localLines` the new-Odoo-values block in
+ * the UI language. The UI tags only the first as `lang="en"` (WCAG 3.1.2).
+ */
+export function jobResultParts(
+  result: unknown,
+  odooWords: OdooValueWords = DEFAULT_ODOO_WORDS,
+): { message: string | null; reportLines: string[]; localLines: string[] } {
+  if (result === null || typeof result !== 'object' || Array.isArray(result)) return { message: null, reportLines: [], localLines: [] };
   const r = ResultShape.parse(result);
   const reopened = (r.check?.reopened ?? []).map(([key, changes]) => `${key}: ${changes.join('; ')}`);
-  const lines = [
+  const reportLines = [
     ...r.lines,
     ...block('Re-opened because the content changed', reopened),
     ...block('PDP pages that could not be read', r.summary?.htmlErrors ?? []),
@@ -81,7 +88,11 @@ export function jobResultView(result: unknown, odooWords: OdooValueWords = DEFAU
     ...block('Skipped, unexpected shape', r.skipped),
     ...block('Warnings', r.warnings),
     ...block('Could not be read', r.errors),
-    ...unknownValuesBlock(r.unknownValues, r.unknownValuesTotal, odooWords),
   ];
-  return { message: r.message, lines };
+  return { message: r.message, reportLines, localLines: unknownValuesBlock(r.unknownValues, r.unknownValuesTotal, odooWords) };
+}
+
+export function jobResultView(result: unknown, odooWords: OdooValueWords = DEFAULT_ODOO_WORDS): JobResultView {
+  const { message, reportLines, localLines } = jobResultParts(result, odooWords);
+  return { message, lines: [...reportLines, ...localLines] };
 }

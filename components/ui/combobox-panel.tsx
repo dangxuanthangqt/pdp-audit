@@ -26,13 +26,18 @@ export function ComboboxPanel({ options, selectedValue, active, onActiveChange, 
   const listRef = useRef<HTMLDivElement>(null);
   const visible = filterOptions(options, query);
 
-  // Open on the chosen option: scroll it into view once (cmdk only scrolls on keyboard moves).
+  // Open on the chosen option: scroll the LIST (not the page) to it once (cmdk only scrolls on keyboard moves). Element.scrollIntoView
+  // would also scroll the window while the popover is still being placed, which pushed it past the bottom edge on a phone.
   useEffect(() => {
-    listRef.current?.querySelector('[cmdk-item][data-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>('[cmdk-item][data-selected="true"]');
+    if (!list || !item) return;
+    const bottom = item.offsetTop + item.offsetHeight;
+    if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }, []);
 
   return (
-    <Command shouldFilter={false} vimBindings={false} label={searchPlaceholder} value={active} onValueChange={onActiveChange}>
+    <Command shouldFilter={false} vimBindings={false} label={searchPlaceholder} value={active} onValueChange={onActiveChange} className="flex max-h-[inherit] min-h-0 flex-col">
       <div className="flex items-center gap-2 border-b border-border px-4">
         <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         <Command.Input
@@ -44,7 +49,7 @@ export function ComboboxPanel({ options, selectedValue, active, onActiveChange, 
       </div>
       <Command.List
         ref={listRef}
-        className="max-h-83 overflow-y-auto p-1 pr-0 [scrollbar-gutter:stable] [&::-webkit-scrollbar-track]:my-4 [&_[cmdk-item]+[cmdk-item]]:mt-1"
+        className="relative max-h-83 min-h-0 overflow-y-auto p-1 pr-0 [scrollbar-gutter:stable] [&::-webkit-scrollbar-track]:my-4 [&_[cmdk-item]+[cmdk-item]]:mt-1"
       >
         <Command.Empty className="px-3 py-6 text-center text-sm text-muted-foreground">{emptyText}</Command.Empty>
         {visible.map((o) => {

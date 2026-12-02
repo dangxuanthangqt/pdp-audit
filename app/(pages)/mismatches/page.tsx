@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Same weight on every tab so switching never shifts the row; selected = --tab-selected. gap-1 shows the space before the count (flex drops it). */
 const tabClass = (isSelected: boolean) =>
   cn(
-    'inline-flex h-11 shrink-0 items-center gap-1 rounded-button px-3 text-sm font-medium whitespace-nowrap transition-colors md:h-10',
+    'inline-flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors md:h-10',
     isSelected ? 'bg-tab-selected text-foreground' : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground',
   );
 

@@ -63,10 +63,15 @@ export function SpacerRow({ height, colSpan }: { height: number; colSpan: number
 export const ROW_CLASSES =
   'border-b border-border bg-surface hover:bg-item-hover data-[selected]:bg-secondary data-[selected]:hover:bg-secondary-hover';
 
-/** Pinned columns: the checkbox column, and the first data column when `stickyFirstColumn` is set. */
+/**
+ * Pinned columns: the checkbox column, and the first data column when `stickyFirstColumn` is set. Only from `md`: on a
+ * phone a pinned name column took most of the frame and left no room to scroll the rest into view (V6, 375 px).
+ * Every class is `md:`-prefixed, including `left-*`: header cells are `sticky top-0` at every width, so a bare `left-0`
+ * would still pin them sideways under `md`.
+ */
 export function stickyCellClass(index: number, enableSelection: boolean, stickyFirstColumn: boolean): string {
-  if (enableSelection && index === 0) return 'sticky left-0 z-[1]';
-  if (stickyFirstColumn && index === (enableSelection ? 1 : 0)) return cn('sticky z-[1]', enableSelection ? 'left-11' : 'left-0');
+  if (enableSelection && index === 0) return 'md:sticky md:left-0 md:z-[1]';
+  if (stickyFirstColumn && index === (enableSelection ? 1 : 0)) return cn('md:sticky md:z-[1]', enableSelection ? 'md:left-11' : 'md:left-0');
   return '';
 }
 

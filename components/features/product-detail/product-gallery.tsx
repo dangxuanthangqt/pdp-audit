@@ -9,7 +9,7 @@ import { ImageLightbox } from '@/components/media/image-lightbox';
 export function ProductGallery({ title, images, thumbs }: { title: string; images: readonly string[]; thumbs: readonly string[] }) {
   const t = useTranslations('productDetail.gallery');
   const [index, setIndex] = useState<number | null>(null);
-  if (!images.length) return <p className="text-sm text-foreground-muted">{t('none')}</p>;
+  if (!images.length) return <p className="text-sm text-muted-foreground">{t('none')}</p>;
   const lightbox = images.map((src, i) => ({ src, alt: t('imageAlt', { title, index: String(i + 1) }) }));
   return (
     <>
@@ -21,7 +21,7 @@ export function ProductGallery({ title, images, thumbs }: { title: string; image
               type="button"
               onClick={() => setIndex(i)}
               aria-label={t('view', { index: String(i + 1), total: String(images.length) })}
-              className="group relative block aspect-square w-full overflow-hidden rounded-control border border-border"
+              className="group relative block aspect-square w-full overflow-hidden rounded-xl border border-border"
             >
               <Image src={thumbs[i] ?? src} alt="" fill sizes="96px" className="object-cover" />
               {/* Hover darkens the picture; the border stays (button.md: hover changes the fill, not the outline). */}

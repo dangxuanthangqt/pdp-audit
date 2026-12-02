@@ -22,12 +22,12 @@ export function ProgressBar({ done, total, label }: ProgressBarProps) {
         aria-valuemax={total}
         aria-valuenow={done}
         aria-valuetext={t('valueText', { done: formatInteger(done), total: formatInteger(total) })}
-        className="h-2 w-20 overflow-hidden rounded-button bg-muted"
+        className="h-2 w-20 overflow-hidden rounded-full bg-muted"
       >
         <span className="block h-full bg-status-pass" style={{ width: `${pct}%` }} />
       </span>
       <span className="num text-xs">
-        {done}/{total}
+        {formatInteger(done)}/{formatInteger(total)}
       </span>
     </span>
   );
