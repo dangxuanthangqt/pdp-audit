@@ -8,9 +8,12 @@ import { loadCollectionMembers } from '@/components/features/collection-detail/l
 import { closeDb, getDbHandle, type DbHandle } from '@/lib/db/client';
 import { enqueueJob, getJob } from '@/lib/db/jobs-repo';
 import { JobRequest } from '@/lib/jobs/job-types';
+import { PoliteClient } from '@/lib/fetch/polite-client';
+import { Storefront } from '@/lib/fetch/storefront';
 import { createWorker } from '@/worker/index';
 import { makeMembersJob } from '@/worker/jobs/members';
 import { exec, one, openMemoryDb, scalar } from '../../helpers/memory-db';
+import { jsonResponse, mockTransport, noSleep, statusResponse, textResponse } from '../../helpers/http-fakes';
 import { countingStorefront, testJobDeps } from '../scan-extra/migrated-db-fixture';
 
 const product = (h: DbHandle, handle: string, title: string, sku: string | null, price: number, available: number) =>
@@ -49,6 +52,63 @@ describe('job members', () => {
   it('fails with a clear line when the site products were never read', async () => {
     const { job } = await runMembers(openMemoryDb(), ['tree']);
     expect(job).toMatchObject({ status: 'failed', error: 'The site products have not been read yet: run "Refresh site products" first.' });
+  });
+});
+
+/** Constructor knows the collection only as `cid` (the handle is `xmas`); the collection page names that id. */
+function storefrontWithIdOtherThanHandle(cid: string, pageHtml: string) {
+  const seen = { pages: 0, ids: [] as string[] };
+  const opts = { sleep: noSleep, cacheDir: null, rateLimitLog: null, maxRetries: 0 };
+  const shop = new PoliteClient('https://shop.test', {
+    ...opts, fetch: mockTransport(() => { seen.pages++; return textResponse(pageHtml); }),
+  });
+  const cio = new PoliteClient('https://cio.test', {
+    ...opts,
+    fetch: mockTransport((_req, url) => {
+      const id = decodeURIComponent(url.pathname.split('/').pop() ?? '');
+      seen.ids.push(id);
+      if (id !== cid) return statusResponse(404);
+      return jsonResponse({ response: { results: [{ value: 'tree', data: { id: '1', url: '/products/tree' } }], total_num_results: 1 } });
+    }),
+  });
+  return { sf: new Storefront(shop, cio), seen };
+}
+const gridPage = (cid: string) => `<collection-controller data-constructor-collection-id="${cid}" data-constructor-collection-enable="true"></collection-controller>`;
+
+async function runWith(h: DbHandle, sf: Storefront) {
+  const id = enqueueJob(h.db, { type: 'members', payload: { handle: 'xmas' } });
+  await createWorker({ handlers: { members: makeMembersJob(testJobDeps(() => sf)) }, handle: h, pollMs: 5, heartbeatMs: 60_000, log: () => undefined }).tick();
+  return getJob(h.db, id)!;
+}
+
+describe('job members: a collection whose Constructor id is not its handle', () => {
+  it('tries the handle, then reads the id off the collection page once and lists the products', async () => {
+    const h = openMemoryDb();
+    product(h, 'tree', 'Tree Pop-Up', 'LP3', 13, 1);
+    const { sf, seen } = storefrontWithIdOtherThanHandle('xmas-cards', gridPage('xmas-cards'));
+    const job = await runWith(h, sf);
+    expect(job.status).toBe('done');
+    expect(seen.ids).toEqual(['xmas', 'xmas-cards']);
+    expect(seen.pages).toBe(1);
+    expect(scalar(h, "SELECT constructor_id FROM collections WHERE handle='xmas'")).toBe('xmas-cards');
+    expect(scalar(h, "SELECT count(*) FROM collection_products WHERE collection='xmas'")).toBe(1);
+  });
+
+  it('uses the stored id straight away, without touching the collection page', async () => {
+    const h = openMemoryDb();
+    product(h, 'tree', 'Tree Pop-Up', 'LP3', 13, 1);
+    exec(h, "INSERT INTO collections(handle, constructor_id) VALUES('xmas','xmas-cards')");
+    const { sf, seen } = storefrontWithIdOtherThanHandle('xmas-cards', gridPage('xmas-cards'));
+    expect((await runWith(h, sf)).status).toBe('done');
+    expect(seen.ids).toEqual(['xmas-cards']);
+    expect(seen.pages).toBe(0);
+  });
+
+  it('fails with a clear line when the collection page has no product grid', async () => {
+    const h = openMemoryDb();
+    product(h, 'tree', 'Tree Pop-Up', 'LP3', 13, 1);
+    const { sf } = storefrontWithIdOtherThanHandle('xmas-cards', '<html></html>');
+    expect(await runWith(h, sf)).toMatchObject({ status: 'failed', error: "The collection page of 'xmas' has no product grid, so its list cannot be read here." });
   });
 });
 

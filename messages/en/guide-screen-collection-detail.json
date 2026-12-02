@@ -53,7 +53,7 @@
     "bulkDone": "Tick a product's first row (the row with its name) and the bar also gets a Done button for every selected product. Products that left the collection are skipped and named.",
     "bulkClear": "Clears every selected row. After a bulk action the selection clears itself; if it fails, the selection stays so you can try again.",
     "details": "Opens the basis of the row. For the image row the details load when opened; if loading fails, press <b>Retry</b> right there.",
-    "readMembers": "Only on a collection that is not checked. Reads the product list of this collection alone from the site's search service, then takes each product's data from the last Refresh site products. It sends no request to lovepop.com, opens no product page and checks nothing; the collection stays not checked."
+    "readMembers": "Only on a collection that is not checked. Reads the product list of this collection alone from the site's search service, then takes each product's data from the last Refresh site products. It usually sends no request to lovepop.com; only when the search service does not know the collection by its name, it opens the collection page once to find the collection's id. It opens no product page and checks nothing; the collection stays not checked."
   },
   "numbers": {
     "numSummary": "On the summary line: products include Done ones; with issues means products not yet Done with at least one Fail, Manual check or No reference row; Done means products currently Done. With issues includes the image row, so it can be higher than the Fail and Manual check columns in Collections.",

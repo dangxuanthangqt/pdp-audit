@@ -53,7 +53,7 @@
     "bulkDone": "Tích dòng đầu của sản phẩm (dòng có tên) thì thanh có thêm nút Done cho mọi sản phẩm đã chọn. Sản phẩm đã rời collection thì bị bỏ qua và được báo tên.",
     "bulkClear": "Bỏ mọi dòng đang chọn. Làm xong một thao tác hàng loạt thì lựa chọn tự bỏ; nếu lỗi thì lựa chọn còn nguyên để thử lại.",
     "details": "Mở căn cứ của dòng. Với dòng ảnh, chi tiết được tải khi mở; tải lỗi thì bấm <b>Thử lại</b> ngay đó.",
-    "readMembers": "Chỉ hiện trên collection chưa kiểm tra. Đọc danh sách sản phẩm của riêng collection này từ dịch vụ tìm kiếm của site, rồi lấy dữ liệu từng sản phẩm từ lần Làm mới sản phẩm trên site. Không gửi yêu cầu nào tới lovepop.com, không mở trang sản phẩm và không chấm điểm; collection vẫn là chưa kiểm tra."
+    "readMembers": "Chỉ hiện trên collection chưa kiểm tra. Đọc danh sách sản phẩm của riêng collection này từ dịch vụ tìm kiếm của site, rồi lấy dữ liệu từng sản phẩm từ lần Làm mới sản phẩm trên site. Thường không gửi yêu cầu nào tới lovepop.com; chỉ khi dịch vụ tìm kiếm không nhận ra collection theo tên thì mở trang collection một lần để lấy mã của nó. Không mở trang sản phẩm và không chấm điểm; collection vẫn là chưa kiểm tra."
   },
   "numbers": {
     "numSummary": "Ở dòng tóm tắt: số sản phẩm gồm cả sản phẩm Done; số có vấn đề là sản phẩm chưa Done có ít nhất một dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu; số đã Done là sản phẩm đang Done. Số có vấn đề tính cả dòng ảnh, nên có thể lớn hơn số ở cột Lỗi, Kiểm thủ công của Collections.",
