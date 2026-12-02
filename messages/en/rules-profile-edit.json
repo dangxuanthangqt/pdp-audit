@@ -126,7 +126,11 @@
     "empty": "No rows yet.",
     "rowLabel": "Row {n}",
     "orderKept": "Row order is kept as you arrange it; changing it is a change too.",
-    "orderFirstMatch": "The first row that matches, from the top, is used. Put specific rows first."
+    "orderFirstMatch": "The first row that matches, from the top, is used. Put specific rows first.",
+    "search": "Search the list",
+    "noMatch": "No row matches.",
+    "searchLabel": "Search the list {list}",
+    "rowOf": "Row {n} of {list}"
   },
   "decision": {
     "heading": "Decision",
@@ -170,7 +174,7 @@
     "title": "The rules were just changed by set #{id}",
     "titleUnknown": "The rules were just changed",
     "detail": "Set #{id} · {source} · {at}",
-    "body": "Someone changed the rules after you opened this profile. Open the new version to edit on the new rules; what you typed will not be kept.",
+    "body": "Someone changed the rules after you opened this page. Open the new version to edit on the new rules; what you typed will not be kept.",
     "reopen": "Open the new version"
   },
   "leave": {

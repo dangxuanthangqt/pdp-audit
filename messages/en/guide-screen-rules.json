@@ -4,7 +4,7 @@
     "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. Reading is the main use: to change one product type press <b>Edit</b> in its row, to change many rules at once import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
     "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
-    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. How it works is in the <b>Edit product type</b> part below.",
+    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. To change a group on the <b>Shared settings</b> tab, press <b>Edit</b> in that group's panel. How it works is in the <b>Edit product type</b> and <b>Edit shared settings</b> parts below.",
     "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
     "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
@@ -155,6 +155,23 @@
       "peTaken": "This code already has a profile. Press <b>Open that profile</b> to edit it instead of adding a new one.",
       "peRename": "Renaming the configuration changes the code: the old profile is deleted and a new one added; the next step shows how many products are affected.",
       "peDone": "<b>See it in the History</b> shows the change just recorded, with its reason."
+    }
+  },
+  "sharedEdit": {
+    "blocks": {
+      "seFlow": "Each shared settings group is edited on its own page: edit, review the changes, confirm. The rules change only at the confirm step; if you leave before that, nothing changes. A whole group cannot be deleted.",
+      "seEntry": "On the Shared settings tab, each panel has an <b>Edit</b> button next to its title. Press it to open the form of that group.",
+      "seLists": "Long lists (spelling, recipients, seasons) have a <b>Search the list</b> box; rows that do not match are only hidden, not deleted. When the order has a meaning, each row has <b>Up</b>, <b>Down</b> and <b>Delete</b>; a word in a word list has only <b>Delete</b>.",
+      "seDecision": "Each group has a <b>Decision for this group</b> part at the end; many rows (trademarks, recipients, columns, occasions…) have a <b>Decision</b> part of their own. A word in a word list only keeps a decision it already has.",
+      "seOdoo": "In <b>Odoo columns</b> the field name is a fixed code; only the column name in the Excel file and the note can be changed. A required field is marked <b>Required</b> and has no delete button; <b>Add column</b> only offers fields that have no column yet.",
+      "seImpact": "At the review step, the groups <b>Odoo columns</b>, <b>Seasons</b> and <b>Hand-entered bubbles</b> are not part of the checks, so the number of products that change result is always 0 and does not mean nothing is affected."
+    },
+    "controls": {
+      "ctlSharedEdit": "Opens the edit form of that settings group."
+    },
+    "states": {
+      "seOdooWarning": "The orange banner at the top of the Odoo columns page: the column name must match the Excel file exported from Odoo letter for letter, or the next file you upload is refused. The check cannot see the file, so it cannot tell whether the new name is right.",
+      "seConflict": "Someone changed the rules after you opened the page. Press <b>Open the new version</b>; what you typed is not kept."
     }
   },
   "import": {

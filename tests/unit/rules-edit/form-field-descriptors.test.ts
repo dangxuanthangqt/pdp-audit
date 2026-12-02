@@ -43,6 +43,20 @@ describe('formFieldDescriptors', () => {
     expect(field(formFieldDescriptors('seasons'), 'lookahead_days')).toMatchObject({ type: 'integer', min: 1 });
   });
 
+  it('a list that may also be null is walked like a list: its elements have their fields (the three such lists of the shared units)', () => {
+    const recipients = formFieldDescriptors('recipients');
+    expect(field(recipients, 'recipients[].words')).toMatchObject({ type: ['array', 'null'] });
+    expect(field(recipients, 'recipients[].words[]')).toMatchObject({ type: ['string', 'object'], required: true });
+    const seasons = formFieldDescriptors('seasons');
+    expect(field(seasons, 'occasions[].exclude_keywords')).toMatchObject({ type: ['array', 'null'], required: false });
+    expect(field(seasons, 'occasions[].exclude_keywords[]')).toMatchObject({ type: ['string', 'object'], required: true });
+    const children = formFieldDescriptors('collection-children');
+    expect(field(children, 'parents[].children[]')).toMatchObject({ type: 'object', required: true });
+    expect(field(children, 'parents[].children[].handle')).toMatchObject({ type: 'string', required: true, min: 1 });
+    expect(field(children, 'parents[].children[].label')).toMatchObject({ required: false });
+    expect(field(children, 'parents[].children[].decision.source')).toMatchObject({ required: true });
+  });
+
   it('every kind gives fields; the same kind gives the same list', () => {
     for (const kind of RULE_UNIT_KINDS) expect(formFieldDescriptors(kind).length, kind).toBeGreaterThan(1);
     expect(formFieldDescriptors('naming')).toEqual(formFieldDescriptors('naming'));

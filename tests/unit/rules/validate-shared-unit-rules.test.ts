@@ -1,6 +1,8 @@
 // validateRuleSet on the clean validation model, the shared units (Odoo columns, seasons, bubbles, word lists) and the
 // counted info (phase 05): one change per case, one issue per code.
 import { describe, expect, it } from 'vitest';
+import { ODOO_COMPONENT_FIELDS } from '@/lib/domain/odoo-product';
+import { REQUIRED_ODOO_FIELDS } from '@/lib/rules/standard/validate-shared-units';
 import { validateRuleSet } from '@/lib/rules/standard/validate-standard-rules';
 import { baseModel, issueLine, pt, validateEdited, type EditableModel } from './validation-base-fixture';
 
@@ -68,6 +70,17 @@ describe('validateRuleSet: shared units', () => {
     expect(validateEdited((m) => Object.assign(occasions(m)[0]!, { fixed: '00-25', range: ['bad', 'bad'] }))).toEqual([
       'warning SEASON_DATE_RULE_INVALID shared/seasons › occasions[occasion=Christmas].fixed: "00-25" is not a date the calendar reads (bad month number): the occasion gets no date from it',
     ]);
+  });
+});
+
+describe('REQUIRED_ODOO_FIELDS (the list the Odoo columns form marks as required)', () => {
+  it('is record_id and the bundle component fields, and the validator blocks exactly those when their column is gone', () => {
+    expect(REQUIRED_ODOO_FIELDS).toEqual(['record_id', ...ODOO_COMPONENT_FIELDS]);
+    for (const field of REQUIRED_ODOO_FIELDS) {
+      const lines = validateEdited((m) => withoutColumn(m, field));
+      expect(lines, field).toHaveLength(1);
+      expect(lines[0], field).toMatch(/^error ODOO_COLUMN_REQUIRED_MISSING /);
+    }
   });
 });
 

@@ -4,7 +4,7 @@
     "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Xem là chính: đổi một hồ sơ thì bấm <b>Sửa</b> trong dòng của nó, đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
     "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
-    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Cách làm ở phần <b>Sửa hồ sơ sản phẩm</b> bên dưới.",
+    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Muốn đổi một nhóm ở thẻ <b>Cấu hình chung</b>, bấm <b>Sửa</b> trong khung của nhóm đó. Cách làm ở các phần <b>Sửa hồ sơ sản phẩm</b> và <b>Sửa cấu hình chung</b> bên dưới.",
     "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
     "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
@@ -155,6 +155,23 @@
       "peTaken": "Mã này đã có hồ sơ. Bấm <b>Mở hồ sơ đó</b> để sửa hồ sơ ấy thay vì thêm mới.",
       "peRename": "Đổi tên cấu hình đổi cả mã: hồ sơ cũ bị xóa, hồ sơ mới được thêm; xem số sản phẩm bị ảnh hưởng ở bước sau.",
       "peDone": "<b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do."
+    }
+  },
+  "sharedEdit": {
+    "blocks": {
+      "seFlow": "Mỗi nhóm cấu hình chung sửa ở một trang riêng: sửa, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước xác nhận; rời trang trước đó thì không có gì thay đổi. Không xóa được cả nhóm.",
+      "seEntry": "Ở thẻ Cấu hình chung, mỗi khung có nút <b>Sửa</b> cạnh tiêu đề. Bấm vào để mở form của đúng nhóm đó.",
+      "seLists": "Danh sách dài (chính tả, người nhận, mùa vụ) có ô <b>Tìm trong danh sách</b>; dòng không khớp chỉ bị ẩn, không bị xóa. Khi thứ tự có nghĩa, mỗi dòng có <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; từ trong danh sách từ chỉ có <b>Xóa</b>.",
+      "seDecision": "Mỗi nhóm có mục <b>Quyết định của nhóm</b> ở cuối; nhiều dòng (nhãn hiệu, người nhận, cột, dịp…) có mục <b>Quyết định</b> riêng. Từ trong danh sách từ chỉ giữ quyết định đã có.",
+      "seOdoo": "Ở <b>Cột Odoo</b> tên trường là mã cố định, chỉ sửa được tên cột trong file Excel và ghi chú. Trường bắt buộc ghi <b>Bắt buộc</b> và không có nút xóa; <b>Thêm cột</b> chỉ cho chọn trường chưa có cột.",
+      "seImpact": "Ở bước xem thay đổi, nhóm <b>Cột Odoo</b>, <b>Mùa vụ</b> và <b>Bubble nhập tay</b> không nằm trong các phép kiểm, nên số sản phẩm đổi kết quả luôn là 0 và không có nghĩa là không ảnh hưởng gì."
+    },
+    "controls": {
+      "ctlSharedEdit": "Mở form sửa của nhóm cấu hình đó."
+    },
+    "states": {
+      "seOdooWarning": "Băng cam ở đầu trang sửa cột Odoo: tên cột phải khớp từng chữ với file Excel xuất từ Odoo, nếu không file tải lên lần sau bị từ chối. Bước kiểm không thấy file nên không biết tên mới đúng hay sai.",
+      "seConflict": "Có người sửa quy tắc sau lúc bạn mở trang. Bấm <b>Mở lại bản mới</b>; phần bạn đã gõ không được giữ."
     }
   },
   "import": {

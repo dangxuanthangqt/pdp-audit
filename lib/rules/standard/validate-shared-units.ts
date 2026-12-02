@@ -26,7 +26,8 @@ import { applyRule, DateRuleError, monthDay } from '@/lib/season/date-rules';
 import { checkIssue } from './issue-severity';
 import type { SharedParams } from './schemas-shared';
 
-const REQUIRED_ODOO_FIELDS: readonly string[] = ['record_id', ...ODOO_COMPONENT_FIELDS];
+/** The fields the Odoo load cannot run without (the columns form marks exactly these as required). */
+export const REQUIRED_ODOO_FIELDS: readonly string[] = ['record_id', ...ODOO_COMPONENT_FIELDS];
 /** Any year: the date reader clamps a day to its month, so only the text decides whether it reads. */
 const SAMPLE_YEAR = 2024;
 

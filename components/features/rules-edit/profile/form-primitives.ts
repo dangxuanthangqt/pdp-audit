@@ -13,12 +13,21 @@ import { numberText, readNumber } from './form-text-number';
  * server's runs on across requests, the browser's starts at 0). Rows the person adds are `n1`, `n2`, … (browser only).
  */
 let added = 0;
-export const newRid = (): string => `n${++added}`;
+/** A row the person adds; inside a list that sits in a row, `parent` is that row's id (`i2.n5`), so every id says which row it is under. */
+export const newRid = (parent?: string): string => `${parent === undefined ? '' : `${parent}.`}n${++added}`;
 export interface Row {
   rid: string;
 }
-/** Make a row of every element of an optional list. */
-export const rowsOf = <T, R>(list: readonly T[] | undefined, make: (item: T) => R): (R & Row)[] => (list ?? []).map((item, i) => ({ rid: `i${i}`, ...make(item) }));
+/**
+ * Make a row of every element of an optional list. A list inside the row of another list passes that row's id as `parent`:
+ * its rows are `<parent>.<position>` (`i1.0`), because ids are numbered per list and the first word of two occasions must not
+ * be given the same id (an error of one would show under the other). `make` gets the row's id for the lists inside it.
+ */
+export const rowsOf = <T, R>(list: readonly T[] | undefined, make: (item: T, rid: string) => R, parent?: string): (R & Row)[] =>
+  (list ?? []).map((item, i) => {
+    const rid = parent === undefined ? `i${i}` : `${parent}.${i}`;
+    return { rid, ...make(item, rid) };
+  });
 
 export interface DecisionForm {
   by: string;
