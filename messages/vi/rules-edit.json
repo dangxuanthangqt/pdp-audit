@@ -1,1 +1,190 @@
-{}
+{
+  "entry": {
+    "import": "Nhập tệp quy tắc",
+    "export": "Tải bộ quy tắc hiện tại",
+    "schema": "Tải lược đồ",
+    "guide": "Xem hướng dẫn"
+  },
+  "page": {
+    "description": "Đổi nhiều quy tắc một lần bằng tệp. App kiểm cả tệp, cho xem thay đổi và ảnh hưởng, chỉ áp dụng khi bạn xác nhận.",
+    "stepsLabel": "Các bước nhập tệp quy tắc"
+  },
+  "step": {
+    "title": "Bước {step}/4 · {title}",
+    "choose": "Chọn tệp",
+    "check": "Kiểm tra tệp",
+    "review": "Xem thay đổi",
+    "apply": "Xác nhận và áp dụng"
+  },
+  "state": {
+    "waiting": "Chưa tới bước này",
+    "noFile": "Chưa chọn tệp",
+    "fileChosen": "Đã chọn tệp",
+    "notChecked": "Chưa kiểm tra",
+    "checking": "Đang kiểm tra",
+    "errors": "{n, plural, other {{shown} lỗi}}",
+    "valid": "Tệp hợp lệ",
+    "nothing": "Không có gì để đổi",
+    "units": "{n, plural, other {{shown} đơn vị đổi}}",
+    "waitingYou": "Chờ bạn xác nhận",
+    "imported": "Đã nhập"
+  },
+  "picker": {
+    "drop": "Kéo thả tệp quy tắc vào đây",
+    "dropping": "Thả tệp để chọn",
+    "rule": "Tệp .json, tối đa {mb} MB",
+    "help": "Chưa có tệp? Tải bộ quy tắc hiện tại về, sửa rồi chọn lại.",
+    "choose": "Chọn tệp",
+    "chooseOther": "Chọn tệp khác",
+    "fileLabel": "Tệp quy tắc .json",
+    "chosen": "Đã chọn: <cut>{file}</cut> <num>({kb} KB)</num>",
+    "submit": "Kiểm tra tệp",
+    "checking": "Đang kiểm tra tệp…",
+    "problem": {
+      "notJson": "Chỉ nhận tệp .json.",
+      "empty": "Tệp trống.",
+      "tooLarge": "Tệp lớn hơn {mb} MB nên không nhận.",
+      "many": "Chỉ chọn một tệp. App lấy tệp đầu tiên.",
+      "notUtf8": "Tệp không phải văn bản UTF-8. Lưu lại ở dạng UTF-8 rồi chọn lại.",
+      "unreadable": "Không đọc được tệp gửi lên. Chọn lại tệp.",
+      "rulesUnreadable": "App không đọc được bộ quy tắc đang lưu nên chưa kiểm được tệp. Báo lập trình viên."
+    }
+  },
+  "file": {
+    "scope": {
+      "full": "Bộ đầy đủ: hồ sơ không có trong tệp sẽ bị xóa",
+      "partial": "Một phần: chỉ các mục trong tệp thay đổi"
+    },
+    "versions": "Tệp xuất từ quy tắc phiên bản {file}, app đang ở phiên bản {now}."
+  },
+  "check": {
+    "errors": "{n, plural, other {Tệp có {shown} lỗi nên chưa nhập gì. Sửa tệp rồi chọn lại.}}",
+    "rulesMoved": "Quy tắc vừa đổi nên tệp này có lỗi mới.",
+    "nothing": "Tệp giống hệt quy tắc đang dùng nên không có gì để nhập. Chọn tệp khác.",
+    "reviewed": "{n, plural, other {Đã kiểm tra: {shown} đơn vị đổi.}}"
+  },
+  "issue": {
+    "group": "<mono>{unit}</mono> <num>({shown})</num>",
+    "inFile": "Trong tệp: {pointer}",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không sao chép được",
+    "copyLabel": "Sao chép dòng kỹ thuật của lỗi tại {where}",
+    "open": "Mở trong trang Quy tắc",
+    "more": "{n, plural, other {Hiện thêm {shown} lỗi}}",
+    "warnings": "{n, plural, other {Cảnh báo ({shown}), không chặn nhập}}"
+  },
+  "report": {
+    "download": "Tải báo cáo lỗi",
+    "fileName": "bao-cao-loi-{name}.txt",
+    "title": "Báo cáo lỗi nhập tệp quy tắc",
+    "file": "Tệp: {name}",
+    "sha": "sha256: {sha}",
+    "at": "Kiểm lúc: {time}",
+    "totals": "{errors, plural, other {{errorsShown} lỗi}}, {warnings, plural, other {{warningsShown} cảnh báo}}",
+    "where": "Chỗ lỗi: {where}",
+    "technical": "Dòng kỹ thuật: {line}"
+  },
+  "diff": {
+    "added": "Thêm",
+    "changed": "Sửa",
+    "removed": "Xóa",
+    "units": "{n, plural, other {{shown} đơn vị}}",
+    "listLabel": "Các đơn vị thay đổi",
+    "kind": {
+      "productType": "Hồ sơ sản phẩm",
+      "shared": "Cấu hình chung"
+    },
+    "leaves": "{n, plural, other {{shown} chỗ đổi}}",
+    "leavesLabel": "Các chỗ đổi của {unit}",
+    "moreUnits": "{n, plural, other {Hiện thêm {shown} đơn vị}}",
+    "moreLeaves": "{n, plural, other {Hiện thêm {shown} chỗ đổi}}",
+    "fullRemoves": {
+      "title": "{n, plural, other {Tệp là bộ đầy đủ: {shown} hồ sơ sẽ bị xóa}}",
+      "body": "Hồ sơ không có trong tệp bị xóa khỏi quy tắc: {names}. Không định xóa thì dừng lại, sửa tệp rồi chọn lại.",
+      "all": "{n, plural, other {Xem cả {shown} hồ sơ sẽ bị xóa}}"
+    },
+    "discard": "Bỏ tệp này",
+    "discardFailed": "Chưa bỏ được tệp này. Kiểm tra app còn chạy rồi thử lại."
+  },
+  "impact": {
+    "heading": "Ảnh hưởng tới sản phẩm",
+    "basis": "Số này so bộ quy tắc mới với bộ quy tắc đang dùng, không so với kết quả đang lưu. Kết quả trên các màn hình chỉ đổi theo sau khi quét hoặc kiểm tra lại.",
+    "queued": "Đang chờ tới lượt tính…",
+    "running": "Đang thử bộ quy tắc mới trên các sản phẩm đã kiểm. Có thể mất một lúc.",
+    "retrying": "Không kết nối được, đang thử lại…",
+    "none": "{n, plural, other {Không sản phẩm nào đổi kết quả (đã thử trên {shown} sản phẩm).}}",
+    "some": "{changed, plural, other {{changedShown} trên {totalShown} sản phẩm đổi kết quả.}}",
+    "doneAffected": "{n, plural, other {{shown} sản phẩm đã ký Done và sẽ không tự đổi.}}",
+    "tableLabel": "Mục kiểm đổi kết quả",
+    "columns": {
+      "item": "Mục kiểm",
+      "from": "Từ",
+      "to": "Sang",
+      "products": "Số sản phẩm"
+    },
+    "missing": "Không còn",
+    "examples": "Ví dụ",
+    "doneTag": "Done, không tự đổi",
+    "moreExamples": "{n, plural, other {Hiện thêm {shown} sản phẩm}}",
+    "moreRows": "{n, plural, other {Hiện thêm {shown} dòng}}",
+    "stale": {
+      "title": "Quy tắc vừa đổi ở nơi khác",
+      "body": "Kết quả này tính trên bộ quy tắc cũ nên không dùng để áp dụng được nữa."
+    },
+    "failed": {
+      "title": "Không tính được ảnh hưởng",
+      "body": "Bạn vẫn áp dụng được, nhưng chưa biết thay đổi này làm đổi bao nhiêu sản phẩm."
+    },
+    "notMeasured": {
+      "title": "Chưa đo ảnh hưởng"
+    },
+    "code": {
+      "DRAFT_BLOCKED": "Tệp có lỗi nên chưa tính được ảnh hưởng. Sửa tệp rồi chọn lại.",
+      "DRAFT_CORRUPT": "Bản lưu của tệp này bị hỏng nên không tính được ảnh hưởng. Chọn lại tệp.",
+      "RULES_UNREADABLE": "App không đọc được bộ quy tắc đang lưu nên chưa tính được ảnh hưởng. Báo lập trình viên.",
+      "COMPILED_SHAPE_INVALID": "App lỗi khi dựng bộ quy tắc mới để thử. Báo lập trình viên.",
+      "IMPACT_JOB_FAILED": "Việc tính ảnh hưởng bị lỗi hoặc bị dừng giữa chừng. Bạn vẫn áp dụng được, nhưng chưa biết thay đổi này làm đổi bao nhiêu sản phẩm. Bấm Kiểm lại tệp để tính lại.",
+      "IMPACT_NOT_COMPUTED": "Ảnh hưởng chưa được tính cho tệp này, nên chưa biết thay đổi này làm đổi bao nhiêu sản phẩm."
+    },
+    "recheck": "Kiểm lại tệp",
+    "slow": {
+      "title": "Đang lâu hơn thường lệ",
+      "body": "Việc tính ảnh hưởng đang mất nhiều thời gian hơn thường lệ. Bạn có thể chờ thêm hoặc kiểm lại tệp để tính lại. Nút áp dụng mở khi tính xong."
+    }
+  },
+  "apply": {
+    "intro": "Khi áp dụng, app sao lưu dữ liệu trước, rồi ghi một lần thay đổi vào Lịch sử kèm lý do bạn nhập.",
+    "open": "Áp dụng thay đổi…",
+    "waitImpact": "Chờ tính xong ảnh hưởng rồi áp dụng.",
+    "lockedStale": "Kiểm lại tệp trước, rồi mới áp dụng được."
+  },
+  "confirm": {
+    "title": "Áp dụng thay đổi này?",
+    "summary": "{n, plural, other {{shown} đơn vị đổi: {added} thêm, {changed} sửa, {removed} xóa.}}",
+    "impactUnknown": "Chưa tính được ảnh hưởng tới sản phẩm.",
+    "reason": "Lý do thay đổi",
+    "reasonHint": "Ghi vào Lịch sử cùng tên tệp. Tối đa {max} ký tự.",
+    "reasonRequired": "Cần ghi lý do để áp dụng.",
+    "apply": "Áp dụng",
+    "applyRemoving": "{n, plural, other {Áp dụng và xóa {shown} hồ sơ}}",
+    "conflict": {
+      "title": "Quy tắc vừa đổi",
+      "body": "Có người sửa quy tắc sau lúc bạn kiểm tệp, nên thay đổi này không còn đúng. Kiểm lại tệp để xem thay đổi trên bộ quy tắc mới."
+    },
+    "error": {
+      "notOpen": "Thay đổi này đã được áp dụng hoặc đã hủy. Chọn lại tệp nếu cần.",
+      "nothing": "Tệp không còn khác gì quy tắc đang dùng, nên không có gì để áp dụng.",
+      "backup": "Không sao lưu được dữ liệu nên chưa đổi gì. Thử lại; vẫn lỗi thì báo lập trình viên.",
+      "blocked": "Tệp có lỗi nên chưa áp dụng được. Sửa tệp rồi chọn lại.",
+      "reasonInvalid": "Lý do phải có từ 1 đến {max} ký tự."
+    }
+  },
+  "done": {
+    "title": "Đã nhập xong",
+    "detail": "Lần thay đổi #{id}: {n, plural, other {{shown} đơn vị đổi}}.",
+    "backup": "App đã sao lưu dữ liệu trước khi nhập.",
+    "history": "Xem trong Lịch sử",
+    "another": "Nhập tệp khác"
+  }
+}

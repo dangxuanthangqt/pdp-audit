@@ -32,8 +32,8 @@ export function RulesSectionTabs({ current }: { current: RulesTab }) {
   );
 }
 
-/** Header + tabs of a Rules page, then its content (the state banner and the blocks). */
-export function RulesPageFrame({ current, children }: { current: RulesTab; children?: ReactNode }) {
+/** Header + tabs of a Rules page, then its content (the state banner and the blocks). `actions`: buttons at the top right of the header. */
+export function RulesPageFrame({ current, actions, children }: { current: RulesTab; actions?: ReactNode; children?: ReactNode }) {
   const tSection = useTranslations('shell.sections');
   const t = useTranslations('rules');
   const crumbs = current === 'productTypes'
@@ -41,7 +41,7 @@ export function RulesPageFrame({ current, children }: { current: RulesTab; child
     : [{ label: tSection('dashboard'), href: '/' }, { label: t('title'), href: RULES_ROUTES.productTypes }, { label: t(`tabs.${current}`) }];
   return (
     <>
-      <PageHeader title={t('title')} description={t('description')} crumbs={crumbs} />
+      <PageHeader title={t('title')} description={t('description')} crumbs={crumbs} actions={actions} />
       <RulesSectionTabs current={current} />
       {children}
     </>

@@ -1,1 +1,190 @@
-{}
+{
+  "entry": {
+    "import": "Import rules file",
+    "export": "Download current rules",
+    "schema": "Download schema",
+    "guide": "Read the guide"
+  },
+  "page": {
+    "description": "Change many rules at once with a file. The app checks the whole file, shows what changes and what it affects, and applies it only when you confirm.",
+    "stepsLabel": "Steps to import a rules file"
+  },
+  "step": {
+    "title": "Step {step}/4 · {title}",
+    "choose": "Choose the file",
+    "check": "Check the file",
+    "review": "Review the changes",
+    "apply": "Confirm and apply"
+  },
+  "state": {
+    "waiting": "Not reached yet",
+    "noFile": "No file yet",
+    "fileChosen": "File chosen",
+    "notChecked": "Not checked yet",
+    "checking": "Checking",
+    "errors": "{n, plural, one {{shown} error} other {{shown} errors}}",
+    "valid": "File is valid",
+    "nothing": "Nothing to change",
+    "units": "{n, plural, one {{shown} unit changes} other {{shown} units change}}",
+    "waitingYou": "Waiting for you",
+    "imported": "Imported"
+  },
+  "picker": {
+    "drop": "Drop the rules file here",
+    "dropping": "Drop the file to choose it",
+    "rule": "A .json file, up to {mb} MB",
+    "help": "No file yet? Download the current rules, edit them, then choose the file.",
+    "choose": "Choose file",
+    "chooseOther": "Choose another file",
+    "fileLabel": "Rules file (.json)",
+    "chosen": "Chosen: <cut>{file}</cut> <num>({kb} KB)</num>",
+    "submit": "Check file",
+    "checking": "Checking the file…",
+    "problem": {
+      "notJson": "Only .json files are accepted.",
+      "empty": "The file is empty.",
+      "tooLarge": "The file is larger than {mb} MB, so it is not accepted.",
+      "many": "Choose one file only. The app took the first one.",
+      "notUtf8": "The file is not UTF-8 text. Save it as UTF-8 and choose it again.",
+      "unreadable": "The uploaded file could not be read. Choose it again.",
+      "rulesUnreadable": "The app cannot read the stored rules, so it could not check the file. Tell the developer."
+    }
+  },
+  "file": {
+    "scope": {
+      "full": "Full set: product types missing from the file will be deleted",
+      "partial": "Partial: only the units in the file change"
+    },
+    "versions": "The file was exported from rules version {file}; the app is at version {now}."
+  },
+  "check": {
+    "errors": "{n, plural, one {The file has {shown} error, so nothing was imported. Fix the file and choose it again.} other {The file has {shown} errors, so nothing was imported. Fix the file and choose it again.}}",
+    "rulesMoved": "The rules just changed, so this file now has new errors.",
+    "nothing": "The file is identical to the rules in use, so there is nothing to import. Choose another file.",
+    "reviewed": "{n, plural, one {Checked: {shown} unit changes.} other {Checked: {shown} units change.}}"
+  },
+  "issue": {
+    "group": "<mono>{unit}</mono> <num>({shown})</num>",
+    "inFile": "In the file: {pointer}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "copyLabel": "Copy the technical line of the error at {where}",
+    "open": "Open on the Rules page",
+    "more": "{n, plural, one {Show {shown} more error} other {Show {shown} more errors}}",
+    "warnings": "{n, plural, one {Warning ({shown}), it does not block the import} other {Warnings ({shown}), they do not block the import}}"
+  },
+  "report": {
+    "download": "Download error report",
+    "fileName": "error-report-{name}.txt",
+    "title": "Rules import error report",
+    "file": "File: {name}",
+    "sha": "sha256: {sha}",
+    "at": "Checked at: {time}",
+    "totals": "{errors, plural, one {{errorsShown} error} other {{errorsShown} errors}}, {warnings, plural, one {{warningsShown} warning} other {{warningsShown} warnings}}",
+    "where": "Where: {where}",
+    "technical": "Technical line: {line}"
+  },
+  "diff": {
+    "added": "Added",
+    "changed": "Changed",
+    "removed": "Removed",
+    "units": "{n, plural, one {{shown} unit} other {{shown} units}}",
+    "listLabel": "The units that change",
+    "kind": {
+      "productType": "Product type",
+      "shared": "Shared setting"
+    },
+    "leaves": "{n, plural, one {{shown} change} other {{shown} changes}}",
+    "leavesLabel": "The changes of {unit}",
+    "moreUnits": "{n, plural, one {Show {shown} more unit} other {Show {shown} more units}}",
+    "moreLeaves": "{n, plural, one {Show {shown} more change} other {Show {shown} more changes}}",
+    "fullRemoves": {
+      "title": "{n, plural, one {The file is a full set: {shown} product type will be deleted} other {The file is a full set: {shown} product types will be deleted}}",
+      "body": "Product types missing from the file are deleted from the rules: {names}. If you do not mean to delete them, stop here, fix the file and choose it again.",
+      "all": "{n, plural, one {See the {shown} product type that will be deleted} other {See all {shown} product types that will be deleted}}"
+    },
+    "discard": "Discard this file",
+    "discardFailed": "The file could not be discarded yet. Check the app is still running and try again."
+  },
+  "impact": {
+    "heading": "Effect on products",
+    "basis": "This compares the new rules with the rules in use now, not with the results currently stored. Results on the screens only follow after a new scan or check.",
+    "queued": "Waiting for its turn…",
+    "running": "Trying the new rules on the checked products. This can take a while.",
+    "retrying": "Could not connect, trying again…",
+    "none": "{n, plural, one {No product changes result (tried on {shown} product).} other {No product changes result (tried on {shown} products).}}",
+    "some": "{changed, plural, one {{changedShown} of {totalShown} products changes result.} other {{changedShown} of {totalShown} products change result.}}",
+    "doneAffected": "{n, plural, one {{shown} product is already signed off as Done and will not change by itself.} other {{shown} products are already signed off as Done and will not change by themselves.}}",
+    "tableLabel": "Checks that change result",
+    "columns": {
+      "item": "Check",
+      "from": "From",
+      "to": "To",
+      "products": "Products"
+    },
+    "missing": "No longer produced",
+    "examples": "Examples",
+    "doneTag": "Done, will not change by itself",
+    "moreExamples": "{n, plural, one {Show {shown} more product} other {Show {shown} more products}}",
+    "moreRows": "{n, plural, one {Show {shown} more row} other {Show {shown} more rows}}",
+    "stale": {
+      "title": "The rules just changed elsewhere",
+      "body": "This result was worked out on the old rules, so it can no longer be applied."
+    },
+    "failed": {
+      "title": "Could not work out the effect",
+      "body": "You can still apply it, but you will not know how many products it changes."
+    },
+    "notMeasured": {
+      "title": "Effect not measured"
+    },
+    "code": {
+      "DRAFT_BLOCKED": "The file has errors, so its effect could not be worked out. Fix the file and choose it again.",
+      "DRAFT_CORRUPT": "The saved copy of this file is damaged, so its effect could not be worked out. Choose the file again.",
+      "RULES_UNREADABLE": "The app cannot read the stored rules, so the effect could not be worked out. Tell the developer.",
+      "COMPILED_SHAPE_INVALID": "The app failed while building the new rules to try them. Tell the developer.",
+      "IMPACT_JOB_FAILED": "Working out the effect failed or was stopped halfway. You can still apply it, but you will not know how many products it changes. Press Check the file again to work it out again.",
+      "IMPACT_NOT_COMPUTED": "The effect was not worked out for this file, so you do not know how many products it changes."
+    },
+    "recheck": "Check the file again",
+    "slow": {
+      "title": "Taking longer than usual",
+      "body": "Working out the effect is taking longer than usual. You can wait a little more or check the file again to work it out again. Apply opens once it is done."
+    }
+  },
+  "apply": {
+    "intro": "When you apply, the app backs up the data first, then records one change in the History with the reason you give.",
+    "open": "Apply changes…",
+    "waitImpact": "Apply once the effect has been worked out.",
+    "lockedStale": "Check the file again first, then you can apply."
+  },
+  "confirm": {
+    "title": "Apply these changes?",
+    "summary": "{n, plural, one {{shown} unit changes: {added} added, {changed} changed, {removed} removed.} other {{shown} units change: {added} added, {changed} changed, {removed} removed.}}",
+    "impactUnknown": "The effect on products has not been worked out.",
+    "reason": "Reason for the change",
+    "reasonHint": "Recorded in the History with the file name. Up to {max} characters.",
+    "reasonRequired": "A reason is needed to apply.",
+    "apply": "Apply",
+    "applyRemoving": "{n, plural, one {Apply and delete {shown} product type} other {Apply and delete {shown} product types}}",
+    "conflict": {
+      "title": "The rules just changed",
+      "body": "Someone changed the rules after you checked the file, so this change is no longer right. Check the file again to see the change on the new rules."
+    },
+    "error": {
+      "notOpen": "This change was already applied or discarded. Choose the file again if you need to.",
+      "nothing": "The file no longer differs from the rules in use, so there is nothing to apply.",
+      "backup": "The data could not be backed up, so nothing was changed. Try again; if it still fails, tell the developer.",
+      "blocked": "The file has errors, so it cannot be applied. Fix the file and choose it again.",
+      "reasonInvalid": "The reason must be 1 to {max} characters."
+    }
+  },
+  "done": {
+    "title": "Imported",
+    "detail": "Change #{id}: {n, plural, one {{shown} unit changed} other {{shown} units changed}}.",
+    "backup": "The app backed up the data before importing.",
+    "history": "See it in the History",
+    "another": "Import another file"
+  }
+}

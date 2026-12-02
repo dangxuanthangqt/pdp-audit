@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { GroupTabsScroller } from '@/components/features/mismatches/group-tabs-scroller';
 import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-region';
+import { RulesEntryActions } from '@/components/features/rules-edit/rules-entry-actions';
 import { loadRuleProductTypes } from '@/components/features/rules-reports/load-rule-standard';
 import { ProductTypeTable } from '@/components/features/rules-reports/product-type-table';
 import type { ProductTypeFilter } from '@/components/features/rules-reports/rule-standard-view-model';
@@ -43,7 +44,7 @@ function groupHref(filter: ProductTypeFilter, group: ProductTypeGroup | null): s
 export default async function RulesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const p = await searchParams;
   const loaded = await loadRuleProductTypes({ group: p.group, audit: p.audit, q: p.q });
-  if (loaded.state !== 'ok') return <RulesPageFrame current="productTypes"><LoadProblem problem={loaded} /></RulesPageFrame>;
+  if (loaded.state !== 'ok') return <RulesPageFrame current="productTypes" actions={<RulesEntryActions />}><LoadProblem problem={loaded} /></RulesPageFrame>;
 
   const { state, rows, groups, filter, shown } = loaded.data;
   const t = await getTranslations('rules');
@@ -54,7 +55,7 @@ export default async function RulesPage({ searchParams }: { searchParams: Promis
     { key: 'q', label: t('productTypes.search'), type: 'search' },
   ];
   return (
-    <RulesPageFrame current="productTypes">
+    <RulesPageFrame current="productTypes" actions={<RulesEntryActions />}>
       <RulesStateBanner state={state} />
       <GroupTabsScroller label={t('productTypes.groupTabs')}>
         <Link href={groupHref(filter, null)} aria-current={filter.group === null ? 'page' : undefined} className={rulesTabClass(filter.group === null)}>

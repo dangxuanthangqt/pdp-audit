@@ -62,7 +62,7 @@ describe('impact through the draft routes', () => {
     expect((await get(b)).impact).toMatchObject({ status: 'done' });
   });
 
-  it('GET: running while the job runs; failed with a code when the job failed, or there is no job', async () => {
+  it('GET: running while the job runs; failed with a code when the job failed; a missing job is queued again', async () => {
     setup();
     const a = await make('floral');
     const h = getDbHandle();
@@ -71,7 +71,7 @@ describe('impact through the draft routes', () => {
     h.sqlite.prepare("update jobs set status='failed', error='boom'").run();
     expect((await get(a)).impact).toEqual({ status: 'failed', code: 'IMPACT_JOB_FAILED' });
     h.sqlite.prepare('update rule_drafts set impact_job_id=null').run();
-    expect((await get(a)).impact).toEqual({ status: 'failed', code: 'IMPACT_NOT_COMPUTED' });
+    expect((await get(a)).impact).toEqual({ status: 'queued' }); // no job: reading the open draft queues it again (rules-impact-self-heal.test.ts)
   });
 
   it('GET: a result recorded as failed keeps its code; an unreadable stored result reads as failed, never as an error', async () => {

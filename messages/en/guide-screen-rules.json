@@ -1,9 +1,10 @@
 {
   "description": "What the app checks products against, where the rules have problems and which new values Odoo has.",
   "purpose": {
-    "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. The page is read only, with no edit button; if a rule looks wrong, tell the developer.",
+    "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. The four tabs are for reading; to change many rules at once, import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
     "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
+    "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
     "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
     "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again."
@@ -123,6 +124,37 @@
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
       "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered."
+    }
+  },
+  "import": {
+    "blocks": {
+      "imFlow": "Importing takes four steps: choose the file, check it, review the changes, confirm. The rules change only at the last step; if you close the page before that, nothing changes.",
+      "imPicker": "Drag a file in or press the button to choose one JSON file, up to 2 MB. A valid file is a <b>Download current rules</b> file you edited. A wrong extension, an empty file or a file that is too large is reported at once and not sent; the file goes up only when you press <b>Check file</b>.",
+      "imErrors": "Import is all or nothing: one error and the whole file is refused, nothing is imported. Each error has a sentence, its place and a <b>Copy</b> button for the technical line to send to the developer. <b>Download error report</b> saves every error to a text file on your computer.",
+      "imDiff": "The three cards <b>Added</b>, <b>Changed</b>, <b>Removed</b> count units (one product type or one shared setting). Open a unit to see the old and new values. If the file is a full set, product types missing from it are deleted: the <b>Removed</b> card shows how many and a warning lists their names.",
+      "imImpact": "The app tries the new rules on the checked products and counts those whose result changes compared with the rules in use, per check (for example from Pass to Fail). Results on the screens only follow after a new scan or check. Press a product name to open it. Products already Done are counted too and carry their own tag.",
+      "imConfirm": "Press <b>Apply changes…</b>, then give a reason (up to 500 characters); it is kept in the History with the file name. The app backs up the data before writing. The button opens only once the effect has been worked out (or could not be); when a full file deletes product types, the button says how many."
+    },
+    "columns": {
+      "colItem": "The check whose result changes; its name stays in English as in the product check table.",
+      "colFrom": "The result with the rules in use.",
+      "colTo": "The result if the new rules are applied.",
+      "colProducts": "How many products move exactly like this row; examples below, press a name to open."
+    },
+    "controls": {
+      "ctlDiscard": "Goes back to choosing a file and forgets this file; nothing is written."
+    },
+    "numbers": {
+      "numUnits": "The numbers on the three cards count units, not changes; the number of changes sits beside each unit name.",
+      "numImpact": "Only products with a result from the latest scan are counted; products never scanned are not in the figure."
+    },
+    "states": {
+      "imNothing": "The file is identical to the rules in use, so there is nothing to import. Choose another file.",
+      "imStale": "Someone changed the rules after you checked the file, so the old result can no longer be used. Press <b>Check the file again</b>.",
+      "imFailed": "You can still apply it, but you will not know the effect. Press <b>Check the file again</b> to work it out again.",
+      "imDone": "Press <b>See it in the History</b> to see the change just recorded, with its reason and file name.",
+      "imNotMeasured": "The effect was not worked out for this file. This is not an error: press <b>Check the file again</b> to work it out, or apply if you accept not knowing the effect.",
+      "imSlow": "Working out the effect is taking longer than usual (over a minute and a half). Wait a little more or press <b>Check the file again</b>; Apply opens only once it is done."
     }
   },
   "states": {

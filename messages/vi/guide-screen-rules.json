@@ -1,9 +1,10 @@
 {
   "description": "Xem app đang chấm sản phẩm theo quy tắc nào, quy tắc đang lỗi ở đâu và Odoo có giá trị gì mới.",
   "purpose": {
-    "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Trang chỉ để xem, không có nút sửa; thấy quy tắc sai thì báo lập trình viên.",
+    "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Bốn thẻ chỉ để xem; đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
     "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
+    "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
     "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
     "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại."
@@ -123,6 +124,37 @@
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
       "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc."
+    }
+  },
+  "import": {
+    "blocks": {
+      "imFlow": "Nhập tệp đi bốn bước: chọn tệp, kiểm tra, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước cuối; đóng trang trước đó thì không có gì thay đổi.",
+      "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>.",
+      "imErrors": "Nhập là tất cả hoặc không: một lỗi thì cả tệp bị từ chối và chưa nhập gì. Mỗi lỗi có câu giải thích, chỗ lỗi và nút <b>Sao chép</b> dòng kỹ thuật để gửi cho lập trình viên. <b>Tải báo cáo lỗi</b> lưu mọi lỗi vào một tệp văn bản trên máy bạn.",
+      "imDiff": "Ba thẻ <b>Thêm</b>, <b>Sửa</b>, <b>Xóa</b> đếm số đơn vị (một hồ sơ hoặc một phần cấu hình chung). Mở từng đơn vị để xem giá trị cũ và mới. Tệp là bộ đầy đủ thì hồ sơ không có trong tệp bị xóa: thẻ <b>Xóa</b> báo số đó và có khung cảnh báo ghi tên.",
+      "imImpact": "App thử bộ quy tắc mới trên các sản phẩm đã kiểm và đếm sản phẩm đổi kết quả so với bộ quy tắc đang dùng, theo từng mục kiểm (ví dụ từ Đạt sang Lỗi). Kết quả trên các màn hình chỉ đổi theo sau khi quét hoặc kiểm tra lại. Bấm tên sản phẩm để mở. Sản phẩm đã Done vẫn được đếm và có nhãn riêng.",
+      "imConfirm": "Bấm <b>Áp dụng thay đổi…</b> rồi ghi lý do (tối đa 500 ký tự); lý do nằm trong Lịch sử cùng tên tệp. App sao lưu dữ liệu trước khi ghi. Nút chỉ mở khi đã tính xong ảnh hưởng (hoặc không tính được); tệp là bộ đầy đủ xóa hồ sơ thì nút ghi rõ số hồ sơ bị xóa."
+    },
+    "columns": {
+      "colItem": "Mục kiểm đổi kết quả; tên giữ tiếng Anh như trong bảng check của sản phẩm.",
+      "colFrom": "Kết quả với bộ quy tắc đang dùng.",
+      "colTo": "Kết quả nếu áp dụng bộ quy tắc mới.",
+      "colProducts": "Số sản phẩm chuyển đúng như dòng này; ví dụ ở dưới, bấm tên để mở."
+    },
+    "controls": {
+      "ctlDiscard": "Quay về bước chọn tệp và quên tệp này; không có gì được ghi."
+    },
+    "numbers": {
+      "numUnits": "Số trên ba thẻ là số đơn vị, không phải số chỗ đổi; số chỗ đổi nằm cạnh tên từng đơn vị.",
+      "numImpact": "Chỉ tính các sản phẩm đã có kết quả kiểm ở lần quét gần nhất; sản phẩm chưa quét không nằm trong con số."
+    },
+    "states": {
+      "imNothing": "Tệp giống hệt quy tắc đang dùng nên không có gì để nhập. Chọn tệp khác.",
+      "imStale": "Có người sửa quy tắc sau khi bạn kiểm tệp, nên kết quả cũ không dùng được nữa. Bấm <b>Kiểm lại tệp</b>.",
+      "imFailed": "Bạn vẫn áp dụng được, nhưng chưa biết ảnh hưởng. Bấm <b>Kiểm lại tệp</b> để tính lại.",
+      "imDone": "Bấm <b>Xem trong Lịch sử</b> để thấy lần thay đổi vừa ghi, kèm lý do và tên tệp.",
+      "imNotMeasured": "Ảnh hưởng chưa được tính cho tệp này. Đây không phải lỗi: bấm <b>Kiểm lại tệp</b> để tính, hoặc áp dụng khi bạn chấp nhận chưa biết ảnh hưởng.",
+      "imSlow": "Việc tính lâu hơn thường lệ (hơn một phút rưỡi). Chờ thêm hoặc bấm <b>Kiểm lại tệp</b>; nút áp dụng chỉ mở khi tính xong."
     }
   },
   "states": {
