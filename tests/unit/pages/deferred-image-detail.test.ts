@@ -23,7 +23,7 @@ const full = { ...deferred, detail_deferred: undefined, detail: { image_checks: 
 describe('deferred image-check detail', () => {
   it('loads the detail from the product API when "Chi tiết" is opened, once', async () => {
     const api = mockFetch({ 'GET /api/products/penguin-card': { body: { handle: 'penguin-card', rows: [full] } } });
-    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', row: deferred }));
+    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', configuration: 'Lovepop Card', row: deferred }));
     expect(api.calls).toHaveLength(0);
     await userEvent.click(screen.getByText('Chi tiết'));
     expect(await screen.findByText(/\[FAIL\] Subject: A moose, not a penguin/)).toBeTruthy();
@@ -35,7 +35,7 @@ describe('deferred image-check detail', () => {
   it('a failed load says so and retries on the next open', async () => {
     let fail = true;
     mockFetch({ 'GET /api/products/penguin-card': () => (fail ? { status: 503, body: { error: 'database unavailable' } } : { body: { rows: [full] } }) });
-    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', row: deferred }));
+    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', configuration: 'Lovepop Card', row: deferred }));
     await userEvent.click(screen.getByText('Chi tiết'));
     expect(await screen.findByText(/Không tải được chi tiết: database unavailable/)).toBeTruthy();
     fail = false;
@@ -45,7 +45,7 @@ describe('deferred image-check detail', () => {
 
   it('a row with its detail present renders it without any request', async () => {
     const api = mockFetch();
-    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', row: full as ProductRow }));
+    renderPageUi(h(CheckRuleCell, { handle: 'penguin-card', configuration: 'Lovepop Card', row: full as ProductRow }));
     await userEvent.click(screen.getByText('Chi tiết'));
     expect(screen.getByText(/A moose, not a penguin/)).toBeTruthy();
     expect(api.calls).toHaveLength(0);

@@ -39,6 +39,7 @@ export const requiredSuites = [
   'tests/unit/i18n/**/*.test.ts', // i18n 01 (catalog parity, locale cookie, test setup, Vietnamese literal scanner)
   'tests/unit/rules-edit/**/*.test.ts', // rule import and editing 01 (JSON Schema, prepareRuleChange, diff, issue sentences)
   'tests/unit/rules-edit-ui/**/*.test.ts', // rule import and editing 04 (import screen state, review blocks, draft API contract)
+  'tests/unit/rules-locate/**/*.test.ts', // rule editing usability 01-02 (result → rule target, links of a result page)
 ];
 
 export default defineConfig({

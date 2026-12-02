@@ -77,7 +77,7 @@ export default async function SeasonPage({ params, searchParams }: Props) {
         <span className="ml-2 text-sm font-normal text-muted-foreground">{t('partBScope', { title: view.title })}</span>
       </h2>
       <SeasonPartBNotice view={view} />
-      <ProductListing view={view} filters={filters} />
+      <ProductListing view={view} filters={filters} ruleLinks={null} />
     </>
   );
 }

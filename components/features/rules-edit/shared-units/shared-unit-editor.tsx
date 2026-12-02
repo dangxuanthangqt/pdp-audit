@@ -10,6 +10,7 @@ import { formatInteger } from '@/i18n/format-integer';
 import type { SharedUnitName } from '@/lib/rules/standard/schemas-shared';
 import { DecisionDefaults, DecisionFields } from '../fields/decision-fields';
 import { FieldContext } from '../fields/field-context';
+import { useFocusFieldFromUrl } from '../fields/use-focus-field-from-url';
 import { isDirty } from '../profile/profile-dirty';
 import { knownTemplates, requiredTemplates, type FieldInfo } from '../profile/profile-field-info';
 import { ProfileActionsBar, type BarState } from '../profile/profile-actions-bar';
@@ -58,6 +59,7 @@ export function SharedUnitEditor({ unit, initialValue, baseVersion, info, odoo, 
   const [focusTick, setFocusTick] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLDivElement>(null);
+  useFocusFieldFromUrl(formRef);
 
   const value = useMemo(() => model.toValue(form), [model, form]);
   const dirty = isDirty(value, start.value);

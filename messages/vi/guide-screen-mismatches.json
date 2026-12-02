@@ -10,7 +10,7 @@
     "gridOnly": "Khách thấy sản phẩm trên trang collection live, nhưng sản phẩm không nằm trong collection đó trên Shopify.",
     "shopifyOnly": "Ngược lại: sản phẩm có trong collection trên Shopify nhưng không hiện trên trang collection live.",
     "notInOdoo": "Sản phẩm trên site không có SKU, hoặc SKU không có trong file Odoo đang dùng. Các check cần Odoo của sản phẩm này sẽ ra Kiểm thủ công hoặc Bỏ qua.",
-    "duplicateTitle": "Sản phẩm có tiêu đề trùng một sản phẩm khác trên site (không phân biệt hoa thường, khoảng trắng, kiểu nháy). Đây chính là các dòng Lỗi của check tên trùng.",
+    "duplicateTitle": "Sản phẩm có tiêu đề trùng một sản phẩm khác trên site (không phân biệt hoa thường, khoảng trắng, kiểu nháy). Đây chính là các dòng Lỗi của check tên trùng. Quy tắc này cố định trong app, nên cách sửa là đổi tên sản phẩm.",
     "groupPanel": "Mỗi nhóm một khung: tên nhóm, số sản phẩm, một dòng mô tả tiếng Anh, rồi bảng."
   },
   "columns": {

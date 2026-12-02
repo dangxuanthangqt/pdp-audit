@@ -52,6 +52,7 @@ export default async function MismatchesPage({ searchParams }: { searchParams: P
       {groups.map((g) => (
         <Panel key={g.kind} id={`group-${g.kind}`} title={t(`group.${g.kind}`)} hint={t('productCount', { n: g.items.length, shown: formatInteger(g.items.length) })}>
           <p lang="en" className="-mt-1 text-xs text-pretty text-muted-foreground">{g.label}</p>
+          {g.kind === 'duplicate_title' ? <p className="-mt-1 text-xs text-pretty text-muted-foreground">{t('duplicateTitleRule')}</p> : null}
           <MismatchGroupTable group={g} />
         </Panel>
       ))}
