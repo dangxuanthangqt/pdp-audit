@@ -40,6 +40,8 @@ export interface ProfileEditorProps {
   originalSlug: string | null;
   /** The configuration this page was duplicated from, if it was. */
   duplicateOf: string | null;
+  /** The add page counts changes against this (null: the blank profile). Absent: the value the page opened with. */
+  baseline?: ProductType | null;
   baseVersion: number;
   existing: readonly ExistingProfile[];
   patternSets: readonly string[];
@@ -55,12 +57,13 @@ export interface ProfileEditorProps {
  * before the last confirm; leaving with unsaved edits asks first.
  */
 export function ProfileEditor(props: ProfileEditorProps) {
-  const { mode, initialValue, originalSlug, duplicateOf, baseVersion, existing, patternSets, info, actor, today } = props;
+  const { mode, initialValue, baseline, originalSlug, duplicateOf, baseVersion, existing, patternSets, info, actor, today } = props;
   const t = useTranslations('rulesProfileEdit');
   const router = useRouter();
   const [start] = useState(() => {
     const form = initialValue ? toForm(initialValue) : blankForm();
-    return { form, value: toValue(form), method: form.price.method };
+    const from = baseline === undefined ? form : baseline ? toForm(baseline) : blankForm();
+    return { form, value: toValue(from), method: form.price.method };
   });
   const [form, setForm] = useState<ProfileForm>(start.form);
   const [revealed, setRevealed] = useState(mode === 'edit');
