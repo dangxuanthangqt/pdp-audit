@@ -16,6 +16,7 @@ import { DEFAULT_RULE_SCHEMA, productTypeToRow, readStoredUnits, sharedUnitToRow
 import { insertRuleChangeSet, unitChanges, type StoredRuleChange } from '../history/write-rule-change-set';
 import type { RuleIssue } from '../rule-issue';
 import type { ProductType } from '../standard/schemas-product-type';
+import { UPGRADE_REASON_PREFIX } from '../rule-provenance-phrases';
 import { upgradePayload } from './upgrade-rule-payload';
 
 export interface UpgradeStoredRulesResult {
@@ -69,7 +70,7 @@ export function upgradeStoredRules(
     if (issues.length) return { changeSetId: null, upgraded: [], issues };
     if (!writes.remove.length) return { changeSetId: null, upgraded: [], issues: [] };
     writeUnitRows(handle, writes);
-    const header = { at, actor: opts.actor ?? 'app', source: 'upgrade' as const, reason: `Nâng cấu trúc lưu quy tắc: ${summary(steps)}`, sourceRef: null };
+    const header = { at, actor: opts.actor ?? 'app', source: 'upgrade' as const, reason: `${UPGRADE_REASON_PREFIX}${summary(steps)}`, sourceRef: null };
     const { changeSetId } = insertRuleChangeSet(handle, header, changes);
     return { changeSetId, upgraded: writes.remove, issues: [] };
   });

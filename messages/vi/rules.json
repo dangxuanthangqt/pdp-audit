@@ -88,7 +88,11 @@
     },
     "oldValueLabel": "Cũ — {unit} {path}",
     "newValueLabel": "Mới — {unit} {path}",
-    "noValue": "(chưa có)"
+    "noValue": "(chưa có)",
+    "reasonText": {
+      "autoSync": "Đồng bộ từ file gốc (tự nhập khi file gốc đổi)",
+      "upgrade": "Nâng cấu trúc lưu quy tắc: {summary}"
+    }
   },
   "recent": {
     "heading": "Thay đổi gần nhất",
@@ -97,7 +101,10 @@
   },
   "decision": {
     "plain": "Quyết định: {meta} · <en>{source}</en>",
-    "withNote": "Quyết định: {meta} · <en>{source}</en> — <en>{note}</en>"
+    "withNote": "Quyết định: {meta} · <en>{source}</en> — <en>{note}</en>",
+    "originalRules": "Quy tắc gốc",
+    "originalRulesFile": "File quy tắc gốc",
+    "ruleDocument": "Tài liệu quy tắc"
   },
   "sourceFiles": {
     "title": "File quy tắc gốc (chỉ xem)",

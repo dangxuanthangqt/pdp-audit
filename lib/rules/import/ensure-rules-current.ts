@@ -24,6 +24,7 @@ import { formatIssue, RULE_SCHEMA_TOO_NEW, RULES_EMPTY, RULES_STALE, type RuleIs
 import { upgradeStoredRules } from '../schema-upgrades/upgrade-stored-rules';
 import { importIntoDatabase } from './import-into-database';
 import { rulesImportInputs, type RulesImportInputs } from './rules-import-fingerprint';
+import { AUTO_SYNC_REASON } from '../rule-provenance-phrases';
 import { boundedErrorText, readImportError, readImportFingerprint, recordImportError, rulesImportBlock, type RulesImportBlock } from './rules-import-status';
 
 export type EnsureRulesResult =
@@ -46,7 +47,7 @@ export interface EnsureRulesOptions {
 type Handle = Pick<DbHandle, 'db' | 'sqlite'>;
 
 const STARTUP_ACTOR = 'app-startup';
-const STARTUP_REASON = 'Đồng bộ từ file gốc (tự nhập khi file gốc đổi)';
+const STARTUP_REASON = AUTO_SYNC_REASON;
 const TRANSIENT_FILE_CODES = new Set(['EBUSY', 'EPERM', 'EACCES']);
 
 /** Busy/locked database, or a file another program holds or denies: worth trying again, never recorded. */

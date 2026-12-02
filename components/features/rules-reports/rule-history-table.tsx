@@ -8,6 +8,7 @@ import { formatTimestamp } from '@/components/features/shared/format';
 import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import type { LeafView, OpenChangeSetView, RuleHistoryView } from './rule-history-view-model';
+import { changeReasonText } from './rule-provenance-text';
 import { useChangeSourceLabel } from './use-change-source-label';
 
 const TD = 'border-b border-border px-3 py-2 align-top';
@@ -95,7 +96,7 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
                   {sourceLabel(s.source)}
                   {s.sourceRef ? <span lang="en" className="block font-mono text-xs text-muted-foreground wrap-anywhere">{s.sourceRef}</span> : null}
                 </td>
-                <td className={cn(TD, 'text-pretty')}>{s.reason ?? '–'}</td>
+                <td className={cn(TD, 'text-pretty')}>{s.reason ? <ChangeReason source={s.source} reason={s.reason} /> : '–'}</td>
                 <td className={cn(TD, 'num text-right')}>{s.changeCount}</td>
                 <td className={TD}>
                   <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} aria-label={t(s.open ? 'closeLabel' : 'openLabel', { id: String(s.id) })} className={LINK_CHIP}>
@@ -114,4 +115,11 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
       </table>
     </ScrollFadeRegion>
   );
+}
+
+/** The reasons the app writes itself are translated; a reason typed by a person is shown as written. */
+function ChangeReason({ source, reason }: { source: string; reason: string }) {
+  const t = useTranslations('rules.history.reasonText');
+  const shown = changeReasonText(source, reason);
+  return 'raw' in shown ? shown.raw : t(shown.key, shown.values);
 }

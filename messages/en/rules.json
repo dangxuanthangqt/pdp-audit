@@ -1,6 +1,6 @@
 {
   "title": "Rules",
-  "description": "The check rules in use, read only. Rule text stays in English.",
+  "description": "The check rules in use, read only. Rule names and values are in English; their explanations are written in Vietnamese.",
   "tabs": {
     "productTypes": "Product types",
     "catalog": "Rule catalog",
@@ -88,7 +88,11 @@
     },
     "oldValueLabel": "Old — {unit} {path}",
     "newValueLabel": "New — {unit} {path}",
-    "noValue": "(none)"
+    "noValue": "(none)",
+    "reasonText": {
+      "autoSync": "Synced from the source files (imported automatically when they change)",
+      "upgrade": "Stored rules format upgraded: {summary}"
+    }
   },
   "recent": {
     "heading": "Latest changes",
@@ -97,7 +101,10 @@
   },
   "decision": {
     "plain": "Decision: {meta} · <en>{source}</en>",
-    "withNote": "Decision: {meta} · <en>{source}</en> — <en>{note}</en>"
+    "withNote": "Decision: {meta} · <en>{source}</en> — <en>{note}</en>",
+    "originalRules": "Original rules",
+    "originalRulesFile": "Original rules file",
+    "ruleDocument": "Rule document"
   },
   "sourceFiles": {
     "title": "Original rule files (read only)",
