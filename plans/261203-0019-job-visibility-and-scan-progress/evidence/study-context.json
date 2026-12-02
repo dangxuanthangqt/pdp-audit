@@ -1,0 +1,44 @@
+{
+  "task": "Show running and queued jobs in a global strip that survives reload, warn before starting a second job, and show structured per-product scan progress in a fixed-height area",
+  "mode": "auto",
+  "acceptanceCriteria": [
+    "Global job strip shows running and queued jobs on every page and survives reload",
+    "Collection page rebuilds the scan panel from server state after reload",
+    "Starting a second job while another is unfinished asks the user first; Hủy creates nothing, Xếp hàng queues it, and the same running job does not open the dialog",
+    "Scan progress shows structured per-product detail with counters, speed and ETA in a fixed-height area that does not resize",
+    "Scan results are unchanged and other job types still show plain messages",
+    "The worker stays serial and the request rate limit is unchanged"
+  ],
+  "touchpoints": [
+    "app/api/jobs/route.ts",
+    "lib/db/jobs-repo.ts",
+    "components/shell/app-shell.tsx",
+    "components/shell/global-job-strip.tsx",
+    "components/shell/use-active-jobs.ts",
+    "components/features/shared/job-launcher.tsx",
+    "components/features/shared/queue-warning-dialog.tsx",
+    "components/features/shared/active-jobs-api.ts",
+    "components/jobs/job-progress.tsx",
+    "components/jobs/job-detail-line.tsx",
+    "components/features/sources/job-history.tsx",
+    "lib/ui/job-eta.ts",
+    "lib/ui/jobs-ahead.ts",
+    "lib/jobs/scan-progress-detail.ts",
+    "lib/jobs/cli-runner.ts",
+    "lib/scan/scan-collection.ts",
+    "worker/jobs/scan.ts",
+    "messages/vi/common.json",
+    "messages/en/common.json"
+  ],
+  "blastRadius": [
+    "every page rendering the app shell or JobLauncher",
+    "scan results and parity with the previous scan behaviour",
+    "progress_message readers: job history, cli scan -v, JobProgress",
+    "GET /api/jobs consumers"
+  ],
+  "contracts": [
+    "GET /api/jobs?status=running,queued (additive comma list and server_now field)",
+    "jobs.progress_message stays a string; scan detail is JSON v1 inside it",
+    "scanCollection result unchanged when onItem is absent or present"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "tsc --noEmit clean (exit 0, no diagnostics)",
+      "ts": "2026-12-02T18:46:36.000Z"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "eslint . clean (exit 0, no findings)",
+      "ts": "2026-12-02T18:47:18.000Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "Test Files  365 passed | 3 skipped (368); Tests  5356 passed | 15 skipped (5371); run alone, wall time 113 s",
+      "ts": "2026-12-02T18:54:28.000Z"
+    },
+    {
+      "command": "npm run test:parity",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "Test Files  6 passed (6); Tests  1650 passed | 1 skipped (1651)",
+      "ts": "2026-12-02T18:50:13.000Z"
+    },
+    {
+      "command": "E2E_PYTHON_DB=/Users/dang.xuan.thang/Desktop/Lovepop_audit/plans/261201-1558-evondevkit-ui-ux-redesign/dev-data/python-golden-copy.db npm run test:e2e -- tests/e2e/dashboard.spec.ts tests/e2e/jobs-offline-429.spec.ts",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "3 passed (1.0m): dashboard.spec.ts 1/1, jobs-offline-429.spec.ts 2/2; 1 worker, 1 Playwright process; run from scratch copy of final tree",
+      "ts": "2026-12-02T18:51:57.000Z"
+    }
+  ]
+}
