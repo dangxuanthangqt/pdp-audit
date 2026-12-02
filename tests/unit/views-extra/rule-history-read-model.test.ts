@@ -80,7 +80,7 @@ describe('rule history read model', () => {
     });
 
     it('drops anything else and names it (no free text reaches a query)', () => {
-      const r = parseHistoryFilter({ unit: "x' OR 1=1 --", source: 'ui', page: '0', set: '1; DROP TABLE x' }, allUnits());
+      const r = parseHistoryFilter({ unit: "x' OR 1=1 --", source: 'nope', page: '0', set: '1; DROP TABLE x' }, allUnits());
       expect(r).toEqual({ filter: { unit: null, source: null, page: 1, set: null }, rejected: ['unit', 'source', 'page', 'set'] });
       expect(parseHistoryFilter({ unit: [CARD, 'shared/x'], page: '-1' }, allUnits()).filter).toEqual({ unit: CARD, source: null, page: 1, set: null });
     });

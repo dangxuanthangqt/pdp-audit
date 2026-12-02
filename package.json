@@ -30,6 +30,7 @@
     "db:rollback-rules": "tsx scripts/db-rollback-rules-migration.ts",
     "db:check-migrations": "tsx scripts/check-db-migrations.ts",
     "rules:export": "tsx scripts/rules-export-cli.ts",
+    "rules:import": "tsx scripts/rules-import-cli.ts",
     "odoo:ack-values": "tsx scripts/ack-odoo-values-cli.ts",
     "compare:python": "tsx scripts/compare-with-python.ts",
     "export:reviews": "tsx scripts/export-reviews.ts",

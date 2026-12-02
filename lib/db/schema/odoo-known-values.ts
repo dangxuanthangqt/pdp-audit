@@ -27,6 +27,8 @@ export const odooKnownValues = sqliteTable(
     acknowledgedAt: text('acknowledged_at'),
     acknowledgedBy: text('acknowledged_by'),
     ackSource: text('ack_source', { enum: ODOO_ACK_SOURCES }),
+    /** Why a person acknowledged the value (migration 0002; written by phase 07 of the rule editing plan). */
+    ackNote: text('ack_note'),
   },
   (t) => [primaryKey({ columns: [t.field, t.value] })],
 );

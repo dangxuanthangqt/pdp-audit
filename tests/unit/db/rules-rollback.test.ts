@@ -1,7 +1,8 @@
-// `npm run db:rollback-rules`: undoes migration 0001 so a build that knows only 0000 opens the database again. Refused
-// while the web app or a worker runs, or (unless --force) when a change set came from somewhere else than the Python
-// sync / seed / the app's own upgrade; since the cutover only with --force AND an `npm run rules:export` file of the
-// current rules version (--export); FK-safe drop order; backup first; the old tables are left byte for byte.
+// `npm run db:rollback-rules` on a database whose latest migration is 0001: undoes it so a build that knows only 0000
+// opens the database again. Refused while the web app or a worker runs, or (unless --force) when a change set came from
+// somewhere else than the Python sync / seed / the app's own upgrade; since the cutover only with --force AND an
+// `npm run rules:export` file of the current rules version (--export); FK-safe drop order; backup first; the old tables
+// are left byte for byte.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +19,10 @@ import { useTempDb } from './helpers/temp-db';
 
 const notRunning = async () => false;
 
+/** A database as the build with migrations 0000 + 0001 leaves it (0002, drafts and notes, has its own tests). */
 function populated(temp: ReturnType<typeof useTempDb>): DbHandle {
-  const h = temp.open(path.join(temp.newDir(), 'app.db'));
+  const h = temp.adopt(openDatabase(path.join(temp.newDir(), 'app.db'), { migrate: false }));
+  runMigrations(h, migrationsUpTo(temp.newDir(), 1));
   seedOldTables(h);
   applyRuleChangeSet(h, realModel(), { actor: 'tester', source: 'python-sync' });
   recordOdooValueSightings(h.sqlite, [{ field: 'license_name', value: 'Bluey', productCount: 3 }], { at: '2026-12-01T10:00:00', source: 'x.xlsx' });
@@ -92,12 +95,18 @@ describe('rollbackRulesMigration', () => {
     expect(await rollbackRulesMigration(h, { isWebRunning: notRunning, force: true })).toMatchObject({ status: 'rolled-back' });
   });
 
-  it('refused when a later migration is applied on top of 0001', async () => {
+  it('refused when a migration this build does not know sits on top of 0001 or 0002', async () => {
     const h = populated(temp);
     h.sqlite.prepare('insert into __drizzle_migrations(hash, created_at) values (?, ?)').run('from-a-newer-build', Date.now() + 10_000);
     expect(await rollbackRulesMigration(h, { isWebRunning: notRunning })).toEqual({
       status: 'refused',
-      reason: expect.stringMatching(/applied after 0001_rules_tables/),
+      reason: expect.stringMatching(/not this build's 0002_rule_drafts_and_notes/),
+    });
+    const full = temp.open(path.join(temp.newDir(), 'full.db'));
+    full.sqlite.prepare('insert into __drizzle_migrations(hash, created_at) values (?, ?)').run('from-a-newer-build', Date.now() + 10_000);
+    expect(await rollbackRulesMigration(full, { isWebRunning: notRunning })).toEqual({
+      status: 'refused',
+      reason: expect.stringMatching(/applied after 0002_rule_drafts_and_notes/),
     });
   });
 });

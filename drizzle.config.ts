@@ -12,6 +12,8 @@ export default defineConfig({
     './lib/db/schema/meta.ts',
     './lib/db/schema/rules.ts',
     './lib/db/schema/odoo-known-values.ts',
+    './lib/db/schema/rule-drafts.ts',
+    './lib/db/schema/rule-catalog-notes.ts',
   ],
   out: './lib/db/migrations',
 });

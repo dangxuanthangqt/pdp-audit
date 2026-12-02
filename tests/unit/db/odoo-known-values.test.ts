@@ -31,7 +31,7 @@ describe('recordOdooValueSightings', () => {
       {
         field: 'license_name', value: 'Bluey', status: 'new', first_seen_at: LOAD_1.at, last_seen_at: LOAD_2.at,
         first_seen_source: LOAD_1.source, last_seen_source: LOAD_2.source, product_count: 14,
-        acknowledged_at: null, acknowledged_by: null, ack_source: null,
+        acknowledged_at: null, acknowledged_by: null, ack_source: null, ack_note: null,
       },
     ]);
   });

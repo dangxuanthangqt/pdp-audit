@@ -15,8 +15,8 @@
 // difference still come back so the screen can show what the change would do. Warnings never block; info is dropped.
 //
 // Severities are ALWAYS those of the app as the source of the rules (issue-severity.ts `afterCutover`), which is
-// RULES_SOURCE_OF_TRUTH since the cutover (phase 09). Phase 02 of the editing plan still refuses to apply any change
-// while RULES_SOURCE_OF_TRUTH !== 'app' (a guard for a build from before the cutover).
+// RULES_SOURCE_OF_TRUTH since the cutover: the app database is the only source, so there is nothing to refuse while
+// another source rules.
 
 import { readRuleFile } from '../rule-file/read-rule-file';
 import type { RuleFileScope } from '../rule-file/rule-file-format';

@@ -182,7 +182,10 @@
     "changeSource": {
       "python-sync": "Synced from the original files",
       "seed": "Seed data",
-      "upgrade": "Upgrade"
+      "upgrade": "Upgrade",
+      "import": "Imported from a file",
+      "ui": "Edited on screen",
+      "undo": "Undone"
     },
     "sourceFilePurpose": {
       "retailPrices": "Standard retail prices by configuration, size, license",

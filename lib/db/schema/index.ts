@@ -5,4 +5,6 @@ export * from './odoo';
 export * from './odoo-known-values';
 export * from './results';
 export * from './review';
+export * from './rule-catalog-notes';
+export * from './rule-drafts';
 export * from './rules';

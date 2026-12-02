@@ -15,6 +15,13 @@
       "when": 1796114148767,
       "tag": "0001_rules_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796186785281,
+      "tag": "0002_rule_drafts_and_notes",
+      "breakpoints": true
     }
   ]
 }

@@ -38,7 +38,7 @@ describe('migration 0001 on an existing database', () => {
     expect(oldTablesFingerprint(h)).toEqual(fingerprint);
     expect(h.sqlite.pragma('integrity_check', { simple: true })).toBe('ok');
     const firstApplied = applied(h);
-    expect(firstApplied).toHaveLength(2);
+    expect(firstApplied).toHaveLength(3); // 0000, 0001 and 0002 (0002 has its own tests: migration-0002-rollback)
     closeHandle(h);
 
     const again = temp.open(file);
@@ -71,7 +71,7 @@ describe('migration 0001 on an existing database', () => {
     );
     expect(exits).toEqual([0, 1, 2].map(() => ({ code: 0, stderr: '' })));
     const h = temp.open(file);
-    expect(applied(h)).toHaveLength(2);
+    expect(applied(h)).toHaveLength(3);
     expect(oldTablesFingerprint(h)).toEqual(fingerprint);
   }, 60_000);
 });

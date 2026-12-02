@@ -93,17 +93,17 @@ describe('applyRuleChangeSet refusals', () => {
   it('a source other than python-sync, seed, upgrade must name the version it read (expectedVersion)', () => {
     expect(REBUILDABLE_RULE_SOURCES).toEqual(['python-sync', 'seed', 'upgrade']);
     const h = open();
-    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'Vi', source: 'ui' as 'seed' })).toThrow(
-      /expectedVersion is required for source "ui"/,
+    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'Vi', source: 'bogus' as 'seed' })).toThrow(
+      /expectedVersion is required for source "bogus"/,
     );
-    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'Vi', source: 'ui' as 'seed', expectedVersion: 0 })).toThrow(/source/);
+    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'Vi', source: 'bogus' as 'seed', expectedVersion: 0 })).toThrow(/source/);
     expect(ruleTablesDump(h)).toEqual([[], [], [], [], undefined]);
   });
 
   it('only python-sync and seed write through here (upgrade is the app own change set); actor is required', () => {
     const h = open();
     expect(() => applyRuleChangeSet(h, realModel(), { actor: 'x', source: 'upgrade' as 'seed' })).toThrow(/source/);
-    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'x', source: 'ui' as 'seed' })).toThrow(/source/);
+    expect(() => applyRuleChangeSet(h, realModel(), { actor: 'x', source: 'bogus' as 'seed' })).toThrow(/source/);
     expect(() => applyRuleChangeSet(h, realModel(), { actor: '', source: 'seed' })).toThrow(/actor/);
     expect(() => applyRuleChangeSet(h, realModel(), { actor: 'x', source: 'seed', expectedVersion: -1 })).toThrow(/expectedVersion/);
     expect(ruleTablesDump(h)).toEqual([[], [], [], [], undefined]);
