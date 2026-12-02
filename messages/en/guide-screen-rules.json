@@ -62,7 +62,7 @@
       "catPreCheck": "Rules checked first, which can give a whole set of items <b>Skipped</b> or <b>Manual check</b>, e.g. a type not audited, a Flash Sale item, a product missing from the Odoo file.",
       "catCard": "One block per rule: its code (such as PRICE-COMPARE), status, English name, the check items it grades (the same names as the check column in a collection), then a sentence on what the rule is for. A link to a rule code opens that exact block.",
       "catNote": "The <b>Your note</b> block at the foot of each card: your own note on the rule, with a decision (if any), who wrote it and when. Anyone who opens this app sees it. It is not the developer's <b>Decision</b> just above it and it does not change how checks run.",
-      "catIssues": "Catalog errors (if any) show at the top of the page and under the rule concerned. They only inform and never stop a scan."
+      "catIssues": "Catalog errors (if any) show at the top of the page and under the rule concerned. They only inform and never stop a check."
     },
     "controls": {
       "catStatus": "A rule the app is using. <b>Off</b> is a rule no longer used and not listed among the rules that apply to a product type; no rule is off at the moment.",
@@ -148,7 +148,8 @@
       "peLists": "Each row of a list has <b>Up</b>, <b>Down</b> and <b>Delete</b> buttons; <b>Add row</b> sits at the end. Row order is kept as you arrange it, and changing it is recorded in the History too.",
       "peName": "A name follows one of three kinds: own patterns, a shared set or no name check. Each [ in a pattern needs a matching ].",
       "peDecision": "The collapsed part records who settled a value, when and on what basis. <b>Fill in: me, today</b> fills it quickly. A row you change without a decision gets a warning on the Product types tab.",
-      "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part."
+      "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part.",
+      "pePreview": "The block under the form, above <b>Review the changes</b>: check results of a few real products of this type, products that <b>Fail</b> or need a <b>Manual check</b> first. The <b>Now</b> column follows the current rules, the <b>After the change</b> column what you are typing; a row whose result changes is tinted and marked <b>Changed</b>. The table updates shortly after you stop typing and saves nothing. A type with no product in the last check says so. A product signed off as Done carries <b>Done, will not change by itself</b>: its results do not follow the change by themselves."
     },
     "controls": {
       "ctlEdit": "Opens the edit page of the profile.",
@@ -192,7 +193,7 @@
       "imPicker": "Drag a file in or press the button to choose one JSON file, up to 2 MB. A valid file is a <b>Download current rules</b> file you edited. A wrong extension, an empty file or a file that is too large is reported at once and not sent; the file goes up only when you press <b>Check file</b>. To write or edit a file yourself, press <b>How to write the file</b>: that page says what a file holds, has example files to download and lists common mistakes.",
       "imErrors": "Import is all or nothing: one error and the whole file is refused, nothing is imported. Each error has a sentence, its place and a <b>Copy</b> button for the technical line to send to the developer. <b>Download error report</b> saves every error to a text file on your computer.",
       "imDiff": "The three cards <b>Added</b>, <b>Changed</b>, <b>Removed</b> count units (one product type or one shared setting). Open a unit to see the old and new values. If the file is a full set, product types missing from it are deleted: the <b>Removed</b> card shows how many and a warning lists their names.",
-      "imImpact": "The app tries the new rules on the checked products and counts those whose result changes compared with the rules in use, per check (for example from Pass to Fail). Results on the screens only follow after a new scan or check. Press a product name to open it. Products already Done are counted too and carry their own tag.",
+      "imImpact": "The app tries the new rules on the checked products and counts those whose result changes compared with the rules in use, per check (for example from Pass to Fail). Results on the screens only follow after a new check. Press a product name to open it. Products already Done are counted too and carry their own tag.",
       "imConfirm": "Press <b>Apply changes…</b>, then give a reason (up to 500 characters); it is kept in the History with the file name. The app backs up the data before writing. The button opens only once the effect has been worked out (or could not be); when a full file deletes product types, the button says how many."
     },
     "columns": {
@@ -206,7 +207,7 @@
     },
     "numbers": {
       "numUnits": "The numbers on the three cards count units, not changes; the number of changes sits beside each unit name.",
-      "numImpact": "Only products with a result from the latest scan are counted; products never scanned are not in the figure."
+      "numImpact": "Only products with a result from the latest check are counted; products never checked are not in the figure."
     },
     "states": {
       "imNothing": "The file is identical to the rules in use, so there is nothing to import. Choose another file.",
@@ -218,9 +219,9 @@
     }
   },
   "states": {
-    "stStale": "The latest rules import failed: the page still shows the last good rules, but scans and checks are paused so nothing is graded against old rules; loading the Odoo file still works. Tell the developer and send the English text box in the banner.",
-    "stEmpty": "The app has no rules: the tables are empty and scans cannot run. Tell the developer right away.",
-    "stInvalid": "Part of the rules has a blocking error, so scan and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can scan again.",
+    "stStale": "The latest rules import failed: the page still shows the last good rules, but checks are paused so nothing is graded against old rules; loading the Odoo file still works. Tell the developer and send the English text box in the banner.",
+    "stEmpty": "The app has no rules: the tables are empty and checks cannot run. Tell the developer right away.",
+    "stInvalid": "Part of the rules has a blocking error, so check and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can check again.",
     "stLoadError": "The page could not read its data; the line below gives the reason. Reload the page; if it still fails, send the reason to the developer.",
     "stRuleWrong": "If a rule looks wrong and this page cannot edit it: on the product page, tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
   },

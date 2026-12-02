@@ -63,8 +63,8 @@ describe('JobLauncher', () => {
   it('queues the job, shows its progress, and refreshes the page when it ends', async () => {
     const polls = [JOB_RUNNING, JOB_DONE];
     const api = mockFetch({ 'POST /api/jobs': { body: { id: 7 } }, 'GET /api/jobs/7': () => ({ body: polls.shift() ?? JOB_DONE }) });
-    renderPageUi(h(JobLauncher, { type: 'scan', payload: { handle: 'holiday-card-packs', offline: true }, label: 'Quét collection' }));
-    const button = screen.getByRole('button', { name: 'Quét collection' });
+    renderPageUi(h(JobLauncher, { type: 'scan', payload: { handle: 'holiday-card-packs', offline: true }, label: 'Kiểm tra collection' }));
+    const button = screen.getByRole('button', { name: 'Kiểm tra collection' });
     await userEvent.click(button);
     expect(api.callsTo('POST', '/api/jobs')[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
     expect(await screen.findByText(/Đã xếp job #7/)).toBeTruthy();
@@ -82,8 +82,8 @@ describe('JobLauncher', () => {
   });
 
   it('is off, with the reason shown, while the rules are invalid', () => {
-    renderPageUi(h(JobLauncher, { type: 'scan', label: 'Quét', disabledReason: 'file luật sai' }));
-    expect(screen.getByRole('button', { name: 'Quét' })).toHaveProperty('disabled', true);
+    renderPageUi(h(JobLauncher, { type: 'scan', label: 'Kiểm tra', disabledReason: 'file luật sai' }));
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toHaveProperty('disabled', true);
     expect(screen.getByText('file luật sai')).toBeTruthy();
   });
 });
@@ -147,10 +147,10 @@ describe('Scan form', () => {
   it('accepts a handle or a collection URL, queues a scan with the offline flag, and keeps the input on failure', async () => {
     const api = mockFetch({ 'POST /api/jobs': { status: 500, body: { error: 'no worker' } } });
     renderPageUi(h(ScanJobForm));
-    const input = screen.getByRole('textbox', { name: /Quét collection/ });
+    const input = screen.getByRole('textbox', { name: /Kiểm tra collection/ });
     await userEvent.type(input, 'https://www.lovepop.com/collections/holiday-card-packs?page=2');
     await userEvent.click(screen.getByRole('checkbox', { name: /Offline/ }));
-    await userEvent.click(screen.getByRole('button', { name: 'Quét' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     expect(await screen.findByText('no worker')).toBeTruthy();
     expect(api.calls[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
     expect((input as HTMLInputElement).value).toContain('holiday-card-packs');
@@ -159,8 +159,8 @@ describe('Scan form', () => {
   it('rejects an invalid handle without calling the API', async () => {
     const api = mockFetch();
     renderPageUi(h(ScanJobForm));
-    await userEvent.type(screen.getByRole('textbox', { name: /Quét collection/ }), 'a/b c');
-    await userEvent.click(screen.getByRole('button', { name: 'Quét' }));
+    await userEvent.type(screen.getByRole('textbox', { name: /Kiểm tra collection/ }), 'a/b c');
+    await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     expect((await screen.findByRole('alert')).textContent).toMatch(/handle collection/);
     expect(api.calls).toHaveLength(0);
   });

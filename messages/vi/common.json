@@ -35,7 +35,7 @@
     "stale": "{label}: <time>{age}</time> (đã cũ)"
   },
   "scanAge": {
-    "never": "Chưa quét",
+    "never": "Chưa kiểm tra",
     "stale": "{age} · cũ"
   },
   "actions": {

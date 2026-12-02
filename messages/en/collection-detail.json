@@ -1,13 +1,13 @@
 {
   "checkImagesHint": "To check the images against the description, <link>open Image check</link> for this collection, press Prepare, then follow the steps.",
   "notScanned": {
-    "title": "This collection is not scanned yet",
-    "description": "Press Scan collection above (about 1 second per product)."
+    "title": "This collection is not checked yet",
+    "description": "Press Check collection above (about 1 second per product)."
   },
   "actions": {
-    "rescan": "Rescan collection",
-    "scan": "Scan collection",
-    "scanOffline": "Scan offline (cached)",
+    "rescan": "Check collection again",
+    "scan": "Check collection",
+    "scanOffline": "Check offline (from data already read)",
     "export": "Export Excel",
     "doneAllPass": "Done all Pass products ({shown})",
     "doneAllPassTitle": "{n, plural, one {Mark {shown} product in the whole collection Done?} other {Mark {shown} products in the whole collection Done?}}",
@@ -21,14 +21,14 @@
     "products": "{n, plural, one {<num>{shown}</num> product} other {<num>{shown}</num> products}}",
     "withIssues": "<num>{shown}</num> with issues",
     "done": "<num>{shown}</num> Done",
-    "lastScanned": "last scanned {at}",
-    "neverScanned": "not scanned",
+    "lastScanned": "last checked {at}",
+    "neverScanned": "not checked",
     "gridSource": "Product list = live collection page ({gridN, plural, one {{grid} product} other {{grid} products}}, from Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, one {{shopify} product} other {{shopify} products}}",
     "gridOnly": "{n, plural, one {{shown} only on the live page} other {{shown} only on the live page}}",
     "shopifyOnly": "{n, plural, one {{shown} in Shopify but not on the live page} other {{shown} in Shopify but not on the live page}}",
     "gridError": "Could not read the live product grid",
     "shopifySource": "Product list = Shopify collection (this page has no Constructor grid).",
-    "beforeGrid": "Scanned before the live page comparison existed: rescan to compare with what the live collection page shows."
+    "beforeGrid": "Checked before the live page comparison existed: check again to compare with what the live collection page shows."
   },
   "bubbles": {
     "heading": "Bubbles on the {parent} page ({shown})",
@@ -42,12 +42,24 @@
       "fail": "Fail",
       "manual": "Manual check",
       "pending": "Images pending",
-      "scanned": "Last scan"
+      "scanned": "Last check"
     },
     "chips": {
       "fail": "failing",
       "manual": "need a manual check",
       "pending": "images pending"
     }
-  }
+  },
+  "members": {
+    "read": "View the product list",
+    "none": {
+      "title": "The product list of this collection has not been read yet",
+      "description": "Press the button below to read the products of this collection only. It takes a few seconds, opens no product page and checks nothing. Press Refresh site products first if you have not."
+    },
+    "banner": {
+      "title": "Products not checked yet",
+      "body": "{n, plural, one {{shown} product, read {at}. Press Check collection above to run the checks on each product.} other {{shown} products, read {at}. Press Check collection above to run the checks on each product.}}"
+    }
+  },
+  "actionsHint": "Check collection reads the collection's product list and each product page from lovepop.com, then grades the products against the rules. Check offline does the same without calling lovepop.com, using data already read."
 }

@@ -110,7 +110,7 @@
   },
   "impact": {
     "heading": "Ảnh hưởng tới sản phẩm",
-    "basis": "Số này so bộ quy tắc mới với bộ quy tắc đang dùng, không so với kết quả đang lưu. Kết quả trên các màn hình chỉ đổi theo sau khi quét hoặc kiểm tra lại.",
+    "basis": "Số này so bộ quy tắc mới với bộ quy tắc đang dùng, không so với kết quả đang lưu. Kết quả trên các màn hình chỉ đổi theo sau khi kiểm tra lại.",
     "queued": "Đang chờ tới lượt tính…",
     "running": "Đang thử bộ quy tắc mới trên các sản phẩm đã kiểm. Có thể mất một lúc.",
     "retrying": "Không kết nối được, đang thử lại…",

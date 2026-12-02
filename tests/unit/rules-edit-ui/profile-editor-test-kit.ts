@@ -61,8 +61,10 @@ export function serve(script: Script = {}): void {
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
     const method = init.method ?? 'GET';
     const body = typeof init.body === 'string' ? (JSON.parse(init.body) as Call['body']) : null;
-    calls.push({ method, url, body });
     const reply = (r: [number, unknown] | CheckResult) => (Array.isArray(r) ? new Response(JSON.stringify(r[1]), { status: r[0], headers: { 'content-type': 'application/json' } }) : new Response(JSON.stringify(r), { status: r.draftId === null ? 200 : 201, headers: { 'content-type': 'application/json' } }));
+    // The live preview block (its own tests: tests/unit/rules-preview): answered, not counted with the draft calls.
+    if (url === '/api/rules/preview') return reply([200, { rows: [], sampled: 0, total: 0, done: [] }]);
+    calls.push({ method, url, body });
     if (url === '/api/rules') return reply([200, script.rules ?? { rules: { version: '4', lastChange: { id: 12, source: 'import', at: '2026-12-02 09:30:00' }, issues: [] } }]);
     if (url.endsWith('/apply')) return reply(script.apply ?? [200, { changeSetId: 13, rulesVersion: 4, backup: null }]);
     if (method === 'DELETE') return reply([200, { ok: true }]);

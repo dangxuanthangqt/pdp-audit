@@ -62,7 +62,7 @@
       "catPreCheck": "Các quy tắc xét trước, có thể cho cả loạt mục ra <b>Bỏ qua</b> hay <b>Kiểm thủ công</b>, ví dụ loại không audit, hàng Flash Sale, sản phẩm không có trong file Odoo.",
       "catCard": "Mỗi quy tắc một khối: mã (như PRICE-COMPARE), trạng thái, tên tiếng Anh, các mục check nó chấm (đúng tên ở cột check trong collection), rồi một câu nói quy tắc để làm gì. Link tới mã quy tắc mở đúng khối đó.",
       "catNote": "Khối <b>Ghi chú của bạn</b> ở cuối mỗi thẻ: ghi chú riêng của bạn về quy tắc, kèm quyết định (nếu có), ai ghi và ngày nào. Ai mở app này cũng thấy. Nó không phải <b>Quyết định</b> của lập trình viên ngay trên đó và không đổi cách kiểm tra.",
-      "catIssues": "Lỗi của danh mục (nếu có) hiện ở đầu trang và dưới quy tắc bị lỗi. Chúng chỉ để báo, không làm dừng quét."
+      "catIssues": "Lỗi của danh mục (nếu có) hiện ở đầu trang và dưới quy tắc bị lỗi. Chúng chỉ để báo, không làm dừng kiểm tra."
     },
     "controls": {
       "catStatus": "Quy tắc app đang dùng. <b>Tắt</b> là quy tắc không còn dùng, không nằm trong danh sách quy tắc áp dụng của hồ sơ; hiện chưa có quy tắc nào tắt.",
@@ -148,7 +148,8 @@
       "peLists": "Mỗi dòng của danh sách có nút <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; <b>Thêm dòng</b> ở cuối. Thứ tự dòng được giữ như bạn xếp và đổi thứ tự cũng ghi vào Lịch sử.",
       "peName": "Tên theo một trong ba kiểu: mẫu riêng, bộ mẫu chung hoặc không kiểm tên. Mỗi dấu [ trong mẫu phải có dấu ] đi kèm.",
       "peDecision": "Mục gập ghi ai chốt giá trị, ngày nào, theo nguồn nào. <b>Điền: tôi, hôm nay</b> điền nhanh. Dòng sửa mà chưa ghi quyết định sẽ hiện cảnh báo ở thẻ Hồ sơ sản phẩm.",
-      "peReview": "<b>Xem thay đổi</b> cho thấy từng chỗ đổi, số sản phẩm đổi kết quả, rồi xin lý do. Cách đọc giống phần Nhập tệp quy tắc."
+      "peReview": "<b>Xem thay đổi</b> cho thấy từng chỗ đổi, số sản phẩm đổi kết quả, rồi xin lý do. Cách đọc giống phần Nhập tệp quy tắc.",
+      "pePreview": "Khối dưới form, trên nút <b>Xem thay đổi</b>: kết quả kiểm tra của vài sản phẩm thật thuộc loại này, sản phẩm đang <b>Lỗi</b> hoặc <b>Kiểm thủ công</b> đứng trước. Cột <b>Hiện tại</b> theo quy tắc đang dùng, cột <b>Sau khi đổi</b> theo những gì bạn đang gõ; dòng đổi kết quả được tô nhạt và có nhãn <b>Đổi</b>. Bảng cập nhật khi bạn ngừng gõ một chút và chưa lưu gì. Loại chưa có sản phẩm nào trong lần kiểm gần nhất thì khối nói vậy. Sản phẩm đã ký Done có dòng nhỏ <b>Done, không tự đổi</b>: kết quả của nó không tự theo thay đổi."
     },
     "controls": {
       "ctlEdit": "Mở trang sửa của hồ sơ.",
@@ -192,7 +193,7 @@
       "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>. Muốn tự viết hoặc sửa tệp thì bấm <b>Cách viết tệp</b>: trang đó nói tệp gồm những phần nào, có tệp mẫu để tải và các lỗi thường gặp.",
       "imErrors": "Nhập là tất cả hoặc không: một lỗi thì cả tệp bị từ chối và chưa nhập gì. Mỗi lỗi có câu giải thích, chỗ lỗi và nút <b>Sao chép</b> dòng kỹ thuật để gửi cho lập trình viên. <b>Tải báo cáo lỗi</b> lưu mọi lỗi vào một tệp văn bản trên máy bạn.",
       "imDiff": "Ba thẻ <b>Thêm</b>, <b>Sửa</b>, <b>Xóa</b> đếm số đơn vị (một hồ sơ hoặc một phần cấu hình chung). Mở từng đơn vị để xem giá trị cũ và mới. Tệp là bộ đầy đủ thì hồ sơ không có trong tệp bị xóa: thẻ <b>Xóa</b> báo số đó và có khung cảnh báo ghi tên.",
-      "imImpact": "App thử bộ quy tắc mới trên các sản phẩm đã kiểm và đếm sản phẩm đổi kết quả so với bộ quy tắc đang dùng, theo từng mục kiểm (ví dụ từ Đạt sang Lỗi). Kết quả trên các màn hình chỉ đổi theo sau khi quét hoặc kiểm tra lại. Bấm tên sản phẩm để mở. Sản phẩm đã Done vẫn được đếm và có nhãn riêng.",
+      "imImpact": "App thử bộ quy tắc mới trên các sản phẩm đã kiểm và đếm sản phẩm đổi kết quả so với bộ quy tắc đang dùng, theo từng mục kiểm (ví dụ từ Đạt sang Lỗi). Kết quả trên các màn hình chỉ đổi theo sau khi kiểm tra lại. Bấm tên sản phẩm để mở. Sản phẩm đã Done vẫn được đếm và có nhãn riêng.",
       "imConfirm": "Bấm <b>Áp dụng thay đổi…</b> rồi ghi lý do (tối đa 500 ký tự); lý do nằm trong Lịch sử cùng tên tệp. App sao lưu dữ liệu trước khi ghi. Nút chỉ mở khi đã tính xong ảnh hưởng (hoặc không tính được); tệp là bộ đầy đủ xóa hồ sơ thì nút ghi rõ số hồ sơ bị xóa."
     },
     "columns": {
@@ -206,7 +207,7 @@
     },
     "numbers": {
       "numUnits": "Số trên ba thẻ là số đơn vị, không phải số chỗ đổi; số chỗ đổi nằm cạnh tên từng đơn vị.",
-      "numImpact": "Chỉ tính các sản phẩm đã có kết quả kiểm ở lần quét gần nhất; sản phẩm chưa quét không nằm trong con số."
+      "numImpact": "Chỉ tính các sản phẩm đã có kết quả ở lần kiểm tra gần nhất; sản phẩm chưa kiểm tra không nằm trong con số."
     },
     "states": {
       "imNothing": "Tệp giống hệt quy tắc đang dùng nên không có gì để nhập. Chọn tệp khác.",
@@ -218,9 +219,9 @@
     }
   },
   "states": {
-    "stStale": "Lần nhập quy tắc mới bị lỗi: trang vẫn hiện bộ quy tắc tốt gần nhất, nhưng quét và kiểm tra tạm dừng để không chấm theo quy tắc cũ; nạp file Odoo vẫn được. Báo lập trình viên, gửi kèm khung chữ tiếng Anh trong băng.",
-    "stEmpty": "App chưa có quy tắc nào: các bảng trống và không quét được. Báo lập trình viên ngay.",
-    "stInvalid": "Một phần quy tắc có lỗi chặn, nút quét và kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là quét lại được.",
+    "stStale": "Lần nhập quy tắc mới bị lỗi: trang vẫn hiện bộ quy tắc tốt gần nhất, nhưng việc kiểm tra tạm dừng để không chấm theo quy tắc cũ; nạp file Odoo vẫn được. Báo lập trình viên, gửi kèm khung chữ tiếng Anh trong băng.",
+    "stEmpty": "App chưa có quy tắc nào: các bảng trống và không kiểm tra được. Báo lập trình viên ngay.",
+    "stInvalid": "Một phần quy tắc có lỗi chặn, nút kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là kiểm tra lại được.",
     "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại trang, vẫn lỗi thì gửi lý do cho lập trình viên.",
     "stRuleWrong": "Thấy quy tắc sai mà trang không cho sửa: ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
   },

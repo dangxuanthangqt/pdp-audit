@@ -1,6 +1,6 @@
 {
   "title": "Nguồn dữ liệu · Jobs",
-  "description": "Nạp file Odoo, làm mới catalog, quét collection và theo dõi các job.",
+  "description": "Nạp file Odoo, làm mới sản phẩm trên site, kiểm tra collection và theo dõi các job.",
   "blocked": {
     "title": "{n, plural, other {lovepop.com đã chặn {shown} lần (HTTP 429)}}",
     "body": "Lần gần nhất: <num>{at}</num>. Xem log bên dưới và gửi cho IT."
@@ -11,9 +11,14 @@
   },
   "jobs": {
     "title": "Chạy job",
-    "refreshCatalog": "Làm mới catalog",
+    "refreshCatalog": "Làm mới sản phẩm trên site",
     "refreshHolidays": "Làm mới lịch lễ",
-    "checkAccess": "Kiểm tra truy cập lovepop.com"
+    "checkAccess": "Kiểm tra truy cập lovepop.com",
+    "hint": {
+      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa kiểm tra collection nào.",
+      "holidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season.",
+      "access": "Gửi hai yêu cầu thử tới lovepop.com để biết công cụ có đang bị chặn không."
+    }
   },
   "activeJobs": {
     "region": "Job đang chạy hoặc đang chờ",
@@ -21,12 +26,12 @@
     "job": "Job #{id}"
   },
   "scan": {
-    "label": "Quét collection (handle hoặc URL)",
-    "offline": "Offline (dùng cache)",
-    "submit": "Quét",
+    "label": "Kiểm tra collection (handle hoặc URL)",
+    "offline": "Offline (dùng dữ liệu đã đọc)",
+    "submit": "Kiểm tra",
     "invalidHandle": "Nhập handle collection (ví dụ holiday-card-packs) hoặc URL collection trên lovepop.com.",
-    "queued": "Đã xếp job quét #{id}: {handle}",
-    "createFailed": "Không tạo được job quét"
+    "queued": "Đã xếp job kiểm tra #{id}: {handle}",
+    "createFailed": "Không tạo được job kiểm tra"
   },
   "upload": {
     "dropHint": "Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.",
@@ -71,9 +76,9 @@
     "empty": "Chưa có job nào. Bấm một nút ở trên để bắt đầu."
   },
   "jobTypes": {
-    "catalog": "Làm mới catalog",
+    "catalog": "Làm mới sản phẩm trên site",
     "check": "Check lại collection",
-    "scan": "Quét collection",
+    "scan": "Kiểm tra collection",
     "season": "Làm mới mùa",
     "holidays": "Làm mới lịch lễ",
     "checkAccess": "Kiểm tra truy cập",
@@ -81,7 +86,8 @@
     "odooLoad": "Nạp file Odoo",
     "rulesImpact": "Xem trước tác động quy tắc",
     "imagePrepare": "Chuẩn bị kiểm tra ảnh",
-    "imageImport": "Nhập kết quả kiểm tra ảnh"
+    "imageImport": "Nhập kết quả kiểm tra ảnh",
+    "members": "Đọc danh sách sản phẩm của collection"
   },
   "jobStatus": {
     "queued": "Đang chờ",
@@ -113,6 +119,93 @@
   "rateLimitBanner": {
     "title": "lovepop.com đang chặn công cụ (HTTP 429)",
     "viewLog": "Xem log",
-    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Quét online sẽ thất bại; dùng quét offline hoặc đợi rồi thử lại."
+    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra online sẽ thất bại; dùng kiểm tra offline hoặc đợi rồi thử lại."
+  },
+  "odooData": {
+    "title": "Dữ liệu Odoo đã nạp",
+    "description": "Chỉ xem các sản phẩm của file Odoo đã nạp.",
+    "warnings": "{n, plural, other {Lần nạp này có {shown} cảnh báo}}",
+    "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
+    "source": {
+      "file": "File <num>{name}</num>",
+      "exportedOn": "xuất ngày <num>{day}</num>",
+      "loadedAt": "nạp lúc <num>{at}</num>"
+    },
+    "none": {
+      "title": "Chưa nạp dữ liệu Odoo",
+      "description": "Tải một file Odoo .xlsx lên ở trang Nguồn dữ liệu, sản phẩm sẽ hiện ở đây.",
+      "action": "Tải file Odoo lên"
+    },
+    "filters": {
+      "search": "Tìm SKU hoặc tên",
+      "searchPlaceholder": "SKU hoặc tên sản phẩm",
+      "config": "Cấu hình sản phẩm",
+      "activeOnly": "Chỉ đang bán online"
+    },
+    "table": {
+      "label": "Sản phẩm Odoo đã nạp",
+      "emptyTitle": "Không có sản phẩm nào khớp",
+      "emptyDescription": "Thử bỏ bớt bộ lọc hoặc tìm từ khác.",
+      "yes": "Có",
+      "no": "Không",
+      "columns": {
+        "sku": "SKU",
+        "name": "Tên hiển thị",
+        "configuration": "Cấu hình",
+        "type": "Loại",
+        "price": "Giá bán",
+        "status": "Trạng thái",
+        "launch": "Ngày ra mắt",
+        "online": "Bán online"
+      }
+    },
+    "detail": {
+      "fields": "Tất cả các trường",
+      "online": "đang bán online",
+      "offline": "không bán online",
+      "empty": "(trống)",
+      "components": "Thành phần trong bộ",
+      "qty": "số lượng {qty}"
+    },
+    "preview": {
+      "title": "Dữ liệu đã nạp",
+      "none": "Chưa có dữ liệu Odoo: tải một file .xlsx lên ở trên.",
+      "summary": "{n, plural, other {File có {shown} sản phẩm, trong đó {online} đang bán online. Dưới đây là {first} sản phẩm đầu.}}",
+      "open": "Xem tất cả, tìm kiếm và lọc",
+      "hint": "Bấm một SKU để xem mọi trường của sản phẩm đó."
+    }
+  },
+  "catalogData": {
+    "title": "Sản phẩm trên lovepop.com",
+    "description": "Chỉ xem các sản phẩm app đã đọc từ lovepop.com.",
+    "refreshedAt": "Đọc từ lovepop.com lúc <num>{at}</num>",
+    "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
+    "none": {
+      "title": "Chưa đọc sản phẩm từ lovepop.com",
+      "description": "Bấm nút Làm mới sản phẩm trên site ở trang Nguồn dữ liệu để đọc sản phẩm từ lovepop.com.",
+      "action": "Tới trang Nguồn dữ liệu"
+    },
+    "filters": {
+      "search": "Tìm tên, SKU hoặc handle",
+      "searchPlaceholder": "Tên, SKU hoặc handle",
+      "type": "Loại sản phẩm",
+      "availableOnly": "Chỉ còn hàng"
+    },
+    "table": {
+      "label": "Sản phẩm trên lovepop.com",
+      "emptyTitle": "Không có sản phẩm nào khớp",
+      "emptyDescription": "Thử bỏ bớt bộ lọc hoặc tìm từ khác.",
+      "yes": "Có",
+      "no": "Không",
+      "columns": {
+        "title": "Tên sản phẩm",
+        "sku": "SKU",
+        "price": "Giá",
+        "available": "Còn hàng",
+        "type": "Loại",
+        "handle": "Handle",
+        "seen": "Thấy lần cuối"
+      }
+    }
   }
 }

@@ -32,7 +32,7 @@ test('Done hides the product; a price change found by an offline rescan re-opens
   // The site now sells it at $24; the offline rescan reads the product from the local catalog index.
   expect(execute('UPDATE products SET price = 24.0 WHERE handle = ?', HANDLE)).toBe(1);
   await page.goto(`/collections/${COLLECTION}?q=${SKU}`);
-  const job = await startJob(page, 'Quét offline (dùng cache)');
+  const job = await startJob(page, 'Kiểm tra offline (dùng dữ liệu đã đọc)');
   await expectJobEnds(job, 'Hoàn tất');
 
   await expect(titleLink).toBeVisible(); // the page refreshed: no longer Done, listed again

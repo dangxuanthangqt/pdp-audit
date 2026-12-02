@@ -11,7 +11,7 @@ const COLLECTION = 'star-war-christmas-cards';
 test('an offline rescan reaches done using only the Constructor grid', async ({ page, run, request }) => {
   const before = (await stubRequests(run)).length;
   await page.goto(`/collections/${COLLECTION}`);
-  const job = await startJob(page, 'Quét offline (dùng cache)');
+  const job = await startJob(page, 'Kiểm tra offline (dùng dữ liệu đã đọc)');
   await expectJobEnds(job, 'Hoàn tất');
 
   const stored = await (await request.get(`/api/jobs/${job.id}`)).json() as { status: string; result: { message: string; offline: boolean; storefront_requests: number } };
@@ -27,7 +27,7 @@ test('a storefront answering 429 fails the online rescan with the Python message
   await setStubMode(run, { storefront429: true });
   try {
     await page.goto(`/collections/${COLLECTION}`);
-    const job = await startJob(page, 'Quét lại collection');
+    const job = await startJob(page, 'Kiểm tra lại collection');
     await expectJobEnds(job, 'Thất bại');
     await expect(job.panel).toContainText(RATE_LIMIT_MESSAGE);
     const stored = await (await request.get(`/api/jobs/${job.id}`)).json() as { status: string; error: string };

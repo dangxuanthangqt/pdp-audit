@@ -14,6 +14,7 @@ export const COLLECTION_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
     { id: 'bubbles', label: { key: 'collectionDetail.bubbles.heading', values: { parent: 'Christmas Cards, Decor, & More', shown: '19' } }, to: '#columns' },
     { id: 'filterBar', to: '#controls' },
     { id: 'toolRow', to: '#numbers' },
+    { id: 'membersList', label: { key: 'collectionDetail.members.banner.title' } },
     { id: 'productTable', label: { key: 'listing.label.collection', values: { title: 'Advent & Countdown Calendars' } }, to: '#columns' },
     { id: 'productHeader', to: '/guide/product-detail' },
     { id: 'pager', label: { key: 'listing.pager.label' } },
@@ -45,6 +46,7 @@ export const COLLECTION_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
     },
   ],
   controls: [
+    { id: 'readMembers', label: { key: 'collectionDetail.members.read' } },
     { id: 'scanButton', label: { key: 'collectionDetail.actions.rescan' } },
     { id: 'scanOffline', label: { key: 'collectionDetail.actions.scanOffline' } },
     { id: 'jobProgress' },
@@ -78,6 +80,7 @@ export const COLLECTION_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
   ],
   states: [
     { id: 'notScanned', label: { key: 'collectionDetail.notScanned.title' } },
+    { id: 'stNoList', label: { key: 'collectionDetail.members.none.title' } },
     { id: 'noMatch', label: { key: 'listing.table.emptyTitle' } },
     { id: 'rulesInvalid', label: { key: 'errors.rules.noticeTitle' }, to: '/guide#troubleshooting' },
     { id: 'sameJob', label: { key: 'common.job.attached', values: { id: '12' } } },

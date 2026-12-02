@@ -142,6 +142,8 @@ export const DashboardCollection = z.object({
   last_scanned_at: z.string(), on_site: z.boolean(), via: z.array(z.tuple([z.string(), z.string().nullable()])).nullable(),
   fail: z.number().int().optional(), manual: z.number().int().optional(), pending: z.number().int().optional(),
   done: z.number().int().optional(),
+  /** True when `products` is the count lovepop.com reports for the collection, not a list this app has read. */
+  products_reported: z.boolean().optional(),
 });
 
 /** `views.dashboard`. */

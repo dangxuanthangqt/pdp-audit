@@ -131,7 +131,7 @@ export async function doneAllPass(handle: string): Promise<number> {
 
 // ---- jobs (phase 05: POST /api/jobs {type, payload} -> the job, bare or under `job`)
 
-export type JobType = 'catalog' | 'scan' | 'season' | 'holidays' | 'check-access' | 'image-prepare' | 'image-import';
+export type JobType = 'catalog' | 'scan' | 'season' | 'holidays' | 'check-access' | 'members' | 'image-prepare' | 'image-import';
 
 const JobRef = z.union([z.object({ id: z.number().int() }), z.object({ job: z.object({ id: z.number().int() }) }), z.object({ job_id: z.number().int() })]);
 

@@ -40,7 +40,7 @@ const BUCKETS: readonly Bucket[] = [
 const format = (n: number): string => n.toLocaleString('en-US');
 
 /**
- * "Sức khoẻ catalog" (mock Mint sương hero): products checked, a bar of the four non-overlapping buckets and a ring with
+ * "Tình trạng kiểm tra" (mock Mint sương hero): products checked, a bar of the four non-overlapping buckets and a ring with
  * the share that needs nothing. The legend entries are the links (the 10 px bar is too small to be the only target);
  * segments repeat the same links for the mouse only.
  */

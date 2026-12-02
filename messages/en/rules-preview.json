@@ -1,0 +1,25 @@
+{
+  "title": "Try on real products",
+  "intro": "Check results of a few real products of this type (products that Fail or need a Manual check come first): under the current rules and under what you are typing. Nothing is saved yet.",
+  "status": {
+    "idle": "Enter the configuration name to try it on real products.",
+    "running": "Trying on real products…",
+    "empty": "No product of this type was in the last check yet.",
+    "none": "Tried {sampledShown} of {totalShown} products of this type: no product changes result.",
+    "some": "{changed, plural, one {Tried {sampledShown} of {totalShown} products of this type: {changedShown} product changes result.} other {Tried {sampledShown} of {totalShown} products of this type: {changedShown} products change result.}}",
+    "issues": "Fix the errors in the form to try it on real products.",
+    "conflict": "The rules were just changed. Reload the page to keep trying.",
+    "offline": "Could not try it right now."
+  },
+  "retry": "Try again",
+  "tableLabel": "Results on sample products",
+  "columns": {
+    "product": "Product",
+    "item": "Check",
+    "before": "Now",
+    "after": "After the change"
+  },
+  "changed": "Changed",
+  "quiet": "{n, plural, one {{shown} check passes or is skipped, unchanged} other {{shown} checks pass or are skipped, unchanged}}",
+  "basis": "Only checks that change result or do not pass are shown. Results on the pages change only after you confirm the change and check again."
+}

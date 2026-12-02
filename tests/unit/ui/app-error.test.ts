@@ -9,7 +9,7 @@ import { RetailPricesFile } from '@/lib/rules/schemas-price';
 import { brokenProfileSource } from '../../fixtures/rules-standard/broken-unit';
 import { renderUi, seriousViolations } from './helpers';
 
-const RULE_ERROR_TITLE = 'Quy tắc đang có lỗi, quét và kiểm tra tạm dừng';
+const RULE_ERROR_TITLE = 'Quy tắc đang có lỗi, việc kiểm tra tạm dừng';
 
 describe('app/error.tsx', () => {
   it('shows a rule-file error in Vietnamese with the English detail and no stack', () => {

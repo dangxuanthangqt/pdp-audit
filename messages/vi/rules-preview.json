@@ -1,0 +1,25 @@
+{
+  "title": "Thử trên sản phẩm thật",
+  "intro": "Kết quả kiểm tra của vài sản phẩm thật thuộc loại này (sản phẩm đang Lỗi hoặc Kiểm thủ công đứng trước): theo quy tắc hiện tại và theo những gì bạn đang gõ. Chưa có gì được lưu.",
+  "status": {
+    "idle": "Nhập tên cấu hình để thử trên sản phẩm thật.",
+    "running": "Đang thử trên sản phẩm thật…",
+    "empty": "Chưa có sản phẩm nào của loại này trong lần kiểm gần nhất.",
+    "none": "Đã thử {sampledShown} trong {totalShown} sản phẩm của loại này: chưa sản phẩm nào đổi kết quả.",
+    "some": "{changed, plural, other {Đã thử {sampledShown} trong {totalShown} sản phẩm của loại này: {changedShown} sản phẩm đổi kết quả.}}",
+    "issues": "Sửa các lỗi trong form để thử trên sản phẩm thật.",
+    "conflict": "Quy tắc vừa đổi. Tải lại trang để thử tiếp.",
+    "offline": "Không thử được lúc này."
+  },
+  "retry": "Thử lại",
+  "tableLabel": "Kết quả trên sản phẩm mẫu",
+  "columns": {
+    "product": "Sản phẩm",
+    "item": "Mục kiểm",
+    "before": "Hiện tại",
+    "after": "Sau khi đổi"
+  },
+  "changed": "Đổi",
+  "quiet": "{n, plural, other {{shown} mục đạt hoặc bỏ qua, không đổi}}",
+  "basis": "Chỉ hiện các mục đổi kết quả hoặc chưa đạt. Kết quả trên các trang chỉ đổi sau khi bạn xác nhận thay đổi và kiểm tra lại."
+}

@@ -2,7 +2,7 @@
   "app": {
     "title": "Something went wrong while showing this page",
     "body": "Try reloading. If it still fails, send the details below to the person in charge.",
-    "rulesBody": "Each problem is listed below. Scans and checks will not run until the rules are valid.",
+    "rulesBody": "Each problem is listed below. Checks will not run until the rules are valid.",
     "digest": "Error code: <num>{digest}</num>",
     "retry": "Try again"
   },
@@ -22,9 +22,9 @@
     "collections": "View Collections"
   },
   "rules": {
-    "noticeTitle": "The rules have errors, scans and checks are paused",
-    "noticeBody": "Scans and checks run again once the rules are valid. Details, per rule and key:",
-    "invalidReason": "Cannot scan or check because the rules have errors. See the Rules page for details.",
+    "noticeTitle": "The rules have errors, checks are paused",
+    "noticeBody": "Checks run again once the rules are valid. Details, per rule and key:",
+    "invalidReason": "Cannot check because the rules have errors. See the Rules page for details.",
     "detailsLabel": "Error details"
   },
   "client": {

@@ -1,6 +1,6 @@
 {
   "title": "Data sources · Jobs",
-  "description": "Load the Odoo file, refresh the catalog, scan collections and follow the jobs.",
+  "description": "Load the Odoo file, refresh the site products, check collections and follow the jobs.",
   "blocked": {
     "title": "{n, plural, one {lovepop.com blocked us {shown} time (HTTP 429)} other {lovepop.com blocked us {shown} times (HTTP 429)}}",
     "body": "Latest: <num>{at}</num>. See the log below and send it to IT."
@@ -11,9 +11,14 @@
   },
   "jobs": {
     "title": "Run a job",
-    "refreshCatalog": "Refresh catalog",
+    "refreshCatalog": "Refresh site products",
     "refreshHolidays": "Refresh holiday calendar",
-    "checkAccess": "Check access to lovepop.com"
+    "checkAccess": "Check access to lovepop.com",
+    "hint": {
+      "catalog": "Reads again the collection list and every product on lovepop.com. It does not check any collection.",
+      "holidays": "Gets the holidays of last year, this year and next year for the Season screen.",
+      "access": "Sends two test requests to lovepop.com to see whether the tool is being blocked."
+    }
   },
   "activeJobs": {
     "region": "Running or queued jobs",
@@ -21,12 +26,12 @@
     "job": "Job #{id}"
   },
   "scan": {
-    "label": "Scan a collection (handle or URL)",
-    "offline": "Offline (use cache)",
-    "submit": "Scan",
+    "label": "Check a collection (handle or URL)",
+    "offline": "Offline (use data already read)",
+    "submit": "Check",
     "invalidHandle": "Enter a collection handle (for example holiday-card-packs) or a collection URL on lovepop.com.",
-    "queued": "Queued scan job #{id}: {handle}",
-    "createFailed": "Could not create the scan job"
+    "queued": "Queued check job #{id}: {handle}",
+    "createFailed": "Could not create the check job"
   },
   "upload": {
     "dropHint": "Drop the Odoo .xlsx file here, or choose it with the button below.",
@@ -71,9 +76,9 @@
     "empty": "No jobs yet. Press a button above to start one."
   },
   "jobTypes": {
-    "catalog": "Refresh catalog",
+    "catalog": "Refresh site products",
     "check": "Re-check collection",
-    "scan": "Scan collection",
+    "scan": "Check collection",
     "season": "Refresh season",
     "holidays": "Refresh holiday calendar",
     "checkAccess": "Check access",
@@ -81,7 +86,8 @@
     "odooLoad": "Load Odoo file",
     "rulesImpact": "Rule impact preview",
     "imagePrepare": "Prepare image check",
-    "imageImport": "Import image check results"
+    "imageImport": "Import image check results",
+    "members": "Read a collection's product list"
   },
   "jobStatus": {
     "queued": "Queued",
@@ -113,6 +119,93 @@
   "rateLimitBanner": {
     "title": "lovepop.com is blocking the tool (HTTP 429)",
     "viewLog": "View log",
-    "body": "Last blocked at <num>{at}</num>. Online scans will fail; use an offline scan or wait and try again."
+    "body": "Last blocked at <num>{at}</num>. Online checks will fail; use an offline check or wait and try again."
+  },
+  "odooData": {
+    "title": "Imported Odoo data",
+    "description": "View-only: the products of the loaded Odoo file.",
+    "warnings": "{n, plural, one {This load had {shown} warning} other {This load had {shown} warnings}}",
+    "counts": "{n, plural, other {Showing {shown} of {total} products}}",
+    "source": {
+      "file": "File <num>{name}</num>",
+      "exportedOn": "exported <num>{day}</num>",
+      "loadedAt": "loaded <num>{at}</num>"
+    },
+    "none": {
+      "title": "No Odoo data loaded yet",
+      "description": "Upload an Odoo .xlsx file on the Data sources page and the products will show up here.",
+      "action": "Upload an Odoo file"
+    },
+    "filters": {
+      "search": "Search SKU or name",
+      "searchPlaceholder": "SKU or product name",
+      "config": "Product configuration",
+      "activeOnly": "Active online only"
+    },
+    "table": {
+      "label": "Imported Odoo products",
+      "emptyTitle": "No product matches",
+      "emptyDescription": "Remove a filter or try another search.",
+      "yes": "Yes",
+      "no": "No",
+      "columns": {
+        "sku": "SKU",
+        "name": "Display name",
+        "configuration": "Configuration",
+        "type": "Type",
+        "price": "Price",
+        "status": "Status",
+        "launch": "Launch date",
+        "online": "Online"
+      }
+    },
+    "detail": {
+      "fields": "All fields",
+      "online": "active online",
+      "offline": "not active online",
+      "empty": "(empty)",
+      "components": "Bundle components",
+      "qty": "qty {qty}"
+    },
+    "preview": {
+      "title": "Loaded data",
+      "none": "No Odoo data yet: upload an .xlsx file above.",
+      "summary": "{n, plural, one {The file has {shown} product, {online} of them active online. Below is the first {first}.} other {The file has {shown} products, {online} of them active online. Below are the first {first}.}}",
+      "open": "View all, search and filter",
+      "hint": "Click a SKU to see every field of that product."
+    }
+  },
+  "catalogData": {
+    "title": "Products on lovepop.com",
+    "description": "View-only: the products read from lovepop.com.",
+    "refreshedAt": "Read from lovepop.com <num>{at}</num>",
+    "counts": "{n, plural, other {Showing {shown} of {total} products}}",
+    "none": {
+      "title": "The site products have not been read yet",
+      "description": "Press the Refresh site products button on the Data sources page to read the products from lovepop.com.",
+      "action": "Go to Data sources"
+    },
+    "filters": {
+      "search": "Search name, SKU or handle",
+      "searchPlaceholder": "Name, SKU or handle",
+      "type": "Product type",
+      "availableOnly": "In stock only"
+    },
+    "table": {
+      "label": "Products on lovepop.com",
+      "emptyTitle": "No product matches",
+      "emptyDescription": "Remove a filter or try another search.",
+      "yes": "Yes",
+      "no": "No",
+      "columns": {
+        "title": "Product name",
+        "sku": "SKU",
+        "price": "Price",
+        "available": "In stock",
+        "type": "Type",
+        "handle": "Handle",
+        "seen": "Last seen"
+      }
+    }
   }
 }

@@ -2,8 +2,8 @@
   "title": "Image check",
   "description": "Compares product images with the title, description, Cover/Inside and configuration. Claude Code grades; the app prepares the data and stores the results.",
   "empty": {
-    "title": "No collection scanned yet",
-    "description": "Scan a collection on the Data sources · Jobs page first, then come back here to prepare images.",
+    "title": "No collection checked yet",
+    "description": "Check a collection on the Data sources · Jobs page first, then come back here to prepare images.",
     "action": "Open Data sources · Jobs"
   },
   "stepsLabel": "Image check steps",
@@ -126,7 +126,7 @@
     },
     "main": "Main page",
     "checkedIn": "Images checked in {handle}",
-    "notScanned": "This collection is not scanned yet, so its product count is unknown."
+    "notScanned": "This collection is not checked yet, so its product count is unknown."
   },
   "accuracy": {
     "title": "Accuracy per prompt version",

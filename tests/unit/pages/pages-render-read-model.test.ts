@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { createElement as h, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCollection } from '@/components/features/collection-detail/load-collection';
+import { loadCollectionMembers } from '@/components/features/collection-detail/load-collection-members';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import { loadMismatches } from '@/components/features/mismatches/load-mismatches';
 import { loadProduct } from '@/components/features/product-detail/load-product';
@@ -19,6 +20,7 @@ import SeasonIndexPage from '@/app/(pages)/season/page';
 import SeasonPage from '@/app/(pages)/season/[slug]/page';
 import { mockFetch } from './fetch-mock';
 import { collectionView, dashboard, goldenProducts, productDetail, seasonView } from './fixtures';
+import { ruleLinkKey, type RuleLinkMap } from '@/lib/rules/locate/rule-links-for-rows';
 import { currentSearch } from './navigation-mock';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
 
@@ -28,6 +30,7 @@ vi.mock('@/components/features/dashboard/load-dashboard', () => ({ loadDashboard
 // The new-Odoo-values banner is an async server component that reads the database (own test: unknown-odoo-values-banner.test.ts).
 vi.mock('@/components/features/dashboard/unknown-odoo-values-banner', () => ({ UnknownOdooValuesBanner: () => null }));
 vi.mock('@/components/features/collection-detail/load-collection', () => ({ loadCollection: vi.fn() }));
+vi.mock('@/components/features/collection-detail/load-collection-members', () => ({ loadCollectionMembers: vi.fn() }));
 vi.mock('@/components/features/product-detail/load-product', () => ({ loadProduct: vi.fn() }));
 vi.mock('@/components/features/season/load-season', () => ({ loadSeason: vi.fn(), loadSeasonPanel: vi.fn() }));
 vi.mock('@/components/features/mismatches/load-mismatches', async (orig) => ({ ...(await orig<object>()), loadMismatches: vi.fn() }));
@@ -37,6 +40,13 @@ setupVirtualViewport(1600);
 const products = goldenProducts(30);
 const mounted = (node: ReactNode) => renderPageUi(h('div', null, node));
 const search = (sp: Record<string, string> = {}) => Promise.resolve(sp);
+/** Links for the first FAIL row of a product that has a configuration: one profile place, so the page shows "Sửa quy tắc này: Giá của …". */
+function linksForFailingRow(candidates: readonly { configuration: string; rows: readonly { item: string; status: string }[] }[]) {
+  const product = candidates.find((p) => p.configuration && p.rows.some((r) => r.status === 'FAIL'))!;
+  const item = product.rows.find((r) => r.status === 'FAIL')!.item;
+  const ruleLinks: RuleLinkMap = { [ruleLinkKey(product.configuration, item)]: [{ kind: 'profile', unit: 'some-profile', field: 'price', ruleId: 'R-1' }] };
+  return { ruleLinks, name: `Sửa quy tắc này: Giá của ${product.configuration}` };
+}
 const noViolations = async (container: HTMLElement) => expect(await seriousViolations(container)).toEqual([]);
 
 beforeEach(() => {
@@ -58,7 +68,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('Dịp chưa có ngày, cần kiểm tra:')).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Số liệu tổng' }).textContent).toContain('Sản phẩm đã kiểm tra');
     expect(screen.getByText(/price \$19 → \$24/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Làm mới lịch lễ' })).toBeTruthy();
     expect(screen.getByText('1,240')).toBeTruthy();
     await noViolations(view.container);
@@ -78,9 +88,9 @@ describe('Collections', () => {
     const view = mounted(await CollectionsPage({ searchParams: search() }));
     expect(screen.getByRole('table', { name: 'Danh sách collection' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Holiday Card Packs' })).toHaveProperty('href', expect.stringMatching(/\/collections\/holiday-card-packs$/));
-    expect(screen.getByText('Chưa quét')).toBeTruthy();
+    expect(screen.getByText('Chưa kiểm tra')).toBeTruthy();
     expect(screen.getByText(/bubble “Packs” trên holiday-card-packs/)).toBeTruthy();
-    expect(screen.getByRole('checkbox', { name: 'Chỉ collection đã quét' })).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: 'Chỉ collection đã kiểm tra' })).toBeTruthy();
     expect(screen.getByRole('checkbox', { name: 'Hiện tất cả collection đã publish' })).toBeTruthy();
     await noViolations(view.container);
 
@@ -102,7 +112,7 @@ describe('Collections', () => {
     vi.mocked(loadDashboard).mockResolvedValue(ok({ ...dashboard(products), collections: [] }));
     const view = mounted(await CollectionsPage({ searchParams: search() }));
     expect(screen.getByText('Chưa có collection nào.')).toBeTruthy();
-    expect(screen.getByText('Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
+    expect(screen.getByText('Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toHaveProperty('href', expect.stringMatching(/\/sources$/));
     expect(screen.queryByText('Không có collection nào khớp')).toBeNull();
     await noViolations(view.container);
@@ -131,15 +141,28 @@ describe('Collection detail', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'mở màn Kiểm tra ảnh' }).getAttribute('href')).toBe('/image-check?collection=holiday-card-packs');
     expect(screen.getByRole('link', { name: /Collection trên lovepop.com/ })).toHaveProperty('href', 'https://www.lovepop.com/collections/holiday-card-packs');
-    expect(screen.getByRole('button', { name: 'Quét lại collection' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Quét offline/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra lại collection' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Kiểm tra offline/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Xuất Excel' }).getAttribute('href')).toBe('/api/export?collection=holiday-card-packs');
     expect(screen.getByRole('button', { name: /^Done mọi sản phẩm PASS \(\d+\)$/ })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Bubble của collection Holiday Card Packs' })).toBeTruthy();
-    expect(screen.getByText('Chưa quét', { selector: 'td' })).toBeTruthy();
+    expect(screen.getByText('Chưa kiểm tra', { selector: 'td' })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Sản phẩm của collection Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('search')).toBeTruthy();
     await noViolations(view.container);
+  });
+
+  it('passes the rule links of the loader to the table: a FAIL row gets its "Sửa quy tắc này" chip', async () => {
+    const { ruleLinks, name } = linksForFailingRow(products);
+    vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products, {}, ruleLinks)));
+    mounted(await CollectionPage({ params: params(), searchParams: search() }));
+    expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
+  });
+
+  it('shows no chip when the loader gives no links', async () => {
+    vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products)));
+    mounted(await CollectionPage({ params: params(), searchParams: search() }));
+    expect(screen.queryAllByRole('link', { name: /^Sửa quy tắc này/ })).toHaveLength(0);
   });
 
   it('puts the active filters into the Excel link and keeps the page param out of it', async () => {
@@ -149,12 +172,34 @@ describe('Collection detail', () => {
     expect(vi.mocked(loadCollection)).toHaveBeenLastCalledWith('holiday-card-packs', expect.objectContaining({ issues: true, status: 'FAIL', page: 2 }));
   });
 
-  it('a collection never scanned says so and offers the first scan', async () => {
-    vi.mocked(loadCollection).mockResolvedValue(ok(collectionView([], { scanned: false, last_scanned_at: null, grid_count: null, shopify_count: null, all_pass_keys: [] })));
+  const neverScanned = () => vi.mocked(loadCollection).mockResolvedValue(ok(collectionView([], { scanned: false, last_scanned_at: null, grid_count: null, shopify_count: null, all_pass_keys: [] })));
+
+  it('a collection never scanned whose list was not read offers to read it, and still offers the first scan', async () => {
+    neverScanned();
+    vi.mocked(loadCollectionMembers).mockResolvedValue(ok({ rows: [], read_at: null }));
     mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
-    expect(screen.getByText('Collection này chưa được quét')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Quét collection' })).toBeTruthy();
+    expect(screen.getByText('Chưa đọc danh sách sản phẩm của collection này')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Xem danh sách sản phẩm' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra collection' })).toBeTruthy();
     expect(screen.queryByRole('table', { name: /Sản phẩm của collection/ })).toBeNull();
+  });
+
+  it('a collection never scanned whose list was read shows its products, marked as not checked yet', async () => {
+    neverScanned();
+    const row = { handle: 'penguin', title: 'Holiday Penguin', sku: 'LP1', price: 19, available: true, product_type: 'Card', last_seen_at: '2026-11-12T09:00:00' };
+    vi.mocked(loadCollectionMembers).mockResolvedValue(ok({ rows: [row], read_at: '2026-11-12T10:00:00' }));
+    mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
+    expect(screen.getByText('Danh sách sản phẩm chưa được kiểm tra')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Holiday Penguin' }).getAttribute('href')).toBe('/products/penguin');
+    expect(screen.queryByRole('button', { name: 'Xem danh sách sản phẩm' })).toBeNull();
+  });
+
+  it('a collection never scanned still says so when its list cannot be read', async () => {
+    neverScanned();
+    vi.mocked(loadCollectionMembers).mockResolvedValue(failed(new Error('no such table: collection_products')));
+    mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
+    expect(screen.getByText('Collection này chưa được kiểm tra')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra collection' })).toBeTruthy();
   });
 
   it('shows a pager when there is more than one page and links keep the filters', async () => {
@@ -195,6 +240,15 @@ describe('Product detail', () => {
     expect(screen.getByRole('link', { name: 'Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
     await noViolations(view.container);
+  });
+
+  it('passes the rule links of the loader to the checks table: a FAIL row gets its "Sửa quy tắc này" chip', async () => {
+    const base = productDetail();
+    const rows = base.rows.map((r, i) => (i === 0 ? { ...r, status: 'FAIL' as const } : r));
+    const { ruleLinks, name } = linksForFailingRow([{ configuration: base.configuration, rows }]);
+    vi.mocked(loadProduct).mockResolvedValue(ok({ ...base, rows, ruleLinks }));
+    mounted(await ProductPage({ params: Promise.resolve({ handle: base.handle }) }));
+    expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
   });
 
   it('warns when a product reopened after Done and when a Fixed row still fails', async () => {
@@ -283,6 +337,14 @@ describe('Mismatches', () => {
     expect(screen.getByRole('link', { name: 'No Odoo' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Grid One' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Có trên site, không có trong Odoo (1)' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('says under the same-title group that its rule is fixed in the app, with no rule column or button', async () => {
+    vi.mocked(loadMismatches).mockResolvedValue(ok(groups));
+    mounted(await MismatchesPage({ searchParams: search() }));
+    expect(screen.getAllByText('Quy tắc tên trùng là cố định trong app; hãy đổi tên sản phẩm.')).toHaveLength(1);
+    expect(screen.queryByRole('columnheader', { name: 'Quy tắc' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Sửa quy tắc này/ })).toBeNull();
   });
 
   it('does not list SKUs that exist only in Odoo (the groups are exactly the four kinds)', async () => {

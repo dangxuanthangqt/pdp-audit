@@ -1,7 +1,7 @@
 {
   "description": "Xem cấu hình app đang dùng và sao lưu dữ liệu.",
   "purpose": {
-    "what": "Màn này cho biết app quét trang nào, gọi nhanh tới đâu, đọc file Odoo theo cột nào và dùng ngưỡng nào. Mọi giá trị chỉ để xem; việc duy nhất làm được là sao lưu.",
+    "what": "Màn này cho biết app kiểm tra trang nào, gọi nhanh tới đâu, đọc file Odoo theo cột nào và dùng ngưỡng nào. Mọi giá trị chỉ để xem; việc duy nhất làm được là sao lưu.",
     "when": "Vào để sao lưu, hoặc khi lập trình viên hỏi cấu hình. Muốn đổi giá trị thì báo lập trình viên; cột Odoo và ngưỡng thì xem ở <b>Quy tắc</b>."
   },
   "blocks": {
@@ -17,10 +17,10 @@
     "backupResult": "Xong thì dưới nút hiện tên bản sao, dung lượng và kết quả kiểm tra; \"ok\" là bản sao lành. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
   },
   "numbers": {
-    "nStoreUrl": "Trang web app quét; bình thường là lovepop.com.",
+    "nStoreUrl": "Trang web app kiểm tra; bình thường là lovepop.com.",
     "nRate": "App gọi lovepop.com tối đa 2 lần mỗi giây; gọi nhanh hơn từng bị chặn 429.",
-    "nPdpHtml": "Trang sản phẩm đã tải được dùng lại trong 2 giờ: quét lại trong 2 giờ thì không tải lại trang đó. Giữ ngắn vì nhãn khuyến mãi trên site đổi nhanh.",
-    "nSecret": "Khoá riêng IT cấp để Cloudflare của lovepop.com cho công cụ đi qua; màn chỉ hiện trạng thái, không bao giờ hiện khoá. <b>Chưa cấu hình</b>: công cụ gọi như khách thường; <b>Có cấu hình nhưng sai định dạng</b>: job quét sẽ báo lỗi, báo lập trình viên.",
+    "nPdpHtml": "Trang sản phẩm đã tải được dùng lại trong 2 giờ: kiểm tra lại trong 2 giờ thì không tải lại trang đó. Giữ ngắn vì nhãn khuyến mãi trên site đổi nhanh.",
+    "nSecret": "Khoá riêng IT cấp để Cloudflare của lovepop.com cho công cụ đi qua; màn chỉ hiện trạng thái, không bao giờ hiện khoá. <b>Chưa cấu hình</b>: công cụ gọi như khách thường; <b>Có cấu hình nhưng sai định dạng</b>: job kiểm tra sẽ báo lỗi, báo lập trình viên.",
     "nTimezone": "Múi giờ dùng để tính ngày lễ và khoảng 90 ngày sắp tới ở màn Season.",
     "nOldSkuMax": "Dòng old_sku_max: SKU có phần số không lớn hơn mốc này là SKU cũ; quy tắc giá và mô tả nào phân biệt mẫu cũ, mẫu mới thì dùng mốc này.",
     "nWreathNewMin": "Dòng wreath_new_min: wreath có số CP từ mốc này trở lên tính giá mới."

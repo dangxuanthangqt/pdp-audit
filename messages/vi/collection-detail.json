@@ -1,13 +1,13 @@
 {
   "checkImagesHint": "Muốn kiểm tra ảnh so với mô tả: <link>mở màn Kiểm tra ảnh</link> cho collection này, bấm Chuẩn bị rồi làm theo các bước.",
   "notScanned": {
-    "title": "Collection này chưa được quét",
-    "description": "Bấm Quét collection ở trên (khoảng 1 giây mỗi sản phẩm)."
+    "title": "Collection này chưa được kiểm tra",
+    "description": "Bấm Kiểm tra collection ở trên (khoảng 1 giây mỗi sản phẩm)."
   },
   "actions": {
-    "rescan": "Quét lại collection",
-    "scan": "Quét collection",
-    "scanOffline": "Quét offline (dùng cache)",
+    "rescan": "Kiểm tra lại collection",
+    "scan": "Kiểm tra collection",
+    "scanOffline": "Kiểm tra offline (dùng dữ liệu đã đọc)",
     "export": "Xuất Excel",
     "doneAllPass": "Done mọi sản phẩm PASS ({shown})",
     "doneAllPassTitle": "{n, plural, other {Đánh dấu Done {shown} sản phẩm của cả collection?}}",
@@ -21,14 +21,14 @@
     "products": "{n, plural, other {<num>{shown}</num> sản phẩm}}",
     "withIssues": "<num>{shown}</num> có vấn đề",
     "done": "<num>{shown}</num> đã Done",
-    "lastScanned": "quét lần cuối {at}",
-    "neverScanned": "chưa quét",
+    "lastScanned": "kiểm tra lần cuối {at}",
+    "neverScanned": "chưa kiểm tra",
     "gridSource": "Danh sách sản phẩm = trang collection live ({gridN, plural, other {{grid} sản phẩm}}, từ Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, other {{shopify} sản phẩm}}",
     "gridOnly": "{n, plural, other {{shown} chỉ có trên trang live}}",
     "shopifyOnly": "{n, plural, other {{shown} có trong Shopify nhưng không có trên trang live}}",
     "gridError": "Không đọc được lưới sản phẩm live",
     "shopifySource": "Danh sách sản phẩm = collection Shopify (trang này không có lưới Constructor).",
-    "beforeGrid": "Quét từ trước khi có bước so với trang live: quét lại để đối chiếu với những gì trang collection live đang hiện."
+    "beforeGrid": "Kiểm tra từ trước khi có bước so với trang live: kiểm tra lại để đối chiếu với những gì trang collection live đang hiện."
   },
   "bubbles": {
     "heading": "Bubble trên trang {parent} ({shown})",
@@ -42,12 +42,24 @@
       "fail": "Lỗi",
       "manual": "Kiểm thủ công",
       "pending": "Ảnh chờ",
-      "scanned": "Lần quét cuối"
+      "scanned": "Lần kiểm tra cuối"
     },
     "chips": {
       "fail": "lỗi",
       "manual": "cần kiểm thủ công",
       "pending": "ảnh chờ"
     }
-  }
+  },
+  "members": {
+    "read": "Xem danh sách sản phẩm",
+    "none": {
+      "title": "Chưa đọc danh sách sản phẩm của collection này",
+      "description": "Bấm nút bên dưới để đọc danh sách sản phẩm của riêng collection này. Chỉ vài giây, không mở từng sản phẩm và chưa kiểm tra gì. Cần bấm Làm mới sản phẩm trên site trước nếu chưa bấm."
+    },
+    "banner": {
+      "title": "Danh sách sản phẩm chưa được kiểm tra",
+      "body": "{n, plural, other {{shown} sản phẩm, đọc lúc {at}. Bấm Kiểm tra collection ở trên để chấm điểm từng sản phẩm.}}"
+    }
+  },
+  "actionsHint": "Kiểm tra collection: đọc danh sách và từng trang sản phẩm của collection từ lovepop.com rồi chấm điểm theo quy tắc. Kiểm tra offline: làm như vậy nhưng không gọi lovepop.com, dùng dữ liệu đã đọc."
 }

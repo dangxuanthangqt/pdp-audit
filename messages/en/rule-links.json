@@ -1,0 +1,41 @@
+{
+  "edit": "Edit this rule",
+  "editTarget": "Edit this rule: {target}",
+  "addProfile": "Add a rule for this type",
+  "others": "Other places ({shown})",
+  "othersList": "Other places to edit this rule",
+  "fixed": "This rule is fixed in the app",
+  "target": {
+    "profile": {
+      "price": "Price of {configuration}",
+      "name": "Name of {configuration}",
+      "description": "Description of {configuration}"
+    },
+    "shared": {
+      "thresholds": {
+        "old_sku_max": "Shared limit: old SKU",
+        "wreath_new_min": "Shared limit: new Wreath",
+        "min_paragraph_words": "Shared limit: fewest words in a description paragraph"
+      },
+      "naming": {
+        "pattern_sets": "Shared name pattern sets",
+        "capitalization_whitelist": "Words kept in capitals",
+        "trademarks": "Trademarks in names"
+      },
+      "recipients": {
+        "recipients": "Recipients in names",
+        "language_prefixes": "Language prefixes in names"
+      },
+      "seasons": {
+        "occasions": "List of occasions"
+      },
+      "spelling": {
+        "brand_words": "Words in product names (spelling)",
+        "description_words": "Words in descriptions (spelling)"
+      },
+      "title-keywords": {
+        "title_edge_cases": "Title keywords: special cases"
+      }
+    }
+  }
+}

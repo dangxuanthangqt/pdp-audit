@@ -1,26 +1,27 @@
 {
   "title": "Collections",
-  "description": "Mọi collection trên site, quét tới đâu thấy số tới đó. Mở một collection để quét và xem lỗi từng sản phẩm.",
+  "description": "Mọi collection trên site, kiểm tra tới đâu thấy số tới đó. Mở một collection để kiểm tra và xem lỗi từng sản phẩm.",
   "siteLinksError": "Lần đọc trang chủ gần nhất bị lỗi",
   "scope": {
-    "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới catalog ở Dashboard để đọc.",
+    "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới sản phẩm trên site ở Dashboard để đọc.",
     "all": "{n, plural, other {Đang hiện cả {shown} collection đã publish, kể cả những cái không được link ở trang chủ.}}",
     "onSite": "Chỉ hiện {onSiteN, plural, other {{onSite} collection}} đang bán (được link từ trang chủ lovepop.com, đọc lúc {at}). {hiddenN, plural, other {{hidden} collection}} còn lại bị ẩn.",
-    "counts": "Hiện {rows}, đã quét {scanned}."
+    "counts": "Hiện {rows}, đã kiểm tra {scanned}."
   },
   "filters": {
     "search": "Tìm theo tên hoặc handle",
     "searchPlaceholder": "Tên hoặc handle",
-    "scannedOnly": "Chỉ collection đã quét",
+    "scannedOnly": "Chỉ collection đã kiểm tra",
     "showAll": "Hiện tất cả collection đã publish"
   },
   "table": {
     "label": "Danh sách collection",
+    "reportedByShopify": "Shopify báo",
     "columns": {
       "title": "Tên",
       "handle": "Handle",
       "products": "Sản phẩm",
-      "scanned": "Lần quét cuối",
+      "scanned": "Lần kiểm tra cuối",
       "fail": "Lỗi",
       "manual": "Kiểm thủ công",
       "pending": "Ảnh chờ",
@@ -36,10 +37,10 @@
     "doneProgress": "Tiến độ Done của {title}",
     "openLive": "Mở {title} trên lovepop.com (tab mới)",
     "emptyTitle": "Không có collection nào khớp",
-    "emptyDescription": "Đổi từ khóa tìm kiếm hoặc bỏ bộ lọc “Chỉ collection đã quét”.",
+    "emptyDescription": "Đổi từ khóa tìm kiếm hoặc bỏ bộ lọc “Chỉ collection đã kiểm tra”.",
     "firstUse": {
       "title": "Chưa có collection nào.",
-      "description": "Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.",
+      "description": "Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.",
       "action": "Mở Nguồn dữ liệu · Jobs"
     }
   }

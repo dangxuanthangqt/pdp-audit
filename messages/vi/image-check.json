@@ -2,8 +2,8 @@
   "title": "Kiểm tra ảnh",
   "description": "So ảnh sản phẩm với tiêu đề, mô tả, Cover/Inside và cấu hình. Claude Code chấm; app chuẩn bị dữ liệu và lưu kết quả.",
   "empty": {
-    "title": "Chưa có collection nào được quét",
-    "description": "Quét một collection ở trang Nguồn dữ liệu · Jobs trước, rồi quay lại đây để chuẩn bị ảnh.",
+    "title": "Chưa có collection nào được kiểm tra",
+    "description": "Kiểm tra một collection ở trang Nguồn dữ liệu · Jobs trước, rồi quay lại đây để chuẩn bị ảnh.",
     "action": "Mở Nguồn dữ liệu · Jobs"
   },
   "stepsLabel": "Các bước kiểm tra ảnh",
@@ -126,7 +126,7 @@
     },
     "main": "Trang chính",
     "checkedIn": "Đã check ảnh trong {handle}",
-    "notScanned": "Chưa quét collection này, chưa biết có bao nhiêu sản phẩm."
+    "notScanned": "Chưa kiểm tra collection này, chưa biết có bao nhiêu sản phẩm."
   },
   "accuracy": {
     "title": "Độ chính xác theo phiên bản prompt",

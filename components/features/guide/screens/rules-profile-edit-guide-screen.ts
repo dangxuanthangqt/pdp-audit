@@ -19,6 +19,7 @@ export const RULES_PROFILE_EDIT_GUIDE_PART: GuidePart = {
       { id: 'peName', label: { key: 'rules.productTypes.detail.name' } },
       { id: 'peDecision', label: { key: 'rulesProfileEdit.decision.heading' } },
       { id: 'peReview', label: { key: 'rulesProfileEdit.review.open' } },
+      { id: 'pePreview', label: { key: 'rulesPreview.title' } },
     ],
     controls: [
       { id: 'ctlEdit', label: { key: 'rulesProfileEdit.entry.edit' }, to: '/rules' },

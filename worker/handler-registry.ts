@@ -4,6 +4,7 @@ import { IMAGE_JOB_TYPES } from '@/lib/image-check/job-payloads';
 import { PHASE05_JOB_TYPES } from '@/lib/jobs/job-types';
 import { makeCatalogJob } from './jobs/catalog';
 import { makeCheckAccessJob } from './jobs/check-access';
+import { makeMembersJob } from './jobs/members';
 import { makeHolidaysJob } from './jobs/holidays';
 import { makeImageImportJob } from './jobs/image-import';
 import { makeImagePrepareJob } from './jobs/image-prepare';
@@ -63,6 +64,7 @@ export const handlers: HandlerRegistry = {
   season: makeSeasonJob(),
   holidays: makeHolidaysJob(),
   'check-access': makeCheckAccessJob(),
+  members: makeMembersJob(),
   'odoo-load': makeOdooLoadJob(),
   'rules-impact': makeRulesImpactJob(),
   // phase 09

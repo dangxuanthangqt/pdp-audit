@@ -27,6 +27,8 @@ interface JobLauncherProps {
   icon?: JobIconName;
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
+  /** One short line under the button saying what pressing it does (not what it is called). */
+  hint?: string;
   /** Set when the page should not offer the job (e.g. a rules file is invalid). */
   disabledReason?: string;
   /** A job already unfinished for this page (found by the server): follow it once on mount, as if this button had started it. */
@@ -39,7 +41,7 @@ interface JobLauncherProps {
  * A duplicate (409) attaches to the job already running instead of failing. The button stays disabled while a job it
  * started is unfinished, so a double click cannot queue the same work twice.
  */
-export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason, attachJobId }: JobLauncherProps) {
+export function JobLauncher({ type, payload, label, icon, variant, size, hint, disabledReason, attachJobId }: JobLauncherProps) {
   const Icon = icon ? ICONS[icon] : undefined;
   const t = useTranslations('common.job');
   const tRules = useTranslations('errors.rules');
@@ -92,6 +94,7 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
         {Icon && !requesting ? <Icon aria-hidden="true" /> : null}
         {label}
       </Button>
+      {hint ? <p className="max-w-prose text-xs text-pretty text-muted-foreground">{hint}</p> : null}
       {reason ? <p className="text-xs text-muted-foreground">{reason}</p> : null}
       {panel}
       {warning ? (

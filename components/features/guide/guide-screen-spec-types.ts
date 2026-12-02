@@ -26,7 +26,7 @@ export interface UiLabel {
 
 /** Pages without a parameter (a link to them always works). */
 type AppRoute =
-  | '/' | '/collections' | '/season' | '/mismatches' | '/sources' | '/image-check' | '/rules' | '/rules/catalog'
+  | '/' | '/collections' | '/season' | '/mismatches' | '/sources' | '/sources/odoo' | '/sources/catalog' | '/image-check' | '/rules' | '/rules/catalog'
   | '/rules/shared' | '/rules/history' | '/rules/import' | '/rules/product-types/new' | '/reports' | '/settings';
 
 /**
