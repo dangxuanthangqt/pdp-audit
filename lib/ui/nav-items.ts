@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Database,
   FileSpreadsheet,
   Image as ImageIcon,
@@ -12,7 +13,7 @@ import {
 } from 'lucide-react';
 
 /** Top-level sections; the label is `shell.sections.<key>` (messages/{vi,en}/shell.json). */
-export type NavKey = 'dashboard' | 'collections' | 'season' | 'mismatches' | 'sources' | 'imageCheck' | 'rules' | 'reports' | 'settings';
+export type NavKey = 'dashboard' | 'collections' | 'season' | 'mismatches' | 'sources' | 'imageCheck' | 'rules' | 'reports' | 'settings' | 'guide';
 /** A nav section, or a child route's section that has no nav item of its own. */
 export type SectionKey = NavKey | 'products';
 /** Looks up the label of a section in the UI language (components pass `useTranslations('shell.sections')`). */
@@ -36,6 +37,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: '/rules', key: 'rules', icon: ListChecks },
   { href: '/reports', key: 'reports', icon: FileSpreadsheet },
   { href: '/settings', key: 'settings', icon: Settings },
+  { href: '/guide', key: 'guide', icon: BookOpen },
 ];
 
 /** Sections of child routes that have no nav item of their own. */

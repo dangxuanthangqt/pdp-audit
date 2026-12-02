@@ -9,9 +9,8 @@
     "troubleshooting": "When something goes wrong"
   },
   "workflow": {
-    "step0": "<b>Step 0 · Start the app.</b> Double-click <b>Start PDP Audit.bat</b>. Keep the black window open while you work; closing it stops the app.",
     "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Jobs</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
-    "step1b": "If the Dashboard shows <b>Catalog … (stale)</b>, press <b>Refresh catalog</b> next to it.",
+    "step1b": "If the Dashboard shows <b>Catalog: no data yet</b> (first use) or <b>Catalog: … (stale)</b>, press <b>Refresh catalog</b>, on the Data sources · Jobs page or next to it on the Dashboard.",
     "step2": "<b>Step 2 · Scan a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Scan collection</b> or <b>Rescan collection</b>. Each product takes about 1 second; the page updates itself when the scan ends.",
     "step2b": "While lovepop.com is blocking the tool, use <b>Scan offline (cached)</b>: it scans with the data already downloaded and does not open lovepop.com again.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
@@ -78,15 +77,15 @@
     "action": "Do this",
     "blocked": {
       "seen": "the banner <b>lovepop.com is blocking the tool (HTTP 429)</b> at the top of the page (the last block was less than 1 hour ago).",
-      "action": "online scans will fail for now; use <b>Scan offline (cached)</b> or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
+      "action": "online scans will fail for now; scan with the data already downloaded: tick <b>Offline (use cache)</b> next to <b>Scan</b> on Data sources · Jobs, or press <b>Scan offline (cached)</b> inside a collection. Or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
     },
     "jobQueued": {
       "seen": "a job stays at <b>Waiting for the worker</b>.",
-      "action": "the black window was closed; double-click <b>Start PDP Audit.bat</b> to start the app again."
+      "action": "the background job runner is not running; ask the person in charge to restart the app."
     },
     "offline": {
       "seen": "<b>Could not reach the server…</b>",
-      "action": "the app has stopped; double-click <b>Start PDP Audit.bat</b>, then reload the page."
+      "action": "the app is stopped or the connection is lost; ask the person in charge to restart the app, then reload the page."
     },
     "jobFailed": {
       "seen": "a job is <b>Failed</b> with a line of error text in English.",

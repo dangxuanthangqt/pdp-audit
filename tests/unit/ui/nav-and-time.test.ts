@@ -11,8 +11,8 @@ import { renderUi, seriousViolations } from './helpers';
 const sectionLabel = (key: SectionKey) => viMessages.shell.sections[key];
 
 describe('navigation model', () => {
-  it('covers the nine top-level pages from the blueprint, each with a unique route', () => {
-    expect(NAV_ITEMS.map((i) => i.href)).toEqual(['/', '/collections', '/season', '/mismatches', '/sources', '/image-check', '/rules', '/reports', '/settings']);
+  it('covers the ten top-level pages (nine from the blueprint plus the guide), each with a unique route', () => {
+    expect(NAV_ITEMS.map((i) => i.href)).toEqual(['/', '/collections', '/season', '/mismatches', '/sources', '/image-check', '/rules', '/reports', '/settings', '/guide']);
   });
 
   it('matches active paths by segment, not by prefix text', () => {

@@ -86,3 +86,14 @@ describe('shapeOf (the checker itself)', () => {
     expect(() => shapeOf('{broken')).toThrow();
   });
 });
+
+describe('guide catalog (plan 261201-2156)', () => {
+  // User decision 02/12: the app will move to a server, so the guide never says how it is started on one PC. And no
+  // user-visible text names the old tool or the "1:1" port promise.
+  it('never describes starting the app from a .bat file or its console window, nor names the old tool', () => {
+    for (const [locale, catalog] of [['vi', vi], ['en', en]] as const) {
+      const texts = [...flatten(catalog.guide as Tree)].map(([key, text]) => `${key}: ${text}`);
+      expect(texts.filter((t) => /\.bat\b|cửa sổ đen|black window|python|1:1/i.test(t)), locale).toEqual([]);
+    }
+  });
+});
