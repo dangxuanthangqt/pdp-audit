@@ -1,0 +1,67 @@
+{
+  "description": "Prepare images for Claude Code to grade, import the results into the app, and see how often Claude Code is right.",
+  "purpose": {
+    "what": "The image check compares each product's images with its title, description, Cover/Inside text and configuration, to catch images of the wrong type, with the wrong text, or from another product. Claude Code grades; the app prepares the images and stores the results.",
+    "when": "Do it after the collection has been scanned. Open it from the sidebar, or from the <b>Image checks pending</b> row on the Dashboard.",
+    "next": "Once imported, open each product to see its image results and press <b>Correct</b> or <b>Incorrect</b> for each graded item."
+  },
+  "blocks": {
+    "step1": "Step 1/3: choose the collection and the scope; the app downloads the images of the products to grade and writes the list for Claude Code. The label next to the step's name says whether a batch of images exists (<b>Batch ready</b>) or <b>Not prepared</b>.",
+    "step2": "Step 2/3 is the only task done outside the app: have Claude Code grade the images. Follow the hint lines on the page; the <b>Copy</b> button copies the command to type.",
+    "step2State": "The label next to step 2's name: no batch yet, waiting for Claude Code to grade, or how many results files exist.",
+    "step3": "Step 3/3: the app reads the results files Claude Code wrote, checks each file, then stores them. A single error in any file and nothing is stored.",
+    "batchSummary": "Once prepared, step 1 shows the time it was prepared and four figures about the batch (see the numbers section).",
+    "progress": "How many products of the chosen collection and its bubbles have image results, and how many are still pending.",
+    "accuracy": "How often Claude Code grades right, as a percentage per version of the grading instructions, worked out from the <b>Correct</b>/<b>Incorrect</b> presses on product pages."
+  },
+  "columns": {
+    "colCollection": "The <b>Main page</b> row is the chosen collection; the rows after it are its bubbles, with the bubble's name and handle.",
+    "colProducts": "The number of products in that collection as of the latest scan.",
+    "colPending": "Products with no image result, or with one but whose title, description, text, images or configuration changed since that grading.",
+    "colChecked": "A bar and the \"checked out of total\" count for that collection.",
+    "colVersion": "The version of the grading instructions Claude Code used; when the way of grading changes, the version changes. <b>No version</b>: the imported results carried no version, usually an old batch.",
+    "colJudged": "How many Correct or Incorrect verdicts there are now for results graded with that version.",
+    "colCorrect": "How many times Correct was pressed.",
+    "colIncorrect": "How many times Incorrect was pressed; above 0 it is red.",
+    "colAccuracy": "Correct divided by judged, as a rounded percentage; the colour follows the legend right below the table.",
+    "colByCheck": "Six columns, one per graded item: Product type (the right kind of product), Subject (the main character or animal matches the title), Cover text, Inside text, Feature claims (features such as lights or music visible in the images), Wrong images (images from another product). Each cell gives correct/incorrect; \"–\" means nobody has judged that item yet."
+  },
+  "controls": {
+    "collectionPick": "Choose a collection, type to search; only scanned collections with products are listed. Changing the collection updates the three steps and the progress table; the box is locked while preparing.",
+    "sentiment": "<b>All</b>, <b>Sentiment only</b> or <b>No sentiment</b>. Sentiment products are those whose Odoo configuration contains the word \"sentiment\".",
+    "limit": "Takes only the first N products in page order, after leaving out products that need no grading; empty means all. Accepts a whole number from 1 to 10,000.",
+    "onlyChanged": "Ticked by default: skips products already graded whose content has not changed. Untick it to grade those products again too.",
+    "bubbles": "Tick it to add the products of the bubbles to the same batch; a product found in several places is taken once.",
+    "prepareButton": "Starts preparing: loads a new Odoo file if there is one, downloads the images, writes the list for Claude Code. Preparing again puts the old results files away, so import the previous batch's results before preparing a new batch.",
+    "copyButton": "Copies the command in the grey box so you can paste it into Claude Code.",
+    "resultFile": "Only shown when there is more than one results file: choose to import all of them or just one. When a product is in two files, the result from the later file is used.",
+    "importButton": "Stores the results in the app; a new result replaces that product's old image result. The button is greyed out when there is no results file or an import is running.",
+    "verdicts": "These two buttons are on the product page, not on this page; see the product page guide.",
+    "retry": "Shown when the progress could not be read: press it to read again."
+  },
+  "numbers": {
+    "nOption": "The number of products in the collection as of the latest scan.",
+    "nHint": "Checked out of the total, bubbles included.",
+    "nChecked": "Products whose image result still matches their current content. Products whose configuration needs no check (subscriptions, services…) are counted here too, although they are not graded.",
+    "nPending": "Products not graded yet or whose content changed, split into sentiment and other. This number may never reach 0: products already Done or without images are still counted here, but the Prepare step skips them.",
+    "nBatchFacts": "The number of products and images in the batch. <b>Distinct images</b> counts identical images once; Claude Code only needs to look at each of them once. Images are downloaded 600 pixels wide.",
+    "nParts": "A batch of 15 products or fewer is <b>Not split</b>; a larger one is split into parts of about 25 products so Claude Code can grade them in parallel.",
+    "nSkipped": "Once prepared, the result line gives the number of products skipped and why: already Done, configuration not checked, checked and unchanged, or no images.",
+    "nImageErrors": "The number of images that could not be downloaded; Claude Code will not see them. Press Prepare again to retry the download.",
+    "nImported": "After the import: how many products were just stored, then how many are <b>Pass</b>, <b>Fail</b>, <b>Manual check</b>. Below are up to 20 products that did not pass; press a name to open it.",
+    "nAccuracyColors": "The colours of the Accuracy column follow the legend right below the table. Each item of each result keeps only its latest verdict: pressing the other button changes it, pressing the chosen button again removes it and it no longer counts. Verdicts on an earlier grading still count for the old version."
+  },
+  "states": {
+    "stEmpty": "No collection has been scanned yet, so there is nothing to grade. Press <b>Open Data sources · Jobs</b>, scan a collection, then come back.",
+    "stNotPrepared": "This collection has no batch of images yet: do step 1 first, otherwise Claude Code has nothing to grade.",
+    "stNothingToCheck": "A batch of 0 products: read the skipped line to see why. To grade already graded products again, untick the \"only products never checked\" box and prepare again.",
+    "stBatchBroken": "The batch of images on the machine is broken: press Prepare to create it again.",
+    "stNoResults": "Claude Code has not written any results file yet. If you still see this after grading, reload the page: the file list is only read again when the page opens, when the collection changes or when a job finishes.",
+    "stRefused": "No result is stored, not even from files without errors; below is every error (in English), grouped by file. Ask Claude Code to fix exactly those errors, then press <b>Import results</b> again.",
+    "stRefusedKinds": "An error can be about the whole file (unreadable, wrong layout) or about one product: a product not in the app, written twice, a graded item missing, Fail or Manual check without a reason, or an overall verdict that does not match the items.",
+    "stProgressError": "The progress could not be read: press <b>Retry</b>; if it still fails, reload the page.",
+    "stNoFeedback": "Nobody has pressed Correct/Incorrect yet: open a product that has image results and judge each item.",
+    "stCopyFailed": "The browser did not allow copying: the message shows the command, select it and copy by hand.",
+    "stLoadError": "The page could not read its data; the reason is right below. Reload the page; if it still fails, send the reason to the developer."
+  }
+}

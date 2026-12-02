@@ -7,8 +7,8 @@ import { boldName, GuideTargetLink } from './guide-target-link';
 
 // One row rhythm for the three lists. Badge rows: the badge column fits the widest label ("Thiếu tham chiếu"), stacked on
 // phones. A row whose name sits inside its sentence ("Có vấn đề") is one full-width line.
-const LIST = 'flex flex-col divide-y divide-border';
-const ROW = 'grid gap-1.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-4';
+const LIST = 'flex flex-col gap-4';
+const ROW = 'grid gap-1.5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-4';
 const EXPLANATION = 'flex max-w-[72ch] flex-col items-start gap-1 text-sm/6 text-pretty';
 
 /**
@@ -30,7 +30,7 @@ export async function GuideGlossary() {
             </span>
           </li>
         ))}
-        <li className="max-w-[72ch] py-2.5 text-sm/6 text-pretty last:pb-0">{t.rich('glossary.issues', { b: boldName })}</li>
+        <li className="max-w-[72ch] text-sm/6 text-pretty">{t.rich('glossary.issues', { b: boldName })}</li>
       </ul>
       <ul className={`${LIST} border-t border-border pt-3`}>
         {GUIDE_REVIEWS.map((review) => (
@@ -42,7 +42,7 @@ export async function GuideGlossary() {
       </ul>
       <ul className={`${LIST} border-t border-border pt-3`}>
         {GUIDE_OTHER_LABELS.map(({ id, to }) => (
-          <li key={id} className={`${EXPLANATION} py-2.5 first:pt-0 last:pb-0`}>
+          <li key={id} className={EXPLANATION}>
             <span>{t.rich(`glossary.${id}`, { b: boldName })}</span>
             {to ? <GuideTargetLink to={to} look="text" /> : null}
           </li>

@@ -1,0 +1,39 @@
+{
+  "description": "The table of upcoming occasions: what each column and each figure means, and what to do when the holiday calendar is stale.",
+  "purpose": {
+    "what": "Season lists the occasions in the next 90 days, nearest first, so you know which season's products to check first. This table is the same as the <b>Priority – upcoming seasons</b> block on the Dashboard.",
+    "twoParts": "Each occasion has two parts: A is the collections on sale whose name matches the occasion's keywords; B is the Odoo products with this occasion, on sale on the site, but in none of the part A collections. A product sits in one part only, and the collection comes first.",
+    "next": "Press an occasion's name to open its page, scan the part A collections and check part B."
+  },
+  "blocks": {
+    "panel": "The only block on the page; the top right of the title gives how many days ahead it looks (90 by default).",
+    "sources": "Where the holiday dates come from and on which day they were fetched. \"calendar rules\" are the occasions the app works out from calendar rules, with no network needed.",
+    "undated": "A line under the table, shown only when no source returned a date for an occasion this year or next. The app does not guess dates for these occasions."
+  },
+  "columns": {
+    "colOccasion": "The occasion's name as in Odoo (in English); if the calendar calls it something else, the calendar's name is in brackets. Press it to open the occasion's page.",
+    "colDate": "The occasion's date or date range (months in English). Hover to see the source; when another source gives a different date, a small \"other source\" line appears.",
+    "colLeft": "How long until the occasion, in English: \"tomorrow\", \"in 14 days\", \"today\", or \"in progress (until …)\" while it is on.",
+    "colCollections": "The number of part A collections, with their total products (PDP), Fail count and Done percentage once the product lists are loaded. Press it to open the list of collections with their products, Fail, Done, or <b>not scanned</b>.",
+    "colPartB": "The number of part B products of the occasion; press it to open the occasion's page."
+  },
+  "controls": {
+    "refreshHolidays": "Fetches the holiday dates again for last year, this year and next year; a source that fails keeps the dates it gave last time. When the calendar is stale, the button moves into the warning banner.",
+    "expandCollections": "Press the cell in the Seasonal collections column to open or close the list; press a collection's name to open it."
+  },
+  "numbers": {
+    "window": "An occasion is in the table if at least one of its days falls between today and 90 days from now; an occasion in progress still shows, a past one does not.",
+    "pdp": "PDP is the number of different products across all part A collections (a product in two collections counts once). \"Fail\" counts products not yet Done with a Fail row; the Done percentage = products Done divided by PDP.",
+    "notLoaded": "The number of part A collections whose product list was never read.",
+    "partB": "Counts Odoo products that are enabled for online sale, have this occasion, were in the last catalog read and are in no part A collection. Configurations that are not checked are left out.",
+    "approx": "Shown when a part A collection's list was never read or is older than 24 hours: the part B count may be off. Open the occasion's page and press <b>Refresh lists and check</b>."
+  },
+  "states": {
+    "stale": "A yellow banner when the holiday calendar was fetched 7 or more full days ago, misses a year that is needed, or was never fetched. Occasion dates may have changed; press <b>Refresh holiday calendar</b> in the banner.",
+    "sourceErrors": "A calendar source did not answer (the reason is in English in the banner). That source's previous dates are still used; try <b>Refresh holiday calendar</b> later.",
+    "noneInWindow": "No occasion falls in the days ahead: no season to prepare for.",
+    "undatedAction": "Some occasions have no date: try <b>Refresh holiday calendar</b>; if they are still there, tell the developer.",
+    "rulesInvalid": "The <b>Refresh holiday calendar</b> button is locked until the rules are valid.",
+    "loadError": "Reload the page; if it still fails, send the error to the developer."
+  }
+}

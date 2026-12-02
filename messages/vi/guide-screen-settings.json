@@ -1,0 +1,34 @@
+{
+  "description": "Xem cấu hình app đang dùng và sao lưu dữ liệu.",
+  "purpose": {
+    "what": "Màn này cho biết app quét trang nào, gọi nhanh tới đâu, đọc file Odoo theo cột nào và dùng ngưỡng nào. Mọi giá trị chỉ để xem; việc duy nhất làm được là sao lưu.",
+    "when": "Vào để sao lưu, hoặc khi lập trình viên hỏi cấu hình. Muốn đổi giá trị thì báo lập trình viên; cột Odoo và ngưỡng thì xem ở <b>Quy tắc</b>."
+  },
+  "blocks": {
+    "connection": "Địa chỉ cửa hàng, tốc độ gọi, thời gian giữ trang sản phẩm đã tải, và khoá riêng để qua Cloudflare.",
+    "machine": "Múi giờ, nơi app cất dữ liệu và file database. Hai dòng đường dẫn chỉ để lập trình viên tra khi hỗ trợ.",
+    "backup": "Nút sao lưu. Chữ nhỏ cạnh tên khối cho biết bản sao nằm ở đâu và app chỉ giữ các bản mới nhất.",
+    "odooColumns": "Mỗi dòng một cặp: tên trường app dùng (trái) và tên cột trong file Odoo (phải). App đọc file Odoo theo bảng này, thiếu cột thì file bị từ chối.",
+    "thresholds": "Hai mốc dùng khi chấm giá và mô tả (xem mục con số). Khối này ẩn khi quy tắc đang lỗi.",
+    "ruleErrors": "Khi quy tắc lỗi, cuối trang có khung chữ tiếng Anh liệt kê từng lỗi; gửi khung này cho lập trình viên."
+  },
+  "controls": {
+    "backupButton": "Tạo ngay một bản sao toàn bộ dữ liệu app, kiểm tra bản sao có lành không, rồi xoá bớt bản cũ, chỉ giữ các bản mới nhất. Bấm được cả khi đang có job chạy.",
+    "backupResult": "Xong thì dưới nút hiện tên bản sao, dung lượng và kết quả kiểm tra; \"ok\" là bản sao lành. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
+  },
+  "numbers": {
+    "nStoreUrl": "Trang web app quét; bình thường là lovepop.com.",
+    "nRate": "App gọi lovepop.com tối đa 2 lần mỗi giây; gọi nhanh hơn từng bị chặn 429.",
+    "nPdpHtml": "Trang sản phẩm đã tải được dùng lại trong 2 giờ: quét lại trong 2 giờ thì không tải lại trang đó. Giữ ngắn vì nhãn khuyến mãi trên site đổi nhanh.",
+    "nSecret": "Khoá riêng IT cấp để Cloudflare của lovepop.com cho công cụ đi qua; màn chỉ hiện trạng thái, không bao giờ hiện khoá. <b>Chưa cấu hình</b>: công cụ gọi như khách thường; <b>Có cấu hình nhưng sai định dạng</b>: job quét sẽ báo lỗi, báo lập trình viên.",
+    "nTimezone": "Múi giờ dùng để tính ngày lễ và khoảng 90 ngày sắp tới ở màn Season.",
+    "nOldSkuMax": "Dòng old_sku_max: SKU có phần số không lớn hơn mốc này là SKU cũ; quy tắc giá và mô tả nào phân biệt mẫu cũ, mẫu mới thì dùng mốc này.",
+    "nWreathNewMin": "Dòng wreath_new_min: wreath có số CP từ mốc này trở lên tính giá mới."
+  },
+  "states": {
+    "stBackupFailed": "Thông báo đỏ kèm lý do; chưa có bản sao mới. Bấm lại; vẫn lỗi thì gửi lý do cho lập trình viên.",
+    "stColumnsUnreadable": "Bảng cột Odoo trong quy tắc đang lỗi, app không đọc được file Odoo mới. Báo lập trình viên; chi tiết ở trang Quy tắc.",
+    "stRulesInvalid": "Khối <b>Ngưỡng chung</b> biến mất và cuối trang có khung lỗi tiếng Anh: quy tắc đang lỗi. Báo lập trình viên.",
+    "stLoadError": "Trang không đọc được cấu hình, lý do hiện ngay dưới. Tải lại trang; vẫn lỗi thì gửi lý do cho lập trình viên."
+  }
+}

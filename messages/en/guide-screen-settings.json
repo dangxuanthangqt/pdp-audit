@@ -1,0 +1,34 @@
+{
+  "description": "See the configuration the app uses and back up its data.",
+  "purpose": {
+    "what": "This page shows which site the app scans, how fast it calls it, which columns it reads in the Odoo file and which thresholds it uses. Every value is read only; the one thing you can do here is a backup.",
+    "when": "Come here to make a backup, or when the developer asks about the configuration. To change a value, ask the developer; for Odoo columns and thresholds, see <b>Rules</b>."
+  },
+  "blocks": {
+    "connection": "The store address, the call rate, how long downloaded product pages are kept, and the private key that lets the tool through Cloudflare.",
+    "machine": "The time zone, where the app keeps its data, and the database file. The two path lines are only for the developer to look up when helping.",
+    "backup": "The backup button. The small text next to the block's name says where the copies go and that the app keeps only the newest ones.",
+    "odooColumns": "One pair per row: the field name the app uses (left) and the column name in the Odoo file (right). The app reads the Odoo file by this table; a missing column gets the file rejected.",
+    "thresholds": "Two limits used when grading price and description (see the numbers section). This block is hidden while the rules have errors.",
+    "ruleErrors": "While the rules have errors, the bottom of the page has a box in English listing each error; send that box to the developer."
+  },
+  "controls": {
+    "backupButton": "Makes a copy of all the app's data right away, checks the copy is sound, then deletes older copies and keeps only the newest ones. It works even while a job is running.",
+    "backupResult": "When it is done, the copy's name, size and check result show under the button; \"ok\" means the copy is sound. Now and then, ask the person in charge to copy the backups to another place."
+  },
+  "numbers": {
+    "nStoreUrl": "The website the app scans; normally lovepop.com.",
+    "nRate": "The app calls lovepop.com at most 2 times per second; calling faster has been blocked with 429 before.",
+    "nPdpHtml": "A downloaded product page is reused for 2 hours: a rescan within 2 hours does not download that page again. It is kept short because promotion labels on the site change quickly.",
+    "nSecret": "A private key IT gives so lovepop.com's Cloudflare lets the tool through; the page shows only its state, never the key. <b>Not configured</b>: the tool calls like an ordinary visitor; <b>Configured but malformed</b>: scan jobs will report an error, tell the developer.",
+    "nTimezone": "The time zone used to work out holidays and the next 90 days on the Season page.",
+    "nOldSkuMax": "The old_sku_max row: a SKU whose number part is not above this limit is an old SKU; price and description rules that tell old designs from new ones use this limit.",
+    "nWreathNewMin": "The wreath_new_min row: wreaths with a CP number from this limit up use the new price."
+  },
+  "states": {
+    "stBackupFailed": "A red message with the reason; no new copy was made. Press again; if it still fails, send the reason to the developer.",
+    "stColumnsUnreadable": "The Odoo column table in the rules has errors, so the app cannot read a new Odoo file. Tell the developer; details are on the Rules page.",
+    "stRulesInvalid": "The <b>Shared thresholds</b> block disappears and the bottom of the page has an error box in English: the rules have errors. Tell the developer.",
+    "stLoadError": "The page could not read the configuration; the reason is right below. Reload the page; if it still fails, send the reason to the developer."
+  }
+}

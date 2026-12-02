@@ -1,0 +1,62 @@
+{
+  "name": "A product",
+  "description": "How to read a product page: every check row, the Wrong rule box, the image check result, site and Odoo data, history.",
+  "purpose": {
+    "what": "A close look at one product: every check row unfolded, reporting a wrong rule, grading the image check result, comparing site data with Odoo and seeing the review history.",
+    "from": "Open it by pressing a product name in a collection or an occasion. The <b>Products</b> step of the trail at the top leads to <b>Collections</b>, because the app has no product list of its own."
+  },
+  "blocks": {
+    "header": "Opens the product on lovepop.com in a new tab. Next to it are the product name and the SKU · configuration · license line.",
+    "inCollections": "The collections that contain this product; press a name to open the collection.",
+    "reopenedBanner": "The product was Done but its content changed, so it reopened by itself; the banner lists the changes in English.",
+    "fixedBanner": "Lists the checks you set to <b>Fixed</b> that still give <b>Fail</b> on a later check: fix them again on the site or in Odoo, or change the review.",
+    "donePanel": "The product's overall result, the <b>Done</b> button (or <b>Undo Done</b>) and the Done note box, as on the product's first row in a collection. The difference: after Done the product stays on the page.",
+    "checksPanel": "A table of every check row of the product, passing rows not folded; the number next to the title is the number of rows.",
+    "imagePanel": "The image check result compared with the product's description, and where you grade whether Claude Code was right or wrong.",
+    "imagesPanel": "Every image of the product on the site; press one to see it large.",
+    "sitePanel": "The data the app uses: name, SKU, handle, price, compare-at price, stock, Flash Sale, Cover, Inside, description. Only Configuration and License come from Odoo.",
+    "odooPanel": "Every field of the product in the loaded Odoo file, with the field names in English, sorted A→Z; long values scroll inside their box.",
+    "historyPanel": "The latest check and the latest review of each row; the row with the newest change is on top."
+  },
+  "columns": {
+    "colCheck": "The check's name, as in the collection table.",
+    "colSite": "Same as the column of the same name in a collection.",
+    "colRule": "Same as the column of the same name in a collection, with <b>Details</b>.",
+    "colResult": "Same as the column of the same name in a collection.",
+    "colReview": "Choose a review, saved at once; exactly as in a collection, and shown in every collection that has this product.",
+    "colNote": "A note for the row, saved automatically as in a collection.",
+    "colRuleWrong": "Tick it when the rule itself is wrong, not the product. The automatic result does not change; the row is marked <b>Rule reported as wrong</b> and goes into the <b>Wrong rule</b> list in <b>Reports</b> for the person who keeps the rules.",
+    "colHistCheck": "The check's name.",
+    "colCheckedAt": "Date and time of the latest automatic check; \"–\" if never checked.",
+    "colCurrent": "The current automatic result.",
+    "colHistReview": "The current review (<b>Not reviewed</b> if none), with <b>Result changed since the review</b> when the result differs from the time of the review.",
+    "colReviewedAt": "Date and time the review was last saved.",
+    "colAtReview": "The automatic result when you chose the review; compare it with <b>Current result</b> to see what changed."
+  },
+  "controls": {
+    "doneButton": "As in a collection: the product is not checked again on a scan. On this page the product stays visible and the box adds \"Done at …\".",
+    "undoDone": "The app asks first; once Done is removed, the product is checked again on the next scan.",
+    "ruleWrongToggle": "Untick it to take the report back. The message <b>Rule reported as wrong</b> or <b>Wrong-rule report removed</b> tells you it was saved.",
+    "verdict": "For each part Claude Code graded (Product type, Subject, Cover text, Inside text, Feature claims, Wrong images), press <b>Correct</b> if it graded right and <b>Incorrect</b> if it graded wrong; press the chosen button again to remove it. The verdict belongs to the current image check and is used for the accuracy on the <b>Image check</b> screen.",
+    "imageNote": "After choosing Correct or Incorrect a note box appears (optional); type and press this button.",
+    "details": "Opens the basis of the row; in the <b>Image verdicts</b> box it shows each part Claude Code graded.",
+    "gallery": "Press an image to open the large view; two arrow buttons turn the images."
+  },
+  "numbers": {
+    "numRows": "17 automatic checks on price, title and description plus 1 image row.",
+    "numWorst": "The label in the <b>Done</b> box is the worst result among all rows, worked out as in a collection.",
+    "numImage": "The image row is <b>Pending</b> before the image check, or when the title, description, Cover, Inside, image list or configuration changed after the check (the reason gives the date of the previous check and its result). <b>Skipped</b> when the configuration is not image-checked; otherwise it is the result Claude Code gave.",
+    "numFlash": "Flash Sale shows <b>Yes</b>, <b>No</b>, or <b>Unknown (PDP page not loaded)</b> when the app has not read the product page.",
+    "numLicense": "License shows Non-license when no license name could be taken from Odoo.",
+    "numHistoryOrder": "The History table is sorted by each row's latest moment: check time or review time, whichever is later."
+  },
+  "states": {
+    "notInOdoo": "Load the latest Odoo file in <b>Data sources · Jobs</b> and scan the collection again; if nothing changes, check the SKU on the site and in Odoo.",
+    "imageNotChecked": "The <b>Image verdicts</b> box has only the <b>Pending</b> label and an English reason, with no Correct/Incorrect buttons: the product's images were not checked yet. Follow the <b>Image check</b> screen.",
+    "feedbackReadFailed": "The saved verdicts could not be read; press <b>Retry</b> right next to it.",
+    "noImages": "The site has no image for this product yet.",
+    "ruleWrongFailed": "The <b>Wrong rule</b> box goes back to how it was; tick it again to retry.",
+    "notFound": "The page shows a 404 (in English) when the address has a handle the app has not stored. Open the product again from its collection, or scan the collection that holds it first.",
+    "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong."
+  }
+}

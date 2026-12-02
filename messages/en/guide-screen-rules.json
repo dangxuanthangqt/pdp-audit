@@ -1,0 +1,137 @@
+{
+  "description": "What the app checks products against, where the rules have problems and which new values Odoo has.",
+  "purpose": {
+    "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. The page is read only, with no edit button; if a rule looks wrong, tell the developer.",
+    "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
+    "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
+    "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
+    "origin": "The rules come from the <b>Original rules file</b> set. When an original file changes, the app imports it again and writes a <b>Synced from the original files</b> row in the <b>History</b> tab.",
+    "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again."
+  },
+  "productTypes": {
+    "tables": {
+      "prices": "Price table (in an opened row)"
+    },
+    "blocks": {
+      "ptProfile": "Each product type is the set of rules for one Odoo configuration, e.g. Bouquet. The app reads the product's configuration in the Odoo file, then uses the product type of the same name to check price, title and description.",
+      "ptGroupRow": "The row of group buttons just under the four tabs: all, then each group (<b>Cards</b>, <b>Floral</b>, <b>Pack / bundle</b>…); the number in brackets is the number of product types.",
+      "ptTable": "Every product type, one row per type, in the order of the original rules. When you filter a group, the table title becomes the group's name.",
+      "ptOpenRow": "Press a configuration name to open its row, press again to close. The price table is on the left; on the right are the name, description, notes, the rules that apply and the latest changes.",
+      "ptName": "How the title is checked (<b>Own patterns</b>, <b>Shared pattern set</b> or <b>Name not checked</b>) and the patterns. The button with a shared set's name opens that set in <b>Shared settings</b>.",
+      "ptDesc": "How the Cover and Inside lines are checked for this type; what each value means is under the <b>Cover / Inside</b> column.",
+      "ptNotes": "English notes that come with the product type, if any.",
+      "ptCatalog": "The codes of the active rules that apply to this type. Hover a code to see its name, press it to open the rule in <b>Rule catalog</b>.",
+      "ptRecent": "Up to the 5 latest changes of the product type: when, from which source, what changed (<b>whole unit</b> means the whole product type). <b>See the history of this product type</b> opens the <b>History</b> tab already filtered on it.",
+      "ptIssues": "Errors or warnings of the product type show right under the cell they are about, with their code and an English sentence."
+    },
+    "columns": {
+      "colConfiguration": "The configuration name exactly as in Odoo. The small line below is the row's code, used to link straight to the product type.",
+      "colGroup": "The product type's group. This column is hidden while you view one group.",
+      "colPriceMethod": "How the reference price is found (see the figures section below). A dash means the product type has no price part.",
+      "colNamePattern": "The shared pattern set's name (such as pack), or the first own pattern with \"+N\" when N more follow. A dash means no pattern.",
+      "colCoverInside": "<b>Automatic</b>: the app decides, single cards (e.g. Lovepop Card) need Cover and Inside lines; <b>Required</b>: always needed; <b>Exempt</b>: not checked; <b>Exempt for old SKUs</b>: cards with a SKU number of 5000 or below are not checked; <b>Front only</b>: a Front line is needed instead of Cover/Inside. A missing line gives <b>Manual check</b>, never <b>Fail</b>.",
+      "colWarnings": "Errors plus warnings of the product type; an empty cell means none. Open the row to read each one.",
+      "colPriceRow": "The first column carries the table's name (<b>Prices</b>, <b>Packs</b>, <b>Variants by title</b>…); each row is a variant, pack or size, sometimes with small text such as \"size: 3\".",
+      "colNonLicense": "Non-license column: the price for products without a license.",
+      "colLicense": "License column: the price for licensed products. \"old $26 · new $24\" is a price by SKU age: SKU numbers of 5000 or below use the old price."
+    },
+    "controls": {
+      "ctlGroup": "Press a group to see only that group; press <b>All</b> to see every group again. A group with no product type has no button.",
+      "ctlAudit": "<b>Audited</b>: types the app checks for price, title and description. <b>Not audited</b>: types the app leaves out, every item gives <b>Skipped</b>.",
+      "ctlSearch": "Type part of a configuration name, upper or lower case alike; the table filters as soon as you stop typing.",
+      "ctlClear": "Appears while filtering; clears the <b>Audit</b> box and the search, keeps the chosen group. Filters live in the page address, so a link you send shows the same table."
+    },
+    "numbers": {
+      "numCounts": "The number in brackets on the group row counts every product type of the group, whatever the <b>Audit</b> box or the search. The number next to the table title is the rows shown after every filter.",
+      "numCompare": "A site price equal to the reference price gives <b>Pass</b>, a higher one <b>Fail</b>. Lower: an old SKU (SKU number of 5000 or below) gives <b>Pass</b>, a new SKU, or one whose age cannot be told, <b>Manual check</b>. No reference price for the product's license type gives <b>No reference</b>.",
+      "numMethods": "The <b>Price method</b> column has eight ways to find the reference price, from <b>Fixed price</b> (one non-license price, one license price) to <b>By similar products</b> (the most common selling price among similar products on the site), and the result of each is in the matching PRICE-REF rule in <b>Rule catalog</b>.",
+      "numNullPrice": "<b>Not confirmed</b>: nobody has settled this price; <b>Not sold in this version</b>: this type is not sold in that version. Both mean there is no price to compare, so products of that type give <b>No reference</b> for the price.",
+      "numExtraPrice": "A row labelled <b>Manual check</b> under the price table is an extra allowed price: a site price exactly equal to it gives <b>Manual check</b> instead of <b>Fail</b> (e.g. Bouquet & Sentiment Card $26). In the <b>Variants by title</b> table, a title with a keyword such as Grand Bouquet uses that keyword's own price."
+    },
+    "states": {
+      "ptEmpty": "No product type matches the chosen group, <b>Audit</b> box and search. Remove some filters or press <b>Clear filters</b>.",
+      "ptNoProfile": "A product whose configuration is not in this table gives <b>No reference</b> for price and title. Those configurations are listed in the <b>History</b> tab, in the <b>New Odoo values</b> panel."
+    }
+  },
+  "catalog": {
+    "blocks": {
+      "catAreaRow": "A row of buttons by group: <b>Pre-check</b>, <b>Price</b>, <b>Name</b>, <b>Description</b>, <b>Season</b>, <b>Image</b>; the number in brackets is the number of rules. Press one to scroll to that group.",
+      "catPreCheck": "Rules checked first, which can give a whole set of items <b>Skipped</b> or <b>Manual check</b>, e.g. a type not audited, a Flash Sale item, a product missing from the Odoo file.",
+      "catCard": "One block per rule: its code (such as PRICE-COMPARE), status, English name, the check items it grades (the same names as the check column in a collection), then a sentence on what the rule is for. A link to a rule code opens that exact block.",
+      "catIssues": "Catalog errors (if any) show at the top of the page and under the rule concerned. They only inform and never stop a scan."
+    },
+    "controls": {
+      "catStatus": "A rule the app is using. <b>Off</b> is a rule no longer used and not listed among the rules that apply to a product type; no rule is off at the moment.",
+      "catOutcomes": "Each row is a possible result (<b>Pass</b>, <b>Fail</b>, <b>Manual check</b>…) and when it happens. This is the quickest place to understand why a check row got its result.",
+      "catAppliesTo": "<b>Every audited product type</b>, <b>Product types not audited</b>, or only product types with one price method, with the number of product types. Press it to open the list, press a product type's name to open it in <b>Product types</b>.",
+      "catParams": "Settings the rule uses. A button starting with shared: opens the exact key in <b>Shared settings</b> (e.g. the old SKU threshold); a button starting with profile: opens <b>Product types</b>, because the value sits in each product type.",
+      "catParamInvalid": "Shown after a parameter the app cannot read; tell the developer."
+    },
+    "numbers": {
+      "catCounts": "The number on the button row and next to a group's name is the number of rules in the group. The number in <b>Applies to</b> is how many product types the rule applies to: general rules apply to every audited product type, price method rules only to audited product types with that method."
+    },
+    "states": {
+      "catEmptyArea": "A group with no rule has no button and no panel."
+    }
+  },
+  "shared": {
+    "blocks": {
+      "shRow": "A row of eight buttons, press one to scroll to that part. Each part is a panel; the grey line next to the title says what it holds, and inside are the keys (English names) and their values.",
+      "shThresholds": "Thresholds used by many rules: the highest SKU number still counted as old (now 5000), the wreath age cut-off (5000), the minimum words in a description paragraph (12).",
+      "shRecent": "At the end of each panel, as for product types. <b>See history</b> opens the <b>History</b> tab filtered on that part."
+    },
+    "columns": {
+      "colSharedKey": "The first column of every table in this tab: the row's name, e.g. an occasion or a pattern set. The other columns keep their English names as in the rules; numbered lists keep the saved order."
+    },
+    "states": {
+      "shNotSet": "The key has no value. If a whole part shows only this, the part could not be read; the reason is at the top of the panel, tell the developer."
+    }
+  },
+  "history": {
+    "blocks": {
+      "hiIssues": "Every current error and warning of the rules, grouped by code; the <b>Error</b> group comes before the <b>Warning</b> group. Press a group to see each row; rows link to the exact product type or settings part.",
+      "hiOdoo": "Values in the Odoo file that the rules do not mention yet, and configurations without a product type. The Dashboard brings you here when it reports new values; the small line at the top is the Odoo file in use.",
+      "hiSets": "Every change to the rules, newest first, 50 per page.",
+      "hiSourceFiles": "The original files the app imports the rules from, read only. Each row: file name, what the file holds, <b>Valid</b> or <b>Wrong format</b>, last edit time; press it to see the content."
+    },
+    "columns": {
+      "colField": "The Odoo field: <b>Configuration</b>, <b>Recipient</b>, <b>Occasion</b>, <b>License</b>…; the small line below is the original field name.",
+      "colValue": "The value exactly as in Odoo.",
+      "colProducts": "Products with this value the last time the app saw it; for a configuration without a product type, products in the Odoo file in use.",
+      "colNote": "<b>No product type</b>: the configuration is not in <b>Product types</b> yet, so its products give <b>No reference</b> for price and title. <b>New</b>: an Odoo load found a value the rules do not mention; <b>Only in an older load</b>: the file in use no longer has this value.",
+      "colId": "The change set's number.",
+      "colAt": "When the change was recorded.",
+      "colActor": "Who made the change. An automatic sync shows the system's name instead of a person.",
+      "colSource": "<b>Synced from the original files</b>: imported automatically when an original file changes; <b>Upgrade</b>: the app moved the stored rules to a newer format. The small code line below is for the developer to compare.",
+      "colReason": "Why it changed. Reasons the app writes itself follow the app language; reasons typed by a person stay as typed.",
+      "colChangeCount": "How many places changed in that set.",
+      "colOpen": "Shows the details of that set right under the row; press <b>Close</b> to fold it. One change set can be open at a time."
+    },
+    "controls": {
+      "ctlUnit": "Choose a product type or shared settings part (type to search) to see only the changes that touch it; opened details then show only that part.",
+      "ctlSource": "Shows only the changes from one source.",
+      "ctlPager": "<b>Previous page</b> and <b>Next page</b> appear only when there are more than 50 change sets.",
+      "ctlSourceFile": "Press a file name to see its content exactly as stored, press again to close. A file in <b>Wrong format</b> opens by itself with its error line."
+    },
+    "numbers": {
+      "numIssues": "The number next to <b>Current errors and warnings</b> is the total of error and warning rows; the number next to each code is its rows. Info-only items are not shown here.",
+      "numOdoo": "The panel lists up to 50 values; when there are more, the number next to the title gives listed out of total. Sorted by field, and within a field the values with most products first.",
+      "numSets": "The number next to <b>Change sets</b> is the total number of sets matching the filters."
+    },
+    "states": {
+      "hiNoIssues": "The rules have no errors or warnings; nothing to do.",
+      "hiNewValues": "There are rows in <b>New Odoo values</b>: if one is a real item to check (above all a <b>No product type</b> row), ask the developer to add rules. Until then, those products give <b>No reference</b>.",
+      "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
+      "hiNoChanges": "No change matches the filters; change or remove them.",
+      "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered.",
+      "hiFileInvalid": "An original file in the wrong format stops the next import, and the Rules page shows a yellow banner (see the shared situations below). Tell the developer and send the file's error line."
+    }
+  },
+  "states": {
+    "stStale": "The latest rules import failed: the page still shows the last good rules, but scans and checks are paused so nothing is graded against old rules; loading the Odoo file still works. Tell the developer and send the English text box in the banner.",
+    "stEmpty": "The app has no rules: the tables are empty and scans cannot run. Tell the developer right away.",
+    "stInvalid": "Part of the rules has a blocking error, so scan and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can scan again.",
+    "stLoadError": "The page could not read its data; the line below gives the reason. Reload the page; if it still fails, send the reason to the developer.",
+    "stRuleWrong": "If a rule looks wrong and this page cannot edit it: on the product page, tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
+  }
+}

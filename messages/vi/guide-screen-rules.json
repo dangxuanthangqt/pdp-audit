@@ -1,0 +1,137 @@
+{
+  "description": "Xem app đang chấm sản phẩm theo quy tắc nào, quy tắc đang lỗi ở đâu và Odoo có giá trị gì mới.",
+  "purpose": {
+    "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Trang chỉ để xem, không có nút sửa; thấy quy tắc sai thì báo lập trình viên.",
+    "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
+    "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
+    "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
+    "origin": "Quy tắc lấy từ bộ <b>File quy tắc gốc</b>. Khi file gốc đổi, app tự nhập lại và ghi một dòng <b>Đồng bộ từ file gốc</b> ở thẻ <b>Lịch sử</b>.",
+    "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại."
+  },
+  "productTypes": {
+    "tables": {
+      "prices": "Bảng giá (trong dòng mở)"
+    },
+    "blocks": {
+      "ptProfile": "Mỗi hồ sơ là bộ quy tắc của một cấu hình trong Odoo, ví dụ Bouquet. App đọc cấu hình của sản phẩm trong file Odoo rồi dùng hồ sơ cùng tên để chấm giá, tên và mô tả.",
+      "ptGroupRow": "Hàng nút nhóm ngay dưới bốn thẻ: tất cả và từng nhóm (<b>Thiệp</b>, <b>Hoa</b>, <b>Pack / bundle</b>…), số trong ngoặc là số hồ sơ.",
+      "ptTable": "Bảng mọi hồ sơ, mỗi dòng một loại sản phẩm, theo thứ tự trong quy tắc gốc. Khi lọc một nhóm, tiêu đề bảng đổi thành tên nhóm.",
+      "ptOpenRow": "Bấm tên cấu hình để mở dòng, bấm lần nữa để đóng. Bên trái là bảng giá; bên phải là tên, mô tả, ghi chú, quy tắc áp dụng và thay đổi gần nhất.",
+      "ptName": "Kiểu kiểm tên (<b>Mẫu riêng</b>, <b>Bộ mẫu chung</b> hoặc <b>Không kiểm tên</b>) và các mẫu tên. Nút tên bộ mẫu chung mở bộ đó ở <b>Cấu hình chung</b>.",
+      "ptDesc": "Cách kiểm dòng Cover và Inside của loại này; nghĩa từng giá trị xem ở cột <b>Cover / Inside</b>.",
+      "ptNotes": "Ghi chú tiếng Anh đi kèm hồ sơ, nếu có.",
+      "ptCatalog": "Mã các quy tắc đang dùng áp cho loại này. Rê chuột lên mã để xem tên, bấm để mở quy tắc ở <b>Danh mục quy tắc</b>.",
+      "ptRecent": "Tối đa 5 lần đổi mới nhất của hồ sơ: lúc nào, nguồn nào, đổi chỗ nào (<b>cả đơn vị</b> là cả hồ sơ). <b>Xem lịch sử của hồ sơ này</b> mở thẻ <b>Lịch sử</b> đã lọc sẵn hồ sơ này.",
+      "ptIssues": "Lỗi hay cảnh báo của hồ sơ hiện ngay dưới ô nó nói tới, kèm mã và câu tiếng Anh."
+    },
+    "columns": {
+      "colConfiguration": "Tên cấu hình đúng như trong Odoo. Dòng nhỏ bên dưới là mã của dòng, dùng khi link thẳng tới hồ sơ.",
+      "colGroup": "Nhóm của hồ sơ. Cột này ẩn khi bạn đang xem một nhóm.",
+      "colPriceMethod": "Cách tìm giá chuẩn (xem phần con số bên dưới). Dấu – là hồ sơ không có phần giá.",
+      "colNamePattern": "Tên bộ mẫu chung (như pack), hoặc mẫu riêng đầu tiên kèm \"+N\" khi còn N mẫu nữa. Dấu – là không có mẫu.",
+      "colCoverInside": "<b>Tự xác định</b>: app tự xét, thẻ đơn (ví dụ Lovepop Card) phải có dòng Cover và Inside; <b>Bắt buộc</b>: luôn phải có; <b>Miễn</b>: không xét; <b>Miễn với SKU cũ</b>: thẻ có số SKU từ 5000 trở xuống không xét; <b>Chỉ mặt trước</b>: cần dòng Front thay cho Cover/Inside. Thiếu dòng cần có thì ra <b>Kiểm thủ công</b>, không bao giờ ra <b>Lỗi</b>.",
+      "colWarnings": "Số lỗi cộng số cảnh báo của hồ sơ; ô trống là không có. Mở dòng để đọc từng cái.",
+      "colPriceRow": "Cột đầu mang tên bảng (<b>Giá</b>, <b>Các pack</b>, <b>Biến thể theo tên</b>…); mỗi dòng là một biến thể, gói hay cỡ, có khi kèm chữ nhỏ như \"size: 3\".",
+      "colNonLicense": "Cột Non-license: giá cho sản phẩm không bản quyền.",
+      "colLicense": "Cột License: giá cho sản phẩm có bản quyền. \"old $26 · new $24\" là giá theo tuổi SKU: số SKU từ 5000 trở xuống dùng giá old."
+    },
+    "controls": {
+      "ctlGroup": "Bấm một nhóm để chỉ xem nhóm đó; bấm <b>Tất cả</b> để xem lại mọi nhóm. Nhóm không có hồ sơ nào thì không có nút.",
+      "ctlAudit": "<b>Có audit</b>: loại app kiểm giá, tên, mô tả. <b>Không audit</b>: loại app bỏ qua, mọi mục ra <b>Bỏ qua</b>.",
+      "ctlSearch": "Gõ một phần tên cấu hình, không cần đúng hoa thường; bảng lọc ngay khi bạn ngừng gõ.",
+      "ctlClear": "Hiện khi đang lọc; bỏ ô <b>Audit</b> và ô tìm, giữ nhóm đang chọn. Bộ lọc nằm trong địa chỉ trang, nên gửi link là người khác thấy đúng bảng đó."
+    },
+    "numbers": {
+      "numCounts": "Số trong ngoặc ở hàng nút nhóm đếm mọi hồ sơ của nhóm, không đổi theo ô <b>Audit</b> hay ô tìm. Số cạnh tiêu đề bảng là số dòng đang hiện sau mọi bộ lọc.",
+      "numCompare": "Giá site bằng giá chuẩn thì <b>Đạt</b>, cao hơn thì <b>Lỗi</b>. Thấp hơn: SKU cũ (số SKU từ 5000 trở xuống) thì <b>Đạt</b>, SKU mới hoặc không xác định được tuổi SKU thì <b>Kiểm thủ công</b>. Không có giá chuẩn cho loại bản quyền của sản phẩm thì <b>Thiếu tham chiếu</b>.",
+      "numMethods": "Cột <b>Cách tính giá</b> có tám cách tìm giá chuẩn, từ <b>Giá cố định</b> (một giá non-license, một giá license) tới <b>Theo sản phẩm cùng loại</b> (giá bán gặp nhiều nhất trong nhóm cùng loại trên site), và kết quả từng cách xem ở quy tắc PRICE-REF tương ứng trong <b>Danh mục quy tắc</b>.",
+      "numNullPrice": "<b>Chưa xác nhận</b>: chưa ai chốt giá này; <b>Không bán bản này</b>: loại này không bán bản đó. Cả hai đều là không có giá để so, nên sản phẩm loại đó ra <b>Thiếu tham chiếu</b> ở mục giá.",
+      "numExtraPrice": "Dòng có nhãn <b>Kiểm thủ công</b> dưới bảng giá là giá được phép riêng: giá site đúng bằng số đó thì ra <b>Kiểm thủ công</b> thay vì <b>Lỗi</b> (ví dụ Bouquet & Sentiment Card $26). Bảng <b>Biến thể theo tên</b>: tiêu đề có từ khoá như Grand Bouquet thì dùng giá riêng của từ khoá."
+    },
+    "states": {
+      "ptEmpty": "Không hồ sơ nào khớp nhóm, ô <b>Audit</b> và ô tìm đang chọn. Bỏ bớt bộ lọc hoặc bấm <b>Xóa bộ lọc</b>.",
+      "ptNoProfile": "Sản phẩm có cấu hình không có trong bảng này thì giá và tên ra <b>Thiếu tham chiếu</b>. Danh sách các cấu hình đó nằm ở thẻ <b>Lịch sử</b>, khung <b>Giá trị Odoo mới</b>."
+    }
+  },
+  "catalog": {
+    "blocks": {
+      "catAreaRow": "Hàng nút theo nhóm: <b>Kiểm trước</b>, <b>Giá</b>, <b>Tên</b>, <b>Mô tả</b>, <b>Mùa vụ</b>, <b>Ảnh</b>; số trong ngoặc là số quy tắc. Bấm để cuộn tới nhóm đó.",
+      "catPreCheck": "Các quy tắc xét trước, có thể cho cả loạt mục ra <b>Bỏ qua</b> hay <b>Kiểm thủ công</b>, ví dụ loại không audit, hàng Flash Sale, sản phẩm không có trong file Odoo.",
+      "catCard": "Mỗi quy tắc một khối: mã (như PRICE-COMPARE), trạng thái, tên tiếng Anh, các mục check nó chấm (đúng tên ở cột check trong collection), rồi một câu nói quy tắc để làm gì. Link tới mã quy tắc mở đúng khối đó.",
+      "catIssues": "Lỗi của danh mục (nếu có) hiện ở đầu trang và dưới quy tắc bị lỗi. Chúng chỉ để báo, không làm dừng quét."
+    },
+    "controls": {
+      "catStatus": "Quy tắc app đang dùng. <b>Tắt</b> là quy tắc không còn dùng, không nằm trong danh sách quy tắc áp dụng của hồ sơ; hiện chưa có quy tắc nào tắt.",
+      "catOutcomes": "Mỗi dòng là một kết quả có thể ra (<b>Đạt</b>, <b>Lỗi</b>, <b>Kiểm thủ công</b>…) và khi nào ra. Đây là chỗ đọc nhanh nhất để hiểu vì sao một dòng check ra kết quả ấy.",
+      "catAppliesTo": "<b>Mọi hồ sơ audit</b>, <b>Hồ sơ không audit</b>, hoặc chỉ hồ sơ có một cách tính giá, kèm số hồ sơ. Bấm để mở danh sách, bấm tên một hồ sơ để mở nó ở <b>Hồ sơ sản phẩm</b>.",
+      "catParams": "Thiết lập quy tắc dùng tới. Nút bắt đầu bằng shared: mở đúng khoá ở <b>Cấu hình chung</b> (ví dụ ngưỡng SKU cũ); nút bắt đầu bằng profile: mở <b>Hồ sơ sản phẩm</b>, vì giá trị nằm trong từng hồ sơ.",
+      "catParamInvalid": "Hiện sau tham số app không đọc được; báo lập trình viên."
+    },
+    "numbers": {
+      "catCounts": "Số ở hàng nút và cạnh tên nhóm là số quy tắc của nhóm. Số ở <b>Áp dụng cho</b> là số hồ sơ quy tắc áp vào: quy tắc chung áp cho mọi hồ sơ có audit, quy tắc theo cách tính giá chỉ áp cho hồ sơ audit có đúng cách đó."
+    },
+    "states": {
+      "catEmptyArea": "Nhóm không có quy tắc nào thì không có nút và không có khung."
+    }
+  },
+  "shared": {
+    "blocks": {
+      "shRow": "Hàng nút tám phần, bấm để cuộn tới phần đó. Mỗi phần một khung; dòng xám cạnh tiêu đề nói phần đó chứa gì, trong khung là từng khoá (tên tiếng Anh) và giá trị.",
+      "shThresholds": "Ngưỡng dùng ở nhiều quy tắc: số SKU tối đa còn tính là cũ (đang là 5000), mốc tuổi vòng hoa (5000), số từ tối thiểu của đoạn mô tả (12).",
+      "shRecent": "Cuối mỗi khung, như ở hồ sơ. <b>Xem lịch sử</b> mở thẻ <b>Lịch sử</b> lọc sẵn phần này."
+    },
+    "columns": {
+      "colSharedKey": "Cột đầu của mọi bảng trong thẻ này: tên dòng, ví dụ tên dịp hay tên bộ mẫu. Các cột còn lại giữ tên tiếng Anh như trong quy tắc; danh sách đánh số giữ đúng thứ tự đã lưu."
+    },
+    "states": {
+      "shNotSet": "Khoá chưa có giá trị. Nếu cả một phần hiện toàn chữ này, phần đó không đọc được; lý do hiện ở đầu khung, báo lập trình viên."
+    }
+  },
+  "history": {
+    "blocks": {
+      "hiIssues": "Mọi lỗi và cảnh báo hiện có của quy tắc, gộp theo mã; nhóm <b>Lỗi</b> đứng trước nhóm <b>Cảnh báo</b>. Bấm một nhóm để xem từng dòng; dòng có link tới đúng hồ sơ hay phần cấu hình.",
+      "hiOdoo": "Giá trị trong file Odoo mà quy tắc chưa nhắc tới, và cấu hình chưa có hồ sơ. Dashboard dẫn tới đây khi báo có giá trị mới; dòng nhỏ đầu khung là file Odoo đang nạp.",
+      "hiSets": "Mọi lần quy tắc được đổi, mới nhất ở trên, 50 lần một trang.",
+      "hiSourceFiles": "Bộ file gốc app nhập quy tắc vào, chỉ để xem. Mỗi dòng: tên file, file chứa gì, <b>Hợp lệ</b> hay <b>Sai định dạng</b>, lúc sửa lần cuối; bấm để xem nội dung."
+    },
+    "columns": {
+      "colField": "Trường của Odoo: <b>Cấu hình</b>, <b>Người nhận</b>, <b>Dịp</b>, <b>License</b>…; dòng nhỏ bên dưới là tên trường gốc.",
+      "colValue": "Giá trị đúng như trong Odoo.",
+      "colProducts": "Số sản phẩm mang giá trị này lần gần nhất app thấy nó; với cấu hình chưa có hồ sơ là số sản phẩm trong file Odoo đang nạp.",
+      "colNote": "<b>Chưa có hồ sơ</b>: cấu hình chưa có ở <b>Hồ sơ sản phẩm</b>, sản phẩm của nó ra <b>Thiếu tham chiếu</b> ở giá và tên. <b>Mới</b>: lần nạp Odoo thấy giá trị mà quy tắc chưa nhắc; <b>Chỉ ở lần nạp cũ</b>: file đang nạp không còn giá trị này.",
+      "colId": "Số thứ tự lần thay đổi.",
+      "colAt": "Lúc ghi lần thay đổi.",
+      "colActor": "Ai đổi. Lần đồng bộ tự động ghi tên hệ thống thay cho tên người.",
+      "colSource": "<b>Đồng bộ từ file gốc</b>: app tự nhập khi file gốc đổi; <b>Nâng cấp</b>: app đổi cách lưu quy tắc sang dạng mới. Dòng mã nhỏ bên dưới để lập trình viên đối chiếu.",
+      "colReason": "Vì sao đổi. Lý do app tự ghi được dịch sang tiếng Việt; lý do người gõ giữ nguyên.",
+      "colChangeCount": "Số chỗ bị đổi trong lần đó.",
+      "colOpen": "Hiện chi tiết lần đó ngay dưới dòng; bấm <b>Đóng</b> để thu lại. Mỗi lúc mở được một lần thay đổi."
+    },
+    "controls": {
+      "ctlUnit": "Chọn một hồ sơ hay phần cấu hình chung (gõ để tìm) để chỉ xem các lần đổi có chạm tới nó; mở chi tiết cũng chỉ hiện phần đó.",
+      "ctlSource": "Chỉ xem các lần đổi từ một nguồn.",
+      "ctlPager": "<b>Trang trước</b> và <b>Trang sau</b> chỉ hiện khi có hơn 50 lần thay đổi.",
+      "ctlSourceFile": "Bấm tên file để xem nội dung đúng như đang lưu, bấm lần nữa để đóng. File <b>Sai định dạng</b> tự mở sẵn kèm dòng lỗi."
+    },
+    "numbers": {
+      "numIssues": "Số cạnh <b>Lỗi và cảnh báo hiện hành</b> là tổng số dòng lỗi và cảnh báo; số cạnh mỗi mã là số dòng của mã đó. Loại chỉ để thông tin không hiện ở đây.",
+      "numOdoo": "Khung liệt kê tối đa 50 giá trị; có nhiều hơn thì số cạnh tiêu đề ghi số đang liệt kê trên tổng số. Xếp theo trường, trong mỗi trường giá trị nhiều sản phẩm đứng trước.",
+      "numSets": "Số cạnh <b>Các lần thay đổi</b> là tổng số lần khớp bộ lọc."
+    },
+    "states": {
+      "hiNoIssues": "Quy tắc không có lỗi hay cảnh báo nào; không cần làm gì.",
+      "hiNewValues": "Có dòng ở <b>Giá trị Odoo mới</b>: nếu đó là hàng thật cần kiểm (nhất là dòng <b>Chưa có hồ sơ</b>), báo lập trình viên bổ sung quy tắc. Tới khi có quy tắc, sản phẩm đó ra <b>Thiếu tham chiếu</b>.",
+      "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
+      "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
+      "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc.",
+      "hiFileInvalid": "Một file gốc sai định dạng thì lần nhập sau không chạy và trang Quy tắc hiện băng vàng (xem tình huống chung bên dưới). Báo lập trình viên, gửi kèm dòng lỗi của file."
+    }
+  },
+  "states": {
+    "stStale": "Lần nhập quy tắc mới bị lỗi: trang vẫn hiện bộ quy tắc tốt gần nhất, nhưng quét và kiểm tra tạm dừng để không chấm theo quy tắc cũ; nạp file Odoo vẫn được. Báo lập trình viên, gửi kèm khung chữ tiếng Anh trong băng.",
+    "stEmpty": "App chưa có quy tắc nào: các bảng trống và không quét được. Báo lập trình viên ngay.",
+    "stInvalid": "Một phần quy tắc có lỗi chặn, nút quét và kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là quét lại được.",
+    "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại trang, vẫn lỗi thì gửi lý do cho lập trình viên.",
+    "stRuleWrong": "Thấy quy tắc sai mà trang không cho sửa: ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
+  }
+}

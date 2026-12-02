@@ -20,7 +20,7 @@ function stepTags() {
 }
 
 // One rhythm for steps and side flows; text-pretty keeps a lone last word from hanging on its own line (T10).
-const ITEM = 'flex flex-col gap-3 py-4 first:pt-0 last:pb-0';
+const ITEM = 'flex flex-col gap-3';
 const TEXT = 'max-w-[72ch] text-sm/6 text-pretty';
 
 /** (a) Daily workflow: an ordered list of steps 1–5, then the side flows. */
@@ -28,7 +28,7 @@ export async function GuideWorkflowSteps() {
   const t = await getTranslations('guide');
   return (
     <Panel id="workflow" title={t('toc.workflow')}>
-      <ol className="flex flex-col divide-y divide-border">
+      <ol className="flex flex-col gap-6">
         {GUIDE_STEPS.map((step) => (
           <li key={step.id} data-step={step.id} className={ITEM}>
             <div className="flex flex-col gap-1">
@@ -40,7 +40,7 @@ export async function GuideWorkflowSteps() {
         ))}
       </ol>
       <h3 className="mt-4 text-base font-semibold text-heading">{t('workflow.sideTitle')}</h3>
-      <ul className="flex flex-col divide-y divide-border">
+      <ul className="flex flex-col gap-6">
         {GUIDE_SIDE_FLOWS.map((flow) => (
           <li key={flow.id} className={ITEM}>
             <p className={TEXT}>{t.rich(`workflow.side.${flow.id}`, { b: boldName })}</p>

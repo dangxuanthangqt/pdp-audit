@@ -17,9 +17,9 @@ export async function GuideTroubleshooting() {
   const toc = await getTranslations('guide.toc');
   return (
     <Panel id="troubleshooting" title={toc('troubleshooting')}>
-      <ul className="flex flex-col divide-y divide-border">
+      <ul className="flex flex-col gap-4">
         {GUIDE_PROBLEMS.map(({ id, to }) => (
-          <li key={id} className="@container py-3 first:pt-0 last:pb-0">
+          <li key={id} className="@container">
             <dl className="max-w-[80ch] text-sm/6 text-pretty @sm:grid @sm:grid-cols-[auto_minmax(0,1fr)] @sm:gap-x-3 @sm:gap-y-1">
               <dt className={LABEL}>{t('seen')}</dt>
               <dd className="mb-1 @sm:mb-0">{t.rich(`${id}.seen`, { b: boldName })}</dd>

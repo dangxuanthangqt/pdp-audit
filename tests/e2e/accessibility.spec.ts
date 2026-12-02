@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
 import type { AxeResults } from 'axe-core';
+import { GUIDE_SCREEN_SLUGS } from '../../components/features/guide/guide-screen-spec-types';
 import { expect, test } from './support/e2e-test';
 import { queryOne } from './support/test-database';
 
@@ -51,6 +52,11 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
   { path: '/rules/history', ready: (page) => expect(page.getByRole('heading', { level: 2, name: /^File quy tắc gốc \(chỉ xem\)/ })).toBeVisible() },
   { path: '/guide', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Hướng dẫn' })).toBeVisible() },
+  // The 12 per-screen guide pages (static text, server-rendered).
+  ...GUIDE_SCREEN_SLUGS.map((slug) => ({
+    path: `/guide/${slug}`,
+    ready: (page: Page) => expect(page.getByRole('heading', { level: 2, name: 'Xem thêm' })).toBeVisible(),
+  })),
 ];
 
 for (const { path, ready } of PAGES) {

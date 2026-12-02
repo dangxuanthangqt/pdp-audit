@@ -1,0 +1,39 @@
+{
+  "description": "Bảng các dịp lễ sắp tới: mỗi cột, mỗi con số nghĩa là gì và khi lịch lễ cũ thì làm gì.",
+  "purpose": {
+    "what": "Season liệt kê các dịp lễ trong 90 ngày tới, dịp gần nhất trước, để biết nên kiểm tra sản phẩm của mùa nào trước. Bảng này giống hệt khối <b>Ưu tiên mùa sắp tới</b> trên Dashboard.",
+    "twoParts": "Mỗi dịp có hai phần: A là các collection đang bán có tên khớp từ khoá của dịp; B là sản phẩm Odoo có dịp này, đang bán trên site, nhưng không nằm trong collection nào của phần A. Một sản phẩm chỉ nằm ở một phần, collection được ưu tiên.",
+    "next": "Bấm tên dịp để mở trang của dịp đó, quét các collection phần A và check phần B."
+  },
+  "blocks": {
+    "panel": "Khối duy nhất của màn; góc phải tiêu đề ghi số ngày nhìn trước (mặc định 90).",
+    "sources": "Ngày lễ lấy từ đâu và lấy ngày nào. \"calendar rules\" là các dịp app tự tính theo luật lịch, không cần mạng.",
+    "undated": "Dòng dưới bảng, chỉ hiện khi có dịp không nguồn nào trả ngày cho năm nay hay năm sau. App không đoán ngày cho các dịp này."
+  },
+  "columns": {
+    "colOccasion": "Tên dịp như trong Odoo (tiếng Anh); nếu lịch gọi khác thì tên lịch nằm trong ngoặc. Bấm để mở trang dịp.",
+    "colDate": "Ngày hoặc khoảng ngày của dịp (tháng viết tiếng Anh). Rê chuột để xem nguồn; nguồn khác lệch ngày thì hiện thêm dòng nhỏ \"other source\".",
+    "colLeft": "Còn bao lâu tới dịp, bằng tiếng Anh: \"tomorrow\", \"in 14 days\", \"today\", hoặc \"in progress (until …)\" khi dịp đang diễn ra.",
+    "colCollections": "Số collection phần A, kèm tổng sản phẩm (PDP), số lỗi và phần trăm đã Done khi đã có danh sách sản phẩm. Bấm để mở danh sách từng collection với số sản phẩm, lỗi, Done, hoặc <b>chưa quét</b>.",
+    "colPartB": "Số sản phẩm phần B của dịp; bấm số để mở trang dịp."
+  },
+  "controls": {
+    "refreshHolidays": "Lấy lại ngày các dịp lễ cho năm trước, năm nay và năm sau; nguồn nào lỗi thì giữ ngày đã lấy lần trước của nguồn đó. Khi lịch lễ cũ, nút chuyển vào băng cảnh báo.",
+    "expandCollections": "Bấm vào ô ở cột Collection theo mùa để mở hoặc gập danh sách; bấm tên collection để mở collection đó."
+  },
+  "numbers": {
+    "window": "Dịp hiện trong bảng nếu có ít nhất một ngày nằm trong khoảng hôm nay tới 90 ngày sau; dịp đang diễn ra vẫn hiện, dịp đã qua thì không.",
+    "pdp": "PDP là số sản phẩm khác nhau trong mọi collection phần A (một sản phẩm ở hai collection chỉ tính một). \"lỗi\" đếm sản phẩm chưa Done có dòng Lỗi; phần trăm Done = sản phẩm đã Done chia PDP.",
+    "notLoaded": "Số collection phần A chưa đọc danh sách sản phẩm lần nào.",
+    "partB": "Đếm sản phẩm Odoo đang bật bán online, có dịp này, có trong lần đọc catalog gần nhất và không nằm trong collection phần A nào. Cấu hình không kiểm tra thì không tính.",
+    "approx": "Hiện khi có collection phần A chưa đọc danh sách hoặc danh sách cũ hơn 24 giờ: số phần B có thể chưa đúng. Mở trang dịp, bấm <b>Làm mới danh sách và check</b>."
+  },
+  "states": {
+    "stale": "Băng vàng khi lịch lễ đã lấy từ đủ 7 ngày trở lên, thiếu năm cần dùng, hoặc chưa lấy lần nào. Ngày các dịp có thể đã đổi; bấm <b>Làm mới lịch lễ</b> trong băng.",
+    "sourceErrors": "Một nguồn lịch không trả lời được (lý do tiếng Anh trong băng). Ngày lần trước của nguồn đó vẫn dùng; thử <b>Làm mới lịch lễ</b> lúc khác.",
+    "noneInWindow": "Không có dịp nào trong khoảng nhìn trước: không có mùa nào cần chuẩn bị.",
+    "undatedAction": "Có dịp chưa có ngày: thử <b>Làm mới lịch lễ</b>; vẫn còn thì báo lập trình viên.",
+    "rulesInvalid": "Nút <b>Làm mới lịch lễ</b> bị khoá cho tới khi quy tắc hợp lệ.",
+    "loadError": "Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "description": "Tải Excel theo phạm vi và bộ lọc, xem các dòng bị báo quy tắc sai.",
+  "purpose": {
+    "what": "<b>Báo cáo</b> có hai việc: tải file Excel kết quả check theo phạm vi bạn chọn, và xem mọi dòng đã bị đánh dấu <b>Quy tắc sai</b>.",
+    "when": "Vào khi cần gửi kết quả cho người khác, hoặc khi gom các dòng nghi quy tắc sai để báo lập trình viên. Trong một collection đã có sẵn nút <b>Xuất Excel</b> riêng."
+  },
+  "blocks": {
+    "blkExport": "Khung chọn phạm vi và bộ lọc rồi tải file; file có <b>một sheet cho mỗi nhóm check, kèm sheet tổng</b>.",
+    "blkRuleWrong": "Mọi dòng check đã bị tích <b>Quy tắc sai</b> ở trang sản phẩm, dòng cập nhật gần nhất ở trên.",
+    "blkRuleBanner": "Băng đỏ ở đầu trang khi quy tắc có lỗi; xem cách xử lý ở trang hướng dẫn Quy tắc."
+  },
+  "columns": {
+    "colProduct": "Tên sản phẩm, bấm để mở trang sản phẩm; dòng nhỏ bên dưới là SKU hoặc handle. Không tìm thấy sản phẩm thì chỉ hiện chữ, không bấm được.",
+    "colCheck": "Tên mục check bị báo, giữ tiếng Anh như trong collection (ví dụ Name – pattern).",
+    "colReview": "Review của dòng đó: <b>Ổn</b>, <b>Cần sửa</b>, <b>Đã sửa</b> hoặc <b>Chưa review</b>.",
+    "colNote": "Ghi chú đã gõ ở dòng đó; dấu – là không có.",
+    "colUpdated": "Lần cuối review của dòng này được lưu."
+  },
+  "controls": {
+    "ctlScopeAll": "Gồm các collection đã quét ít nhất một lần, giống nút <b>Xuất Excel mọi collection đã quét</b> trên Dashboard. Phạm vi này luôn lấy mọi dòng, kể cả sản phẩm đã Done; các bộ lọc bên cạnh không có tác dụng.",
+    "ctlScopeCollection": "Hiện thêm ô <b>Collection</b>: gõ để tìm, danh sách gồm mọi collection app đã biết, xếp theo tên. Chưa chọn thì chưa có nút tải, chỉ có dòng <b>Chọn collection để tải Excel.</b>",
+    "ctlScopeSeason": "Hiện thêm ô <b>Mùa</b> để chọn dịp. File chứa phần B của dịp đó (sản phẩm Odoo của dịp chưa nằm trong collection nào của dịp), giống bảng trên trang dịp; danh sách dịp lấy từ phần <b>Mùa vụ</b> ở <b>Cấu hình chung</b>.",
+    "ctlArea": "Chỉ lấy dòng của một nhóm check: Price, Name, Description, Image-Description (thêm Season khi chọn <b>Một mùa</b>). <b>Tất cả</b> lấy mọi nhóm.",
+    "ctlStatus": "Chỉ giữ sản phẩm có ít nhất một dòng ra kết quả này trong nhóm check đã chọn.",
+    "ctlReview": "Chỉ giữ sản phẩm có dòng đã review như chọn. <b>Chưa review (có vấn đề)</b>: sản phẩm còn dòng có vấn đề chưa ai review.",
+    "ctlIssues": "Chỉ giữ sản phẩm có ít nhất một dòng <b>Lỗi</b>, <b>Kiểm thủ công</b> hoặc <b>Thiếu tham chiếu</b>.",
+    "ctlDownload": "Tạo file rồi tải về; trong lúc tạo, biểu tượng nút quay vòng. Xong thì hiện thông báo đã tải kèm tên file; lỗi thì hiện <b>Không tải được file Excel</b>, bấm lại là được."
+  },
+  "numbers": {
+    "numRuleWrong": "Số dòng trong danh sách <b>Quy tắc sai</b>.",
+    "numFilterLogic": "Bộ lọc chọn theo sản phẩm: sản phẩm khớp thì file có mọi dòng của nó trong nhóm check đã chọn, kể cả dòng <b>Đạt</b>. Với <b>Một collection</b> và <b>Một mùa</b>, sản phẩm đã Done không có trong file.",
+    "numSheets": "Sheet tổng có mỗi collection (hoặc dịp) một dòng: số sản phẩm, số đã Done, số sản phẩm chưa Done có lỗi, cần kiểm thủ công, thiếu tham chiếu, ảnh chờ chấm và lần quét cuối tính trên cả collection, không theo bộ lọc; riêng số dòng đã xuất theo bộ lọc. Như vậy ở cả file mọi collection lẫn file một collection; mỗi nhóm check một sheet, mỗi dòng check một hàng, tên cột tiếng Anh."
+  },
+  "states": {
+    "stNoRuleWrong": "Chưa có dòng nào bị báo. Muốn báo: mở trang sản phẩm, tích ô cột <b>Quy tắc sai</b> ở dòng check đó; bỏ tích thì dòng rời danh sách.",
+    "stNeedPick": "Đã chọn <b>Một collection</b> hoặc <b>Một mùa</b> mà chưa chọn tên: chọn trong ô vừa hiện thì nút tải mới ra.",
+    "stEmptyFile": "Bộ lọc không khớp sản phẩm nào thì file vẫn tải được, các sheet nhóm check chỉ có dòng tiêu đề; sheet tổng vẫn có số của cả collection, cột số dòng đã xuất là 0. Nới bộ lọc rồi tải lại.",
+    "stNoSeasons": "Ô <b>Mùa</b> không có dịp nào khi phần <b>Mùa vụ</b> của quy tắc đang lỗi; xem băng đỏ đầu trang.",
+    "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại, vẫn lỗi thì gửi lý do cho lập trình viên."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Một dịp",
+  "description": "Trang một dịp lễ: bảng collection phần A, danh sách sản phẩm phần B và nút làm mới.",
+  "purpose": {
+    "what": "Mở từ Season hoặc khối Ưu tiên mùa sắp tới trên Dashboard. Phần A: mở từng collection để quét như thường; phần B: bấm <b>Làm mới danh sách và check</b>, rồi review và Done ngay trên trang này.",
+    "summary": "Dòng dưới tiêu đề: số collection phần A, tổng sản phẩm của chúng (PDP), số sản phẩm phần B và lần check phần B gần nhất."
+  },
+  "blocks": {
+    "intro": "Đoạn chữ nhỏ dưới tiêu đề tóm tắt nút làm mới; link đầu đoạn quay về danh sách các dịp.",
+    "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection.",
+    "partB": "Danh sách sản phẩm phần B, cùng kiểu bảng với một collection (lọc, review, Done). Chỉ khác ở các điểm ghi trong mục Cột.",
+    "notOnSite": "Dòng nhỏ trên bảng B: SKU Odoo có dịp này nhưng lần đọc catalog gần nhất không thấy trên site (ngừng bán, hoặc catalog đã cũ). Liệt kê tối đa 15 SKU."
+  },
+  "columns": {
+    "colCollection": "Tên collection (bấm để mở), dòng dưới là handle.",
+    "colProducts": "Số sản phẩm trong danh sách đã đọc; chưa đọc danh sách thì là con số site công bố.",
+    "colFail": "Số sản phẩm chưa Done có dòng Lỗi. Để trống khi collection chưa quét.",
+    "colManual": "Như cột Lỗi, cho dòng Kiểm thủ công.",
+    "colDone": "Thanh tiến độ: số sản phẩm đã Done trên tổng sản phẩm. Chỉ hiện khi đã đọc danh sách sản phẩm.",
+    "colLastScan": "Lần quét collection gần nhất; hơn 24 giờ thì thêm chữ \"cũ\", chưa quét thì ghi <b>Chưa quét</b>.",
+    "colList": "Danh sách sản phẩm của collection: <b>Chưa tải</b>, <b>Cũ hơn 24 giờ</b> hoặc <b>Mới</b>. Danh sách cũ hay chưa tải làm phần B có thể thiếu hoặc thừa sản phẩm.",
+    "sameTable": "Các cột Check, Trên site, Quy tắc, Kết quả tự động, Review, Ghi chú giống hệt bảng của một collection.",
+    "gapRow": "Mỗi sản phẩm phần B có thêm dòng check \"Seasonal collection\" ở mức <b>Kiểm thủ công</b>, lý do \"Not yet in any … collection\": sản phẩm có dịp này trong Odoo nhưng chưa nằm trong collection theo mùa nào. Vì dòng này, mọi sản phẩm phần B đều được tính là có vấn đề."
+  },
+  "controls": {
+    "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu catalog. Không quét các collection phần A; sản phẩm đã Done không check lại.",
+    "refreshPdp": "Trang sản phẩm trên lovepop.com chỉ được mở khi chưa rõ nhãn Flash Sale và kết quả giá đang là Lỗi hoặc Kiểm thủ công. lovepop.com chặn giữa chừng thì job dừng, phần đã đọc vẫn được giữ.",
+    "export": "Tải Excel danh sách phần B, theo đúng bộ lọc đang chọn.",
+    "filters": "Bộ lọc giống một collection; riêng <b>Nhóm check</b> có thêm \"Season\" và <b>Check</b> có thêm \"Seasonal collection\".",
+    "noBulkPass": "Trang dịp không có nút quét và không có nút Done hàng loạt cho sản phẩm đạt như ở một collection; Done từng sản phẩm hoặc chọn nhiều dòng như thường.",
+    "back": "Link \"‹ Tất cả các dịp\" hoặc mục Season trên đường dẫn đầu trang để quay lại."
+  },
+  "numbers": {
+    "shown": "Số sản phẩm phần B đang hiện theo bộ lọc trên tổng số.",
+    "lastChecked": "\"check lần cuối\" là lần check mới nhất trong các sản phẩm phần B, không phải lần quét collection phần A."
+  },
+  "states": {
+    "incomplete": "Có collection phần A chưa tải hoặc cũ hơn 24 giờ: phần B có thể thiếu hoặc thừa. Bấm <b>Làm mới danh sách và check</b>.",
+    "noPartA": "Không collection nào khớp từ khoá của dịp: mọi sản phẩm Odoo của dịp đều nằm ở phần B.",
+    "emptyB": "Phần B không có sản phẩm nào thì bảng cũng hiện câu này, dù chưa đặt bộ lọc nào.",
+    "rulesInvalid": "Nút <b>Làm mới danh sách và check</b> bị khoá cho tới khi quy tắc hợp lệ.",
+    "unknownSlug": "Địa chỉ không phải tên một dịp thì trang báo không tìm thấy; mở dịp từ Season.",
+    "loadError": "Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên."
+  }
+}

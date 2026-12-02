@@ -1,0 +1,45 @@
+{
+  "name": "An occasion",
+  "description": "The page of one occasion: the part A collections table, the part B product list and the refresh button.",
+  "purpose": {
+    "what": "Open it from Season or from the Priority – upcoming seasons block on the Dashboard. Part A: open each collection and scan it as usual; part B: press <b>Refresh lists and check</b>, then review and mark Done right on this page.",
+    "summary": "The line under the title: the number of part A collections, their total products (PDP), the number of part B products and the last part B check."
+  },
+  "blocks": {
+    "intro": "The small paragraph under the title sums up the refresh button; the link at its start goes back to the list of occasions.",
+    "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle.",
+    "partB": "The part B product list, the same kind of table as in a collection (filters, review, Done). Only the points under Columns differ.",
+    "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last catalog read did not find on the site (no longer on sale, or the catalog is old). Up to 15 SKUs are listed."
+  },
+  "columns": {
+    "colCollection": "The collection's name (press it to open), with its handle below.",
+    "colProducts": "The number of products in the list that was read; before the list is read, the number the site announces.",
+    "colFail": "Products not yet Done with a Fail row. Empty when the collection was never scanned.",
+    "colManual": "Like the Fail column, for Manual check rows.",
+    "colDone": "A progress bar: products Done out of all products. Shown only once the product list has been read.",
+    "colLastScan": "The last scan of the collection; past 24 hours it adds \"stale\", never scanned shows <b>Not scanned</b>.",
+    "colList": "The collection's product list: <b>Not loaded</b>, <b>Older than 24 hours</b> or <b>Fresh</b>. A stale or missing list can make part B miss products or have extra ones.",
+    "sameTable": "The Check, On site, Rule, Automatic result, Review and Note columns are the same as in a collection's table.",
+    "gapRow": "Each part B product gets an extra \"Seasonal collection\" check row at <b>Manual check</b>, reason \"Not yet in any … collection\": the product has this occasion in Odoo but is in no seasonal collection yet. Because of this row, every part B product counts as having an issue."
+  },
+  "controls": {
+    "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the catalog data. It does not scan the part A collections; Done products are not checked again.",
+    "refreshPdp": "A product page on lovepop.com is opened only when the Flash Sale label is unknown and the price result is Fail or Manual check. If lovepop.com blocks it halfway, the job stops and what was read is kept.",
+    "export": "Downloads the part B list as Excel, with the filters currently chosen.",
+    "filters": "The same filters as in a collection; only <b>Check area</b> has an extra \"Season\" and <b>Check</b> an extra \"Seasonal collection\".",
+    "noBulkPass": "The occasion page has no scan button and no bulk Done button for passing products as a collection has; mark products Done one by one or select several rows as usual.",
+    "back": "The \"‹ All occasions\" link or the Season item in the path at the top takes you back."
+  },
+  "numbers": {
+    "shown": "The number of part B products shown with the current filters, out of the total.",
+    "lastChecked": "\"last checked\" is the latest check among the part B products, not the last scan of a part A collection."
+  },
+  "states": {
+    "incomplete": "A part A collection's list is not loaded or older than 24 hours: part B may miss products or have extra ones. Press <b>Refresh lists and check</b>.",
+    "noPartA": "No collection matches the occasion's keywords: every Odoo product of the occasion is in part B.",
+    "emptyB": "When part B has no products, the table shows this sentence too, even with no filter set.",
+    "rulesInvalid": "The <b>Refresh lists and check</b> button is locked until the rules are valid.",
+    "unknownSlug": "An address that is not an occasion's name shows a not-found page; open the occasion from Season.",
+    "loadError": "Reload the page; if it still fails, send the error to the developer."
+  }
+}

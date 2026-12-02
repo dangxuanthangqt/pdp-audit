@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { GuideGlossary } from '@/components/features/guide/guide-glossary';
 import { GuideScreenMap } from '@/components/features/guide/guide-screen-map';
-import { GuideTableOfContents } from '@/components/features/guide/guide-table-of-contents';
+import { GUIDE_PARTS } from '@/components/features/guide/guide-sections';
+import { GUIDE_PAGE_COLUMNS, GuideTableOfContents } from '@/components/features/guide/guide-table-of-contents';
 import { GuideTroubleshooting } from '@/components/features/guide/guide-troubleshooting';
 import { GuideWorkflowSteps } from '@/components/features/guide/guide-workflow-steps';
 import { PageHeader } from '@/components/shell/page-header';
@@ -21,17 +22,18 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function GuidePage() {
   const t = await getTranslations('guide');
+  const toc = GUIDE_PARTS.map((part) => ({ id: part, label: t(`toc.${part}`) }));
   return (
-    <div className="flex max-w-[56rem] flex-col gap-4 xl:grid xl:max-w-[calc(56rem+15rem)] xl:grid-cols-[minmax(0,56rem)_13rem] xl:items-start xl:gap-x-8">
+    <div className={GUIDE_PAGE_COLUMNS}>
       <div className="flex min-w-0 flex-col gap-4">
         <PageHeader title={t('title')} description={t('description')} />
-        <GuideTableOfContents placement="top" />
+        <GuideTableOfContents placement="top" items={toc} />
         <GuideWorkflowSteps />
         <GuideScreenMap />
         <GuideGlossary />
         <GuideTroubleshooting />
       </div>
-      <GuideTableOfContents placement="rail" />
+      <GuideTableOfContents placement="rail" items={toc} />
     </div>
   );
 }

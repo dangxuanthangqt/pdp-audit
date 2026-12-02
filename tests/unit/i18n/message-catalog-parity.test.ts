@@ -87,13 +87,28 @@ describe('shapeOf (the checker itself)', () => {
   });
 });
 
-describe('guide catalog (plan 261201-2156)', () => {
+describe('guide catalogs (plan 261201-2156): /guide and the per-screen guide pages', () => {
   // User decision 02/12: the app will move to a server, so the guide never says how it is started on one PC. And no
-  // user-visible text names the old tool or the "1:1" port promise.
-  it('never describes starting the app from a .bat file or its console window, nor names the old tool', () => {
+  // user-visible text names the old tool or the "1:1" port promise. The reader does not type commands either (phase 06 §4):
+  // no command, no localhost, no source file name.
+  const FORBIDDEN = /\.bat\b|cửa sổ đen|black window|python|1:1|\bnpm\b|\bnpx\b|\/check-images|localhost|\.tsx?\b|\.json\b/i;
+  const guideNamespaces = (catalog: typeof vi | typeof en) => Object.keys(catalog).filter((ns) => ns === 'guide' || ns.startsWith('guideScreen'));
+
+  it('cover /guide and the 12 guide pages in both languages', () => {
+    expect(guideNamespaces(vi)).toHaveLength(13);
+    expect(guideNamespaces(en)).toEqual(guideNamespaces(vi));
+  });
+
+  it('never describe starting the app from a .bat file or its console window, name the old tool or give a command', () => {
     for (const [locale, catalog] of [['vi', vi], ['en', en]] as const) {
-      const texts = [...flatten(catalog.guide as Tree)].map(([key, text]) => `${key}: ${text}`);
-      expect(texts.filter((t) => /\.bat\b|cửa sổ đen|black window|python|1:1/i.test(t)), locale).toEqual([]);
+      const texts = guideNamespaces(catalog).flatMap((ns) => [...flatten((catalog as unknown as Record<string, Tree>)[ns]!, ns)].map(([key, text]) => `${key}: ${text}`));
+      expect(texts.filter((t) => FORBIDDEN.test(t)), locale).toEqual([]);
+    }
+  });
+
+  it('the guard itself catches each forbidden form', () => {
+    for (const text of ['Start PDP Audit.bat', 'cửa sổ đen', 'Python', 'port 1:1', 'npm run dev', '/check-images x', 'localhost:3000', 'page.tsx']) {
+      expect(FORBIDDEN.test(text), text).toBe(true);
     }
   });
 });

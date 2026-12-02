@@ -24,8 +24,13 @@ export async function GuideTargetLink({ to, look = 'button' }: { to: GuideTarget
   const sections = await getTranslations('shell.sections');
   const rules = await getTranslations('rules.tabs');
   const label = to.tab ? `${sections(to.section)} › ${rules(to.tab)}` : sections(to.section);
+  return <GuideLink href={to.href} label={label} look={look} />;
+}
+
+/** The same link with a text of its own (the per-screen guide pages name a guide page or one of its sections). */
+export function GuideLink({ href, label, look = 'button' }: { href: string; label: string; look?: keyof typeof LOOK }) {
   return (
-    <Link href={to.href} className={LOOK[look]}>
+    <Link href={href} className={LOOK[look]}>
       {label}
       <ArrowRight aria-hidden="true" />
     </Link>

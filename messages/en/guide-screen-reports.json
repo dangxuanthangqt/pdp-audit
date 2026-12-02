@@ -1,0 +1,41 @@
+{
+  "description": "Download Excel by scope and filters, and see the rows reported as a wrong rule.",
+  "purpose": {
+    "what": "<b>Reports</b> does two things: it downloads an Excel file of check results for the scope you choose, and it lists every row marked <b>Wrong rule</b>.",
+    "when": "Come here to send results to someone, or to gather the rows that look like wrong rules for the developer. Inside a collection there is already its own <b>Export Excel</b> button."
+  },
+  "blocks": {
+    "blkExport": "Choose a scope and filters, then download; the file has <b>one sheet per check area, plus a summary sheet</b>.",
+    "blkRuleWrong": "Every check row ticked <b>Wrong rule</b> on a product page, most recently updated first.",
+    "blkRuleBanner": "A red banner at the top when the rules have errors; what to do is on the Rules guide page."
+  },
+  "columns": {
+    "colProduct": "The product name; press it to open the product page. The small line below is the SKU or handle; if the product cannot be found, the name is plain text.",
+    "colCheck": "The check item reported, in English as in the collection (e.g. Name – pattern).",
+    "colReview": "That row's review: <b>OK</b>, <b>Needs fix</b>, <b>Fixed</b> or <b>Not reviewed</b>.",
+    "colNote": "The note typed on that row; a dash means none.",
+    "colUpdated": "When the row's review was last saved."
+  },
+  "controls": {
+    "ctlScopeAll": "Covers the collections scanned at least once, like the <b>Export Excel of every scanned collection</b> button on the Dashboard. This scope always takes every row, Done products included; the filters next to it have no effect.",
+    "ctlScopeCollection": "Adds a <b>Collection</b> box: type to search; the list holds every collection the app knows, sorted by name. Until you pick one there is no download button, only the line <b>Choose a collection to download Excel.</b>",
+    "ctlScopeSeason": "Adds a <b>Season</b> box to choose an occasion. The file holds part B of that occasion (Odoo products of the occasion not yet in any of its collections), like the table on the occasion page; the occasions come from the <b>Seasons</b> part of <b>Shared settings</b>.",
+    "ctlArea": "Takes only the rows of one check area: Price, Name, Description, Image-Description (plus Season with <b>One season</b>). <b>All</b> takes every area.",
+    "ctlStatus": "Keeps only products with at least one row giving this result in the chosen check area.",
+    "ctlReview": "Keeps only products with rows reviewed as chosen. <b>Not reviewed (with issues)</b>: products that still have a problem row nobody has reviewed.",
+    "ctlIssues": "Keeps only products with at least one <b>Fail</b>, <b>Manual check</b> or <b>No reference</b> row.",
+    "ctlDownload": "Builds the file and downloads it; while it builds, the button icon spins. When done, a message gives the file name; on an error it shows <b>Could not download the Excel file</b>, so press again."
+  },
+  "numbers": {
+    "numRuleWrong": "The number of rows in the <b>Wrong rule</b> list.",
+    "numFilterLogic": "Filters pick products: a matching product brings all its rows in the chosen check area, <b>Pass</b> rows included. With <b>One collection</b> and <b>One season</b>, Done products are left out of the file.",
+    "numSheets": "The summary sheet has one row per collection (or occasion): products, Done, products not Done with errors, needing a manual check, missing a reference, images waiting and the last scan count the whole collection, not the filters; only rows exported follows the filters. This holds for the all-collections file and for a single-collection file; each check area has its own sheet with one line per check row, column names in English."
+  },
+  "states": {
+    "stNoRuleWrong": "No row has been reported yet. To report one, open the product page and tick the <b>Wrong rule</b> column on that check row; untick it and the row leaves the list.",
+    "stNeedPick": "<b>One collection</b> or <b>One season</b> is chosen but no name yet: pick one in the box that appeared and the download button shows.",
+    "stEmptyFile": "If the filters match no product, the file still downloads; the check-area sheets have header rows only, and the summary sheet still has the figures of the whole collection with 0 rows exported. Loosen the filters and download again.",
+    "stNoSeasons": "The <b>Season</b> box has no occasion when the <b>Seasons</b> part of the rules has errors; see the red banner at the top.",
+    "stLoadError": "The page could not read its data; the line below gives the reason. Reload; if it still fails, send the reason to the developer."
+  }
+}

@@ -25,7 +25,7 @@
       "mismatches": "<b>Sản phẩm lệch nguồn</b>: sản phẩm chỉ có trên trang live, chỉ có trong Shopify, không có trong Odoo, hoặc trùng tên. Bấm tên để mở sản phẩm.",
       "reports": "<b>Báo cáo</b>: tải Excel theo phạm vi (mọi collection đã quét, một collection, một mùa) và bộ lọc; xem các dòng bị báo <b>Quy tắc sai</b>.",
       "rules": "<b>Quy tắc</b>: chỉ xem, gồm 4 thẻ <b>Hồ sơ sản phẩm</b>, <b>Danh mục quy tắc</b>, <b>Cấu hình chung</b>, <b>Lịch sử</b>.",
-      "backup": "<b>Cài đặt</b>: bấm <b>Sao lưu database ngay</b>; app giữ các bản mới nhất. Thỉnh thoảng chép các bản sao lưu sang ổ khác."
+      "backup": "<b>Cài đặt</b>: bấm <b>Sao lưu database ngay</b>; app giữ các bản mới nhất. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
     }
   },
   "screens": {
@@ -122,6 +122,25 @@
     "loadProblem": {
       "seen": "<b>Không đọc được dữ liệu</b> hoặc <b>Có lỗi khi hiển thị trang</b>.",
       "action": "tải lại trang (hoặc bấm <b>Thử lại</b>); vẫn lỗi thì gửi câu lỗi trên trang cho lập trình viên."
+    }
+  },
+  "openScreen": "Mở màn",
+  "screenPage": {
+    "title": "Hướng dẫn: {screen}",
+    "sections": {
+      "purpose": "Màn này để làm gì",
+      "blocks": "Các khối trên màn",
+      "columns": "Các cột trong bảng",
+      "controls": "Nút, bộ lọc, ô tích, menu",
+      "numbers": "Con số và nhãn được tính thế nào",
+      "states": "Những tình huống có thể gặp",
+      "related": "Xem thêm"
+    },
+    "related": {
+      "previous": "Trước đó",
+      "next": "Tiếp theo",
+      "screen": "Mở màn",
+      "overview": "Tổng quan"
     }
   }
 }

@@ -3,6 +3,7 @@
 import type { RulesTab } from '@/components/features/rules-reports/rules-section-tabs';
 import type { CheckStatus, ReviewStatus } from '@/lib/checks/model';
 import type { NavKey } from '@/lib/ui/nav-items';
+import type { GuideScreenSlug } from './guide-screen-spec-types';
 
 /**
  * A page the guide sends the reader to. The link text is the page's own name in the UI (`shell.sections.<section>`, plus
@@ -54,23 +55,26 @@ type ScreenId =
   | 'dashboard' | 'collections' | 'collectionDetail' | 'productDetail' | 'season' | 'seasonDetail' | 'mismatches'
   | 'imageCheck' | 'reports' | 'rulesProductTypes' | 'rulesCatalog' | 'rulesShared' | 'rulesHistory' | 'sources' | 'settings';
 
-/** Screen map (`guide.screens.<id>`). No href = a page with a parameter, opened from another page (the text says which). */
-export const GUIDE_SCREENS: readonly { id: ScreenId; href?: string }[] = [
-  { id: 'dashboard', href: '/' },
-  { id: 'collections', href: '/collections' },
-  { id: 'collectionDetail' },
-  { id: 'productDetail' },
-  { id: 'season', href: '/season' },
-  { id: 'seasonDetail' },
-  { id: 'mismatches', href: '/mismatches' },
-  { id: 'imageCheck', href: '/image-check' },
-  { id: 'reports', href: '/reports' },
-  { id: 'rulesProductTypes', href: '/rules' },
-  { id: 'rulesCatalog', href: '/rules/catalog' },
-  { id: 'rulesShared', href: '/rules/shared' },
-  { id: 'rulesHistory', href: '/rules/history' },
-  { id: 'sources', href: '/sources' },
-  { id: 'settings', href: '/settings' },
+/**
+ * Screen map (`guide.screens.<id>`). `guide` is the screen's guide page (a Rules tab: its part of /guide/rules); `href` is
+ * the real page when it has no parameter (a page with a parameter is opened from another page, the text says which).
+ */
+export const GUIDE_SCREENS: readonly { id: ScreenId; guide: `/guide/${GuideScreenSlug}${'' | `#${string}`}`; href?: string }[] = [
+  { id: 'dashboard', guide: '/guide/dashboard', href: '/' },
+  { id: 'collections', guide: '/guide/collections', href: '/collections' },
+  { id: 'collectionDetail', guide: '/guide/collection-detail' },
+  { id: 'productDetail', guide: '/guide/product-detail' },
+  { id: 'season', guide: '/guide/season', href: '/season' },
+  { id: 'seasonDetail', guide: '/guide/season-detail' },
+  { id: 'mismatches', guide: '/guide/mismatches', href: '/mismatches' },
+  { id: 'imageCheck', guide: '/guide/image-check', href: '/image-check' },
+  { id: 'reports', guide: '/guide/reports', href: '/reports' },
+  { id: 'rulesProductTypes', guide: '/guide/rules#product-types', href: '/rules' },
+  { id: 'rulesCatalog', guide: '/guide/rules#catalog', href: '/rules/catalog' },
+  { id: 'rulesShared', guide: '/guide/rules#shared', href: '/rules/shared' },
+  { id: 'rulesHistory', guide: '/guide/rules#history', href: '/rules/history' },
+  { id: 'sources', guide: '/guide/sources', href: '/sources' },
+  { id: 'settings', guide: '/guide/settings', href: '/settings' },
 ];
 
 /** Result labels in the order a reader meets them (`guide.glossary.status.<status>`; the label itself is `common.status`). */

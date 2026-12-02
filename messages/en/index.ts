@@ -22,6 +22,18 @@ import rulesProfileEdit from './rules-profile-edit.json';
 import rulesSharedEdit from './rules-shared-edit.json';
 import rulesOdooNotes from './rules-odoo-notes.json';
 import guideRuleFile from './guide-rule-file.json';
+import guideScreenDashboard from './guide-screen-dashboard.json';
+import guideScreenCollections from './guide-screen-collections.json';
+import guideScreenCollectionDetail from './guide-screen-collection-detail.json';
+import guideScreenProductDetail from './guide-screen-product-detail.json';
+import guideScreenSeason from './guide-screen-season.json';
+import guideScreenSeasonDetail from './guide-screen-season-detail.json';
+import guideScreenMismatches from './guide-screen-mismatches.json';
+import guideScreenImageCheck from './guide-screen-image-check.json';
+import guideScreenReports from './guide-screen-reports.json';
+import guideScreenRules from './guide-screen-rules.json';
+import guideScreenSources from './guide-screen-sources.json';
+import guideScreenSettings from './guide-screen-settings.json';
 import type vi from '../vi/index.ts';
 
 const messages = {
@@ -48,6 +60,18 @@ const messages = {
   rulesSharedEdit,
   rulesOdooNotes,
   guideRuleFile,
+  guideScreenDashboard,
+  guideScreenCollections,
+  guideScreenCollectionDetail,
+  guideScreenProductDetail,
+  guideScreenSeason,
+  guideScreenSeasonDetail,
+  guideScreenMismatches,
+  guideScreenImageCheck,
+  guideScreenReports,
+  guideScreenRules,
+  guideScreenSources,
+  guideScreenSettings,
 } satisfies typeof vi;
 
 export default messages;

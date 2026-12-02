@@ -1,0 +1,49 @@
+{
+  "description": "How to read the Collections table: every column and filter, how the figures are worked out, and what to do when something looks odd.",
+  "purpose": {
+    "what": "The collections on lovepop.com; each row shows the number of products, the last scan, the products with errors and the Done progress. Come here at the start of a session to pick the collection to scan or review, after loading the new Odoo file in <b>Data sources · Jobs</b>.",
+    "next": "Press a collection's name to open it: that is where you scan, review and press Done."
+  },
+  "blocks": {
+    "scopeLine": "The line under the title says which collections the table shows: only those linked from the lovepop.com home page (with the time the app read the home page and how many are hidden), or every published collection. The end of the line gives how many are shown and how many were scanned.",
+    "siteLinksErrorBanner": "A yellow banner when the last read of the lovepop.com home page failed; the error is inside the banner. What to do is under Situations.",
+    "toolbar": "A search box and two tick boxes to filter the table, explained under Buttons and filters.",
+    "table": "One row per collection, sorted by name A→Z. The Name column stays pinned on the left when you scroll sideways."
+  },
+  "columns": {
+    "colTitle": "The collection's name; press it to open. When the collection is a round button (bubble) on another collection's page, a small line below gives the bubble and the parent collection.",
+    "colHandle": "The last part of the collection's address on lovepop.com, e.g. advent-countdown-calendars. Use it to search, or paste it into <b>Open a collection by URL or handle</b>.",
+    "colProducts": "The number of products in the collection. Before the first scan it is the number lovepop.com reports; after a scan it is the number of products the scan found.",
+    "colScanned": "The last scan, as time elapsed; hover to see the exact date and time. Never scanned shows <b>Not scanned</b>.",
+    "colFail": "Products not yet Done with at least one <b>Fail</b> row. Above 0 it sits in a red box with an icon; 0 is greyed out; empty before the first scan.",
+    "colManual": "Like the Fail column, but counts products with a <b>Manual check</b> row (coloured box with an eye).",
+    "colPending": "Products not yet Done that are waiting for the image check. This is pending work, not an error, so it has no colour.",
+    "colDone": "A progress bar and the number Done out of all products, e.g. 3/15. Empty before the first scan.",
+    "colLive": "A button that opens the collection on lovepop.com in a new tab."
+  },
+  "controls": {
+    "search": "Type part of a name or handle, upper or lower case alike; the table filters as soon as you stop typing.",
+    "scannedOnly": "Keeps only the collections scanned at least once.",
+    "showAll": "Also shows published collections that are not linked from the lovepop.com home page. By default only collections on sale on the home page are shown.",
+    "clearFilters": "Appears while a filter is on; press it to remove them all. Filters live in the page address, so reloading, going back or sending the link to someone keeps them.",
+    "sort": "Press a column name with an arrow to sort by that column, press again to reverse; the Live column cannot be sorted. The order is lost when the page reloads.",
+    "openBar": "The box at the top of every page: paste a lovepop.com collection link or a handle and press <b>Open</b> to go straight to that collection. A link the app cannot read takes you to the Dashboard."
+  },
+  "numbers": {
+    "numFailManual": "<b>Fail</b> and <b>Manual check</b> count products, not rows: a product with 3 Fail rows counts once. Only the automatic checks on price, title and description count; the image check is not part of these two columns. Done products are not counted.",
+    "numPending": "A product is in <b>Images pending</b> when its images were never checked, or when its title, description, Cover, Inside, image list or configuration changed after the last image check. Done products and configurations that are not image-checked are left out.",
+    "numAge": "Last scan: under 1 minute shows <b>just now</b>, then whole minutes, hours or days, rounded down. Past 24 hours it changes colour and adds \"stale\" (e.g. 4 days ago · stale).",
+    "numScope": "On the scope line, \"Showing\" is the number of table rows after filtering; \"scanned\" is the number of collections scanned in the chosen scope, whatever is typed in the search box.",
+    "numDone": "Done progress = products currently Done divided by all products. Done belongs to the product, not the collection, so a product marked Done in another collection counts here too.",
+    "numFormat": "Large numbers use a comma between thousands: 1,240 is one thousand two hundred and forty."
+  },
+  "states": {
+    "firstUse": "The app has never read the collection list. Press <b>Open Data sources · Jobs</b>, then <b>Refresh catalog</b> there.",
+    "noMatch": "The search or a filter leaves nothing. Change the search, untick <b>Scanned collections only</b>, or press <b>Clear filters</b>.",
+    "linksUnknown": "The scope line says the app has not read the lovepop.com home page yet: the table shows every published collection. Press <b>Refresh catalog</b> on the Dashboard so the app reads the home page and keeps only collections on sale.",
+    "siteLinksError": "Press <b>Refresh catalog</b> to read the home page again. If it still fails, copy the error in the banner to the developer.",
+    "notScanned": "The row shows <b>Not scanned</b> and the number columns are empty: open the collection and press <b>Scan collection</b>.",
+    "staleScan": "The last scan says \"stale\": the figures may no longer match the site. Open the collection and press <b>Rescan collection</b>.",
+    "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong."
+  }
+}

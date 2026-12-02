@@ -25,7 +25,7 @@
       "mismatches": "<b>Source mismatches</b>: products only on the live page, only in Shopify, missing from Odoo, or with a duplicate name. Press a name to open the product.",
       "reports": "<b>Reports</b>: download Excel by scope (every scanned collection, one collection, one season) and filters; see the rows reported as <b>Wrong rule</b>.",
       "rules": "<b>Rules</b>: read only, with 4 tabs: <b>Product types</b>, <b>Rule catalog</b>, <b>Shared settings</b>, <b>History</b>.",
-      "backup": "<b>Settings</b>: press <b>Back up database now</b>; the app keeps the latest backups. Copy the backups to another drive from time to time."
+      "backup": "<b>Settings</b>: press <b>Back up database now</b>; the app keeps the latest backups. From time to time, ask the person in charge to copy the backups somewhere else."
     }
   },
   "screens": {
@@ -122,6 +122,25 @@
     "loadProblem": {
       "seen": "<b>Could not read the data</b> or <b>Something went wrong while showing this page</b>.",
       "action": "reload the page (or press <b>Try again</b>); if it still fails, send the error text on the page to the developer."
+    }
+  },
+  "openScreen": "Open screen",
+  "screenPage": {
+    "title": "Guide: {screen}",
+    "sections": {
+      "purpose": "What this screen is for",
+      "blocks": "Blocks on the screen",
+      "columns": "Table columns",
+      "controls": "Buttons, filters, tick boxes, menus",
+      "numbers": "How figures and labels are worked out",
+      "states": "Situations you may meet",
+      "related": "See also"
+    },
+    "related": {
+      "previous": "Before",
+      "next": "Next",
+      "screen": "Open the screen",
+      "overview": "Overview"
     }
   }
 }

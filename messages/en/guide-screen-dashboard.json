@@ -1,0 +1,66 @@
+{
+  "description": "What each block on the Dashboard tells you, what each figure counts, what each button does and what to do when something looks odd.",
+  "purpose": {
+    "what": "The Dashboard is the first page when you open the app: is the data stale, how many products still need work, which collections have the most Fail, which seasons are coming. Come here at the start of the day, after loading the new Odoo file in <b>Data sources · Jobs</b>.",
+    "next": "From here, press a figure or a collection tile to go straight to the work: <b>Collections</b>, a collection, <b>Image check</b> or an occasion in <b>Season</b>."
+  },
+  "blocks": {
+    "dataAge": "The strip at the top: how long ago each data source was updated, with the <b>Refresh catalog</b> button. A stale source also shows \"(stale)\" on a coloured background (see Figures).",
+    "ageCatalog": "The last time the app read every product on sale on lovepop.com. The line \"Catalog: … products\" next to it is the number of products read that time.",
+    "ageOdoo": "The age of the Odoo file in use, with that file's name in brackets.",
+    "ageLinks": "The last time the app read the lovepop.com home page to see which collections have a link (menu, footer, page body). Only a collection with a link counts as \"on sale\".",
+    "ageHolidays": "The last time the app fetched the holiday dates from the online calendars.",
+    "rulesModified": "The last time the rules were changed.",
+    "newOdooValues": "A yellow banner that appears only when an Odoo upload met a new value the rules do not know yet (for example a new license). It shows up to 3 lines, each saying which value and how many products have it.",
+    "jobStrip": "While a job is running, a thin card near the top shows a progress bar and the current step (in English). When the job ends, the page reloads the new figures and the card goes away.",
+    "health": "The overall picture of every product that has a check result: the big number is the total, the coloured bar splits it into 4 groups, the ring on the right is the share that needs no action.",
+    "reviewTiles": "Four tiles next to Catalog health count review results and Done: <b>OK</b>, <b>Fixed</b>, <b>Needs fix</b>, products Done.",
+    "heatmap": "Up to 8 tiles, one per scanned collection on sale, highest share of products with Fail first. The darker the colour, the higher the share.",
+    "todo": "Four things still to look at, one figure per line; press a line to go where you fix it (see Buttons).",
+    "reopened": "Products that were Done but whose content then changed, so they reopened: product name, reopen date and what changed (in English, e.g. old price → new price). Only shown when there is at least one product.",
+    "seasons": "The occasions in the next 90 days, one per line; this block is the same as the Season page, whose guide explains each column.",
+    "missingRefs": "Every <b>No reference</b> case grouped by what is missing, so you can send the additions once instead of product by product. Done products are not counted."
+  },
+  "columns": {
+    "colArea": "The check group that is missing: Price, Name, Description… (names stay in English).",
+    "colMissing": "What is missing, in English: configuration, type, pieces per pack, license, joined with \"·\". When they cannot be combined, it is the reason of the check row.",
+    "colSku": "How many products miss exactly that; the grey bar next to the number helps compare rows at a glance. Rows with the most products come first.",
+    "colSitePrices": "The prices those products sell at on the site, with the number of products at each price, e.g. two products at $19.",
+    "colExamples": "Up to 4 SKUs as examples; press one to open the product page on lovepop.com in a new tab."
+  },
+  "controls": {
+    "exportAll": "Downloads one Excel file with every check row of every scanned collection, unfiltered. When done it says Downloaded with the file name; for filters or another scope use <b>Reports</b>.",
+    "refreshCatalog": "Reads again the collection list, the home page links and every product on sale on lovepop.com. Progress shows right under the button; when done the page updates itself.",
+    "jobAttached": "Pressing a button while a job of the same type with the same parameters is running does not create a new job: the app follows the running one.",
+    "healthLegend": "Each legend item under the coloured bar is a link: <b>With Fail</b> and <b>Manual check left</b> open Collections showing only scanned collections; <b>No reference only</b> scrolls down to the Missing reference prices table. An item at 0 cannot be pressed.",
+    "heatCell": "Press a collection tile to open that collection, already filtered on <b>Result</b> = <b>Fail</b>.",
+    "allCollections": "Opens Collections; the number is how many collections have a link on the home page. If the home page was never read, it is every published collection.",
+    "todoFail": "Opens Collections showing only scanned collections, so you can pick a collection with Fail to work on.",
+    "todoManual": "Same as above, for the rows the app cannot decide on its own.",
+    "todoNoRef": "Scrolls down to the Missing reference prices table at the bottom of the page.",
+    "todoImages": "Opens the Image check page.",
+    "reopenedLink": "Press a product name in Done reopened because the site changed to open that product, review it, then press <b>Done</b> again; the product leaves this list.",
+    "odooValuesLink": "Opens the full list on the Rules page. Then ask the developer to add rules for the new value.",
+    "seasonRefresh": "The button of the Priority – upcoming seasons block; see the Season guide."
+  },
+  "numbers": {
+    "stale": "Catalog and Home page links go stale after 24 hours; Odoo after 14 days; Holiday calendar after more than 7 days (168 hours). Never loaded shows \"no data yet\" after the source name.",
+    "audited": "Products with at least one check result, from every scan and check, Done products included.",
+    "buckets": "Each product falls into exactly one group, in this order: a Fail row → <b>With Fail</b>; else a Manual check row → <b>Manual check left</b>; else a No reference row → <b>No reference only</b>; anything else needs no action. Done products always count as needing no action. The four groups add up exactly to the big number.",
+    "ring": "Percentage = products needing no action divided by products checked, with one decimal. While some product still needs work it never rounds up to 100%.",
+    "reviewRows": "The three review tiles count check rows, not products: a product with 3 Needs fix rows counts 3. Rows of Done products count too.",
+    "doneTile": "Products currently Done (reopened ones do not count) among the products checked.",
+    "todoCounts": "The four numbers in To do count products not yet Done with at least one row of that kind. A product with both Fail and Manual check counts on both lines, so a number here can be higher than the one with the same name in Catalog health.",
+    "pendingImages": "Products not yet Done in scanned collections whose images were never checked, or whose images or text changed since the last check. Configurations that are not image-checked are left out.",
+    "heatRate": "The big number in a tile = products not yet Done with a Fail row divided by all products of the collection. The colour has 5 levels: under 2%, from 2%, 4%, 10% and 20% or more (darkest). At the same share, the collection with more products with Fail comes first."
+  },
+  "states": {
+    "firstUse": "First use: the sources say no data yet and there is no collection tile (only the button to see Collections). Load the Odoo file in Data sources · Jobs, press <b>Refresh catalog</b>, then open a collection to scan.",
+    "staleData": "Odoo stale: load a new Odoo file; Catalog or Home page links stale: press <b>Refresh catalog</b>; Holiday calendar stale: press <b>Refresh holiday calendar</b>.",
+    "rulesInvalid": "A red banner at the top, the <b>Refresh catalog</b> and <b>Refresh holiday calendar</b> buttons are locked, with the reason under them. Copy the error details to the developer.",
+    "emptyMissingRefs": "The Missing reference prices table has no rows: nothing to do here.",
+    "hiddenBlocks": "The new Odoo values banner, the running job card and Done reopened because the site changed only show when they have something; not seeing them is normal.",
+    "loadError": "The blocks are replaced by one red error line with the reason. Reload the page; if it still fails, send the error to the developer.",
+    "exportFailed": "The Excel download failed: press the button once more."
+  }
+}
