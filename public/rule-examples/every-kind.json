@@ -1,0 +1,284 @@
+{
+  "format": "pdp-audit-rules",
+  "format_version": 1,
+  "scope": "partial",
+  "exported_at": "2026-12-02T10:00:00",
+  "rules_version": 1,
+  "units": [
+    {
+      "unit": "product-types/example-fixed",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Fixed",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 12.99,
+            "license": "not-sold"
+          },
+          "single_item": true,
+          "title_variants": [
+            {
+              "keyword": "Gold",
+              "name": "Example Fixed Gold",
+              "prices": {
+                "non_license": 16.99,
+                "license": {
+                  "old": 18.99,
+                  "new": 19.99
+                }
+              }
+            }
+          ],
+          "manual_prices": [
+            {
+              "license": "non_license",
+              "price": 15,
+              "note": "sold at this price in a limited run"
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Fixed"
+          ],
+          "note": "one pattern, written with {name} where the product name goes"
+        },
+        "description": {
+          "cover_inside": "front",
+          "decision": {
+            "decided_by": "Example author",
+            "decided_on": "2026-12-02",
+            "source": "example file"
+          }
+        },
+        "notes": [
+          "Fixed price, no licensed version, one extra price for Gold."
+        ],
+        "decision": {
+          "decided_by": "Example author",
+          "decided_on": "2026-12-02",
+          "source": "example file"
+        }
+      }
+    },
+    {
+      "unit": "product-types/example-variants",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Variants",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "standard": {
+              "non_license": 20,
+              "license": 25
+            },
+            "light-up": {
+              "non_license": 30,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "notes": [
+          "The price depends on the variant name."
+        ]
+      }
+    },
+    {
+      "unit": "product-types/example-wreath",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Wreath",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "wreath_age",
+          "variants": {
+            "new": {
+              "non_license": 60,
+              "license": 65
+            },
+            "old": {
+              "non_license": 50,
+              "license": 55
+            }
+          }
+        },
+        "name": {
+          "rule": "pass_all"
+        },
+        "notes": [
+          "New or old, told apart by the SKU number."
+        ]
+      }
+    },
+    {
+      "unit": "product-types/example-nesting",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Nesting",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "nesting",
+          "allowed": {
+            "non_license": [
+              10,
+              20
+            ],
+            "license": 30
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Nesting"
+          ]
+        }
+      }
+    },
+    {
+      "unit": "product-types/example-peer",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Peer",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "peer_mode",
+          "fixed_by_pack_size": [
+            {
+              "size": 3,
+              "non_license": 30,
+              "license": 33
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Peer"
+          ]
+        },
+        "notes": [
+          "No fixed price: the most common price of its peers, except the pack sizes listed."
+        ]
+      }
+    },
+    {
+      "unit": "product-types/example-size",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Size",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 6,
+              "non_license": 60,
+              "license": 66
+            },
+            {
+              "size": 12,
+              "non_license": 100,
+              "license": 110
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Size"
+          ]
+        }
+      }
+    },
+    {
+      "unit": "product-types/example-keyword",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Keyword",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_variant_keyword",
+          "by_variant_keyword": {
+            "12-day": {
+              "non_license": 34,
+              "license": 39
+            },
+            "suncatcher": {
+              "non_license": 49,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Example Keyword"
+          ]
+        }
+      }
+    },
+    {
+      "unit": "product-types/example-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Pack of 5",
+              "size": 5,
+              "non_license": 50,
+              "license": 55
+            }
+          ],
+          "card_bouquet_bundles": [
+            {
+              "name": "Example card and bouquet",
+              "card": "Example Card",
+              "bouquet": "Example Bouquet",
+              "non_license": 40,
+              "license": 45
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        }
+      }
+    },
+    {
+      "unit": "product-types/example-skip",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Example Skip",
+        "group": "not-audited",
+        "audited": false,
+        "notes": [
+          "Not audited: no price and no name."
+        ]
+      }
+    }
+  ]
+}
