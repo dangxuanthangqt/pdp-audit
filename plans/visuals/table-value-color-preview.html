@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng có màu – xem trước</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Mirrors pdp-audit-web: Mint sương tokens (styles/tokens.css), DataTable look (14px rows, 12px muted heads, px-3, card shadow). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1faf6,#0c1310);--surface:light-dark(#fff,#141d19);--ink:light-dark(#10231a,#e4efe9);--muted:light-dark(#57695f,#94a89d);--faint:light-dark(#b9c8c0,#3d4d45);
+--border:light-dark(#dcefe5,#223029);--hover:light-dark(#f6fcf9,#18231e);--track:light-dark(#e8f1ec,#223029);
+--ok:light-dark(#007a55,#4fd49c);--ok-bg:light-dark(#ecfdf5,#0e2a1f);--bad:light-dark(#c10007,#ff8f8f);--bad-bg:light-dark(#fef2f2,#2e1415);
+--warn:light-dark(#bb4d00,#f6b562);--warn-bg:light-dark(#fffbeb,#2b2010);--neu:light-dark(#52525c,#b0b0ba);--neu-bg:light-dark(#f4f4f5,#24252a);
+--mag:light-dark(#9fb8ab,#4c6357);--add:light-dark(#d1fae5,#0f3b29);--del:light-dark(#fee2e2,#47191b);
+--shadow:light-dark(0 1px 2px rgb(16 35 26/.06),0 0 0 1px #223029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:40px max(4vw,16px) 56px}
+header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.tones{display:flex;flex-wrap:wrap;gap:6px}
+.sec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:36px 0;border-bottom:1px solid var(--border)}
+.sec:last-of-type{border-bottom:0}
+.meta .n{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.meta h2{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin:8px 0 8px;font-weight:600}
+.meta p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.meta dl{margin:0;display:grid;gap:10px;font-size:12.5px}
+.meta dt{color:var(--muted);margin-bottom:2px}
+.meta dd{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.meta dd.mono{line-height:1.7;overflow-wrap:anywhere}
+.th-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.panel{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.bar-top span{font-size:12.5px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:2px;gap:2px}
+.seg button{font:500 12.5px/1 Inter,system-ui,sans-serif;border:0;background:none;color:var(--muted);padding:7px 11px;border-radius:6px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08),0 0 0 1px var(--border)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--surface)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;height:44px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--hover)}
+.r{text-align:right}.nw{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+/* Pill = StatusBadge sm: medium weight, 5% inset ring, icon + label */
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 10%,transparent)}
+.pill svg,.cnt svg{width:12px;height:12px;flex:none}
+.ok{color:var(--ok);background:var(--ok-bg)}.bad{color:var(--bad);background:var(--bad-bg)}.warn{color:var(--warn);background:var(--warn-bg)}.neu{color:var(--neu);background:var(--neu-bg)}
+/* Count chip: fixed width, icon left, number right, so digits line up down the column */
+.cnt{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;width:52px;border-radius:6px;padding:3px 7px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.zero{display:inline-block;width:52px;text-align:right;padding-right:8px;color:var(--faint)}
+.fresh{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;background:currentColor}
+.ring{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.meter{display:inline-grid;grid-template-columns:72px 3.6em;align-items:center;gap:10px;white-space:nowrap}
+.trk{height:6px;border-radius:3px;background:var(--track);overflow:hidden;display:flex}
+.trk i{display:block;height:100%}
+.meter b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.split{display:inline-grid;grid-template-columns:56px 5.2em;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.split span:last-child{text-align:right}
+.stk{display:flex;height:8px;width:132px;border-radius:2px;overflow:hidden;gap:1px;background:var(--surface)}
+.stk i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.diff{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.diff small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+del{background:var(--del);color:var(--bad);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent);border-radius:3px;padding:1px 3px}
+ins{background:var(--add);color:var(--ok);text-decoration:none;border-radius:3px;padding:1px 3px;font-weight:500}
+.same{color:var(--muted)}
+.check-ok{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.check-ok svg{width:14px;height:14px;color:var(--ok)}
+footer{margin-top:8px;color:var(--muted);font-size:12.5px}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0}}
+@media(max-width:600px){th,td{padding:8px}td{height:auto}.wrap{padding-top:24px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M15 9l-6 6M9 9l6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 015.4 1c0 2-2.7 2.5-2.7 4M12 17.5h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <div><h1>Tô màu giá trị trong bảng</h1>
+  <p>Bản xem trước cho các bảng của PDP Audit. Mỗi bảng chuyển được giữa bản hiện tại và bản đề xuất. Số liệu là dữ liệu mẫu.</p></div>
+  <div class="tones" aria-label="Bốn tông màu dùng chung">
+    <span class="pill bad"><svg><use href="#i-x"/></svg>Lỗi phải sửa</span>
+    <span class="pill warn"><svg><use href="#i-eye"/></svg>Cần người xem</span>
+    <span class="pill ok"><svg><use href="#i-check"/></svg>Ổn, đã xong</span>
+    <span class="pill neu">Trung lập</span>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="meta"><div class="n">01 · 02 · 05</div><h2>Bảng collection</h2>
+    <p>Chỉ tô hai cột cần hành động: Lỗi (đỏ) và Kiểm thủ công (hổ phách). Số 0 mờ đi để dòng có vấn đề nổi lên. Lần quét cuối có chấm độ mới.</p>
+    <dl><div><dt>Ngưỡng</dt><dd>Quét quá 24 giờ thì coi là cũ</dd></div>
+    <div><dt>Áp dụng cho</dt><dd class="mono">collections-table.tsx<br>bubble-table.tsx<br>season-part-a.tsx</dd></div></dl></div>
+  <div class="panel"><div class="bar-top"><span>6 collection</span><div class="seg" data-k="c1"><button>Hiện tại</button><button>Đề xuất</button><button>+ Sức khoẻ</button></div></div>
+    <div class="scroll"><table><thead id="c1h"></thead><tbody id="c1b"></tbody></table></div>
+    <div class="legend" id="c1l"><span><i style="background:var(--ok)"></i>Đạt</span><span><i style="background:var(--bad)"></i>Lỗi</span><span><i style="background:var(--warn)"></i>Kiểm thủ công</span><span><i style="background:var(--faint)"></i>Ảnh chờ</span></div></div>
+</section>
+
+<section class="sec">
+  <div class="meta"><div class="n">03</div><h2>Độ chính xác kiểm ảnh</h2>
+    <p>Cột Chính xác thành thanh đo đổi màu theo ngưỡng. Cột đúng/sai thành thanh hai phần, số vẫn giữ bên cạnh.</p>
+    <dl><div><dt>Ngưỡng (tạm)</dt><dd class="th-row"><span class="pill ok">≥ 95%</span><span class="pill warn">80–95%</span><span class="pill bad">&lt; 80%</span></dd></div>
+    <div><dt>Áp dụng cho</dt><dd class="mono">accuracy-table.tsx</dd></div></dl></div>
+  <div class="panel"><div class="bar-top"><span>3 phiên bản prompt</span><div class="seg" data-k="c3"><button>Hiện tại</button><button>Đề xuất</button></div></div>
+    <div class="scroll"><table><thead><tr><th>Phiên bản prompt</th><th class="r">Đã đánh giá</th><th class="r">Đúng</th><th class="r">Sai</th><th class="r">Chính xác</th><th class="r">Hero</th><th class="r">Lifestyle</th></tr></thead><tbody id="c3b"></tbody></table></div></div>
+</section>
+
+<section class="sec">
+  <div class="meta"><div class="n">04</div><h2>Trên site so với Quy tắc</h2>
+    <p>Hai giá trị xếp chồng, chỉ phần chữ khác nhau được tô: đỏ gạch là đang sai trên site, xanh là đúng theo quy tắc. Dòng khớp thì gọn thành một giá trị.</p>
+    <dl><div><dt>Áp dụng cho</dt><dd class="mono">listing-columns.tsx<br>check-row-cells.tsx<br>product-checks-table.tsx</dd></div></dl></div>
+  <div class="panel"><div class="bar-top"><span>Unicorn Rainbow Pop-Up Card · 5 check</span><div class="seg" data-k="c4"><button>Hiện tại</button><button>Đề xuất</button></div></div>
+    <div class="scroll"><table><thead id="c4h"></thead><tbody id="c4b"></tbody></table></div></div>
+</section>
+
+<section class="sec">
+  <div class="meta"><div class="n">06</div><h2>Tham chiếu đang thiếu</h2>
+    <p>Số SKU không tốt cũng không xấu, nên chỉ có thanh trung tính cho thấy độ lớn, không dùng màu trạng thái.</p>
+    <dl><div><dt>Áp dụng cho</dt><dd class="mono">missing-references-panel.tsx</dd></div></dl></div>
+  <div class="panel"><div class="bar-top"><span>4 nhóm check</span><div class="seg" data-k="c6"><button>Hiện tại</button><button>Đề xuất</button></div></div>
+    <div class="scroll"><table><thead><tr><th>Nhóm check</th><th>Đang thiếu</th><th class="r">SKU</th><th>Giá trên site</th></tr></thead><tbody id="c6b"></tbody></table></div></div>
+</section>
+
+<section class="sec">
+  <div class="meta"><div class="n">07</div><h2>Lịch sử job và lỗi 429</h2>
+    <p>Thời gian chạy chuyển hổ phách khi lâu bất thường. Mã HTTP lỗi thành pill đỏ, mã thành công giữ chữ thường.</p>
+    <dl><div><dt>Ngưỡng (tạm)</dt><dd>Chạy quá 10 phút</dd></div>
+    <div><dt>Áp dụng cho</dt><dd class="mono">job-history.tsx<br>rate-limit-panel.tsx</dd></div></dl></div>
+  <div class="panel"><div class="bar-top"><span>4 job gần nhất</span><div class="seg" data-k="c7"><button>Hiện tại</button><button>Đề xuất</button></div></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Loại</th><th>Tạo lúc</th><th>Thời gian chạy</th><th>HTTP</th><th>Lỗi</th></tr></thead><tbody id="c7b"></tbody></table></div></div>
+</section>
+
+<footer>Dữ liệu mẫu, không lấy từ cơ sở dữ liệu. Các ngưỡng 95 / 80 %, 24 giờ và 10 phút là giá trị tạm, cần chốt trước khi làm.</footer>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const st={c1:1,c3:1,c4:1,c6:1,c7:1};
+
+/* 01 · 02 · 05 */
+const cols=[
+ {t:'Birthday Pop-Up Cards',p:184,f:12,m:3,w:5,d:150,age:2},
+ {t:'Mother’s Day',p:96,f:0,m:0,w:0,d:96,age:5},
+ {t:'Disney Collection',p:142,f:27,m:9,w:14,d:61,age:30},
+ {t:'Thank You Cards',p:58,f:0,m:2,w:0,d:52,age:20},
+ {t:'Wedding & Anniversary',p:121,f:4,m:0,w:8,d:104,age:72},
+ {t:'Holiday 2026',p:210,f:null,m:null,w:null,d:null,age:null}];
+const ago=h=>h<24?`${h} giờ trước`:`${Math.round(h/24)} ngày trước`;
+const stamp=h=>new Date(Date.UTC(2026,11,2,9)-h*36e5).toISOString().slice(0,16).replace('T',' ');
+const cnt=(v,tone,icon,label)=>v?`<span class="cnt ${tone}" aria-label="${v} ${label}">${ic(icon)}${v}</span>`:`<span class="zero" aria-label="0 ${label}">0</span>`;
+function c1(){
+ const v=st.c1, health=v===2, nw=v>0;
+ document.getElementById('c1h').innerHTML=`<tr><th>Collection</th><th class="r">Sản phẩm</th><th class="r">Lỗi</th><th class="r">Kiểm thủ công</th><th class="r">Ảnh chờ</th>${health?'<th>Sức khoẻ</th>':''}<th>Tiến độ Done</th><th>Lần quét cuối</th></tr>`;
+ document.getElementById('c1l').hidden=!health;
+ document.getElementById('c1b').innerHTML=cols.map(c=>{
+  const sc=c.f!==null;
+  const f=!sc?'':nw?cnt(c.f,'bad','x','lỗi'):c.f, m=!sc?'':nw?cnt(c.m,'warn','eye','cần kiểm thủ công'):c.m;
+  const w=!sc?'':nw&&!c.w?'<span class="faint">0</span>':c.w;
+  let h='';
+  if(health){ if(!sc) h='<td></td>'; else { const ok=c.p-c.f-c.m-c.w;
+   h=`<td><span class="fresh" title="Đạt ${ok} · Lỗi ${c.f} · Kiểm thủ công ${c.m} · Ảnh chờ ${c.w}"><span class="stk">${[[ok,'ok'],[c.f,'bad'],[c.m,'warn'],[c.w,'faint']].filter(x=>x[0]).map(([n,t])=>`<i style="flex:${n};background:var(--${t})"></i>`).join('')}</span><span class="num">${Math.round(ok/c.p*100)}%</span></span></td>`; } }
+  const prog=sc?`<span class="fresh"><span class="trk" style="width:80px;height:8px"><i style="width:${c.d/c.p*100}%;background:var(--ok)"></i></span><span class="num" style="font-size:12px">${c.d}/${c.p}</span></span>`:'';
+  let fr;
+  if(!nw) fr=c.age===null?'Chưa quét':`<span class="num">${stamp(c.age)}</span>`;
+  else if(c.age===null) fr='<span class="fresh muted"><span class="ring"></span>Chưa quét</span>';
+  else if(c.age>24) fr=`<span class="fresh" style="color:var(--warn)" title="${stamp(c.age)}"><span class="dot"></span>${ago(c.age)} · cũ</span>`;
+  else fr=`<span class="fresh" title="${stamp(c.age)}"><span class="dot" style="color:var(--ok)"></span>${ago(c.age)}</span>`;
+  return `<tr><td class="nw" style="font-weight:500">${esc(c.t)}</td><td class="r num">${c.p}</td><td class="r num">${f}</td><td class="r num">${m}</td><td class="r num">${w}</td>${h}<td>${prog}</td><td>${fr}</td></tr>`;
+ }).join('');
+}
+
+/* 03 */
+const acc=[{v:'v7 · tách hero/lifestyle',j:412,c:398,hero:[201,4],life:[197,10]},{v:'v6 · thêm ví dụ',j:388,c:341,hero:[180,12],life:[161,35]},{v:'v5 · prompt gốc',j:250,c:181,hero:[110,30],life:[71,39]}];
+const tone=p=>p>=95?'ok':p>=80?'warn':'bad';
+function c3(){
+ const nw=st.c3;
+ document.getElementById('c3b').innerHTML=acc.map(r=>{
+  const p=(r.c/r.j*100).toFixed(1), i=r.j-r.c;
+  const pc=nw?`<span class="meter"><span class="trk"><i style="width:${p}%;background:var(--${tone(p)})"></i></span><b style="color:var(--${tone(p)})">${p}%</b></span>`:`<span class="num" style="font-weight:600">${p}%</span>`;
+  const sp=([a,b])=>nw?`<span class="split"><span class="trk"><i style="flex:${a};background:var(--ok)"></i><i style="flex:${b};background:var(--bad)"></i></span><span>${a} <span class="faint">/</span> <span style="color:var(--bad)">${b}</span></span></span>`:`<span class="num">${a}/${b}</span>`;
+  return `<tr><td class="nw" style="font-weight:500">${esc(r.v)}</td><td class="r num">${r.j}</td><td class="r num">${r.c}</td><td class="r num"${nw?' style="color:var(--bad)"':''}>${i}</td><td class="r">${pc}</td><td class="r">${sp(r.hero)}</td><td class="r">${sp(r.life)}</td></tr>`;
+ }).join('');
+}
+
+/* 04: word-level LCS diff */
+function diff(a,b){
+ const A=a.match(/\s+|[^\s]+/g)||[], B=b.match(/\s+|[^\s]+/g)||[], n=A.length, m=B.length;
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,sa='',sb='',da='',db='';
+ // Keep surrounding spaces outside the highlight so only the words are marked.
+ const mark=(s,tag)=>{const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return esc(m[1])+(m[2]?`<${tag}>${esc(m[2])}</${tag}>`:'')+esc(m[3]);};
+ const flush=()=>{ if(da){sa+=mark(da,'del');da='';} if(db){sb+=mark(db,'ins');db='';} };
+ while(i<n||j<m){
+  if(i<n&&j<m&&A[i]===B[j]){ flush(); sa+=esc(A[i]); sb+=esc(B[j]); i++; j++; }
+  else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){ db+=B[j++]; }
+  else { da+=A[i++]; }
+ }
+ flush(); return [sa,sb];
+}
+const checks=[
+ {k:'Tiêu đề',s:'Unicorn Rainbow Pop-Up Card',r:'Unicorn Rainbow Pop-Up Card',st:'pass'},
+ {k:'Giá niêm yết',s:'$14.99',r:'$15.99',st:'fail'},
+ {k:'Kích thước',s:'5 x 7 in (12.7 x 17.8 cm)',r:'5 x 7 in (12.7 x 17.8 cm)',st:'pass'},
+ {k:'Mô tả',s:'Includes a note card and envelope.',r:'Includes a removable note card and envelope.',st:'fail'},
+ {k:'Giá bundle 3 thẻ',s:'$39.99',r:'',st:'noref'}];
+const badge={pass:'<span class="pill ok">'+ic('check')+'Đạt</span>',fail:'<span class="pill bad">'+ic('x')+'Lỗi</span>',noref:'<span class="pill warn">'+ic('help')+'Thiếu tham chiếu</span>'};
+function c4(){
+ const nw=st.c4;
+ document.getElementById('c4h').innerHTML=nw?'<tr><th>Check</th><th>Giá trị</th><th>Kết quả tự động</th></tr>':'<tr><th>Check</th><th>Trên site</th><th>Quy tắc</th><th>Kết quả tự động</th></tr>';
+ document.getElementById('c4b').innerHTML=checks.map(c=>{
+  if(!nw) return `<tr><td class="nw">${c.k}</td><td>${esc(c.s)}</td><td>${c.r?esc(c.r):'<span class="faint">–</span>'}</td><td>${badge[c.st]}</td></tr>`;
+  let v;
+  if(c.st==='pass') v=`<span class="check-ok">${esc(c.s)}</span>`;
+  else if(!c.r) v=`<div class="diff"><small>Trên site</small><span>${esc(c.s)}</span><small>Quy tắc</small><span class="faint">chưa có giá trị để so</span></div>`;
+  else { const [s,r]=diff(c.s,c.r); v=`<div class="diff"><small>Trên site</small><span>${s}</span><small>Quy tắc</small><span>${r}</span></div>`; }
+  return `<tr><td class="nw" style="vertical-align:top;padding-top:12px">${c.k}</td><td style="padding-block:10px">${v}</td><td style="vertical-align:top;padding-top:11px">${badge[c.st]}</td></tr>`;
+ }).join('');
+}
+
+/* 06 */
+const miss=[{a:'Giá niêm yết',w:'retail price for product type',n:48,p:'$12.99 – $16.99'},{a:'Giá bundle',w:'bundle price row',n:17,p:'$34.99, $39.99'},{a:'Kích thước',w:'size reference',n:6,p:'–'},{a:'Mô tả',w:'description template',n:2,p:'–'}];
+function c6(){
+ const nw=st.c6, mx=Math.max(...miss.map(x=>x.n));
+ document.getElementById('c6b').innerHTML=miss.map(x=>`<tr><td class="nw" style="font-weight:500">${x.a}</td><td lang="en" class="muted">${x.w}</td><td class="r">${nw?`<span class="meter" style="grid-template-columns:96px 2.4em"><span class="trk"><i style="width:${x.n/mx*100}%;background:var(--mag)"></i></span><b>${x.n}</b></span>`:`<span class="num">${x.n}</span>`}</td><td class="num">${x.p}</td></tr>`).join('');
+}
+
+/* 07 */
+const jobs=[{id:318,t:'Quét collection',at:'02/12 08:40',min:3.2,http:'',e:''},{id:317,t:'Kiểm ảnh AI',at:'02/12 07:55',min:18.5,http:'',e:''},{id:316,t:'Quét collection',at:'01/12 22:10',min:6.1,http:429,e:'Too Many Requests (Retry-After: 120)'},{id:315,t:'Tải Odoo',at:'01/12 18:02',min:0.8,http:200,e:''}];
+const dur=m=>m<1?`${Math.round(m*60)} giây`:`${Math.floor(m)} phút ${Math.round(m%1*60)} giây`;
+function c7(){
+ const nw=st.c7;
+ document.getElementById('c7b').innerHTML=jobs.map(j=>{
+  const d=nw&&j.min>10?`<span class="pill warn">${ic('clock')}${dur(j.min)}</span>`:dur(j.min);
+  const h=!j.http?'<span class="faint">–</span>':nw&&j.http>=400?`<span class="pill bad mono" style="font-size:11.5px">${j.http}</span>`:`<span class="mono">${j.http}</span>`;
+  return `<tr><td class="num muted">${j.id}</td><td class="nw">${j.t}</td><td class="num">${j.at}</td><td class="num">${d}</td><td>${h}</td><td lang="en" style="color:var(--bad);font-size:13px">${esc(j.e)}</td></tr>`;
+ }).join('');
+}
+
+const R={c1,c3,c4,c6,c7};
+document.querySelectorAll('.seg').forEach(seg=>{
+ const k=seg.dataset.k, bs=[...seg.querySelectorAll('button')];
+ const sync=()=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===st[k])));
+ bs.forEach((b,i)=>b.addEventListener('click',()=>{st[k]=i;sync();R[k]();}));
+ sync();
+});
+Object.values(R).forEach(f=>f());
+}
+</script>
+</body>
+</html>

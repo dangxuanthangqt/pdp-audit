@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Cơ chế kiểm tra PDP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: một cột đọc dọc, mỗi mục là một câu hỏi + một hình. Màu theo vai trò dữ liệu: Web xanh dương, Odoo tím, Quy tắc xanh ngọc; màu trạng thái tách riêng. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eaeef3; --fg: #141a23; --muted: #566070; --line: #d3d9e1;
+  --web: #1f5fa6; --web-bg: #e3eefa;
+  --odoo: #6b44ad; --odoo-bg: #ece6f8;
+  --rule: #0a7186; --rule-bg: #dcf2f6;
+  --pass: #1a7d44; --pass-bg: #ddf2e5;
+  --fail: #bd3526; --fail-bg: #fbe3df;
+  --manual: #9a6000; --manual-bg: #faeed0;
+  --skip: #5b6471; --skip-bg: #e6e9ee;
+  --noref: #a1306a; --noref-bg: #f7dfec;
+  --on-st: #ffffff;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1218; --surface: #161b24; --surface-2: #1e2430; --fg: #e8ecf2; --muted: #9aa5b4; --line: #2b3342;
+    --web: #6ba6ea; --web-bg: #16293f;
+    --odoo: #b698ea; --odoo-bg: #271e3b;
+    --rule: #4dc1d6; --rule-bg: #11303a;
+    --pass: #55c98a; --pass-bg: #13301f;
+    --fail: #f18376; --fail-bg: #3b1d1a;
+    --manual: #e3a84b; --manual-bg: #382b10;
+    --skip: #9ca6b4; --skip-bg: #252b36;
+    --noref: #ea84b9; --noref-bg: #3b1b2c;
+    --on-st: #10141a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1218; --surface: #161b24; --surface-2: #1e2430; --fg: #e8ecf2; --muted: #9aa5b4; --line: #2b3342;
+  --web: #6ba6ea; --web-bg: #16293f;
+  --odoo: #b698ea; --odoo-bg: #271e3b;
+  --rule: #4dc1d6; --rule-bg: #11303a;
+  --pass: #55c98a; --pass-bg: #13301f;
+  --fail: #f18376; --fail-bg: #3b1d1a;
+  --manual: #e3a84b; --manual-bg: #382b10;
+  --skip: #9ca6b4; --skip-bg: #252b36;
+  --noref: #ea84b9; --noref-bg: #3b1b2c;
+  --on-st: #10141a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.6;
+  padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 62ch; margin-top: 16px; }
+.sec { display: grid; gap: 20px; min-width: 0; }
+.sec > p.sub { color: var(--muted); max-width: 66ch; }
+.mono { font-family: var(--mono); font-size: .92em; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--rule); border-radius: 8px; padding: 14px 16px; max-width: 78ch; }
+.note b { font-weight: 600; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; color: var(--muted); }
+.dotk { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* figure */
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.fig-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.fig-scroll svg { display: block; min-width: 760px; width: 100%; height: auto; color: var(--fg); }
+figcaption { font-size: .88rem; color: var(--muted); max-width: 78ch; }
+svg text { font-family: var(--font); fill: var(--fg); }
+svg .mono-t { font-family: var(--mono); }
+svg .muted-t { fill: var(--muted); }
+svg .h-t { font-weight: 700; font-size: 13px; letter-spacing: .06em; }
+svg .sm { font-size: 11.5px; }
+svg .md { font-size: 12.5px; }
+.b-web { fill: var(--web-bg); stroke: var(--web); stroke-width: 1.5; }
+.b-odoo { fill: var(--odoo-bg); stroke: var(--odoo); stroke-width: 1.5; }
+.b-rule { fill: var(--rule-bg); stroke: var(--rule); stroke-width: 1.5; }
+.b-eng { fill: var(--surface-2); stroke: var(--fg); stroke-width: 1.5; }
+.c-web { fill: var(--web); } .c-odoo { fill: var(--odoo); } .c-rule { fill: var(--rule); }
+svg .ln { stroke: currentColor; stroke-width: 1.6; fill: none; }
+svg .ln-web { stroke: var(--web); } svg .ln-odoo { stroke: var(--odoo); } svg .ln-rule { stroke: var(--rule); }
+.chip-pass { fill: var(--pass-bg); stroke: var(--pass); } .chip-fail { fill: var(--fail-bg); stroke: var(--fail); }
+.chip-manual { fill: var(--manual-bg); stroke: var(--manual); } .chip-skip { fill: var(--skip-bg); stroke: var(--skip); }
+.chip-noref { fill: var(--noref-bg); stroke: var(--noref); }
+svg .chip { stroke-width: 1.4; }
+svg .t-pass { fill: var(--pass); } svg .t-fail { fill: var(--fail); } svg .t-manual { fill: var(--manual); }
+svg .t-skip { fill: var(--skip); } svg .t-noref { fill: var(--noref); }
+svg .t-web { fill: var(--web); } svg .t-odoo { fill: var(--odoo); } svg .t-rule { fill: var(--rule); }
+
+/* scenario explorer */
+.explorer { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+.picker { display: grid; gap: 8px; }
+.picker-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.pick { font: inherit; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 12px; cursor: pointer; display: grid; gap: 2px; }
+.pick small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.pick:hover { border-color: var(--muted); }
+.pick:focus-visible { outline: 2px solid var(--web); outline-offset: 2px; }
+.pick[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 3px 0 0 var(--fg); background: var(--surface-2); }
+.stage { display: grid; gap: 18px; min-width: 0; }
+.sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.src { border-radius: 8px; border: 1px solid; padding: 10px 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.src h3 { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.src.web { background: var(--web-bg); border-color: var(--web); } .src.web h3 { color: var(--web); }
+.src.odoo { background: var(--odoo-bg); border-color: var(--odoo); } .src.odoo h3 { color: var(--odoo); }
+.src.rule { background: var(--rule-bg); border-color: var(--rule); } .src.rule h3 { color: var(--rule); }
+.src dl { margin: 0; display: grid; gap: 3px; font-size: .86rem; }
+.src dl div { display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
+.src dt { color: var(--muted); } .src dd { margin: 0; font-family: var(--mono); font-size: .84rem; text-align: right; overflow-wrap: anywhere; }
+.trace { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px 6px; }
+.trace li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; position: relative; padding-bottom: 16px; }
+.trace li::before { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: var(--line); }
+.trace li:last-child::before { display: none; }
+.dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  border: 2px solid var(--line); background: var(--surface); color: var(--muted); }
+.trace li.ok .dot { border-color: var(--pass); color: var(--pass); }
+.trace li.final .dot { background: var(--st); border-color: var(--st); color: var(--on-st); }
+.trace li.idle { opacity: .5; }
+.trace .q { font-weight: 600; font-size: .95rem; }
+.trace .a { color: var(--muted); font-size: .9rem; }
+.trace li.final .a { color: var(--fg); }
+.trace li.idle .a::after { content: " (không chạy tới bước này)"; font-style: italic; }
+.result { border-radius: 10px; border: 2px solid var(--st); background: var(--st-bg); padding: 14px 16px; display: grid; gap: 6px; }
+.result .badge { justify-self: start; font-family: var(--mono); font-weight: 500; font-size: .85rem; letter-spacing: .06em;
+  background: var(--st); color: var(--on-st); padding: 2px 10px; border-radius: 999px; }
+.result .shown { font-family: var(--mono); font-size: .86rem; overflow-wrap: anywhere; }
+.result .gloss { color: var(--muted); font-size: .92rem; }
+.result .lbl { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.st-PASS { --st: var(--pass); --st-bg: var(--pass-bg); } .st-FAIL { --st: var(--fail); --st-bg: var(--fail-bg); }
+.st-MANUAL { --st: var(--manual); --st-bg: var(--manual-bg); } .st-SKIPPED { --st: var(--skip); --st-bg: var(--skip-bg); }
+.st-NO_REFERENCE { --st: var(--noref); --st-bg: var(--noref-bg); }
+
+/* tables */
+.tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .9rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+td .tag { font-family: var(--mono); font-size: .8rem; padding: 1px 8px; border-radius: 999px; background: var(--st-bg); color: var(--st); border: 1px solid var(--st); white-space: nowrap; }
+.pill { display: inline-block; font-size: .8rem; padding: 0 8px; border-radius: 999px; border: 1px solid; font-weight: 500; }
+.pill.web { color: var(--web); background: var(--web-bg); border-color: var(--web); }
+.pill.odoo { color: var(--odoo); background: var(--odoo-bg); border-color: var(--odoo); }
+.pill.rule { color: var(--rule); background: var(--rule-bg); border-color: var(--rule); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.case .rows { display: grid; gap: 6px; font-size: .88rem; }
+.case .row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.case .row span:last-child { font-family: var(--mono); font-size: .84rem; overflow-wrap: anywhere; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.checks li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .88rem; display: flex; gap: 10px; align-items: baseline; }
+.checks b { font-family: var(--mono); font-weight: 500; font-size: .8rem; color: var(--muted); min-width: 26px; }
+.checks .usesodoo { margin-left: auto; font-size: .7rem; color: var(--odoo); border: 1px solid var(--odoo); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+.statuses { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--st); background: var(--st-bg); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; font-size: .88rem; }
+.stat b { font-family: var(--mono); font-weight: 500; color: var(--st); letter-spacing: .04em; }
+footer { color: var(--muted); font-size: .84rem; border-top: 1px solid var(--line); padding-top: 18px; max-width: 78ch; }
+@media (max-width: 760px) {
+  .explorer { grid-template-columns: minmax(0, 1fr); }
+  .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picker-label { grid-column: 1 / -1; }
+  .sources { grid-template-columns: minmax(0, 1fr); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Lovepop PDP Audit · cách app đang kiểm tra</div>
+    <h1>Một sản phẩm được kiểm tra như thế nào</h1>
+    <p class="lede">App không tự biết giá đúng là bao nhiêu. Nó lấy giá trên web, hỏi Odoo xem sản phẩm này thuộc loại nào, rồi tra file quy tắc xem loại đó phải có giá nào. Trang này đi qua từng bước bằng ví dụ. Số liệu trong ví dụ là minh họa, còn thứ tự kiểm tra và nội dung thông báo lấy từ tài liệu quy tắc của dự án.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="s1">
+    <h2 id="s1">1. Ba nguồn dữ liệu, mỗi nguồn một vai</h2>
+    <figure>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 900 400" role="img" aria-label="Web cho giá trị cần kiểm tra. Từ SKU, app tra Odoo để biết loại sản phẩm và bản quyền. Loại và bản quyền dùng để tra file quy tắc lấy đáp án. Bộ kiểm tra so web với đáp án và cho ra một trong năm trạng thái.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          </defs>
+
+          <rect class="b-web" x="20" y="20" width="230" height="132" rx="10"/>
+          <text class="h-t t-web" x="36" y="46">WEB · lovepop.com</text>
+          <text class="sm muted-t" x="36" y="64">cái khách đang nhìn thấy</text>
+          <text class="md" x="36" y="92">SKU <tspan class="mono-t" dx="6">LP2637</tspan></text>
+          <text class="md" x="36" y="112">Giá bán <tspan class="mono-t" dx="6">$11</tspan></text>
+          <text class="md" x="36" y="132">Flash Sale <tspan class="mono-t" dx="6">không có</tspan></text>
+
+          <rect class="b-odoo" x="340" y="20" width="230" height="132" rx="10"/>
+          <text class="h-t t-odoo" x="356" y="46">ODOO · file xuất</text>
+          <text class="sm muted-t" x="356" y="64">căn cước của sản phẩm</text>
+          <text class="md" x="356" y="92">Loại <tspan class="mono-t" dx="6">Lovepop Card</tspan></text>
+          <text class="md" x="356" y="112">Bản quyền <tspan class="mono-t" dx="6">Not Applicable</tspan></text>
+          <text class="md" x="356" y="132">Giá trong Odoo <tspan class="mono-t" dx="6">$11</tspan></text>
+
+          <rect class="b-rule" x="660" y="20" width="220" height="132" rx="10"/>
+          <text class="h-t t-rule" x="676" y="46">QUY TẮC · YAML</text>
+          <text class="sm muted-t" x="676" y="64">đáp án đúng theo loại</text>
+          <text class="md" x="676" y="92">Lovepop Card</text>
+          <text class="md" x="676" y="112">không bản quyền <tspan class="mono-t" dx="4">$13</tspan></text>
+          <text class="md" x="676" y="132">SKU cũ: số <tspan class="mono-t">≤ 5000</tspan></text>
+
+          <line class="ln ln-web" x1="252" y1="104" x2="338" y2="104" marker-end="url(#ar)" style="color:var(--web)"/>
+          <text class="sm" x="295" y="82" text-anchor="middle">tra Odoo</text>
+          <text class="sm" x="295" y="96" text-anchor="middle">theo SKU</text>
+          <line class="ln ln-odoo" x1="572" y1="104" x2="658" y2="104" marker-end="url(#ar)" style="color:var(--odoo)"/>
+          <text class="sm" x="615" y="82" text-anchor="middle">loại +</text>
+          <text class="sm" x="615" y="96" text-anchor="middle">bản quyền</text>
+
+          <polyline class="ln ln-web" points="135,152 135,250 248,250" marker-end="url(#ar)" style="color:var(--web)"/>
+          <text class="sm" x="147" y="196">giá trị cần kiểm tra</text>
+          <line class="ln ln-odoo" x1="455" y1="152" x2="455" y2="208" marker-end="url(#ar)" style="color:var(--odoo)"/>
+          <text class="sm" x="467" y="186">SKU cũ hay mới, giá Odoo</text>
+          <polyline class="ln ln-rule" points="770,152 770,250 652,250" marker-end="url(#ar)" style="color:var(--rule)"/>
+          <text class="sm" x="758" y="196" text-anchor="end">đáp án đúng</text>
+
+          <rect class="b-eng" x="250" y="210" width="400" height="80" rx="10"/>
+          <text class="h-t" x="450" y="238" text-anchor="middle">BỘ KIỂM TRA</text>
+          <text class="sm muted-t" x="450" y="258" text-anchor="middle">so giá trị trên web với đáp án</text>
+          <text class="sm muted-t" x="450" y="275" text-anchor="middle">Odoo quyết định áp dụng đáp án nào</text>
+
+          <line class="ln" x1="450" y1="292" x2="450" y2="326" marker-end="url(#ar)"/>
+          <g class="chips">
+            <rect class="chip chip-pass" x="120" y="334" width="124" height="36" rx="18"/><text class="md t-pass" x="182" y="357" text-anchor="middle" font-weight="600">PASS</text>
+            <rect class="chip chip-fail" x="256" y="334" width="124" height="36" rx="18"/><text class="md t-fail" x="318" y="357" text-anchor="middle" font-weight="600">FAIL</text>
+            <rect class="chip chip-manual" x="392" y="334" width="124" height="36" rx="18"/><text class="md t-manual" x="454" y="357" text-anchor="middle" font-weight="600">MANUAL</text>
+            <rect class="chip chip-skip" x="528" y="334" width="124" height="36" rx="18"/><text class="md t-skip" x="590" y="357" text-anchor="middle" font-weight="600">SKIPPED</text>
+            <rect class="chip chip-noref" x="664" y="334" width="150" height="36" rx="18"/><text class="md t-noref" x="739" y="357" text-anchor="middle" font-weight="600">NO_REFERENCE</text>
+          </g>
+          <text class="sm muted-t" x="450" y="392" text-anchor="middle">kết quả lưu vào cơ sở dữ liệu, Vi duyệt và ghi chú ở màn hình review</text>
+        </svg>
+      </div>
+      <figcaption>Web chỉ cho biết giá trị cần kiểm tra. Odoo cho biết sản phẩm thuộc loại nào và có bản quyền hay không. File YAML cho đáp án của đúng loại đó. Web và Odoo nối với nhau bằng SKU.</figcaption>
+    </figure>
+    <div class="note"><b>Loại sản phẩm luôn lấy từ Odoo, không đoán từ tên trên web.</b> Nếu đoán từ tên, một sản phẩm đặt tên sai sẽ bị xếp vào nhóm sai, rồi được kiểm tra theo quy tắc của nhóm sai, và lỗi không bao giờ bị phát hiện.</div>
+  </section>
+
+  <section class="sec" aria-labelledby="s2">
+    <h2 id="s2">2. Đi theo một sản phẩm: kiểm tra giá</h2>
+    <p class="sub">App chạy tuần tự sáu bước và dừng ngay ở bước đầu tiên cho ra kết luận. Chọn một tình huống bên trái để xem dữ liệu của ba nguồn và bước nào quyết định kết quả.</p>
+    <div class="explorer">
+      <div class="picker" id="picker" role="group" aria-label="Chọn tình huống"></div>
+      <div class="stage" id="stage" aria-live="polite"></div>
+    </div>
+    <div class="legend-row"><span><i class="dotk" style="background:var(--web)"></i>Web</span><span><i class="dotk" style="background:var(--odoo)"></i>Odoo</span><span><i class="dotk" style="background:var(--rule)"></i>Quy tắc YAML</span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s3">
+    <h2 id="s3">3. Ngoài đáp án trong YAML, app còn so thẳng web với Odoo</h2>
+    <p class="sub">Những dòng này hiện riêng dưới mục Giá. Chúng bắt lỗi đồng bộ giữa hai hệ thống, không cần quy tắc nào cả. Sản phẩm đang Flash Sale thì bị bỏ qua cả nhóm này.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>So sánh</th><th>Khi lệch</th><th>Kết quả</th><th>Thông báo mẫu</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill web">Giá bán trên web</span> với <span class="pill odoo">retail_price</span> trong Odoo</td><td>Hai giá khác nhau</td><td><span class="tag st-FAIL">FAIL</span></td><td class="mono">Site $19, Odoo $24 – sync issue?</td></tr>
+          <tr><td><span class="pill odoo">Giá gốc</span> trong Odoo với <span class="pill rule">giá chuẩn</span> trong YAML</td><td>Khác giá chuẩn (bỏ qua combo và pack, vì giá gốc là tổng các món)</td><td><span class="tag st-FAIL">FAIL</span></td><td class="mono">Odoo original price $15, rule $13</td></tr>
+          <tr><td><span class="pill web">Giá gạch ngang</span> với <span class="pill odoo">compare-at</span> trong Odoo</td><td>Khác nhau, trống và 0 coi như nhau</td><td><span class="tag st-MANUAL">MANUAL</span></td><td>Vi xem tay</td></tr>
+          <tr><td><span class="pill odoo">Giá trong Odoo</span></td><td>Bằng 0 hoặc để trống</td><td><span class="tag st-MANUAL">MANUAL</span></td><td class="mono">Missing price in Odoo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s4">
+    <h2 id="s4">4. Kiểm tra tên chạy theo cùng một cách</h2>
+    <p class="sub">Loại sản phẩm vẫn lấy từ Odoo. Odoo cho biết tên phải có hình dạng nào, rồi app đem tên trên web ra so. Hai ví dụ dưới đây dùng tên minh họa.</p>
+    <div class="pair">
+      <div class="case st-FAIL">
+        <h3>N1 · Đuôi tên phải khớp loại</h3>
+        <div class="rows">
+          <div class="row"><span class="pill odoo">Odoo</span><span>Loại = Plushpop Card</span></div>
+          <div class="row"><span class="pill rule">YAML</span><span>mẫu tên: {name} Plushpop Card</span></div>
+          <div class="row"><span class="pill web">Web</span><span>Bunny Hop Pop-Up Card</span></div>
+        </div>
+        <div class="result" style="padding:10px 12px"><span class="badge">FAIL</span><span class="shown">Expected "… Plushpop Card", got "… Pop-Up Card"</span></div>
+      </div>
+      <div class="case st-FAIL">
+        <h3>N6 · Người nhận trong tên phải khớp Odoo</h3>
+        <div class="rows">
+          <div class="row"><span class="pill odoo">Odoo</span><span>Người nhận = Any mom</span></div>
+          <div class="row"><span class="pill rule">YAML</span><span>Any mom cho phép: Mom, Mother</span></div>
+          <div class="row"><span class="pill web">Web</span><span>… Sentiment Set for Dad</span></div>
+        </div>
+        <div class="result" style="padding:10px 12px"><span class="badge">FAIL</span><span class="shown">Title says 'for Dad', Odoo Recipient = Any mom</span></div>
+      </div>
+    </div>
+    <ul class="checks" aria-label="Chín kiểm tra tên">
+      <li><b>N1</b>Đuôi tên khớp loại<span class="usesodoo">dùng Odoo</span></li>
+      <li><b>N2</b>"3-Pack" có gạch nối</li>
+      <li><b>N3</b>Ký hiệu ™ đúng chỗ</li>
+      <li><b>N4</b>Định dạng và viết hoa</li>
+      <li><b>N5</b>Chính tả, bỏ qua danh sách cho phép</li>
+      <li><b>N6</b>Người nhận (Sentiment Set)<span class="usesodoo">dùng Odoo</span></li>
+      <li><b>N7</b>Tên bản quyền, thương hiệu, nhân vật<span class="usesodoo">dùng Odoo</span></li>
+      <li><b>N8</b>Trùng tên với sản phẩm khác</li>
+      <li><b>N9</b>Tên web so với tên hiển thị trong Odoo<span class="usesodoo">dùng Odoo</span></li>
+    </ul>
+    <p class="sub">Phần mô tả sản phẩm chủ yếu đọc nội dung trên web. Odoo chỉ cho biết đó là thiệp đơn hay combo, SKU cũ hay mới. Ví dụ thiệp đơn đời mới phải có đủ dòng "Cover:" và "Inside:".</p>
+  </section>
+
+  <section class="sec" aria-labelledby="s5">
+    <h2 id="s5">5. Năm trạng thái nghĩa là gì</h2>
+    <div class="statuses">
+      <div class="stat st-PASS"><b>PASS</b>Đúng quy tắc.</div>
+      <div class="stat st-FAIL"><b>FAIL</b>Sai rõ ràng, cần sửa trên web hoặc trong Odoo.</div>
+      <div class="stat st-MANUAL"><b>MANUAL</b>Máy không chắc, Vi xem tay rồi quyết.</div>
+      <div class="stat st-SKIPPED"><b>SKIPPED</b>Ngoài phạm vi, ví dụ Flash Sale hoặc loại bị loại trừ.</div>
+      <div class="stat st-NO_REFERENCE"><b>NO_REFERENCE</b>Chưa có quy tắc cho trường hợp này, cần bổ sung.</div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s6">
+    <h2 id="s6">6. Đáp án nằm ở file nào</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Kiểm tra</th><th>File quy tắc</th><th>Chứa</th></tr></thead>
+        <tbody>
+          <tr><td>Giá lẻ</td><td class="mono">rules/retail_prices.yaml</td><td>Giá chuẩn theo loại, có bản quyền hay không, ngoại lệ theo từ khóa trong tên (như Gilded Gold)</td></tr>
+          <tr><td>Giá combo, pack</td><td class="mono">rules/bundle_prices.yaml</td><td>Giá cố định theo loại và số lượng</td></tr>
+          <tr><td>Tên sản phẩm</td><td class="mono">rules/naming_rules.yaml<br>config/recipient_aliases.yaml</td><td>Mẫu tên theo loại, ký hiệu ™, danh sách từ cho phép, cách gọi người nhận</td></tr>
+          <tr><td>Mô tả</td><td class="mono">rules/description_rules.yaml</td><td>Dòng bắt buộc, loại thiệp được miễn</td></tr>
+          <tr><td>Mốc SKU cũ</td><td class="mono">config/settings.yaml</td><td>Số SKU ≤ mốc thì coi là SKU cũ (hiện là 5000)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">App đọc lại các file này mỗi lần chạy kiểm tra. Sửa file rồi chạy lại là áp dụng ngay.</p>
+  </section>
+
+  <footer>Số liệu trong ví dụ (SKU, giá, tên sản phẩm) là minh họa để dễ hình dung. Thứ tự các bước, ngưỡng SKU cũ, giá chuẩn của Lovepop Card ($13 không bản quyền) và nội dung thông báo lấy từ PRICING_RULES.md, NAMING_RULES.md và retail_prices.yaml của bản Python.</footer>
+</div>
+
+<script>
+(function () {
+  var T = [
+    "Loại sản phẩm có nằm trong danh sách loại trừ không?",
+    "Trang có nhãn Flash Sale không?",
+    "SKU có trong file Odoo không?",
+    "Sản phẩm có đúng một phiên bản không?",
+    "Giá chuẩn là bao nhiêu?",
+    "So giá bán trên web với giá chuẩn"
+  ];
+  function ok(t) { return ["ok", t]; }
+  function fin(t) { return ["final", t]; }
+  var idle = ["idle", ""];
+  function head(cfg, sku) {
+    return [
+      ok("Không. " + cfg + " được kiểm tra."),
+      ok("Không có nhãn, giá bán thường."),
+      ok("Có. Tìm thấy " + sku + ", đọc được loại và bản quyền."),
+      ok("Một phiên bản.")
+    ];
+  }
+  var LC = "Lovepop Card";
+  var plainWeb = function (sku, price) { return [["SKU", sku], ["Giá bán", price], ["Flash Sale", "không"], ["Số phiên bản", "1"]]; };
+  var plainOdoo = [["Loại", LC], ["Bản quyền", "Not Applicable"]];
+  var plainRule = [[LC, "không bản quyền: $13"], ["SKU cũ", "số ≤ 5000"]];
+  var base5 = ok("Lovepop Card, không bản quyền → $13.");
+
+  var S = [
+    { key: "A", name: "Đúng giá chuẩn", hint: "Web $13", web: plainWeb("LP2637", "$13"), odoo: plainOdoo, rule: plainRule,
+      steps: head(LC, "LP2637").concat([base5, fin("Web $13 = chuẩn $13.")]),
+      res: { st: "PASS", gloss: "Giá bán bằng giá chuẩn." } },
+    { key: "B", name: "Đắt hơn chuẩn", hint: "Web $15", web: plainWeb("LP2637", "$15"), odoo: plainOdoo, rule: plainRule,
+      steps: head(LC, "LP2637").concat([base5, fin("Web $15 > chuẩn $13.")]),
+      res: { st: "FAIL", gloss: "Giá bán cao hơn giá chuẩn, cần sửa trên web hoặc trong Odoo." } },
+    { key: "C", name: "Rẻ hơn, SKU cũ", hint: "Web $11, LP2637", web: plainWeb("LP2637", "$11"), odoo: plainOdoo, rule: plainRule,
+      steps: head(LC, "LP2637").concat([base5, fin("Web $11 < chuẩn $13. SKU 2637 ≤ 5000 nên là SKU cũ, nhiều khả năng nằm trong danh sách giảm giá vĩnh viễn.")]),
+      res: { st: "PASS", shown: "Old SKU – below standard price (permanent sale list): $11 vs $13", gloss: "Vẫn PASS, kèm ghi chú để người duyệt biết." } },
+    { key: "D", name: "Rẻ hơn, SKU mới", hint: "Web $11, LP13685", web: plainWeb("LP13685", "$11"), odoo: plainOdoo, rule: plainRule,
+      steps: head(LC, "LP13685").concat([base5, fin("Web $11 < chuẩn $13. SKU 13685 > 5000, không tính là SKU cũ.")]),
+      res: { st: "MANUAL", shown: "… below the reference, SKU not counted as old (…); check if it is on the permanent sale list", gloss: "Không kết luận lỗi. Vi kiểm tra xem sản phẩm có trong danh sách giảm giá vĩnh viễn không." } },
+    { key: "E", name: "Đang Flash Sale", hint: "Có nhãn Flash Sale", web: [["SKU", "LP2637"], ["Giá bán", "$9"], ["Flash Sale", "có nhãn"], ["Số phiên bản", "1"]], odoo: plainOdoo, rule: plainRule,
+      steps: [ok("Không. " + LC + " được kiểm tra."), fin("Có nhãn Flash Sale. Giá khuyến mãi không có quy tắc nên dừng ở đây, kể cả các dòng so chéo với Odoo."), idle, idle, idle, idle],
+      res: { st: "SKIPPED", shown: "Flash Sale – price not checked", gloss: "Không kiểm tra giá của sản phẩm này." } },
+    { key: "F", name: "Không có trong Odoo", hint: "SKU lạ", web: plainWeb("LP99999", "$13"), odoo: [["Loại", "không tìm thấy"], ["Bản quyền", "không tìm thấy"]], rule: [["Chưa tra được", "không biết loại"]],
+      steps: [ok("Không. Chưa rõ loại nên chưa bị loại trừ."), ok("Không có nhãn, giá bán thường."), fin("Không thấy LP99999 trong file Odoo, nên không biết loại để tra giá chuẩn."), idle, idle, idle],
+      res: { st: "MANUAL", shown: "Not in Odoo export", gloss: "Cần kiểm tra file Odoo đã cũ hay sản phẩm bị thiếu." } },
+    { key: "G", name: "Nhiều phiên bản", hint: "2 variant", web: [["SKU", "LP2637"], ["Giá bán", "$13"], ["Flash Sale", "không"], ["Số phiên bản", "2"]], odoo: plainOdoo, rule: plainRule,
+      steps: head(LC, "LP2637").slice(0, 3).concat([fin("Sản phẩm có 2 phiên bản, quy tắc giá chỉ áp dụng cho một phiên bản."), idle, idle]),
+      res: { st: "MANUAL", shown: "Unexpected multiple variants", gloss: "Vi xem tay vì không biết so với giá của phiên bản nào." } },
+    { key: "H", name: "Bản quyền, chưa có giá", hint: "Removable Sculpture Card", web: [["SKU", "LP14210"], ["Giá bán", "$15"], ["Flash Sale", "không"], ["Số phiên bản", "1"]],
+      odoo: [["Loại", "Removable Sculpture Card"], ["Bản quyền", "có tên bản quyền"]], rule: [["Removable Sculpture Card", "không bản quyền: có giá"], ["", "có bản quyền: chưa ghi (null)"]],
+      steps: [ok("Không. Removable Sculpture Card được kiểm tra."), ok("Không có nhãn, giá bán thường."), ok("Có. Tìm thấy LP14210, đọc được loại và bản quyền."), ok("Một phiên bản."),
+        fin("Loại này có bản quyền nhưng YAML chưa ghi giá cho trường hợp đó."), idle],
+      res: { st: "NO_REFERENCE", shown: "No license price for Removable Sculpture Card yet – please provide", gloss: "Không phải lỗi của sản phẩm. Cần người có thẩm quyền cho biết giá chuẩn rồi bổ sung vào file." } }
+  ];
+
+  var picker = document.getElementById("picker");
+  var stage = document.getElementById("stage");
+  var cur = 0;
+
+  function card(cls, title, rows) {
+    var dl = rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
+    return '<div class="src ' + cls + '"><h3>' + title + "</h3><dl>" + dl + "</dl></div>";
+  }
+
+  function render() {
+    var s = S[cur];
+    var steps = s.steps.map(function (st, i) {
+      var mark = st[0] === "ok" ? "✓" : st[0] === "final" ? (i + 1) : "–";
+      return '<li class="' + st[0] + '"><span class="dot" aria-hidden="true">' + mark + '</span><div><div class="q">Bước ' + (i + 1) + ". " + T[i] + '</div><div class="a">' + st[1] + "</div></div></li>";
+    }).join("");
+    var shown = s.res.shown ? '<div class="lbl">App hiển thị</div><div class="shown">' + s.res.shown + "</div>" : "";
+    stage.innerHTML =
+      '<div class="sources">' + card("web", "Web", s.web) + card("odoo", "Odoo", s.odoo) + card("rule", "Quy tắc YAML", s.rule) + "</div>" +
+      '<ol class="trace st-' + s.res.st + '">' + steps + "</ol>" +
+      '<div class="result st-' + s.res.st + '"><span class="badge">' + s.res.st + "</span>" + shown + '<div class="gloss">' + s.res.gloss + "</div></div>";
+    Array.prototype.forEach.call(picker.querySelectorAll(".pick"), function (b, i) { b.setAttribute("aria-pressed", i === cur ? "true" : "false"); });
+  }
+
+  picker.innerHTML = '<div class="picker-label">Tình huống</div>' + S.map(function (s, i) {
+    return '<button type="button" class="pick" data-i="' + i + '" aria-pressed="false"><span>' + s.key + ". " + s.name + "</span><small>" + s.hint + "</small></button>";
+  }).join("");
+  picker.addEventListener("click", function (e) {
+    var b = e.target.closest(".pick");
+    if (!b) return;
+    cur = +b.getAttribute("data-i");
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

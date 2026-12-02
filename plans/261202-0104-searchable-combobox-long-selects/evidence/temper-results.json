@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "exit 0",
+      "ts": "2026-12-01T18:36:12.579Z"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "exit 0",
+      "ts": "2026-12-01T18:36:14.742Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "exit 0: Test Files  242 passed | 3 skipped (245) |       Tests  4444 passed | 15 skipped (4459) |    Duration  113.28s (tests 53%, import 30%, environment 7%, setup 7%, transform 3%)",
+      "ts": "2026-12-01T18:36:27.333Z"
+    },
+    {
+      "command": "npx playwright test tests/e2e/image-check.spec.ts tests/e2e/export.spec.ts tests/e2e/accessibility.spec.ts tests/e2e/rules-browser.spec.ts tests/e2e/collection-review.spec.ts --reporter=line",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "exit 0: Running 15 tests using 1 worker |   15 passed (41.8s)",
+      "ts": "2026-12-01T18:38:21.133Z"
+    }
+  ]
+}

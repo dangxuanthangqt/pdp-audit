@@ -1,0 +1,130 @@
+{
+  "commands": [
+    {
+      "command": "PDP_DATA_DIR='/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f2-data' npx tsx scripts/migrate-from-python.ts --from '/private/tmp/claude-759427266/-Users-dang-xuan-",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[migrate-h2-run1] Review sample: 20/20 reviews show on the right product",
+      "ts": "2026-12-01T02:45:37Z"
+    },
+    {
+      "command": "PDP_DATA_DIR='/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f2-data' npx tsx scripts/migrate-from-python.ts --from '/private/tmp/claude-759427266/-Users-dang-xuan-",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[migrate-h2-run2-idempotent] Review sample: 20/20 reviews show on the right product",
+      "ts": "2026-12-01T02:45:40Z"
+    },
+    {
+      "command": "npm run compare:python -- --python '/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f-py/python-golden-copy.db' --app '/private/tmp/claude-759427266/-Users-dang-xuan",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[compare-python-h2] 0 differences; FAIL 156 / MANUAL 696 / NO_REFERENCE 112 on both sides",
+      "ts": "2026-12-01T02:45:43Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[typecheck-h3] > tsc --noEmit",
+      "ts": "2026-12-01T02:49:39Z"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[lint-h3] > eslint .",
+      "ts": "2026-12-01T02:49:45Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[test-h3-run1] Test Files 169 passed | 4 skipped (173); Tests 3819 passed | 18 skipped (3837)",
+      "ts": "2026-12-01T02:49:51Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[test-h3-run2] Test Files 169 passed | 4 skipped (173); Tests 3819 passed | 18 skipped (3837)",
+      "ts": "2026-12-01T02:50:27Z"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[test-h3-run3] Test Files 169 passed | 4 skipped (173); Tests 3819 passed | 18 skipped (3837)",
+      "ts": "2026-12-01T02:51:03Z"
+    },
+    {
+      "command": "npm run test:ported",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[test-ported-h3] Test Files 169 passed | 4 skipped (173); Tests 3819 passed | 18 skipped (3837)",
+      "ts": "2026-12-01T02:51:35Z"
+    },
+    {
+      "command": "npm run check:port-map",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[check-port-map-h3] port-map: 249/249 pytest node ids have a Vitest test, 0 extra, 0 duplicated, 0 stale in tests/port-map.json",
+      "ts": "2026-12-01T02:52:08Z"
+    },
+    {
+      "command": "PARITY_PYTHON_DB='/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f-py/python-golden-copy.db' npm run test:parity",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[test-parity-h3] Test Files 6 passed (6); Tests 1651 passed (1651)",
+      "ts": "2026-12-01T02:52:11Z"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[build-h3] ƒ  (Dynamic)  server-rendered on demand",
+      "ts": "2026-12-01T02:52:37Z"
+    },
+    {
+      "command": "E2E_PYTHON_DB='/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f-py/python-golden-copy.db' E2E_SKIP_BUILD=1 E2E_KEEP_RUN_DIR=1 npx playwright test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[e2e-h3-run1] 13 passed (51.6s)",
+      "ts": "2026-12-01T02:52:50Z"
+    },
+    {
+      "command": "E2E_PYTHON_DB='/private/tmp/claude-759427266/-Users-dang-xuan-thang-Desktop-Lovepop-audit/c202ff49-ac4d-453e-833d-7ebeb8017168/scratchpad/f-py/python-golden-copy.db' E2E_SKIP_BUILD=1 E2E_KEEP_RUN_DIR=1 npx playwright test",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[e2e-h3-run2] 13 passed (52.0s)",
+      "ts": "2026-12-01T02:53:42Z"
+    },
+    {
+      "command": "npm ls --all > /dev/null",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "[npm-ls-all-h3] ",
+      "ts": "2026-12-01T02:54:35Z"
+    },
+    {
+      "command": "npx -y lighthouse@13.6.0 http://127.0.0.1:3132/ --only-categories=accessibility --chrome-flags=--headless=new --output=json",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "accessibility score 1.00 (100) on Dashboard /",
+      "ts": "2026-12-01T02:36:29Z"
+    },
+    {
+      "command": "npx -y lighthouse@13.6.0 http://127.0.0.1:3132/collections/christmas-cards-for-friends --only-categories=accessibility --chrome-flags=--headless=new --output=json",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "accessibility score 1.00 (100) on collection detail (758 products)",
+      "ts": "2026-12-01T02:36:40Z"
+    },
+    {
+      "command": "bash launcher-smoke-h2.sh (same steps, tsx scripts/start.ts from f2-final on 8854c2b)",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": "on 8854c2b: health 1.15 s; job done; SIGINT exit 0 in 0.09 s; lock empty; unlock live exit 1; unlock after stop exit 0; migrate 0/0; export 0",
+      "ts": "2026-12-01T02:47:52Z"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "score": 9.5,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "ported parse, storefront and odoo tests pass (parse and odoo ported suites and 12 of 13 storefront tests green in npm test at cd97edc; the 13th, test_rate_limit_stops_season_refresh_instead_of_skipping, needs lib/scan/members.ts and stays NotImplementedYet until phase 05, named in vitest.required.ts)",
+    "HTML samples parse to the same output as the Python parsers (html-golden-parity green at cd97edc; parser files only had import-path edits in the fix round)",
+    "Odoo export parses to the same products and fields as Python (odoo-golden-parity ran against the real 19,199-product xlsx and passed: not skipped, 3137 passed / 1 skipped where the skip is the PARITY_PYTHON_DB reader run)",
+    "429 policy matches the Python client (read side by side with http.py: Retry-After float parse with HTTP-date fallback kept as Python per user decision, 15 s floor and 60 s cap, 2 s slow interval after a 429, 1.5 s json interval, one retry then RateLimited, queue serialisation; the fix round changed only error classification and request building, polite-client-policy and polite-client-hardening tests green)",
+    "ported price, naming and description tests pass (tests/unit/price, naming, description in the required suites, green; checks read side by side with price.py, naming.py, content.py: no divergence in condition order, reason text or thresholds)",
+    "parity harness shows 0 unexplained diffs against the Python golden check results (reviewer re-ran at cd97edc: committed sample 111 x 17 green; full local run products 8257, rows compared 140369, diffs 0, unexplained 0, allowed 0, missing 0, extra 0; allowed-diffs.yaml empty and now guarded by a test)",
+    "spelling unknown() matches Python on every token (tests/parity/spelling-unknown.test.ts green at cd97edc; PySpellChecker unchanged in the fix round)",
+    "typecheck, lint, required tests and build pass (reviewer run at cd97edc: tsc exit 0, eslint . exit 0, npm test 3137 passed / 1 skipped over 75 files, npm run build exit 0, check:port-map 249/249)"
+  ],
+  "regressionChecked": [
+    "Secret header: invalid CF_SECRET_HEADER_NAME/VALUE now throws SecretHeaderConfigError at client construction with a message that never echoes the value; request built outside the retry loop; only TransportFailure is retried; plain http to a non-loopback host refused (reviewer reproduced the original leak on Node 24 first, leak test is red-to-green)",
+    "Redirect handling and cache keys unchanged: secret still dropped when a redirect leaves the storefront origin, never logged, never part of the cache key (secret-header and policy tests green)",
+    "Odoo upload path: guardXlsxArchive reads only the central directory (Zip64 handled, 200 MB / 1000 entries / 100 MB caps); reviewer confirmed it rejects declared bombs and measured the residual case of an archive that lies about sizes (see findings)",
+    "Check results: deterministic ordering changes (N7 hits by title position then name, occasion ties by name, spelling ties by raw text, Odoo read ORDER BY rowid) leave full parity at 0 diffs over 140,369 rows",
+    "Layering: py-repr moved to lib/py-compat; grep shows no import of lib/checks from lib/fetch, lib/sources or lib/py-compat; lib/checks reaches lib/db only through save-results",
+    "Input validation at the boundary: all 8,257 golden product handles and all 577 stored collection handles satisfy HANDLE_PATTERN, so the stricter collectionHandleFrom rejects no real handle; handles are percent-quoted in every path built",
+    "Normalisation: UnexpectedShape extends FetchError so Python except (FetchError, ...) sites keep catching it; tags and id coercions only widen what is accepted (golden products unaffected)",
+    "Phase 05 consumers: allProductsResult/collectionProductsResult expose keyMissing, plain array methods keep the Python behaviour, ported callers unaffected",
+    "Contract surface: CheckResult model and 17 check_item keys, OdooSource interface and lib/views read-model unchanged"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "riskGate": {
+    "touchesSensitiveArea": true,
+    "signoffRequired": true,
+    "humanSignedOff": true
+  },
+  "findings": [
+    {
+      "severity": "Medium",
+      "category": "Security",
+      "location": "lib/sources/xlsx-archive-guard.ts:13",
+      "summary": "the guard trusts the declared sizes; a hand-made archive that declares 1 KB for a 600 MB entry passes it, and exceljs only throws 'uncompressed data size mismatch' after inflating (measured: 612 KB file, peak RSS 982 MB). The comment overstates the bound. Worker-only, so a bad upload can cost a worker restart, not the web server. Phase 05 must fail the job on worker death instead of re-claiming it in a loop; reword the comment",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Structure",
+      "location": "lib/fetch/polite-client.ts:205",
+      "summary": "file is 205 lines, over the 200-line guideline; move buildRequest/send into request-guards.ts or a sibling",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Completeness",
+      "location": "lib/fetch/storefront.ts:7",
+      "summary": "keyMissing and the empty-first-page guard are exposed but only enforced by the caller; phase 05 refresh-catalog must treat keyMissing (or an empty catalog) as a failed refresh. The ported rate-limit season-refresh test is the phase 05 proof of job-stop semantics",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Compatibility",
+      "location": "lib/fetch/product-normalize.ts:28",
+      "summary": "tags: a comma-separated text is split into an array and numbers become text; Python would keep the raw value. Judged acceptable: only inputs Python mishandled change, arrays of strings are untouched, shape is covered by tests",
+      "disposition": "Reject"
+    },
+    {
+      "severity": "Low",
+      "category": "Compatibility",
+      "location": "lib/fetch/storefront.ts:27",
+      "summary": "collectionHandleFrom now throws on handles with '%20' or '.', unlike Python. Judged acceptable: it is the API boundary and every real product and collection handle matches the pattern",
+      "disposition": "Reject"
+    }
+  ]
+}

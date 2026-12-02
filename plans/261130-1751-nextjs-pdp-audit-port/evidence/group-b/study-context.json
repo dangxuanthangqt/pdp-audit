@@ -1,0 +1,40 @@
+{
+  "task": "Group B of the Next.js port: phase 02 rules, py-compat, contracts and the 249 ported pytest tests; phase 07 UI shell and design system on lovepop tokens",
+  "mode": "interactive",
+  "acceptanceCriteria": [
+    "rule and config YAML byte-identical to the Python tool",
+    "py-compat helpers match the golden pycompat cases and the 53 signoff fingerprints",
+    "249/249 pytest node ids ported with 0 extra, red only because logic is not yet implemented",
+    "typecheck, lint, required tests and build pass",
+    "colours come only from the lovepop tokens and status is never shown by colour alone",
+    "data table handles 10,000 rows with variable heights while rendering under 200 rows",
+    "a broken rule file shows a readable file and key error instead of crashing"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/rules/**",
+    "pdp-audit-web/config/**",
+    "pdp-audit-web/lib/rules/**",
+    "pdp-audit-web/lib/py-compat/**",
+    "pdp-audit-web/lib/domain/**",
+    "pdp-audit-web/lib/views/types.ts",
+    "pdp-audit-web/lib/checks/model.ts",
+    "pdp-audit-web/lib/ui/**",
+    "pdp-audit-web/components/**",
+    "pdp-audit-web/app/**",
+    "pdp-audit-web/styles/tokens.css",
+    "pdp-audit-web/tests/**",
+    "pdp-audit-web/scripts/check-port-map.ts"
+  ],
+  "blastRadius": [
+    "contracts consumed by phases 03-09",
+    "required test suite",
+    "UI shell used by phase 08 pages",
+    "phase 01 db and worker suites"
+  ],
+  "contracts": [
+    "lib/views/types.ts read-model contract v1",
+    "Job wire shape",
+    "npm run check:port-map",
+    "rule YAML schemas"
+  ]
+}

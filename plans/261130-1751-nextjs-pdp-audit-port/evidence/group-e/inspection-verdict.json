@@ -1,0 +1,93 @@
+{
+  "score": 9.5,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "the 8 ported image-check tests (test_image_desc) pass without changing assertions and run in vitest.required.ts: the 9 test_image_desc cases in tests/unit/image-check are unchanged (no diff vs port-map), listed in vitest.required.ts; test:ported 3693 passed, 0 failed; after the fixes the image-check, pages and migrate suites pass in a clean export of 886ae6c (240 passed)",
+    "content fingerprint matches all 742 stored Python values: python-db-fingerprints green with the golden DB; on the migrated golden DB the column is non-null for 742/742 and equals both the Python result JSON fingerprint and the recomputation from the migrated product (0 mismatches)",
+    "manifest equals the Python manifest for the same input except created_at, absolute paths and prompt_version (json.dumps indent=2 layout): the fixture was regenerated from the real Python build_batch and is byte-identical to the committed expected file; the TS test compares the text, requests, sleeps and parts; the URL-keyed cache fix keeps file names and manifest keys Python's",
+    "a results file with one error stores 0 rows and lists every error: validate_results differential vs Python on 4 hostile payloads gives identical messages; all files are validated before one IMMEDIATE transaction stores anything; batch-import tests green",
+    "image results go PENDING when content changes after the check: pending set 7500 of 8257 identical to Python on the golden DB, image-status stdout byte-identical, migrate-image-fingerprint and import tests green",
+    "prompt_version is written top-level in the manifest and stored in image_checks: manifest test, route tests and the prompt-version-and-docs hash test green; migration now clears prompt_version when a Python result overwrites an app one",
+    "feedback API keyed by handle stores verdicts with prompt_version: image-check-routes and feedback-accuracy tests green; a body with sku is refused 400",
+    "import only reads inside ai-queue (no path traversal): realpath containment in queue-paths.ts, routes take a batch handle and a plain file name, CLI uses toQueueRelative; queue-paths-guard, routes and guard-matrix tests green",
+    "the image-check page renders on the migrated database: image-check-page and prepare-reset tests green, loader reads dashboard and feedbackAccuracy, image-status on the migrated golden DB matches Python; not re-run in a real browser by this review",
+    "typecheck, lint, required tests and build pass: re-inspection at 886ae6c clean export: tsc exit 0, eslint exit 0, image-check/pages/migrate suites 240 passed; the controller reports npm test 3736 passed and a green build at 886ae6c (my own build run was killed with exit 137, so the build rests on the controller's run)"
+  ],
+  "regressionChecked": [
+    "select_products parity on golden DB: 2 collections x 5 option sets, same handles and skip counts",
+    "image-status stdout byte-identical to Python (pop-up-christmas-cards + bubbles)",
+    "migration of golden DB: image_checks 742/742, second run all 'same', backup integrity ok, reviews 271/271, sample 20/20; clearOnOverwrite touches only prompt_version and feedback on an overwritten image_checks row",
+    "POST /api/jobs still rejects image-prepare and image-import; the 4 image routes use the shared handle() guard (Host, Origin, Sec-Fetch-Site, JSON type, 1 MB body)",
+    "sub-agent prompt and grading docs diff vs Python: only command, path and location lines changed",
+    "download fix: redirects followed by hand (max 3), every hop https from an allowed host, size cap 15 MB by content-length and while streaming, refusals not retried; test env allows the fake hosts via PDP_IMAGE_HOSTS in vitest.config.ts",
+    "signoff staleness callers: contentFingerprint re-exported, python-db-fingerprints green"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "riskGate": {
+    "touchesSensitiveArea": true,
+    "signoffRequired": true,
+    "humanSignedOff": false
+  },
+  "findings": [
+    {
+      "severity": "Medium",
+      "category": "Correctness",
+      "location": "lib/image-check/download.ts:27",
+      "summary": "image cache keyed by position NN reused old files for a product whose image_urls changed; fixed in 463a974 with a sources.json sidecar (URL per file), logged as Python bug 7 and deviation 14",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Medium",
+      "category": "Security",
+      "location": "lib/image-check/download.ts:74",
+      "summary": "no https/host allowlist or size cap on CDN download; fixed in 4bbef46 (cdn.shopify.com default, PDP_IMAGE_HOSTS override, manual redirects checked per hop, 15 MB cap), deviation 15",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Medium",
+      "category": "Concurrency",
+      "location": "lib/image-check/import.ts:88",
+      "summary": "import transaction was deferred (SQLITE_BUSY_SNAPSHOT risk); fixed in 6f90ba5 with behavior immediate and a test that holds the lock",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Data integrity",
+      "location": "lib/migrate/migration-tables.ts:105",
+      "summary": "--force re-migration kept prompt_version and feedback on an overwritten result; fixed in 12890d5 (clearOnOverwrite) with a test",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Documentation",
+      "location": "docs/decisions/python-deviations.md:97",
+      "summary": "entry 11 omitted later-file-wins for a handle in two batch files; fixed in 110dec9",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "UI",
+      "location": "components/features/image-check/prepare-step.tsx:38",
+      "summary": "finished prepare outcome stayed after switching collection; fixed in d31d0f3 (reset on change) with a test",
+      "disposition": "Accept"
+    },
+    {
+      "severity": "Low",
+      "category": "Security",
+      "location": "lib/image-check/import.ts:44",
+      "summary": "manifest.json read without symlink containment; negligible, recorded in README Known limitations",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Documentation",
+      "location": "lib/image-check/import.ts:104",
+      "summary": "stored prompt_version is the manifest's at prepare time, not the prompt the grader read; recorded in README Known limitations",
+      "disposition": "Defer"
+    }
+  ]
+}

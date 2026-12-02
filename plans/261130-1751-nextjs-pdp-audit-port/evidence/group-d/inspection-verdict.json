@@ -1,0 +1,60 @@
+{
+  "score": 9.5,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "ported live_grid, bubbles, data and seasons tests pass (tests/unit/scan and tests/unit/season in the required suites, green at e4387b6: npm test 3626 passed / 13 skipped, and 3639 passed / 0 skipped with PARITY_PYTHON_DB set to the pristine golden audit.db)",
+    "offline scan makes 0 requests to lovepop.com and its check results match parity (scan-extra/offline-scan-parity green, including the full golden-set case that is skipped without PARITY_PYTHON_DB)",
+    "a 429 during a scan fails the job with the Python message and keeps what was read (jobs-extra/rate-limited-scan-job green; handler code read: RateLimited rethrown, each PDP written in its own statement)",
+    "ported web tests pass (tests/unit/web/* in the required suites, green)",
+    "Done fingerprints match the Python fixtures (python-db-fingerprints green against the golden audit.db: 742/742 image fingerprints and the 20 real Done snapshots of signoff-fingerprints.jsonl)",
+    "migration carries over 271 reviews, 742 image checks and 24 bubbles (reviewer ran scripts/migrate-from-python.ts on the pristine golden DB: reviews 271/271, image_checks 742/742, collection_children 24/24, products 8257, odoo_products 19199, 0 unmapped rows, review sample 20/20; second run all 'same'; with a job row and a newer review in the target the run is refused with exit 2, --dry-run lists it, --force migrates with a backup and keeps the newer review and the newer catalog_refreshed_at)",
+    "backup taken while the worker writes passes integrity_check (migrate-extra/backup.test.ts with a busy writer thread, green; reviewer measured VACUUM INTO of the 94 MB migrated DB at 267 ms with integrity ok)",
+    "pages show grid order and FAIL, MANUAL and NO_REFERENCE counts equal to the Python tool on the same data (views-extra golden-DB listing regression green; reviewer also compared the migrated DB with the Python DB by SQL for holiday-cards 28 FAIL / 136 MANUAL, holiday-card-packs 13 / 30, christmas-cards-for-friends 12 / 56 and the first three handles of each by position: identical)",
+    "every user action shows pending and toast feedback and axe reports 0 serious or critical issues (pending and toast covered by the component tests of JobLauncher, BulkActionBar, ConfirmDialog, AutosaveNote, upload and download components; reviewer ran axe-core 4.14 in real Chrome against next start on 10 pages in light and dark with colour contrast on: 0 violations of any impact; a review POST from a page opened on 127.0.0.1 answered 200)",
+    "typecheck, lint, required tests and build pass (reviewer re-ran at e4387b6: tsc --noEmit exit 0, eslint . exit 0, vitest required 133 files / 3626 passed / 13 skipped; build exit 0 in evidence/temper-results.json at HEAD and the next start of that build serves the proxy and the guards)"
+  ],
+  "regressionChecked": [
+    "C1 request guard on a real next start --hostname 127.0.0.1: Origin 127.0.0.1 and localhost mutations pass the guard, Origin evil.example 403, Host evil.example 403 on API GET, export, rules and on pages and _next/static, Host localhost.evil.com / 127.0.0.1.evil.com / 127.0.0.1@evil.com 403, Sec-Fetch-Site cross-site 403 on POST and GET, 415 for text/plain on /api/jobs, 413 for 17 KB and for a chunked 20 KB body",
+    "Host parser lib/http/loopback-host.ts used by proxy.ts (every request) and request-guards.ts: strict host[:port] regex, exact hostname match against 127.0.0.1 / localhost / [::1], no suffix or userinfo bypass; missing Host refused by the proxy, in-process fallback to request.url is reachable only from tests",
+    "W2 read model: holiday-cards page 90-106 ms and 571 KB over HTTP (was 250-440 ms and 1.99 MB), packs 23 ms, filters issues=1 and q=snow 95-106 ms; dashboard 225 ms (was 644 ms); order, statuses, reviews and counts unchanged against the Python-exported fixture and the SQL comparison above",
+    "W3 dashboard reads the holiday cache only (panel calls ensureCalendar only when a caller passes providers; calendar_stale drives 'Lịch lễ cũ' plus the holidays JobLauncher); no web path passes providers",
+    "W1 finished job result shown in JobProgress (kept until closed) and in the job history; W4 unmount flush; W5 CLI waits for a worker heartbeat up to 3 min; W7 immediate transactions in reviews, reopen, bulk, signoffs and done-all-pass routes; W8 ruleFileKey normalisation; S1 duplicate vitest glob removed; S2 holiday providers no longer write the lovepop 429 log; S3 payload normalised for the duplicate check; S5 newer file wins between upload and dropped file; S6 migration guard, ties go to the target, freshness meta never moves back; S7 tabIndex -1; S8 Excel download component; S9 banner reads the log tail; S10 backup prune ordering",
+    "Fingerprint serialisation untouched by the fix round except import paths (python-db-fingerprints green with the golden DB)",
+    "Job wire shape: Job contract unchanged, result added as an optional pick for the UI; read-model contract v2 is additive (shown_rows only when filtered, detail_deferred, calendar_stale) and the listing wire is re-expanded by lib/ui/listing-wire.ts (tests green)",
+    "Odoo upload and crash-loop guard unchanged apart from source selection; worker-death-recovery and odoo-upload-and-load suites green",
+    "test:ported (vitest.config.ts): only the 8 phase 09 image-check tests fail (image-batch and image-import suites), none in group D modules"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "riskGate": {
+    "touchesSensitiveArea": true,
+    "signoffRequired": true,
+    "humanSignedOff": true
+  },
+  "findings": [
+    {
+      "severity": "Low",
+      "category": "Performance",
+      "location": "components/features/listing/listing-table.tsx:1",
+      "summary": "the collection page still ships 571 KB for 100 products (was 1.99 MB); meets the 200 ms target but payload could shrink further by deferring thumbs and descriptions",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Completeness",
+      "location": "docs/dev-setup.md:1",
+      "summary": "Windows was not run (rule-file path keys, localhost to ::1 fallback with the IPv4 bind) and Lighthouse a11y score was not measured; both belong to the phase 10 packaging gate",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Maintainability",
+      "location": "lib/migrate/app-written-data.ts:55",
+      "summary": "the app-written-data test looks only at jobs, reviews and sign-offs; any other app edit without a job (none exists today) would not trigger the refusal",
+      "disposition": "Defer"
+    }
+  ]
+}

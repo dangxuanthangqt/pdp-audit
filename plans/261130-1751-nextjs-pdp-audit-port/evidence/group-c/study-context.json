@@ -1,0 +1,35 @@
+{
+  "task": "Group C of the Next.js port: phase 03 polite fetch layer and Odoo source; phase 04 port of the 17 checks with the parity harness against the Python golden results",
+  "mode": "interactive",
+  "acceptanceCriteria": [
+    "ported parse, storefront and odoo tests pass",
+    "HTML samples parse to the same output as the Python parsers",
+    "Odoo export parses to the same products and fields as Python",
+    "429 policy matches the Python client",
+    "ported price, naming and description tests pass",
+    "parity harness shows 0 unexplained diffs against the Python golden check results",
+    "spelling unknown() matches Python on every token",
+    "typecheck, lint, required tests and build pass"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/lib/fetch/**",
+    "pdp-audit-web/lib/sources/**",
+    "pdp-audit-web/lib/checks/**",
+    "pdp-audit-web/lib/matching/**",
+    "pdp-audit-web/lib/migrate/python-db-reader.ts",
+    "pdp-audit-web/tests/parity/**",
+    "pdp-audit-web/vitest.required.ts"
+  ],
+  "blastRadius": [
+    "check results stored per handle and check item",
+    "requests to lovepop.com and Constructor",
+    "Odoo join used by every check",
+    "phases 05, 06, 08 and 09 that consume these modules"
+  ],
+  "contracts": [
+    "lib/views/types.ts read-model contract v1",
+    "CheckResult model and the 17 check_item keys",
+    "OdooSource interface",
+    "polite client 429 behaviour"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "task": "Add a searchable Combobox (Radix Popover + cmdk, case- and Vietnamese-accent-insensitive) to pdp-audit-web and use it only on the 7 long or data-driven selects",
+  "mode": "interactive",
+  "acceptanceCriteria": [
+    "Combobox matches the input look and choice-controls.md Select spec (focus-visible, popover width = trigger, max-h-83, selected = font-medium + check, empty line without query echo)",
+    "search ignores case and Vietnamese diacritics including đ",
+    "keyboard: ArrowDown opens, typing filters, Enter selects, Esc closes and returns focus; trigger named by its label",
+    "exactly 7 long selects converted (Collection x2, Mùa, Check, Configuration, Đơn vị, File nhập); short selects stay native",
+    "FilterBar searchable flag keeps the URL contract (invalid values ignored, page reset, foreign keys kept)",
+    "no test assertion weakened; typecheck, lint, unit, build and related e2e pass with axe 0 serious/critical",
+    "no UI text contains Python or 1:1"
+  ],
+  "touchpoints": [
+    "components/ui/combobox.tsx", "components/ui/combobox-panel.tsx", "lib/ui/search-normalize.ts", "lib/ui/url-filters.ts",
+    "components/data-table/filter-bar.tsx", "components/features/listing/listing-filter-bar.tsx", "app/(pages)/rules/history/page.tsx",
+    "components/features/rules-reports/report-form.tsx", "components/features/image-check/prepare-step.tsx", "components/features/image-check/import-step.tsx",
+    "components/features/design-system/form-control-states.tsx", "docs/design-system.md", "package.json", "package-lock.json",
+    "tests/unit/ui/helpers.tsx", "tests/unit/ui/combobox.test.ts", "tests/unit/ui/search-normalize.test.ts", "tests/unit/ui/filter-bar.test.ts",
+    "tests/unit/pages/image-check-page.test.ts", "tests/unit/pages/image-check-prepare-reset.test.ts", "tests/unit/pages/image-check-import.test.ts",
+    "tests/unit/pages/pages-render-direct.test.ts", "tests/e2e/image-check.spec.ts"
+  ],
+  "blastRadius": ["listing filters on collection and season pages", "/rules/history filters", "/reports Excel export form and href", "/image-check prepare and import steps", "/design-system demo", "URL filter parsing"],
+  "contracts": ["FilterField type gains optional searchable flag (additive)", "exportHref query keys unchanged", "GET /api/export unchanged"]
+}

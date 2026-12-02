@@ -1,0 +1,48 @@
+{
+  "score": 9.6,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "rule and config YAML byte-identical to the Python tool (tester sha256 evidence at ec7e9ac; rule-files-load tests green at b4cc49f; .gitattributes pins LF)",
+    "py-compat helpers match the golden pycompat cases and the 53 signoff fingerprints (golden cases green; reviewer differential vs CPython 3.12.9: difflib 3600 inputs x2 modes, html.unescape 4000, json.dumps indent 1500, 0 diffs; signoff fingerprint test unchanged and green, not re-derived)",
+    "249/249 pytest node ids ported with 0 extra, red only because logic is not yet implemented (check:port-map 249/249, 0 extra; test:ported 249 failed, every error NotImplementedYet)",
+    "typecheck, lint, required tests and build pass (reviewer run at b4cc49f: tsc 0, eslint 0, npm test 1218/1218, build ok)",
+    "colours come only from the lovepop tokens and status is never shown by colour alone (0 hex/rgb outside styles/tokens.css, status icon + label + token tone, axe tests green)",
+    "data table handles 10,000 rows with variable heights while rendering under 200 rows (jsdom tests with mixed measured heights, getItemKey by row id with reorder test; implementer's Chromium run not reproduced)",
+    "a broken rule file shows a readable file and key error instead of crashing (loadAllRules + RuleErrorsPanel + app/error.tsx + read-failure wrapped in RuleFileError, all tested; page wiring is phase 08)"
+  ],
+  "regressionChecked": [
+    "contracts consumed by phases 03-09: JOB_STATUSES still exported from lib/db/schema/jobs.ts (re-export), Job/JobSnapshot snake_case, DataStatus.rules[].error additive optional",
+    "required test suite: 1218/1218 at b4cc49f",
+    "UI shell used by phase 08 pages: Drawer, ImageLightbox, Toast, DataTable, BulkActionBar re-checked; toast click no longer closes an open modal, outside click still closes it",
+    "phase 01 db and worker suites: jobs.ts change is an import and re-export only, CHECK constraint SQL unchanged, db tests green",
+    "ported pytest suites: all 249 still red for NotImplementedYet only"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "findings": [
+    {
+      "severity": "Low",
+      "category": "Performance",
+      "location": "components/data-table/data-table.tsx:114",
+      "summary": "getItemKey is an inline function so virtual-core may recompute measurements each render (O(n), unmeasured at 10k rows); memoise with useCallback if profiling shows cost",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "UX",
+      "location": "components/ui/toast.tsx:36",
+      "summary": "with five unread errors on screen a new success or info toast is the one dropped silently; acceptable trade-off for keeping errors, documented in the test",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Verification",
+      "location": "components/data-table/data-table.tsx:116",
+      "summary": "measured-row scroll behaviour after the getItemKey change was verified in jsdom only; re-check in a browser during phase 08",
+      "disposition": "Defer"
+    }
+  ]
+}

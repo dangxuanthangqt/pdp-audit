@@ -1,0 +1,42 @@
+{
+  "task": "Group D of the Next.js port: phase 05 worker jobs, scan, season and CLI; phase 06 review, Done sign-off, read models, API, Excel, migration from the Python database and backup; phase 08 the UI pages",
+  "mode": "interactive",
+  "acceptanceCriteria": [
+    "ported live_grid, bubbles, data and seasons tests pass",
+    "offline scan makes 0 requests to lovepop.com and its check results match parity",
+    "a 429 during a scan fails the job with the Python message and keeps what was read",
+    "ported web tests pass",
+    "Done fingerprints match the Python fixtures",
+    "migration carries over 271 reviews, 742 image checks and 24 bubbles",
+    "backup taken while the worker writes passes integrity_check",
+    "pages show grid order and FAIL, MANUAL and NO_REFERENCE counts equal to the Python tool on the same data",
+    "every user action shows pending and toast feedback and axe reports 0 serious or critical issues",
+    "typecheck, lint, required tests and build pass"
+  ],
+  "touchpoints": [
+    "pdp-audit-web/worker/**",
+    "pdp-audit-web/lib/jobs/**",
+    "pdp-audit-web/lib/scan/**",
+    "pdp-audit-web/lib/season/**",
+    "pdp-audit-web/scripts/**",
+    "pdp-audit-web/lib/signoff/**",
+    "pdp-audit-web/lib/views/**",
+    "pdp-audit-web/lib/export/**",
+    "pdp-audit-web/lib/migrate/**",
+    "pdp-audit-web/app/api/**",
+    "pdp-audit-web/app/(pages)/**",
+    "pdp-audit-web/components/features/**"
+  ],
+  "blastRadius": [
+    "data written by scans and jobs",
+    "reviews and Done sign-offs migrated from the Python tool",
+    "requests to lovepop.com during online scans",
+    "every UI page"
+  ],
+  "contracts": [
+    "lib/views/types.ts read-model contract",
+    "Job wire shape and GET /api/jobs/:id",
+    "API routes under app/api",
+    "fingerprint serialisation of Done snapshots"
+  ]
+}
