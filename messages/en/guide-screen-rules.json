@@ -4,10 +4,10 @@
     "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. Reading is the main use: to change one product type press <b>Edit</b> in its row, to change many rules at once import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
     "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors. For a new Odoo value, act right in the <b>New Odoo values</b> block of the <b>History</b> tab: <b>Mark as seen</b> or <b>Create profile</b>.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
-    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. To change a group on the <b>Shared settings</b> tab, press <b>Edit</b> in that group's panel. How it works is in the <b>Edit product type</b> and <b>Edit shared settings</b> parts below. To keep your own note on a rule: press <b>Add note</b> or <b>Edit note</b> in the <b>Your note</b> block of the rule's card, on the <b>Rule catalog</b> tab.",
+    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. To change a group on the <b>Shared settings</b> tab, press <b>Edit</b> in that group's panel. How it works is in the <b>Edit product type</b> and <b>Edit shared settings</b> parts below. To keep your own note on a rule: press <b>Add note</b> or <b>Edit note</b> in the <b>Your note</b> block of the rule's card, on the <b>Rule catalog</b> tab. If a change was a mistake, open it on the <b>History</b> tab and press <b>Undo this change</b>; how it works is in the <b>Undo change #12</b> part below.",
     "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
-    "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
+    "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab; that tab also shows which change was undone.",
     "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again."
   },
   "productTypes": {
@@ -107,23 +107,25 @@
       "colId": "The change set's number.",
       "colAt": "When the change was recorded.",
       "colActor": "Who made the change. An automatic fill or upgrade shows the system's name instead of a person.",
-      "colSource": "<b>Seed data</b>: the first fill of an empty database; <b>Upgrade</b>: the app moved the stored rules to a newer format; <b>Synced from the original files</b>: older imports, from before the app became the only place the rules are stored. The small code line below is for the developer to compare.",
+      "colSource": "<b>Edited on screen</b>: an edit made on screen; <b>Imported from a file</b>: a file import; <b>Undo</b>: an undo. Three sources are written by the app itself: <b>Seed data</b> is the first fill of an empty database, <b>Upgrade</b> is when the app moved the stored rules to a newer format, <b>Synced from the original files</b> are older imports, from before the app became the only place the rules are stored. The small line below names the file imported (with the first characters of its code), or the change an undo puts back, or the change that undid this one; press it to open that change.",
       "colReason": "Why it changed. Reasons the app writes itself follow the app language; reasons typed by a person stay as typed.",
       "colChangeCount": "How many places changed in that set.",
-      "colOpen": "Shows the details of that set right under the row; press <b>Close</b> to fold it. One change set can be open at a time."
+      "colOpen": "Shows the details of that set right under the row, with the <b>Undo this change</b> button when it can be undone; press <b>Close</b> to fold it. One change set can be open at a time."
     },
     "controls": {
       "ctlOdooSeen": "Opens a confirmation: the value will no longer show in this block or in the Dashboard banner, and no check result changes. There is an optional note box. The app has no undo button, so look before you press.",
       "ctlOdooCreate": "Only on a <b>Configuration</b> row. Choose the profile to start from (suggestions with a similar name, a search over every profile, or a blank one), then open the add-profile page with the configuration filled in.",
       "ctlOdooShared": "On a <b>Recipient</b> or <b>Occasion</b> row: opens that group's form; you type the value into the rules there.",
       "ctlUnit": "Choose a product type or shared settings part (type to search) to see only the changes that touch it; opened details then show only that part.",
-      "ctlSource": "Shows only the changes from one source.",
+      "ctlSource": "Shows only the changes from one source. <b>Edited on screen</b>, <b>Imported from a file</b> and <b>Undo</b> come first in the list.",
+      "ctlActor": "Shows only the changes made by one person, or under a system name such as app-startup (automatic fills and upgrades). Works together with <b>Source</b> and <b>Unit</b>.",
+      "ctlUndo": "At the top of the details of an opened change set; it leads to the page that undoes it. A change written by the app itself has no such button.",
       "ctlPager": "<b>Previous page</b> and <b>Next page</b> appear only when there are more than 50 change sets."
     },
     "numbers": {
       "numIssues": "The number next to <b>Current errors and warnings</b> is the total of error and warning rows; the number next to each code is its rows. Info-only items are not shown here.",
       "numOdoo": "The panel lists up to 50 values; when there are more, the number next to the title gives listed out of total. Sorted by field, and within a field the values with most products first.",
-      "numSets": "The number next to <b>Change sets</b> is the total number of sets matching the filters."
+      "numSets": "The number next to <b>Change sets</b> is the total number of sets matching the filters; the line right under the filter bar reads it out again whenever the filters change."
     },
     "states": {
       "hiNoIssues": "The rules have no errors or warnings; nothing to do.",
@@ -131,6 +133,8 @@
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
       "hiOdooNotLoaded": "When the block says <b>No Odoo file loaded</b>, no Odoo file has been loaded yet, so no value can be compared. Load a file under <b>Data sources · Jobs</b>.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
+      "hiUndone": "A change set that was undone shows this line in the Source column and at the top of its details, with a link to the set that undid it. If that undo is itself undone, the first set is in effect again and the line goes away.",
+      "hiNotUndoable": "A change written by the app itself (source <b>Seed data</b>, <b>Upgrade</b> or <b>Synced from the original files</b>) has no <b>Undo this change</b> button; the top of its details says why.",
       "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered."
     }
   },
@@ -219,5 +223,23 @@
     "stInvalid": "Part of the rules has a blocking error, so scan and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can scan again.",
     "stLoadError": "The page could not read its data; the line below gives the reason. Reload the page; if it still fails, send the reason to the developer.",
     "stRuleWrong": "If a rule looks wrong and this page cannot edit it: on the product page, tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
+  },
+  "undo": {
+    "blocks": {
+      "unFlow": "Undoing puts the units a change set changed back as they were before it. It goes step by step like any change: review the changes, give a reason, confirm; the rules change only at the confirm step, and if you leave before that nothing changes. Reach this page with the <b>Undo this change</b> button at the top of the details of that change, on the <b>History</b> tab.",
+      "unWhich": "Changes with the source <b>Edited on screen</b>, <b>Imported from a file</b> or <b>Undo</b> can be undone. A change the app wrote itself (<b>Seed data</b>, <b>Upgrade</b>, <b>Synced from the original files</b>) cannot. An undo is always the whole change set, never single profiles: when the details table is filtered on one unit, the line at the top of the details still gives the number of units of the whole set.",
+      "unBlocked": "If a later change set changed the same product type or settings group, it cannot be undone yet, because undoing would drop the later change. The page names the sets in the way, each with a link to open it and, when it can be undone, a link to undo it. Undo from the newest to the oldest; once the set in the way is undone, this one can be undone.",
+      "unDrift": "If a product type or settings group was edited outside the app (no change set in the History), the app does not undo: it cannot guess, so it leaves things as they are.",
+      "unRedo": "A change set with the source <b>Undo</b> can be undone too: that puts back the change the other one took away. The page says which set undid which.",
+      "unImpact": "The page shows how many products would change result if you undo. The <b>Undo…</b> button opens when that is worked out; if it takes long, press <b>Review the changes again</b>.",
+      "unReason": "You must give a reason in the <b>Reason for undoing</b> box; it is written to the History together with the number of the change undone.",
+      "unBackup": "Before writing, the app backs up the data and says so in the done block. It does not promise the data can be restored from that backup, because old backups are removed over time."
+    },
+    "controls": {
+      "ctlUndoApply": "The button that writes the undo, in the confirm box. If the undo deletes profiles (because that change added them) the button turns red and gives the number of profiles deleted. <b>Do not undo</b> drops this and goes back to the History."
+    },
+    "states": {
+      "unBlockedState": "The block at the top of the page that explains why the undo cannot be done yet, with the way on. No draft is made and the rules do not change."
+    }
   }
 }

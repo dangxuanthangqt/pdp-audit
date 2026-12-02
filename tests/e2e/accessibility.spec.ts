@@ -18,8 +18,15 @@ const productPath = (): string => {
   return `/products/${encodeURIComponent(row.handle)}`;
 };
 
+/** The first change set of the run's database (written by the app itself): the history opened on it, and its undo page. */
+const firstSet = (): { id: number; actor: string } => {
+  const row = queryOne<{ id: number; actor: string }>('SELECT id, actor FROM rule_change_sets ORDER BY id LIMIT 1');
+  if (!row) throw new Error('the test database has no change set');
+  return row;
+};
+
 /** Each page with the state that says its data is on screen (server-rendered, or fetched by a client component). */
-const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<void> }[] = [
+const PAGES: { path: string | (() => string); /** Test name of a page whose path is only known at run time. */ title?: string; ready: (page: Page) => Promise<void> }[] = [
   {
     path: '/',
     // The dashboard fades its blocks in (DESIGN.md direction B): measure contrast on the settled page, not mid-fade.
@@ -40,7 +47,7 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
     ready: (page) => expect(page.getByRole('region', { name: 'Tiến độ kiểm tra ảnh' })).not.toContainText('Đang đọc tiến độ'),
   },
   { path: '/collections', ready: (page) => expect(page.getByRole('table', { name: 'Danh sách collection' }).getByRole('link').first()).toBeVisible() },
-  { path: productPath, ready: (page) => expect(page.getByRole('table', { name: /^Các check của / }).getByRole('row').nth(1)).toBeVisible() },
+  { path: productPath, title: '/products/<first of holiday-card-packs>', ready: (page) => expect(page.getByRole('table', { name: /^Các check của / }).getByRole('row').nth(1)).toBeVisible() },
   { path: '/season', ready: (page) => expect(page.getByRole('table', { name: 'Các dịp sắp tới trong 90 ngày' }).getByRole('link').first()).toBeVisible() },
   { path: '/season/christmas', ready: (page) => expect(page.getByRole('table', { name: 'Collection theo mùa của Christmas' }).getByRole('row').nth(1)).toBeVisible() },
   { path: '/mismatches', ready: (page) => expect(page.getByRole('main').getByRole('table').first().getByRole('row').nth(1)).toBeVisible() },
@@ -51,6 +58,16 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   { path: '/rules/catalog', ready: (page) => expect(page.locator('#PRICE-REF-PACK')).toBeVisible() },
   { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
   { path: '/rules/history', ready: (page) => expect(page.locator('#change-sets')).toBeVisible() },
+  {
+    title: '/rules/history?actor=<first set actor>&set=<first set>',
+    path: () => `/rules/history?actor=${encodeURIComponent(firstSet().actor)}&set=${firstSet().id}`,
+    ready: (page) => expect(page.getByText(/lần thay đổi khớp bộ lọc\.$/)).toBeVisible(),
+  },
+  {
+    title: '/rules/history/<first set>/undo',
+    path: () => `/rules/history/${firstSet().id}/undo`,
+    ready: (page) => expect(page.getByRole('heading', { level: 2, name: /^Lần #\d+ không hoàn tác được$/ })).toBeVisible(),
+  },
   { path: '/rules/import', ready: (page) => expect(page.getByRole('list', { name: 'Các bước nhập tệp quy tắc' })).toBeVisible() },
   { path: '/rules/product-types/bouquet/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
   { path: '/rules/product-types/new', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
@@ -65,8 +82,8 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   })),
 ];
 
-for (const { path, ready } of PAGES) {
-  test(`axe: no serious or critical violation on ${typeof path === 'string' ? path : '/products/<first of holiday-card-packs>'}`, async ({ page }) => {
+for (const { path, title, ready } of PAGES) {
+  test(`axe: no serious or critical violation on ${typeof path === 'string' ? path : title}`, async ({ page }) => {
     await page.goto(typeof path === 'string' ? path : path());
     await ready(page);
     await page.addScriptTag({ path: AXE_SCRIPT });

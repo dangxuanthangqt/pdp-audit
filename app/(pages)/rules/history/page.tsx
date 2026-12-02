@@ -14,6 +14,7 @@ import { Panel } from '@/components/features/shared/panel';
 import { Banner } from '@/components/shell/banner';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatInteger } from '@/i18n/format-integer';
 import type { FilterField } from '@/lib/ui/url-filters';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +32,7 @@ type SearchParams = Record<string, string | string[] | undefined>;
  */
 export default async function RulesHistoryPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const p = await searchParams;
-  const loaded = await loadRuleHistory({ unit: p.unit, source: p.source, page: p.page, set: p.set });
+  const loaded = await loadRuleHistory({ unit: p.unit, source: p.source, actor: p.actor, page: p.page, set: p.set });
   if (loaded.state !== 'ok') return <RulesPageFrame current="history"><LoadProblem problem={loaded} /></RulesPageFrame>;
 
   const h = loaded.data;
@@ -39,10 +40,14 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
   const fields: FilterField[] = [
     { key: 'unit', label: t('history.unit'), type: 'select', searchable: true, options: h.units.map((u) => ({ value: u.unit, label: u.unit })) },
     { key: 'source', label: t('history.source'), type: 'select', options: h.sources.map((s) => ({ value: s, label: t(`labels.changeSource.${s}`) })) },
+    // A short list (the people who edited, plus the names the app writes under): a plain select, not a search box.
+    { key: 'actor', label: t('history.actor'), type: 'select', options: h.actors.map((a) => ({ value: a, label: a })) },
   ];
   const query = new URLSearchParams();
   if (h.filter.unit) query.set('unit', h.filter.unit);
   if (h.filter.source) query.set('source', h.filter.source);
+  if (h.filter.actor) query.set('actor', h.filter.actor);
+  const filtered = Boolean(h.filter.unit || h.filter.source || h.filter.actor);
   return (
     <RulesPageFrame current="history">
       <RulesStateBanner state={h.state} />
@@ -57,6 +62,11 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
         <Suspense fallback={<Skeleton className="h-16" />}>
           <FilterBar fields={fields} />
         </Suspense>
+        <p role="status" className="num text-sm text-muted-foreground">
+          {filtered
+            ? t('history.resultCount', { n: h.changeSets.total, shown: formatInteger(h.changeSets.total) })
+            : h.changeSets.total ? t('history.resultTotal', { n: h.changeSets.total, shown: formatInteger(h.changeSets.total) }) : null}
+        </p>
         {h.changeSets.rows.length ? <RuleHistoryTable history={h} /> : <EmptyState title={t('history.empty')} />}
         <ListingPager basePath="/rules/history" query={query.toString()} page={h.changeSets.page} pages={h.changeSets.pageCount} />
       </Panel>

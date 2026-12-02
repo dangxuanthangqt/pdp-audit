@@ -4,10 +4,10 @@
     "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Xem là chính: đổi một hồ sơ thì bấm <b>Sửa</b> trong dòng của nó, đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
     "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi. Giá trị Odoo mới thì bấm ngay ở khung <b>Giá trị Odoo mới</b> của thẻ <b>Lịch sử</b>: <b>Đã xem</b> hoặc <b>Tạo hồ sơ</b>.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
-    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Muốn đổi một nhóm ở thẻ <b>Cấu hình chung</b>, bấm <b>Sửa</b> trong khung của nhóm đó. Cách làm ở các phần <b>Sửa hồ sơ sản phẩm</b> và <b>Sửa cấu hình chung</b> bên dưới. Muốn ghi chú riêng cho một quy tắc: bấm <b>Thêm ghi chú</b> hoặc <b>Sửa ghi chú</b> trong khối <b>Ghi chú của bạn</b> ở thẻ của quy tắc, thẻ <b>Danh mục quy tắc</b>.",
+    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Muốn đổi một nhóm ở thẻ <b>Cấu hình chung</b>, bấm <b>Sửa</b> trong khung của nhóm đó. Cách làm ở các phần <b>Sửa hồ sơ sản phẩm</b> và <b>Sửa cấu hình chung</b> bên dưới. Muốn ghi chú riêng cho một quy tắc: bấm <b>Thêm ghi chú</b> hoặc <b>Sửa ghi chú</b> trong khối <b>Ghi chú của bạn</b> ở thẻ của quy tắc, thẻ <b>Danh mục quy tắc</b>. Làm nhầm một lần thay đổi thì mở lần đó ở thẻ <b>Lịch sử</b> rồi bấm <b>Hoàn tác lần này</b>; cách làm ở phần <b>Hoàn tác lần #12</b> bên dưới.",
     "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
-    "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
+    "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>; thẻ đó cũng cho biết lần nào đã bị hoàn tác.",
     "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại."
   },
   "productTypes": {
@@ -107,23 +107,25 @@
       "colId": "Số thứ tự lần thay đổi.",
       "colAt": "Lúc ghi lần thay đổi.",
       "colActor": "Ai đổi. Lần nạp hoặc nâng cấp tự động ghi tên hệ thống thay cho tên người.",
-      "colSource": "<b>Dữ liệu gốc</b>: lần nạp đầu khi cơ sở dữ liệu còn trống; <b>Nâng cấp</b>: app đổi cách lưu quy tắc sang dạng mới; <b>Đồng bộ từ file gốc</b>: các lần nhập cũ, từ trước khi app là nơi lưu duy nhất. Dòng mã nhỏ bên dưới để lập trình viên đối chiếu.",
+      "colSource": "<b>Sửa tay</b>: một lần sửa trên màn hình; <b>Nhập từ file</b>: nhập tệp; <b>Hoàn tác</b>: một lần hoàn tác. Ba nguồn app tự ghi: <b>Dữ liệu gốc</b> là lần nạp đầu khi cơ sở dữ liệu còn trống, <b>Nâng cấp</b> là lúc app đổi cách lưu quy tắc sang dạng mới, <b>Đồng bộ từ file gốc</b> là các lần nhập cũ, từ trước khi app là nơi lưu duy nhất. Dòng nhỏ bên dưới nói tên tệp đã nhập (kèm vài ký tự đầu của mã tệp), hoặc lần mà một lần hoàn tác đưa lại, hoặc lần đã hoàn tác lần này; bấm vào để mở lần đó.",
       "colReason": "Vì sao đổi. Lý do app tự ghi được dịch sang tiếng Việt; lý do người gõ giữ nguyên.",
       "colChangeCount": "Số chỗ bị đổi trong lần đó.",
-      "colOpen": "Hiện chi tiết lần đó ngay dưới dòng; bấm <b>Đóng</b> để thu lại. Mỗi lúc mở được một lần thay đổi."
+      "colOpen": "Hiện chi tiết lần đó ngay dưới dòng, kèm nút <b>Hoàn tác lần này</b> nếu lần đó hoàn tác được; bấm <b>Đóng</b> để thu lại. Mỗi lúc mở được một lần thay đổi."
     },
     "controls": {
       "ctlOdooSeen": "Mở hộp xác nhận: giá trị sẽ không hiện ở khung này và ở banner Dashboard nữa, kết quả kiểm tra không đổi. Có ô ghi chú, không bắt buộc. App không có nút hoàn lại, nên xem kỹ trước khi bấm.",
       "ctlOdooCreate": "Chỉ ở dòng <b>Cấu hình</b>. Chọn hồ sơ để bắt đầu (gợi ý hồ sơ giống tên, tìm trong mọi hồ sơ, hoặc hồ sơ trống) rồi mở trang thêm hồ sơ với cấu hình đã điền sẵn.",
       "ctlOdooShared": "Ở dòng <b>Người nhận</b> hoặc <b>Dịp</b>: mở form của nhóm đó; bạn gõ giá trị vào quy tắc ở đấy.",
       "ctlUnit": "Chọn một hồ sơ hay phần cấu hình chung (gõ để tìm) để chỉ xem các lần đổi có chạm tới nó; mở chi tiết cũng chỉ hiện phần đó.",
-      "ctlSource": "Chỉ xem các lần đổi từ một nguồn.",
+      "ctlSource": "Chỉ xem các lần đổi từ một nguồn. <b>Sửa tay</b>, <b>Nhập từ file</b> và <b>Hoàn tác</b> đứng đầu danh sách.",
+      "ctlActor": "Chỉ xem các lần đổi của một người, hoặc của một tên hệ thống như app-startup (lần nạp và nâng cấp tự động). Dùng chung được với ô <b>Nguồn</b> và <b>Đơn vị</b>.",
+      "ctlUndo": "Nằm ở đầu chi tiết của một lần đổi đang mở, dẫn tới trang hoàn tác lần đó. Lần do app tự ghi không có nút này.",
       "ctlPager": "<b>Trang trước</b> và <b>Trang sau</b> chỉ hiện khi có hơn 50 lần thay đổi."
     },
     "numbers": {
       "numIssues": "Số cạnh <b>Lỗi và cảnh báo hiện hành</b> là tổng số dòng lỗi và cảnh báo; số cạnh mỗi mã là số dòng của mã đó. Loại chỉ để thông tin không hiện ở đây.",
       "numOdoo": "Khung liệt kê tối đa 50 giá trị; có nhiều hơn thì số cạnh tiêu đề ghi số đang liệt kê trên tổng số. Xếp theo trường, trong mỗi trường giá trị nhiều sản phẩm đứng trước.",
-      "numSets": "Số cạnh <b>Các lần thay đổi</b> là tổng số lần khớp bộ lọc."
+      "numSets": "Số cạnh <b>Các lần thay đổi</b> là tổng số lần khớp bộ lọc; dòng ngay dưới thanh lọc đọc lại số đó mỗi khi bộ lọc đổi."
     },
     "states": {
       "hiNoIssues": "Quy tắc không có lỗi hay cảnh báo nào; không cần làm gì.",
@@ -131,6 +133,8 @@
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
       "hiOdooNotLoaded": "Khung ghi <b>Chưa nạp file Odoo</b> thì chưa có file Odoo nào được nạp, nên chưa so được giá trị nào. Nạp file ở <b>Nguồn dữ liệu · Jobs</b>.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
+      "hiUndone": "Lần đã bị hoàn tác ghi dòng này ở cột Nguồn và ở đầu chi tiết, kèm link tới lần đã hoàn tác nó. Nếu lần hoàn tác đó lại bị hoàn tác thì lần đầu có hiệu lực trở lại và không ghi dòng này nữa.",
+      "hiNotUndoable": "Lần do app tự ghi (nguồn <b>Dữ liệu gốc</b>, <b>Nâng cấp</b> hoặc <b>Đồng bộ từ file gốc</b>) không có nút <b>Hoàn tác lần này</b>; đầu chi tiết của nó nói lý do.",
       "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc."
     }
   },
@@ -219,5 +223,23 @@
     "stInvalid": "Một phần quy tắc có lỗi chặn, nút quét và kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là quét lại được.",
     "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại trang, vẫn lỗi thì gửi lý do cho lập trình viên.",
     "stRuleWrong": "Thấy quy tắc sai mà trang không cho sửa: ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
+  },
+  "undo": {
+    "blocks": {
+      "unFlow": "Hoàn tác đưa các đơn vị mà một lần thay đổi đã đổi về như trước lần đó. Cũng đi từng bước như mọi thay đổi: xem thay đổi, ghi lý do, xác nhận; quy tắc chỉ đổi ở bước xác nhận, rời trang trước đó thì không có gì thay đổi. Vào trang này bằng nút <b>Hoàn tác lần này</b> ở đầu chi tiết của lần đó, thẻ <b>Lịch sử</b>.",
+      "unWhich": "Hoàn tác được các lần có nguồn <b>Sửa tay</b>, <b>Nhập từ file</b> hoặc <b>Hoàn tác</b>. Lần app tự ghi (<b>Dữ liệu gốc</b>, <b>Nâng cấp</b>, <b>Đồng bộ từ file gốc</b>) không hoàn tác được. Hoàn tác luôn là cả lần, không chọn riêng từng hồ sơ: khi bảng chi tiết đang lọc một đơn vị, dòng ở đầu chi tiết vẫn nói số đơn vị của cả lần.",
+      "unBlocked": "Nếu sau lần đó còn lần khác đổi cùng hồ sơ hay cùng nhóm cấu hình thì chưa hoàn tác được, vì hoàn tác sẽ làm mất thay đổi của lần sau. Trang nêu các lần đang chặn, mỗi lần có link mở và, nếu hoàn tác được, link hoàn tác. Hoàn tác từ lần mới nhất về cũ nhất; khi lần chặn đã được hoàn tác thì lần này hoàn tác được.",
+      "unDrift": "Nếu hồ sơ hay nhóm cấu hình bị sửa ngoài app (không có lần nào trong Lịch sử) thì app không hoàn tác: nó không đoán được nên giữ nguyên.",
+      "unRedo": "Lần có nguồn <b>Hoàn tác</b> cũng hoàn tác được: việc đó đưa lại thay đổi mà lần kia đã gỡ. Trang nói rõ lần nào đã hoàn tác lần nào.",
+      "unImpact": "Trang cho biết số sản phẩm đổi kết quả nếu hoàn tác. Nút <b>Hoàn tác…</b> mở khi đã tính xong; chờ lâu thì bấm <b>Xem thay đổi lại</b>.",
+      "unReason": "Phải ghi lý do trong ô <b>Lý do hoàn tác</b>; lý do được ghi vào Lịch sử cùng số lần bị hoàn tác.",
+      "unBackup": "Trước khi ghi, app sao lưu dữ liệu và nói điều đó ở khối báo xong. App không hứa khôi phục được từ bản sao lưu, vì bản cũ bị dọn dần."
+    },
+    "controls": {
+      "ctlUndoApply": "Nút ghi hoàn tác, ở hộp xác nhận. Nếu hoàn tác xóa hồ sơ (vì lần đó đã thêm hồ sơ) thì nút chuyển đỏ và ghi số hồ sơ bị xóa. <b>Không hoàn tác</b> bỏ việc này và về Lịch sử."
+    },
+    "states": {
+      "unBlockedState": "Khối ở đầu trang giải thích vì sao chưa hoàn tác được, kèm đường đi tiếp. Không có bản nháp nào được tạo, và quy tắc không đổi."
+    }
   }
 }

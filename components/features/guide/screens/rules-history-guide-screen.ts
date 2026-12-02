@@ -43,6 +43,8 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'ctlOdooShared', label: { key: 'rulesOdooNotes.shared.recipient' } },
       { id: 'ctlUnit', label: { key: 'rules.history.unit' } },
       { id: 'ctlSource', label: { key: 'rules.history.source' } },
+      { id: 'ctlActor', label: { key: 'rules.history.actor' } },
+      { id: 'ctlUndo', label: { key: 'rulesUndo.link' }, to: '/rules/history#change-sets' },
       { id: 'ctlPager' },
     ],
     numbers: [
@@ -56,6 +58,8 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'hiNoOdooValues', label: { key: 'odooValues.block.empty' } },
       { id: 'hiOdooNotLoaded', label: { key: 'odooValues.block.notLoaded.title' } },
       { id: 'hiNoChanges', label: { key: 'rules.history.empty' } },
+      { id: 'hiUndone', label: { key: 'rules.history.origin.undoneBy', values: { id: 14 } } },
+      { id: 'hiNotUndoable' },
       { id: 'hiRejected', label: { key: 'rules.history.rejected' } },
     ],
   },

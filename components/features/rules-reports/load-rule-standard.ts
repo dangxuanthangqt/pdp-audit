@@ -15,11 +15,11 @@ import { configurationsWithoutProfile } from '@/lib/rules/standard/configuration
 import { productTypeSlug } from '@/lib/rules/standard/product-type-slug';
 import { SHARED_UNIT_NAMES } from '@/lib/rules/standard/schemas-shared';
 import {
-  historyUnits, parseHistoryFilter, readChangeSet, readChangeSetLeaves, readChangeSets, recentChangesByUnit, type HistoryParams, type SearchParam,
+  historyUnits, listActors, parseHistoryFilter, readChangeSet, readChangeSetLeaves, readChangeSets, recentChangesByUnit, type ChangeSetRow, type HistoryParams, type SearchParam,
 } from '@/lib/views/rule-history-read-model';
 import { unknownOdooValues } from '@/lib/views/unknown-odoo-values-read-model';
 import { todayInZone } from '@/components/features/rules-edit/profile/load-profile-edit';
-import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
+import { guarded, notFound, ok, type Loaded } from '@/components/features/shared/load-result';
 import { catalogView, type CatalogView } from './rule-catalog-view-model';
 import { ruleHistoryView, type RuleHistoryView } from './rule-history-view-model';
 import {
@@ -96,22 +96,39 @@ function filterUnits(h: Pick<DbHandle, 'db'>, loaded: LoadRulesResult): string[]
   return [...new Set([...current, ...historyUnits(h)])];
 }
 
-/** `params`: `unit`, `source`, `page`, `set` (the change set to open: it must exist and match the filter). */
+/** `params`: `unit`, `source`, `actor`, `page`, `set` (the change set to open; one that exists but does not match the filters closes quietly). */
 export async function loadRuleHistory(params: HistoryParams = {}, deps = defaultDeps): Promise<Loaded<HistoryPage>> {
   return guarded(async () => {
     const h = deps.handle();
     const loaded = deps.rules();
     const units = filterUnits(h, loaded);
-    const { filter, rejected } = parseHistoryFilter(params, new Set(units));
+    const actors = listActors(h);
+    const { filter, rejected } = parseHistoryFilter(params, new Set(units), new Set(actors));
     const page = readChangeSets(h, filter);
     const set = filter.set === null ? null : readChangeSet(h, filter.set, filter);
-    if (filter.set !== null && set === null) rejected.push('set');
+    // Changing a filter while a set is open leaves a set that exists but no longer matches: close it, say nothing.
+    // Only a number that is no change set at all is a bad parameter.
+    if (filter.set !== null && set === null && readChangeSet(h, filter.set, { unit: null, source: null }) === null) rejected.push('set');
     const opened = set && { set, leaves: readChangeSetLeaves(h, set.id, filter.unit) };
     const checked = { ...filter, set: set?.id ?? null };
     const configurations = h.db.selectDistinct({ cfg: odooProducts.configuration }).from(odooProducts).all().map((r) => r.cfg);
     const issues = [...loaded.issues, ...loaded.catalogIssues, ...configurationsWithoutProfile(loaded.model.units.productTypes, configurations)];
-    const view = ruleHistoryView({ filter: checked, rejected, units, page, opened, issues, unknownOdooValues: unknownOdooValues(h, loaded.model.units) });
+    const view = ruleHistoryView({ filter: checked, rejected, units, actors, page, opened, issues, unknownOdooValues: unknownOdooValues(h, loaded.model.units) });
     const profiles = loaded.model.units.productTypes.map((p) => ({ slug: productTypeSlug(p.configuration), configuration: p.configuration }));
     return ok({ state: rulesStateOf(loaded), ...view, profiles });
+  });
+}
+
+export interface UndoPageData {
+  state: RulesStateView;
+  /** The change set to undo, with what the history knows about its undo. */
+  set: ChangeSetRow;
+}
+
+/** The change set the undo screen is about; `not_found` when no change set has that id (the page then answers 404). */
+export async function loadRuleUndo(id: number, deps = defaultDeps): Promise<Loaded<UndoPageData>> {
+  return guarded(() => {
+    const set = readChangeSet(deps.handle(), id, { unit: null, source: null });
+    return set ? ok({ state: rulesStateOf(deps.rules()), set }) : notFound();
   });
 }

@@ -10,6 +10,7 @@ import { loadUnknownOdooValues } from '@/components/features/rules-reports/load-
 import type { DbHandle } from '@/lib/db/client';
 import { recordOdooValueSightings } from '@/lib/db/schema/odoo-known-values';
 import { applyRuleChangeSet } from '@/lib/rules/history/apply-rule-change-set';
+import { RULE_CHANGE_SOURCES } from '@/lib/rules/history/write-rule-change-set';
 import { loadAllRules } from '@/lib/rules/load-all-rules';
 import { loadOdoo } from '@/lib/scan/odoo-load';
 import { FakeOdoo } from '../../helpers/builders';
@@ -69,7 +70,10 @@ describe('Rules loaders', () => {
       expect(data(await loadRuleHistory({ set: '999' }, deps))).toMatchObject({ openSet: null, rejected: ['set'], filter: { set: null } });
       expect(seed!.openHref).toBe(`/rules/history?set=${seed!.id}`);
       expect(all.units).toHaveLength(80);
-      expect(all.sources).toEqual(['python-sync', 'seed', 'upgrade', 'import', 'ui', 'undo']);
+      // What people filter on first (hand edit, import, undo), then what the app writes itself.
+      expect(all.sources).toEqual(['ui', 'import', 'undo', 'seed', 'upgrade', 'python-sync']);
+      expect([...all.sources].sort()).toEqual([...RULE_CHANGE_SOURCES].sort()); // reordered, none lost
+      expect(all.actors).toEqual(['Vi', 'app-startup']);
       const groups = Object.fromEntries(all.issueGroups.map((g) => [g.code, g.issues.map((i) => i.path)]));
       expect(groups.CONFIGURATION_WITHOUT_PROFILE).toEqual(['Mystery Box']);
       expect(groups.UNUSED_PACKS).toEqual(['price.packs']);
@@ -82,11 +86,16 @@ describe('Rules loaders', () => {
 
       const unit = 'product-types/lovepop-card';
       const one = data(await loadRuleHistory({ unit, source: 'nope', set: String(seed!.id) }, deps));
-      expect(one.filter).toEqual({ unit, source: null, page: 1, set: seed!.id });
+      expect(one.filter).toEqual({ unit, source: null, actor: null, page: 1, set: seed!.id });
       expect(one.rejected).toEqual(['source']);
       expect(one.changeSets.rows.map((r) => [r.actor, r.openHref])).toEqual([['app-startup', `/rules/history?unit=product-types%2Flovepop-card&set=${seed!.id}`]]);
       expect(one.openSet!.leaves.map((l) => l.unit)).toEqual([unit]);
-      expect(data(await loadRuleHistory({ unit, set: String(vi!.id) }, deps)).rejected).toEqual(['set']); // the Vi set never touched that unit
+      // A set that exists but does not match the filters (changing a filter while one is open) just closes: no error banner.
+      expect(data(await loadRuleHistory({ unit, set: String(vi!.id) }, deps))).toMatchObject({ rejected: [], openSet: null, filter: { set: null } });
+      expect(data(await loadRuleHistory({ actor: 'app-startup', set: String(vi!.id) }, deps))).toMatchObject({ rejected: [], openSet: null });
+      expect(data(await loadRuleHistory({ unit, set: '999' }, deps)).rejected).toEqual(['set']); // there is no such set
+      expect(data(await loadRuleHistory({ actor: 'Vi' }, deps)).changeSets.rows.map((r) => r.actor)).toEqual(['Vi']);
+      expect(data(await loadRuleHistory({ actor: 'nobody' }, deps)).rejected).toEqual(['actor']);
     });
 
     it('a stale reading still gives every rule; a failure is the error state', async () => {

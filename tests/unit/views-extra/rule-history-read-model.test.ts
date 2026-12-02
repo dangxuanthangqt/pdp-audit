@@ -73,16 +73,16 @@ describe('rule history read model', () => {
   describe('URL filters', () => {
     it('keeps a known unit, a known source and a page number', () => {
       expect(parseHistoryFilter({ unit: CARD, source: 'python-sync', page: '2' }, allUnits())).toEqual({
-        filter: { unit: CARD, source: 'python-sync', page: 2, set: null }, rejected: [],
+        filter: { unit: CARD, source: 'python-sync', actor: null, page: 2, set: null }, rejected: [],
       });
-      expect(parseHistoryFilter({ set: '7' }, allUnits())).toEqual({ filter: { unit: null, source: null, page: 1, set: 7 }, rejected: [] });
-      expect(parseHistoryFilter({}, allUnits())).toEqual({ filter: { unit: null, source: null, page: 1, set: null }, rejected: [] });
+      expect(parseHistoryFilter({ set: '7' }, allUnits())).toEqual({ filter: { unit: null, source: null, actor: null, page: 1, set: 7 }, rejected: [] });
+      expect(parseHistoryFilter({}, allUnits())).toEqual({ filter: { unit: null, source: null, actor: null, page: 1, set: null }, rejected: [] });
     });
 
     it('drops anything else and names it (no free text reaches a query)', () => {
       const r = parseHistoryFilter({ unit: "x' OR 1=1 --", source: 'nope', page: '0', set: '1; DROP TABLE x' }, allUnits());
-      expect(r).toEqual({ filter: { unit: null, source: null, page: 1, set: null }, rejected: ['unit', 'source', 'page', 'set'] });
-      expect(parseHistoryFilter({ unit: [CARD, 'shared/x'], page: '-1' }, allUnits()).filter).toEqual({ unit: CARD, source: null, page: 1, set: null });
+      expect(r).toEqual({ filter: { unit: null, source: null, actor: null, page: 1, set: null }, rejected: ['unit', 'source', 'page', 'set'] });
+      expect(parseHistoryFilter({ unit: [CARD, 'shared/x'], page: '-1' }, allUnits()).filter).toEqual({ unit: CARD, source: null, actor: null, page: 1, set: null });
     });
   });
 

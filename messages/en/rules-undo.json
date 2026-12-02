@@ -1,0 +1,77 @@
+{
+  "link": "Undo this change",
+  "scope": "Change #{id} changed {units, plural, one {{unitsShown} unit} other {{unitsShown} units}} ({leaves, plural, one {{leavesShown} entry} other {{leavesShown} entries}}).",
+  "scopeFiltered": "Undoing it puts all of those units back, even when the table below shows only one unit.",
+  "notPossible": "This change was written by the app itself (original rules, sync or upgrade), so it cannot be undone.",
+  "alreadyUndone": "Already undone by change #{id}.",
+  "page": {
+    "title": "Undo change #{id}",
+    "description": "Put the rules back as they were before this change. You review it, give a reason, then apply."
+  },
+  "intro": {
+    "title": "Change #{id}",
+    "summary": "Change #{id} was made by <en>{actor}</en> at {at}. Source: {source}.",
+    "reason": "Reason given then: {reason}"
+  },
+  "redo": "Change #{id} undid change #{target}. Undoing change #{id} puts change #{target} back.",
+  "starting": "Working out the changes…",
+  "failed": {
+    "title": "The changes could not be worked out",
+    "retry": "Try again"
+  },
+  "blocked": {
+    "title": "Change #{id} cannot be undone yet",
+    "body": "After change #{id}, {units, plural, one {{unitsShown} unit} other {{unitsShown} units}} of it was changed again in:",
+    "next": "Undo these from the newest to the oldest, then come back.",
+    "manual": "To go back to how it was before change #{id}, edit by hand or import a file; the Old column of change #{id} shows the old values.",
+    "item": "Change #{id} · {source} · <en>{actor}</en> · {at}",
+    "open": "Open change #{id}",
+    "undo": "Undo change #{id}",
+    "more": "and {n, plural, one {{shown} more unit} other {{shown} more units}}"
+  },
+  "refusal": {
+    "title": {
+      "notPossible": "Change #{id} cannot be undone",
+      "drift": "The data after change #{id} was edited outside the app",
+      "alreadyUndone": "Change #{id} is already undone"
+    }
+  },
+  "drift": "{units} is no longer as change #{id} left it: it was edited outside the app. The app does not guess, so it does not undo.",
+  "invalid": {
+    "title": "Undoing change #{id} would leave errors in the rules",
+    "body": "Putting the rules back as before change #{id} would leave the errors below. Fix these first."
+  },
+  "nothing": {
+    "title": "There is nothing to undo",
+    "body": "The rules in use already match what they were before change #{id}; there is nothing to undo."
+  },
+  "review": {
+    "back": "Do not undo",
+    "backFailed": "Could not drop this yet. Check that the app is running, then try again.",
+    "applyPanel": "Undo",
+    "intro": "When you undo, the app backs up the data first, then writes one change with the source Undo to the History, with the reason you give.",
+    "open": "Undo…",
+    "waitImpact": "Wait for the effect to be worked out, then undo.",
+    "lockedStale": "Review the changes again first, then you can undo.",
+    "reasonLabel": "Reason for undoing",
+    "reasonHint": "Written to the History with the number of the change undone (#{id}). At most {max} characters.",
+    "removing": "{n, plural, one {Undoing will delete {shown} profile} other {Undoing will delete {shown} profiles}}"
+  },
+  "conflict": {
+    "title": "The rules just changed",
+    "body": "Someone changed the rules after you opened this page, so this change is no longer right. Work it out again to see the change on the new rules.",
+    "action": "Work it out again"
+  },
+  "confirm": {
+    "title": "Undo change #{id}?",
+    "apply": "Undo",
+    "applyRemoving": "{n, plural, one {Undo and delete {shown} profile} other {Undo and delete {shown} profiles}}"
+  },
+  "done": {
+    "title": "Change #{id} undone",
+    "detail": "Change #{newId}: {units, plural, one {{shown} unit put back} other {{shown} units put back}}.",
+    "backup": "The app backed up the data before undoing.",
+    "history": "See in History",
+    "toHistory": "Back to History"
+  }
+}

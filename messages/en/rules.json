@@ -60,6 +60,15 @@
   "history": {
     "unit": "Unit",
     "source": "Source",
+    "actor": "Edited by",
+    "resultCount": "{n, plural, one {{shown} change set matches the filters.} other {{shown} change sets match the filters.}}",
+    "resultTotal": "{n, plural, one {{shown} change set.} other {{shown} change sets.}}",
+    "origin": {
+      "file": "File <en>{name}</en> · sha <en>{hash}</en>",
+      "hash": "sha <en>{hash}</en>",
+      "undoOf": "Puts back what it was before change #{id}",
+      "undoneBy": "Undone by change #{id}"
+    },
     "rejected": "Invalid filters were dropped",
     "changeSets": "Change sets",
     "empty": "No changes yet",
@@ -185,7 +194,7 @@
       "upgrade": "Upgrade",
       "import": "Imported from a file",
       "ui": "Edited on screen",
-      "undo": "Undone"
+      "undo": "Undo"
     },
     "sourceFilePurpose": {
       "retailPrices": "Standard retail prices by configuration, size, license",
