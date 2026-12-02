@@ -126,7 +126,11 @@
     "empty": "Chưa có dòng nào.",
     "rowLabel": "Dòng {n}",
     "orderKept": "Thứ tự dòng được giữ như bạn xếp; đổi thứ tự cũng là một thay đổi.",
-    "orderFirstMatch": "Dòng nào khớp trước từ trên xuống thì được dùng. Xếp dòng cụ thể lên trên."
+    "orderFirstMatch": "Dòng nào khớp trước từ trên xuống thì được dùng. Xếp dòng cụ thể lên trên.",
+    "search": "Tìm trong danh sách",
+    "noMatch": "Không có dòng nào khớp.",
+    "searchLabel": "Tìm trong danh sách {list}",
+    "rowOf": "Dòng {n} của {list}"
   },
   "decision": {
     "heading": "Quyết định",
@@ -170,7 +174,7 @@
     "title": "Quy tắc vừa đổi bởi bộ #{id}",
     "titleUnknown": "Quy tắc vừa đổi",
     "detail": "Bộ #{id} · {source} · {at}",
-    "body": "Có người đã sửa quy tắc sau lúc bạn mở hồ sơ này. Mở lại bản mới để sửa trên quy tắc mới; phần bạn đã gõ sẽ không được giữ.",
+    "body": "Có người đã sửa quy tắc sau lúc bạn mở trang này. Mở lại bản mới để sửa trên quy tắc mới; phần bạn đã gõ sẽ không được giữ.",
     "reopen": "Mở lại bản mới"
   },
   "leave": {

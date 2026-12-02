@@ -1,5 +1,9 @@
+import { Pencil } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { sharedUnitEditHref } from '@/components/features/rules-edit/rules-edit-routes';
 import { Panel } from '@/components/features/shared/panel';
+import { buttonVariants } from '@/components/ui/button';
 import type { SharedUnitName } from '@/lib/rules/standard/schemas-shared';
 import { DecisionLabel } from './decision-label';
 import { RecentRuleChanges } from './recent-rule-changes';
@@ -23,10 +27,19 @@ const UNIT_SOURCE_FILE = {
  */
 export function SharedUnitSection({ unit }: { unit: SharedUnitView }) {
   const t = useTranslations('rules');
+  const tEdit = useTranslations('rulesSharedEdit.entry');
   const sourceFile = unit.name in UNIT_SOURCE_FILE ? UNIT_SOURCE_FILE[unit.name as keyof typeof UNIT_SOURCE_FILE] : null;
+  const groupName = t(`labels.sharedUnit.${unit.name}`);
   const hint = sourceFile ? t(`labels.sourceFilePurpose.${sourceFile}`) : undefined;
   return (
-    <Panel id={unit.anchorId} className="scroll-mt-24" title={t(`labels.sharedUnit.${unit.name}`)} hint={hint}>
+    <Panel id={unit.anchorId} className="scroll-mt-24" title={groupName} hint={hint}
+      actions={(
+        <Link href={sharedUnitEditHref(unit.name)} className={buttonVariants({ variant: 'secondary', size: 'sm' })} aria-label={tEdit('editLabel', { name: groupName })}>
+          <Pencil aria-hidden="true" />
+          {tEdit('edit')}
+        </Link>
+      )}
+    >
       <RuleIssueLines issues={unit.issues} />
       <DecisionLabel decision={unit.decision} />
       {unit.fields.map((f) => (

@@ -55,6 +55,18 @@ describe('checking while typing', () => {
     expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(2);
   });
 
+  it('errors only in other profiles: Review the changes takes the focus to the block that lists them', async () => {
+    serve({ post: () => answer({ blocking: [issue('product-types/gift-tag', 'name.pattern_set')] }) });
+    const user = userEvent.setup();
+    showEditor(propsFor(profileOf('Bouquet')));
+    await screen.findByText('Chưa đổi gì.');
+    await user.type(nonLicenseAmount(), '1');
+    await vi.waitFor(() => expect((screen.getByRole('button', { name: 'Xem thay đổi' }) as HTMLButtonElement).disabled).toBe(false));
+    await user.click(screen.getByRole('button', { name: 'Xem thay đổi' }));
+    const block = (await screen.findByText('Liên quan tới hồ sơ khác')).closest('section')!;
+    await vi.waitFor(() => expect(block.contains(document.activeElement)).toBe(true));
+  });
+
   it('a lost connection says so and Check again asks again', async () => {
     serve();
     const user = userEvent.setup();

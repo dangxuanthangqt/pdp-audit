@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 export type RowAction = 'up' | 'down' | 'remove';
 
 interface ListRowControlsProps {
+  /** The id of the row these buttons belong to: `data-controls`, so the focus finds this row's own buttons and not those of a list inside it. */
+  rid: string;
   /** Name of the list, for the buttons' names ("Chuyển dòng 3 của Các pack lên"). */
   list: string;
   /** 1-based position. */
@@ -14,6 +16,8 @@ interface ListRowControlsProps {
   count: number;
   /** A map has no order: no Up and Down. */
   reorder: boolean;
+  /** A row the list cannot lose (a required Odoo column) has no Delete. Default true. */
+  removable?: boolean;
   onAction: (action: RowAction) => void;
 }
 
@@ -21,7 +25,7 @@ interface ListRowControlsProps {
  * Up, Down and Delete of one row: real buttons with names that say which row and which list. At the first and last row the
  * button is `aria-disabled` and not `disabled`, so the focus stays on the button just pressed and it can be pressed again.
  */
-export function ListRowControls({ list, n, count, reorder, onAction }: ListRowControlsProps) {
+export function ListRowControls({ rid, list, n, count, reorder, removable = true, onAction }: ListRowControlsProps) {
   const t = useTranslations('rulesProfileEdit.list');
   const press = (action: RowAction, blocked: boolean) => () => {
     if (!blocked) onAction(action);
@@ -29,7 +33,7 @@ export function ListRowControls({ list, n, count, reorder, onAction }: ListRowCo
   const first = n === 1;
   const last = n === count;
   return (
-    <div className="flex shrink-0 items-center gap-1">
+    <div data-controls={rid} className="flex shrink-0 items-center gap-1">
       {reorder ? (
         <>
           <Button variant="ghost" size="icon" data-act="up" title={t('up')} aria-label={t('moveUp', { n, list })} aria-disabled={first || undefined} className={first ? 'opacity-50' : undefined} onClick={press('up', first)}>
@@ -40,9 +44,11 @@ export function ListRowControls({ list, n, count, reorder, onAction }: ListRowCo
           </Button>
         </>
       ) : null}
-      <Button variant="ghost" size="icon" data-act="remove" title={t('remove')} aria-label={t('removeLabel', { n, list })} onClick={press('remove', false)}>
-        <Trash2 aria-hidden="true" />
-      </Button>
+      {removable ? (
+        <Button variant="ghost" size="icon" data-act="remove" title={t('remove')} aria-label={t('removeLabel', { n, list })} onClick={press('remove', false)}>
+          <Trash2 aria-hidden="true" />
+        </Button>
+      ) : null}
     </div>
   );
 }

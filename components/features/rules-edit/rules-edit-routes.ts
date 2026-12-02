@@ -4,3 +4,6 @@
 export const RULES_IMPORT_ROUTE = '/rules/import';
 export const RULES_EXPORT_URL = '/api/rules/export';
 export const RULES_SCHEMA_URL = '/api/rules/schema';
+
+/** The edit page of one shared setting (`thresholds`, `odoo-columns`, …). */
+export const sharedUnitEditHref = (name: string): string => `/rules/shared/${name}/edit`;

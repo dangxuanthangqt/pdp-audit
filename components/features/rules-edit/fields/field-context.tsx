@@ -39,3 +39,18 @@ export function useFieldIssues(template: string): readonly IssueView[] {
 
 /** Does the schema require this field (`descriptor.required`)? */
 export const useIsRequired = (template: string): boolean => useContext(RequiredContext).has(template);
+
+/**
+ * Does the row `rid` (or a row nested inside it, `rid.<…>`) have an issue under any of its fields? A long list shows such a row
+ * whatever the search says and opens it when it is folded.
+ */
+export function useRowHasIssue(rid: string): boolean {
+  const issues = useContext(IssuesContext);
+  for (const address of issues.keys()) {
+    const at = address.indexOf('#');
+    if (at < 0) continue;
+    const owner = address.slice(at + 1);
+    if (owner === rid || owner.startsWith(`${rid}.`)) return true;
+  }
+  return false;
+}

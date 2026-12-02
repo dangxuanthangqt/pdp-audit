@@ -10,7 +10,10 @@ import { selectorOf } from '@/lib/rules/history/rule-value-diff';
 import type { IssueView } from '../review/draft-api-types';
 import type { ProfileForm } from './profile-form-model';
 
-/** Row ids of each list, and the key and row id of each map entry, in the order they were sent. */
+/**
+ * Row ids of each list, and the key and row id of each map entry, in the order they were sent. A list inside the row of another
+ * list or map (a person's words, an occasion's keywords) is under `<path>#<id of that row>`.
+ */
 export interface RowIndex {
   lists: Readonly<Record<string, readonly string[]>>;
   maps: Readonly<Record<string, readonly { key: string; rid: string }[]>>;
@@ -81,7 +84,7 @@ export function locateIssuePath(path: string, sent: unknown, index: RowIndex, kn
       current = isObject(current) && Object.hasOwn(current, seg.key) ? current[seg.key] : undefined;
       listName = seg.key;
     } else {
-      const rows = index.lists[template];
+      const rows: readonly string[] | undefined = index.lists[template] ?? (rid === null ? undefined : index.lists[`${template}#${rid}`]);
       if (!Array.isArray(current) || !rows) break;
       const at = elementIndex(current, listName, seg);
       if (at < 0 || at >= rows.length) break;

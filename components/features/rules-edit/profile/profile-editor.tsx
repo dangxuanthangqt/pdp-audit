@@ -129,7 +129,7 @@ export function ProfileEditor(props: ProfileEditorProps) {
           {duplicateOf ? <Banner variant="info" title={t('entry.duplicate')}>{t('duplicate.banner', { name: duplicateOf })}</Banner> : null}
           {review.failure ? <Banner variant="error" title={review.failure} /> : null}
           {orphans.length > 0 ? <IssueBlock title={t('issues.orphan')} issues={orphans} anchor /> : null}
-          {split.other.length > 0 ? <IssueBlock title={t('issues.related')} issues={split.other} /> : null}
+          {split.other.length > 0 ? <IssueBlock title={t('issues.related')} issues={split.other} anchor={split.other.some((i) => i.severity === 'error')} /> : null}
           <form ref={formRef} aria-label={t('page.formLabel')} noValidate hidden={folded} inert={folded} onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4">
             <ProfileGeneralSection form={form} onChange={patch} info={info} mode={mode} slug={slug} changedHint={hints.profile} />
             {form.audited ? <ProfilePriceSection price={form.price} onChange={(p) => patch({ price: { ...form.price, ...p } })} info={info} startMethod={start.method} changedHint={hints.price} /> : null}

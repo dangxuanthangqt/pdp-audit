@@ -1,1 +1,154 @@
-{}
+{
+  "entry": {
+    "edit": "Edit",
+    "editLabel": "Edit {name}"
+  },
+  "page": {
+    "title": "Edit shared settings",
+    "description": "Change values shared by many rules. The app checks as you type and saves only when you confirm.",
+    "formLabel": "Shared settings form"
+  },
+  "section": {
+    "decision": "Decision for this group"
+  },
+  "thresholds": {
+    "title": "Thresholds",
+    "intro": "Three numbers that many rules read. Leave one empty and its key is not in the rules; leaving empty a number that a catalog rule reads gives a warning, which does not block saving.",
+    "oldSkuMax": "Old SKU maximum",
+    "oldSkuMaxHint": "A SKU whose number is at or below this counts as old.",
+    "wreathNewMin": "New wreath from number",
+    "wreathNewMinHint": "A wreath whose CP number is at or above this uses the new wreath price.",
+    "minParagraphWords": "Minimum words in a description paragraph",
+    "minParagraphWordsHint": "A description paragraph needs at least this many words. Must be more than 0."
+  },
+  "titleKeywords": {
+    "title": "Title keywords",
+    "list": "Edge-case keywords",
+    "hint": "A product whose title has this keyword is treated as an edge case, in every configuration.",
+    "keyword": "Keyword",
+    "status": "Status",
+    "statusNone": "Not chosen",
+    "reason": "Reason"
+  },
+  "naming": {
+    "setsTitle": "Name pattern sets",
+    "sets": "Pattern sets",
+    "setsHint": "A profile can share a set of patterns by its name. A set that exists cannot be renamed: every profile that uses it calls it by that name.",
+    "setName": "Set name",
+    "setNameLocked": "The name of an existing set cannot be changed.",
+    "duplicateName": "Another set already has this name. Each name belongs to one set.",
+    "patterns": "Name patterns",
+    "trademarksTitle": "Trademarks",
+    "trademarks": "Trademarks",
+    "trademarksHint": "The word, standing alone in a title, must be written in its form with the symbol.",
+    "word": "Word",
+    "form": "Correct form",
+    "whitelistTitle": "Capital letters kept",
+    "whitelist": "Words that keep their capital letters",
+    "whitelistWord": "Word",
+    "whitelistHint": "Words that keep their capital letters in a product name. The order has no meaning."
+  },
+  "spelling": {
+    "brandTitle": "Words in product names",
+    "brandWords": "Words in product names",
+    "descriptionTitle": "Words in descriptions",
+    "descriptionWords": "Words in descriptions",
+    "word": "Word",
+    "hint": "Words the app does not count as misspelled. The order has no meaning."
+  },
+  "recipients": {
+    "prefixesTitle": "Language prefixes",
+    "prefixes": "Language prefixes",
+    "prefix": "Word",
+    "prefixesHint": "Words in front of a recipient that the app ignores, for example “for Spanish Mom”.",
+    "listTitle": "Recipients",
+    "list": "Recipients",
+    "recipient": "Recipient",
+    "words": "Accepted words",
+    "word": "Word",
+    "wordsHint": "The words accepted after “Sentiment Set for …”.",
+    "unnamed": "(no name yet)",
+    "summary": "{name} · {n, plural, one {{shown} word} other {{shown} words}}"
+  },
+  "odoo": {
+    "warningTitle": "Changing columns affects the next Odoo load",
+    "warningBody": "The column name must match the Excel file exported from Odoo letter for letter. If it does not, the next file you upload is refused at the check step. This check cannot see the Odoo file, so it cannot tell whether the new name is right.",
+    "required": "Required",
+    "columnsTitle": "Columns",
+    "columns": "Odoo columns",
+    "columnsHint": "The field name is a fixed code of the app. Only the column name in the Excel file and the note can be changed.",
+    "field": "Field",
+    "header": "Column name in the Odoo file",
+    "note": "Note",
+    "addField": "Field with no column",
+    "add": "Add column",
+    "addLabel": "Add a column for the field {field}",
+    "notesTitle": "General notes",
+    "notes": "Notes",
+    "noteItem": "Note",
+    "notesHint": "Explanatory text; the app does not read it.",
+    "notesSummary": "{n, plural, one {{shown} note} other {{shown} notes}}"
+  },
+  "seasons": {
+    "numbersTitle": "Season refresh numbers",
+    "lookaheadDays": "Days to look ahead",
+    "lookaheadDaysHint": "The Season page looks this many days ahead. A whole number above 0; leave empty for the app's default.",
+    "membershipMaxAgeHours": "Maximum age of the collection list (hours)",
+    "membershipMaxAgeHoursHint": "A number above 0; leave empty for the app's default.",
+    "calendarMaxAgeDays": "Maximum age of the holiday calendar (days)",
+    "calendarMaxAgeDaysHint": "A number above 0; leave empty for the app's default.",
+    "occasionsTitle": "Occasions",
+    "occasions": "Occasions",
+    "occasionsHint": "The order of the occasions decides the season results.",
+    "unnamed": "(no name yet)",
+    "noDate": "no date yet",
+    "occasion": "Occasion",
+    "occasionHint": "Exactly as the occasion value in Odoo.",
+    "dateTitle": "Date",
+    "dateHint": "The first box that has a value is used: Single day, then Range, then Rule.",
+    "fixed": "Single day",
+    "fixedHint": "Month-day, for example 12-25.",
+    "range": "Range",
+    "rangeHint": "From which day to which day, for example 12-26 to 01-01.",
+    "rangeFrom": "From",
+    "rangeTo": "To",
+    "rule": "Rule",
+    "ruleHint": "For example 4th thu nov.",
+    "google": "Name in Google Calendar",
+    "hebcal": "Name in Hebcal",
+    "nagerSg": "Name in Nager (Singapore)",
+    "calendarName": "Name",
+    "keywords": "Keywords",
+    "keyword": "Keyword",
+    "keywordsHint": "A collection with this keyword belongs to the occasion.",
+    "excludeKeywords": "Excluding keywords",
+    "excludeKeywordsHint": "A collection with this keyword does not belong to the occasion.",
+    "excludedTitle": "Occasions left out",
+    "excluded": "Occasions left out",
+    "excludedHint": "Occasions in the calendar that the app ignores."
+  },
+  "children": {
+    "title": "Hand-typed bubbles",
+    "parents": "Parents",
+    "parentsHint": "Each parent is a collection; under it are its bubbles in page order.",
+    "parent": "Parent",
+    "unnamed": "(no name yet)",
+    "summary": "{name} · {n, plural, one {{shown} bubble} other {{shown} bubbles}}",
+    "children": "Bubbles",
+    "childrenHint": "The order is the order of the bubbles on the page.",
+    "handle": "Handle",
+    "label": "Label"
+  },
+  "impactNote": "The number below only counts products whose check result changes. This group is not part of the checks, so 0 does not mean no effect.",
+  "review": {
+    "folded": "Reviewing the changes to this group."
+  },
+  "done": {
+    "edit": "Settings saved",
+    "toList": "Back to shared settings",
+    "keepEditing": "Keep editing"
+  },
+  "leave": {
+    "body": "You changed the settings but have not saved. If you leave, your changes are lost."
+  }
+}
