@@ -219,5 +219,10 @@
     "delete": "Product type deleted",
     "toList": "Back to the product types",
     "keepEditing": "Edit again"
+  },
+  "fromOdoo": {
+    "title": "New profile for an Odoo value",
+    "body": "{n, plural, one {The configuration ''<en>{value}</en>'' has <num>{shown}</num> product in the loaded Odoo file. Review each part, then review the changes.} other {The configuration ''<en>{value}</en>'' has <num>{shown}</num> products in the loaded Odoo file. Review each part, then review the changes.}}",
+    "bodyNoCount": "The configuration ''<en>{value}</en>'' comes from an Odoo value. Review each part, then review the changes."
   }
 }

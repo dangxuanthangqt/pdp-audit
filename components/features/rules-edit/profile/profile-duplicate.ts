@@ -13,3 +13,8 @@ function withoutDecisions(value: unknown): unknown {
 export function duplicateOf(value: ProductType): ProductType {
   return { ...(withoutDecisions(value) as ProductType), configuration: '' };
 }
+
+/** What a blank add page starts from when it must carry a configuration (the Odoo value flow): audited, no group, nothing else. */
+export function blankProfile(configuration: string): ProductType {
+  return { configuration, group: '', audited: true } as unknown as ProductType;
+}

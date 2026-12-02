@@ -7,3 +7,12 @@ export const RULES_SCHEMA_URL = '/api/rules/schema';
 
 /** The edit page of one shared setting (`thresholds`, `odoo-columns`, …). */
 export const sharedUnitEditHref = (name: string): string => `/rules/shared/${name}/edit`;
+
+/** The add-profile page, optionally copying a profile (`from`, its code) and with a configuration filled in (the Odoo value flow). */
+export function newProfileHref(opts: { from?: string; configuration?: string } = {}): string {
+  const query = new URLSearchParams();
+  if (opts.from) query.set('from', opts.from);
+  if (opts.configuration) query.set('configuration', opts.configuration);
+  const text = query.toString();
+  return text ? `/rules/product-types/new?${text}` : '/rules/product-types/new';
+}

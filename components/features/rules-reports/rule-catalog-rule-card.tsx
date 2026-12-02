@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { SUMMARY, SUMMARY_CHEVRON } from '@/components/features/listing/check-details';
+import { CatalogNoteView } from '@/components/features/rules-edit/catalog-notes/catalog-note-view';
 import { StatusBadge } from '@/components/status/status-badge';
 import { ITEM_LABEL, type CheckItem } from '@/lib/domain/check-items';
 import { formatInteger } from '@/i18n/format-integer';
@@ -16,7 +17,7 @@ const CHIP = 'inline-flex min-h-6 items-center rounded-full border border-border
 
 
 /** One catalog rule as a block to read, anchored on its code (`id=<ID>`, the target of every /rules link). */
-export function RuleCatalogRuleCard({ rule }: { rule: CatalogRuleView }) {
+export function RuleCatalogRuleCard({ rule, notesUnreadable, actor, today }: { rule: CatalogRuleView; notesUnreadable: boolean; actor: string; today: string }) {
   const t = useTranslations('rules');
   const active = rule.status === 'active';
   const a = rule.appliesTo;
@@ -78,6 +79,7 @@ export function RuleCatalogRuleCard({ rule }: { rule: CatalogRuleView }) {
         ) : null}
       </dl>
       <DecisionLabel decision={rule.decision} />
+      <CatalogNoteView ruleId={rule.id} note={rule.note} unreadable={notesUnreadable} actor={actor} today={today} />
       <RuleIssueLines issues={rule.issues} />
     </article>
   );

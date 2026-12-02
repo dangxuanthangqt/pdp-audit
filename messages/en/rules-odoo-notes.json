@@ -1,1 +1,51 @@
-{}
+{
+  "seen": {
+    "button": "Mark as seen",
+    "label": "Mark as seen: {field} {value}",
+    "title": "Mark as seen",
+    "body": "This value will no longer show in this block or in the Dashboard banner. No check result changes.",
+    "valueLine": "{field}: <en>{value}</en>",
+    "noteLabel": "Note (optional)",
+    "noteHint": "One line, up to {max} characters.",
+    "confirm": "Mark as seen",
+    "already": "This value was already marked as seen.",
+    "done": "Marked as seen: {value}"
+  },
+  "create": {
+    "button": "Create profile",
+    "label": "Create profile for {value}",
+    "title": "Create profile for <en>{value}</en>",
+    "from": "Start from",
+    "blank": "Blank profile",
+    "suggested": "{name} (suggested)",
+    "search": "Search template profiles",
+    "empty": "No profile found",
+    "hint": "The form copies the price, name and description of the template, not its decisions. You review it before saving.",
+    "open": "Open the form"
+  },
+  "shared": {
+    "recipient": "Add to Recipients",
+    "occasion": "Add to Occasions",
+    "label": "{action}: {value}"
+  },
+  "note": {
+    "heading": "Your note",
+    "empty": "No note yet.",
+    "add": "Add note",
+    "edit": "Edit note",
+    "delete": "Delete note",
+    "addLabel": "Add note {id}",
+    "editLabel": "Edit note {id}",
+    "updated": "Updated {date} by {name}",
+    "unreadable": "The note could not be read.",
+    "label": "Note text",
+    "hint": "Your own note about this rule. Anyone who opens this app sees it; how checks run does not change.",
+    "save": "Save note",
+    "saved": "Note saved.",
+    "deleted": "Note deleted.",
+    "decisionIncomplete": "If you fill in any part of the decision, fill in Decided by and Source too.",
+    "needed": "Write the note before saving.",
+    "deleteTitle": "Delete this note?",
+    "deleteBody": "The note on {id} will be deleted. The developer's decision and the check results do not change."
+  }
+}

@@ -54,6 +54,7 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   { path: '/rules/import', ready: (page) => expect(page.getByRole('list', { name: 'Các bước nhập tệp quy tắc' })).toBeVisible() },
   { path: '/rules/product-types/bouquet/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
   { path: '/rules/product-types/new', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
+  { path: '/rules/product-types/new?configuration=Giant+Card', ready: (page) => expect(page.getByText('Hồ sơ mới cho giá trị Odoo')).toBeVisible() },
   { path: '/rules/shared/thresholds/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu cấu hình chung' })).toBeVisible() },
   { path: '/rules/shared/odoo-columns/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu cấu hình chung' })).toBeVisible() },
   { path: '/guide', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Hướng dẫn' })).toBeVisible() },

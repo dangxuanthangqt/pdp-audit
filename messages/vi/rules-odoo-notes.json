@@ -1,1 +1,51 @@
-{}
+{
+  "seen": {
+    "button": "Đã xem",
+    "label": "Đã xem {field}: {value}",
+    "title": "Đánh dấu đã xem",
+    "body": "Giá trị này sẽ không hiện ở khung này và ở banner Dashboard nữa. Kết quả kiểm tra không đổi.",
+    "valueLine": "{field}: <en>{value}</en>",
+    "noteLabel": "Ghi chú (không bắt buộc)",
+    "noteHint": "Một dòng, tối đa {max} ký tự.",
+    "confirm": "Đánh dấu",
+    "already": "Giá trị này đã được đánh dấu trước đó.",
+    "done": "Đã đánh dấu đã xem: {value}"
+  },
+  "create": {
+    "button": "Tạo hồ sơ",
+    "label": "Tạo hồ sơ cho {value}",
+    "title": "Tạo hồ sơ cho <en>{value}</en>",
+    "from": "Bắt đầu từ",
+    "blank": "Hồ sơ trống",
+    "suggested": "{name} (gợi ý)",
+    "search": "Tìm hồ sơ mẫu",
+    "empty": "Không tìm thấy hồ sơ nào",
+    "hint": "Form chép giá, tên và mô tả của hồ sơ mẫu, không chép quyết định. Bạn xem lại rồi mới lưu.",
+    "open": "Mở form"
+  },
+  "shared": {
+    "recipient": "Thêm vào Người nhận",
+    "occasion": "Thêm vào Dịp",
+    "label": "{action}: {value}"
+  },
+  "note": {
+    "heading": "Ghi chú của bạn",
+    "empty": "Chưa có ghi chú.",
+    "add": "Thêm ghi chú",
+    "edit": "Sửa ghi chú",
+    "delete": "Xóa ghi chú",
+    "addLabel": "Thêm ghi chú {id}",
+    "editLabel": "Sửa ghi chú {id}",
+    "updated": "Cập nhật {date} bởi {name}",
+    "unreadable": "Không đọc được ghi chú.",
+    "label": "Nội dung ghi chú",
+    "hint": "Ghi chú riêng của bạn về quy tắc này. Ai mở app này cũng thấy; cách kiểm tra không đổi.",
+    "save": "Lưu ghi chú",
+    "saved": "Đã lưu ghi chú.",
+    "deleted": "Đã xóa ghi chú.",
+    "decisionIncomplete": "Điền một phần của quyết định thì phải điền cả Người quyết và Nguồn.",
+    "needed": "Hãy viết ghi chú trước khi lưu.",
+    "deleteTitle": "Xóa ghi chú này?",
+    "deleteBody": "Ghi chú của {id} sẽ bị xóa. Quyết định của lập trình viên và kết quả kiểm tra không đổi."
+  }
+}

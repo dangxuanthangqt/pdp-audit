@@ -20,6 +20,7 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
           { id: 'colValue', label: { key: 'odooValues.block.columns.value' } },
           { id: 'colProducts', label: { key: 'odooValues.block.columns.products' } },
           { id: 'colNote', label: { key: 'odooValues.block.columns.note' } },
+          { id: 'colActions', label: { key: 'odooValues.block.columns.actions' } },
         ],
       },
       {
@@ -37,6 +38,9 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       },
     ],
     controls: [
+      { id: 'ctlOdooSeen', label: { key: 'rulesOdooNotes.seen.button' } },
+      { id: 'ctlOdooCreate', label: { key: 'rulesOdooNotes.create.button' } },
+      { id: 'ctlOdooShared', label: { key: 'rulesOdooNotes.shared.recipient' } },
       { id: 'ctlUnit', label: { key: 'rules.history.unit' } },
       { id: 'ctlSource', label: { key: 'rules.history.source' } },
       { id: 'ctlPager' },
@@ -50,6 +54,7 @@ export const RULES_HISTORY_GUIDE_PART: GuidePart = {
       { id: 'hiNoIssues', label: { key: 'rules.history.issuesEmpty' } },
       { id: 'hiNewValues', label: { key: 'odooValues.block.isNew' } },
       { id: 'hiNoOdooValues', label: { key: 'odooValues.block.empty' } },
+      { id: 'hiOdooNotLoaded', label: { key: 'odooValues.block.notLoaded.title' } },
       { id: 'hiNoChanges', label: { key: 'rules.history.empty' } },
       { id: 'hiRejected', label: { key: 'rules.history.rejected' } },
     ],
