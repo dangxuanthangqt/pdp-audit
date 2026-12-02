@@ -1,4 +1,0 @@
-# Deliberately wrong (misspelt key) for load-all-rules.test.ts: not a copy of any Python file.
-configurations:
-  Lovepop Card:
-    prices: { non_lisence: 13 }

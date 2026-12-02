@@ -1,7 +1,7 @@
 // The rule source of the running app: the rule tables of the app database (phase 03 tables, wired in by phase 06).
 // `load()` reads the version and both rule tables in ONE read transaction (one consistent snapshot, even while the
 // worker writes). Each row is decoded on its own (rule-rows-mapping.ts), its schema version checked, an older payload
-// upgraded IN MEMORY with the upgrade steps (the web, rules:export and rules:sync never see an old shape even before
+// upgraded IN MEMORY with the upgrade steps (the web and rules:export never see an old shape even before
 // upgradeStoredRules rewrote the rows), then parsed with the current unit schema. Every problem is a blocking issue
 // with the unit and the field; the units that did parse stay available in `units`. Shared units without any product
 // type is a warning (RULES_NO_PRODUCT_TYPES), not silently complete: every product would be checked without its rules.
@@ -13,11 +13,12 @@ import { upgradePayload } from '../schema-upgrades/upgrade-rule-payload';
 import type { ProductType } from '../standard/schemas-product-type';
 import { SHARED_UNIT_NAMES, type SharedParams, type SharedUnitName } from '../standard/schemas-shared';
 import { DEFAULT_RULE_SCHEMA, readStoredUnits, type RuleSchemaContext } from '../history/rule-rows-mapping';
+import { readAppChangesSince } from '../history/decisions-changed-since-cutover';
 import { readRulesVersionText } from '../history/write-rule-change-set';
 import type { RuleSource, RuleSourceSnapshot } from './rule-source';
 
 const EMPTY_MESSAGE =
-  'there are no rules in the database. Ask the developer, or restore the latest backup (developer: run npm run rules:sync)';
+  'there are no rules in the database. Ask the developer, or restore the latest backup (developer: an empty database is filled from rules/rules-seed.json at the next start)';
 
 function readSnapshot(h: Pick<DbHandle, 'db'>, schema: RuleSchemaContext): RuleSourceSnapshot {
   const version = readRulesVersionText(h);
@@ -57,6 +58,7 @@ function readSnapshot(h: Pick<DbHandle, 'db'>, schema: RuleSchemaContext): RuleS
     version,
     issues,
     origins,
+    appChangesSinceCutover: readAppChangesSince(h),
   };
 }
 

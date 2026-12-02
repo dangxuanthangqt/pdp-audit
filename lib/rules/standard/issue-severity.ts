@@ -1,10 +1,13 @@
 // Which rule problems block and which are only shown, before and after the cutover (plan 261201-1055 phase 05).
 //
-// Until the cutover the Python copies are the source of the rules, and Python runs with every oddity below: the app
-// may not refuse to check while Python still checks. So only what makes the checkers' input impossible to build
-// deterministically blocks (a unit's schema, empty or broken stored rules, a repeated key, an unknown pattern set, a
-// compiled shape the old schemas refuse). Phase 09 sets RULES_SOURCE_OF_TRUTH = 'app': the rules are then edited in
-// the app with no Python behind them, and 4 warnings become blocking (the `afterCutover` column).
+// Until the cutover the original rule files were the source of the rules, and the original tool ran with every oddity
+// below: the app could not refuse to check while it still checked. So only what makes the checkers' input impossible to
+// build deterministically blocked (a unit's schema, empty or broken stored rules, a repeated key, an unknown pattern
+// set, a compiled shape the old schemas refuse). Since the cutover (phase 09, RULES_CUTOVER_DATE) RULES_SOURCE_OF_TRUTH
+// is 'app': the rules are edited in the app only, and 3 warnings block (the `afterCutover` column). The 4th of phase 05,
+// SKIP_LIST_MISMATCH, is gone: the skip list is derived from the rules (lib/rules/skip-configurations.ts).
+// RULE_WITHOUT_DECISION stays info, except for entries changed in the app on or after RULES_CUTOVER_DATE: a warning
+// (read from the history, lib/rules/history/decisions-changed-since-cutover.ts).
 //
 // `error` blocks (no checking on these rules), `warning` is shown on the rules page, `info` is only counted.
 
@@ -15,16 +18,19 @@ import {
   ODOO_COLUMN_FIELD_MISSING, ODOO_COLUMN_REQUIRED_MISSING, PACK_KEY_OVERLAP, PRICE_METHOD_RULE, PROFILE_UNGROUPED,
   RULE_SCHEMA_TOO_NEW, RULE_SCHEMA_UNKNOWN, RULE_STORED_JSON_INVALID, RULE_WITHOUT_DECISION, RULES_EMPTY,
   RULES_NEED_UPGRADE, RULES_NO_PRODUCT_TYPES, RULES_STALE, RULES_VERSION_CONFLICT, SEASON_DATE_RULE_INVALID,
-  SEASON_DUPLICATE_OCCASION, SEASON_OCCASION_ALSO_EXCLUDED, SKIP_LIST_MISMATCH, UNIT_SCHEMA_INVALID, UNKNOWN_PATTERN_SET,
+  SEASON_DUPLICATE_OCCASION, SEASON_OCCASION_ALSO_EXCLUDED, UNIT_SCHEMA_INVALID, UNKNOWN_PATTERN_SET,
   UNUSED_PACKS, UNUSED_SHARED_PARAM,
   type RuleIssue, type RuleIssueSeverity,
 } from '../rule-issue';
 
-/** Where the rules are maintained: the Python copies (until the cutover) or the app (phase 09). */
+/** Where the rules are maintained: the original rule files (until the cutover) or the app (since phase 09). */
 export type RulesSourceOfTruth = 'python-copies' | 'app';
 
-/** Phase 09 changes this value (and only this) to 'app'. */
-export const RULES_SOURCE_OF_TRUTH: RulesSourceOfTruth = 'python-copies';
+/** Since the cutover the app database is the only source of the rules. */
+export const RULES_SOURCE_OF_TRUTH: RulesSourceOfTruth = 'app';
+
+/** The day the app became the only source of the rules (local date, compared with `rule_change_sets.at`). */
+export const RULES_CUTOVER_DATE = '2026-12-02';
 
 export interface IssueSeverityRow {
   readonly untilCutover: RuleIssueSeverity;
@@ -32,7 +38,7 @@ export interface IssueSeverityRow {
 }
 
 const always = (severity: RuleIssueSeverity): IssueSeverityRow => ({ untilCutover: severity, afterCutover: severity });
-/** Python runs with it; the app blocks it once no Python is behind the rules. */
+/** The original tool ran with it; the app blocks it since the cutover. */
 const blocksAfterCutover: IssueSeverityRow = { untilCutover: 'warning', afterCutover: 'error' };
 
 export const ISSUE_SEVERITY = {
@@ -57,11 +63,10 @@ export const ISSUE_SEVERITY = {
   [RULES_NEED_UPGRADE]: always('error'),
   [RULES_NO_PRODUCT_TYPES]: always('warning'),
   [PROFILE_UNGROUPED]: always('warning'),
-  // Warnings that block after the cutover (phase 09).
+  // Warnings that block since the cutover (phase 09).
   [ODOO_COLUMN_DUPLICATE_HEADER]: blocksAfterCutover,
   [PACK_KEY_OVERLAP]: blocksAfterCutover,
   [CARD_BOUQUET_DUPLICATE]: blocksAfterCutover,
-  [SKIP_LIST_MISMATCH]: blocksAfterCutover,
   // Warnings. CATALOG_PARAM_DANGLING and PRICE_METHOD_RULE never appear on the real rules (validate-real-rules.test.ts).
   [ODOO_COLUMN_FIELD_MISSING]: always('warning'),
   [SEASON_DATE_RULE_INVALID]: always('warning'),
@@ -75,7 +80,7 @@ export const ISSUE_SEVERITY = {
   [NO_NAME_RULE]: always('warning'),
   [PRICE_METHOD_RULE]: always('warning'),
   [CONFIGURATION_WITHOUT_PROFILE]: always('warning'),
-  // Counted only. Phase 09 adds a warning for entries decided after the cutover date without a decision.
+  // Counted only (RULE_WITHOUT_DECISION: a warning for entries changed in the app since RULES_CUTOVER_DATE, see above).
   [NULL_PRICE_UNCONFIRMED]: always('info'),
   [RULE_WITHOUT_DECISION]: always('info'),
 } as const satisfies Record<string, IssueSeverityRow>;
@@ -119,7 +124,7 @@ export function blocksJob(issue: Pick<RuleIssue, 'severity' | 'unit'>, job: Rule
   return isBlockingIssue(issue) && (units === 'all' || units.includes(issue.unit));
 }
 
-/** An issue of a check, with the table's severity until the cutover (`validateRuleSet` re-applies it for its source). */
+/** An issue of a check, with the table's severity for RULES_SOURCE_OF_TRUTH (`validateRuleSet` re-applies it for its source). */
 export function checkIssue(code: SeverityCode, unit: string, path: string, message: string, related: readonly string[] = []): RuleIssue {
   return { severity: issueSeverity(code), code, unit, path, message, ...(related.length ? { related } : {}) };
 }

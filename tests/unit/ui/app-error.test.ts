@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { createElement as h } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import AppError from '@/app/error';
-import { clearRuleFileCache, loadRuleFile, RuleFileError } from '@/lib/rules/load-rule-file';
+import { parseRuleYaml, RuleFileError, validateRuleData } from '@/lib/rules/load-rule-file';
 import { loadAllRules, ruleErrorLines } from '@/lib/rules/load-all-rules';
 import { RetailPricesFile } from '@/lib/rules/schemas-price';
 import { brokenProfileSource } from '../../fixtures/rules-standard/broken-unit';
@@ -13,10 +13,10 @@ const RULE_ERROR_TITLE = 'Quy tắc đang có lỗi, quét và kiểm tra tạm 
 
 describe('app/error.tsx', () => {
   it('shows a rule-file error in Vietnamese with the English detail and no stack', () => {
-    clearRuleFileCache();
+    const file = 'tests/unit/rules/bad-rules/retail_prices.yaml'; // a misspelt key, read like a rule file (never on disk)
     let error!: Error;
     try {
-      loadRuleFile('tests/unit/rules/bad-rules/retail_prices.yaml', RetailPricesFile);
+      validateRuleData(parseRuleYaml('configurations:\n  Lovepop Card:\n    prices: { non_lisence: 13 }\n', file), RetailPricesFile, file);
     } catch (e) {
       error = e as Error;
     }

@@ -1,25 +1,24 @@
+// Since the cutover (2026-12-02) the rules live in the app database, seeded from rules/rules-seed.json; the original
+// rule files are gone. What stays checked here: the business-rule docs copied from the original tool keep their pinned
+// sha256, the rules the app runs on (the seed, compiled) still parse exactly as ruamel.yaml parsed the original files
+// at the cutover (python-parsed-rules.json, a fixed dump), and the composite loaders the checkers use.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LEGACY_RULE_COPIES as R } from '@/lib/rules/legacy/legacy-rule-copies';
-import * as legacy from '@/lib/rules/legacy/load-legacy-rule-files';
 import { loadAllRules, type RuleSet } from '@/lib/rules/load-all-rules';
 import { loadNameRules, loadPriceRules, loadSettings } from '@/lib/rules/rule-sets';
 import { createModelRuleSource } from '@/lib/rules/sources/model-rule-source';
 import { readManualChildrenFile } from '@/lib/scan/read-manual-children-file';
 import { compareSlugs, productTypeSlug } from '@/lib/rules/standard/product-type-slug';
-import { importedModel } from '../../fixtures/rules-standard/broken-unit';
+import { seedRuleModel } from '../../helpers/seed-rule-model';
 import { untag } from '../../helpers/golden-fixtures';
 import copied from './copied-files-sha256.json';
-// Generated with: python -I tests/unit/rules/dump-python-parsed-rules.py ../lovepop-pdp-audit (ruamel.yaml safe, pure)
+// A fixed dump of the original files as Python's ruamel.yaml (safe, pure) parsed them at the cutover.
 import pythonParsed from './python-parsed-rules.json';
 
 const ROOT = process.cwd();
-const PY_ROOT = path.resolve(ROOT, '..', 'lovepop-pdp-audit');
 const sha = (file: string) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-/** sha256 after CRLF → LF, as `npm run rules:sync` copies it (a Windows checkout of the Python tool may have CRLF). */
-const lfSha = (file: string) => createHash('sha256').update(fs.readFileSync(file, 'latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex');
 
 /** Map → plain JSON-like value with int keys as `$dict` pairs, so it compares with the Python dump. */
 function asPythonDump(v: unknown): unknown {
@@ -29,81 +28,57 @@ function asPythonDump(v: unknown): unknown {
   return v;
 }
 
-describe('rule and config files are byte-identical copies of the Python tool', () => {
+describe('the business-rule docs are byte-identical copies of the original tool', () => {
   it.each(Object.entries(copied.files))('%s', (file, want) => {
     expect(sha(path.join(ROOT, file)), `${file} must not be edited or re-formatted`).toBe(want);
-    // The YAML is the contract with the Python tool, so it is also compared with the live original when it is next to
-    // this checkout. The business-rule docs (PROGRESS.md, ...) are living documents in Python and change daily: they
-    // are pinned by the committed hash only, never against the live copy.
-    if (!file.endsWith('.yaml')) return;
-    const original = file.startsWith('rules/') ? path.join(PY_ROOT, 'data', file) : path.join(PY_ROOT, file);
-    if (fs.existsSync(original)) expect(lfSha(original), `the Python original of ${file} changed since the copy (npm run rules:sync)`).toBe(want);
   });
 
-  it('covers every YAML file in rules/ and config/', () => {
-    const yamls = ['rules', 'config'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.yaml')).map((f) => `${d}/${f}`));
-    expect(yamls.sort()).toEqual(Object.keys(copied.files).filter((f) => f.endsWith('.yaml')).sort());
-    expect(Object.values(R).sort()).toEqual(yamls.sort());
+  it('the original rule and config files are gone (the database is the only source of the rules)', () => {
+    expect(fs.existsSync(path.join(ROOT, 'config'))).toBe(false);
+    expect(fs.readdirSync(path.join(ROOT, 'rules')).sort()).toEqual(['catalog', 'rules-seed.json']);
   });
 });
 
 const slugOrder = (names: readonly string[]) => [...names].sort((a, b) => compareSlugs(productTypeSlug(a), productTypeSlug(b)));
 type Dumped = Record<string, unknown>;
+const BUNDLES = 'rules/bundle_prices.yaml';
+const DESCRIPTION = 'rules/description_rules.yaml';
 
 /**
- * Orders the compiled side cannot keep (normalisations 2 and 3 of the equivalence gate, standard-equivalence.test.ts):
- * bundle packs grouped by configuration in slug order, the 4 Cover/Inside lists in slug order. Applied to both sides.
+ * Orders the compiled side cannot keep (they come out in product type slug order): bundle packs grouped by
+ * configuration, the 4 Cover/Inside lists. Applied to both sides; every other order is compared as is.
  */
 function gateOrder(file: string, v: Dumped): Dumped {
-  if (file === R.bundlePrices) {
+  if (file === BUNDLES) {
     const packs = v.packs as { configuration: string }[];
     return { ...v, packs: slugOrder([...new Set(packs.map((p) => p.configuration))]).flatMap((c) => packs.filter((p) => p.configuration === c)) };
   }
-  if (file !== R.descriptionRules) return v;
+  if (file !== DESCRIPTION) return v;
   const lists = ['cover_inside_exempt', 'cover_inside_old_exempt', 'front_required', 'cover_inside_extra'];
   return { ...v, ...Object.fromEntries(lists.map((l) => [l, slugOrder((v[l] as string[] | undefined) ?? [])])) };
 }
 
-/** What the app runs on: the importer's model of these copies (bubble lists included), compiled. */
-function compiledFromModel(): RuleSet {
-  const res = loadAllRules({ source: createModelRuleSource(importedModel()) });
-  if (!res.ok) throw new Error(res.errors.map((i) => i.message).join('\n'));
-  return res.rules;
-}
-
-describe.each([
-  ['the old loaders on the copies', false, (): RuleSet => ({
-    retailPrices: legacy.loadLegacyRetailPrices(R.retailPrices),
-    bundlePrices: legacy.loadLegacyBundlePrices(R.bundlePrices),
-    namingRules: legacy.loadLegacyNamingRules(R.namingRules),
-    descriptionRules: legacy.loadLegacyDescriptionRules(R.descriptionRules),
-    settings: legacy.loadLegacySettings(R.settings),
-    recipientAliases: legacy.loadLegacyRecipientAliases(R.recipientAliases),
-    odooColumns: legacy.loadLegacyOdooColumnsFile(R.odooColumns).columns,
-    seasons: legacy.loadLegacySeasons(R.seasons),
-    collectionChildren: legacy.loadLegacyCollectionChildren(R.collectionChildren),
-  })],
-  ['the compiled model of the copies', true, compiledFromModel],
-] as const)('%s parse exactly as ruamel.yaml (safe) parses the files in Python', (_label, compiled, load) => {
-  const rules = load();
+describe('the compiled seed parses exactly as ruamel.yaml (safe) parsed the original files', () => {
+  const loaded = loadAllRules({ source: createModelRuleSource(seedRuleModel()) });
+  if (!loaded.ok) throw new Error(loaded.errors.map((i) => i.message).join('\n'));
+  const rules: RuleSet = loaded.rules;
   const parsed: Record<string, unknown> = {
-    [R.retailPrices]: rules.retailPrices,
-    [R.bundlePrices]: rules.bundlePrices,
-    [R.namingRules]: rules.namingRules,
-    [R.descriptionRules]: rules.descriptionRules,
-    [R.settings]: rules.settings,
-    [R.recipientAliases]: rules.recipientAliases,
-    [R.seasons]: rules.seasons,
-    [R.collectionChildren]: rules.collectionChildren,
+    'rules/retail_prices.yaml': rules.retailPrices,
+    [BUNDLES]: rules.bundlePrices,
+    'rules/naming_rules.yaml': rules.namingRules,
+    [DESCRIPTION]: rules.descriptionRules,
+    'config/settings.yaml': rules.settings,
+    'config/recipient_aliases.yaml': rules.recipientAliases,
+    'config/seasons.yaml': rules.seasons,
+    'config/collection_children.yaml': rules.collectionChildren,
   };
 
-  const order = (file: string, v: unknown) => (compiled ? gateOrder(file, v as Dumped) : v);
   it.each(Object.entries(parsed))('%s', (file, value) => {
-    expect(order(file, asPythonDump(value))).toEqual(order(file, (pythonParsed as Record<string, unknown>)[file]));
+    expect(gateOrder(file, asPythonDump(value) as Dumped)).toEqual(gateOrder(file, (pythonParsed as Record<string, Dumped>)[file]!));
   });
 
   it('config/odoo_columns.yaml columns', () => {
-    expect(rules.odooColumns).toEqual(untag((pythonParsed[R.odooColumns] as { columns: unknown }).columns));
+    expect(rules.odooColumns).toEqual(untag((pythonParsed['config/odoo_columns.yaml'] as { columns: unknown }).columns));
   });
 
   it('keeps integer keys as numbers, in file order (Python int dict keys)', () => {
@@ -114,7 +89,7 @@ describe.each([
     expect(retail['Bouquet & Sentiment Card']!.manual_prices!.non_license!.get(26)).toMatch(/old bouquet line/);
   });
 
-  it('resolves anchors and aliases (Advent Calendar = Adventure Boxes, sentiment patterns)', () => {
+  it('shared values that were aliases in the original files are copies (Advent Calendar = Adventure Boxes, sentiment patterns)', () => {
     const retail = rules.retailPrices.configurations;
     expect(retail['Adventure Boxes']).toEqual(retail['Advent Calendar']);
     expect(rules.namingRules.configurations['Wreaths & Sentiment Card']!.patterns).toEqual(['{name} Sentiment Set[ for {recipient}]']);
@@ -143,7 +118,7 @@ describe('composite loaders (Python runner.load_price_rules / load_name_rules), 
   });
 
   it('reads a collection_children file given by path (Python apply_manual_children(conn, path)); a missing file is no list', () => {
-    expect(readManualChildrenFile(R.collectionChildren)!['pop-up-christmas-cards']![0]).toEqual({
+    expect(readManualChildrenFile('tests/fixtures/manual-children/collection-children.yaml')!['pop-up-christmas-cards']![0]).toEqual({
       handle: 'religious-christmas-cards-decor',
       label: 'Religious',
     });

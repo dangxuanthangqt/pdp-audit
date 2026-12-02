@@ -18,9 +18,9 @@ export const RuleChangeSource = z.enum(RULE_CHANGE_SOURCES);
 export type RuleChangeSource = z.output<typeof RuleChangeSource>;
 
 /**
- * Sources whose change sets the Python copies (or the app's own schema upgrade) can rebuild. Only these may write
- * without `expectedVersion`; `db:rollback-rules` and the import guard (phase 04) treat every other source as a change
- * that exists only in this database.
+ * Sources the app writes on its own (a sync from the original files until the cutover, the seed of an empty database,
+ * the app's own schema upgrade). Only these may write without `expectedVersion`; `db:rollback-rules` and the
+ * RULE_WITHOUT_DECISION reading of the history treat every other source as a change made in the app.
  */
 export const REBUILDABLE_RULE_SOURCES: readonly RuleChangeSource[] = ['python-sync', 'seed', 'upgrade'];
 export const isRebuildableRuleSource = (source: string): boolean => (REBUILDABLE_RULE_SOURCES as readonly string[]).includes(source);

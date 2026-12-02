@@ -12,7 +12,7 @@
     "staleTitle": "Showing the last good rules, checks paused",
     "emptyTitle": "No rules yet",
     "message": {
-      "RULES_STALE": "The new rules update could not be loaded, so checks are paused to avoid grading against old rules. The rules in use can still be viewed on the Rules page. Tell a developer (send the error line below); if you need the app right away, restore the latest backup in `data\\backups` as described in the guide.",
+      "RULES_STALE": "The stored rules cannot be used by this app version, so checks are paused to avoid wrong grades. The rules in use can still be viewed on the Rules page. Tell a developer (send the error line below); if you need the app right away, restore the latest backup in `data\\backups` as described in the guide.",
       "RULES_EMPTY": "There are no rules in the database. Tell a developer or restore the latest backup."
     }
   },
@@ -90,6 +90,7 @@
     "noValue": "(none)",
     "reasonText": {
       "autoSync": "Synced from the source files (imported automatically when they change)",
+      "seed": "Filled from the original rule set (empty database)",
       "upgrade": "Stored rules format upgraded: {summary}"
     }
   },
@@ -104,15 +105,6 @@
     "originalRules": "Original rules",
     "originalRulesFile": "Original rules file",
     "ruleDocument": "Rule document"
-  },
-  "sourceFiles": {
-    "title": "Original rule files (read only)",
-    "hint": "{n, plural, one {{shown} file} other {{shown} files}}",
-    "valid": "Valid",
-    "invalid": "Wrong format",
-    "modified": "last edited {at}",
-    "modifiedUnknown": "date unknown",
-    "contentLabel": "Content of {path} (read only)"
   },
   "labels": {
     "productTypeGroup": {

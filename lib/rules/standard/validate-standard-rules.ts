@@ -1,5 +1,5 @@
 // The checks of a whole rule set (phase 05): the catalog (repo) with the rules data (database). Pure: no file, no
-// database. Used before an import is written (lib/rules/import/validate-before-write.ts), by `rules:check` through it,
+// database. Used before the seed is written (lib/rules/import/validate-before-write.ts),
 // by loadAllRules (phase 06), the rules page (phase 07) and validateUnitChange. Rerunning it all is cheap (72 product
 // types). Every issue names its unit and the field; a check across units lists the other units in `related`.
 //
@@ -26,7 +26,7 @@ import type { ProductType } from './schemas-product-type';
 import { SHARED_UNIT_NAMES, type SharedUnitName } from './schemas-shared';
 import type { StandardRuleData } from './standard-rule-data';
 import { validateCardBouquets, validatePriceEntries } from './validate-price-entries';
-import { validateProfile, validateSkipList } from './validate-profiles';
+import { validateProfile } from './validate-profiles';
 import { validateReferences } from './validate-references';
 import { validateSharedUnits } from './validate-shared-units';
 import { validateWordListsAndDecisions } from './validate-word-lists-and-decisions';
@@ -100,7 +100,6 @@ export function validateRuleSet(model: StandardRuleSet, opts: ValidateOptions = 
     ...compileIssues(model.data, profiles),
     ...profiles.flatMap((pt) => [...validateProfile(pt), ...validatePriceEntries(pt)]),
     ...validateCardBouquets(profiles),
-    ...validateSkipList(profiles),
     ...validateSharedUnits(shared),
     ...validateReferences(model.catalog, shared, profiles),
     ...profiles.flatMap((pt) => validateWordListsAndDecisions(pt.unit, pt.product)),

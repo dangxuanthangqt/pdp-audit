@@ -77,7 +77,7 @@ export function recipient(rules: RecipientRules, title: string, odoo: OdooProduc
     return checkResult(N_RECIPIENT, MANUAL, `Title says 'for ${said}', Odoo Recipient is generic (${orec || 'empty'})`, extra);
   }
   const allowed = rules.aliases.get(casefold(orec));
-  if (allowed === undefined) return checkResult(N_RECIPIENT, MANUAL, `Odoo Recipient '${orec}' is not in config/recipient_aliases.yaml`, extra);
+  if (allowed === undefined) return checkResult(N_RECIPIENT, MANUAL, `Odoo Recipient '${orec}' is not in the recipient list on the Rules page (Shared settings)`, extra);
   if (allowed.has(casefold(normQuotes(word)))) return checkResult(N_RECIPIENT, PASS, '', extra);
   return checkResult(N_RECIPIENT, FAIL, `Title says 'for ${said}', Odoo Recipient = ${orec}`, extra);
 }

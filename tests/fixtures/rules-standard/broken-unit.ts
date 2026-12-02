@@ -1,5 +1,5 @@
 // Rule sources with ONE broken unit, for the tests of what the app does with them (phase 06): today's real rules (the
-// importer on the Python copies of this checkout), one unit changed, and every unit parsed on its own with the current
+// seed, rules/rules-seed.json), one unit changed, and every unit parsed on its own with the current
 // unit schema exactly like the database source does (database-rule-source.ts): the broken unit is reported with its
 // unit and field, it is left out, the other units stay readable and `data` is null.
 //
@@ -7,7 +7,6 @@
 //   brokenThresholdsSource()  shared/thresholds: `old_sku_max` is text
 //   withSharedSource(name, v) a valid model with one shared unit replaced (no unit left out)
 
-import { importRulesFromPythonCopies } from '@/lib/rules/import/import-rules-from-python-copies';
 import { deepFreeze } from '@/lib/rules/deep-freeze';
 import { formatIssue, type RuleIssue } from '@/lib/rules/rule-issue';
 import { createModelRuleSource } from '@/lib/rules/sources/model-rule-source';
@@ -16,19 +15,12 @@ import { parseProductType, parseSharedUnit } from '@/lib/rules/standard/parse-st
 import type { ProductType } from '@/lib/rules/standard/schemas-product-type';
 import { SHARED_UNIT_NAMES, type SharedParams, type SharedUnitName } from '@/lib/rules/standard/schemas-shared';
 import type { StandardRuleData } from '@/lib/rules/standard/standard-rule-data';
+import { seedRuleModel } from '../../helpers/seed-rule-model';
 
 type RawModel = { productTypes: Record<string, unknown>[]; shared: Record<string, unknown> };
 
-let imported: StandardRuleData | undefined;
-/** Today's real rules, a fresh copy per call (bubble lists included). */
-export function importedModel(): StandardRuleData {
-  if (!imported) {
-    const res = importRulesFromPythonCopies(process.cwd());
-    if (!res.data) throw new Error(res.issues.map(formatIssue).join('\n'));
-    imported = res.data;
-  }
-  return structuredClone(imported);
-}
+/** Today's real rules (the seed), a fresh copy per call (bubble lists included). */
+export const importedModel = (): StandardRuleData => seedRuleModel();
 
 let count = 0;
 

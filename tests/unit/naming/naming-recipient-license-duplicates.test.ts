@@ -29,6 +29,9 @@ it.each(withPytestIds(`${T}test_recipient`, [
 it(`[py:${T}test_recipient_reason_and_scope]`, async () => {
   const r = await run(prod('Cake Pop-Up Card and Sentiment Set for Dad', { cfg: 'Lovepop & Sentiment Card', recipient: 'Any mom' }));
   expect(r[N_RECIPIENT]!.reason).toBe("Title says 'for Dad', Odoo Recipient = Any mom");
+  // Since the rules cutover (deviation 17) the reason points at the recipient list on the Rules page, not a YAML file.
+  const unknown = await run(prod('Cake Pop-Up Card and Sentiment Set for Mom', { cfg: 'Lovepop & Sentiment Card', recipient: 'Unknown Label' }));
+  expect(unknown[N_RECIPIENT]!.reason).toBe("Odoo Recipient 'Unknown Label' is not in the recipient list on the Rules page (Shared settings)");
   expect((await run(prod('Cake Pop-Up Card')))[N_RECIPIENT]!.status).toBe(SKIPPED);
 });
 

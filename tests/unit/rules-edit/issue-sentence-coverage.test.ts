@@ -60,7 +60,7 @@ const has = (messages: unknown, key: string): boolean => {
 describe('issue sentences', () => {
   it('every issue code exported under lib/rules has a sentence in vi and en', () => {
     const codes = exportedCodes();
-    expect(codes).toEqual(expect.arrayContaining(['UNIT_SCHEMA_INVALID', 'RULE_FILE_INVALID', 'SOURCE_COPY_INVALID', 'CATALOG_PARAM_DANGLING']));
+    expect(codes).toEqual(expect.arrayContaining(['UNIT_SCHEMA_INVALID', 'RULE_FILE_INVALID', 'RULES_SEED_INVALID', 'CATALOG_PARAM_DANGLING']));
     expect(codes).not.toContain('WHOLE_RULES_UNIT'); // `'rules'`: a unit key, not a code
     for (const { locale, messages } of translators) for (const code of codes) expect(has(messages, `ruleIssues.${code}`), `${locale} ${code}`).toBe(true);
   });

@@ -8,6 +8,7 @@ import { AUTO_CHECK_ITEMS, N_DUPLICATE, PRICE } from '@/lib/domain/check-items';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
 import { joinSiteOdoo, odooForSku } from '@/lib/matching/join-site-odoo';
 import { isAuditSkipped } from '@/lib/matching/skip-list';
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 
 const REFRESHED = '2026-11-17T14:21:17';
 const odoo = (sku: string, cfg: string, extra: Partial<OdooProduct> = {}): OdooProduct =>
@@ -57,8 +58,8 @@ it('matching: a product without SKU, or with a SKU not in Odoo, is "Not in Odoo 
   const rs = checkProduct(buildCheckers(input), { ...row('x', null, 13), odoo: null });
   expect(rs.map((r) => r.check_item).sort()).toEqual([...AUTO_CHECK_ITEMS].sort());
   expect(rs.find((r) => r.check_item === PRICE)).toMatchObject({ status: MANUAL, reason: 'Not in Odoo export – cannot check' });
-  expect(isAuditSkipped(input.odoo.get('SUB'))).toBe(true);
-  expect(isAuditSkipped({})).toBe(false); // an empty record is falsy in Python
+  expect(isAuditSkipped(input.odoo.get('SUB'), currentSkipConfigurations())).toBe(true);
+  expect(isAuditSkipped({}, currentSkipConfigurations())).toBe(false); // an empty record is falsy in Python
 });
 
 it('runChecks keeps product order, runs one area with `only`, statusCounts counts per item', () => {

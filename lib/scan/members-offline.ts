@@ -3,6 +3,7 @@
 // constructor_id, else the collection handle. Product data comes from the local catalog index / product cache; grid
 // products missing from it are left out and listed in htmlErrors. Flash Sale badges are not re-read.
 
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 import { eq } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
 import { collectionProducts, collections } from '@/lib/db/schema/catalog';
@@ -50,13 +51,14 @@ export async function membersOffline(
   });
   s.products = have.length;
   s.gridError = note;
+  const skip = currentSkipConfigurations();
   for (const ph of have) {
     const op = odooProduct(h, productRow(h, ph)?.sku);
     if (op === null) {
       s.notInOdoo.push(ph);
       continue;
     }
-    tallyOdoo(s, op);
+    tallyOdoo(s, op, skip);
   }
   s.title = collectionTitle(h, handle);
   return s;

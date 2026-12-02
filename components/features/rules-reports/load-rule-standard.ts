@@ -17,7 +17,6 @@ import {
 } from '@/lib/views/rule-history-read-model';
 import { unknownOdooValues } from '@/lib/views/unknown-odoo-values-read-model';
 import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
-import { loadRulesView, type RuleFileView } from './load-rules';
 import { catalogView, type CatalogView } from './rule-catalog-view-model';
 import { ruleHistoryView, type RuleHistoryView } from './rule-history-view-model';
 import {
@@ -38,8 +37,6 @@ export type ProductTypesPage = WithState & ProductTypesView & {
 export type CatalogPage = WithState & CatalogView;
 export type SharedPage = WithState & SharedUnitsView;
 export type HistoryPage = WithState & RuleHistoryView & {
-  /** Until the cutover: the 9 Python copies the rules are imported from (path, text, problems), read only. */
-  pythonSources: Loaded<RuleFileView[]>;
 };
 
 export interface RuleReadDeps {
@@ -98,6 +95,6 @@ export async function loadRuleHistory(params: HistoryParams = {}, deps = default
     const configurations = h.db.selectDistinct({ cfg: odooProducts.configuration }).from(odooProducts).all().map((r) => r.cfg);
     const issues = [...loaded.issues, ...loaded.catalogIssues, ...configurationsWithoutProfile(loaded.model.units.productTypes, configurations)];
     const view = ruleHistoryView({ filter: checked, rejected, units, page, opened, issues, unknownOdooValues: unknownOdooValues(h, loaded.model.units) });
-    return ok({ state: rulesStateOf(loaded), ...view, pythonSources: await loadRulesView() });
+    return ok({ state: rulesStateOf(loaded), ...view });
   });
 }

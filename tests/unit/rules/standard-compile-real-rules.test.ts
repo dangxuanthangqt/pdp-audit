@@ -1,5 +1,5 @@
-// The real rules against the old loaders (compile, order, normalisations) are the equivalence gate's job, through the
-// database: standard-equivalence.test.ts. Here: the model survives the JSON round trip that every storage uses.
+// The real rules against the original files as Python parsed them are checked in rule-files-load.test.ts (the compiled
+// seed vs python-parsed-rules.json). Here: the model survives the JSON round trip that every storage uses.
 import { describe, expect, it } from 'vitest';
 import { formatIssue } from '@/lib/rules/rule-issue';
 import { compileStandardRules } from '@/lib/rules/standard/compile-standard-rules';
@@ -17,7 +17,7 @@ describe('the model survives a JSON round trip (how phase 03 stores it): same mo
   };
 
   it.each([
-    ['the real rules (imported from the Python copies)', realModel],
+    ['the real rules (the seed)', realModel],
     ['the minimal fixture', minimalModel],
   ])('%s', (_name, load) => {
     const data = load();

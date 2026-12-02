@@ -1,7 +1,7 @@
 # Cutover checklist: from the Python tool to PDP Audit (the new app)
 
 Phase 10, steps 6 and 7. Work through it top to bottom on Vi's Windows computer, except where a step says **Mac dev
-machine** (the rules sync, see `docs/dev-setup.md`, "Rules: database, sync and checks"); tick each box, write the result
+machine** (see `docs/dev-setup.md`, "Rules: database, seed and checks"); tick each box, write the result
 next to it. The Python folder (`lovepop-pdp-audit`) is never changed or deleted by any step: it is the way back.
 
 Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepop-pdp-audit` and
@@ -23,28 +23,21 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
       the build with the rules pages: stop the app and the worker, `npm run db:rollback-rules` (it refuses if any
       change set was made in the app, and writes a backup first), then start the app: the rule tables are re-created
       and filled by one clean sync. Only automatic syncs exist before the cutover, so nothing of Vi's is lost.
-- [ ] The last rule files Vi sent through the shared folder are the ones in `..\lovepop-pdp-audit` (sha256 compared
-      with `tests/unit/rules/copied-files-sha256.json`, as every week of the parallel run).
+- [x] The rule files in `..\lovepop-pdp-audit` are the ones the app's rules came from: checked by sha256 at the rules
+      cutover (2026-12-02, decided by the maintainer), see step 6.2.
 
 ## Step 6: just before the cutover
 
 1. [ ] **Stop the Python tool**: close its black window. Nothing may write `audit.db` from now on.
-2. [ ] **Last rules sync** (maintainer; the Python tool is stopped, the new app may run): take the Python rules one last
-   time, before anything is migrated.
-   - Vi's Windows computer: put her current Python rule files (the 9 files the sync reads) in the shared folder.
-   - **Mac dev machine**, in the checkout the deployed build came from, after copying those files into
-     `../lovepop-pdp-audit`: `npm run rules:sync`.
-     - It prints `No rule changes`: the build on Vi's computer already carries these rules; go on.
-     - It prints `Synced: … (change set #N, rules version …)`: **stop the cutover here.** Run the sync procedure of
-       `docs/dev-setup.md` on the Mac (review the copies, parity red where expected, golden re-export, one commit of
-       copies + golden), rebuild, install the new build on Vi's computer (`setup.bat`), then start this step again.
-       Write N here: ______
-   - **Mac dev machine**: `npm run rules:check` exit 0, and `npm test` green.
-   - Vi's Windows computer: start the new app once (it imports the rules of its build by itself at start), then
-     `npm run rules:export -- --out data\rules-at-cutover.json`: exit 0 (no blocking rule issue). Write V = the
-     `"rules_version"` of that file's header here: ______ (keep the file with the backups of step 4). Once the rules pages
-     ship, the rules history page also shows the latest change set with source `python-sync`.
-   - From here on Vi sends rule changes to the maintainer as requests, no longer as Python files
+2. [x] **Last rules sync** — done once, at the rules cutover (phase 09, 2026-12-02, decided by the maintainer): the 9
+   Python rule files in `../lovepop-pdp-audit` were compared by sha256 with the copies the build carried (all equal),
+   the empty-database seed `rules/rules-seed.json` was exported from them, then the copies, `rules:sync` and
+   `rules:check` were removed. Rules no longer come from the Python tool: there is nothing to sync on the day.
+   - Vi's Windows computer: start the new app once (an empty database is filled from `rules/rules-seed.json`; a database
+     that holds rules keeps them), then `npm run rules:export -- --out data\rules-at-cutover.json`: exit 0 (no blocking
+     rule issue). Write V = the `"rules_version"` of that file's header here: ______ (keep the file with the backups of
+     step 4).
+   - From here on rule changes go to the maintainer as requests, no longer as Python files
      (`docs/spec/06-mo-rong-quy-tac.md`, section 6.2).
 3. [ ] **Stop the new app**: close the "PDP Audit" window (or Ctrl+C in it).
 4. [ ] **Back up both databases**
@@ -79,9 +72,10 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
 1. [ ] Vi starts the new app with `Start PDP Audit.bat` and works only there from now on.
 2. [ ] Keep the Python folder exactly as it is (do not delete, do not update) for at least 2 weeks.
 3. [ ] Write the cutover date here: ________ (needed for the rollback export below).
-4. [ ] After Vi's written confirmation (last section): phase 09 of the rules plan
-       (`plans/261201-1055-unified-rule-standard/phase-09-cutover-retire-python-sync.md`): the rules in the app database
-       become the only source and the Python sync is retired.
+4. [x] Phase 09 of the rules plan (`plans/261201-1055-unified-rule-standard/phase-09-cutover-retire-python-sync.md`):
+       the rules in the app database are the only source and the Python sync is retired. Decided by the maintainer
+       2026-12-02, without waiting for the parallel-run log or the written confirmation below (waived by the
+       maintainer).
 
 ## Rollback (only if the new app has to be abandoned)
 
@@ -95,9 +89,11 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
    never writes it; the migration and `compare:python` read a temporary copy and create no file in the Python folder).
 4. Re-enter in the Python tool, by hand, the reviews and Done marks from the CSV files that still matter. Image
    feedback ("Đúng/Sai") has no place in the Python tool; keep the CSV.
-5. Rules: before phase 09 the rules in the app equal the Python files (step 6.2). After phase 09, every rule changed in
-   the app since then must be copied by hand into the Python rule files (`npm run rules:export` lists the current rules;
-   the change sets after the cutover date say what changed). Nothing copies them back automatically.
+5. Rules: at the rules cutover (2026-12-02) the rules in the app equalled the Python files (step 6.2). Every rule
+   changed in the app since then must be copied by hand into the Python rule files (`npm run rules:export` lists the
+   current rules; the change sets after 2026-12-02 on `/rules/history` say what changed). Nothing copies them back
+   automatically. `npm run db:rollback-rules` now refuses unless `--force --export <file>` names an export of the
+   current rules version.
 
 ## Accepted low debts (reviewer group D, recorded, not blocking)
 
@@ -121,6 +117,8 @@ Paths below assume both folders sit side by side, e.g. `...\Lovepop_audit\lovepo
   the manifest at prepare time, not necessarily the prompt the grader read.
 
 ## Vi's written confirmation
+
+The rules cutover (phase 09) did not wait for this section: it was decided by the maintainer on 2026-12-02.
 
 <!-- Left empty on purpose: Vi writes the date, their name and "I confirm the switch to the new app" here herself. -->
 

@@ -20,10 +20,10 @@ async function main(): Promise<void> {
   const handle = openDatabase(file);
   setProcessDbHandle(handle); // the rules (loadAllRules) read through this connection too: one per process
   warnRetiredChildrenEnvOnce(log);
-  // The Python copies of this build into the database, once this worker holds the lock (a second worker refused by the
-  // lock never imports) and before the first job.
+  // Empty rule tables filled from rules/rules-seed.json, once this worker holds the lock (a second worker refused by
+  // the lock never seeds) and before the first job.
   const importRules = () => {
-    if (ensureRulesOnce(handle, log).status === 'current') log('rules up to date');
+    if (ensureRulesOnce(handle, log).status === 'current') log('rules present in the database');
   };
   const worker = createWorker({ handle, onLocked: importRules });
 

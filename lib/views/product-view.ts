@@ -50,7 +50,7 @@ function baseRow(item: string, area: Area, prod: ProductRecord, ctx: RowContext,
   if (item === SEASON_ITEM) return ctx.season === null ? null : seasonGapRow(ctx.season);
   if (item === IMAGE_ITEM) {
     const res = ctx.sources.image(prod.handle);
-    return full ? imageRowFrom(res, ctx.collection, prod) : { ...NOT_CHECKED, status: imageStatusFrom(res, prod) };
+    return full ? imageRowFrom(res, ctx.collection, prod, ctx.sources.skip) : { ...NOT_CHECKED, status: imageStatusFrom(res, prod, ctx.sources.skip) };
   }
   const r = ctx.sources.results(prod.handle).get(item);
   if (!r) return NOT_CHECKED;

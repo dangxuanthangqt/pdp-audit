@@ -27,5 +27,7 @@ describe('rule provenance text', () => {
     expect(changeReasonText('upgrade', 'Nâng cấu trúc lưu quy tắc: product-types v1 → v2')).toEqual({ key: 'upgrade', values: { summary: 'product-types v1 → v2' } });
     expect(changeReasonText('python-sync', 'Đồng bộ từ file gốc')).toEqual({ raw: 'Đồng bộ từ file gốc' });
     expect(changeReasonText('ui', 'Sửa giá theo yêu cầu')).toEqual({ raw: 'Sửa giá theo yêu cầu' });
+    expect(changeReasonText('seed', 'Khởi tạo từ bộ quy tắc gốc (cơ sở dữ liệu trống)')).toEqual({ key: 'seed' });
+    expect(changeReasonText('seed', 'test')).toEqual({ raw: 'test' });
   });
 });

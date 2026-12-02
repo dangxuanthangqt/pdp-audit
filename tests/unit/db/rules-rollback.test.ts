@@ -1,6 +1,7 @@
 // `npm run db:rollback-rules`: undoes migration 0001 so a build that knows only 0000 opens the database again. Refused
 // while the web app or a worker runs, or (unless --force) when a change set came from somewhere else than the Python
-// sync / seed / the app's own upgrade; FK-safe drop order; backup first; the old tables are left byte for byte.
+// sync / seed / the app's own upgrade; since the cutover only with --force AND an `npm run rules:export` file of the
+// current rules version (--export); FK-safe drop order; backup first; the old tables are left byte for byte.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,8 @@ import { runMigrations } from '@/lib/db/migrate';
 import { applyRuleChangeSet } from '@/lib/rules/history/apply-rule-change-set';
 import { rollbackRulesMigration } from '@/lib/rules/history/rollback-rules-migration';
 import { recordOdooValueSightings } from '@/lib/db/schema/odoo-known-values';
-import { realModel } from '../rules/rule-tables-test-db';
+import { writeRuleFile } from '@/lib/rules/rule-file/write-rule-file';
+import { realModel, rulesVersion } from '../rules/rule-tables-test-db';
 import { oldTablesFingerprint, seedOldTables, migrationsUpTo, tableNames } from './helpers/rules-migration-fixtures';
 import { useTempDb } from './helpers/temp-db';
 
@@ -67,13 +69,21 @@ describe('rollbackRulesMigration', () => {
     expect(fs.existsSync(path.join(path.dirname(h.file), 'backups'))).toBe(false);
   });
 
-  it('refused (unless --force) when a change set came from elsewhere or after the cutover; upgrade sets do not count', async () => {
+  it('after the cutover: refused without --force, and with --force unless an export of the current rules version is given', async () => {
+    const h = populated(temp);
+    const current = Number(rulesVersion(h));
+    const refused = (reason: RegExp) => ({ status: 'refused', reason: expect.stringMatching(reason) });
+    expect(await rollbackRulesMigration(h, { isWebRunning: notRunning, afterCutover: true })).toEqual(refused(/only copy of the rules.*rules:export.*--force --export/s));
+    expect(await rollbackRulesMigration(h, { isWebRunning: notRunning, afterCutover: true, force: true })).toEqual(refused(/no export/));
+    const stale = { isWebRunning: notRunning, afterCutover: true, force: true, exportedRulesVersion: current - 1 };
+    expect(await rollbackRulesMigration(h, stale)).toEqual(refused(/older than the last rule change/));
+    expect(tableNames(h)).toContain('rule_product_types');
+    expect(await rollbackRulesMigration(h, { ...stale, exportedRulesVersion: current })).toMatchObject({ status: 'rolled-back' });
+  });
+
+  it('refused (unless --force) when a change set came from elsewhere; upgrade sets do not count', async () => {
     const h = populated(temp);
     h.sqlite.prepare("insert into rule_change_sets(at, actor, source) values ('t', 'app', 'upgrade')").run();
-    expect(await rollbackRulesMigration(h, { isWebRunning: notRunning, afterCutover: true })).toEqual({
-      status: 'refused',
-      reason: expect.stringMatching(/after the cutover.*--force/s),
-    });
     h.sqlite.prepare("insert into rule_change_sets(at, actor, source) values ('t', 'Vi', 'ui')").run();
     expect(await rollbackRulesMigration(h, { isWebRunning: notRunning })).toEqual({
       status: 'refused',
@@ -101,12 +111,20 @@ describe('scripts/db-rollback-rules-migration.ts (real process)', () => {
       encoding: 'utf8',
     });
 
-  it('rolls back the --db file (exit 0), then has nothing to do; a missing file is a usage error (exit 2)', () => {
+  it('since the cutover: refused (exit 1) without --force and an export of the current rules; with both, rolled back (exit 0)', () => {
     const h = populated(temp);
     const file = h.file;
+    const exported = path.join(path.dirname(file), 'rules-export.json');
+    fs.writeFileSync(exported, writeRuleFile(realModel(), { scope: 'full', rulesVersion: Number(rulesVersion(h)), exportedAt: '2026-12-02T10:00:00' }));
     closeHandle(h);
-    const first = run('--db', file);
-    expect([first.status, first.stdout]).toEqual([0, expect.stringMatching(/Rolled back migration 0001_rules_tables.*pre-rules-rollback/s)]);
+    expect(run('--db', file)).toMatchObject({ status: 1, stderr: expect.stringMatching(/Rollback refused: .*only copy of the rules/) });
+    expect(run('--db', file, '--force')).toMatchObject({ status: 1, stderr: expect.stringMatching(/no export/) });
+    expect(run('--db', file, '--force', '--export', path.join(temp.newDir(), 'missing.json')).status).toBe(2);
+    const notAnExport = path.join(path.dirname(file), 'not-an-export.json');
+    fs.writeFileSync(notAnExport, '{"format": "something else"}');
+    expect(run('--db', file, '--force', '--export', notAnExport)).toMatchObject({ status: 1, stderr: expect.stringMatching(/not a valid full rules:export file/) });
+    const first = run('--db', file, '--force', '--export', exported);
+    expect([first.status, first.stdout]).toEqual([0, expect.stringMatching(/Rolled back migration 0001_rules_tables.*pre-rules-rollback.*refills the rules from rules\/rules-seed\.json/s)]);
     expect(run('--db', file).stdout).toMatch(/not applied: nothing to do/);
     expect(run('--db', path.join(temp.newDir(), 'missing.db')).status).toBe(2);
   }, 60_000);

@@ -1,15 +1,16 @@
-// Where the Python copies are imported into the database (phase 06, review W3), as real processes on temp data folders:
-// `npm run db:migrate` imports them (setup.bat runs it after every update) and says so, three at once still make one
-// change set; `db:backup` never writes rules; scripts/start.ts never reaches lib/rules (it runs from any cwd; the web
-// app and the worker import). The CLI refuses a checking command with exit 2 and the rule lines: a stored product type
-// that does not parse names its unit and field, empty tables with copies that do not import say RULES_EMPTY.
+// Where an empty database gets its rules (rules/rules-seed.json, since the cutover), as real processes on temp data
+// folders: `npm run db:migrate` seeds it (setup.bat runs it after every update) and says so, then keeps the rules as
+// stored; three at once still make one change set; `db:backup` never writes rules; scripts/start.ts never reaches
+// lib/rules (it runs from any cwd; the web app and the worker seed). The CLI refuses a checking command with exit 2 and
+// the rule lines: a stored product type that does not parse names its unit and field, empty tables with a seed that
+// does not read say RULES_EMPTY.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ANNOTATIONS_FILE, PYTHON_COPY_FILES } from '@/lib/rules/import/read-python-copies';
+import { RULES_SEED_FILE } from '@/lib/rules/import/rules-seed';
 
 const CHECKOUT = process.cwd();
 const dirs: string[] = [];
@@ -26,13 +27,13 @@ const dataDir = () => {
 };
 
 /**
- * A project folder of its own: copies of the 9 Python copies and the annotations (written to by the test), the code
+ * A project folder of its own: a copy of the seed (written to by the test), the code
  * linked in read-only. The links are removed first and nothing walks or chmods through them (fs.rmSync deletes a link,
  * never what it points to), so the checkout and its dependencies are never touched.
  */
-function projectWithOwnCopies(): string {
+function projectWithOwnSeed(): string {
   const root = dataDir();
-  for (const rel of [...PYTHON_COPY_FILES, ANNOTATIONS_FILE]) {
+  for (const rel of [RULES_SEED_FILE]) {
     fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
     fs.copyFileSync(path.join(CHECKOUT, rel), path.join(root, rel));
   }
@@ -80,21 +81,21 @@ function startImportGraph(): string[] {
 }
 
 describe('rules at process start', () => {
-  it('db:migrate imports the Python copies once, then says they are up to date', () => {
+  it('db:migrate seeds the empty database once, then keeps the rules as stored', () => {
     const data = dataDir();
     const first = run('lib/db/migrate-cli.ts', [], data);
-    expect([first.status, first.stdout.trim().split('\n').at(-1)]).toEqual([0, 'Rules: imported from the Python copies (80 change(s), rules version 1).']);
-    expect(run('lib/db/migrate-cli.ts', [], data).stdout.trim().split('\n').at(-1)).toBe('Rules: up to date with the Python copies.');
-    expect(query(data, "select count(*) from rule_product_types union all select count(*) from rule_change_sets where source = 'python-sync'")).toEqual([[72], [1]]);
+    expect([first.status, first.stdout.trim().split('\n').at(-1)]).toEqual([0, 'Rules: empty database filled from rules/rules-seed.json (80 change(s), rules version 1).']);
+    expect(run('lib/db/migrate-cli.ts', [], data).stdout.trim().split('\n').at(-1)).toBe('Rules: kept as stored in the database.');
+    expect(query(data, "select count(*) from rule_product_types union all select count(*) from rule_change_sets where source = 'seed'")).toEqual([[72], [1]]);
   }, 60_000);
 
-  it('three processes start at once on a fresh database: one python-sync change set between them', async () => {
+  it('three processes start at once on a fresh database: one seed change set between them', async () => {
     const data = dataDir();
     const start = () => new Promise<number | null>((resolve) => {
       spawn(process.execPath, ['--import', 'tsx', 'lib/db/migrate-cli.ts'], { cwd: CHECKOUT, env: childEnv(data), stdio: 'ignore' }).on('exit', resolve);
     });
     expect(await Promise.all([start(), start(), start()])).toEqual([0, 0, 0]);
-    expect(query(data, "select count(*) from rule_product_types union all select count(*) from rule_change_sets where source = 'python-sync'")).toEqual([[72], [1]]);
+    expect(query(data, "select count(*) from rule_product_types union all select count(*) from rule_change_sets where source = 'seed'")).toEqual([[72], [1]]);
   }, 60_000);
 
   it('db:backup never writes rules; scripts/start.ts never loads lib/rules', () => {
@@ -117,15 +118,14 @@ describe('rules at process start', () => {
     expect(res.stdout).toContain('RULE FILES HAVE ERRORS (fix them first):\n  product-types/lovepop-card › price: ');
   }, 60_000);
 
-  it('cli check: empty rule tables and copies that do not import → exit 2 with RULES_EMPTY', () => {
+  it('cli check: empty rule tables and a seed that does not read → exit 2 with RULES_EMPTY', () => {
     const data = dataDir();
-    const root = projectWithOwnCopies();
-    const seasons = path.join(root, 'config/seasons.yaml');
-    fs.writeFileSync(seasons, fs.readFileSync(seasons, 'utf8').replace('occasions:', 'occasions: ['));
+    const root = projectWithOwnSeed();
+    fs.writeFileSync(path.join(root, RULES_SEED_FILE), '{"format": "pdp-audit-rules", "format_version": 1,');
     const res = run('scripts/cli.ts', ['check', '-c', 'christmas-cards'], data, root);
     expect(res.status).toBe(2);
     expect(res.stdout).toContain('  rules: Chưa có quy tắc trong cơ sở dữ liệu.');
-    expect(res.stdout).toMatch(/\n {2}Rules import failed: SOURCE_COPY_INVALID config\/seasons\.yaml: /);
+    expect(res.stdout).toMatch(/\n {2}Rules seed failed: RULE_FILE_INVALID rules: not JSON/);
     expect(query(data, 'select count(*) from rule_shared')).toEqual([[0]]);
   }, 60_000);
 });

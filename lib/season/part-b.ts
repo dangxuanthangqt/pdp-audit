@@ -5,7 +5,7 @@ import { and, asc, eq, gte, inArray, isNotNull, sql } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
 import { collectionProducts, odooProducts, products } from '@/lib/db/schema';
 import type { OdooProduct } from '@/lib/domain/odoo-product';
-import { isSkippedConfiguration } from '@/lib/domain/skip-configurations';
+import { currentSkipConfigurations, isSkippedConfiguration } from '@/lib/rules/skip-configurations';
 import { comparePyStr } from '@/lib/py-compat/sorting';
 import { getMeta } from '@/lib/scan/meta';
 
@@ -26,8 +26,9 @@ export function buildIndex(h: DbHandle): SeasonIndex {
   const byOcc = new Map<string, string[]>();
   const odoo = h.db.select({ sku: odooProducts.sku, cfg: odooProducts.configuration, data: odooProducts.data })
     .from(odooProducts).where(eq(odooProducts.activeOnline, true)).orderBy(asc(sql`rowid`)).all();
+  const skip = currentSkipConfigurations();
   for (const r of odoo) {
-    if (isSkippedConfiguration(r.cfg)) continue;
+    if (isSkippedConfiguration(r.cfg, skip)) continue;
     const occ = (r.data as OdooProduct).occasion;
     if (occ) (byOcc.get(occ) ?? byOcc.set(occ, []).get(occ)!).push(r.sku);
   }

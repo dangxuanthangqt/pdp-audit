@@ -1,14 +1,17 @@
 // Each job reads only the rule unit it needs (phase 06, UNITS_BY_JOB, controller decision 4), as each YAML file was
-// on its own before: a broken product type or a failed import (RULES_STALE) stops the checking jobs only; the catalog
+// on its own before: a broken product type or stored rules that cannot be brought up to date (RULES_STALE) stop the
+// checking jobs only; the catalog
 // job still applies the manual bubble lists, the Odoo load still reads its column table, the season pages and the
 // holiday job still read the seasons — the last good value in the database, the banner still shown.
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
-import { ensureRulesCurrent } from '@/lib/rules/import/ensure-rules-current';
+import { ensureRulesSeeded } from '@/lib/rules/import/ensure-rules-seeded';
+import { rulesImportBlock } from '@/lib/rules/import/rules-import-status';
 import { ensureRulesOnce, resetRulesImportState } from '@/lib/rules/app-rule-source';
 import { clearRulesCache, loadAllRules, ruleErrorLines } from '@/lib/rules/load-all-rules';
 import { loadCollectionChildren, loadOdooColumns, loadSeasonsConfig } from '@/lib/rules/rule-sets';
+import type { RuleIssue } from '@/lib/rules/rule-issue';
 import { RuleUnitError } from '@/lib/rules/rule-unit-error';
 import { createDatabaseRuleSource } from '@/lib/rules/sources/database-rule-source';
 import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
@@ -20,7 +23,11 @@ import { all } from '../../helpers/memory-db';
 import { importedRuleSource } from '../../helpers/use-imported-rule-source';
 import { tempDirFactory, writeExport } from '../sources-extra/xlsx-helper';
 import { useRulesDb } from './rule-tables-test-db';
-import { editFile, useTempRulesProject } from './rules-import-temp-project';
+
+vi.mock('@/lib/rules/import/ensure-rules-seeded', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/lib/rules/import/ensure-rules-seeded')>();
+  return { ...real, ensureRulesSeeded: vi.fn(real.ensureRulesSeeded) };
+});
 
 const tempDir = tempDirFactory();
 afterEach(() => {
@@ -54,20 +61,19 @@ describe('a broken product type blocks the checking jobs only', () => {
   });
 });
 
-describe('RULES_STALE (the import of new copies failed): checks stop, the rest uses the last good rules', () => {
+describe('RULES_STALE (the stored rules cannot be brought up to date): checks stop, the rest uses the last good rules', () => {
   const open = useRulesDb();
-  const temp = useTempRulesProject();
 
   it('the block is shown, scan is refused; catalog, Odoo load and seasons read the database', async () => {
     const h = open();
-    const root = temp.project();
-    expect(ensureRulesCurrent(h, { projectRoot: root })).toMatchObject({ status: 'imported' });
-    editFile(path.join(root, 'config/seasons.yaml'), 'occasions:', 'occasions: [');
-    expect(ensureRulesOnce(h, () => undefined, { projectRoot: root })).toMatchObject({ status: 'failed', block: { code: 'RULES_STALE' } });
+    expect(ensureRulesSeeded(h)).toMatchObject({ status: 'seeded' });
+    const stale = { status: 'blocked', block: rulesImportBlock('RULES_STALE', 'UNIT_SCHEMA_INVALID shared/thresholds: cannot be upgraded'), issues: [] as RuleIssue[] } as const;
+    vi.mocked(ensureRulesSeeded).mockReturnValueOnce(stale);
+    expect(ensureRulesOnce(h, () => undefined)).toMatchObject({ status: 'blocked', block: { code: 'RULES_STALE' } });
     useSource(createDatabaseRuleSource(h));
     const loaded = loadAllRules();
     expect([loaded.ok, loaded.errors.map((i) => i.code)]).toEqual([false, ['RULES_STALE']]);
-    expect(ruleErrorLines(loaded.errors)[0]).toMatch(/^rules: Bản cập nhật quy tắc mới không nạp được/);
+    expect(ruleErrorLines(loaded.errors).join('\n')).toMatch(/^rules: Quy tắc đang lưu không dùng được với bản app này[^]*\nStored rules cannot be upgraded: UNIT_SCHEMA_INVALID shared\/thresholds: /);
     expect(enqueueUnique(h, 'scan', { handle: 'x' }).status).toBe('rules-invalid');
     await nonCheckingJobsStillRun(h);
   });

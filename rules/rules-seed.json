@@ -1,0 +1,3818 @@
+{
+  "format": "pdp-audit-rules",
+  "format_version": 1,
+  "scope": "full",
+  "exported_at": "2026-12-02T00:00:00",
+  "rules_version": 1,
+  "units": [
+    {
+      "unit": "product-types/advent-calendar",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Advent Calendar",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_variant_keyword",
+          "by_variant_keyword": {
+            "12_day": {
+              "non_license": 34,
+              "license": 39
+            },
+            "24_day": {
+              "non_license": 42,
+              "license": 49
+            },
+            "suncatcher": {
+              "non_license": 49,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Advent Calendar"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/adventure-boxes",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Adventure Boxes",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_variant_keyword",
+          "by_variant_keyword": {
+            "12_day": {
+              "non_license": 34,
+              "license": 39
+            },
+            "24_day": {
+              "non_license": 42,
+              "license": 49
+            },
+            "suncatcher": {
+              "non_license": 49,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Adventure Box"
+          ]
+        },
+        "notes": [
+          "Same prices as Advent Calendar: shared in the original rule file (YAML alias in retail_prices.yaml), copied here."
+        ],
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/assorted-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Assorted Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack"
+        },
+        "name": {
+          "rule": "pass_all"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bookmark-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bookmark & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 17,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bookmark-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bookmark Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Petal Pressed™ Bookmark Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bookmark-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bookmark Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Bookmark Card 5-Pack",
+              "size": 5,
+              "non_license": 60,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 21,
+            "license": {
+              "old": 26,
+              "new": 24
+            },
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-12",
+              "source": "retail_prices.yaml",
+              "note": "License: old licensed bouquets $26, new ones $24. Age = SKU number vs old_sku_max."
+            }
+          },
+          "title_variants": [
+            {
+              "keyword": "Grand Bouquet",
+              "name": "Grand Bouquet",
+              "prices": {
+                "non_license": 29,
+                "license": "unknown"
+              },
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "Grand Bouquet: no own configuration, own price; price = current site price"
+              }
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bouquet-and-card-bundle",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bouquet & Card Bundle",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "card_bouquet_bundles": [
+            {
+              "name": "Pop-Up Card & Bouquet",
+              "card": "lovepop",
+              "bouquet": "bouquet",
+              "non_license": 29,
+              "license": "unknown"
+            },
+            {
+              "name": "Pop-Up Card & Glitter Bouquet",
+              "card": "lovepop",
+              "bouquet": "glitter",
+              "non_license": 39,
+              "license": "unknown"
+            },
+            {
+              "name": "Pop-Up Card & Suncatcher Bouquet",
+              "card": "lovepop",
+              "bouquet": "suncatcher",
+              "non_license": 39,
+              "license": "unknown"
+            },
+            {
+              "name": "Pop-Up Card & Luxe Bouquet",
+              "card": "lovepop",
+              "bouquet": "luxe",
+              "non_license": 42,
+              "license": "unknown"
+            },
+            {
+              "name": "Pop-Up Card & Light-Up Bouquet",
+              "card": "lovepop",
+              "bouquet": "light_up",
+              "non_license": 47,
+              "license": "unknown",
+              "decision": {
+                "decided_by": "Vi",
+                "source": "bundle_prices.yaml",
+                "note": "Pop-Up Card & Light-Up Bouquet = $47 (no bundle discount): correct"
+              }
+            },
+            {
+              "name": "Pop-Up Card & Flower Buds Bouquet",
+              "card": "lovepop",
+              "bouquet": "flower_buds",
+              "non_license": "unknown",
+              "license": 34
+            },
+            {
+              "name": "Light-Up Pop-Up Card & Luxe Bouquet",
+              "card": "light_up",
+              "bouquet": "luxe",
+              "non_license": 46,
+              "license": "unknown"
+            },
+            {
+              "name": "Light-Up Pop-Up Card & Light Up Bouquet",
+              "card": "light_up",
+              "bouquet": "light_up",
+              "non_license": 46,
+              "license": "unknown"
+            },
+            {
+              "name": "Music and Lights Pop-Up Card & Light Up Bouquet",
+              "card": "music_lights",
+              "bouquet": "light_up",
+              "non_license": 48,
+              "license": "unknown"
+            },
+            {
+              "name": "HeartFelt Charm Card & Suncatcher Bouquet",
+              "card": "heartfelt_charm",
+              "bouquet": "suncatcher",
+              "non_license": 39,
+              "license": "unknown"
+            },
+            {
+              "name": "Suncatcher Card & Suncatcher Bouquet",
+              "card": "suncatcher",
+              "bouquet": "suncatcher",
+              "non_license": 39,
+              "license": "unknown"
+            },
+            {
+              "name": "Suncatcher Card & Flower Buds Bouquet",
+              "card": "suncatcher",
+              "bouquet": "flower_buds",
+              "non_license": "unknown",
+              "license": 38
+            },
+            {
+              "name": "Plushpop Card & Bouquet",
+              "card": "plushpop",
+              "bouquet": "bouquet",
+              "non_license": 34,
+              "license": 39,
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "bundle_prices.yaml",
+                "note": "non-license $34 confirmed"
+              }
+            },
+            {
+              "name": "Plushpop & Flower Buds Bouquet",
+              "card": "plushpop",
+              "bouquet": "flower_buds",
+              "non_license": "unknown",
+              "license": 39
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "bundle"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 23,
+            "license": 26
+          },
+          "title_variants": [
+            {
+              "keyword": "Grand Bouquet",
+              "name": "Grand Bouquet",
+              "prices": {
+                "non_license": 31,
+                "license": "unknown"
+              },
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "Grand Bouquet: no own configuration, own price; price = current site price"
+              }
+            }
+          ],
+          "manual_prices": [
+            {
+              "license": "non_license",
+              "price": 26,
+              "note": "Priced $26 – may be an old bouquet line at a higher price, check manually",
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "$26 non-license sets are probably old bouquets (CP2936, CP4917): flag, don't fail"
+              }
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/bouquet-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Bouquet Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack"
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/centerpiece",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Centerpiece",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "peer_mode"
+        },
+        "name": {
+          "patterns": [
+            "{name} Pop-Up Gift"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/centerpiece-and-card-bundle",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Centerpiece & Card Bundle",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack"
+        },
+        "name": {
+          "pattern_set": "bundle"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/centerpiece-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Centerpiece & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "peer_mode"
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/flower-bud-bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Flower Bud Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": "not-sold",
+            "license": 24
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Flower Buds Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/gift-card-holder",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Gift Card Holder",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 20,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Gift Card Holders {n}-Pack"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/gift-tag",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Gift Tag",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 4,
+              "non_license": 13,
+              "license": 15
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "Gift Tag {name}"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/glitter-bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Glitter Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 29,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Glitter Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/glitter-bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Glitter Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 31,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/heartfelt-charm-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "HeartFelt Charm & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 17,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/heartfelt-charm-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "HeartFelt Charm Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} HeartFelt Charm Card™"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/heartfelt-charm-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "HeartFelt Charm Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "HeartFelt Charm Card 3-Pack",
+              "size": 3,
+              "non_license": 41,
+              "license": "unknown"
+            },
+            {
+              "name": "HeartFelt Charm Card 5-Pack",
+              "size": 5,
+              "non_license": 60,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/light-and-music-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Light & Music & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "light_up": {
+              "non_license": 19,
+              "license": "unknown"
+            },
+            "music_lights": {
+              "non_license": 21,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/light-and-music-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Light & Music Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "light_up": {
+              "non_license": 17,
+              "license": "unknown"
+            },
+            "music_lights": {
+              "non_license": 19,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Music and Lights Pop-Up Card",
+            "{name} Light-Up Pop-Up Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/light-and-music-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Light & Music Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Music & Lights Card 3-Pack",
+              "subtype": "music_lights",
+              "size": 3,
+              "non_license": 50,
+              "license": "unknown"
+            },
+            {
+              "name": "Light-Up Card 3-Pack",
+              "subtype": "light_up",
+              "size": 3,
+              "non_license": 46,
+              "license": "unknown"
+            },
+            {
+              "name": "Light-Up Card 5-Pack",
+              "subtype": "light_up",
+              "size": 5,
+              "non_license": 70,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/light-up-bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Light-Up Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 34,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Light-Up Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/light-up-bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Light-Up Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 36,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/little-blooms",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Little Blooms",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "peer_mode",
+          "fixed_by_pack_size": [
+            {
+              "size": 5,
+              "non_license": 20
+            }
+          ],
+          "packs": [
+            {
+              "name": "Little Blooms (Notecard 5-Pack)",
+              "size": 5,
+              "non_license": 20,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Little Blooms (Notecard {n}-Pack)"
+          ],
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-13",
+            "source": "naming_rules.yaml"
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/loooooong-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Loooooong & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 17,
+            "license": 17
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/loooooong-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Loooooong Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": 15,
+            "decision": {
+              "decided_by": "Vi",
+              "source": "retail_prices.yaml",
+              "note": "license = non-license, confirmed"
+            }
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Loooooong Card™ (Expands to 2 feet)",
+            "{name} Loooooong Card™ (Expands to 18 inches)"
+          ],
+          "note": "Which size is correct depends on the product image; accept either."
+        },
+        "description": {
+          "cover_inside": "front",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "One \"Front:\" line (the text on the card) instead of Cover/Inside; missing = MANUAL."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/loooooong-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Loooooong Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Loooooong Card 3-Pack",
+              "size": 3,
+              "non_license": 35,
+              "license": "unknown",
+              "decision": {
+                "decided_by": "Vi",
+                "source": "bundle_prices.yaml",
+                "note": "Loooooong Card 3-Pack = $35: correct"
+              }
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/lovepop-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Lovepop & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": 17
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/lovepop-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Lovepop Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 13,
+            "license": 15
+          },
+          "single_item": true,
+          "title_variants": [
+            {
+              "keyword": "Gilded Gold",
+              "name": "Gilded Gold",
+              "prices": {
+                "non_license": 15,
+                "license": "unknown"
+              },
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "Gilded Gold = upgraded version, higher price; price = current site price"
+              }
+            }
+          ],
+          "decision": {
+            "decided_by": "Vi",
+            "source": "retail_prices.yaml",
+            "note": "single_item: a few products keep the single configuration but are sold as a pack (e.g. VB12660 \"Envelope 3-Pack\" = Money Holder ×3). Configuration is correct, edge case → MANUAL."
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Pop-Up Card"
+          ]
+        },
+        "description": {
+          "cover_inside": "old_exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Old cards (SKU number <= old_sku_max) describe the cover in prose and are not flagged; newer ones are (\"đời cũ thì không cần, đời mới thì báo\")."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/lovepop-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Lovepop Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Pop-Up Card 3-Pack",
+              "size": 3,
+              "non_license": 34,
+              "license": 41,
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "bundle_prices.yaml",
+                "note": "non-license $34 confirmed"
+              }
+            },
+            {
+              "name": "Pop-Up Card 4-Pack",
+              "size": 4,
+              "non_license": 44,
+              "license": 55
+            },
+            {
+              "name": "Pop-Up Card 5-Pack",
+              "size": 5,
+              "non_license": 50,
+              "license": "unknown"
+            },
+            {
+              "name": "Pop-Up Card 7-Pack",
+              "size": 7,
+              "non_license": 67,
+              "license": "unknown"
+            },
+            {
+              "name": "Lovepop Card 12-Pack",
+              "size": 12,
+              "non_license": 104,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/lovepop-press-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Lovepop Press Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 5,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Lovepop Press™"
+          ]
+        },
+        "description": {
+          "cover_inside": "exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Single-card configuration that never carries Cover/Inside lines: don't flag."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/luxe-bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Luxe Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 34,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Luxe Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/luxe-bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Luxe Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 36,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/mini-bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Mini Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/mini-bouquet-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Mini Bouquet Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 13,
+            "license": 15
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Card with Mini Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/moments-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Moments Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 7,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Lovepop Moments™ Card"
+          ]
+        },
+        "description": {
+          "cover_inside": "exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Single-card configuration that never carries Cover/Inside lines: don't flag."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/moments-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Moments Card Pack",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 12,
+              "non_license": 49,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/money-holder",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Money Holder",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 13,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Money Holder"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/nesting-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Nesting Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "nesting",
+          "allowed": {
+            "non_license": [
+              19,
+              24
+            ],
+            "license": 24
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} 4-in-1 Nesting Card"
+          ]
+        },
+        "description": {
+          "cover_inside": "exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Single-card configuration that never carries Cover/Inside lines: don't flag."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/not-applicable",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Not Applicable",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/notecard-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Notecard Pack",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 20,
+            "license": 22
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Notecards (Assorted {n}-Pack)",
+            "{name} Notecards ({n}-Pack)"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/ornament-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Ornament Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "metal": {
+              "non_license": 24,
+              "license": "unknown"
+            },
+            "slicegami": {
+              "non_license": 13,
+              "license": "unknown"
+            },
+            "classic": {
+              "non_license": 13,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Metal Ornament Card",
+            "{name} Slicegami Ornament Card™",
+            "{name} Classic Ornament Card",
+            "{name} Ornament Card",
+            "{name} Card with Ornament"
+          ],
+          "decision": {
+            "decided_by": "Vi",
+            "source": "naming_rules.yaml",
+            "note": "\"{name} Slicegami Ornament Card™\": ™ required"
+          }
+        },
+        "description": {
+          "cover_inside": "exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Single-card configuration that never carries Cover/Inside lines: don't flag."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/ornament-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Ornament Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack"
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/other-do-not-use",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Other (Do Not Use)",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/paperpop-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Paperpop Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 7,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Paperpop® Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/paperpop-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Paperpop Card Pack",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 36,
+              "non_license": 134,
+              "license": "unknown"
+            },
+            {
+              "size": 12,
+              "non_license": 49,
+              "license": 54,
+              "decision": {
+                "decided_by": "Vi",
+                "source": "retail_prices.yaml",
+                "note": "non-license 12-pack $49 added by Vi"
+              }
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} {n}-Pack",
+            "{name} Box Set (Assorted {n}-Pack): Paperpop® Card",
+            "{name} Box Set ({n}-Pack): Paperpop® Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/petal-pressed-notecards",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Petal Pressed Notecards",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 49,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "Petal Pressed™ {name} Notecards - {name} (Assorted 12-Pack)"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/playpop-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Playpop Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 7,
+            "license": 7
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "Playpop Card™: {name}"
+          ],
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-13",
+            "source": "naming_rules.yaml",
+            "note": "Colon after the brand + size suffix (this is how the site writes them)"
+          }
+        },
+        "description": {
+          "cover_inside": "exempt",
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-27",
+            "source": "description_rules.yaml",
+            "note": "Single-card configuration that never carries Cover/Inside lines: don't flag."
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/playpop-explorers",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Playpop Explorers",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 3,
+              "non_license": 8,
+              "license": "unknown"
+            },
+            {
+              "size": 8,
+              "non_license": 13,
+              "license": "unknown"
+            },
+            {
+              "size": 9,
+              "non_license": 19,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "Playpop Explorers™: {name}",
+            "{name} Classroom {n}-Pack"
+          ],
+          "decision": {
+            "decided_by": "Vi",
+            "decided_on": "2026-11-13",
+            "source": "naming_rules.yaml",
+            "note": "Colon after \"Playpop Explorers™\" confirmed, e.g. \"(1 of 6)\", \"(Complete Collection)\""
+          }
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/plushpop-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Plushpop & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "standard": {
+              "non_license": 21,
+              "license": 23
+            },
+            "removable": {
+              "non_license": 26,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/plushpop-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Plushpop Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "variants",
+          "variants": {
+            "standard": {
+              "non_license": 19,
+              "license": 21
+            },
+            "removable": {
+              "non_license": 24,
+              "license": "unknown"
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Plushpop Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/poppal-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "PopPal Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 9,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} PopPals™ Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/removable-sculpture-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Removable Sculpture Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 13,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Card with Pop-Up Gift"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/service-other",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Service-Other",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/service-sas",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Service-SAS",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/slicegami-sculptures",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Slicegami Sculptures",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 39,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Pop-Up Paper Sculpture"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/slicegami-sculptures-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Slicegami Sculptures & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 41,
+            "license": "unknown"
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/stickerpop",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Stickerpop",
+        "group": "sized",
+        "audited": true,
+        "price": {
+          "method": "by_pack_size",
+          "by_pack_size": [
+            {
+              "size": 1,
+              "non_license": 3,
+              "license": "unknown"
+            },
+            {
+              "size": 5,
+              "non_license": 13,
+              "license": 15
+            },
+            {
+              "size": 15,
+              "non_license": 26,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "Stickerpop™: {name} ({n}-Pack)",
+            "Stickerpop™: {name} (Assorted {n}-Pack)"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/subscription-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Subscription Pack",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/suncatcher-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Suncatcher & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 17,
+            "license": 19
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/suncatcher-bouquet",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Suncatcher Bouquet",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 29,
+            "license": "unknown"
+          },
+          "title_variants": [
+            {
+              "keyword": "Gilded Gold",
+              "name": "Gilded Gold",
+              "prices": {
+                "non_license": 34,
+                "license": "unknown"
+              },
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "Gilded Gold upgrade; price = current site price"
+              }
+            }
+          ]
+        },
+        "name": {
+          "patterns": [
+            "{name} Suncatcher Bouquet"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/suncatcher-bouquet-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Suncatcher Bouquet & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 31,
+            "license": "unknown"
+          },
+          "title_variants": [
+            {
+              "keyword": "Gilded Gold",
+              "name": "Gilded Gold",
+              "prices": {
+                "non_license": 36,
+                "license": "unknown"
+              },
+              "decision": {
+                "decided_by": "Vi",
+                "decided_on": "2026-11-12",
+                "source": "retail_prices.yaml",
+                "note": "Gilded Gold upgrade; price = current site price"
+              }
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/suncatcher-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Suncatcher Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 15,
+            "license": 17
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Suncatcher Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/suncatcher-card-pack",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Suncatcher Card Pack",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack",
+          "packs": [
+            {
+              "name": "Suncatcher Card 3-Pack",
+              "size": 3,
+              "non_license": 41,
+              "license": "unknown"
+            },
+            {
+              "name": "Suncatcher Card 5-Pack",
+              "size": 5,
+              "non_license": 60,
+              "license": "unknown"
+            }
+          ]
+        },
+        "name": {
+          "pattern_set": "pack"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/tri-fold-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Tri-Fold Card",
+        "group": "card",
+        "audited": true,
+        "price": {
+          "method": "fixed",
+          "prices": {
+            "non_license": 9,
+            "license": "unknown"
+          },
+          "single_item": true
+        },
+        "name": {
+          "patterns": [
+            "{name} Tri-Fold Card"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/unassigned",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Unassigned",
+        "group": "not-audited",
+        "audited": false,
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/wreath-and-card-bundle",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Wreath & Card Bundle",
+        "group": "pack-bundle",
+        "audited": true,
+        "price": {
+          "method": "pack"
+        },
+        "name": {
+          "pattern_set": "bundle"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/wreaths",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Wreaths",
+        "group": "floral",
+        "audited": true,
+        "price": {
+          "method": "wreath_age",
+          "variants": {
+            "new": {
+              "non_license": 19,
+              "license": 26
+            },
+            "old": {
+              "non_license": 24,
+              "license": 26
+            }
+          }
+        },
+        "name": {
+          "patterns": [
+            "{name} Wreath"
+          ]
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "product-types/wreaths-and-sentiment-card",
+      "kind": "product-type",
+      "schema_version": 1,
+      "value": {
+        "configuration": "Wreaths & Sentiment Card",
+        "group": "sentiment-set",
+        "audited": true,
+        "price": {
+          "method": "wreath_age",
+          "variants": {
+            "new": {
+              "non_license": 21,
+              "license": "not-sold"
+            },
+            "old": {
+              "non_license": 26,
+              "license": "not-sold"
+            }
+          }
+        },
+        "name": {
+          "pattern_set": "sentiment"
+        },
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "shared/thresholds",
+      "kind": "thresholds",
+      "schema_version": 1,
+      "value": {
+        "old_sku_max": 5000,
+        "wreath_new_min": 5000,
+        "min_paragraph_words": 12,
+        "decision": {
+          "decided_by": "Vi",
+          "decided_on": "2026-11-12",
+          "source": "settings.yaml",
+          "note": "old_sku_max: the cut-off is only approximate. <= 5000 is safely old; any other SKU priced below the reference is MANUAL (not FAIL)."
+        }
+      }
+    },
+    {
+      "unit": "shared/title-keywords",
+      "kind": "title-keywords",
+      "schema_version": 1,
+      "value": {
+        "title_edge_cases": [
+          {
+            "keyword": "OK Go",
+            "status": "MANUAL",
+            "reason": "Edge case: OK Go collaboration – own pricing, check manually",
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-12",
+              "source": "retail_prices.yaml"
+            }
+          },
+          {
+            "keyword": "Gilded Gold",
+            "status": "NO_REFERENCE",
+            "reason": "Gilded Gold upgrade – no Gilded Gold price on file for this configuration yet, please provide"
+          }
+        ],
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "shared/naming",
+      "kind": "naming",
+      "schema_version": 1,
+      "value": {
+        "pattern_sets": {
+          "sentiment": {
+            "patterns": [
+              "{name} Sentiment Set[ for {recipient}]"
+            ]
+          },
+          "pack": {
+            "patterns": [
+              "{name} {n}-Pack"
+            ]
+          },
+          "bundle": {
+            "patterns": [
+              "{name} Bundle"
+            ]
+          }
+        },
+        "trademarks": [
+          {
+            "word": "Loooooong Card",
+            "form": "Loooooong Card™"
+          },
+          {
+            "word": "HeartFelt Charm Card",
+            "form": "HeartFelt Charm Card™"
+          },
+          {
+            "word": "Petal Pressed",
+            "form": "Petal Pressed™"
+          },
+          {
+            "word": "PopPals",
+            "form": "PopPals™"
+          },
+          {
+            "word": "Paperpop",
+            "form": "Paperpop®"
+          },
+          {
+            "word": "Lovepop Press",
+            "form": "Lovepop Press™"
+          },
+          {
+            "word": "Lovepop Moments",
+            "form": "Lovepop Moments™"
+          },
+          {
+            "word": "Playpop Card",
+            "form": "Playpop Card™"
+          },
+          {
+            "word": "Playpop Explorers",
+            "form": "Playpop Explorers™"
+          },
+          {
+            "word": "Stickerpop",
+            "form": "Stickerpop™"
+          },
+          {
+            "word": "Slicegami Ornament Card",
+            "form": "Slicegami Ornament Card™"
+          }
+        ],
+        "capitalization_whitelist": [
+          "feet",
+          "inches",
+          "is",
+          "are",
+          "be",
+          "this",
+          "it",
+          "my",
+          "you",
+          "as",
+          "x",
+          "de",
+          "los"
+        ],
+        "decision": {
+          "decided_by": "Vi",
+          "decided_on": "2026-11-13",
+          "source": "naming_rules.yaml",
+          "note": "capitalization_whitelist: these words may stay lowercase, not an error"
+        }
+      }
+    },
+    {
+      "unit": "shared/spelling",
+      "kind": "spelling",
+      "schema_version": 1,
+      "value": {
+        "brand_words": [
+          "Lovepop",
+          "Plushpop",
+          "Loooooong",
+          "Slicegami",
+          "Paperpop",
+          "Playpop",
+          "Stickerpop",
+          "PopPals",
+          "HeartFelt",
+          "Suncatcher",
+          "Suncatchers",
+          "Pop-Up",
+          "4-in-1",
+          "Tri-Fold",
+          "Notecard",
+          "Notecards",
+          "Florals",
+          "Unboxed",
+          "Stepdad",
+          "Bestie",
+          "Galentine",
+          "ArtLifting",
+          "Koi",
+          "Anglerfish",
+          "Cardio",
+          "Borealis",
+          "Pondside",
+          "Loch",
+          "Sakura",
+          "Pinata",
+          "Velociraptor",
+          "Mixtape",
+          "Pickleball",
+          "Morpho",
+          "Adulting",
+          "Sippy",
+          "Rad",
+          "Largemouth",
+          "Situationship",
+          "Krampus",
+          "Monstera",
+          "Litterbox",
+          "Biloba",
+          "Baller",
+          "Soulmate",
+          "Eggnogs",
+          "Bam",
+          "Juneteenth",
+          "Gayborhood",
+          "WebMD",
+          "Rosh",
+          "Hashanah",
+          "Hashana",
+          "Tova",
+          "Eid",
+          "Mazel",
+          "Tov",
+          "Faneuil",
+          "Pixar",
+          "Grogu",
+          "Leia",
+          "Chewbacca",
+          "Boba",
+          "Fett",
+          "Kenobi",
+          "Skywalker",
+          "Starfighter",
+          "Beskar",
+          "Hedwig",
+          "Hufflepuff",
+          "Gryffindor",
+          "Slytherin",
+          "Ravenclaw",
+          "Honeydukes",
+          "Muggle",
+          "Skellington",
+          "Elphaba",
+          "Glinda",
+          "SquarePants",
+          "Squidward",
+          "Krabby",
+          "Krypto",
+          "Hunny",
+          "Tigger",
+          "Unbirthday",
+          "Neverland",
+          "Ohana",
+          "Spidey",
+          "Webhead",
+          "Aragorn",
+          "Arwen",
+          "Pennywise",
+          "Kachow",
+          "Cowabunga",
+          "Bello",
+          "Dundie",
+          "Boppy",
+          "Snowden",
+          "Nana",
+          "Tis",
+          "Día",
+          "los",
+          "Muertos",
+          "Feliz",
+          "Felices",
+          "Navidad",
+          "Eres",
+          "Gracias",
+          "Por",
+          "Todo",
+          "Las",
+          "Madres",
+          "Cumpleaños",
+          "Noods",
+          "Meowy",
+          "Tini",
+          "A-Lotl",
+          "Alot'l",
+          "Beary",
+          "Furever",
+          "Purr-fect",
+          "Purrfect",
+          "Pawfect",
+          "Tee-rific",
+          "Toy-rrific",
+          "Cat-astrophe",
+          "Shell-ebrate",
+          "Skele-brate",
+          "Catula",
+          "Pawty",
+          "Par-Tay",
+          "Hoppy",
+          "Flamazing",
+          "Bee-u-tiful",
+          "Bee-utiful",
+          "Bee-autiful",
+          "Beelieve",
+          "Fin-tastic",
+          "Sponge-tacular",
+          "Awe-ssum",
+          "Pawsome",
+          "Pawsing",
+          "X-Cellent",
+          "Sithmas",
+          "Catmas",
+          "Shrekmas",
+          "Stitchmas",
+          "Howl-idays",
+          "Owlidays",
+          "Catitude",
+          "Toadally",
+          "Turtley",
+          "Dill-lightful",
+          "Tow-gether",
+          "Slooooow",
+          "Shamrocked",
+          "Y'Orchid",
+          "Meowentine",
+          "Llamakah",
+          "Creepings",
+          "Gal-eggsy",
+          "Bounty-ful",
+          "Grootings",
+          "Groot-ful",
+          "Birthdae",
+          "Happee",
+          "Masknificent",
+          "Jawesome",
+          "Sgnomeman",
+          "Flippin",
+          "Poppin",
+          "Rockin",
+          "Chillin",
+          "Doin"
+        ],
+        "description_words": [
+          "pinecone",
+          "pinecones",
+          "punny",
+          "starburst",
+          "starbursts",
+          "huggable",
+          "linework",
+          "immersive",
+          "stepdad",
+          "stepdads",
+          "stepmom",
+          "stepmoms",
+          "unapologetically",
+          "cardstock",
+          "placemat",
+          "emoji",
+          "beachy",
+          "hoofbeats",
+          "keychain",
+          "woodgrain",
+          "seafoam",
+          "grandkids",
+          "smartphone",
+          "tech",
+          "treaters",
+          "scrollwork",
+          "app",
+          "papercraft",
+          "lightsaber",
+          "pearlescent",
+          "beachside",
+          "lil",
+          "crafters",
+          "steepled",
+          "impactful",
+          "seagrass",
+          "influencer",
+          "galactically",
+          "snuggly",
+          "shoutout",
+          "besties",
+          "nigiri",
+          "phalaenopsis",
+          "droid",
+          "bruh",
+          "purrfectly",
+          "wordscape",
+          "personalizations",
+          "subline",
+          "usps",
+          "lgbtq",
+          "lgbt",
+          "fafo",
+          "plushie",
+          "cottagecore",
+          "spooktacular",
+          "snowcapped",
+          "bandmates",
+          "pixelated",
+          "boop",
+          "tagline",
+          "lightbulb",
+          "pawsitively",
+          "xoxo",
+          "dreidels",
+          "grayscale",
+          "clowder",
+          "superfan",
+          "superfans",
+          "wizarding",
+          "crafter",
+          "tweens",
+          "timestamp",
+          "soulmates",
+          "pawprints",
+          "partygoers",
+          "emojis",
+          "intro",
+          "lovestruck",
+          "gifter",
+          "mixtapes",
+          "ombre",
+          "favourite",
+          "popup",
+          "spellbook",
+          "spellbooks",
+          "sewists",
+          "maki",
+          "narutomaki",
+          "fishbone",
+          "fishbones",
+          "ridgelines",
+          "purrfection",
+          "firestarter",
+          "citrusy",
+          "watercolored",
+          "bachelorettes",
+          "outdoorsman",
+          "chimichangas",
+          "nanas",
+          "apoyo",
+          "hace",
+          "muy"
+        ],
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "shared/recipients",
+      "kind": "recipients",
+      "schema_version": 1,
+      "value": {
+        "language_prefixes": [
+          {
+            "value": "Spanish",
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-13",
+              "source": "recipient_aliases.yaml",
+              "note": "A language word in front of the recipient is ignored: \"for Spanish Mom\" = Spanish sentiment for Mom"
+            }
+          }
+        ],
+        "recipients": [
+          {
+            "recipient": "Any mom",
+            "words": [
+              "Mom",
+              "Mother"
+            ]
+          },
+          {
+            "recipient": "Any dad",
+            "words": [
+              "Dad",
+              "The Best Dad"
+            ]
+          },
+          {
+            "recipient": "Any parent",
+            "words": [
+              "Parent",
+              "Parents"
+            ]
+          },
+          {
+            "recipient": "Any Kid",
+            "words": [
+              "Kid",
+              "Kids",
+              "Kiddo"
+            ]
+          },
+          {
+            "recipient": "Any Man",
+            "words": [
+              "Any Man",
+              "Him"
+            ]
+          },
+          {
+            "recipient": "Any Woman",
+            "words": [
+              "Any Woman",
+              "Her"
+            ]
+          },
+          {
+            "recipient": "Any romantic partner",
+            "words": [
+              "Partner",
+              "Babe"
+            ]
+          },
+          {
+            "recipient": "Your dad",
+            "words": [
+              "Dad"
+            ]
+          },
+          {
+            "recipient": "Like a Mom",
+            "words": [
+              "Like a Mom"
+            ]
+          },
+          {
+            "recipient": "New parent",
+            "words": [
+              "New Parent",
+              "New Parents",
+              "Baby"
+            ]
+          },
+          {
+            "recipient": "New mom",
+            "words": [
+              "New Mom"
+            ]
+          },
+          {
+            "recipient": "New dad",
+            "words": [
+              "New Dad"
+            ]
+          },
+          {
+            "recipient": "Mom-to-be",
+            "words": [
+              "Mom-to-be",
+              "Expecting Mom"
+            ]
+          },
+          {
+            "recipient": "Daughter",
+            "words": [
+              "Daughter"
+            ]
+          },
+          {
+            "recipient": "Son",
+            "words": [
+              "Son"
+            ]
+          },
+          {
+            "recipient": "Wife",
+            "words": [
+              "Wife"
+            ]
+          },
+          {
+            "recipient": "Husband",
+            "words": [
+              "Husband"
+            ]
+          },
+          {
+            "recipient": "Girlfriend",
+            "words": [
+              "Girlfriend"
+            ]
+          },
+          {
+            "recipient": "Boyfriend",
+            "words": [
+              "Boyfriend"
+            ]
+          },
+          {
+            "recipient": "Fiancé",
+            "words": [
+              "Fiancé",
+              "Fiancée"
+            ]
+          },
+          {
+            "recipient": "Sister",
+            "words": [
+              "Sister"
+            ]
+          },
+          {
+            "recipient": "Brother",
+            "words": [
+              "Brother"
+            ]
+          },
+          {
+            "recipient": "Aunt",
+            "words": [
+              "Aunt"
+            ]
+          },
+          {
+            "recipient": "Uncle",
+            "words": [
+              "Uncle"
+            ]
+          },
+          {
+            "recipient": "Cousin",
+            "words": [
+              "Cousin"
+            ]
+          },
+          {
+            "recipient": "Niece",
+            "words": [
+              "Niece"
+            ]
+          },
+          {
+            "recipient": "Nephew",
+            "words": [
+              "Nephew"
+            ]
+          },
+          {
+            "recipient": "Grandmother",
+            "words": [
+              "Grandma",
+              "Grandmother",
+              "Nana"
+            ]
+          },
+          {
+            "recipient": "Grandfather",
+            "words": [
+              "Grandpa",
+              "Grandfather"
+            ]
+          },
+          {
+            "recipient": "Grandparent",
+            "words": [
+              "Grandparent",
+              "Grandparents"
+            ]
+          },
+          {
+            "recipient": "Granddaughter",
+            "words": [
+              "Granddaughter"
+            ]
+          },
+          {
+            "recipient": "Grandson",
+            "words": [
+              "Grandson"
+            ]
+          },
+          {
+            "recipient": "Godchild",
+            "words": [
+              "Godchild",
+              "Godson",
+              "Goddaughter"
+            ]
+          },
+          {
+            "recipient": "Godparent",
+            "words": [
+              "Godparent",
+              "Godmother",
+              "Godfather"
+            ]
+          },
+          {
+            "recipient": "Mother-in-law",
+            "words": [
+              "Mother-in-law"
+            ]
+          },
+          {
+            "recipient": "Father-in-law",
+            "words": [
+              "Father-in-law"
+            ]
+          },
+          {
+            "recipient": "Daughter-in-law",
+            "words": [
+              "Daughter-in-law"
+            ]
+          },
+          {
+            "recipient": "Son-in-law",
+            "words": [
+              "Son-in-law"
+            ]
+          },
+          {
+            "recipient": "Sister-in-law",
+            "words": [
+              "Sister-in-law"
+            ]
+          },
+          {
+            "recipient": "Brother-in-law",
+            "words": [
+              "Brother-in-law",
+              "Brother-In Law"
+            ]
+          },
+          {
+            "recipient": "Stepmom",
+            "words": [
+              "Stepmom",
+              "Step-Mother",
+              "Stepmother"
+            ]
+          },
+          {
+            "recipient": "Stepdad",
+            "words": [
+              "Stepdad",
+              "Stepfather",
+              "Dad"
+            ]
+          },
+          {
+            "recipient": "Friend",
+            "words": [
+              "Friend",
+              "Bestie"
+            ]
+          },
+          {
+            "recipient": "Best friend",
+            "words": [
+              "Best Friend",
+              "Bestie",
+              "Bestfriend",
+              "Friend"
+            ]
+          },
+          {
+            "recipient": "Family friend",
+            "words": [
+              "Family",
+              "Family Friend"
+            ]
+          },
+          {
+            "recipient": "Work friend",
+            "words": [
+              "Co-Worker",
+              "Coworker",
+              "Work Friend"
+            ]
+          },
+          {
+            "recipient": "Teammates",
+            "words": [
+              "Coworker",
+              "Co-worker",
+              "Teammates",
+              "Team"
+            ]
+          },
+          {
+            "recipient": "Teacher/professor",
+            "words": [
+              "Teacher",
+              "Professor"
+            ]
+          },
+          {
+            "recipient": "Boss/Supervisor",
+            "words": [
+              "Boss",
+              "Supervisor"
+            ]
+          },
+          {
+            "recipient": "Clients",
+            "words": [
+              "Clients",
+              "Client"
+            ]
+          },
+          {
+            "recipient": "Business Partners",
+            "words": [
+              "Business Partners",
+              "Business Partner"
+            ]
+          },
+          {
+            "recipient": "Neighbor",
+            "words": [
+              "Neighbor"
+            ]
+          },
+          {
+            "recipient": "Young Adult",
+            "words": [
+              "Young Adult"
+            ]
+          },
+          {
+            "recipient": "Wedding couple",
+            "words": [
+              "Wedding Couple",
+              "Newlyweds"
+            ]
+          },
+          {
+            "recipient": "In remembrance",
+            "words": []
+          },
+          {
+            "recipient": "Military Service Members",
+            "words": [
+              "Military",
+              "Service Members"
+            ]
+          },
+          {
+            "recipient": "Nurse",
+            "words": [
+              "Nurse"
+            ]
+          },
+          {
+            "recipient": "Doctor",
+            "words": [
+              "Doctor"
+            ]
+          },
+          {
+            "recipient": "Police Officers",
+            "words": [
+              "Police Officers"
+            ]
+          },
+          {
+            "recipient": "Firefighters",
+            "words": [
+              "Firefighters"
+            ]
+          },
+          {
+            "recipient": "Pet owner",
+            "words": [
+              "Pet Owner",
+              "Your Pet"
+            ]
+          },
+          {
+            "recipient": "LGBTQ",
+            "words": []
+          }
+        ],
+        "decision": {
+          "decided_by": "Vi",
+          "decided_on": "2026-11-13",
+          "source": "recipient_aliases.yaml",
+          "note": "Built 2026-11-12 from the pairs on the live site. Close words are accepted (Friend ~ Bestie); a different person is flagged (Grandfather -> \"Pop\")."
+        }
+      }
+    },
+    {
+      "unit": "shared/odoo-columns",
+      "kind": "odoo-columns",
+      "schema_version": 1,
+      "value": {
+        "columns": [
+          {
+            "field": "record_id",
+            "header": "id",
+            "note": "non-empty = new product row; empty = continuation row (bundle components)"
+          },
+          {
+            "field": "sku",
+            "header": "default_code"
+          },
+          {
+            "field": "product_type",
+            "header": "lpus_product_type_id",
+            "note": "finer than configuration, e.g. \"Removable Plushpop Card\", \"Metal Ornament Card\", \"Ornament\", \"Light-Up Pop-Up Card\", \"Centerpiece\", \"Design Sentiment\""
+          },
+          {
+            "field": "category",
+            "header": "lpus_category_id",
+            "note": "Pack / Single Unit / Sub Product / ..."
+          },
+          {
+            "field": "product_configuration",
+            "header": "x_taxonomy_product_line",
+            "note": "= \"Product Configuration\" used by all rules"
+          },
+          {
+            "field": "shopify_sync",
+            "header": "x_shopify_sync"
+          },
+          {
+            "field": "shopify_status",
+            "header": "x_shopify_status",
+            "note": "Active / Draft / Archived"
+          },
+          {
+            "field": "sales_channels",
+            "header": "x_shopify_sales_channel",
+            "note": "comma list; must contain \"Online Store\""
+          },
+          {
+            "field": "front_end_name",
+            "header": "x_front_end_name_edit",
+            "note": "title as maintained in Odoo (archived items may end in \" - EOL\")"
+          },
+          {
+            "field": "retail_price",
+            "header": "retail_price",
+            "note": "selling price"
+          },
+          {
+            "field": "compare_at_price",
+            "header": "x_compare_at_price",
+            "note": "struck-through price (empty when not on sale)"
+          },
+          {
+            "field": "original_msrp",
+            "header": "x_original_msrp_price",
+            "note": "original price"
+          },
+          {
+            "field": "launch_date",
+            "header": "x_launch_date"
+          },
+          {
+            "field": "bundle_component_sku",
+            "header": "virtual_bundle_ids/x_default_code",
+            "note": "repeated over continuation rows"
+          },
+          {
+            "field": "bundle_component_qty",
+            "header": "virtual_bundle_ids/x_product_uom_qty"
+          },
+          {
+            "field": "description_html",
+            "header": "x_shopify_description_html"
+          },
+          {
+            "field": "tags",
+            "header": "x_shopify_tags"
+          },
+          {
+            "field": "occasion",
+            "header": "x_taxonomy_occasion",
+            "note": "e.g. Birthday, Christmas, \"Not Applicable\", \"Not Set\""
+          },
+          {
+            "field": "recipient",
+            "header": "x_taxonomy_recipient",
+            "note": "e.g. \"Any mom\", \"Daughter\", \"Anyone\", \"Not Set\""
+          },
+          {
+            "field": "unit_count",
+            "header": "lp_unit_sku",
+            "note": "number of units: pack size for packs (sentiment sets = 2)"
+          },
+          {
+            "field": "is_licensed",
+            "header": "lp_licensed_product",
+            "note": "BOOLEAN, NOT used for pricing: also ticked for royalty partnerships (e.g. all Plushpops)"
+          },
+          {
+            "field": "license_name",
+            "header": "x_taxonomy_license",
+            "note": "AUTHORITATIVE license flag + name; \"Not Applicable\"/\"Not Set\"/empty = non-licensed",
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-12",
+              "source": "odoo_columns.yaml",
+              "note": "license_name only (x_taxonomy_license). Licensed = real name present."
+            }
+          },
+          {
+            "field": "license_brand",
+            "header": "lp_licensed_brand_id",
+            "note": "Disney / Star Wars / Warner Bros / ..."
+          },
+          {
+            "field": "license_property_old",
+            "header": "x_licensed_property",
+            "note": "older, sparser field; fallback for license_name"
+          },
+          {
+            "field": "license_characters",
+            "header": "x_license_characters"
+          }
+        ],
+        "notes": [
+          "plushpop_removable: product_type == 'Removable Plushpop Card' (for sentiment sets / bundles: any component SKU with that product type)",
+          "ornament_type: product_type == 'Metal Ornament Card' -> metal; product_type == 'Ornament' -> slicegami or classic by title",
+          "light_music_type: title keyword ('Music and Lights' vs 'Light-Up'); Odoo product_type is 'Light-Up Pop-Up Card' for both",
+          "wreath_age: SKU of the CP component (wreath sentiment sets have VB SKUs; use the CP component from bundle_component_sku)",
+          "pack_size: unit_count",
+          "bundle_components: bundle_component_sku -> look up each component's product_type / product_configuration",
+          "license_name: license_name only (x_taxonomy_license). Licensed = real name present. Confirmed by Vi 2026-11-12."
+        ],
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    },
+    {
+      "unit": "shared/seasons",
+      "kind": "seasons",
+      "schema_version": 1,
+      "value": {
+        "lookahead_days": 90,
+        "membership_max_age_hours": 24,
+        "calendar_max_age_days": 7,
+        "occasions": [
+          {
+            "occasion": "Thanksgiving",
+            "google": [
+              "Thanksgiving Day"
+            ],
+            "rule": "4th thu nov",
+            "keywords": [
+              "thanksgiving",
+              "thankful",
+              "friendsgiving"
+            ]
+          },
+          {
+            "occasion": "Hanukkah",
+            "google": [
+              "Hanukkah"
+            ],
+            "hebcal": [
+              "Chanukah"
+            ],
+            "keywords": [
+              "hanukkah",
+              "chanukah"
+            ]
+          },
+          {
+            "occasion": "Christmas",
+            "google": [
+              "Christmas Day"
+            ],
+            "fixed": "12-25",
+            "keywords": [
+              "christmas",
+              "xmas",
+              "holiday",
+              "stocking-stuffer",
+              "advent",
+              "ornament"
+            ],
+            "exclude_keywords": [
+              {
+                "value": "christmas-in-july",
+                "decision": {
+                  "decided_by": "Vi",
+                  "decided_on": "2026-11-19",
+                  "source": "seasons.yaml",
+                  "note": "a collection matching it is not part of the occasion"
+                }
+              }
+            ]
+          },
+          {
+            "occasion": "Kwanzaa",
+            "range": [
+              "12-26",
+              "01-01"
+            ],
+            "keywords": [
+              "kwanzaa"
+            ]
+          },
+          {
+            "occasion": "New Year",
+            "google": [
+              "New Year's Day"
+            ],
+            "fixed": "01-01",
+            "keywords": [
+              "new-year",
+              "new-years"
+            ],
+            "exclude_keywords": [
+              {
+                "value": "lunar-new-year",
+                "decision": {
+                  "decided_by": "Vi",
+                  "decided_on": "2026-11-19",
+                  "source": "seasons.yaml",
+                  "note": "a collection matching it is not part of the occasion"
+                }
+              }
+            ]
+          },
+          {
+            "occasion": "Lunar New Year",
+            "google": [
+              "Chinese New Year"
+            ],
+            "nager_sg": [
+              "Chinese New Year"
+            ],
+            "keywords": [
+              "lunar-new-year",
+              "chinese-new-year"
+            ]
+          },
+          {
+            "occasion": "Groundhog Day",
+            "fixed": "02-02",
+            "keywords": [
+              "groundhog"
+            ]
+          },
+          {
+            "occasion": "Black History Month",
+            "range": [
+              "02-01",
+              "02-end"
+            ],
+            "keywords": [
+              "black-history"
+            ]
+          },
+          {
+            "occasion": "Galentine’s Day",
+            "fixed": "02-13",
+            "keywords": [
+              "galentine"
+            ]
+          },
+          {
+            "occasion": "Valentine’s Day",
+            "google": [
+              "Valentine's Day"
+            ],
+            "fixed": "02-14",
+            "keywords": [
+              "valentine"
+            ]
+          },
+          {
+            "occasion": "St. Patrick’s Day",
+            "google": [
+              "St. Patrick's Day"
+            ],
+            "fixed": "03-17",
+            "keywords": [
+              "st-patrick",
+              "saint-patrick"
+            ]
+          },
+          {
+            "occasion": "Easter",
+            "google": [
+              "Easter Sunday"
+            ],
+            "rule": "easter",
+            "keywords": [
+              "easter"
+            ]
+          },
+          {
+            "occasion": "Passover",
+            "google": [
+              "Passover"
+            ],
+            "hebcal": [
+              "Pesach"
+            ],
+            "keywords": [
+              "passover"
+            ]
+          },
+          {
+            "occasion": "Eid",
+            "google": [
+              "Eid al-Fitr",
+              "Eid al-Adha"
+            ],
+            "nager_sg": [
+              "Hari Raya Puasa",
+              "Hari Raya Haji"
+            ],
+            "keywords": [
+              "eid"
+            ]
+          },
+          {
+            "occasion": "Mother’s Day",
+            "google": [
+              "Mother's Day"
+            ],
+            "rule": "2nd sun may",
+            "keywords": [
+              "mothers-day",
+              "mother-s-day",
+              "mom"
+            ]
+          },
+          {
+            "occasion": "Graduations",
+            "range": [
+              "05-01",
+              "06-30"
+            ],
+            "keywords": [
+              "graduation",
+              "grad"
+            ],
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-19",
+              "source": "seasons.yaml",
+              "note": "US graduation season"
+            }
+          },
+          {
+            "occasion": "Pride",
+            "range": [
+              "06-01",
+              "06-30"
+            ],
+            "keywords": [
+              "pride"
+            ]
+          },
+          {
+            "occasion": "Father’s Day",
+            "google": [
+              "Father's Day"
+            ],
+            "rule": "3rd sun jun",
+            "keywords": [
+              "fathers-day",
+              "father-s-day",
+              "dad"
+            ]
+          },
+          {
+            "occasion": "Juneteenth",
+            "google": [
+              "Juneteenth"
+            ],
+            "fixed": "06-19",
+            "keywords": [
+              "juneteenth"
+            ]
+          },
+          {
+            "occasion": "4th of July",
+            "google": [
+              "Independence Day"
+            ],
+            "fixed": "07-04",
+            "keywords": [
+              "4th-of-july",
+              "fourth-of-july",
+              "patriotic",
+              "americana"
+            ]
+          },
+          {
+            "occasion": "Grandparents Day",
+            "rule": "sun after 1st mon sep",
+            "keywords": [
+              "grandparent"
+            ]
+          },
+          {
+            "occasion": "Rosh Hashanah",
+            "google": [
+              "Rosh Hashana"
+            ],
+            "hebcal": [
+              "Rosh Hashana"
+            ],
+            "keywords": [
+              "rosh-hashanah"
+            ]
+          },
+          {
+            "occasion": "Halloween",
+            "google": [
+              "Halloween"
+            ],
+            "fixed": "10-31",
+            "keywords": [
+              "halloween",
+              "spooky"
+            ]
+          },
+          {
+            "occasion": "Dia de los Muertos",
+            "range": [
+              "11-01",
+              "11-02"
+            ],
+            "keywords": [
+              "dia-de-los-muertos",
+              "day-of-the-dead"
+            ]
+          },
+          {
+            "occasion": "Diwali",
+            "google": [
+              "Diwali"
+            ],
+            "nager_sg": [
+              "Deepavali"
+            ],
+            "keywords": [
+              "diwali"
+            ]
+          },
+          {
+            "occasion": "Winter",
+            "range": [
+              "12-01",
+              "02-end"
+            ],
+            "keywords": [
+              "winter"
+            ]
+          },
+          {
+            "occasion": "Spring",
+            "range": [
+              "03-01",
+              "05-31"
+            ],
+            "keywords": [
+              "spring"
+            ]
+          },
+          {
+            "occasion": "Summer",
+            "range": [
+              "06-01",
+              "08-31"
+            ],
+            "keywords": [
+              "summer"
+            ]
+          },
+          {
+            "occasion": "Fall",
+            "range": [
+              "09-01",
+              "11-30"
+            ],
+            "keywords": [
+              "fall",
+              "autumn"
+            ]
+          },
+          {
+            "occasion": "Christmas in July",
+            "fixed": "07-25",
+            "keywords": [
+              "christmas-in-july"
+            ],
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-19",
+              "source": "seasons.yaml",
+              "note": "Collection-only occasion (not an Odoo occasion value, so no Part B); date July 25 confirmed"
+            }
+          }
+        ],
+        "excluded": [
+          "Birthday",
+          "Any time",
+          "Love",
+          "Anniversary",
+          "Thank You",
+          "Thinking of You",
+          "New Baby",
+          "Congratulations",
+          "Sympathy",
+          "Get Well",
+          "Weddings",
+          "Retirement",
+          "Encouragement",
+          "Engagements",
+          "Appreciation",
+          "Friendship",
+          "Americana",
+          "Housewarming",
+          "Just Because",
+          "Pregnancy",
+          "Welcome",
+          "Divorce/Breakup",
+          "Not Applicable",
+          "Not Set",
+          "Good Luck",
+          "New Job",
+          "Confirmation",
+          "Any Religious",
+          "Realtor",
+          "Baptism",
+          "First communion",
+          "Bar/Bat Mitzvah",
+          "Bon Voyage",
+          "Promotion"
+        ],
+        "decision": {
+          "decided_by": "Vi",
+          "decided_on": "2026-11-19",
+          "source": "seasons.yaml",
+          "note": "lookahead_days 90 confirmed; occasions verified against the Odoo export and the holiday sources"
+        }
+      }
+    },
+    {
+      "unit": "shared/collection-children",
+      "kind": "collection-children",
+      "schema_version": 1,
+      "value": {
+        "parents": [
+          {
+            "parent": "pop-up-christmas-cards",
+            "children": [
+              {
+                "handle": "religious-christmas-cards-decor",
+                "label": "Religious"
+              },
+              {
+                "handle": "christmas-light-up-cards",
+                "label": "Christmas Light-Up"
+              },
+              {
+                "handle": "advent-countdown-calendars",
+                "label": "Advent Calendars"
+              },
+              {
+                "handle": "funny-christmas-cards",
+                "label": "Funny"
+              },
+              {
+                "handle": "holiday-ornament-cards",
+                "label": "Ornaments"
+              },
+              {
+                "handle": "boxed-christmas-cards",
+                "label": "Boxed"
+              },
+              {
+                "handle": "christmas-bouquets",
+                "label": "Bouquets"
+              },
+              {
+                "handle": "disney-christmas-cards",
+                "label": "Disney"
+              },
+              {
+                "handle": "star-war-christmas-cards",
+                "label": "Star Wars"
+              },
+              {
+                "handle": "christmas-cards-for-friends",
+                "label": "For Friends"
+              },
+              {
+                "handle": "kids-christmas-cards",
+                "label": "For Kids"
+              },
+              {
+                "handle": "christmas-cards-for-mom",
+                "label": "For Mom"
+              },
+              {
+                "handle": "christmas-tree-cards",
+                "label": "Christmas Trees"
+              },
+              {
+                "handle": "cat-christmas-cards",
+                "label": "Cats"
+              },
+              {
+                "handle": "dog-christmas-cards",
+                "label": "Dogs"
+              },
+              {
+                "handle": "vintage-christmas-cards",
+                "label": "Vintage"
+              },
+              {
+                "handle": "santa-christmas-cards",
+                "label": "Santa"
+              },
+              {
+                "handle": "cute-christmas-cards",
+                "label": "Cute"
+              },
+              {
+                "handle": "beach-christmas-cards",
+                "label": "Coastal Christmas"
+              }
+            ],
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-27",
+              "source": "Vi's screenshots of lovepop.com/collections/pop-up-christmas-cards",
+              "note": "Each handle checked against Constructor; the Religious and Star Wars pages use other Constructor grids"
+            }
+          },
+          {
+            "parent": "religious-christmas-cards-decor",
+            "children": [
+              {
+                "handle": "religious-advent-calendars",
+                "label": "Advent Calendars"
+              },
+              {
+                "handle": "religious-christmas-box-sets-packs",
+                "label": "Box Sets & Packs"
+              },
+              {
+                "handle": "light-up-religious-christmas-cards",
+                "label": "Light-Up"
+              },
+              {
+                "handle": "nativity-christmas-cards",
+                "label": "Nativity Scenes"
+              },
+              {
+                "handle": "angel-christmas-cards",
+                "label": "Angel"
+              }
+            ],
+            "decision": {
+              "decided_by": "Vi",
+              "decided_on": "2026-11-27",
+              "source": "Vi's screenshot of the Religious Christmas page",
+              "note": "Handles matched by title; checked with an offline scan"
+            }
+          }
+        ],
+        "decision": {
+          "decided_by": "Quy tắc gốc",
+          "source": "File quy tắc gốc"
+        }
+      }
+    }
+  ]
+}

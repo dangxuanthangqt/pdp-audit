@@ -1,12 +1,13 @@
 // Undo migration 0001 (the rule tables and odoo_known_values) so a build from before plan 261201 opens the database
 // again: Drizzle only goes forward, and a build that knows only 0000 refuses a database with 0001 applied
 // (IncompatibleSchemaError). Order of a rollback: stop web + worker → `npm run db:rollback-rules` WITH THIS BUILD →
-// git revert. The new build re-applies 0001 later as empty tables and imports the rules again; the history is lost.
+// git revert. The new build re-applies 0001 later as empty tables and seeds the rules again; the history is lost.
 //
 // Refused while the web app answers or a worker holds its lock (it is taken for the duration, so no worker starts
 // meanwhile); refused unless `force` when a change set came from elsewhere than the Python sync, a seed or the app's
-// own schema upgrade (such rules exist only in this database), or after the cutover (the database is then the only
-// copy of the rules). Backup `pre-rules-rollback-*` first; then ONE transaction: drop the tables children first
+// own schema upgrade (such rules exist only in this database); after the cutover (the database is then the only copy
+// of the rules) refused unless `force` AND an `npm run rules:export` file of the current rules version was given (its
+// `rules_version` equals the database's: nothing changed since that export). Backup `pre-rules-rollback-*` first; then ONE transaction: drop the tables children first
 // (foreign keys are on), delete exactly the listed meta keys (no LIKE: `_` is a wildcard), delete the 0001 row of
 // __drizzle_migrations matched by timestamp AND hash.
 
@@ -19,7 +20,7 @@ import { ODOO_VALUES_META_KEYS } from '@/lib/db/schema/odoo-known-values';
 import { RULES_META_KEYS } from '@/lib/db/schema/rules';
 import { acquireWorkerLock, releaseWorkerLock, WorkerLockError } from '@/lib/db/worker-lock';
 import { backupDatabase } from '@/lib/migrate/backup';
-import { isRebuildableRuleSource } from './write-rule-change-set';
+import { isRebuildableRuleSource, readRulesVersion } from './write-rule-change-set';
 
 export const RULES_MIGRATION_TAG = '0001_rules_tables';
 /** Children before parents: `rule_changes` references `rule_change_sets`. */
@@ -32,8 +33,10 @@ export type RollbackResult =
 
 export interface RollbackOptions {
   force?: boolean;
-  /** True once the rules live only in the database (phase 09 passes RULES_SOURCE_OF_TRUTH === 'app'). */
+  /** True once the rules live only in the database (the script passes RULES_SOURCE_OF_TRUTH === 'app'). */
   afterCutover?: boolean;
+  /** `rules_version` of the rules:export file given (--export); null/absent: none given. */
+  exportedRulesVersion?: number | null;
   /** Does the web app answer? The script probes /api/health like the launcher. */
   isWebRunning: () => Promise<boolean>;
   migrationsFolder?: string;
@@ -57,6 +60,18 @@ function bundledRulesMigration(folder: string): { idx: number; hash: string; fol
 function appliedMigrations(h: Pick<DbHandle, 'sqlite'>): Applied[] {
   const exists = h.sqlite.prepare("select 1 from sqlite_master where type = 'table' and name = '__drizzle_migrations'").get();
   return exists ? (h.sqlite.prepare('select hash, created_at from __drizzle_migrations order by id').all() as Applied[]) : [];
+}
+
+/** After the cutover: why not (null = go), see the header. */
+function afterCutoverRefusal(h: Pick<DbHandle, 'db'>, opts: RollbackOptions): string | null {
+  const how = 'run npm run rules:export -- --out <file> first, then again with --force --export <file>';
+  if (!opts.force) return `after the cutover the database is the only copy of the rules: ${how}`;
+  if (opts.exportedRulesVersion === undefined || opts.exportedRulesVersion === null) return `--force after the cutover needs an export of the rules, and there is no export: ${how}`;
+  const current = readRulesVersion(h);
+  if (opts.exportedRulesVersion !== current) {
+    return `the export (rules version ${opts.exportedRulesVersion}) is older than the last rule change (rules version ${current}): ${how}`;
+  }
+  return null;
 }
 
 function foreignSources(h: Pick<DbHandle, 'sqlite'>): string[] {
@@ -89,13 +104,12 @@ export async function rollbackRulesMigration(h: DbHandle, opts: RollbackOptions)
     const foreign = foreignSources(h);
     if (!opts.force && foreign.length) {
       return refuse(
-        `change sets with source ${foreign.join(', ')} exist: those rules are only in this database and the Python sync cannot rebuild them. ` +
+        `change sets with source ${foreign.join(', ')} exist: those rules are only in this database and the seed cannot rebuild them. ` +
           'Export them first, or run again with --force',
       );
     }
-    if (!opts.force && opts.afterCutover) {
-      return refuse('after the cutover the database is the only copy of the rules: export them first, or run again with --force');
-    }
+    const cutoverRefusal = opts.afterCutover ? afterCutoverRefusal(h, opts) : null;
+    if (cutoverRefusal) return refuse(cutoverRefusal);
     const backup = backupDatabase(h.sqlite, { prefix: 'pre-rules-rollback', dir: path.join(path.dirname(h.file), 'backups'), keep: opts.backupKeep });
     const metaKeys = [...RULES_META_KEYS, ...ODOO_VALUES_META_KEYS];
     h.sqlite

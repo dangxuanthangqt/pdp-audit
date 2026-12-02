@@ -39,7 +39,7 @@ describe('createDatabaseRuleSource', () => {
     expect(snap.data).toBeNull();
     expect(snap.version).toBe('0');
     expect(lines(snap.issues)).toEqual([
-      'RULES_EMPTY rules: there are no rules in the database. Ask the developer, or restore the latest backup (developer: run npm run rules:sync)',
+      'RULES_EMPTY rules: there are no rules in the database. Ask the developer, or restore the latest backup (developer: an empty database is filled from rules/rules-seed.json at the next start)',
     ]);
   });
 

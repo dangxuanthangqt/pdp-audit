@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
 import { ListingPager } from '@/components/features/listing/listing-pager';
 import { loadRuleHistory } from '@/components/features/rules-reports/load-rule-standard';
-import { PythonSourceBlock } from '@/components/features/rules-reports/python-source-block';
 import { RuleHistoryTable } from '@/components/features/rules-reports/rule-history-table';
 import { RuleIssuesPanel } from '@/components/features/rules-reports/rule-issues-panel';
 import { RulesPageFrame } from '@/components/features/rules-reports/rules-section-tabs';
@@ -28,7 +27,7 @@ type SearchParams = Record<string, string | string[] | undefined>;
 
 /**
  * /rules/history: what needs attention first (current issues, new Odoo values), then who changed what and when (one
- * set opened with `?set=`), then the Python copies read only. Filters come from the URL and are checked by the loader.
+ * set opened with `?set=`). Filters come from the URL and are checked by the loader.
  */
 export default async function RulesHistoryPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const p = await searchParams;
@@ -61,7 +60,6 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
         {h.changeSets.rows.length ? <RuleHistoryTable history={h} /> : <EmptyState title={t('history.empty')} />}
         <ListingPager basePath="/rules/history" query={query.toString()} page={h.changeSets.page} pages={h.changeSets.pageCount} />
       </Panel>
-      <PythonSourceBlock sources={h.pythonSources} />
     </RulesPageFrame>
   );
 }

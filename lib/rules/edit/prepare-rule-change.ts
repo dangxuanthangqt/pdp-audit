@@ -14,10 +14,9 @@
 // All or nothing: one blocking issue and `canApply` is false; the candidate (when the units could be read) and the
 // difference still come back so the screen can show what the change would do. Warnings never block; info is dropped.
 //
-// Severities are ALWAYS those of the app as the source of the rules (issue-severity.ts `afterCutover`), stricter than
-// today's RULES_SOURCE_OF_TRUTH ('python-copies'). Phase 02 MUST refuse to apply any change while
-// RULES_SOURCE_OF_TRUTH !== 'app': until the cutover the Python copies are the rules, an edit here would be
-// overwritten by the next sync and would make the parallel run disagree.
+// Severities are ALWAYS those of the app as the source of the rules (issue-severity.ts `afterCutover`), which is
+// RULES_SOURCE_OF_TRUTH since the cutover (phase 09). Phase 02 of the editing plan still refuses to apply any change
+// while RULES_SOURCE_OF_TRUTH !== 'app' (a guard for a build from before the cutover).
 
 import { readRuleFile } from '../rule-file/read-rule-file';
 import type { RuleFileScope } from '../rule-file/rule-file-format';

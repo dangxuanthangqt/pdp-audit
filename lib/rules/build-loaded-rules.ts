@@ -10,6 +10,7 @@
 
 import type { CatalogReadResult } from './sources/yaml/read-catalog-yaml';
 import { deepFreeze } from './deep-freeze';
+import { raiseDecisionsChangedSinceCutover } from './history/decisions-changed-since-cutover';
 import type { LoadRulesResult, RuleSet } from './load-all-rules';
 import { sharedUnitKey, type RuleIssue } from './rule-issue';
 import type { RuleSourceSnapshot } from './sources/rule-source';
@@ -75,7 +76,8 @@ export function compileRuleSnapshot(snap: RuleSourceSnapshot, catalog: CatalogRe
     if ('value' in pt) Object.assign(files, pt.value);
     checks.push(...validateRuleSet({ catalog: catalog.rules, data: snap.data }));
   }
-  return deepFreeze({ files: files as Partial<RuleSet>, issues: [...snap.issues, ...checks.map((i) => withSeverity(i))] });
+  const checked = raiseDecisionsChangedSinceCutover(checks.map((i) => withSeverity(i)), snap.appChangesSinceCutover ?? []);
+  return deepFreeze({ files: files as Partial<RuleSet>, issues: [...snap.issues, ...checked] });
 }
 
 /** The result of loadAllRules: `extra` (the import block) first, then the compiled issues. */

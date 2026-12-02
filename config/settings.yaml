@@ -1,9 +1,0 @@
-# Tunable thresholds (see docs/PRICING_RULES.md).
-
-# Old SKU = numeric part of the SKU <= this. Old SKUs may sell below the reference price (permanent sale list).
-# Vi (2026-11-12): the cut-off is only approximate. <= 5000 is safely old; any other SKU priced below the
-# reference is raised as MANUAL (not FAIL) so Vi can check it by hand.
-old_sku_max: 5000
-
-# Wreaths: CP number >= this = "new" wreath price, below = "old" wreath price.
-wreath_new_min: 5000

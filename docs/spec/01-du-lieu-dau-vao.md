@@ -121,7 +121,7 @@ có file mới hơn hoặc yêu cầu nạp lại bằng tay.
 File tải lên được kiểm tra trước, bị từ chối khi: không phải `.xlsx` hợp lệ hoặc quá lớn (quá 100 MB, hoặc quá 200 MB sau
 khi giải nén, hoặc quá 1000 phần); thiếu cột đã ánh xạ; không có sản phẩm nào có SKU (`The export has no product with a SKU.`);
 không có sản phẩm nào Active trên Online Store (`No product is Active on the Online Store: wrong export or wrong columns.`).
-Thiếu cột: `Odoo export is missing mapped column(s): <cột> (for <khóa>), … File: <tên>. Check config/odoo_columns.yaml.` (câu thông báo còn nhắc tên file cũ của công cụ Python; bảng cột nay nằm trong cơ sở dữ liệu, mục 3.3).
+Thiếu cột: `Odoo export is missing mapped column(s): <cột> (for <khóa>), … File: <tên>. Check the Odoo columns on the Rules page (Shared settings, /rules/shared#shared-odoo-columns).` (bảng cột nằm trong cơ sở dữ liệu, mục 3.3; trước ngày chuyển câu này nhắc file `config/odoo_columns.yaml`).
 
 ### 3.2 Cách đọc file
 
@@ -237,31 +237,18 @@ cách thêm/sửa/xoá: [06](06-mo-rong-quy-tac.md). Ở đây là phần nào c
 | Tham số chung `odoo-columns` | bảng cột Odoo: tên cột cho từng trường (mục 3.3) | đọc file Odoo |
 | Tham số chung `seasons` | các dịp, nguồn ngày lễ, từ khóa nhận diện collection, thời gian dữ liệu được coi là cũ | mùa vụ ([05, mục 9](05-ket-qua-review-va-done.md#9-collection-của-một-dịp-lễ-part-a-và-lịch-dịp)) |
 | Tham số chung `collection-children` | danh sách collection con (bubble) nhập tay, chỉ dùng khi chưa đọc được trang cha | quét collection |
-| Lịch sử thay đổi | mỗi lần thay đổi: lúc nào, ai, nguồn (ví dụ "đồng bộ từ Python"), lý do; từng giá trị cũ → mới | tra lại ai đổi gì |
+| Lịch sử thay đổi | mỗi lần thay đổi: lúc nào, ai, nguồn (ví dụ "khởi tạo từ bộ quy tắc gốc", hay "đồng bộ từ Python" trước ngày chuyển), lý do; từng giá trị cũ → mới | tra lại ai đổi gì |
 
 **Không còn file cấu hình nào ngoài cơ sở dữ liệu**: mùa vụ, bubble nhập tay và bảng cột Odoo cũng nằm trong cơ sở dữ
 liệu, có lịch sử như mọi quy tắc khác. Bản sao lưu cơ sở dữ liệu gồm cả quy tắc. **Danh mục quy tắc** (mã, mục đích,
 kết quả có thể ra của từng quy tắc) không nằm trong cơ sở dữ liệu mà nằm cùng chương trình, do lập trình viên giữ
 ([06, mục 3](06-mo-rong-quy-tac.md#3-mã-quy-tắc)).
 
-**Hiện tại (tới ngày chuyển hẳn sang app mới)**: công cụ Python vẫn là nguồn. Chín file quy tắc của nó được chép nguyên
-văn vào thư mục `rules/` và `config/` của app và chỉ là **đầu vào của bước đồng bộ**: app nhập chúng vào cơ sở dữ liệu,
-không đọc chúng khi chấm.
-
-| Bản sao từ Python | Đi vào |
-|---|---|
-| `rules/retail_prices.yaml` | phần giá của hồ sơ; `title-keywords` |
-| `rules/bundle_prices.yaml` | giá gói và giá thẻ kèm bó hoa trong hồ sơ |
-| `rules/naming_rules.yaml` | phần tên của hồ sơ; `naming`; `spelling` (từ cho phép khi kiểm chính tả tên) |
-| `rules/description_rules.yaml` | phần mô tả của hồ sơ; `thresholds` (số từ tối thiểu); `spelling` (từ cho phép khi kiểm chính tả mô tả) |
-| `config/settings.yaml` | `thresholds` |
-| `config/recipient_aliases.yaml` | `recipients` |
-| `config/odoo_columns.yaml` | `odoo-columns` |
-| `config/seasons.yaml` | `seasons` |
-| `config/collection_children.yaml` | `collection-children` |
-
-Nhóm hiển thị của hồ sơ và các quyết định ghi sẵn (ai, ngày, nguồn) không có trong file Python; lập trình viên ghi chúng
-một lần trong một file bổ sung đi kèm bước đồng bộ.
+**Từ ngày chuyển (2026-12-02)** cơ sở dữ liệu của app là nguồn duy nhất của quy tắc. Chín file quy tắc của công cụ
+Python (giá, gói, tên, mô tả, ngưỡng, người nhận, cột Odoo, mùa vụ, bubble nhập tay) không còn trong app: trước ngày
+chuyển chúng được chép vào app và nhập vào cơ sở dữ liệu bằng bước đồng bộ; bước đó đã gỡ. Cơ sở dữ liệu trống (cài mới)
+được khởi tạo từ bộ quy tắc gốc `rules/rules-seed.json` (bộ quy tắc xuất lúc chuyển); cơ sở dữ liệu đã có quy tắc thì
+không bị ghi đè ([06, mục 6.2](06-mo-rong-quy-tac.md#62-hiện-tại-từ-ngày-chuyển-trước-khi-có-màn-hình-sửa)).
 
 ### 6.1 Các tham số và giá trị hiện tại
 

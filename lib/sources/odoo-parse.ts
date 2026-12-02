@@ -27,7 +27,7 @@ export function mapColumns(header: OdooCell[], columns: Record<string, string>, 
   if (missing.length) {
     throw new OdooColumnError(
       `Odoo export is missing mapped column(s): ${missing.map(([key, col]) => `${col} (for ${key})`).join(', ')}` +
-        `. File: ${fileName}. Check config/odoo_columns.yaml.`,
+        `. File: ${fileName}. Check the Odoo columns on the Rules page (Shared settings, /rules/shared#shared-odoo-columns).`,
     );
   }
   return Object.fromEntries(Object.entries(columns).map(([key, col]) => [key, names.indexOf(col)]));

@@ -60,9 +60,7 @@ describe('validateUnitChange', () => {
       'warning NO_PRICE_RULE product-types/gift-wrap › price: audited, but no price rule: its products get NO_REFERENCE',
       'warning NAME_PATTERN_OVERLAP product-types/lovepop-card › name.patterns[={name} Pop-Up Card]: title pattern "{name} Pop-Up Card" is also used by product-types/gift-wrap [related: product-types/gift-wrap]',
     ]);
-    expect(lines(validateUnitChange(m, 'product-types/unassigned', null, { sourceOfTruth: 'python-copies' }))).toEqual([
-      'warning SKIP_LIST_MISMATCH rules › Unassigned: "Unassigned" is in SKIP_CONFIGURATIONS (lib/domain/skip-configurations.ts) but has no product type: add it, not audited',
-    ]);
+    expect(lines(validateUnitChange(m, 'product-types/unassigned', null))).toEqual([]); // the skip list follows the product types
   });
 
   it('the other unit of a cross-unit issue sees it too (related)', () => {

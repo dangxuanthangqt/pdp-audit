@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// The 4 Rules pages (UI plan 261201-1558 phase 10) on a throwaway data dir and the imported Python copies: the shared
+// The 4 Rules pages (UI plan 261201-1558 phase 10) on a throwaway data dir and the seed of the rules: the shared
 // tabs, the anchors every view-model link points at, the expanded product type, the history page blocks (new Odoo
-// values, Python source) and the banner of each rules state. Read only: no text box, no form that writes.
+// values; no original rule files since the cutover) and the banner of each rules state. Read only: no text box, no form that writes.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,7 +9,6 @@ import { screen, within } from '@testing-library/react';
 import { createElement as h, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { closeDb } from '@/lib/db/client';
-import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
 import { rulesImportBlock } from '@/lib/rules/import/rules-import-status';
 import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
 import RulesPage from '@/app/(pages)/rules/page';
@@ -109,15 +108,14 @@ describe('Rules pages', () => {
     await noViolations(view.container);
   }, 60_000);
 
-  it('/rules/history: change sets, current problems, new Odoo values and the 9 Python copies, read only', async () => {
+  it('/rules/history: change sets, current problems and new Odoo values, read only; no original rule files since the cutover', async () => {
     const view = mounted(await RulesHistoryPage(params()));
     expectTabs('Lịch sử');
     expect(screen.getByText('Chưa có thay đổi nào')).toBeTruthy();
     expect(view.container.querySelector('#unknown-odoo-values')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: /Giá trị Odoo mới/ })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: /^File quy tắc gốc \(chỉ xem\)/ })).toBeTruthy();
-    expect(screen.getAllByText('Hợp lệ')).toHaveLength(Object.keys(LEGACY_RULE_COPIES).length);
-    expect(screen.getByLabelText('Nội dung rules/retail_prices.yaml (chỉ đọc)').textContent).toContain('configurations');
+    expect(screen.queryByRole('heading', { level: 2, name: /^File quy tắc gốc/ })).toBeNull();
+    expect(view.container.querySelector('#source-files')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
     await noViolations(view.container);
   }, 60_000);
@@ -140,7 +138,7 @@ describe('Rules pages', () => {
 });
 
 describe('Rules state banner', () => {
-  const technical = ['rules: Rules import failed: boom (developer: fix it, then run npm run rules:sync)'];
+  const technical = ['rules: Stored rules cannot be upgraded: boom (developer: fix the upgrade step, or restore the latest backup of the database)'];
 
   it('stale: the fixed sentence, the technical line to copy', () => {
     mounted(h(RulesStateBanner, { state: { state: 'stale', messageCode: 'RULES_STALE', technical, version: '1' } }));
