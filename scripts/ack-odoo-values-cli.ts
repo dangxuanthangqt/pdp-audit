@@ -2,14 +2,14 @@
 // npm run odoo:ack-values -- --all-new [--note <text>]
 // A developer acknowledges new Odoo values (plan 261201-1055 phase 07) in the app database (PDP_DATA_DIR, default
 // ./data; its path goes to stderr): one UPDATE of the rows still `new`, `ack_source: developer`, then each value it
-// acknowledged is printed. The table has no note column: a note is kept with who acknowledged (`developer — <note>`, one
-// line, at most 200 characters). Vi acknowledges on a page in a later plan.
+// acknowledged is printed. A note goes to `ack_note` (one line, at most 200 characters); `acknowledged_by` is `developer`.
+// A person acknowledges one value on the Rules history page (`ack_source: app`).
 //   exit 0  done (also when nothing was left to acknowledge)   exit 1  failed   exit 2  bad usage
 
 import { closeDb, getDbHandle } from '@/lib/db/client';
 import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { nowIso } from '@/lib/db/time';
-import { acknowledgeOdooValues, ackedBy, odooValueStatus, type AckTarget } from '@/lib/odoo-values/acknowledge-odoo-values';
+import { acknowledgeOdooValues, odooValueStatus, type AckTarget } from '@/lib/odoo-values/acknowledge-odoo-values';
 import { isTrackedOdooField, TRACKED_ODOO_FIELDS } from '@/lib/odoo-values/tracked-odoo-fields';
 import { parseCliFlags } from './parse-cli-flags';
 
@@ -38,7 +38,7 @@ function main(argv: string[]): number {
   console.error(`Database: ${getDbFilePath()}`);
   try {
     const h = getDbHandle();
-    const done = acknowledgeOdooValues(h, parsed.target, { at: nowIso(), by: ackedBy(parsed.note) });
+    const done = acknowledgeOdooValues(h, parsed.target, { at: nowIso(), by: 'developer', note: parsed.note });
     if (done.length || 'allNew' in parsed.target) {
       console.log(`Acknowledged ${done.length} new Odoo value(s).`);
       for (const v of done) console.log(`  ${v.field} = ${JSON.stringify(v.value)}`);

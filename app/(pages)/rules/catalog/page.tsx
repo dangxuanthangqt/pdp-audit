@@ -26,7 +26,7 @@ export default async function RulesCatalogPage() {
   const loaded = await loadRuleCatalog();
   if (loaded.state !== 'ok') return <RulesPageFrame current="catalog"><LoadProblem problem={loaded} /></RulesPageFrame>;
 
-  const { state, areas, issues } = loaded.data;
+  const { state, areas, issues, notesUnreadable, actor, today } = loaded.data;
   const shown = areas.filter((a) => a.rules.length > 0);
   const t = await getTranslations('rules');
   const num = (chunks: ReactNode) => <span className="num text-foreground/70">{chunks}</span>;
@@ -44,7 +44,7 @@ export default async function RulesCatalogPage() {
       {shown.map((a) => (
         <Panel key={a.area} id={areaAnchor(a.area)} className="scroll-mt-24" title={t(`labels.catalogArea.${a.area}`)} hint={t('catalog.hint', { n: a.rules.length, shown: formatInteger(a.rules.length) })}>
           <div className="flex flex-col">
-            {a.rules.map((r) => <RuleCatalogRuleCard key={r.id} rule={r} />)}
+            {a.rules.map((r) => <RuleCatalogRuleCard key={r.id} rule={r} notesUnreadable={notesUnreadable} actor={actor} today={today} />)}
           </div>
         </Panel>
       ))}

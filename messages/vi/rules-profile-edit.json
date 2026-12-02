@@ -219,5 +219,10 @@
     "delete": "Đã xóa hồ sơ",
     "toList": "Về danh sách hồ sơ",
     "keepEditing": "Sửa tiếp"
+  },
+  "fromOdoo": {
+    "title": "Hồ sơ mới cho giá trị Odoo",
+    "body": "{n, plural, other {Cấu hình ''<en>{value}</en>'' có <num>{shown}</num> sản phẩm trong file Odoo đang nạp. Xem lại từng phần rồi xem thay đổi.}}",
+    "bodyNoCount": "Cấu hình ''<en>{value}</en>'' lấy từ giá trị Odoo. Xem lại từng phần rồi xem thay đổi."
   }
 }

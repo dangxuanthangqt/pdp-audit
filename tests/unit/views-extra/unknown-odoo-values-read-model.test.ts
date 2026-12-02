@@ -86,10 +86,10 @@ describe('npm run odoo:ack-values (real process)', () => {
     for (const bad of [[], ['--field', 'colour', '--value', 'x'], ['--all-new', '--field', 'category'], ['--value', 'x']]) expect(run(data, ...bad).status).toBe(2);
     const db = new Database(path.join(data, 'pdp-audit.db'), { readonly: true });
     try {
-      expect(db.prepare('SELECT value, status, ack_source, acknowledged_by FROM odoo_known_values ORDER BY value').all()).toEqual([
-        { value: 'Bluey', status: 'acknowledged', ack_source: 'developer', acknowledged_by: 'developer — new licence, priced like Disney' },
-        { value: 'Grandpa', status: 'acknowledged', ack_source: 'developer', acknowledged_by: `developer — ${'x'.repeat(200)}` },
-        { value: 'Plushpop', status: 'acknowledged', ack_source: 'developer', acknowledged_by: `developer — ${'x'.repeat(200)}` },
+      expect(db.prepare('SELECT value, status, ack_source, acknowledged_by, ack_note FROM odoo_known_values ORDER BY value').all()).toEqual([
+        { value: 'Bluey', status: 'acknowledged', ack_source: 'developer', acknowledged_by: 'developer', ack_note: 'new licence, priced like Disney' },
+        { value: 'Grandpa', status: 'acknowledged', ack_source: 'developer', acknowledged_by: 'developer', ack_note: 'x'.repeat(200) },
+        { value: 'Plushpop', status: 'acknowledged', ack_source: 'developer', acknowledged_by: 'developer', ack_note: 'x'.repeat(200) },
       ]);
     } finally {
       db.close();

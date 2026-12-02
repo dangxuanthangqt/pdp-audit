@@ -7,6 +7,8 @@
 import type { DbHandle } from '@/lib/db/client';
 import { getDbHandle } from '@/lib/db/client';
 import { odooProducts } from '@/lib/db/schema/odoo';
+import { readCatalogNotes, type CatalogNote } from '@/lib/rules/catalog-notes/catalog-notes-store';
+import { webActor } from '@/lib/rules/edit/rule-actor';
 import { loadAllRules, type LoadRulesResult } from '@/lib/rules/load-all-rules';
 import { productTypeUnitKey, sharedUnitKey } from '@/lib/rules/rule-issue';
 import { configurationsWithoutProfile } from '@/lib/rules/standard/configurations-without-profile';
@@ -16,6 +18,7 @@ import {
   historyUnits, parseHistoryFilter, readChangeSet, readChangeSetLeaves, readChangeSets, recentChangesByUnit, type HistoryParams, type SearchParam,
 } from '@/lib/views/rule-history-read-model';
 import { unknownOdooValues } from '@/lib/views/unknown-odoo-values-read-model';
+import { todayInZone } from '@/components/features/rules-edit/profile/load-profile-edit';
 import { guarded, ok, type Loaded } from '@/components/features/shared/load-result';
 import { catalogView, type CatalogView } from './rule-catalog-view-model';
 import { ruleHistoryView, type RuleHistoryView } from './rule-history-view-model';
@@ -34,9 +37,12 @@ export type ProductTypesPage = WithState & ProductTypesView & {
   /** The rows the filter keeps (the same objects as `rows`). */
   shown: ProductTypeRowView[];
 };
-export type CatalogPage = WithState & CatalogView;
+/** `actor` / `today`: who "me" is and the date for the decision box of a note. */
+export type CatalogPage = WithState & CatalogView & { actor: string; today: string };
 export type SharedPage = WithState & SharedUnitsView;
 export type HistoryPage = WithState & RuleHistoryView & {
+  /** The product types a new profile may start from (for "Create profile" on a new Odoo configuration). */
+  profiles: { slug: string; configuration: string }[];
 };
 
 export interface RuleReadDeps {
@@ -60,10 +66,20 @@ export async function loadRuleProductTypes(params: { group?: SearchParam; audit?
   });
 }
 
+/** The notes people wrote on catalog rules; null when the table cannot be read (the cards then say so, the page still shows). */
+function readNotes(deps: RuleReadDeps): Map<string, CatalogNote> | null {
+  try {
+    return readCatalogNotes(deps.handle());
+  } catch (err) {
+    console.error('[catalog-notes] read failed:', err);
+    return null;
+  }
+}
+
 export async function loadRuleCatalog(deps = defaultDeps): Promise<Loaded<CatalogPage>> {
   return guarded(() => {
     const loaded = deps.rules();
-    return ok({ state: rulesStateOf(loaded), ...catalogView({ loaded }) });
+    return ok({ state: rulesStateOf(loaded), ...catalogView({ loaded, notes: readNotes(deps) }), actor: webActor(), today: todayInZone() });
   });
 }
 
@@ -95,6 +111,7 @@ export async function loadRuleHistory(params: HistoryParams = {}, deps = default
     const configurations = h.db.selectDistinct({ cfg: odooProducts.configuration }).from(odooProducts).all().map((r) => r.cfg);
     const issues = [...loaded.issues, ...loaded.catalogIssues, ...configurationsWithoutProfile(loaded.model.units.productTypes, configurations)];
     const view = ruleHistoryView({ filter: checked, rejected, units, page, opened, issues, unknownOdooValues: unknownOdooValues(h, loaded.model.units) });
-    return ok({ state: rulesStateOf(loaded), ...view });
+    const profiles = loaded.model.units.productTypes.map((p) => ({ slug: productTypeSlug(p.configuration), configuration: p.configuration }));
+    return ok({ state: rulesStateOf(loaded), ...view, profiles });
   });
 }

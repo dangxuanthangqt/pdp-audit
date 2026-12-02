@@ -52,7 +52,7 @@ export default async function RulesHistoryPage({ searchParams }: { searchParams:
         </Banner>
       ) : null}
       <RuleIssuesPanel groups={h.issueGroups} />
-      <UnknownOdooValuesBlock data={h.unknownOdooValues} />
+      <UnknownOdooValuesBlock data={h.unknownOdooValues} profiles={h.profiles} />
       <Panel id="change-sets" title={t('history.changeSets')} hint={String(h.changeSets.total)}>
         <Suspense fallback={<Skeleton className="h-16" />}>
           <FilterBar fields={fields} />

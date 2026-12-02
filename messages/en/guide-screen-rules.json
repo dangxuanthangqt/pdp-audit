@@ -2,9 +2,9 @@
   "description": "What the app checks products against, where the rules have problems and which new values Odoo has.",
   "purpose": {
     "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. Reading is the main use: to change one product type press <b>Edit</b> in its row, to change many rules at once import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
-    "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
+    "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors. For a new Odoo value, act right in the <b>New Odoo values</b> block of the <b>History</b> tab: <b>Mark as seen</b> or <b>Create profile</b>.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
-    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. To change a group on the <b>Shared settings</b> tab, press <b>Edit</b> in that group's panel. How it works is in the <b>Edit product type</b> and <b>Edit shared settings</b> parts below.",
+    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. To change a group on the <b>Shared settings</b> tab, press <b>Edit</b> in that group's panel. How it works is in the <b>Edit product type</b> and <b>Edit shared settings</b> parts below. To keep your own note on a rule: press <b>Add note</b> or <b>Edit note</b> in the <b>Your note</b> block of the rule's card, on the <b>Rule catalog</b> tab.",
     "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
     "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
@@ -61,6 +61,7 @@
       "catAreaRow": "A row of buttons by group: <b>Pre-check</b>, <b>Price</b>, <b>Name</b>, <b>Description</b>, <b>Season</b>, <b>Image</b>; the number in brackets is the number of rules. Press one to scroll to that group.",
       "catPreCheck": "Rules checked first, which can give a whole set of items <b>Skipped</b> or <b>Manual check</b>, e.g. a type not audited, a Flash Sale item, a product missing from the Odoo file.",
       "catCard": "One block per rule: its code (such as PRICE-COMPARE), status, English name, the check items it grades (the same names as the check column in a collection), then a sentence on what the rule is for. A link to a rule code opens that exact block.",
+      "catNote": "The <b>Your note</b> block at the foot of each card: your own note on the rule, with a decision (if any), who wrote it and when. Anyone who opens this app sees it. It is not the developer's <b>Decision</b> just above it and it does not change how checks run.",
       "catIssues": "Catalog errors (if any) show at the top of the page and under the rule concerned. They only inform and never stop a scan."
     },
     "controls": {
@@ -68,7 +69,8 @@
       "catOutcomes": "Each row is a possible result (<b>Pass</b>, <b>Fail</b>, <b>Manual check</b>…) and when it happens. This is the quickest place to understand why a check row got its result.",
       "catAppliesTo": "<b>Every audited product type</b>, <b>Product types not audited</b>, or only product types with one price method, with the number of product types. Press it to open the list, press a product type's name to open it in <b>Product types</b>.",
       "catParams": "Settings the rule uses. A button starting with shared: opens the exact key in <b>Shared settings</b> (e.g. the old SKU threshold); a button starting with profile: opens <b>Product types</b>, because the value sits in each product type.",
-      "catParamInvalid": "Shown after a parameter the app cannot read; tell the developer."
+      "catParamInvalid": "Shown after a parameter the app cannot read; tell the developer.",
+      "catNoteEdit": "Opens the editor inside the card. Type the note, optionally fill in the <b>Decision</b> part (who decided, date, source), then save. <b>Delete note</b> only shows when a note exists and asks before deleting."
     },
     "numbers": {
       "catCounts": "The number on the button row and next to a group's name is the number of rules in the group. The number in <b>Applies to</b> is how many product types the rule applies to: general rules apply to every audited product type, price method rules only to audited product types with that method."
@@ -93,7 +95,7 @@
   "history": {
     "blocks": {
       "hiIssues": "Every current error and warning of the rules, grouped by code; the <b>Error</b> group comes before the <b>Warning</b> group. Press a group to see each row; rows link to the exact product type or settings part.",
-      "hiOdoo": "Values in the Odoo file that the rules do not mention yet, and configurations without a product type. The Dashboard brings you here when it reports new values; the small line at the top is the Odoo file in use.",
+      "hiOdoo": "Values in the Odoo file that the rules do not mention yet, and configurations without a product type. The Dashboard brings you here when it reports new values; the small line at the top is the Odoo file in use. Each row has buttons to deal with it at once: <b>Mark as seen</b>, <b>Create profile</b> or a way to the group's form.",
       "hiSets": "Every change to the rules, newest first, 50 per page."
     },
     "columns": {
@@ -101,6 +103,7 @@
       "colValue": "The value exactly as in Odoo.",
       "colProducts": "Products with this value the last time the app saw it; for a configuration without a product type, products in the Odoo file in use.",
       "colNote": "<b>No product type</b>: the configuration is not in <b>Product types</b> yet, so its products give <b>No reference</b> for price and title. <b>New</b>: an Odoo load found a value the rules do not mention; <b>Only in an older load</b>: the file in use no longer has this value.",
+      "colActions": "What can be done with the row: <b>Mark as seen</b> for a new value, <b>Create profile</b> for a configuration, <b>Add to Recipients</b> or <b>Add to Occasions</b> for those two fields. A row that only lacks a product type (not a new value) has no <b>Mark as seen</b>.",
       "colId": "The change set's number.",
       "colAt": "When the change was recorded.",
       "colActor": "Who made the change. An automatic fill or upgrade shows the system's name instead of a person.",
@@ -110,6 +113,9 @@
       "colOpen": "Shows the details of that set right under the row; press <b>Close</b> to fold it. One change set can be open at a time."
     },
     "controls": {
+      "ctlOdooSeen": "Opens a confirmation: the value will no longer show in this block or in the Dashboard banner, and no check result changes. There is an optional note box. The app has no undo button, so look before you press.",
+      "ctlOdooCreate": "Only on a <b>Configuration</b> row. Choose the profile to start from (suggestions with a similar name, a search over every profile, or a blank one), then open the add-profile page with the configuration filled in.",
+      "ctlOdooShared": "On a <b>Recipient</b> or <b>Occasion</b> row: opens that group's form; you type the value into the rules there.",
       "ctlUnit": "Choose a product type or shared settings part (type to search) to see only the changes that touch it; opened details then show only that part.",
       "ctlSource": "Shows only the changes from one source.",
       "ctlPager": "<b>Previous page</b> and <b>Next page</b> appear only when there are more than 50 change sets."
@@ -121,8 +127,9 @@
     },
     "states": {
       "hiNoIssues": "The rules have no errors or warnings; nothing to do.",
-      "hiNewValues": "There are rows in <b>New Odoo values</b>: if one is a real item to check (above all a <b>No product type</b> row), ask the developer to add rules. Until then, those products give <b>No reference</b>.",
+      "hiNewValues": "There are rows in <b>New Odoo values</b>: if one is a real item to check, add it to the rules (<b>Create profile</b> for a configuration, the group's form for recipients and occasions) or press <b>Mark as seen</b> if it needs no rule. A <b>No product type</b> row stays until a profile exists, and its products give <b>No reference</b> until then.",
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
+      "hiOdooNotLoaded": "When the block says <b>No Odoo file loaded</b>, no Odoo file has been loaded yet, so no value can be compared. Load a file under <b>Data sources · Jobs</b>.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
       "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered."
     }
@@ -154,7 +161,8 @@
       "peConflict": "Someone changed the rules after you opened the page. Press <b>Open the new version</b>; what you typed is not kept.",
       "peTaken": "This code already has a profile. Press <b>Open that profile</b> to edit it instead of adding a new one.",
       "peRename": "Renaming the configuration changes the code: the old profile is deleted and a new one added; the next step shows how many products are affected.",
-      "peDone": "<b>See it in the History</b> shows the change just recorded, with its reason."
+      "peDone": "<b>See it in the History</b> shows the change just recorded, with its reason.",
+      "peFromOdoo": "An add page opened from an Odoo value shows the banner <b>New profile for an Odoo value</b>: the configuration is filled in; review each part, then press <b>Review the changes</b>."
     }
   },
   "sharedEdit": {

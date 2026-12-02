@@ -6,6 +6,7 @@
 import { parseCatalogParam, type ProfileSection } from '@/lib/rules/catalog/catalog-params';
 import { CATALOG_AREAS, type CatalogArea, type CatalogOutcome, type CatalogRule } from '@/lib/rules/catalog/catalog-schema';
 import { ruleAppliesTo } from '@/lib/rules/catalog/rule-applies-to';
+import type { CatalogNote } from '@/lib/rules/catalog-notes/catalog-notes-store';
 import type { Decision } from '@/lib/rules/decision-schema';
 import type { LoadRulesResult } from '@/lib/rules/load-all-rules';
 import { catalogUnitKey } from '@/lib/rules/rule-issue';
@@ -38,10 +39,14 @@ export interface CatalogRuleView {
   productTypes: { slug: string; configuration: string; href: string }[];
   params: CatalogParamView[];
   decision: Decision;
+  /** The note a person wrote on this rule in the app (not the developer's decision above); null: none. */
+  note: Pick<CatalogNote, 'note' | 'decision' | 'updatedAt' | 'updatedBy'> | null;
   issues: IssueView[];
 }
 
 export interface CatalogView {
+  /** The notes could not be read: every card says so in place of its note (the page still shows). */
+  notesUnreadable: boolean;
   /** Every area in fixed order, rules by `order`. */
   areas: { area: CatalogArea; rules: CatalogRuleView[] }[];
   /** Problems of the catalog as a whole or of a catalog file (shown, never blocking). */
@@ -61,7 +66,8 @@ function appliesToView(rule: CatalogRule): AppliesToView {
   return 'audited' in at ? { kind: 'not-audited' } : { kind: 'price-method', method: at.price_method };
 }
 
-export function catalogView({ loaded }: { loaded: Pick<LoadRulesResult, 'issues' | 'catalogIssues' | 'model'> }): CatalogView {
+/** `notes`: the notes by rule code (none by default); null when they could not be read. */
+export function catalogView({ loaded, notes = new Map() }: { loaded: Pick<LoadRulesResult, 'issues' | 'catalogIssues' | 'model'>; notes?: ReadonlyMap<string, CatalogNote> | null }): CatalogView {
   const { catalog, units } = loaded.model;
   // `catalog/<ID>`, the whole `catalog`, a `catalog-file/<name>`
   const issues = [...loaded.catalogIssues, ...loaded.issues].filter((i) => isShownIssue(i) && i.unit.startsWith('catalog'));
@@ -72,10 +78,11 @@ export function catalogView({ loaded }: { loaded: Pick<LoadRulesResult, 'issues'
       const slug = productTypeSlug(pt.configuration);
       return { slug, configuration: pt.configuration, href: productTypeHref(slug) };
     }),
-    params: rule.params.map(catalogParamView), decision: rule.decision,
+    params: rule.params.map(catalogParamView), decision: rule.decision, note: notes?.get(rule.id) ?? null,
     issues: issues.filter((i) => i.unit === catalogUnitKey(rule.id)).map(toIssueView),
   });
   return {
+    notesUnreadable: notes === null,
     areas: CATALOG_AREAS.map((area) => ({ area, rules: catalog.filter((r) => r.area === area).sort((a, b) => a.order - b.order).map(ruleView) })),
     issues: issues.filter((i) => !catalog.some((r) => i.unit === catalogUnitKey(r.id))).map(toIssueView),
   };

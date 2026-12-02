@@ -2,9 +2,9 @@
   "description": "Xem app đang chấm sản phẩm theo quy tắc nào, quy tắc đang lỗi ở đâu và Odoo có giá trị gì mới.",
   "purpose": {
     "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Xem là chính: đổi một hồ sơ thì bấm <b>Sửa</b> trong dòng của nó, đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
-    "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
+    "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi. Giá trị Odoo mới thì bấm ngay ở khung <b>Giá trị Odoo mới</b> của thẻ <b>Lịch sử</b>: <b>Đã xem</b> hoặc <b>Tạo hồ sơ</b>.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
-    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Muốn đổi một nhóm ở thẻ <b>Cấu hình chung</b>, bấm <b>Sửa</b> trong khung của nhóm đó. Cách làm ở các phần <b>Sửa hồ sơ sản phẩm</b> và <b>Sửa cấu hình chung</b> bên dưới.",
+    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Muốn đổi một nhóm ở thẻ <b>Cấu hình chung</b>, bấm <b>Sửa</b> trong khung của nhóm đó. Cách làm ở các phần <b>Sửa hồ sơ sản phẩm</b> và <b>Sửa cấu hình chung</b> bên dưới. Muốn ghi chú riêng cho một quy tắc: bấm <b>Thêm ghi chú</b> hoặc <b>Sửa ghi chú</b> trong khối <b>Ghi chú của bạn</b> ở thẻ của quy tắc, thẻ <b>Danh mục quy tắc</b>.",
     "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
     "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
@@ -61,6 +61,7 @@
       "catAreaRow": "Hàng nút theo nhóm: <b>Kiểm trước</b>, <b>Giá</b>, <b>Tên</b>, <b>Mô tả</b>, <b>Mùa vụ</b>, <b>Ảnh</b>; số trong ngoặc là số quy tắc. Bấm để cuộn tới nhóm đó.",
       "catPreCheck": "Các quy tắc xét trước, có thể cho cả loạt mục ra <b>Bỏ qua</b> hay <b>Kiểm thủ công</b>, ví dụ loại không audit, hàng Flash Sale, sản phẩm không có trong file Odoo.",
       "catCard": "Mỗi quy tắc một khối: mã (như PRICE-COMPARE), trạng thái, tên tiếng Anh, các mục check nó chấm (đúng tên ở cột check trong collection), rồi một câu nói quy tắc để làm gì. Link tới mã quy tắc mở đúng khối đó.",
+      "catNote": "Khối <b>Ghi chú của bạn</b> ở cuối mỗi thẻ: ghi chú riêng của bạn về quy tắc, kèm quyết định (nếu có), ai ghi và ngày nào. Ai mở app này cũng thấy. Nó không phải <b>Quyết định</b> của lập trình viên ngay trên đó và không đổi cách kiểm tra.",
       "catIssues": "Lỗi của danh mục (nếu có) hiện ở đầu trang và dưới quy tắc bị lỗi. Chúng chỉ để báo, không làm dừng quét."
     },
     "controls": {
@@ -68,7 +69,8 @@
       "catOutcomes": "Mỗi dòng là một kết quả có thể ra (<b>Đạt</b>, <b>Lỗi</b>, <b>Kiểm thủ công</b>…) và khi nào ra. Đây là chỗ đọc nhanh nhất để hiểu vì sao một dòng check ra kết quả ấy.",
       "catAppliesTo": "<b>Mọi hồ sơ audit</b>, <b>Hồ sơ không audit</b>, hoặc chỉ hồ sơ có một cách tính giá, kèm số hồ sơ. Bấm để mở danh sách, bấm tên một hồ sơ để mở nó ở <b>Hồ sơ sản phẩm</b>.",
       "catParams": "Thiết lập quy tắc dùng tới. Nút bắt đầu bằng shared: mở đúng khoá ở <b>Cấu hình chung</b> (ví dụ ngưỡng SKU cũ); nút bắt đầu bằng profile: mở <b>Hồ sơ sản phẩm</b>, vì giá trị nằm trong từng hồ sơ.",
-      "catParamInvalid": "Hiện sau tham số app không đọc được; báo lập trình viên."
+      "catParamInvalid": "Hiện sau tham số app không đọc được; báo lập trình viên.",
+      "catNoteEdit": "Mở ô sửa ngay trong thẻ. Gõ ghi chú, có thể điền phần <b>Quyết định</b> (người quyết, ngày, nguồn), rồi lưu. <b>Xóa ghi chú</b> chỉ hiện khi đã có ghi chú và hỏi lại trước khi xóa."
     },
     "numbers": {
       "catCounts": "Số ở hàng nút và cạnh tên nhóm là số quy tắc của nhóm. Số ở <b>Áp dụng cho</b> là số hồ sơ quy tắc áp vào: quy tắc chung áp cho mọi hồ sơ có audit, quy tắc theo cách tính giá chỉ áp cho hồ sơ audit có đúng cách đó."
@@ -93,7 +95,7 @@
   "history": {
     "blocks": {
       "hiIssues": "Mọi lỗi và cảnh báo hiện có của quy tắc, gộp theo mã; nhóm <b>Lỗi</b> đứng trước nhóm <b>Cảnh báo</b>. Bấm một nhóm để xem từng dòng; dòng có link tới đúng hồ sơ hay phần cấu hình.",
-      "hiOdoo": "Giá trị trong file Odoo mà quy tắc chưa nhắc tới, và cấu hình chưa có hồ sơ. Dashboard dẫn tới đây khi báo có giá trị mới; dòng nhỏ đầu khung là file Odoo đang nạp.",
+      "hiOdoo": "Giá trị trong file Odoo mà quy tắc chưa nhắc tới, và cấu hình chưa có hồ sơ. Dashboard dẫn tới đây khi báo có giá trị mới; dòng nhỏ đầu khung là file Odoo đang nạp. Mỗi dòng có nút để xử lý ngay: <b>Đã xem</b>, <b>Tạo hồ sơ</b> hoặc đường tới form nhóm.",
       "hiSets": "Mọi lần quy tắc được đổi, mới nhất ở trên, 50 lần một trang."
     },
     "columns": {
@@ -101,6 +103,7 @@
       "colValue": "Giá trị đúng như trong Odoo.",
       "colProducts": "Số sản phẩm mang giá trị này lần gần nhất app thấy nó; với cấu hình chưa có hồ sơ là số sản phẩm trong file Odoo đang nạp.",
       "colNote": "<b>Chưa có hồ sơ</b>: cấu hình chưa có ở <b>Hồ sơ sản phẩm</b>, sản phẩm của nó ra <b>Thiếu tham chiếu</b> ở giá và tên. <b>Mới</b>: lần nạp Odoo thấy giá trị mà quy tắc chưa nhắc; <b>Chỉ ở lần nạp cũ</b>: file đang nạp không còn giá trị này.",
+      "colActions": "Việc có thể làm với dòng: <b>Đã xem</b> cho giá trị mới, <b>Tạo hồ sơ</b> cho cấu hình, <b>Thêm vào Người nhận</b> hoặc <b>Thêm vào Dịp</b> cho hai trường đó. Dòng chỉ thiếu hồ sơ (không phải giá trị mới) không có <b>Đã xem</b>.",
       "colId": "Số thứ tự lần thay đổi.",
       "colAt": "Lúc ghi lần thay đổi.",
       "colActor": "Ai đổi. Lần nạp hoặc nâng cấp tự động ghi tên hệ thống thay cho tên người.",
@@ -110,6 +113,9 @@
       "colOpen": "Hiện chi tiết lần đó ngay dưới dòng; bấm <b>Đóng</b> để thu lại. Mỗi lúc mở được một lần thay đổi."
     },
     "controls": {
+      "ctlOdooSeen": "Mở hộp xác nhận: giá trị sẽ không hiện ở khung này và ở banner Dashboard nữa, kết quả kiểm tra không đổi. Có ô ghi chú, không bắt buộc. App không có nút hoàn lại, nên xem kỹ trước khi bấm.",
+      "ctlOdooCreate": "Chỉ ở dòng <b>Cấu hình</b>. Chọn hồ sơ để bắt đầu (gợi ý hồ sơ giống tên, tìm trong mọi hồ sơ, hoặc hồ sơ trống) rồi mở trang thêm hồ sơ với cấu hình đã điền sẵn.",
+      "ctlOdooShared": "Ở dòng <b>Người nhận</b> hoặc <b>Dịp</b>: mở form của nhóm đó; bạn gõ giá trị vào quy tắc ở đấy.",
       "ctlUnit": "Chọn một hồ sơ hay phần cấu hình chung (gõ để tìm) để chỉ xem các lần đổi có chạm tới nó; mở chi tiết cũng chỉ hiện phần đó.",
       "ctlSource": "Chỉ xem các lần đổi từ một nguồn.",
       "ctlPager": "<b>Trang trước</b> và <b>Trang sau</b> chỉ hiện khi có hơn 50 lần thay đổi."
@@ -121,8 +127,9 @@
     },
     "states": {
       "hiNoIssues": "Quy tắc không có lỗi hay cảnh báo nào; không cần làm gì.",
-      "hiNewValues": "Có dòng ở <b>Giá trị Odoo mới</b>: nếu đó là hàng thật cần kiểm (nhất là dòng <b>Chưa có hồ sơ</b>), báo lập trình viên bổ sung quy tắc. Tới khi có quy tắc, sản phẩm đó ra <b>Thiếu tham chiếu</b>.",
+      "hiNewValues": "Có dòng ở <b>Giá trị Odoo mới</b>: nếu là hàng thật cần kiểm, thêm vào quy tắc (<b>Tạo hồ sơ</b> cho cấu hình, form nhóm cho người nhận và dịp) hoặc bấm <b>Đã xem</b> nếu không cần quy tắc. Dòng <b>Chưa có hồ sơ</b> cho tới khi có hồ sơ thì sản phẩm của nó ra <b>Thiếu tham chiếu</b>.",
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
+      "hiOdooNotLoaded": "Khung ghi <b>Chưa nạp file Odoo</b> thì chưa có file Odoo nào được nạp, nên chưa so được giá trị nào. Nạp file ở <b>Nguồn dữ liệu · Jobs</b>.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
       "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc."
     }
@@ -154,7 +161,8 @@
       "peConflict": "Có người sửa quy tắc sau lúc bạn mở trang. Bấm <b>Mở lại bản mới</b>; phần bạn đã gõ không được giữ.",
       "peTaken": "Mã này đã có hồ sơ. Bấm <b>Mở hồ sơ đó</b> để sửa hồ sơ ấy thay vì thêm mới.",
       "peRename": "Đổi tên cấu hình đổi cả mã: hồ sơ cũ bị xóa, hồ sơ mới được thêm; xem số sản phẩm bị ảnh hưởng ở bước sau.",
-      "peDone": "<b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do."
+      "peDone": "<b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do.",
+      "peFromOdoo": "Trang thêm mở từ một giá trị Odoo có banner <b>Hồ sơ mới cho giá trị Odoo</b>: cấu hình đã điền sẵn, xem lại từng phần rồi bấm <b>Xem thay đổi</b>."
     }
   },
   "sharedEdit": {

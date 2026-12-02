@@ -32,6 +32,7 @@ export const RULES_PROFILE_EDIT_GUIDE_PART: GuidePart = {
       { id: 'peCheck' },
       { id: 'peConflict', label: { key: 'rulesProfileEdit.conflict.titleUnknown' } },
       { id: 'peTaken' },
+      { id: 'peFromOdoo', label: { key: 'rulesProfileEdit.fromOdoo.title' } },
       { id: 'peRename', label: { key: 'rulesProfileEdit.rename.title' } },
       { id: 'peDone', label: { key: 'rulesProfileEdit.done.edit' }, to: '/rules/history' },
     ],

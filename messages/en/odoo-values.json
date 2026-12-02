@@ -33,11 +33,17 @@
       "field": "Field",
       "value": "Value",
       "products": "Products",
-      "note": "Note"
+      "note": "Note",
+      "actions": "Actions"
     },
     "noProfile": "No product type",
     "isNew": "New",
     "oldOnly": "Only in an older load",
-    "empty": "No new Odoo values"
+    "empty": "No new Odoo values",
+    "notLoaded": {
+      "title": "No Odoo file loaded",
+      "body": "Load an Odoo file under Data sources and new values will show here.",
+      "link": "Open Data sources"
+    }
   }
 }

@@ -2,15 +2,15 @@ import type Database from 'better-sqlite3';
 import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 // Values seen in the taxonomy fields of the Odoo exports (plan 261201 phase 07 reports the new ones). Not a scoring
-// rule, so changes here never go to `rule_changes`. A row is either `new` or `acknowledged` (by a baseline or a
-// developer, later Vi on a page); the statuses are checked in code, not by a CHECK constraint, so later plans add values.
+// rule, so changes here never go to `rule_changes`. A row is either `new` or `acknowledged` (by a baseline, a
+// developer or a person in the app); the statuses are checked in code, not by a CHECK constraint, so later plans add values.
 //
 // Only one write touches a seen value: recordOdooValueSightings below. It never changes `status` or the
 // acknowledgement columns of an existing row, because acknowledging runs in another process (a CLI) and must not be
 // undone by a concurrent Odoo load.
 
 export const ODOO_VALUE_STATUSES = ['new', 'acknowledged'] as const;
-export const ODOO_ACK_SOURCES = ['baseline', 'developer'] as const;
+export const ODOO_ACK_SOURCES = ['baseline', 'developer', 'app'] as const;
 
 export const odooKnownValues = sqliteTable(
   'odoo_known_values',
@@ -27,7 +27,7 @@ export const odooKnownValues = sqliteTable(
     acknowledgedAt: text('acknowledged_at'),
     acknowledgedBy: text('acknowledged_by'),
     ackSource: text('ack_source', { enum: ODOO_ACK_SOURCES }),
-    /** Why a person acknowledged the value (migration 0002; written by phase 07 of the rule editing plan). */
+    /** Why a person acknowledged the value (migration 0002; a note of the CLI or of the app). */
     ackNote: text('ack_note'),
   },
   (t) => [primaryKey({ columns: [t.field, t.value] })],

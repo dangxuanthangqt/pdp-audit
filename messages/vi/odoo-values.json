@@ -33,11 +33,17 @@
       "field": "Trường",
       "value": "Giá trị",
       "products": "Sản phẩm",
-      "note": "Ghi chú"
+      "note": "Ghi chú",
+      "actions": "Việc làm"
     },
     "noProfile": "Chưa có hồ sơ",
     "isNew": "Mới",
     "oldOnly": "Chỉ ở lần nạp cũ",
-    "empty": "Không có giá trị Odoo mới"
+    "empty": "Không có giá trị Odoo mới",
+    "notLoaded": {
+      "title": "Chưa nạp file Odoo",
+      "body": "Nạp file Odoo ở Nguồn dữ liệu thì giá trị mới mới hiện ở đây.",
+      "link": "Mở Nguồn dữ liệu"
+    }
   }
 }
