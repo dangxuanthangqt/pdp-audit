@@ -8,6 +8,7 @@ import { makeHolidaysJob } from './jobs/holidays';
 import { makeImageImportJob } from './jobs/image-import';
 import { makeImagePrepareJob } from './jobs/image-prepare';
 import { makeOdooLoadJob } from './jobs/odoo-load';
+import { makeRulesImpactJob } from './jobs/rules-impact';
 import { makeCheckJob, makeScanJob } from './jobs/scan';
 import { makeSeasonJob } from './jobs/season';
 
@@ -63,6 +64,7 @@ export const handlers: HandlerRegistry = {
   holidays: makeHolidaysJob(),
   'check-access': makeCheckAccessJob(),
   'odoo-load': makeOdooLoadJob(),
+  'rules-impact': makeRulesImpactJob(),
   // phase 09
   'image-prepare': makeImagePrepareJob(),
   'image-import': makeImageImportJob(),

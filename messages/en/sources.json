@@ -79,6 +79,7 @@
     "checkAccess": "Check access",
     "odooValidate": "Check Odoo file",
     "odooLoad": "Load Odoo file",
+    "rulesImpact": "Rule impact preview",
     "imagePrepare": "Prepare image check",
     "imageImport": "Import image check results"
   },
