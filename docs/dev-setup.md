@@ -26,7 +26,7 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 | `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
 | `npm run start:all [-- --build] [-- --no-browser]` | The launcher (`scripts/start.ts`, what `Start PDP Audit.bat` runs): migrate, build if there is none, web + worker, browser. See [Launcher](#launcher-start-pdp-auditbat-and-npm-run-startall) |
 | `npm run worker:unlock [-- --force]` | Clear a worker lock left by a crash or a reboot, see [Worker](#worker) |
-| `npm run build` | `next build`. Needs network: `next/font` downloads Montserrat, Fira Sans and Fira Code from Google at build time (see `docs/design-system.md`) |
+| `npm run build` | `next build`. Needs network: `next/font` downloads Inter from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Required suites only (`vitest.required.ts`, list below); this is the CI gate. Includes the parity suites (`tests/parity`): the committed sample always, the full golden set too where `tests/fixtures/golden/large/` exists (whole run ~35 s) |
 | `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. All of them pass since phase 09 (the last red ones were the 8 image-check tests); anything red is a regression |
