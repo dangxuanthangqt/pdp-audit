@@ -6,8 +6,8 @@
 // set is valid. The 3 data-loading parts are read on their own unit (UNITS_BY_JOB): the Odoo column table
 // (`shared/odoo-columns`, the Odoo load), the seasons (`shared/seasons`, season pages and the holiday job) and the manual
 // bubble lists (`shared/collection-children`, the catalog job), like each file was on its own before. A part that is
-// missing or blocked throws RuleUnitError naming the unit and the field. The old file loaders (a path each) are
-// lib/rules/legacy/load-legacy-rule-files.ts, for the importer and the read-only "Python source" view only.
+// missing or blocked throws RuleUnitError naming the unit and the field. The skip list (product types not audited) is
+// lib/rules/skip-configurations.ts.
 
 import { loadAllRules, ruleFileResult, type LoadRulesResult, type RuleSet } from './load-all-rules';
 import { RuleUnitError } from './rule-unit-error';

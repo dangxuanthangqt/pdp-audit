@@ -1,17 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { formatIssue, type RuleIssue } from '@/lib/rules/rule-issue';
-import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
-import { loadLegacyBundlePrices, loadLegacyNamingRules, loadLegacyRetailPrices } from '@/lib/rules/legacy/load-legacy-rule-files';
+import { compileStandardRules } from '@/lib/rules/standard/compile-standard-rules';
 import { parseProductType, parseSharedUnit, parseStandardRuleData } from '@/lib/rules/standard/parse-standard-units';
 import { productTypeSlug } from '@/lib/rules/standard/product-type-slug';
 import { SHARED_UNIT_NAMES } from '@/lib/rules/standard/schemas-shared';
 import pinned from '../../fixtures/rules-standard/real-configuration-slugs.json';
+import { seedRuleModel } from '../../helpers/seed-rule-model';
 import { minimalModelInput } from './standard-minimal-fixture';
 
-// The survey reads the Python copies themselves (the model must accept every shape they hold).
-const loadRetailPricesFile = () => loadLegacyRetailPrices(LEGACY_RULE_COPIES.retailPrices);
-const loadNamingRules = () => loadLegacyNamingRules(LEGACY_RULE_COPIES.namingRules);
-const loadBundlePrices = () => loadLegacyBundlePrices(LEGACY_RULE_COPIES.bundlePrices);
+// The survey reads the old-format objects compiled from the seed (since the cutover there are no original rule files):
+// the checkers' input must keep every shape it held at the cutover, and no other.
+const compiled = () => compileStandardRules(seedRuleModel());
+const loadRetailPricesFile = () => compiled().retailPrices;
+const loadNamingRules = () => compiled().namingRules;
+const loadBundlePrices = () => compiled().bundlePrices;
 
 const lines = (issues: readonly RuleIssue[]) => issues.map(formatIssue);
 const issuesOf = (r: { value: unknown } | { issues: RuleIssue[] }) => ('issues' in r ? r.issues : []);
@@ -50,7 +52,7 @@ describe('product type slug', () => {
   });
 });
 
-describe('the shape survey (phase 02) still covers every shape in the real rule files', () => {
+describe('the shape survey (phase 02) still covers every shape in the real rules (the seed, compiled)', () => {
   // Combination of keys per configuration, as measured on 2026-12-01. A new combination means the model (and the
   // importer of phase 04) must learn it first: extend the survey table, the schema and this list together.
   const RETAIL = new Set([

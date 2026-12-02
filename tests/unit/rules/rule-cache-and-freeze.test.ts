@@ -13,7 +13,7 @@ beforeEach(() => clearRuleFileCache());
 const file = (name: string) => path.join(dir, name);
 const PINNED = new Date('2026-01-01T00:00:00.000Z'); // a whole-millisecond mtime survives utimes() exactly
 
-describe('cached rule values are deep-frozen (Python copies; a caller must not corrupt the cache)', () => {
+describe('cached rule values are deep-frozen (a caller must not corrupt the cache)', () => {
   it('throws on assignment to nested objects and arrays', () => {
     const retail = loadRetailPricesFile();
     const card = retail.configurations['Lovepop Card']!;

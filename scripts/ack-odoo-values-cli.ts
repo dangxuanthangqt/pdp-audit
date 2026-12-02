@@ -11,7 +11,7 @@ import { getDbFilePath, loadLocalEnv } from '@/lib/db/paths';
 import { nowIso } from '@/lib/db/time';
 import { acknowledgeOdooValues, ackedBy, odooValueStatus, type AckTarget } from '@/lib/odoo-values/acknowledge-odoo-values';
 import { isTrackedOdooField, TRACKED_ODOO_FIELDS } from '@/lib/odoo-values/tracked-odoo-fields';
-import { parseCliFlags } from './rules-sync/parse-cli-flags';
+import { parseCliFlags } from './parse-cli-flags';
 
 const USAGE = [
   'usage: npm run odoo:ack-values -- --field <field> --value <value> [--note <text>]',

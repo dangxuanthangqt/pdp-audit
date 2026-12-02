@@ -8,7 +8,7 @@
 //   a row that cannot be read or upgraded → its issue, nothing written (not even the rows that did upgrade)
 //
 // Rows already at the current version are left alone, even when they are broken: the database source reports those.
-// Runs before any import (phase 04 `ensureRulesCurrent`), because applyRuleChangeSet refuses older rows.
+// Runs before the seed of an empty database (`ensureRulesSeeded`), because applyRuleChangeSet refuses older rows.
 
 import type { DbHandle } from '@/lib/db/client';
 import { nowIso } from '@/lib/db/time';

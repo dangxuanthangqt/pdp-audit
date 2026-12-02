@@ -4,7 +4,7 @@
 // once, at its first place (page first, then the bubbles in their order).
 
 import type { DbHandle } from '@/lib/db/client';
-import { isSkippedConfiguration } from '@/lib/domain/skip-configurations';
+import { currentSkipConfigurations, isSkippedConfiguration } from '@/lib/rules/skip-configurations';
 import type { ProductRecord } from '@/lib/domain/product';
 import { casefold } from '@/lib/py-compat/casefold';
 import { childrenOf } from '@/lib/scan/bubbles';
@@ -40,9 +40,10 @@ export function selectFromRows(h: DbHandle, all: ProductRecord[], opts: SelectOp
   if (opts.onlySentiment) rows = rows.filter(isSentiment);
   const skipped: SkipCounts = { done: 0, configuration: 0, already_checked: 0, no_images: 0 };
   let out: ProductRecord[] = [];
+  const skip = currentSkipConfigurations();
   for (const p of rows) {
     if (isDone(h, productKey(p))) skipped.done += 1;
-    else if (isSkippedConfiguration(p.odoo?.product_configuration)) skipped.configuration += 1;
+    else if (isSkippedConfiguration(p.odoo?.product_configuration, skip)) skipped.configuration += 1;
     else if (!opts.recheck && !imageNeedsCheck(h.db, p)) skipped.already_checked += 1;
     else if (!p.image_urls?.length) skipped.no_images += 1;
     else out.push(p);

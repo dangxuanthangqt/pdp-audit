@@ -1,8 +1,8 @@
-// The Odoo load reads its column table from the rule unit shared/odoo-columns (phase 06): what the file of the Python
-// copy said, now from the database. Python's rules hold 1:1 (controller decision 3): a missing record_id or bundle
+// The Odoo load reads its column table from the rule unit shared/odoo-columns (phase 06): what the original rule file
+// said, now from the database. Python's rules hold 1:1 (controller decision 3): a missing record_id or bundle
 // component column blocks the load (Python stops with a KeyError), any other missing field is a warning that never
-// blocks it. A header the export does not have fails with the same OdooColumnError sentence as before (it still names
-// config/odoo_columns.yaml until the cutover).
+// blocks it. A header the export does not have fails with the OdooColumnError sentence, which since the cutover points
+// at the Odoo columns on the Rules page instead of config/odoo_columns.yaml (deviation recorded).
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadAllRules } from '@/lib/rules/load-all-rules';
@@ -53,10 +53,10 @@ describe('Odoo columns from the database', () => {
     expect(() => new XlsxOdooSource({ path: 'x.xlsx' })).toThrow(/^shared\/odoo-columns › columns: no column for record_id: /);
   });
 
-  it('a header the export does not have: the same OdooColumnError sentence as before', async () => {
+  it('a header the export does not have: the OdooColumnError sentence names the Rules page', async () => {
     useColumns(columnsWith((cols) => cols.map((c) => (c.field === 'sku' ? { ...c, header: 'Internal Reference (renamed)' } : c))));
     const file = await exportFile();
-    const expected = `Odoo export is missing mapped column(s): Internal Reference (renamed) (for sku). File: ${path.basename(file)}. Check config/odoo_columns.yaml.`;
+    const expected = `Odoo export is missing mapped column(s): Internal Reference (renamed) (for sku). File: ${path.basename(file)}. Check the Odoo columns on the Rules page (Shared settings, /rules/shared#shared-odoo-columns).`;
     await expect(new XlsxOdooSource({ path: file }).load()).rejects.toThrow(new OdooColumnError(expected));
     expect(await validateOdooFile(file)).toMatchObject({ status: 'rejected', errors: [expected] });
   });

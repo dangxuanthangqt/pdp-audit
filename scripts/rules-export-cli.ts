@@ -14,7 +14,7 @@ import { nowIso } from '@/lib/db/time';
 import { writeRuleFile } from '@/lib/rules/rule-file/write-rule-file';
 import { formatIssue } from '@/lib/rules/rule-issue';
 import { createDatabaseRuleSource } from '@/lib/rules/sources/database-rule-source';
-import { parseCliFlags } from './rules-sync/parse-cli-flags';
+import { parseCliFlags } from './parse-cli-flags';
 
 const USAGE = 'usage: npm run rules:export [-- --out <file>] [--exported-at <YYYY-MM-DDTHH:MM:SS>]';
 const LOCAL_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/;

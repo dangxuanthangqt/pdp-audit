@@ -5,7 +5,6 @@ import {
 } from '@/lib/domain/check-items';
 import { NOT_SET_VALUES, ODOO_COMPONENT_FIELDS, ODOO_RECORD_FIELDS } from '@/lib/domain/odoo-product';
 import { productKey } from '@/lib/domain/product';
-import { isSkippedConfiguration, SKIP_CONFIGURATIONS } from '@/lib/domain/skip-configurations';
 import { loadOdooColumns } from '@/lib/rules/rule-sets';
 
 describe('check items (Python price.py / naming.py / content.py / views.py ITEMS)', () => {
@@ -49,14 +48,7 @@ describe('check result model (Python checks/model.py)', () => {
 });
 
 describe('domain constants', () => {
-  it('skip configurations (Python odoo_fields.SKIP_CONFIGURATIONS)', () => {
-    expect([...SKIP_CONFIGURATIONS].sort()).toEqual(
-      ['Not Applicable', 'Other (Do Not Use)', 'Service-Other', 'Service-SAS', 'Subscription Pack', 'Unassigned']);
-    expect(isSkippedConfiguration('Service-SAS')).toBe(true);
-    expect(isSkippedConfiguration(null)).toBe(false);
-  });
-
-  it('Odoo record fields are the logical columns of config/odoo_columns.yaml', () => {
+  it('Odoo record fields are the logical columns of the Odoo column table (shared/odoo-columns)', () => {
     expect([...ODOO_RECORD_FIELDS, ...ODOO_COMPONENT_FIELDS].sort()).toEqual(Object.keys(loadOdooColumns()).sort());
     expect(NOT_SET_VALUES.has('Not Set')).toBe(true);
   });

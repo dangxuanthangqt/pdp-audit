@@ -2,6 +2,7 @@
 // the Flash Sale badge and the Personalize button. Each PDP result is written in its own short transaction, so a
 // RateLimited stop keeps everything read before it (the job then fails with the Python message).
 
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 import { eq } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
 import { collections } from '@/lib/db/schema/catalog';
@@ -42,6 +43,7 @@ export async function scanCollection(
   const { fetchPdp = true, progress } = opts;
   const startRequests = sf.client.requestCount;
   const [summary, recs] = await refreshMembers(h, sf, handle, { progress });
+  const skip = currentSkipConfigurations();
 
   for (const [i, rec] of recs.entries()) {
     if (fetchPdp) {
@@ -63,7 +65,7 @@ export async function scanCollection(
       continue;
     }
     if (!isActiveOnline(op)) summary.notActiveInOdoo.push(`${rec.handle} (${s(rec.sku)}: ${s(op.shopify_status)})`);
-    tallyOdoo(summary, op);
+    tallyOdoo(summary, op, skip);
   }
 
   h.db.update(collections).set({ lastScannedAt: nowIso() }).where(eq(collections.handle, handle)).run();

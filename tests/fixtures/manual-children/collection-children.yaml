@@ -1,0 +1,5 @@
+# A manual bubble list file in the original tool's collection_children.yaml format (parent handle -> {handle, label}
+# in page order), for the test of readManualChildrenFile (Python apply_manual_children(conn, path)).
+pop-up-christmas-cards:
+  - {handle: religious-christmas-cards-decor, label: Religious}
+  - {handle: christmas-light-up-cards, label: Christmas Light-Up}

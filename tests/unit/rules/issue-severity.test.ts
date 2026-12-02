@@ -1,6 +1,7 @@
-// What blocks (phase 05): the severity table, the 4 warnings that block only after the cutover (RULES_SOURCE_OF_TRUTH
-// 'app', passed as a parameter here: the constant is phase 09's to change), and that a blocking issue of one unit never
-// lands on the units the Odoo load, the season pages and the catalog job need on their own.
+// What blocks (phase 05, cutover phase 09): the severity table, the 3 warnings that block once the app is the source of
+// the rules (RULES_SOURCE_OF_TRUTH 'app' since the cutover; SKIP_LIST_MISMATCH is gone: the skip list is derived from the
+// rules), and that a blocking issue of one unit never lands on the units the Odoo load, the season pages and the catalog
+// job need on their own.
 import { describe, expect, it } from 'vitest';
 import * as codes from '@/lib/rules/rule-issue';
 import {
@@ -16,7 +17,7 @@ import type { PackEntry } from '@/lib/rules/standard/schemas-product-type-price'
 import { validateRuleSet } from '@/lib/rules/standard/validate-standard-rules';
 import { baseModel, pt, validateEdited, type EditableModel } from './validation-base-fixture';
 
-const GROUP_2 = ['ODOO_COLUMN_DUPLICATE_HEADER', 'PACK_KEY_OVERLAP', 'CARD_BOUQUET_DUPLICATE', 'SKIP_LIST_MISMATCH'];
+const GROUP_2 = ['ODOO_COLUMN_DUPLICATE_HEADER', 'PACK_KEY_OVERLAP', 'CARD_BOUQUET_DUPLICATE'];
 
 /** One change per group-2 code (each gives exactly that code). */
 const group2Edits: [string, (m: EditableModel) => void][] = [
@@ -26,11 +27,15 @@ const group2Edits: [string, (m: EditableModel) => void][] = [
     const b = pt(m.data, 'Bouquet & Card Bundle').price as { card_bouquet_bundles: object[] };
     b.card_bouquet_bundles.push({ name: 'x', card: 'lovepop', bouquet: 'bouquet', non_license: 1, license: 1 });
   }],
-  ['SKIP_LIST_MISMATCH', (m) => m.data.productTypes.push({ configuration: 'Gift Wrap', group: 'not-audited', audited: false })],
 ];
 
 describe('issue severity table', () => {
-  it('the Python copies are the source until phase 09', () => expect(RULES_SOURCE_OF_TRUTH).toBe('python-copies'));
+  it('since the cutover (phase 09) the app is the source of the rules', () => expect(RULES_SOURCE_OF_TRUTH).toBe('app'));
+
+  it('with the app as the source, the group-2 codes block by default (no source passed)', () => {
+    expect(GROUP_2.map((code) => issueSeverity(code as keyof typeof ISSUE_SEVERITY))).toEqual(['error', 'error', 'error']);
+    expect(Object.hasOwn(ISSUE_SEVERITY, 'SKIP_LIST_MISMATCH')).toBe(false);
+  });
 
   it('has a row for exactly the codes of rule-issue.ts, the catalog file and coverage codes aside (validateCatalog\'s own)', () => {
     const catalogCodes = new Set<unknown>([codes.CATALOG_FILE_INVALID, codes.CATALOG_DUPLICATE_ID, codes.CATALOG_DUPLICATE_ORDER, codes.CATALOG_ITEM_UNCOVERED, codes.CATALOG_APPLIES_TO_UNCOVERED]);

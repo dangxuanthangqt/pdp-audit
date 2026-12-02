@@ -2,6 +2,7 @@
 // model for tests and the equivalence gate (model-rule-source.ts). Synchronous (better-sqlite3 is). The catalog (rule
 // definitions kept in the repo, phase 01) is joined later by `loadAllRules` (phase 06), never by a source.
 
+import type { ChangedRulePath } from '../history/decisions-changed-since-cutover';
 import type { RuleIssue } from '../rule-issue';
 import type { ProductType } from '../standard/schemas-product-type';
 import type { SharedParams } from '../standard/schemas-shared';
@@ -26,6 +27,8 @@ export interface RuleSourceSnapshot {
   /** Blocking problems carry the unit and the field (`RULES_EMPTY` names the unit `rules`). */
   readonly issues: readonly RuleIssue[];
   readonly origins: RuleOrigins;
+  /** Paths changed in the app since the cutover (database source; none for a model): RULE_WITHOUT_DECISION there is a warning. */
+  readonly appChangesSinceCutover?: readonly ChangedRulePath[];
 }
 
 export interface RuleSource {

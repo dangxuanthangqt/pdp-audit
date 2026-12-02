@@ -11,6 +11,7 @@ import { pyRegex } from '@/lib/py-compat/unicode-regex';
 import { samePrice } from '@/lib/checks/model';
 import { loadAllRules, type LoadRulesResult } from '@/lib/rules/load-all-rules';
 import { priceRulesOf, validRuleSet } from '@/lib/rules/rule-sets';
+import { currentSkipConfigurations, skipConfigurationsOf } from '@/lib/rules/skip-configurations';
 import type { BundleRules, DescriptionRules, NamingRules, PriceSettings, RecipientAliases, RetailRules } from '@/lib/rules/rule-sets';
 import { licenseName } from '@/lib/sources/odoo-fields';
 import { DescriptionChecker } from './description';
@@ -49,6 +50,8 @@ export interface CheckRules {
   aliases: RecipientAliases;
   /** description_rules.yaml with `old_sku_max` defaulted from settings.yaml (a copy: loaded rules are frozen). */
   description: DescriptionRules;
+  /** The configurations not audited (product types with `audited: false`), from the same reading. */
+  skipConfigurations: ReadonlySet<string>;
 }
 
 /**
@@ -61,7 +64,7 @@ export function loadCheckRules(loaded: LoadRulesResult = loadAllRules()): CheckR
   const [retail, bundles, priceSettings] = priceRulesOf(rules);
   const desc = rules.descriptionRules;
   const description: DescriptionRules = { ...desc, old_sku_max: 'old_sku_max' in desc ? desc.old_sku_max : rules.settings.old_sku_max };
-  return { retail, bundles, priceSettings, naming: rules.namingRules, aliases: rules.recipientAliases, description };
+  return { retail, bundles, priceSettings, naming: rules.namingRules, aliases: rules.recipientAliases, description, skipConfigurations: skipConfigurationsOf(loaded) };
 }
 
 export interface Checkers {
@@ -85,7 +88,7 @@ export function buildPeerIndex(checker: PriceChecker, input: CatalogInput): Peer
   for (const r of catalogRows(input)) {
     const o = odooOf(input, r.sku);
     if (o === null || r.price === null || (r.variant_count || 1) > 1 || r.flash_sale === true) continue;
-    if (isSkipConfiguration(o.product_configuration)) continue;
+    if (isSkipConfiguration(o.product_configuration, checker.skip)) continue;
     if (!samePrice(r.price, o.retail_price)) continue; // flash prices are not in Odoo
     const key = checker.peerKey({ ...r, odoo: o }, o);
     if (key !== null) idx.add(key, r.price);
@@ -94,12 +97,12 @@ export function buildPeerIndex(checker: PriceChecker, input: CatalogInput): Peer
 }
 
 /** `build_name_index`: titles of every product in the catalog index (N8 duplicates). */
-export function buildNameIndex(input: CatalogInput): NameIndex {
+export function buildNameIndex(input: CatalogInput, skip: ReadonlySet<string> = currentSkipConfigurations()): NameIndex {
   if (!input.catalogRefreshedAt) return new NameIndex({ ready: false });
   const idx = new NameIndex();
   for (const r of catalogRows(input)) {
     const o = odooOf(input, r.sku);
-    if (o !== null && isSkipConfiguration(o.product_configuration)) continue;
+    if (o !== null && isSkipConfiguration(o.product_configuration, skip)) continue;
     idx.add(r.handle, r.title || '', r.sku, r.price);
   }
   return idx;
@@ -128,12 +131,13 @@ export function buildCheckers(input: CatalogInput, rules: CheckRules = loadCheck
   const sets = odooNameSets(input.odoo);
   const lookup = (sku: string): OdooProduct | undefined => input.odoo.get(sku);
   const price = new PriceChecker(rules.retail, rules.bundles, rules.priceSettings, lookup, {
-    licenseNames: sets.priceLicenseNames, occasionNames: sets.priceOccasionNames,
+    licenseNames: sets.priceLicenseNames, occasionNames: sets.priceOccasionNames, skipConfigurations: rules.skipConfigurations,
   });
   price.peers = buildPeerIndex(price, input);
   const name = new NameChecker(rules.naming, rules.aliases, {
-    index: buildNameIndex(input), licenseNames: sets.nameLicenseNames, spell, licenseBrands: sets.licenseBrands,
+    index: buildNameIndex(input, rules.skipConfigurations), licenseNames: sets.nameLicenseNames, spell, licenseBrands: sets.licenseBrands,
+    skipConfigurations: rules.skipConfigurations,
   });
-  const desc = new DescriptionChecker(rules.description, spell, rules.naming.spellcheck_whitelist ?? [], sets.descLicenseWords);
+  const desc = new DescriptionChecker(rules.description, spell, rules.naming.spellcheck_whitelist ?? [], sets.descLicenseWords, rules.skipConfigurations);
   return { price, name, desc };
 }

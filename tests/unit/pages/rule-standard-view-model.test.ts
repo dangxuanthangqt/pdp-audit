@@ -110,13 +110,13 @@ describe('every link points at an anchor that exists', () => {
 });
 
 describe('rules state as data', () => {
-  const stale: RuleIssue = { severity: 'error', code: RULES_STALE, unit: WHOLE_RULES_UNIT, path: '', message: 'Câu cho Vi.\nRules import failed: bad copy (developer: fix it, then run npm run rules:sync)' };
+  const stale: RuleIssue = { severity: 'error', code: RULES_STALE, unit: WHOLE_RULES_UNIT, path: '', message: 'Câu cho Vi.\nStored rules cannot be upgraded: bad row (developer: fix the upgrade step, or restore the latest backup of the database)' };
   const withIssue = (base: LoadRulesResult, issue: RuleIssue): LoadRulesResult => ({ ...base, ok: false, rules: undefined, errors: [issue, ...base.errors], issues: [issue, ...base.issues] });
 
   it('ok, then stale (every rule still there, the technical line only), empty, invalid', () => {
     expect(rulesStateOf(real())).toMatchObject({ state: 'ok', messageCode: null, technical: [] });
     const s = withIssue(real(), stale);
-    expect(rulesStateOf(s)).toEqual({ state: 'stale', messageCode: RULES_STALE, version: s.version, technical: ['rules: Rules import failed: bad copy (developer: fix it, then run npm run rules:sync)'] });
+    expect(rulesStateOf(s)).toEqual({ state: 'stale', messageCode: RULES_STALE, version: s.version, technical: ['rules: Stored rules cannot be upgraded: bad row (developer: fix the upgrade step, or restore the latest backup of the database)'] });
     expect(view(s).rows).toHaveLength(72);
     const empty = { severity: 'error' as const, code: RULES_EMPTY, unit: WHOLE_RULES_UNIT, path: '', message: 'the rule tables hold no rule' };
     expect(rulesStateOf(withIssue(real(), empty))).toMatchObject({ state: 'empty', messageCode: RULES_EMPTY, technical: ['rules: the rule tables hold no rule'] });

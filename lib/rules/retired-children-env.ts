@@ -10,7 +10,7 @@ export const RETIRED_CHILDREN_ENV_NOTICE = `${RETIRED_CHILDREN_ENV}: biến này
 
 const LOG_LINE =
   `[rules] ${RETIRED_CHILDREN_ENV} is set but no longer used: the manual bubble lists are the rule unit ` +
-  'shared/collection-children in the database (npm run rules:sync imports the source list). Remove it from .env.local.';
+  'shared/collection-children in the database (edited there). Remove it from .env.local.';
 
 /** The notice while the variable is set to something other than blanks, else null. */
 export function retiredChildrenEnvNotice(env: NodeJS.ProcessEnv = process.env): string | null {

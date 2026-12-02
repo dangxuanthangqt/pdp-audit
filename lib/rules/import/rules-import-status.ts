@@ -1,8 +1,8 @@
-// What the database remembers about the last import of the Python copies (meta keys, removed by db:rollback-rules),
-// and what blocks the checking jobs when the rules cannot be brought up to date (until the cutover):
-//   RULES_STALE          the import failed and the tables still hold older rules: checks stop rather than grade against
-//                        the old rules; the last good rules stay readable on the Rules page;
-//   RULES_EMPTY          the import failed and the tables hold no rule at all;
+// What the database remembers about seeding the rules (meta keys, removed by db:rollback-rules), and what blocks the
+// checking jobs when the rules cannot be read (since the cutover the database is the only source of the rules):
+//   RULES_STALE          the stored rules cannot be brought up to date: checks stop rather than grade against them;
+//                        the last good rules stay readable on the Rules page;
+//   RULES_EMPTY          the tables hold no rule and rules/rules-seed.json could not fill them;
 //   RULE_SCHEMA_TOO_NEW  the stored rules were written by a newer app: nothing is imported over them.
 // Each block has a message for Vi (Vietnamese, plain words, no command to type) and a technical line (English, with what
 // the developer does) shown under it, ready to copy.
@@ -17,16 +17,16 @@ export const RULES_IMPORT_ERROR_META_KEY = 'rules_import_error';
 
 const BLOCKS = {
   [RULES_STALE]: {
-    vi: 'Bản cập nhật quy tắc mới không nạp được nên tạm dừng kiểm tra để tránh chấm theo quy tắc cũ. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.',
-    technical: (error: string) => `Rules import failed: ${error} (developer: fix it, then run npm run rules:sync)`,
+    vi: 'Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.',
+    technical: (error: string) => `Stored rules cannot be upgraded: ${error} (developer: fix the upgrade step, or restore the latest backup of the database)`,
   },
   [RULES_EMPTY]: {
     vi: 'Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên hoặc khôi phục bản sao lưu mới nhất.',
-    technical: (error: string) => `Rules import failed: ${error} (developer: fix it, then run npm run rules:sync)`,
+    technical: (error: string) => `Rules seed failed: ${error} (developer: fix rules/rules-seed.json, or restore the latest backup of the database)`,
   },
   [RULE_SCHEMA_TOO_NEW]: {
     vi: 'Quy tắc trong cơ sở dữ liệu do một bản app mới hơn ghi nên bản app này không đọc được; tạm dừng kiểm tra để tránh chấm sai. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới) để cài bản app mới hơn, hoặc khôi phục bản sao lưu do chính bản app này tạo.',
-    technical: (error: string) => `Stored rules were written by a newer app, nothing was imported over them: ${error} (developer: install the newer build, or restore a backup made by this build)`,
+    technical: (error: string) => `Stored rules were written by a newer app, nothing was written over them: ${error} (developer: install the newer build, or restore a backup made by this build)`,
   },
 } as const;
 

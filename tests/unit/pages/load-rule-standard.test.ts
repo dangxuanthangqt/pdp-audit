@@ -1,7 +1,7 @@
 // Loaders of the 4 Rules pages and of the dashboard's new-Odoo-values banner (plan 261201-1055 phase 07) on a
 // `:memory:` database with history and Odoo products: the rules state on every page, the filtered rows, the history
-// page with leaves, current issues by code (CONFIGURATION_WITHOUT_PROFILE included), the new Odoo values and the 9
-// Python copies; a failure is the `error` state, never a throw.
+// page with leaves, current issues by code (CONFIGURATION_WITHOUT_PROFILE included) and the new Odoo values (no
+// original rule files since the cutover); a failure is the `error` state, never a throw.
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   loadRuleCatalog, loadRuleHistory, loadRuleProductTypes, loadRuleShared, type RuleReadDeps,
@@ -54,7 +54,7 @@ describe('Rules loaders', () => {
       expect(shared.units.find((u) => u.name === 'thresholds')!.recentChanges.map((c) => [c.path, c.oldJson])).toEqual([['old_sku_max', '5000'], ['', null]]);
     });
 
-    it('/rules/history: sets with their open links, no leaves until one is opened, issues by code, new Odoo values, the Python copies', async () => {
+    it('/rules/history: sets with their open links, no leaves until one is opened, issues by code, new Odoo values', async () => {
       const all = data(await loadRuleHistory({}, deps));
       const [vi, seed] = all.changeSets.rows;
       expect(all.changeSets.rows.map((r) => [r.actor, r.changeCount, r.open])).toEqual([['Vi', 1, false], ['app-startup', 80, false]]);
@@ -78,7 +78,7 @@ describe('Rules loaders', () => {
         ['product_configuration', 'Mystery Box', false, true],
         ['license_name', 'Bluey', true, false],
       ]);
-      expect(all.pythonSources.state === 'ok' && all.pythonSources.data.length).toBe(9);
+      expect('pythonSources' in all).toBe(false); // no original rule files since the cutover
 
       const unit = 'product-types/lovepop-card';
       const one = data(await loadRuleHistory({ unit, source: 'nope', set: String(seed!.id) }, deps));

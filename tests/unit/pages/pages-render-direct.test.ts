@@ -54,7 +54,7 @@ describe('Pages that read tables and files directly', () => {
     await noViolations(view.container);
   });
 
-  it('Rules: the product types of one group, read only (the Python copies moved to /rules/history: rules-standard-pages.test.ts)', async () => {
+  it('Rules: the product types of one group, read only (the history is on /rules/history: rules-standard-pages.test.ts)', async () => {
     const view = mounted(await RulesPage({ searchParams: Promise.resolve({ group: 'floral' }) }));
     expect(screen.getByRole('heading', { level: 1, name: 'Quy tắc' })).toBeTruthy();
     expect(view.container.querySelectorAll('tbody[id]')).toHaveLength(9);

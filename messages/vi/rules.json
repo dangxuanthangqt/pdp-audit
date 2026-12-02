@@ -12,7 +12,7 @@
     "staleTitle": "Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng",
     "emptyTitle": "Chưa có quy tắc",
     "message": {
-      "RULES_STALE": "Bản cập nhật quy tắc mới không nạp được nên tạm dừng kiểm tra để tránh chấm theo quy tắc cũ. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.",
+      "RULES_STALE": "Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.",
       "RULES_EMPTY": "Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên hoặc khôi phục bản sao lưu mới nhất."
     }
   },
@@ -90,6 +90,7 @@
     "noValue": "(chưa có)",
     "reasonText": {
       "autoSync": "Đồng bộ từ file gốc (tự nhập khi file gốc đổi)",
+      "seed": "Khởi tạo từ bộ quy tắc gốc (cơ sở dữ liệu trống)",
       "upgrade": "Nâng cấu trúc lưu quy tắc: {summary}"
     }
   },
@@ -104,15 +105,6 @@
     "originalRules": "Quy tắc gốc",
     "originalRulesFile": "File quy tắc gốc",
     "ruleDocument": "Tài liệu quy tắc"
-  },
-  "sourceFiles": {
-    "title": "File quy tắc gốc (chỉ xem)",
-    "hint": "{n, plural, other {{shown} file}}",
-    "valid": "Hợp lệ",
-    "invalid": "Sai định dạng",
-    "modified": "sửa lần cuối {at}",
-    "modifiedUnknown": "không rõ",
-    "contentLabel": "Nội dung {path} (chỉ đọc)"
   },
   "labels": {
     "productTypeGroup": {

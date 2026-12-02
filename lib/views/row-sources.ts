@@ -8,6 +8,7 @@ import type { DbHandle } from '@/lib/db/client';
 import { checkResults, imageChecks, reviews } from '@/lib/db/schema';
 import { imageResultFromColumns, type StoredImageResult } from '@/lib/signoff/image-staleness';
 import type { ReviewRow } from '@/lib/signoff/reviews';
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 
 /** A `check_results` row as stored (basis / detail: Python JSON text). */
 export interface StoredCheckRow {
@@ -29,6 +30,8 @@ export interface RowSources {
   reviews(key: string): Readonly<Record<string, ReviewRow>>;
   /** The stored image check of a handle (Python `image_desc.stored_result`), or null. */
   image(handle: string): StoredImageResult | null;
+  /** The configurations not audited (the rules' skip list, read once for the batch). */
+  readonly skip: ReadonlySet<string>;
 }
 
 const CHUNK = 500;
@@ -82,7 +85,7 @@ function statusResults(h: DbHandle, handles: readonly string[]): RowSources['res
 }
 
 /** Reviews of `keys` and image checks of `handles`. */
-function loadSidePart(h: DbHandle, handleList: readonly string[], keys: Iterable<string>): Pick<RowSources, 'reviews' | 'image'> {
+function loadSidePart(h: DbHandle, handleList: readonly string[], keys: Iterable<string>): Pick<RowSources, 'reviews' | 'image' | 'skip'> {
   const reviewsByKey = new Map<string, Record<string, ReviewRow>>();
   const reviewRows = chunked(keys, (part) => h.db.select({
     product_key: reviews.productKey, check_item: reviews.checkItem, review_status: reviews.reviewStatus, note: reviews.note,
@@ -102,5 +105,5 @@ function loadSidePart(h: DbHandle, handleList: readonly string[], keys: Iterable
     images.set(handle, imageResultFromColumns(parseJsonText(result), fingerprint, checkedAt));
   }
 
-  return { reviews: (key) => reviewsByKey.get(key) ?? {}, image: (handle) => images.get(handle) ?? null };
+  return { reviews: (key) => reviewsByKey.get(key) ?? {}, image: (handle) => images.get(handle) ?? null, skip: currentSkipConfigurations() };
 }

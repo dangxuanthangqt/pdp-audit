@@ -8,6 +8,7 @@ import { checkResult, MANUAL, PASS, SKIPPED, type CheckResult } from '@/lib/chec
 import { D_COVER_INSIDE, D_PRESENT, D_SPELLING, DESC_ITEMS } from '@/lib/domain/check-items';
 import type { CheckProduct } from '@/lib/domain/product';
 import { hasOdoo, isSkipConfiguration } from '@/lib/matching/skip-list';
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 import { casefold } from '@/lib/py-compat/casefold';
 import { pyFindall, pyMatch, pySearch, pySub } from '@/lib/py-compat/regex-match';
 import { pyIntParse } from '@/lib/py-compat/py-float';
@@ -73,7 +74,14 @@ export class DescriptionChecker {
   private readonly whitelist: ReadonlySet<string>;
   private readonly licenseWords: ReadonlySet<string>;
 
-  constructor(cfg?: DescriptionRules | null, readonly spell: SpellChecker | null = null, whitelist: Iterable<string> = [], licenseWords: Iterable<string> = []) {
+  constructor(
+    cfg?: DescriptionRules | null,
+    readonly spell: SpellChecker | null = null,
+    whitelist: Iterable<string> = [],
+    licenseWords: Iterable<string> = [],
+    /** The configurations not audited (default: the rules the app runs on now). */
+    readonly skip: ReadonlySet<string> = currentSkipConfigurations(),
+  ) {
     this.cfg = cfg ?? {};
     this.minWords = Math.trunc(this.cfg.min_paragraph_words ?? 12);
     this.whitelist = new Set([...[...whitelist].map(casefold), ...(this.cfg.spell_whitelist ?? []).map(casefold)]);
@@ -83,7 +91,7 @@ export class DescriptionChecker {
   check(p: CheckProduct): CheckResult[] {
     const odoo = hasOdoo(p.odoo) ? p.odoo : null;
     const cfgName = odoo?.product_configuration ?? null;
-    if (odoo && isSkipConfiguration(cfgName)) {
+    if (odoo && isSkipConfiguration(cfgName, this.skip)) {
       return DESC_ITEMS.map((k) => checkResult(k, SKIPPED, `Skipped – configuration '${cfgName}' is not audited`));
     }
     const text = p.description_text || '';

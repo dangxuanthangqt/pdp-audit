@@ -50,7 +50,7 @@ export const ruleChangeSets = sqliteTable('rule_change_sets', {
   actor: text('actor').notNull(),
   source: text('source').notNull(),
   reason: text('reason'),
-  /** What the change came from, e.g. the sha256 of the Python copies. */
+  /** What the change came from, e.g. the sha256 of rules/rules-seed.json (of the original files until the cutover). */
   sourceRef: text('source_ref'),
 });
 

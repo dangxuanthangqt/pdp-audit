@@ -7,7 +7,7 @@ Quy ước: phần nào là **CHƯA LÀM** (mục tiêu của plan sau cutover) 
 ## 1. Quy tắc nằm ở đâu
 
 - **Quy tắc chấm sản phẩm** (hồ sơ của từng loại sản phẩm và các tham số chung) nằm trong **cơ sở dữ liệu (CSDL) của app**. App chấm theo quy tắc trong CSDL, không đọc file quy tắc nào khi chạy.
-- **Mọi thay đổi quy tắc đều được ghi lịch sử**: ai đổi, lúc nào, đổi ở đơn vị nào (một loại sản phẩm hay một nhóm tham số chung), trường nào, giá trị cũ → giá trị mới, lý do và nguồn của thay đổi (ví dụ "đồng bộ từ Python").
+- **Mọi thay đổi quy tắc đều được ghi lịch sử**: ai đổi, lúc nào, đổi ở đơn vị nào (một loại sản phẩm hay một nhóm tham số chung), trường nào, giá trị cũ → giá trị mới, lý do và nguồn của thay đổi (ví dụ "khởi tạo từ bộ quy tắc gốc", hay "đồng bộ từ Python" trước ngày chuyển).
 - **Danh mục quy tắc** (mã quy tắc, mục đích, các kết quả có thể ra) do lập trình viên giữ cùng chương trình, trong thư mục `rules/catalog/`. Vi sẽ xem được danh mục trên trang Quy tắc (trang Quy tắc đang làm); việc Vi ghi chú hay ghi quyết định cho một mã quy tắc là việc của plan sau (CHƯA LÀM, xem mục 6).
 - **Bản sao lưu CSDL gồm cả quy tắc và lịch sử của chúng.** Khôi phục một bản sao lưu là đưa quy tắc về đúng lúc sao lưu.
 - **Phiên bản cấu trúc**: mỗi đơn vị quy tắc được lưu kèm số phiên bản cấu trúc của nó. Khi một bản app mới đổi cách sắp xếp dữ liệu quy tắc, dữ liệu cũ được nâng cấp tự động ở lần mở đầu tiên và việc nâng cấp được ghi vào lịch sử như một lần thay đổi. Bản app cũ gặp quy tắc do bản mới hơn ghi thì tạm dừng kiểm tra và báo, không đoán.
@@ -59,7 +59,7 @@ Mỗi loại sản phẩm (đúng giá trị Product Configuration trong Odoo, v
 | `by_variant_keyword` | giá theo từ khoá loại trong tiêu đề (Advent) | `PRICE-REF-VARIANT-KEYWORD` |
 | `pack` | gói và bundle: giá cố định theo cỡ, kiểu con, hoặc cặp thẻ + bó hoa | `PRICE-REF-PACK` |
 
-**Giá để trống có hai nghĩa, ghi rõ nghĩa nào**: `not-sold` = "không bán bản này" (ví dụ không có bản có bản quyền), `unknown` = "chưa xác nhận" (lẽ ra có giá nhưng chưa ai chốt). Cả hai đều cho kết quả `NO_REFERENCE` như trước; khác nhau ở chỗ `unknown` được đếm là việc còn phải làm. Khi đồng bộ từ Python, mọi giá trống được ghi là `unknown` cho tới khi có người xác nhận.
+**Giá để trống có hai nghĩa, ghi rõ nghĩa nào**: `not-sold` = "không bán bản này" (ví dụ không có bản có bản quyền), `unknown` = "chưa xác nhận" (lẽ ra có giá nhưng chưa ai chốt). Cả hai đều cho kết quả `NO_REFERENCE` như trước; khác nhau ở chỗ `unknown` được đếm là việc còn phải làm. Lúc nhập từ Python (trước ngày chuyển), mọi giá trống được ghi là `unknown` cho tới khi có người xác nhận.
 
 **Quyết định cho từng mục**: ngoài quyết định của cả hồ sơ, từng giá, từng cỡ gói, từng giá được phép, từng mục gói và từng cặp thẻ + bó hoa đều có thể mang quyết định riêng (ai, ngày, nguồn, ghi chú). Mục chưa có quyết định chỉ được đếm, không chặn gì.
 
@@ -88,17 +88,15 @@ Hai danh sách chính tả giữ riêng như công cụ Python; gộp chúng là
 
 ## 6. Hai cách làm, tách bạch: hiện tại và mục tiêu
 
-### 6.1 Hiện tại (tới ngày chuyển hẳn sang app mới)
+### 6.1 Trước ngày chuyển (lịch sử)
 
-- **Công cụ Python là nguồn của quy tắc.** Vi sửa các file quy tắc của công cụ Python như bây giờ, rồi gửi các file đã sửa qua **thư mục dùng chung** (Drive/OneDrive).
-- Lập trình viên chép các file đó vào thư mục công cụ Python trên máy phát triển và chạy bước đồng bộ (`npm run rules:sync`). App đọc chín file quy tắc của Python và nhập vào CSDL thành **một lần thay đổi** có nguồn "đồng bộ từ Python" (`python-sync`). Không có gì đổi thì không ghi gì.
-- Khi bản app mới mang bản sao quy tắc khác bản đang nằm trong CSDL, app tự nhập lúc khởi động.
-- **Không ai sửa quy tắc trực tiếp trong app** trong giai đoạn này. Bước đồng bộ từ chối ghi đè một thay đổi làm trong app nếu không được yêu cầu rõ.
-- Trong thời gian chạy song song, mỗi tuần đối chiếu file trong thư mục dùng chung với bản đã đồng bộ.
+Tới ngày chuyển 2026-12-02, công cụ Python là nguồn của quy tắc: app chép chín file quy tắc của Python và nhập vào CSDL bằng bước đồng bộ; các lần nhập đó còn trong lịch sử với nguồn `python-sync`. Ngày 2026-12-02 chủ dự án chuyển hẳn sang app: bước đồng bộ và các bản sao file đã gỡ.
 
-### 6.2 Sau ngày chuyển và trước khi có màn hình sửa
+### 6.2 Hiện tại (từ ngày chuyển, trước khi có màn hình sửa)
 
-Giai đoạn này chưa bắt đầu. Từ ngày chuyển, công cụ Python sẽ ngừng là nguồn và quy tắc trong CSDL sẽ là bản duy nhất. Khi đó Vi gửi yêu cầu, lập trình viên đổi quy tắc theo yêu cầu đó; mỗi lần đổi vẫn ghi lịch sử (ai, lúc nào, giá trị cũ → mới, lý do).
+- **CSDL của app là nguồn duy nhất của quy tắc.** Người dùng gửi yêu cầu, lập trình viên đổi quy tắc trong CSDL theo yêu cầu đó; mỗi lần đổi ghi lịch sử (ai, lúc nào, giá trị cũ → mới, lý do).
+- **Cài mới (CSDL chưa có quy tắc):** app tự khởi tạo từ bộ quy tắc gốc `rules/rules-seed.json` (bộ quy tắc xuất từ CSDL lúc chuyển), thành một lần thay đổi có nguồn `seed`. CSDL đã có quy tắc thì không bao giờ bị ghi đè. Máy mới nên **khôi phục bản sao lưu mới nhất** (có cả quy tắc và lịch sử); bộ quy tắc gốc chỉ là mặc định ban đầu.
+- **Danh sách loại sản phẩm không audit** suy ra từ các hồ sơ có `audited: false`; không còn danh sách riêng trong chương trình.
 
 ### 6.3 Mục tiêu (plan sau cutover) — CHƯA LÀM
 
@@ -115,19 +113,19 @@ Riêng việc **xem** quy tắc, danh mục và lịch sử thay đổi không p
 
 ## 7. Thêm, sửa, xoá: ai làm, ở đâu
 
-Cột "Hiện tại" là cách làm tới ngày chuyển (mục 6.1). Cột "Mục tiêu" là **CHƯA LÀM** (mục 6.3). Cột cuối là phần chỉ lập trình viên làm được.
+Cột "Hiện tại" là cách làm từ ngày chuyển (mục 6.2). Cột "Mục tiêu" là **CHƯA LÀM** (mục 6.3). Cột cuối là phần chỉ lập trình viên làm được.
 
 | Việc | Hiện tại | Mục tiêu (plan sau, CHƯA LÀM) | Cần lập trình viên |
 |---|---|---|---|
-| Thêm / sửa / xoá loại sản phẩm (giá, gói, mẫu tên, Cover/Inside, từ khoá tiêu đề có giá riêng, giá được phép `MANUAL`) | Vi sửa file quy tắc của Python → gửi qua thư mục dùng chung → lập trình viên đồng bộ | Vi làm trên màn hình, ghi quyết định | – |
+| Thêm / sửa / xoá loại sản phẩm (giá, gói, mẫu tên, Cover/Inside, từ khoá tiêu đề có giá riêng, giá được phép `MANUAL`) | gửi yêu cầu → lập trình viên đổi trong CSDL (có lịch sử) | Vi làm trên màn hình, ghi quyết định | – |
 | Đổi tham số chung (ngưỡng, từ thương hiệu, từ được phép, người nhận, mùa vụ, bubble nhập tay, cột Odoo) | như trên | như trên | – |
-| Đổi danh sách loại sản phẩm không audit | – | – | đổi chương trình và trường `audited` của hồ sơ |
+| Đổi danh sách loại sản phẩm không audit | như trên (đổi trường `audited` của hồ sơ) | như trên | – |
 | Thêm cách tính giá mới (cách thứ 9) | viết đặc tả | viết đặc tả | code, cấu trúc hồ sơ, một mục `PRICE-REF-…` mới trong danh mục, kiểm tra tương đương với kết quả cũ |
 | Thêm / sửa quy tắc (điều kiện, trạng thái) | viết đặc tả theo mẫu ở mục 10 | như cũ | code, danh mục (`purpose`, `outcomes`) và đặc tả trong cùng một lần thay đổi, kiểm tra tương đương |
 | Ngừng một quy tắc | quyết định | quyết định | gỡ code; trong danh mục đặt `status: disabled`, `code: removed`; mã giữ nguyên |
 | Ghi chú / quyết định cho một quy tắc của danh mục | báo lập trình viên | Vi ghi trên màn hình (lưu CSDL theo mã) | – |
 
-Nghiệm thu một thay đổi dữ liệu: kiểm tra lại các collection bị ảnh hưởng và xem số `FAIL`/`MANUAL`/`NO_REFERENCE` có đổi như dự kiến. Ví dụ "thêm một loại thẻ mới": hôm nay Vi thêm loại đó vào file giá, file tên (và file mô tả nếu là thẻ đơn) của Python rồi gửi; sau khi có màn hình sửa, Vi tạo hồ sơ mới trên màn hình. Muốn biết ai đổi giá: lịch sử quy tắc của loại sản phẩm đó (sẽ xem được trên trang Quy tắc, trang Quy tắc đang làm; tới lúc đó hỏi lập trình viên).
+Nghiệm thu một thay đổi dữ liệu: kiểm tra lại các collection bị ảnh hưởng và xem số `FAIL`/`MANUAL`/`NO_REFERENCE` có đổi như dự kiến. Ví dụ "thêm một loại thẻ mới": hôm nay lập trình viên tạo hồ sơ đó trong CSDL theo yêu cầu; sau khi có màn hình sửa, Vi tạo hồ sơ mới trên màn hình. Muốn biết ai đổi giá: lịch sử quy tắc của loại sản phẩm đó (sẽ xem được trên trang Quy tắc, trang Quy tắc đang làm; tới lúc đó hỏi lập trình viên).
 
 Hành vi khi quy tắc đổi (mọi cách làm):
 
@@ -152,16 +150,16 @@ Mỗi lần quy tắc được nạp vào CSDL hoặc đọc ra để chấm, ap
 | `CHILDREN_DUPLICATE_PARENT`, `CHILDREN_DUPLICATE_HANDLE` | bubble nhập tay: một collection cha khai báo hai lần, hoặc một bubble hai lần dưới cùng một cha |
 | `COMPILED_SHAPE_INVALID` | quy tắc không dựng lại được thành dạng bộ kiểm tra đọc |
 | `RULE_STORED_JSON_INVALID` | một dòng quy tắc trong CSDL bị hỏng |
-| `RULES_EMPTY` | CSDL không có quy tắc nào |
-| `RULES_STALE` | bản cập nhật quy tắc mới không nạp được; CSDL vẫn giữ bộ cũ |
+| `RULES_EMPTY` | CSDL không có quy tắc nào (và bộ quy tắc gốc không khởi tạo được) |
+| `RULES_STALE` | quy tắc trong CSDL không đưa được về cấu trúc của bản app này; CSDL vẫn giữ bộ cũ |
 | `RULE_SCHEMA_TOO_NEW`, `RULE_SCHEMA_UNKNOWN`, `RULES_NEED_UPGRADE` | quy tắc do bản app mới hơn ghi, hoặc ở phiên bản cấu trúc mà app không nâng cấp được, hoặc chưa được nâng cấp |
 | `RULES_VERSION_CONFLICT` | có người đổi quy tắc kể từ lúc đọc; lần ghi bị từ chối |
 
 **Cảnh báo:** loại sản phẩm audit mà không có quy tắc giá (`NO_PRICE_RULE`) hoặc quy tắc tên (`NO_NAME_RULE`); loại sản phẩm Odoo đang dùng mà chưa có hồ sơ (`CONFIGURATION_WITHOUT_PROFILE`); hồ sơ chưa xếp nhóm (`PROFILE_UNGROUPED`); có tham số chung nhưng chưa có hồ sơ nào (`RULES_NO_PRODUCT_TYPES`); một mẫu tên nằm ở hai loại sản phẩm (`NAME_PATTERN_OVERLAP`); gói khai trên hồ sơ không dùng cách tính `pack` nên không bao giờ được đọc (`UNUSED_PACKS`); một từ hai lần trong cùng danh sách (`DUPLICATE_LIST_VALUE`); bảng cột Odoo thiếu cột cho trường không bắt buộc (`ODOO_COLUMN_FIELD_MISSING`); cách tính ngày của một dịp không đọc được (`SEASON_DATE_RULE_INVALID`) hoặc một dịp vừa có vừa bị loại trừ (`SEASON_OCCASION_ALSO_EXCLUDED`); tham số chung không quy tắc nào dùng, hoặc quy tắc trỏ tới tham số trống (`UNUSED_SHARED_PARAM`, `CATALOG_PARAM_DANGLING`); một cách tính giá không có đúng một mã `PRICE-REF-…` (`PRICE_METHOD_RULE`).
 
-**Chỉ đếm:** giá "chưa xác nhận" (`NULL_PRICE_UNCONFIRMED`); mục chưa có quyết định (`RULE_WITHOUT_DECISION`).
+**Chỉ đếm:** giá "chưa xác nhận" (`NULL_PRICE_UNCONFIRMED`); mục chưa có quyết định (`RULE_WITHOUT_DECISION`). Riêng mục được đổi trong app từ ngày chuyển (2026-12-02) mà chưa có quyết định thì là **cảnh báo** (đọc từ lịch sử; lần khởi tạo, đồng bộ cũ và nâng cấu trúc không tính).
 
-**Sau ngày chuyển, thêm 4 lỗi chặn** (hôm nay chỉ là cảnh báo, vì công cụ Python vẫn chạy được với chúng): hai mục gói chồng nhau nên mục sau không bao giờ được dùng (`PACK_KEY_OVERLAP`); một cặp thẻ + bó hoa có hai giá (`CARD_BOUQUET_DUPLICATE`); danh sách loại không audit trong hồ sơ lệch với danh sách trong chương trình (`SKIP_LIST_MISMATCH`); hai trường cùng đọc một tiêu đề cột Odoo (`ODOO_COLUMN_DUPLICATE_HEADER`).
+**Từ ngày chuyển, thêm 3 lỗi chặn** (trước đó chỉ là cảnh báo, vì công cụ Python vẫn chạy được với chúng): hai mục gói chồng nhau nên mục sau không bao giờ được dùng (`PACK_KEY_OVERLAP`); một cặp thẻ + bó hoa có hai giá (`CARD_BOUQUET_DUPLICATE`); hai trường cùng đọc một tiêu đề cột Odoo (`ODOO_COLUMN_DUPLICATE_HEADER`). Kiểm tra thứ tư trước đây (`SKIP_LIST_MISMATCH`, danh sách loại không audit lệch với chương trình) đã bỏ: danh sách đó nay suy ra từ hồ sơ.
 
 **Lỗi chặn dừng việc gì:**
 
@@ -174,7 +172,7 @@ Mỗi lần quy tắc được nạp vào CSDL hoặc đọc ra để chấm, ap
 
 Nạp Odoo, mùa vụ và làm mới danh sách vẫn chạy bằng giá trị tốt gần nhất của nhóm mình khi chỉ nhóm khác bị lỗi. Riêng khi **CSDL không có quy tắc** (`RULES_EMPTY`) hoặc quy tắc do **bản app mới hơn** ghi (`RULE_SCHEMA_TOO_NEW`) thì không có giá trị tốt nào: mọi việc trên đều dừng.
 
-Khi **bản cập nhật quy tắc nạp lỗi** (`RULES_STALE`) hoặc **CSDL không có quy tắc**: mọi việc kiểm tra tạm dừng để không chấm theo quy tắc cũ hay thiếu; quy tắc đang dùng vẫn xem được trên trang Quy tắc; app hiện thông báo bằng tiếng Việt kèm dòng lỗi. Vi báo lập trình viên (gửi kèm dòng lỗi), hoặc nếu cần dùng ngay thì khôi phục bản sao lưu mới nhất.
+Khi **quy tắc trong CSDL không dùng được** (`RULES_STALE`) hoặc **CSDL không có quy tắc**: mọi việc kiểm tra tạm dừng để không chấm theo quy tắc cũ hay thiếu; quy tắc đang dùng vẫn xem được trên trang Quy tắc; app hiện thông báo bằng tiếng Việt kèm dòng lỗi. Vi báo lập trình viên (gửi kèm dòng lỗi), hoặc nếu cần dùng ngay thì khôi phục bản sao lưu mới nhất.
 
 ## 9. Đặc tả và danh mục quy tắc phải khớp nhau
 
@@ -232,7 +230,7 @@ Ví dụ rút gọn (mẫu minh hoạ, không phải quy tắc có thật):
 
 ## 13. Câu hỏi nghiệp vụ còn mở
 
-Quy tắc nay nằm trong CSDL của app, có lịch sử (mục 1); tới ngày chuyển, công cụ Python vẫn là nguồn và mọi thay đổi đi qua bước đồng bộ (mục 6.1). Các câu hỏi dưới đây đã được trả lời một phần như ghi kèm:
+Quy tắc nay nằm trong CSDL của app, có lịch sử (mục 1); từ ngày chuyển 2026-12-02, CSDL là nguồn duy nhất (mục 6.2). Các câu hỏi dưới đây đã được trả lời một phần như ghi kèm:
 
 - Sau khi chuyển hẳn sang app mới, ai là chủ của các file quy tắc (Vi, nhóm vận hành, hay lập trình viên) và file nào là bản gốc?
   Đã quyết (chủ dự án, 2026-12-01): sau ngày chuyển, bản gốc là quy tắc trong CSDL của app; danh mục quy tắc do lập trình viên giữ.
@@ -241,4 +239,4 @@ Quy tắc nay nằm trong CSDL của app, có lịch sử (mục 1); tới ngày
 - Thay đổi quy tắc làm đổi kết quả của hàng loạt sản phẩm: có cần so sánh trước/sau và xin xác nhận trước khi áp dụng không?
   Hướng đã chọn: màn hình sửa cho xem trước bao nhiêu kết quả sẽ đổi trước khi lưu (mục 6.3, CHƯA LÀM).
 
-Đã quyết (chủ dự án, 2026-12-01), làm gộp trong một plan riêng sau ngày chuyển, có so sánh kết quả trước/sau: gộp hai danh sách chính tả, xoá gói Little Blooms không dùng, gộp giá Advent/Adventure Boxes, dùng trường `audited: false` của hồ sơ thay cho danh sách không audit trong chương trình.
+Đã quyết (chủ dự án, 2026-12-01), làm gộp trong một plan riêng sau ngày chuyển, có so sánh kết quả trước/sau: gộp hai danh sách chính tả, xoá gói Little Blooms không dùng, gộp giá Advent/Adventure Boxes. Việc dùng trường `audited: false` của hồ sơ thay cho danh sách không audit trong chương trình đã làm lúc chuyển (2026-12-02), kết quả kiểm tra không đổi.

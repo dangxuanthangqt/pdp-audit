@@ -1,7 +1,7 @@
-// The check an imported model must pass before it is written to the database (nothing is written otherwise): the
-// whole-set validation of phase 05 with the repo catalog. Only blocking issues refuse the write (a unit's schema, a
-// repeated key, an unknown pattern set, a missing required Odoo column, a compiled shape the old schemas refuse, …);
-// warnings are for the rules page and never stop an import (until the cutover Python runs with all of them).
+// The check the seed (and any later import) must pass before it is written to the database (nothing is written
+// otherwise): the whole-set validation of phase 05 with the repo catalog. Only blocking issues refuse the write (a
+// unit's schema, a repeated key, an unknown pattern set, a missing required Odoo column, a compiled shape the old
+// schemas refuse, and since the cutover the 3 cross-unit checks of issue-severity.ts); warnings never stop it.
 
 import type { CatalogRule } from '../catalog/catalog-schema';
 import { formatIssue, type RuleIssue } from '../rule-issue';

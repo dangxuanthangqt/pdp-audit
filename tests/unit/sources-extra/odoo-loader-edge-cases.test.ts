@@ -54,7 +54,7 @@ it('names every missing column with its logical field and the file', async () =>
   await writeExport(f, [], { drop: ['license_name', 'unit_count'] });
   const load = new XlsxOdooSource({ path: f }).load();
   await expect(load).rejects.toBeInstanceOf(OdooColumnError);
-  await expect(load).rejects.toThrow('lp_unit_sku (for unit_count), x_taxonomy_license (for license_name). File: missing.xlsx. Check config/odoo_columns.yaml.');
+  await expect(load).rejects.toThrow('lp_unit_sku (for unit_count), x_taxonomy_license (for license_name). File: missing.xlsx. Check the Odoo columns on the Rules page (Shared settings, /rules/shared#shared-odoo-columns).');
 });
 
 it('header cells are matched after strip', async () => {

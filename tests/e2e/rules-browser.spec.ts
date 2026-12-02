@@ -1,10 +1,9 @@
-// The Rules pages (UI plan 261201-1558 phase 10) on the E2E database, whose rules the app imported at start from the
-// Python copies (one python-sync change set): from a product type to its catalog rule, from a catalog param to the
+// The Rules pages (UI plan 261201-1558 phase 10) on the E2E database, whose rules the app seeded at start from
+// rules/rules-seed.json (one seed change set): from a product type to its catalog rule, from a catalog param to the
 // shared key, and the history page. Read only: nothing here writes.
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { parse } from 'yaml';
 import { expect, test } from './support/e2e-test';
 import { PROJECT_ROOT } from './support/seed-run-directory';
 
@@ -42,7 +41,9 @@ test('/rules#<slug>: arriving by link opens that row, focuses its toggle, and it
 });
 
 test('/rules/catalog: the shared:seasons.occasions param opens the seasons key, occasions in their stored order', async ({ page }) => {
-  const stored = Object.keys((parse(fs.readFileSync(path.join(PROJECT_ROOT, 'config', 'seasons.yaml'), 'utf8')) as { occasions: Record<string, unknown> }).occasions);
+  const seed = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'rules', 'rules-seed.json'), 'utf8')) as { units: { unit: string; value: unknown }[] };
+  const seasons = seed.units.find((u) => u.unit === 'shared/seasons')!.value as { occasions: { occasion: string }[] };
+  const stored = seasons.occasions.map((o) => o.occasion);
 
   await page.goto('/rules/catalog');
   await page.locator('#SEASON-GAP').getByRole('link', { name: 'shared:seasons.occasions' }).click();
@@ -53,15 +54,15 @@ test('/rules/catalog: the shared:seasons.occasions param opens the seasons key, 
   await expect(occasions.getByRole('rowheader')).toHaveText(stored.map(startsWith));
 });
 
-test('/rules/history: the python-sync change set opens on its leaves; new Odoo values and the Python copies are there', async ({ page }) => {
+test('/rules/history: the seed change set opens on its leaves; new Odoo values are there, no original rule files', async ({ page }) => {
   await page.goto('/rules/history');
   const sets = page.locator('#change-sets');
-  const sync = sets.getByRole('row', { name: /Đồng bộ từ file gốc/ });
+  const sync = sets.getByRole('row', { name: /Khởi tạo từ bộ quy tắc gốc/ });
   await expect(sync).toHaveCount(1);
   await sync.getByRole('link', { name: 'Mở' }).click();
   await expect(page).toHaveURL(/\/rules\/history\?set=\d+$/);
   await expect(page.getByText('Thay đổi trong lần này')).toBeVisible();
   await expect(sets.getByRole('link', { name: 'product-types/lovepop-card-pack' })).toHaveAttribute('href', '/rules#lovepop-card-pack');
   await expect(page.locator('#unknown-odoo-values').getByRole('heading', { name: /Giá trị Odoo mới/ })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: /^File quy tắc gốc \(chỉ xem\)/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /^File quy tắc gốc/ })).toHaveCount(0);
 });

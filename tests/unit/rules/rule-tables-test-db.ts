@@ -1,11 +1,10 @@
 // Shared by the rule-table tests (phase 03): a migrated in-memory database closed after each test, today's real rules
-// as a standard model (the importer on the Python copies, phase 04), and small readers of the rule and history tables.
+// as a standard model (the seed, rules/rules-seed.json), and small readers of the rule and history tables.
 
 import { afterEach } from 'vitest';
 import { closeHandle, openDatabase, type DbHandle } from '@/lib/db/client';
-import { importRulesFromPythonCopies } from '@/lib/rules/import/import-rules-from-python-copies';
-import { formatIssue } from '@/lib/rules/rule-issue';
 import type { StandardRuleData } from '@/lib/rules/standard/standard-rule-data';
+import { seedRuleModel } from '../../helpers/seed-rule-model';
 
 /** Fresh migrated `:memory:` databases, closed after each test. */
 export function useRulesDb(): () => DbHandle {
@@ -18,16 +17,8 @@ export function useRulesDb(): () => DbHandle {
   };
 }
 
-let real: StandardRuleData | undefined;
-/** Today's real rules (the importer on the Python copies of this checkout), a fresh copy per call. */
-export function realModel(): StandardRuleData {
-  if (!real) {
-    const res = importRulesFromPythonCopies(process.cwd());
-    if (!res.data) throw new Error(res.issues.map(formatIssue).join('\n'));
-    real = res.data;
-  }
-  return structuredClone(real);
-}
+/** Today's real rules (the seed), a fresh copy per call. */
+export const realModel = (): StandardRuleData => seedRuleModel();
 
 export const count = (h: DbHandle, table: string): number =>
   (h.sqlite.prepare(`select count(*) as n from "${table}"`).get() as { n: number }).n;

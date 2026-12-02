@@ -1,4 +1,4 @@
-// Flags of the rules CLIs (rules:sync, rules:export): `--name <value>` flags and bare switches, in any order, each at
+// Flags of the CLIs (rules:export, odoo:ack-values): `--name <value>` flags and bare switches, in any order, each at
 // most once. Anything else (an unknown flag, a missing value, a repeated flag, a stray word) is bad usage: null.
 
 export interface CliFlags {

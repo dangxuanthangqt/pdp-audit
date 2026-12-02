@@ -89,12 +89,6 @@ describe('validateRuleSet: warnings on product types and prices', () => {
 
 describe('validateRuleSet: warnings across units', () => {
   it.each<[string, Edit, string[]]>([
-    ['not audited, not in SKIP_CONFIGURATIONS', (m) => m.data.productTypes.push({ configuration: 'Gift Wrap', group: 'not-audited', audited: false }), [
-      'warning SKIP_LIST_MISMATCH product-types/gift-wrap › audited: not audited here, but "Gift Wrap" is not in SKIP_CONFIGURATIONS (lib/domain/skip-configurations.ts): the two lists must match',
-    ]],
-    ['in SKIP_CONFIGURATIONS without a product type', (m) => (m.data.productTypes = m.data.productTypes.filter((p) => p.configuration !== 'Unassigned')), [
-      'warning SKIP_LIST_MISMATCH rules › Unassigned: "Unassigned" is in SKIP_CONFIGURATIONS (lib/domain/skip-configurations.ts) but has no product type: add it, not audited',
-    ]],
     ['a title pattern of two product types', (m) => (pt(m.data, 'Wreaths').name = { patterns: ['{name} Pop-Up Card'] }), [
       'warning NAME_PATTERN_OVERLAP product-types/wreaths › name.patterns[={name} Pop-Up Card]: title pattern "{name} Pop-Up Card" is also used by product-types/lovepop-card [related: product-types/lovepop-card]',
     ]],

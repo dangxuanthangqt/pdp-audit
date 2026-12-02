@@ -49,7 +49,7 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   { path: '/rules', ready: (page) => expect(page.locator('tbody#lovepop-card-pack')).toBeAttached() },
   { path: '/rules/catalog', ready: (page) => expect(page.locator('#PRICE-REF-PACK')).toBeVisible() },
   { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
-  { path: '/rules/history', ready: (page) => expect(page.getByRole('heading', { level: 2, name: /^File quy tắc gốc \(chỉ xem\)/ })).toBeVisible() },
+  { path: '/rules/history', ready: (page) => expect(page.locator('#change-sets')).toBeVisible() },
   { path: '/guide', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Hướng dẫn' })).toBeVisible() },
 ];
 

@@ -10,4 +10,7 @@ export const AUTO_SYNC_REASON = 'Đồng bộ từ file gốc (tự nhập khi f
 /** Every wording the startup import has stored, current first. */
 export const AUTO_SYNC_REASONS_STORED: readonly string[] = [AUTO_SYNC_REASON, 'Đồng bộ từ Python (tự nhập khi bản sao đổi)'];
 
+/** Reason of the change set that fills an empty database from rules/rules-seed.json (since the cutover). */
+export const SEED_REASON = 'Khởi tạo từ bộ quy tắc gốc (cơ sở dữ liệu trống)';
+
 export const UPGRADE_REASON_PREFIX = 'Nâng cấu trúc lưu quy tắc: ';

@@ -4,13 +4,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
-import YAML from 'yaml';
 import { runInfo } from './run-info';
 import { PROJECT_ROOT } from './seed-run-directory';
 import { withTestDb } from './test-database';
 
-/** Logical field -> export column, as the app maps them (config/odoo_columns.yaml). */
-const COLUMNS = (YAML.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'config', 'odoo_columns.yaml'), 'utf8')) as { columns: Record<string, string> }).columns;
+/** Logical field -> export column, as the app maps them: the unit shared/odoo-columns of the rules seed (rules/rules-seed.json). */
+const COLUMNS: Record<string, string> = (() => {
+  const seed = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'rules', 'rules-seed.json'), 'utf8')) as { units: { unit: string; value: unknown }[] };
+  const unit = seed.units.find((u) => u.unit === 'shared/odoo-columns')!.value as { columns: { field: string; header: string }[] };
+  return Object.fromEntries(unit.columns.map((c) => [c.field, c.header]));
+})();
 
 const PRODUCTS = [
   { record_id: 9_000_001, sku: 'E2E-ODOO-1', front_end_name: 'E2E Pop-Up Card One', product_configuration: 'Lovepop Card', retail_price: 13 },

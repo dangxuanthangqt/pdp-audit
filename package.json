@@ -29,8 +29,6 @@
     "db:migrate-python": "tsx scripts/migrate-from-python.ts",
     "db:rollback-rules": "tsx scripts/db-rollback-rules-migration.ts",
     "db:check-migrations": "tsx scripts/check-db-migrations.ts",
-    "rules:sync": "tsx scripts/rules-sync/sync-rules-from-python-cli.ts",
-    "rules:check": "tsx scripts/rules-sync/check-rules-import-cli.ts",
     "rules:export": "tsx scripts/rules-export-cli.ts",
     "odoo:ack-values": "tsx scripts/ack-odoo-values-cli.ts",
     "compare:python": "tsx scripts/compare-with-python.ts",

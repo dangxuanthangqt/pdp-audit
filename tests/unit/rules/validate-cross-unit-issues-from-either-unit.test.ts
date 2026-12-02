@@ -25,7 +25,6 @@ const cases: [string, (m: EditableModel) => void, string[]][] = [
   ['NAME_PATTERN_OVERLAP', (m) => (pt(m.data, 'Wreaths').name = { patterns: ['{name} {n}-Pack'] }), ['product-types/wreaths', 'product-types/light-and-music-card-pack', 'shared/naming']],
   ['CATALOG_PARAM_DANGLING', (m) => delete m.data.shared.thresholds.wreath_new_min, ['shared/thresholds']],
   ['PRICE_METHOD_RULE', (m) => (m.catalog = m.catalog.filter((r) => r.id !== 'PRICE-REF-PEER-MODE')), ['product-types/little-blooms']],
-  ['SKIP_LIST_MISMATCH', (m) => (pt(m.data, 'Unassigned').audited = true), ['product-types/unassigned']],
   ['PACK_KEY_OVERLAP', (m) => (pt(m.data, 'Lovepop Card Pack').price as { packs: PackEntry[] }).packs.push({ name: 'x', size: 3, non_license: 1, license: 1 }), ['product-types/lovepop-card-pack']],
 ];
 

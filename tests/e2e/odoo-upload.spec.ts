@@ -37,6 +37,7 @@ test('Odoo upload: a non-xlsx file and an export missing a column are refused, a
     expect((await response).status()).toBe(202);
     await expect(status).toHaveText(/^Thất bại/, { timeout: JOB_TIMEOUT_MS });
     await expect(section).toContainText('Odoo export rejected: Odoo export is missing mapped column(s): default_code (for sku)');
+    await expect(section).toContainText('Check the Odoo columns on the Rules page (Shared settings, /rules/shared#shared-odoo-columns).');
     await expect(history('Bị từ chối', 'e2e-odoo-no-sku_2026-11-30.xlsx')).toBeVisible();
 
     await fileInput.setInputFiles(validFile);

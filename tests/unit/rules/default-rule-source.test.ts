@@ -1,5 +1,5 @@
-// The default rule source under the tests (Vitest setup file tests/helpers/use-imported-rule-source.ts): the importer's
-// model of the Python copies, in memory, built once per test file, with no manual bubble list (like the Python
+// The default rule source under the tests (Vitest setup file tests/helpers/use-imported-rule-source.ts): the seed of
+// the rules (rules/rules-seed.json), in memory, built once per test file, with no manual bubble list (like the Python
 // conftest). Without a registered source a test gets a clear error, never the real ./data database, even from a module
 // re-imported after vi.resetModules() (VITEST is set in the workers).
 import { describe, expect, it, vi } from 'vitest';
@@ -13,9 +13,9 @@ const appSource = (): RuleSource => {
 };
 
 describe('default rule source in tests', () => {
-  it('is the imported model of the Python copies, built once, with an empty collection-children unit', () => {
+  it('is the seed model, built once, with an empty collection-children unit', () => {
     const source = getDefaultRuleSource(appSource);
-    expect([source.kind, source.id]).toEqual(['model', 'model:imported-python-copies']);
+    expect([source.kind, source.id]).toEqual(['model', 'model:rules-seed']);
     expect(getDefaultRuleSource(appSource)).toBe(source);
     const { data, issues } = source.load();
     expect(issues).toEqual([]);

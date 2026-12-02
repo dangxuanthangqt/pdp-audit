@@ -11,6 +11,7 @@ import { normQuotesPrice } from '@/lib/py-compat/quotes';
 import type { BundleRules, PriceSettings, RetailRules } from '@/lib/rules/rule-sets';
 import type { TitleEdgeCase } from '@/lib/rules/schemas-price';
 import { configurationOf, isAuditSkipped } from '@/lib/matching/skip-list';
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 import { isNotSetValue } from '@/lib/sources/odoo-fields';
 import { pyStr } from '@/lib/py-compat/py-repr';
 import { mainPrice } from './main-price';
@@ -27,6 +28,8 @@ export interface PriceCheckerOptions {
   peers?: PeerIndex | null;
   licenseNames?: Iterable<string | null | undefined>;
   occasionNames?: Iterable<string | null | undefined>;
+  /** The configurations not audited (default: the rules the app runs on now). */
+  skipConfigurations?: ReadonlySet<string>;
 }
 
 const FLASH_UNKNOWN = ' (Flash Sale status unknown – PDP page not fetched)';
@@ -39,6 +42,7 @@ export class PriceChecker implements PriceCore {
   readonly edgeCases: readonly TitleEdgeCase[];
   readonly licenseNames: ReadonlySet<string>;
   readonly occasionNames: ReadonlySet<string>;
+  readonly skip: ReadonlySet<string>;
   /** Set after construction by the context builder (the index needs `peerKey` of this checker), like Python. */
   peers: PeerIndex | null;
 
@@ -55,6 +59,7 @@ export class PriceChecker implements PriceCore {
     this.wreathNewMin = Math.trunc(settings.wreath_new_min ?? 5500);
     this.edgeCases = [...(settings.title_edge_cases ?? [])];
     this.peers = opts.peers ?? null;
+    this.skip = opts.skipConfigurations ?? currentSkipConfigurations();
     this.licenseNames = new Set([...(opts.licenseNames ?? [])].filter((n): n is string => !!n && !isNotSetValue(n)));
     this.occasionNames = new Set([...(opts.occasionNames ?? [])].filter((o) => !isNoOccasion(o)).map((o) => normQuotesPrice(o)));
   }
@@ -64,7 +69,7 @@ export class PriceChecker implements PriceCore {
     const odoo = prod.odoo;
     const cfg = configurationOf(odoo);
     const sv = siteValue(prod);
-    if (isAuditSkipped(odoo)) return PRICE_ITEMS.map((i) => checkResult(i, SKIPPED, `Not audited: ${pyStr(cfg)}`, { site_value: sv }));
+    if (isAuditSkipped(odoo, this.skip)) return PRICE_ITEMS.map((i) => checkResult(i, SKIPPED, `Not audited: ${pyStr(cfg)}`, { site_value: sv }));
     if (prod.flash_sale) return PRICE_ITEMS.map((i) => checkResult(i, SKIPPED, 'Flash Sale – price not checked', { site_value: sv }));
     if (odoo === null || odoo === undefined) {
       return [checkResult(PRICE, MANUAL, 'Not in Odoo export – cannot check', { site_value: sv }),

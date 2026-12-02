@@ -1,4 +1,3 @@
-// Part of the import fingerprint (rules-import-fingerprint.ts). Bump it BY HAND whenever the importer (lib/rules/import)
-// or the shape of the standard model changes what an import produces: every app then imports the rules again at its
-// next start, so the rules it runs are always the ones the tests ran ("running rules == tested rules").
+// Part of the seed fingerprint (rules-seed.ts). Bump it BY HAND whenever the way the seed is read or written into the
+// database changes what a seed produces: a recorded seed failure is then retried at the next start.
 export const IMPORTER_VERSION = 1;

@@ -3,7 +3,7 @@
 // without a configuration counts under "None", as Python prints it.
 
 import type { OdooProduct } from '@/lib/domain/odoo-product';
-import { isSkippedConfiguration } from '@/lib/domain/skip-configurations';
+import { isSkippedConfiguration } from '@/lib/rules/skip-configurations';
 
 export interface ScanSummary {
   collection: string;
@@ -43,13 +43,13 @@ export function newScanSummary(collection: string, init: Partial<ScanSummary> = 
   };
 }
 
-/** One product found in Odoo: in_odoo, by_configuration and skipped_config, as both scans count them. */
-export function tallyOdoo(s: ScanSummary, op: OdooProduct): void {
+/** One product found in Odoo: in_odoo, by_configuration and skipped_config, as both scans count them (`skip`: the rules' skip list). */
+export function tallyOdoo(s: ScanSummary, op: OdooProduct, skip: ReadonlySet<string>): void {
   s.inOdoo += 1;
   const cfg = op.product_configuration ?? null;
   const key = cfg ?? 'None';
   s.byConfiguration[key] = (s.byConfiguration[key] ?? 0) + 1;
-  if (isSkippedConfiguration(cfg)) s.skippedConfig += 1;
+  if (isSkippedConfiguration(cfg, skip)) s.skippedConfig += 1;
 }
 
 /** `by_configuration.most_common()`: highest count first, ties in first-counted order. */

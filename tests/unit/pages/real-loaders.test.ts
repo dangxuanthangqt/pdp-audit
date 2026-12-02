@@ -1,18 +1,16 @@
 // Loaders that read tables and files the app owns (no read model): sources/jobs, settings, rules, reports. Run against a
-// throwaway data dir; the invalid-rules cases use a rule source with a broken unit, or a throwaway copy of rules/ and config/.
+// throwaway data dir; the invalid-rules cases use a rule source with a broken unit.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadReports } from '@/components/features/rules-reports/load-reports';
-import { loadRulesView } from '@/components/features/rules-reports/load-rules';
 import { slug as seasonSlug } from '@/lib/season/seasons';
 import { loadSettings } from '@/components/features/settings/load-settings';
 import { loadSources } from '@/components/features/sources/load-sources';
 import { parseRateLimitLog } from '@/components/features/sources/rate-limit-log';
 import { closeDb, getDbHandle } from '@/lib/db/client';
 import { enqueueJob } from '@/lib/db/jobs-repo';
-import { LEGACY_RULE_COPIES } from '@/lib/rules/legacy/legacy-rule-copies';
 import { setDefaultRuleSourceForTests } from '@/lib/rules/sources/default-rule-source';
 import { brokenThresholdsSource } from '../../fixtures/rules-standard/broken-unit';
 import { readGoldenJson } from '../../helpers/golden-fixtures';
@@ -130,21 +128,11 @@ describe('loadSettings', () => {
   });
 });
 
-describe('loadRulesView (the Python source of the rules until the cutover)', () => {
-  it('lists the Python copies, valid, with their YAML text and edit time', async () => {
-    const r = await loadRulesView();
-    if (r.state !== 'ok') throw new Error('expected ok');
-    expect(r.data.map((f) => f.path).sort()).toEqual(Object.values(LEGACY_RULE_COPIES).sort());
-    expect(r.data.every((f) => f.errors.length === 0 && f.text && f.modified)).toBe(true);
-  });
-
-  it('a broken unit in the rules in use does not touch the copies: the error is the rules\' own (settings page, banner)', async () => {
+describe('a broken unit in the rules in use', () => {
+  it('is the rules\' own error (settings page, banner); the other units stay readable', async () => {
     const source = brokenThresholdsSource();
     setDefaultRuleSourceForTests(() => source);
     try {
-      const r = await loadRulesView();
-      if (r.state !== 'ok') throw new Error('expected ok');
-      expect(r.data.every((f) => f.errors.length === 0)).toBe(true);
       const settings = await loadSettings();
       if (settings.state !== 'ok') throw new Error('expected ok');
       expect(settings.data.ruleErrors).toEqual(['shared/thresholds › old_sku_max: Invalid input: expected number, received string']);
@@ -152,24 +140,6 @@ describe('loadRulesView (the Python source of the rules until the cutover)', () 
       expect(settings.data.odooColumns).toContainEqual(['sku', 'default_code']); // the Odoo column table is a unit of its own
     } finally {
       setDefaultRuleSourceForTests(importedRuleSource);
-    }
-  });
-
-  it('a broken copy is shown with its error lines instead of throwing, and keeps the others valid', async () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pdp-rules-'));
-    try {
-      for (const dir of ['rules', 'config']) fs.cpSync(path.join(process.cwd(), dir), path.join(root, dir), { recursive: true });
-      fs.appendFileSync(path.join(root, 'config', 'settings.yaml'), '\nold_sku_maxx: 1\n');
-      vi.spyOn(process, 'cwd').mockReturnValue(root);
-      const r = await loadRulesView();
-      if (r.state !== 'ok') throw new Error('expected ok');
-      const bad = r.data.filter((f) => f.errors.length);
-      expect(bad.map((f) => f.path)).toEqual(['config/settings.yaml']);
-      expect(bad[0]!.errors[0]).toMatch(/^config\/settings\.yaml: /);
-      expect(bad[0]!.text).toContain('old_sku_maxx');
-    } finally {
-      vi.restoreAllMocks();
-      fs.rmSync(root, { recursive: true, force: true });
     }
   });
 });

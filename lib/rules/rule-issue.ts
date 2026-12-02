@@ -157,8 +157,6 @@ export const DUPLICATE_LIST_VALUE = 'DUPLICATE_LIST_VALUE';
 export const PACK_KEY_OVERLAP = 'PACK_KEY_OVERLAP';
 /** A card + bouquet pair priced twice (the checks take the first one). */
 export const CARD_BOUQUET_DUPLICATE = 'CARD_BOUQUET_DUPLICATE';
-/** The product types that are not audited differ from SKIP_CONFIGURATIONS (lib/domain/skip-configurations.ts). */
-export const SKIP_LIST_MISMATCH = 'SKIP_LIST_MISMATCH';
 /** An active catalog rule names a shared key (`shared:<unit>.<key>`) that has no value. */
 export const CATALOG_PARAM_DANGLING = 'CATALOG_PARAM_DANGLING';
 /** Packs on a product type whose price method is not `pack`: never read. */

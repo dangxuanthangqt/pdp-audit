@@ -1,5 +1,5 @@
 // Name (front-end title) checks N1–N9 (Python `audit/checks/naming.py`). Rules: docs/business-rules/NAMING_RULES.md,
-// rules/naming_rules.yaml, config/recipient_aliases.yaml. Catalog-wide checks (N7 other license names, N8 duplicates)
+// the naming rules and the recipient list (shared units `naming`, `recipients`). Catalog-wide checks (N7 other license names, N8 duplicates)
 // need the NameIndex and the license names of the whole catalog (lib/checks/context.ts builds them).
 
 import { checkResult, FAIL, MANUAL, NO_REFERENCE, PASS, SKIPPED, type CheckResult } from '@/lib/checks/model';
@@ -11,6 +11,7 @@ import { pyStrip } from '@/lib/py-compat/str-methods';
 import { pyRegex } from '@/lib/py-compat/unicode-regex';
 import type { NamingRules, RecipientAliases } from '@/lib/rules/rule-sets';
 import { configurationOf, isAuditSkipped } from '@/lib/matching/skip-list';
+import { currentSkipConfigurations } from '@/lib/rules/skip-configurations';
 import { isNotSetValue } from '@/lib/sources/odoo-fields';
 import { pyStr } from '@/lib/py-compat/py-repr';
 import type { SpellChecker } from '../spelling/py-spellchecker';
@@ -30,6 +31,8 @@ export interface NameCheckerOptions {
   spell?: SpellChecker | null;
   /** license name → brand (license_brand_map). */
   licenseBrands?: Readonly<Record<string, string>>;
+  /** The configurations not audited (default: the rules the app runs on now). */
+  skipConfigurations?: ReadonlySet<string>;
 }
 
 const isLicenseName = (n: string | null | undefined): n is string => !!n && !isNotSetValue(n);
@@ -44,6 +47,7 @@ export class NameChecker {
   private readonly licenseRules: { brands: Readonly<Record<string, string>>; otherRx: Map<string, RegExp> };
   readonly index: NameIndex | null;
   readonly spell: SpellChecker | null;
+  readonly skip: ReadonlySet<string>;
 
   constructor(rules: NamingRules, aliases: RecipientAliases, opts: NameCheckerOptions = {}) {
     this.configs = rules.configurations ?? {};
@@ -58,6 +62,7 @@ export class NameChecker {
     for (const [cfg, r] of Object.entries(this.configs)) this.compiled.set(cfg, (r.patterns ?? []).map((p) => [p, compilePattern(p)]));
     this.index = opts.index ?? null;
     this.spell = opts.spell ?? null;
+    this.skip = opts.skipConfigurations ?? currentSkipConfigurations();
     // Other license names spotted in the title of a licensed product. Vi 2026-11-13: every license name is checked,
     // including ordinary words ("Up", "Elf", "Wicked"). To keep "Pop-Up" from matching "Up": case-sensitive and
     // never part of a hyphenated word.
@@ -71,7 +76,7 @@ export class NameChecker {
     const odoo = prod.odoo;
     const cfg = configurationOf(odoo);
     const title = prod.title || '';
-    if (isAuditSkipped(odoo)) return NAME_ITEMS.map((i) => checkResult(i, SKIPPED, `Not audited: ${pyStr(cfg)}`, { site_value: title }));
+    if (isAuditSkipped(odoo, this.skip)) return NAME_ITEMS.map((i) => checkResult(i, SKIPPED, `Not audited: ${pyStr(cfg)}`, { site_value: title }));
     const out = new Map<string, CheckResult>();
     if (odoo === null || odoo === undefined) {
       out.set(N_PATTERN, checkResult(N_PATTERN, MANUAL, 'Not in Odoo export – configuration unknown', { site_value: title }));

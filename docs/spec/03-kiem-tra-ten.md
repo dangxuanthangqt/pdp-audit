@@ -282,7 +282,7 @@ thì không (Grandfather → "Pop" sai; Wife → "Husband" sai). Từ so không 
 | 0 | cấu hình không phải bộ Sentiment (phạm vi ở trên) | `SKIPPED` | `Not a sentiment set` |
 | 1 | tiêu đề không có "Sentiment Set for …" | `PASS` | `No recipient in the title` |
 | 2 | (sau khi bỏ tiền tố ngôn ngữ) Odoo là người nhận chung: `Anyone`, `Anyone you love`, `Not Set`, `Not Applicable` hoặc rỗng | `MANUAL` | `Title says 'for <người nhận>', Odoo Recipient is generic (<giá trị Odoo hoặc empty>)` |
-| 3 | nhãn Odoo chưa có trong danh sách người nhận | `MANUAL` | `Odoo Recipient '<nhãn>' is not in config/recipient_aliases.yaml` |
+| 3 | nhãn Odoo chưa có trong danh sách người nhận | `MANUAL` | `Odoo Recipient '<nhãn>' is not in the recipient list on the Rules page (Shared settings)` |
 | 4 | cụm sau "for" nằm trong danh sách chấp nhận của nhãn | `PASS` | – |
 | 5 | còn lại | `FAIL` | `Title says 'for <người nhận>', Odoo Recipient = <nhãn>` |
 
