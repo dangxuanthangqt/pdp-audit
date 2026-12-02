@@ -1,6 +1,6 @@
 # Deliberate deviations from the Python tool
 
-Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09); entries 14 and 15 added 2026-12-01 after its review; entries 16 and 17 with the rules cutover; entry 18 added 2026-12-02 with the UI-text fixes. Python is the authority for business behaviour; each entry below is a
+Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09); entries 14 and 15 added 2026-12-01 after its review; entries 16 and 17 with the rules cutover; entry 18 added 2026-12-02 with the UI-text fixes; entry 19 added 2026-12-03 with the job-visibility plan. Python is the authority for business behaviour; each entry below is a
 user decision to behave differently, with where it lives and how it is tested. Python quirks kept or dropped for parity
 are listed separately in `python-bugs-found.md`; changed ported test assertions in `_deviations` of `tests/port-map.json`.
 
@@ -165,3 +165,12 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | Port | Decided by the maintainer on 2026-12-02 (UI-text fixes, row 19, question 3). The sentences are the same without the trailing path: `IMAGE_RULE_TEXT` in `lib/views/image-row.ts` and `seasonGapRow` in `lib/views/product-view.ts`. `docs/spec/04` section 10 and `docs/spec/05` section 8 say so. The golden Excel shape `tests/fixtures/golden/excel-shape.json` (and its size and sha256 in `MANIFEST.json`) was edited the same way, so the `PARITY_PYTHON_DB` workbook comparison still compares like with like; no stored check result carries these two sentences |
 | Why | A file path the user cannot open is noise in a column read by people; the path named the Python repo's docs, which the app does not ship |
 | Tests | `tests/unit/views-extra/rule-text-has-no-file-path.test.ts`; with `PARITY_PYTHON_DB`, `tests/unit/views-extra/excel-shape.test.ts` |
+
+## 19. A running scan writes a JSON progress message, not "[i/n] handle" lines (plan 261203-0019, 2026-12-03)
+
+| | |
+|---|---|
+| Python | The scan reports each product as the text line `  [i/n] handle` (through `progress`); that text is what a job's `progress_message` holds and what `-v` prints |
+| Port | `scanCollection` has an optional `onItem` callback; the scan handler (`worker/jobs/scan.ts`) uses it to write, per PDP, JSON `{v:1, handle, sku?, title?, source: cache\|network, outcome, done, errors, flash_sale, not_in_odoo}` into the existing `jobs.progress_message` (no migration) together with the count and total. Without `onItem` the `[i/n]` line is still produced. Other job types keep plain strings. `lib/jobs/scan-progress-detail.ts` validates the JSON on read; the UI shows it (job strip, collection-page panel, Sources history as `handle · Xong N`), and `cli scan -v` rebuilds the old `  [done/total] handle` line from it (`verboseProgressLine`, `lib/jobs/cli-runner.ts`). An offline scan writes no per-product detail. A text message written after the first PDP repeats the PDP count instead of resetting the bar to 0 |
+| Why | The UI needs the product being scanned and the running counters (see the job strip in `design-system.md`); parsing them out of a text line would break on any wording change. Scan results, the 2 requests/s limit and the one-job-at-a-time queue are unchanged |
+| Tests | `tests/unit/scan/scan-collection-on-item.test.ts`, `tests/unit/jobs-extra/{scan-progress-detail,scan-job-progress-detail,cli-verbose-progress-line}.test.ts`, `tests/unit/pages/job-result-panels.test.ts` |
