@@ -1,16 +1,24 @@
-// axe-core on the busiest pages (dashboard, collection detail, image check) and the 4 Rules pages: no serious or critical
-// violation.
+// axe-core on every page of the app (light theme only): no serious or critical violation. Each page waits for a role or
+// name that only shows once its data is on screen, so axe never measures a loading state.
 // The script is injected from the local axe-core package (no network).
 
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
 import type { AxeResults } from 'axe-core';
 import { expect, test } from './support/e2e-test';
+import { queryOne } from './support/test-database';
 
 const AXE_SCRIPT = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
+/** First product of holiday-card-packs in the run's database (the product page needs a real handle). */
+const productPath = (): string => {
+  const row = queryOne<{ handle: string }>('SELECT handle FROM collection_products WHERE collection = ? ORDER BY position LIMIT 1', 'holiday-card-packs');
+  if (!row) throw new Error('holiday-card-packs has no product in the test database');
+  return `/products/${encodeURIComponent(row.handle)}`;
+};
+
 /** Each page with the state that says its data is on screen (server-rendered, or fetched by a client component). */
-const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
+const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<void> }[] = [
   {
     path: '/',
     // The dashboard fades its blocks in (DESIGN.md direction B): measure contrast on the settled page, not mid-fade.
@@ -30,6 +38,14 @@ const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
     path: '/image-check?collection=holiday-card-packs',
     ready: (page) => expect(page.getByRole('region', { name: 'Tiến độ kiểm tra ảnh' })).not.toContainText('Đang đọc tiến độ'),
   },
+  { path: '/collections', ready: (page) => expect(page.getByRole('table', { name: 'Danh sách collection' }).getByRole('link').first()).toBeVisible() },
+  { path: productPath, ready: (page) => expect(page.getByRole('table', { name: /^Các check của / }).getByRole('row').nth(1)).toBeVisible() },
+  { path: '/season', ready: (page) => expect(page.getByRole('table', { name: 'Các dịp sắp tới trong 90 ngày' }).getByRole('link').first()).toBeVisible() },
+  { path: '/season/christmas', ready: (page) => expect(page.getByRole('table', { name: 'Collection theo mùa của Christmas' }).getByRole('row').nth(1)).toBeVisible() },
+  { path: '/mismatches', ready: (page) => expect(page.getByRole('main').getByRole('table').first().getByRole('row').nth(1)).toBeVisible() },
+  { path: '/sources', ready: (page) => expect(page.getByRole('region', { name: /^Lịch sử job/ }).first()).toBeVisible() },
+  { path: '/settings', ready: (page) => expect(page.getByRole('region', { name: /^Ngưỡng chung/ }).getByRole('term').first()).toBeVisible() },
+  { path: '/reports', ready: (page) => expect(page.getByRole('region', { name: /^Quy tắc sai/ })).toBeVisible() },
   { path: '/rules', ready: (page) => expect(page.locator('tbody#lovepop-card-pack')).toBeAttached() },
   { path: '/rules/catalog', ready: (page) => expect(page.locator('#PRICE-REF-PACK')).toBeVisible() },
   { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
@@ -37,8 +53,8 @@ const PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
 ];
 
 for (const { path, ready } of PAGES) {
-  test(`axe: no serious or critical violation on ${path}`, async ({ page }) => {
-    await page.goto(path);
+  test(`axe: no serious or critical violation on ${typeof path === 'string' ? path : '/products/<first of holiday-card-packs>'}`, async ({ page }) => {
+    await page.goto(typeof path === 'string' ? path : path());
     await ready(page);
     await page.addScriptTag({ path: AXE_SCRIPT });
     const results = await page.evaluate(() => (window as unknown as { axe: { run: (ctx: Document) => Promise<AxeResults> } }).axe.run(document));
