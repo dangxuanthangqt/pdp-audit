@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('sources.odooData');
-  return { title: t('title') };
+  return { title: t('title'), description: t('description') };
 }
 
 export default async function OdooDataPage({ searchParams }: { searchParams: Promise<SearchParamsInput> }) {
@@ -30,7 +30,6 @@ export default async function OdooDataPage({ searchParams }: { searchParams: Pro
   const header = (
     <PageHeader
       title={t('title')}
-      description={t('description')}
       crumbs={[{ label: tSection('dashboard'), href: '/' }, { label: tSection('sources'), href: '/sources' }, { label: t('title') }]}
     />
   );
@@ -53,19 +52,21 @@ export default async function OdooDataPage({ searchParams }: { searchParams: Pro
   return (
     <>
       {header}
-      <OdooSourceLine source={source} />
-      {source.warnings.length ? (
-        // One line until opened: a banner would push the table below the fold.
-        <details className="text-sm">
-          <summary className="w-fit cursor-pointer font-medium text-status-manual">
-            {t('warnings', { n: source.warnings.length, shown: formatInteger(source.warnings.length) })}
-          </summary>
-          <ul lang="en" className="mt-1 list-disc pl-5 text-muted-foreground">
-            {source.warnings.map((w) => <li key={w} className="wrap-anywhere">{w}</li>)}
-          </ul>
-        </details>
-      ) : null}
-      <p className="text-sm text-muted-foreground">{t('counts', { n: rows.length, shown: formatInteger(rows.length), total: formatInteger(all.length) })}</p>
+      {/* One compact block (file, counts, warnings): every line above the table is height the table does not get. */}
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <OdooSourceLine source={source} />
+        <p className="text-sm text-muted-foreground">{t('counts', { n: rows.length, shown: formatInteger(rows.length), total: formatInteger(all.length) })}</p>
+        {source.warnings.length ? (
+          <details className="text-sm">
+            <summary className="w-fit cursor-pointer font-medium text-status-manual">
+              {t('warnings', { n: source.warnings.length, shown: formatInteger(source.warnings.length) })}
+            </summary>
+            <ul lang="en" className="mt-1 list-disc pl-5 text-muted-foreground">
+              {source.warnings.map((w) => <li key={w} className="wrap-anywhere">{w}</li>)}
+            </ul>
+          </details>
+        ) : null}
+      </div>
       <Suspense fallback={<Skeleton className="h-28" />}>
         <OdooDataToolbar configurations={odooConfigurations(all)} />
       </Suspense>

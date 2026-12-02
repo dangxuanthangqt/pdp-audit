@@ -27,14 +27,14 @@ const buildColumns = (t: Translate) => col.columns([
   }),
   col.accessor((r) => r.name ?? '', { id: 'name', header: t('columns.name'), cell: ({ row: { original: r } }) => text(r.name) }),
   col.accessor((r) => r.configuration ?? '', { id: 'configuration', header: t('columns.configuration'), cell: ({ row: { original: r } }) => text(r.configuration) }),
-  col.accessor((r) => r.product_type ?? '', { id: 'type', header: t('columns.type'), cell: ({ row: { original: r } }) => text(r.product_type) }),
   col.accessor((r) => r.retail_price ?? -1, { id: 'price', header: t('columns.price'), cell: ({ row: { original: r } }) => price(r.retail_price) }),
-  col.accessor((r) => r.shopify_status ?? '', { id: 'status', header: t('columns.status'), cell: ({ row: { original: r } }) => text(r.shopify_status) }),
-  col.accessor((r) => r.launch_date ?? '', { id: 'launch', header: t('columns.launch'), cell: ({ row: { original: r } }) => <span className="num text-xs text-muted-foreground">{r.launch_date?.slice(0, 10) ?? ''}</span> }),
   col.accessor((r) => (r.active_online ? 1 : 0), { id: 'online', header: t('columns.online'), cell: ({ row: { original: r } }) => <span className="text-sm">{t(r.active_online ? 'yes' : 'no')}</span> }),
+  col.accessor((r) => r.shopify_status ?? '', { id: 'status', header: t('columns.status'), cell: ({ row: { original: r } }) => text(r.shopify_status) }),
+  col.accessor((r) => r.product_type ?? '', { id: 'type', header: t('columns.type'), cell: ({ row: { original: r } }) => text(r.product_type) }),
+  col.accessor((r) => r.launch_date ?? '', { id: 'launch', header: t('columns.launch'), cell: ({ row: { original: r } }) => <span className="num text-xs text-muted-foreground">{r.launch_date?.slice(0, 10) ?? ''}</span> }),
 ]);
 
-const WIDTHS = { sku: 170, name: 300, configuration: 200, type: 200, price: 100, status: 120, launch: 110, online: 110 };
+const WIDTHS = { sku: 130, name: 250, configuration: 170, price: 90, online: 90, status: 100, type: 190, launch: 100 };
 const getId = (r: OdooRow) => r.sku;
 
 export function OdooDataTable({ rows }: { rows: readonly OdooRow[] }) {
@@ -50,8 +50,9 @@ export function OdooDataTable({ rows }: { rows: readonly OdooRow[] }) {
       alignEndColumns={['price']}
       rowHeight={48}
       stickyFirstColumn
-      // The rest of the screen under the header and filters (the default 70dvh ended below the fold), never under 20rem.
-      className="max-h-[max(20rem,calc(100dvh-29rem))]"
+      // The rest of the screen under the header and filters (the default 70dvh ended below the fold); on a short screen it
+      // keeps a comfortable 26rem and the page scrolls instead of squeezing the table to a few rows.
+      className="max-h-[max(26rem,calc(100dvh-25rem))]"
       emptyState={<EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />}
     />
   );
