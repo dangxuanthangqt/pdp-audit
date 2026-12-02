@@ -13,7 +13,7 @@
     "catalogCount": "Xem {n, plural, other {<num>{count}</num> sản phẩm}}",
     "rulesModified": "Quy tắc đổi lần cuối: <num>{at}</num>",
     "refreshCatalog": "Làm mới sản phẩm trên site",
-    "refreshHint": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com, rồi nạp file Odoo nếu có bản mới hơn. Chưa quét hay chấm điểm collection nào."
+    "refreshHint": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa quét hay chấm điểm collection nào."
   },
   "health": {
     "title": "Tình trạng kiểm tra",

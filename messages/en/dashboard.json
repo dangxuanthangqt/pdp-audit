@@ -13,7 +13,7 @@
     "catalogCount": "View {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
     "rulesModified": "Rules last changed: <num>{at}</num>",
     "refreshCatalog": "Refresh site products",
-    "refreshHint": "Reads again the collection list and every product on lovepop.com, then loads the Odoo file if there is a newer one. It does not scan or check any collection."
+    "refreshHint": "Reads again the collection list and every product on lovepop.com. It does not scan or check any collection."
   },
   "health": {
     "title": "Check status",

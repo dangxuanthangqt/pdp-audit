@@ -54,7 +54,7 @@
     "chooseFile": "Mở hộp chọn file, hoặc kéo file thả vào khung nét đứt. Chọn xong thì tên và dung lượng file hiện bên dưới.",
     "uploadButton": "Gửi file lên; app kiểm tra cả file rồi mới nạp, tiến độ hiện ngay dưới nút. Nút mờ khi chưa chọn file, file không hợp lệ, hoặc lần tải trước chưa xong.",
     "replaceAll": "Một file hợp lệ thay toàn bộ dữ liệu Odoo cũ, nên luôn tải bản xuất đầy đủ. Dữ liệu cũ chỉ bị thay khi file mới đã đọc xong.",
-    "refreshCatalog": "Đọc lại danh sách collection và mọi sản phẩm đang có trên lovepop.com; có file Odoo mới hơn thì nạp luôn. Bấm khi Dashboard báo sản phẩm trên site cũ hoặc chưa có.",
+    "refreshCatalog": "Đọc lại danh sách collection và mọi sản phẩm đang có trên lovepop.com. Nếu file Odoo (.xlsx) trên máy này đã đổi so với lần nạp trước thì nạp lại luôn; app không kết nối tới Odoo. Bấm khi Dashboard báo sản phẩm trên site cũ hoặc chưa có.",
     "refreshHolidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season. Nguồn nào lỗi thì giữ ngày cũ của nguồn đó.",
     "checkAccess": "Gửi hai yêu cầu tới lovepop.com, một từ công cụ và một theo cách gọi thông thường, kèm tuổi dữ liệu sản phẩm và file Odoo. Bấm khi nghi bị chặn rồi gửi báo cáo (tiếng Anh) cho IT.",
     "scanInput": "Gõ handle của collection (như chữ mờ mẫu trong ô) hoặc dán link collection trên lovepop.com.",

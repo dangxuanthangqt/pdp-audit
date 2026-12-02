@@ -54,7 +54,7 @@
     "chooseFile": "Opens the file picker, or drag the file and drop it on the dashed box. Once chosen, the file's name and size show below.",
     "uploadButton": "Sends the file; the app checks the whole file before loading it, and the progress shows right below the button. The button is greyed out when no file is chosen, the file is not valid, or the previous upload has not finished.",
     "replaceAll": "A valid file replaces all the old Odoo data, so always upload the full export. The old data is only replaced once the new file has been read completely.",
-    "refreshCatalog": "Reads again the list of collections and every product on lovepop.com; if there is a newer Odoo file, it loads that too. Press it when the Dashboard says the site products are old or missing.",
+    "refreshCatalog": "Reads again the list of collections and every product on lovepop.com. If the Odoo file (.xlsx) on this machine has changed since the last load, it loads that again too; the app does not connect to Odoo. Press it when the Dashboard says the site products are old or missing.",
     "refreshHolidays": "Fetches the holidays of last year, this year and next year for the Season page. If one source fails, its old dates are kept.",
     "checkAccess": "Sends two requests to lovepop.com, one from the tool and one the way a normal visitor calls, with the age of the product data and of the Odoo file. Press it when you suspect a block, then send the report (in English) to IT.",
     "scanInput": "Type the collection's handle (like the greyed-out sample in the box) or paste the collection's link on lovepop.com.",

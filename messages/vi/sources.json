@@ -15,7 +15,7 @@
     "refreshHolidays": "Làm mới lịch lễ",
     "checkAccess": "Kiểm tra truy cập lovepop.com",
     "hint": {
-      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com, rồi nạp file Odoo nếu có bản mới hơn. Chưa quét hay chấm điểm collection nào.",
+      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa quét hay chấm điểm collection nào.",
       "holidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season.",
       "access": "Gửi hai yêu cầu thử tới lovepop.com để biết công cụ có đang bị chặn không."
     }

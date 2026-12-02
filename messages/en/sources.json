@@ -15,7 +15,7 @@
     "refreshHolidays": "Refresh holiday calendar",
     "checkAccess": "Check access to lovepop.com",
     "hint": {
-      "catalog": "Reads again the collection list and every product on lovepop.com, then loads the Odoo file if there is a newer one. It does not scan or check any collection.",
+      "catalog": "Reads again the collection list and every product on lovepop.com. It does not scan or check any collection.",
       "holidays": "Gets the holidays of last year, this year and next year for the Season screen.",
       "access": "Sends two test requests to lovepop.com to see whether the tool is being blocked."
     }
