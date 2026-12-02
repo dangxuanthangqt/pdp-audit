@@ -9,7 +9,7 @@
     "descriptionChecked": "{nCollections, plural, one {{collections} seasonal collection} other {{collections} seasonal collections}} ({pdps} PDP) · {nPartB, plural, one {{partB} Odoo product} other {{partB} Odoo products}} “{title}” not in any collection yet · last checked {checkedAt}",
     "refresh": "Refresh lists and check",
     "export": "Export Excel",
-    "intro": "<back>‹ All occasions</back> · Refresh lists and check reads again the product list from lovepop.com for every seasonal collection that was never read or was read over 24 hours ago, then checks the products below with the product data already read. The app opens a product's page only when its Flash Sale label could change the price result. To scan and check a collection in full, open that collection.",
+    "intro": "<back>‹ All occasions</back> · Refresh lists and check reads again the product list from lovepop.com for every seasonal collection that was never read or was read over 24 hours ago, then checks the products below with the product data already read. The app opens a product's page only when its Flash Sale label could change the price result. To check and check a collection in full, open that collection.",
     "partBTitle": "B. Not yet in any {title} collection",
     "partBScope": "(Odoo occasion = {title}, on sale on the site)"
   },
@@ -42,7 +42,7 @@
     "collectionsChecked": "{n, plural, one {{shown} collection} other {{shown} collections}} ({pdps} PDP, {fail} Fail, {percent}% Done)",
     "notLoaded": "· {n, plural, one {{shown} list not loaded} other {{shown} lists not loaded}}",
     "collectionScanned": "{n, plural, one {{products} product} other {{products} products}}, {fail} Fail, {done} Done",
-    "collectionNotScanned": "not scanned",
+    "collectionNotScanned": "not checked",
     "noCollections": "No matching collections"
   },
   "partA": {
@@ -55,7 +55,7 @@
       "fail": "Fail",
       "manual": "Manual check",
       "done": "Done",
-      "lastScan": "Last scan",
+      "lastScan": "Last check",
       "list": "Product list"
     },
     "failChip": "Fail",

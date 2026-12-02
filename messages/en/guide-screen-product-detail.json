@@ -34,8 +34,8 @@
     "colAtReview": "The automatic result when you chose the review; compare it with <b>Current result</b> to see what changed."
   },
   "controls": {
-    "doneButton": "As in a collection: the product is not checked again on a scan. On this page the product stays visible and the box adds \"Done at …\".",
-    "undoDone": "The app asks first; once Done is removed, the product is checked again on the next scan.",
+    "doneButton": "As in a collection: the product is not checked again on a check. On this page the product stays visible and the box adds \"Done at …\".",
+    "undoDone": "The app asks first; once Done is removed, the product is checked again on the next check.",
     "ruleWrongToggle": "Untick it to take the report back. The message <b>Rule reported as wrong</b> or <b>Wrong-rule report removed</b> tells you it was saved.",
     "verdict": "For each part Claude Code graded (Product type, Subject, Cover text, Inside text, Feature claims, Wrong images), press <b>Correct</b> if it graded right and <b>Incorrect</b> if it graded wrong; press the chosen button again to remove it. The verdict belongs to the current image check and is used for the accuracy on the <b>Image check</b> screen.",
     "imageNote": "After choosing Correct or Incorrect a note box appears (optional); type and press this button.",
@@ -51,12 +51,12 @@
     "numHistoryOrder": "The History table is sorted by each row's latest moment: check time or review time, whichever is later."
   },
   "states": {
-    "notInOdoo": "Load the latest Odoo file in <b>Data sources · Jobs</b> and scan the collection again; if nothing changes, check the SKU on the site and in Odoo.",
+    "notInOdoo": "Load the latest Odoo file in <b>Data sources · Jobs</b> and check the collection again; if nothing changes, check the SKU on the site and in Odoo.",
     "imageNotChecked": "The <b>Image verdicts</b> box has only the <b>Pending</b> label and an English reason, with no Correct/Incorrect buttons: the product's images were not checked yet. Follow the <b>Image check</b> screen.",
     "feedbackReadFailed": "The saved verdicts could not be read; press <b>Retry</b> right next to it.",
     "noImages": "The site has no image for this product yet.",
     "ruleWrongFailed": "The <b>Wrong rule</b> box goes back to how it was; tick it again to retry.",
-    "notFound": "The page shows a 404 (in English) when the address has a handle the app has not stored. Open the product again from its collection, or scan the collection that holds it first.",
+    "notFound": "The page shows a 404 (in English) when the address has a handle the app has not stored. Open the product again from its collection, or check the collection that holds it first.",
     "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong."
   }
 }

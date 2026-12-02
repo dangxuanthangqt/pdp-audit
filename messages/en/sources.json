@@ -1,6 +1,6 @@
 {
   "title": "Data sources · Jobs",
-  "description": "Load the Odoo file, refresh the site products, scan collections and follow the jobs.",
+  "description": "Load the Odoo file, refresh the site products, check collections and follow the jobs.",
   "blocked": {
     "title": "{n, plural, one {lovepop.com blocked us {shown} time (HTTP 429)} other {lovepop.com blocked us {shown} times (HTTP 429)}}",
     "body": "Latest: <num>{at}</num>. See the log below and send it to IT."
@@ -15,7 +15,7 @@
     "refreshHolidays": "Refresh holiday calendar",
     "checkAccess": "Check access to lovepop.com",
     "hint": {
-      "catalog": "Reads again the collection list and every product on lovepop.com. It does not scan or check any collection.",
+      "catalog": "Reads again the collection list and every product on lovepop.com. It does not check any collection.",
       "holidays": "Gets the holidays of last year, this year and next year for the Season screen.",
       "access": "Sends two test requests to lovepop.com to see whether the tool is being blocked."
     }
@@ -26,12 +26,12 @@
     "job": "Job #{id}"
   },
   "scan": {
-    "label": "Scan a collection (handle or URL)",
-    "offline": "Offline (use cache)",
-    "submit": "Scan",
+    "label": "Check a collection (handle or URL)",
+    "offline": "Offline (use data already read)",
+    "submit": "Check",
     "invalidHandle": "Enter a collection handle (for example holiday-card-packs) or a collection URL on lovepop.com.",
-    "queued": "Queued scan job #{id}: {handle}",
-    "createFailed": "Could not create the scan job"
+    "queued": "Queued check job #{id}: {handle}",
+    "createFailed": "Could not create the check job"
   },
   "upload": {
     "dropHint": "Drop the Odoo .xlsx file here, or choose it with the button below.",
@@ -78,7 +78,7 @@
   "jobTypes": {
     "catalog": "Refresh site products",
     "check": "Re-check collection",
-    "scan": "Scan collection",
+    "scan": "Check collection",
     "season": "Refresh season",
     "holidays": "Refresh holiday calendar",
     "checkAccess": "Check access",
@@ -119,7 +119,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com is blocking the tool (HTTP 429)",
     "viewLog": "View log",
-    "body": "Last blocked at <num>{at}</num>. Online scans will fail; use an offline scan or wait and try again."
+    "body": "Last blocked at <num>{at}</num>. Online checks will fail; use an offline check or wait and try again."
   },
   "odooData": {
     "title": "Imported Odoo data",

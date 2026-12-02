@@ -21,8 +21,8 @@ describe('ScanAge', () => {
     expect(await seriousViolations(container)).toEqual([]);
   });
 
-  it('says "Chưa quét" for a missing or empty timestamp', () => {
-    expect(renderUi(h(ScanAge, { timestamp: '', now })).container.textContent).toBe('Chưa quét');
-    expect(renderUi(h(ScanAge, { timestamp: null, now })).container.textContent).toBe('Chưa quét');
+  it('says "Chưa kiểm tra" for a missing or empty timestamp', () => {
+    expect(renderUi(h(ScanAge, { timestamp: '', now })).container.textContent).toBe('Chưa kiểm tra');
+    expect(renderUi(h(ScanAge, { timestamp: null, now })).container.textContent).toBe('Chưa kiểm tra');
   });
 });

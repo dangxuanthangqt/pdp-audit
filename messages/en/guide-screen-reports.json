@@ -17,7 +17,7 @@
     "colUpdated": "When the row's review was last saved."
   },
   "controls": {
-    "ctlScopeAll": "Covers the collections scanned at least once, like the <b>Export Excel of every scanned collection</b> button on the Dashboard. This scope always takes every row, Done products included; the filters next to it have no effect.",
+    "ctlScopeAll": "Covers the collections checked at least once, like the <b>Export Excel of every checked collection</b> button on the Dashboard. This scope always takes every row, Done products included; the filters next to it have no effect.",
     "ctlScopeCollection": "Adds a <b>Collection</b> box: type to search; the list holds every collection the app knows, sorted by name. Until you pick one there is no download button, only the line <b>Choose a collection to download Excel.</b>",
     "ctlScopeSeason": "Adds a <b>Season</b> box to choose an occasion. The file holds part B of that occasion (Odoo products of the occasion not yet in any of its collections), like the table on the occasion page; the occasions come from the <b>Seasons</b> part of <b>Shared settings</b>.",
     "ctlArea": "Takes only the rows of one check area: Price, Name, Description, Image-Description (plus Season with <b>One season</b>). <b>All</b> takes every area.",
@@ -29,7 +29,7 @@
   "numbers": {
     "numRuleWrong": "The number of rows in the <b>Wrong rule</b> list.",
     "numFilterLogic": "Filters pick products: a matching product brings all its rows in the chosen check area, <b>Pass</b> rows included. With <b>One collection</b> and <b>One season</b>, Done products are left out of the file.",
-    "numSheets": "The summary sheet has one row per collection (or occasion): products, Done, products not Done with errors, needing a manual check, missing a reference, images waiting and the last scan count the whole collection, not the filters; only rows exported follows the filters. This holds for the all-collections file and for a single-collection file; each check area has its own sheet with one line per check row, column names in English."
+    "numSheets": "The summary sheet has one row per collection (or occasion): products, Done, products not Done with errors, needing a manual check, missing a reference, images waiting and the last check count the whole collection, not the filters; only rows exported follows the filters. This holds for the all-collections file and for a single-collection file; each check area has its own sheet with one line per check row, column names in English."
   },
   "states": {
     "stNoRuleWrong": "No row has been reported yet. To report one, open the product page and tick the <b>Wrong rule</b> column on that check row; untick it and the row leaves the list.",

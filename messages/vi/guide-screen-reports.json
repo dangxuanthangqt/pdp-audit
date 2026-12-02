@@ -17,7 +17,7 @@
     "colUpdated": "Lần cuối review của dòng này được lưu."
   },
   "controls": {
-    "ctlScopeAll": "Gồm các collection đã quét ít nhất một lần, giống nút <b>Xuất Excel mọi collection đã quét</b> trên Dashboard. Phạm vi này luôn lấy mọi dòng, kể cả sản phẩm đã Done; các bộ lọc bên cạnh không có tác dụng.",
+    "ctlScopeAll": "Gồm các collection đã kiểm tra ít nhất một lần, giống nút <b>Xuất Excel mọi collection đã kiểm tra</b> trên Dashboard. Phạm vi này luôn lấy mọi dòng, kể cả sản phẩm đã Done; các bộ lọc bên cạnh không có tác dụng.",
     "ctlScopeCollection": "Hiện thêm ô <b>Collection</b>: gõ để tìm, danh sách gồm mọi collection app đã biết, xếp theo tên. Chưa chọn thì chưa có nút tải, chỉ có dòng <b>Chọn collection để tải Excel.</b>",
     "ctlScopeSeason": "Hiện thêm ô <b>Mùa</b> để chọn dịp. File chứa phần B của dịp đó (sản phẩm Odoo của dịp chưa nằm trong collection nào của dịp), giống bảng trên trang dịp; danh sách dịp lấy từ phần <b>Mùa vụ</b> ở <b>Cấu hình chung</b>.",
     "ctlArea": "Chỉ lấy dòng của một nhóm check: Giá, Tên, Mô tả, Ảnh so với mô tả (thêm Mùa vụ khi chọn <b>Một mùa</b>). <b>Tất cả</b> lấy mọi nhóm.",
@@ -29,7 +29,7 @@
   "numbers": {
     "numRuleWrong": "Số dòng trong danh sách <b>Quy tắc sai</b>.",
     "numFilterLogic": "Bộ lọc chọn theo sản phẩm: sản phẩm khớp thì file có mọi dòng của nó trong nhóm check đã chọn, kể cả dòng <b>Đạt</b>. Với <b>Một collection</b> và <b>Một mùa</b>, sản phẩm đã Done không có trong file.",
-    "numSheets": "Sheet tổng có mỗi collection (hoặc dịp) một dòng: số sản phẩm, số đã Done, số sản phẩm chưa Done có lỗi, cần kiểm thủ công, thiếu tham chiếu, ảnh chờ chấm và lần quét cuối tính trên cả collection, không theo bộ lọc; riêng số dòng đã xuất theo bộ lọc. Như vậy ở cả file mọi collection lẫn file một collection; mỗi nhóm check một sheet, mỗi dòng check một hàng, tên cột tiếng Anh."
+    "numSheets": "Sheet tổng có mỗi collection (hoặc dịp) một dòng: số sản phẩm, số đã Done, số sản phẩm chưa Done có lỗi, cần kiểm thủ công, thiếu tham chiếu, ảnh chờ chấm và lần kiểm tra cuối tính trên cả collection, không theo bộ lọc; riêng số dòng đã xuất theo bộ lọc. Như vậy ở cả file mọi collection lẫn file một collection; mỗi nhóm check một sheet, mỗi dòng check một hàng, tên cột tiếng Anh."
   },
   "states": {
     "stNoRuleWrong": "Chưa có dòng nào bị báo. Muốn báo: mở trang sản phẩm, tích ô cột <b>Quy tắc sai</b> ở dòng check đó; bỏ tích thì dòng rời danh sách.",

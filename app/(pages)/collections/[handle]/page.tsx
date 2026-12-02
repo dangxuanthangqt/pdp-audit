@@ -48,6 +48,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       />
       <RuleProblemNotice status={rules} />
       <CollectionSummary view={view}>
+        <p>{t('actionsHint')}</p>
         <p>
           {t.rich('checkImagesHint', {
             link: (chunks) => (

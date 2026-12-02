@@ -1,11 +1,11 @@
 {
   "description": "Đọc bảng Collections: từng cột, từng bộ lọc, các con số được tính thế nào và gặp tình huống lạ thì làm gì.",
   "purpose": {
-    "what": "Danh sách collection trên lovepop.com, mỗi dòng cho biết số sản phẩm, lần quét cuối, số sản phẩm lỗi và tiến độ Done. Vào đây đầu buổi làm để chọn collection cần quét hoặc review, sau khi đã nạp file Odoo mới ở <b>Nguồn dữ liệu · Jobs</b>.",
-    "next": "Bấm tên một collection để mở nó: ở đó bạn quét, review và bấm Done."
+    "what": "Danh sách collection trên lovepop.com, mỗi dòng cho biết số sản phẩm, lần kiểm tra cuối, số sản phẩm lỗi và tiến độ Done. Vào đây đầu buổi làm để chọn collection cần kiểm tra hoặc review, sau khi đã nạp file Odoo mới ở <b>Nguồn dữ liệu · Jobs</b>.",
+    "next": "Bấm tên một collection để mở nó: ở đó bạn kiểm tra, review và bấm Done."
   },
   "blocks": {
-    "scopeLine": "Dòng chữ dưới tiêu đề nói bảng đang hiện những collection nào: chỉ các collection được link từ trang chủ lovepop.com (kèm giờ app đọc trang chủ và số collection bị ẩn), hoặc mọi collection đã publish. Cuối dòng là số collection đang hiện và số đã quét.",
+    "scopeLine": "Dòng chữ dưới tiêu đề nói bảng đang hiện những collection nào: chỉ các collection được link từ trang chủ lovepop.com (kèm giờ app đọc trang chủ và số collection bị ẩn), hoặc mọi collection đã publish. Cuối dòng là số collection đang hiện và số đã kiểm tra.",
     "siteLinksErrorBanner": "Băng vàng khi lần đọc trang chủ lovepop.com gần nhất thất bại; lời lỗi tiếng Anh nằm trong băng. Cách xử lý ở mục Tình huống.",
     "toolbar": "Ô tìm và hai ô tích để lọc bảng, giải thích ở mục Nút, bộ lọc.",
     "table": "Mỗi dòng một collection, xếp theo tên A→Z. Cột Tên được ghim bên trái khi bạn cuộn ngang."
@@ -13,17 +13,17 @@
   "columns": {
     "colTitle": "Tên collection, bấm để mở. Nếu collection là một nút tròn (bubble) trên trang của collection khác, dòng nhỏ bên dưới ghi tên bubble và collection cha.",
     "colHandle": "Phần cuối địa chỉ của collection trên lovepop.com, vd. advent-countdown-calendars. Dùng được để tìm hoặc dán vào ô <b>Mở collection theo URL hoặc handle</b>.",
-    "colProducts": "Số sản phẩm của collection. Chưa quét lần nào thì là số lovepop.com tự báo; quét rồi thì là số sản phẩm lần quét tìm thấy.",
-    "colScanned": "Lần quét cuối, tính bằng thời gian đã trôi qua; rê chuột lên để xem ngày giờ chính xác. Chưa quét bao giờ thì ghi <b>Chưa quét</b>.",
-    "colFail": "Số sản phẩm chưa Done có ít nhất một dòng <b>Lỗi</b>. Khác 0 thì nằm trong ô đỏ có biểu tượng; bằng 0 thì chữ mờ; chưa quét thì để trống.",
+    "colProducts": "Số sản phẩm của collection. Chưa kiểm tra lần nào thì là số lovepop.com tự báo; kiểm tra rồi thì là số sản phẩm lần kiểm tra tìm thấy.",
+    "colScanned": "Lần kiểm tra cuối, tính bằng thời gian đã trôi qua; rê chuột lên để xem ngày giờ chính xác. Chưa kiểm tra bao giờ thì ghi <b>Chưa kiểm tra</b>.",
+    "colFail": "Số sản phẩm chưa Done có ít nhất một dòng <b>Lỗi</b>. Khác 0 thì nằm trong ô đỏ có biểu tượng; bằng 0 thì chữ mờ; chưa kiểm tra thì để trống.",
     "colManual": "Như cột Lỗi, nhưng đếm sản phẩm có dòng <b>Kiểm thủ công</b> (ô màu có hình con mắt).",
     "colPending": "Số sản phẩm chưa Done đang chờ kiểm tra ảnh. Đây là việc còn chờ, không phải lỗi, nên không tô màu.",
-    "colDone": "Thanh tiến độ và số đã Done trên tổng số sản phẩm, vd. 3/15. Chưa quét thì để trống.",
+    "colDone": "Thanh tiến độ và số đã Done trên tổng số sản phẩm, vd. 3/15. Chưa kiểm tra thì để trống.",
     "colLive": "Nút mở collection trên lovepop.com ở tab mới."
   },
   "controls": {
     "search": "Gõ một phần tên hoặc handle, không phân biệt hoa thường; bảng lọc lại ngay khi bạn ngừng gõ.",
-    "scannedOnly": "Chỉ giữ collection đã quét ít nhất một lần.",
+    "scannedOnly": "Chỉ giữ collection đã kiểm tra ít nhất một lần.",
     "showAll": "Hiện thêm các collection đã publish nhưng không được link từ trang chủ lovepop.com. Mặc định chỉ hiện collection đang bán trên trang chủ.",
     "clearFilters": "Hiện khi có bộ lọc đang bật; bấm để bỏ hết. Bộ lọc nằm trong địa chỉ trang, nên tải lại, bấm Quay lại hay gửi link cho người khác đều giữ nguyên.",
     "sort": "Bấm tên cột có mũi tên để xếp theo cột đó, bấm lần nữa để đổi chiều; cột Live không xếp được. Thứ tự xếp mất khi tải lại trang.",
@@ -32,18 +32,18 @@
   "numbers": {
     "numFailManual": "<b>Lỗi</b> và <b>Kiểm thủ công</b> đếm sản phẩm, không đếm dòng: một sản phẩm có 3 dòng Lỗi vẫn tính 1. Chỉ tính các check tự động về giá, tên, mô tả; kết quả kiểm tra ảnh không vào hai cột này. Sản phẩm đã Done không tính.",
     "numPending": "Một sản phẩm vào <b>Ảnh chờ</b> khi chưa từng được kiểm tra ảnh, hoặc khi tên, mô tả, Cover, Inside, danh sách ảnh hay cấu hình đã đổi sau lần kiểm tra ảnh. Không tính sản phẩm Done và sản phẩm có cấu hình không thuộc diện kiểm ảnh.",
-    "numAge": "Lần quét cuối: dưới 1 phút ghi <b>vừa xong</b>, sau đó tính tròn xuống theo phút, giờ, ngày. Quá 24 giờ thì đổi màu và thêm chữ \"cũ\" (vd. 4 ngày trước · cũ).",
-    "numScope": "Ở dòng phạm vi, số \"Hiện\" là số dòng bảng sau khi lọc; số \"đã quét\" là số collection đã quét trong phạm vi đang chọn, không phụ thuộc ô tìm.",
+    "numAge": "Lần kiểm tra cuối: dưới 1 phút ghi <b>vừa xong</b>, sau đó tính tròn xuống theo phút, giờ, ngày. Quá 24 giờ thì đổi màu và thêm chữ \"cũ\" (vd. 4 ngày trước · cũ).",
+    "numScope": "Ở dòng phạm vi, số \"Hiện\" là số dòng bảng sau khi lọc; số \"đã kiểm tra\" là số collection đã kiểm tra trong phạm vi đang chọn, không phụ thuộc ô tìm.",
     "numDone": "Tiến độ Done = số sản phẩm đang Done chia tổng sản phẩm. Done gắn với sản phẩm chứ không với collection, nên Done ở collection khác cũng được tính ở đây.",
     "numFormat": "Số lớn dùng dấu phẩy ngăn hàng nghìn: 1,240 là một nghìn hai trăm bốn mươi."
   },
   "states": {
     "firstUse": "App chưa đọc danh sách collection lần nào. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, rồi bấm <b>Làm mới sản phẩm trên site</b> ở đó.",
-    "noMatch": "Từ khoá hoặc bộ lọc đang loại hết. Đổi từ khoá, bỏ tích <b>Chỉ collection đã quét</b>, hoặc bấm <b>Xóa bộ lọc</b>.",
+    "noMatch": "Từ khoá hoặc bộ lọc đang loại hết. Đổi từ khoá, bỏ tích <b>Chỉ collection đã kiểm tra</b>, hoặc bấm <b>Xóa bộ lọc</b>.",
     "linksUnknown": "Dòng phạm vi báo app chưa đọc trang chủ lovepop.com: bảng đang hiện mọi collection đã publish. Bấm <b>Làm mới sản phẩm trên site</b> ở Dashboard để app đọc trang chủ và chỉ giữ collection đang bán.",
     "siteLinksError": "Bấm <b>Làm mới sản phẩm trên site</b> để đọc lại trang chủ. Vẫn lỗi thì chép lời lỗi trong băng gửi lập trình viên.",
-    "notScanned": "Dòng ghi <b>Chưa quét</b> và các cột số để trống: mở collection rồi bấm <b>Quét collection</b>.",
-    "staleScan": "Lần quét cuối có chữ \"cũ\": số liệu có thể đã lệch với site. Mở collection và bấm <b>Quét lại collection</b>.",
+    "notScanned": "Dòng ghi <b>Chưa kiểm tra</b> và các cột số để trống: mở collection rồi bấm <b>Kiểm tra collection</b>.",
+    "staleScan": "Lần kiểm tra cuối có chữ \"cũ\": số liệu có thể đã lệch với site. Mở collection và bấm <b>Kiểm tra lại collection</b>.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
   }
 }

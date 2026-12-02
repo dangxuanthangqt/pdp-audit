@@ -1,6 +1,6 @@
 {
   "title": "Nguồn dữ liệu · Jobs",
-  "description": "Nạp file Odoo, làm mới sản phẩm trên site, quét collection và theo dõi các job.",
+  "description": "Nạp file Odoo, làm mới sản phẩm trên site, kiểm tra collection và theo dõi các job.",
   "blocked": {
     "title": "{n, plural, other {lovepop.com đã chặn {shown} lần (HTTP 429)}}",
     "body": "Lần gần nhất: <num>{at}</num>. Xem log bên dưới và gửi cho IT."
@@ -15,7 +15,7 @@
     "refreshHolidays": "Làm mới lịch lễ",
     "checkAccess": "Kiểm tra truy cập lovepop.com",
     "hint": {
-      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa quét hay chấm điểm collection nào.",
+      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa kiểm tra collection nào.",
       "holidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season.",
       "access": "Gửi hai yêu cầu thử tới lovepop.com để biết công cụ có đang bị chặn không."
     }
@@ -26,12 +26,12 @@
     "job": "Job #{id}"
   },
   "scan": {
-    "label": "Quét collection (handle hoặc URL)",
-    "offline": "Offline (dùng cache)",
-    "submit": "Quét",
+    "label": "Kiểm tra collection (handle hoặc URL)",
+    "offline": "Offline (dùng dữ liệu đã đọc)",
+    "submit": "Kiểm tra",
     "invalidHandle": "Nhập handle collection (ví dụ holiday-card-packs) hoặc URL collection trên lovepop.com.",
-    "queued": "Đã xếp job quét #{id}: {handle}",
-    "createFailed": "Không tạo được job quét"
+    "queued": "Đã xếp job kiểm tra #{id}: {handle}",
+    "createFailed": "Không tạo được job kiểm tra"
   },
   "upload": {
     "dropHint": "Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.",
@@ -78,7 +78,7 @@
   "jobTypes": {
     "catalog": "Làm mới sản phẩm trên site",
     "check": "Check lại collection",
-    "scan": "Quét collection",
+    "scan": "Kiểm tra collection",
     "season": "Làm mới mùa",
     "holidays": "Làm mới lịch lễ",
     "checkAccess": "Kiểm tra truy cập",
@@ -119,7 +119,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com đang chặn công cụ (HTTP 429)",
     "viewLog": "Xem log",
-    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Quét online sẽ thất bại; dùng quét offline hoặc đợi rồi thử lại."
+    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra online sẽ thất bại; dùng kiểm tra offline hoặc đợi rồi thử lại."
   },
   "odooData": {
     "title": "Dữ liệu Odoo đã nạp",

@@ -9,7 +9,7 @@
     "descriptionChecked": "{nCollections, plural, other {{collections} collection theo mùa}} ({pdps} PDP) · {nPartB, plural, other {{partB} sản phẩm Odoo}} “{title}” chưa nằm trong collection nào · check lần cuối {checkedAt}",
     "refresh": "Làm mới danh sách và check",
     "export": "Xuất Excel",
-    "intro": "<back>‹ Tất cả các dịp</back> · Nút Làm mới danh sách và check đọc lại danh sách sản phẩm trên lovepop.com của các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ, rồi kiểm tra các sản phẩm bên dưới theo dữ liệu sản phẩm đã đọc. App chỉ mở trang từng sản phẩm khi nhãn Flash Sale có thể làm đổi kết quả giá. Muốn quét và kiểm tra đầy đủ một collection thì mở collection đó.",
+    "intro": "<back>‹ Tất cả các dịp</back> · Nút Làm mới danh sách và check đọc lại danh sách sản phẩm trên lovepop.com của các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ, rồi kiểm tra các sản phẩm bên dưới theo dữ liệu sản phẩm đã đọc. App chỉ mở trang từng sản phẩm khi nhãn Flash Sale có thể làm đổi kết quả giá. Muốn kiểm tra đầy đủ một collection thì mở collection đó.",
     "partBTitle": "B. Chưa nằm trong collection {title} nào",
     "partBScope": "(dịp Odoo = {title}, đang bán trên site)"
   },
@@ -42,7 +42,7 @@
     "collectionsChecked": "{n, plural, other {{shown} collection}} ({pdps} PDP, {fail} lỗi, {percent}% đã Done)",
     "notLoaded": "· {n, plural, other {{shown} chưa tải danh sách}}",
     "collectionScanned": "{n, plural, other {{products} sản phẩm}}, {fail} lỗi, {done} Done",
-    "collectionNotScanned": "chưa quét",
+    "collectionNotScanned": "chưa kiểm tra",
     "noCollections": "Không có collection nào khớp"
   },
   "partA": {
@@ -55,7 +55,7 @@
       "fail": "Lỗi",
       "manual": "Kiểm thủ công",
       "done": "Done",
-      "lastScan": "Lần quét cuối",
+      "lastScan": "Lần kiểm tra cuối",
       "list": "Danh sách sản phẩm"
     },
     "failChip": "lỗi",

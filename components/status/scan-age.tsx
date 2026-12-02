@@ -15,7 +15,7 @@ interface ScanAgeProps {
 
 const BASE = 'inline-flex items-center gap-2 text-xs whitespace-nowrap';
 
-/** "Lần quét cuối" in a table: a dot plus the age. Stale adds the word "cũ", so colour is never the only signal. */
+/** "Lần kiểm tra cuối" in a table: a dot plus the age. Stale adds the word "cũ", so colour is never the only signal. */
 export function ScanAge({ timestamp, now, staleAfterHours = 24 }: ScanAgeProps) {
   const t = useTranslations('common.scanAge');
   const age = useRelativeAge();

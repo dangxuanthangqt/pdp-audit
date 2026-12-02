@@ -85,7 +85,7 @@
     "markFailed": "Không đánh dấu Done được",
     "undo": "Hoàn tác Done",
     "undoTitle": "Hoàn tác Done?",
-    "undoDescription": "{title} sẽ được kiểm tra lại ở lần quét tiếp theo.",
+    "undoDescription": "{title} sẽ được kiểm tra lại ở lần kiểm tra tiếp theo.",
     "undone": "Đã hoàn tác Done",
     "noteLabel": "Ghi chú Done của {title}",
     "draftLabel": "Ghi chú khi Done cho {title}",

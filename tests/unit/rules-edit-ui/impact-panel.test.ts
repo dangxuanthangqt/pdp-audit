@@ -50,7 +50,7 @@ describe('ImpactPanel', () => {
     expect(screen.getByText('5 trên 120 sản phẩm đổi kết quả.')).toBeTruthy();
     expect(screen.getByText('1 sản phẩm đã ký Done và sẽ không tự đổi.')).toBeTruthy();
     expect(screen.getByText(/so bộ quy tắc mới với bộ quy tắc đang dùng, không so với kết quả đang lưu/)).toBeTruthy();
-    expect(screen.getByText(/chỉ đổi theo sau khi quét hoặc kiểm tra lại/)).toBeTruthy();
+    expect(screen.getByText(/chỉ đổi theo sau khi kiểm tra lại/)).toBeTruthy();
     const table = screen.getByRole('table');
     expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Mục kiểm', 'Từ', 'Sang', 'Số sản phẩm']);
     expect(within(table).getByText('odoo_msrp')).toBeTruthy();

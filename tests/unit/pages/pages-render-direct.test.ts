@@ -96,10 +96,10 @@ describe('Pages that read tables and files directly', () => {
     setDefaultRuleSourceForTests(() => source);
     try {
       mounted(await SourcesPage());
-      expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
+      expect(screen.getByText('Quy tắc đang có lỗi, việc kiểm tra tạm dừng')).toBeTruthy();
       expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/^shared\/thresholds › /);
       expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toHaveProperty('disabled', true);
-      expect(screen.getByRole('button', { name: 'Quét' })).toHaveProperty('disabled', true);
+      expect(screen.getByRole('button', { name: 'Kiểm tra' })).toHaveProperty('disabled', true);
     } finally {
       setDefaultRuleSourceForTests(importedRuleSource);
     }

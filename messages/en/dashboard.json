@@ -1,7 +1,7 @@
 {
   "title": "Dashboard",
-  "description": "See what to fix first. Start the day by uploading the new Odoo file in Data sources · Jobs, then open the collections to scan.",
-  "exportAll": "Export Excel of every scanned collection",
+  "description": "See what to fix first. Start the day by uploading the new Odoo file in Data sources · Jobs, then open the collections to check.",
+  "exportAll": "Export Excel of every checked collection",
   "statsRegion": "Summary figures",
   "dataAge": {
     "region": "Data age",
@@ -13,7 +13,7 @@
     "catalogCount": "View {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
     "rulesModified": "Rules last changed: <num>{at}</num>",
     "refreshCatalog": "Refresh site products",
-    "refreshHint": "Reads again the collection list and every product on lovepop.com. It does not scan or check any collection."
+    "refreshHint": "Reads again the collection list and every product on lovepop.com. It does not check any collection."
   },
   "health": {
     "title": "Check status",
@@ -26,7 +26,7 @@
     },
     "ringLabel": "{percent}% need no action",
     "ringCaption": "need no action",
-    "note": "Covers every scanned product, including Done ones (Done counts as no action needed)."
+    "note": "Covers every checked product, including Done ones (Done counts as no action needed)."
   },
   "tiles": {
     "reviewOk": "Review {status}",
@@ -66,6 +66,6 @@
       "sitePrices": "Site price",
       "examples": "Examples"
     },
-    "empty": "No cases in the scanned collections."
+    "empty": "No cases in the checked collections."
   }
 }

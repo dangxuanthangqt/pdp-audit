@@ -11,19 +11,19 @@
   "workflow": {
     "step1": "<b>Bước 1 · Nạp file Odoo mới nhất.</b> Ở <b>Nguồn dữ liệu · Jobs</b>, kéo file Odoo .xlsx vào khung <b>File Odoo</b>, bấm <b>Tải lên và kiểm tra</b> rồi chờ <b>Hoàn tất</b>. File mới thay toàn bộ dữ liệu Odoo cũ, nên luôn dùng bản xuất đầy đủ.",
     "step1b": "Dashboard báo <b>Sản phẩm trên site: chưa có dữ liệu</b> (lần đầu dùng) hoặc <b>Sản phẩm trên site: … (đã cũ)</b> thì bấm <b>Làm mới sản phẩm trên site</b>, ở trang Nguồn dữ liệu · Jobs hoặc ngay cạnh đó trên Dashboard.",
-    "step2": "<b>Bước 2 · Quét collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Quét collection</b> hoặc <b>Quét lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong.",
-    "step2b": "Khi lovepop.com đang chặn, dùng <b>Quét offline (dùng cache)</b>: quét bằng dữ liệu đã tải, không mở lại trang trên lovepop.com.",
+    "step2": "<b>Bước 2 · Kiểm tra collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Kiểm tra collection</b> hoặc <b>Kiểm tra lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong.",
+    "step2b": "Khi lovepop.com đang chặn, dùng <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b>: kiểm tra bằng dữ liệu đã tải, không mở lại trang trên lovepop.com.",
     "step3": "<b>Bước 3 · Review.</b> Ở mỗi dòng check, chọn <b>Ổn</b>, <b>Cần sửa</b> hoặc <b>Đã sửa</b> ở cột <b>Review</b>, ghi chú nếu cần (tự lưu). Review nhiều dòng: tích ô đầu dòng rồi bấm nút trên thanh hiện ra, ví dụ <b>Review: Ổn (5 dòng)</b>.",
     "step3b": "Bật <b>Chỉ sản phẩm có vấn đề</b> để lọc bớt. Nếu quy tắc sai chứ không phải sản phẩm sai, mở trang sản phẩm và tích <b>Quy tắc sai</b> ở dòng đó.",
     "step4": "<b>Bước 4 · Done.</b> Xem xong sản phẩm thì bấm <b>Done</b>; sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại. Bấm nhầm thì bật <b>Hiện sản phẩm đã Done</b> rồi bấm <b>Hoàn tác Done</b>. <b>Done mọi sản phẩm PASS</b> đánh dấu một lần mọi sản phẩm không có vấn đề và không có dòng <b>Cần sửa</b>.",
-    "step4b": "Site hoặc Odoo đổi sau khi Done thì lần quét sau tự mở lại sản phẩm, ghi <b>Đã đổi từ khi Done ngày …</b> kèm thay đổi.",
-    "step5": "<b>Bước 5 · Xuất Excel.</b> <b>Xuất Excel</b> trong collection tải đúng các dòng đang hiện theo bộ lọc. Cần mọi collection đã quét: bấm <b>Xuất Excel mọi collection đã quét</b> trên Dashboard; phạm vi khác: vào <b>Báo cáo</b>.",
+    "step4b": "Site hoặc Odoo đổi sau khi Done thì lần kiểm tra sau tự mở lại sản phẩm, ghi <b>Đã đổi từ khi Done ngày …</b> kèm thay đổi.",
+    "step5": "<b>Bước 5 · Xuất Excel.</b> <b>Xuất Excel</b> trong collection tải đúng các dòng đang hiện theo bộ lọc. Cần mọi collection đã kiểm tra: bấm <b>Xuất Excel mọi collection đã kiểm tra</b> trên Dashboard; phạm vi khác: vào <b>Báo cáo</b>.",
     "sideTitle": "Luồng phụ",
     "side": {
-      "season": "<b>Season</b>: các dịp trong 90 ngày tới. Trong một dịp, phần A là collection theo mùa (mở từng cái để quét); phần B là sản phẩm Odoo của dịp chưa có collection: bấm <b>Làm mới danh sách và check</b>, rồi review và Done như thường.",
+      "season": "<b>Season</b>: các dịp trong 90 ngày tới. Trong một dịp, phần A là collection theo mùa (mở từng cái để kiểm tra); phần B là sản phẩm Odoo của dịp chưa có collection: bấm <b>Làm mới danh sách và check</b>, rồi review và Done như thường.",
       "imageCheck": "<b>Kiểm tra ảnh</b>: bấm <b>Chuẩn bị</b>, chạy lệnh trên trang trong Claude Code (nút <b>Sao chép</b>), rồi bấm <b>Nhập kết quả</b>. Sau đó bấm <b>Đúng</b> hoặc <b>Sai</b> ở trang sản phẩm để đánh giá kết quả.",
       "mismatches": "<b>Sản phẩm lệch nguồn</b>: sản phẩm chỉ có trên trang live, chỉ có trong Shopify, không có trong Odoo, hoặc trùng tên. Bấm tên để mở sản phẩm.",
-      "reports": "<b>Báo cáo</b>: tải Excel theo phạm vi (mọi collection đã quét, một collection, một mùa) và bộ lọc; xem các dòng bị báo <b>Quy tắc sai</b>.",
+      "reports": "<b>Báo cáo</b>: tải Excel theo phạm vi (mọi collection đã kiểm tra, một collection, một mùa) và bộ lọc; xem các dòng bị báo <b>Quy tắc sai</b>.",
       "rules": "<b>Quy tắc</b>: xem 4 thẻ <b>Hồ sơ sản phẩm</b>, <b>Danh mục quy tắc</b>, <b>Cấu hình chung</b>, <b>Lịch sử</b>; nút <b>Nhập tệp quy tắc</b> đổi nhiều quy tắc một lần, <b>Sửa</b> và <b>Nhân bản</b> đổi từng hồ sơ; <b>Sửa</b> ở thẻ <b>Cấu hình chung</b> đổi từng nhóm cấu hình.",
       "ruleFile": "<b>Cách viết tệp</b>: tệp quy tắc gồm những phần nào, tệp mẫu để tải và các lỗi thường gặp.",
       "backup": "<b>Cài đặt</b>: bấm <b>Sao lưu database ngay</b>; app giữ các bản mới nhất. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
@@ -31,8 +31,8 @@
   },
   "screens": {
     "dashboard": "<b>Dashboard</b> — việc nên làm trước, tuổi dữ liệu, mùa sắp tới, Done bị mở lại. Vào đầu ngày.",
-    "collections": "<b>Collections</b> — mọi collection đang bán, số lỗi, lần quét cuối. Vào để chọn collection cần làm.",
-    "collectionDetail": "<b>Một collection</b> — quét, review, Done, xuất Excel. Mở từ Collections.",
+    "collections": "<b>Collections</b> — mọi collection đang bán, số lỗi, lần kiểm tra cuối. Vào để chọn collection cần làm.",
+    "collectionDetail": "<b>Một collection</b> — kiểm tra, review, Done, xuất Excel. Mở từ Collections.",
     "productDetail": "<b>Một sản phẩm</b> — mọi check, ô <b>Quy tắc sai</b>, ảnh, so sánh site với Odoo, lịch sử. Bấm tên sản phẩm trong collection để mở.",
     "season": "<b>Season</b> — các dịp trong 90 ngày tới. Vào khi chuẩn bị mùa lễ.",
     "seasonDetail": "<b>Một dịp</b> — phần A và phần B của dịp. Mở từ Season hoặc bảng <b>Ưu tiên mùa sắp tới</b> trên Dashboard.",
@@ -53,13 +53,13 @@
       "MANUAL": "app không tự kết luận được; người phải xem.",
       "NO_REFERENCE": "chưa có giá chuẩn hay quy tắc cho trường hợp này. Nạp file Odoo mới; vẫn thiếu thì báo lập trình viên.",
       "SKIPPED": "không áp dụng (cấu hình không kiểm tra, đang Flash Sale, không có trong Odoo…).",
-      "PENDING": "chưa có kết quả hoặc kết quả đã cũ: quét lại, hoặc chạy Kiểm tra ảnh. Không tính là có vấn đề."
+      "PENDING": "chưa có kết quả hoặc kết quả đã cũ: kiểm tra lại, hoặc chạy Kiểm tra ảnh. Không tính là có vấn đề."
     },
     "review": {
       "none": "chưa ai xem dòng này.",
       "OK": "đã xem, chấp nhận được.",
       "NEEDS_FIX": "cần sửa trên site hoặc trong Odoo.",
-      "FIXED": "sửa xong, chờ lần quét sau; không ai phải làm gì thêm."
+      "FIXED": "sửa xong, chờ lần kiểm tra sau; không ai phải làm gì thêm."
     },
     "issues": "<b>Có vấn đề</b> — có ít nhất một dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu.",
     "resultChanged": "<b>Kết quả đã đổi từ lúc review</b> — xem lại dòng đó và chọn review lại.",
@@ -69,7 +69,7 @@
     "reopened": "<b>Đã đổi từ khi Done ngày …</b> — sản phẩm được mở lại; phần sau ghi thay đổi (tiếng Anh, ví dụ price $19 → $24).",
     "freshnessMissing": "<b>…: chưa có dữ liệu</b> — nguồn đó chưa nạp lần nào.",
     "freshnessStale": "<b>… (đã cũ)</b> — Sản phẩm trên site và Link trang chủ quá 24 giờ, Odoo quá 14 ngày, Lịch lễ quá 7 ngày.",
-    "scanAge": "<b>Chưa quét</b> / <b>… · cũ</b> ở cột <b>Lần quét cuối</b> — chưa quét lần nào, hoặc lần quét gần nhất đã hơn 24 giờ.",
+    "scanAge": "<b>Chưa kiểm tra</b> / <b>… · cũ</b> ở cột <b>Lần kiểm tra cuối</b> — chưa kiểm tra lần nào, hoặc lần kiểm tra gần nhất đã hơn 24 giờ.",
     "jobStatus": "<b>Đang chờ</b> · <b>Đang chạy</b> · <b>Hoàn tất</b> · <b>Thất bại</b> — trạng thái của một job.",
     "english": "Lý do, văn bản quy tắc và chi tiết lỗi giữ tiếng Anh."
   },
@@ -78,7 +78,7 @@
     "action": "Làm",
     "blocked": {
       "seen": "băng <b>lovepop.com đang chặn công cụ (HTTP 429)</b> ở đầu trang (lần chặn gần nhất chưa quá 1 giờ).",
-      "action": "quét online lúc này sẽ thất bại; quét bằng dữ liệu đã tải: tích ô <b>Offline (dùng cache)</b> cạnh nút <b>Quét</b> ở Nguồn dữ liệu · Jobs, hoặc bấm <b>Quét offline (dùng cache)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng quét online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
+      "action": "kiểm tra online lúc này sẽ thất bại; kiểm tra bằng dữ liệu đã tải: tích ô <b>Offline (dùng dữ liệu đã đọc)</b> cạnh nút <b>Kiểm tra</b> ở Nguồn dữ liệu · Jobs, hoặc bấm <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng kiểm tra online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
     },
     "jobQueued": {
       "seen": "job đứng mãi ở <b>Đang chờ</b>.",
@@ -93,12 +93,12 @@
       "action": "bị chặn 429 thì làm như mục trên; lỗi khác thì chạy lại một lần, vẫn lỗi thì gửi dòng lỗi cho lập trình viên."
     },
     "rulesInvalid": {
-      "seen": "băng <b>Quy tắc đang có lỗi, quét và kiểm tra tạm dừng</b>, nút quét bị khoá.",
-      "action": "chép các dòng lỗi tiếng Anh trong khung xám dưới băng, gửi lập trình viên; quét lại sau khi quy tắc được sửa."
+      "seen": "băng <b>Quy tắc đang có lỗi, việc kiểm tra tạm dừng</b>, nút kiểm tra bị khoá.",
+      "action": "chép các dòng lỗi tiếng Anh trong khung xám dưới băng, gửi lập trình viên; kiểm tra lại sau khi quy tắc được sửa."
     },
     "rulesStale": {
       "seen": "trang Quy tắc báo <b>Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng</b>.",
-      "action": "quy tắc đang lưu không dùng được với bản app này; app tạm dừng quét nhưng vẫn nạp được file Odoo. Báo lập trình viên, gửi kèm các dòng lỗi trong khung."
+      "action": "quy tắc đang lưu không dùng được với bản app này; app tạm dừng kiểm tra nhưng vẫn nạp được file Odoo. Báo lập trình viên, gửi kèm các dòng lỗi trong khung."
     },
     "odooRefused": {
       "seen": "<b>Chỉ nhận file Excel .xlsx…</b>, <b>File rỗng.</b>, <b>File lớn hơn 50 MB.</b>, hoặc file có nhãn <b>Bị từ chối</b>.",

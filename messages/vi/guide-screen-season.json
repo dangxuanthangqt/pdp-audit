@@ -3,7 +3,7 @@
   "purpose": {
     "what": "Season liệt kê các dịp lễ trong 90 ngày tới, dịp gần nhất trước, để biết nên kiểm tra sản phẩm của mùa nào trước. Bảng này giống hệt khối <b>Ưu tiên mùa sắp tới</b> trên Dashboard.",
     "twoParts": "Mỗi dịp có hai phần: A là các collection đang bán có tên khớp từ khoá của dịp; B là sản phẩm Odoo có dịp này, đang bán trên site, nhưng không nằm trong collection nào của phần A. Một sản phẩm chỉ nằm ở một phần, collection được ưu tiên.",
-    "next": "Bấm tên dịp để mở trang của dịp đó, quét các collection phần A và check phần B."
+    "next": "Bấm tên dịp để mở trang của dịp đó, kiểm tra các collection phần A và check phần B."
   },
   "blocks": {
     "panel": "Khối duy nhất của màn; góc phải tiêu đề ghi số ngày nhìn trước (mặc định 90).",
@@ -14,7 +14,7 @@
     "colOccasion": "Tên dịp như trong Odoo (tiếng Anh); nếu lịch gọi khác thì tên lịch nằm trong ngoặc. Bấm để mở trang dịp.",
     "colDate": "Ngày hoặc khoảng ngày của dịp (tháng viết tiếng Anh). Rê chuột để xem nguồn; nguồn khác lệch ngày thì hiện thêm dòng nhỏ \"other source\".",
     "colLeft": "Còn bao lâu tới dịp, bằng tiếng Anh: \"tomorrow\", \"in 14 days\", \"today\", hoặc \"in progress (until …)\" khi dịp đang diễn ra.",
-    "colCollections": "Số collection phần A, kèm tổng sản phẩm (PDP), số lỗi và phần trăm đã Done khi đã có danh sách sản phẩm. Bấm để mở danh sách từng collection với số sản phẩm, lỗi, Done, hoặc <b>chưa quét</b>.",
+    "colCollections": "Số collection phần A, kèm tổng sản phẩm (PDP), số lỗi và phần trăm đã Done khi đã có danh sách sản phẩm. Bấm để mở danh sách từng collection với số sản phẩm, lỗi, Done, hoặc <b>chưa kiểm tra</b>.",
     "colPartB": "Số sản phẩm phần B của dịp; bấm số để mở trang dịp."
   },
   "controls": {

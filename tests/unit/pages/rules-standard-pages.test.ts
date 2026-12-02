@@ -129,7 +129,7 @@ describe('Rules pages', () => {
     setDefaultRuleSourceForTests(() => brokenThresholdsSource());
     try {
       mounted(await RulesPage(params()));
-      expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
+      expect(screen.getByText('Quy tắc đang có lỗi, việc kiểm tra tạm dừng')).toBeTruthy();
       expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/shared\/thresholds › /);
     } finally {
       setDefaultRuleSourceForTests(importedRuleSource);
@@ -155,7 +155,7 @@ describe('Rules state banner', () => {
 
   it('invalid: the existing rule problem notice; ok: nothing', () => {
     const view = mounted(h(RulesStateBanner, { state: { state: 'invalid', messageCode: null, technical, version: '1' } }));
-    expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
+    expect(screen.getByText('Quy tắc đang có lỗi, việc kiểm tra tạm dừng')).toBeTruthy();
     view.unmount();
     const okView = mounted(h(RulesStateBanner, { state: { state: 'ok', messageCode: null, technical: [], version: '1' } }));
     expect(okView.container.textContent).toBe('');

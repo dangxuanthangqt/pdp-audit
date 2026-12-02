@@ -34,8 +34,8 @@
     "colAtReview": "Kết quả tự động lúc bạn chọn review; so với <b>Kết quả hiện tại</b> để biết có gì đổi."
   },
   "controls": {
-    "doneButton": "Như trong collection: sản phẩm không bị kiểm tra lại khi quét. Ở trang này sản phẩm vẫn hiện, khung ghi thêm \"Done lúc …\".",
-    "undoDone": "App hỏi lại; bỏ Done xong, sản phẩm được kiểm tra lại ở lần quét tiếp theo.",
+    "doneButton": "Như trong collection: sản phẩm không bị kiểm tra lại khi kiểm tra. Ở trang này sản phẩm vẫn hiện, khung ghi thêm \"Done lúc …\".",
+    "undoDone": "App hỏi lại; bỏ Done xong, sản phẩm được kiểm tra lại ở lần kiểm tra tiếp theo.",
     "ruleWrongToggle": "Bỏ tích để rút lại. Thông báo <b>Đã báo quy tắc sai</b> hoặc <b>Đã bỏ báo quy tắc sai</b> cho biết đã lưu.",
     "verdict": "Với từng phần Claude Code chấm (Product type, Subject, Cover text, Inside text, Feature claims, Wrong images), bấm <b>Đúng</b> nếu nó chấm đúng, <b>Sai</b> nếu chấm sai; bấm lại nút đang chọn để bỏ. Đánh giá gắn với lần kiểm tra ảnh hiện tại và dùng để tính độ chính xác ở màn <b>Kiểm tra ảnh</b>.",
     "imageNote": "Chọn Đúng hoặc Sai xong thì có ô ghi chú (không bắt buộc); gõ rồi bấm nút này.",
@@ -51,12 +51,12 @@
     "numHistoryOrder": "Bảng Lịch sử xếp theo mốc mới nhất của mỗi dòng: giờ check hoặc giờ review, lấy cái sau hơn."
   },
   "states": {
-    "notInOdoo": "Nạp file Odoo mới nhất ở <b>Nguồn dữ liệu · Jobs</b> rồi quét lại collection; vẫn vậy thì soát SKU trên site và trong Odoo.",
+    "notInOdoo": "Nạp file Odoo mới nhất ở <b>Nguồn dữ liệu · Jobs</b> rồi kiểm tra lại collection; vẫn vậy thì soát SKU trên site và trong Odoo.",
     "imageNotChecked": "Khung <b>Đúng/Sai ảnh</b> chỉ có nhãn <b>Chờ xử lý</b> và lý do tiếng Anh, không có nút Đúng/Sai: sản phẩm chưa được kiểm tra ảnh. Làm theo màn <b>Kiểm tra ảnh</b>.",
     "feedbackReadFailed": "Không đọc được đánh giá đã lưu; bấm <b>Thử lại</b> ngay cạnh.",
     "noImages": "Site chưa có ảnh nào cho sản phẩm này.",
     "ruleWrongFailed": "Ô <b>Quy tắc sai</b> quay về như cũ; tích lại để thử.",
-    "notFound": "Trang báo 404 (chữ tiếng Anh) khi địa chỉ có handle app chưa lưu. Mở lại sản phẩm từ collection, hoặc quét collection chứa nó trước.",
+    "notFound": "Trang báo 404 (chữ tiếng Anh) khi địa chỉ có handle app chưa lưu. Mở lại sản phẩm từ collection, hoặc kiểm tra collection chứa nó trước.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
   }
 }

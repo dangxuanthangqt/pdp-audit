@@ -2,7 +2,7 @@
   "description": "Prepare images for Claude Code to grade, import the results into the app, and see how often Claude Code is right.",
   "purpose": {
     "what": "The image check compares each product's images with its title, description, Cover/Inside text and configuration, to catch images of the wrong type, with the wrong text, or from another product. Claude Code grades; the app prepares the images and stores the results.",
-    "when": "Do it after the collection has been scanned. Open it from the sidebar, or from the <b>Image checks pending</b> row on the Dashboard.",
+    "when": "Do it after the collection has been checked. Open it from the sidebar, or from the <b>Image checks pending</b> row on the Dashboard.",
     "next": "Once imported, open each product to see its image results and press <b>Correct</b> or <b>Incorrect</b> for each graded item."
   },
   "blocks": {
@@ -16,7 +16,7 @@
   },
   "columns": {
     "colCollection": "The <b>Main page</b> row is the chosen collection; the rows after it are its bubbles, with the bubble's name and handle.",
-    "colProducts": "The number of products in that collection as of the latest scan.",
+    "colProducts": "The number of products in that collection as of the latest check.",
     "colPending": "Products with no image result, or with one but whose title, description, text, images or configuration changed since that grading.",
     "colChecked": "A bar and the \"checked out of total\" count for that collection.",
     "colVersion": "The version of the grading instructions Claude Code used; when the way of grading changes, the version changes. <b>No version</b>: the imported results carried no version, usually an old batch.",
@@ -27,7 +27,7 @@
     "colByCheck": "Six columns, one per graded item: Product type (the right kind of product), Subject (the main character or animal matches the title), Cover text, Inside text, Feature claims (features such as lights or music visible in the images), Wrong images (images from another product). Each cell gives correct/incorrect; \"–\" means nobody has judged that item yet."
   },
   "controls": {
-    "collectionPick": "Choose a collection, type to search; only scanned collections with products are listed. Changing the collection updates the three steps and the progress table; the box is locked while preparing.",
+    "collectionPick": "Choose a collection, type to search; only checked collections with products are listed. Changing the collection updates the three steps and the progress table; the box is locked while preparing.",
     "sentiment": "<b>All</b>, <b>Sentiment only</b> or <b>No sentiment</b>. Sentiment products are those whose Odoo configuration contains the word \"sentiment\".",
     "limit": "Takes only the first N products in page order, after leaving out products that need no grading; empty means all. Accepts a whole number from 1 to 10,000.",
     "onlyChanged": "Ticked by default: skips products already graded whose content has not changed. Untick it to grade those products again too.",
@@ -40,7 +40,7 @@
     "retry": "Shown when the progress could not be read: press it to read again."
   },
   "numbers": {
-    "nOption": "The number of products in the collection as of the latest scan.",
+    "nOption": "The number of products in the collection as of the latest check.",
     "nHint": "Checked out of the total, bubbles included.",
     "nChecked": "Products whose image result still matches their current content. Products whose configuration needs no check (subscriptions, services…) are counted here too, although they are not graded.",
     "nPending": "Products not graded yet or whose content changed, split into sentiment and other. This number may never reach 0: products already Done or without images are still counted here, but the Prepare step skips them.",
@@ -52,7 +52,7 @@
     "nAccuracyColors": "The colours of the Accuracy column follow the legend right below the table. Each item of each result keeps only its latest verdict: pressing the other button changes it, pressing the chosen button again removes it and it no longer counts. Verdicts on an earlier grading still count for the old version."
   },
   "states": {
-    "stEmpty": "No collection has been scanned yet, so there is nothing to grade. Press <b>Open Data sources · Jobs</b>, scan a collection, then come back.",
+    "stEmpty": "No collection has been checked yet, so there is nothing to grade. Press <b>Open Data sources · Jobs</b>, check a collection, then come back.",
     "stNotPrepared": "This collection has no batch of images yet: do step 1 first, otherwise Claude Code has nothing to grade.",
     "stNothingToCheck": "A batch of 0 products: read the skipped line to see why. To grade already graded products again, untick the \"only products never checked\" box and prepare again.",
     "stBatchBroken": "The batch of images on the machine is broken: press Prepare to create it again.",

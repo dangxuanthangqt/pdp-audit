@@ -11,19 +11,19 @@
   "workflow": {
     "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Jobs</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
     "step1b": "If the Dashboard shows <b>Site products: no data yet</b> (first use) or <b>Site products: … (stale)</b>, press <b>Refresh site products</b>, on the Data sources · Jobs page or next to it on the Dashboard.",
-    "step2": "<b>Step 2 · Scan a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Scan collection</b> or <b>Rescan collection</b>. Each product takes about 1 second; the page updates itself when the scan ends.",
-    "step2b": "While lovepop.com is blocking the tool, use <b>Scan offline (cached)</b>: it scans with the data already downloaded and does not open lovepop.com again.",
+    "step2": "<b>Step 2 · Check a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Check collection</b> or <b>Check collection again</b>. Each product takes about 1 second; the page updates itself when the check ends.",
+    "step2b": "While lovepop.com is blocking the tool, use <b>Check offline (from data already read)</b>: it checks with the data already downloaded and does not open lovepop.com again.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
     "step3b": "Turn on <b>Products with issues only</b> to see less. If the rule is wrong rather than the product, open the product page and tick <b>Wrong rule</b> on that row.",
     "step4": "<b>Step 4 · Done.</b> When a product is finished, press <b>Done</b>; it leaves the list and is not checked again. Pressed by mistake? Turn on <b>Show Done products</b> and press <b>Undo Done</b>. <b>Done all Pass products</b> marks at once every product with no issues and no <b>Needs fix</b> row.",
-    "step4b": "If the site or Odoo changes after Done, the next scan reopens the product and shows <b>Changed since Done on …</b> with the change.",
-    "step5": "<b>Step 5 · Export Excel.</b> <b>Export Excel</b> in a collection downloads exactly the rows the filters show. For every scanned collection, press <b>Export Excel of every scanned collection</b> on the Dashboard; for other scopes, go to <b>Reports</b>.",
+    "step4b": "If the site or Odoo changes after Done, the next check reopens the product and shows <b>Changed since Done on …</b> with the change.",
+    "step5": "<b>Step 5 · Export Excel.</b> <b>Export Excel</b> in a collection downloads exactly the rows the filters show. For every checked collection, press <b>Export Excel of every checked collection</b> on the Dashboard; for other scopes, go to <b>Reports</b>.",
     "sideTitle": "Other tasks",
     "side": {
-      "season": "<b>Season</b>: the occasions in the next 90 days. In an occasion, part A is its seasonal collections (open each one to scan it); part B is the occasion's Odoo products that are in no collection: press <b>Refresh lists and check</b>, then review and mark Done as usual.",
+      "season": "<b>Season</b>: the occasions in the next 90 days. In an occasion, part A is its seasonal collections (open each one to check it); part B is the occasion's Odoo products that are in no collection: press <b>Refresh lists and check</b>, then review and mark Done as usual.",
       "imageCheck": "<b>Image check</b>: press <b>Prepare</b>, run the command shown on the page in Claude Code (<b>Copy</b> button), then press <b>Import results</b>. Afterwards, press <b>Correct</b> or <b>Incorrect</b> on the product page to rate each result.",
       "mismatches": "<b>Source mismatches</b>: products only on the live page, only in Shopify, missing from Odoo, or with a duplicate name. Press a name to open the product.",
-      "reports": "<b>Reports</b>: download Excel by scope (every scanned collection, one collection, one season) and filters; see the rows reported as <b>Wrong rule</b>.",
+      "reports": "<b>Reports</b>: download Excel by scope (every checked collection, one collection, one season) and filters; see the rows reported as <b>Wrong rule</b>.",
       "rules": "<b>Rules</b>: browse the 4 tabs <b>Product types</b>, <b>Rule catalog</b>, <b>Shared settings</b>, <b>History</b>; the <b>Import rules file</b> button changes many rules at once, <b>Edit</b> and <b>Duplicate</b> change one product type; <b>Edit</b> on the <b>Shared settings</b> tab changes one settings group.",
       "ruleFile": "<b>How to write the file</b>: what a rules file holds, example files to download and common mistakes.",
       "backup": "<b>Settings</b>: press <b>Back up database now</b>; the app keeps the latest backups. From time to time, ask the person in charge to copy the backups somewhere else."
@@ -31,8 +31,8 @@
   },
   "screens": {
     "dashboard": "<b>Dashboard</b> — what to fix first, data age, upcoming seasons, reopened Done products. Start the day here.",
-    "collections": "<b>Collections</b> — every collection on sale, its issues and last scan. Go here to pick the collection to work on.",
-    "collectionDetail": "<b>A collection</b> — scan, review, Done, export Excel. Open it from Collections.",
+    "collections": "<b>Collections</b> — every collection on sale, its issues and last check. Go here to pick the collection to work on.",
+    "collectionDetail": "<b>A collection</b> — check, review, Done, export Excel. Open it from Collections.",
     "productDetail": "<b>A product</b> — every check, the <b>Wrong rule</b> box, images, site compared with Odoo, history. Press a product name in a collection to open it.",
     "season": "<b>Season</b> — the occasions in the next 90 days. Go here when preparing a holiday season.",
     "seasonDetail": "<b>An occasion</b> — its part A and part B. Open it from Season or from <b>Priority – upcoming seasons</b> on the Dashboard.",
@@ -53,13 +53,13 @@
       "MANUAL": "the app cannot decide on its own; a person has to look.",
       "NO_REFERENCE": "there is no reference price or rule for this case yet. Load a new Odoo file; if it is still missing, tell the developer.",
       "SKIPPED": "does not apply (configuration not audited, Flash Sale, not in Odoo…).",
-      "PENDING": "no result yet, or the result is out of date: rescan, or run Image check. Not counted as an issue."
+      "PENDING": "no result yet, or the result is out of date: check again, or run Image check. Not counted as an issue."
     },
     "review": {
       "none": "nobody has looked at this row yet.",
       "OK": "looked at, acceptable.",
       "NEEDS_FIX": "needs fixing on the site or in Odoo.",
-      "FIXED": "fixed, waiting for the next scan; nobody needs to do anything more."
+      "FIXED": "fixed, waiting for the next check; nobody needs to do anything more."
     },
     "issues": "<b>Has issues</b> — at least one row is Fail, Manual check or No reference.",
     "resultChanged": "<b>Result changed since the review</b> — look at the row again and review it again.",
@@ -69,7 +69,7 @@
     "reopened": "<b>Changed since Done on …</b> — the product was reopened; the rest of the line lists the change (for example price $19 → $24).",
     "freshnessMissing": "<b>…: no data yet</b> — that source has never been loaded.",
     "freshnessStale": "<b>… (stale)</b> — Site products and Home page links older than 24 hours, Odoo older than 14 days, Holiday calendar older than 7 days.",
-    "scanAge": "<b>Not scanned</b> / <b>… · stale</b> in the <b>Last scan</b> column — never scanned, or the last scan is more than 24 hours old.",
+    "scanAge": "<b>Not checked</b> / <b>… · stale</b> in the <b>Last check</b> column — never checked, or the last check is more than 24 hours old.",
     "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> — the state of a job.",
     "english": "Reasons, rule text and error details stay in English."
   },
@@ -78,7 +78,7 @@
     "action": "Do this",
     "blocked": {
       "seen": "the banner <b>lovepop.com is blocking the tool (HTTP 429)</b> at the top of the page (the last block was less than 1 hour ago).",
-      "action": "online scans will fail for now; scan with the data already downloaded: tick <b>Offline (use cache)</b> next to <b>Scan</b> on Data sources · Jobs, or press <b>Scan offline (cached)</b> inside a collection. Or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
+      "action": "online checks will fail for now; check with the data already downloaded: tick <b>Offline (use data already read)</b> next to <b>Check</b> on Data sources · Jobs, or press <b>Check offline (from data already read)</b> inside a collection. Or wait and try again, and do not check online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
     },
     "jobQueued": {
       "seen": "a job stays at <b>Queued</b>.",
@@ -93,12 +93,12 @@
       "action": "if it was blocked (429), do as above; otherwise run it once more, and if it fails again, send the error line to the developer."
     },
     "rulesInvalid": {
-      "seen": "the banner <b>The rules have errors, scans and checks are paused</b>, and the scan buttons are locked.",
-      "action": "copy the English error lines in the grey box under the banner and send them to the developer; scan again once the rules are fixed."
+      "seen": "the banner <b>The rules have errors, checks are paused</b>, and the check buttons are locked.",
+      "action": "copy the English error lines in the grey box under the banner and send them to the developer; check again once the rules are fixed."
     },
     "rulesStale": {
       "seen": "the Rules page says <b>Showing the last good rules, checks paused</b>.",
-      "action": "the stored rules cannot be used by this app version; the app pauses scans but can still load the Odoo file. Tell the developer and send the error lines in the box."
+      "action": "the stored rules cannot be used by this app version; the app pauses checks but can still load the Odoo file. Tell the developer and send the error lines in the box."
     },
     "odooRefused": {
       "seen": "<b>Only Excel .xlsx files are accepted…</b>, <b>The file is empty.</b>, <b>The file is larger than 50 MB.</b>, or a file labelled <b>Rejected</b>.",

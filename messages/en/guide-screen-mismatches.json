@@ -1,7 +1,7 @@
 {
   "description": "The four groups of products that differ between the live page, Shopify and Odoo: what each group means and how to read the table.",
   "purpose": {
-    "what": "Gathers the products that one source has and another lacks or does not match, in 4 groups. The figures come from the collections' product lists that were read and the latest scan results, so a group updates only after you scan the collection again.",
+    "what": "Gathers the products that one source has and another lacks or does not match, in 4 groups. The figures come from the collections' product lists that were read and the latest check results, so a group updates only after you check the collection again.",
     "notListed": "SKUs that are only in Odoo and not on the site are not listed here.",
     "next": "Press a product name to open the product page, or a collection name to open that collection."
   },
@@ -30,7 +30,7 @@
   },
   "states": {
     "emptyGroup": "Nothing in this group differs; the group's button shows (0).",
-    "neverScanned": "The groups only have data once the app has read a collection's product list (by scanning the collection, or refreshing the lists on an occasion's page). If you are new to the app, scan a collection first and come back.",
+    "neverScanned": "The groups only have data once the app has read a collection's product list (by checking the collection, or refreshing the lists on an occasion's page). If you are new to the app, check a collection first and come back.",
     "loadError": "Reload the page; if it still fails, send the error to the developer."
   },
   "tables": {

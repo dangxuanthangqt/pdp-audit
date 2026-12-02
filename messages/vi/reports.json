@@ -7,7 +7,7 @@
   },
   "form": {
     "scope": "Phạm vi",
-    "scopeAll": "Mọi collection đã quét",
+    "scopeAll": "Mọi collection đã kiểm tra",
     "scopeCollection": "Một collection",
     "scopeSeason": "Một mùa",
     "collection": "Collection",

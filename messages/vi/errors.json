@@ -2,7 +2,7 @@
   "app": {
     "title": "Có lỗi khi hiển thị trang",
     "body": "Thử tải lại. Nếu vẫn lỗi, gửi chi tiết bên dưới cho người phụ trách.",
-    "rulesBody": "Chi tiết từng lỗi ở bên dưới. Quét và kiểm tra sẽ không chạy cho đến khi quy tắc hợp lệ.",
+    "rulesBody": "Chi tiết từng lỗi ở bên dưới. Việc kiểm tra sẽ không chạy cho đến khi quy tắc hợp lệ.",
     "digest": "Mã lỗi: <num>{digest}</num>",
     "retry": "Thử lại"
   },
@@ -22,9 +22,9 @@
     "collections": "Xem Collections"
   },
   "rules": {
-    "noticeTitle": "Quy tắc đang có lỗi, quét và kiểm tra tạm dừng",
-    "noticeBody": "Quét và kiểm tra chạy lại khi quy tắc hợp lệ. Chi tiết (tiếng Anh, theo từng quy tắc và khóa):",
-    "invalidReason": "Không quét hoặc kiểm tra được vì quy tắc đang có lỗi. Xem chi tiết ở trang Quy tắc.",
+    "noticeTitle": "Quy tắc đang có lỗi, việc kiểm tra tạm dừng",
+    "noticeBody": "Việc kiểm tra chạy lại khi quy tắc hợp lệ. Chi tiết (tiếng Anh, theo từng quy tắc và khóa):",
+    "invalidReason": "Không kiểm tra được vì quy tắc đang có lỗi. Xem chi tiết ở trang Quy tắc.",
     "detailsLabel": "Chi tiết lỗi"
   },
   "client": {

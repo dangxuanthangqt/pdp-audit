@@ -1,7 +1,7 @@
 {
   "description": "Bốn nhóm sản phẩm lệch giữa trang live, Shopify và Odoo: mỗi nhóm nghĩa là gì và đọc bảng thế nào.",
   "purpose": {
-    "what": "Gom các sản phẩm mà nguồn này có còn nguồn kia không có hoặc không khớp, chia 4 nhóm. Số liệu lấy từ danh sách sản phẩm đã đọc của các collection và kết quả quét gần nhất, nên quét lại collection thì nhóm mới cập nhật.",
+    "what": "Gom các sản phẩm mà nguồn này có còn nguồn kia không có hoặc không khớp, chia 4 nhóm. Số liệu lấy từ danh sách sản phẩm đã đọc của các collection và kết quả kiểm tra gần nhất, nên kiểm tra lại collection thì nhóm mới cập nhật.",
     "notListed": "SKU chỉ có trong Odoo mà không có trên site không nằm ở đây.",
     "next": "Bấm tên sản phẩm để mở trang sản phẩm, hoặc bấm tên collection để mở collection đó."
   },
@@ -30,7 +30,7 @@
   },
   "states": {
     "emptyGroup": "Nhóm không có ai lệch; số trên nút nhóm là (0).",
-    "neverScanned": "Các nhóm chỉ có dữ liệu sau khi app đã đọc danh sách sản phẩm của collection (quét collection, hoặc làm mới danh sách ở trang một dịp). Mới dùng app thì quét collection trước rồi quay lại.",
+    "neverScanned": "Các nhóm chỉ có dữ liệu sau khi app đã đọc danh sách sản phẩm của collection (kiểm tra collection, hoặc làm mới danh sách ở trang một dịp). Mới dùng app thì kiểm tra collection trước rồi quay lại.",
     "loadError": "Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên."
   },
   "tables": {

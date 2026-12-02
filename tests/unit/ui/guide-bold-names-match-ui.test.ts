@@ -2,7 +2,7 @@ import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messagefor
 import { describe, expect, it } from 'vitest';
 import vi from '@/messages/vi/index.ts';
 
-// A UI name written inside a guide sentence (`<b>Quét lại collection</b>` in guide.json, a guide-screen-*.json or guide-rule-file.json) must be
+// A UI name written inside a guide sentence (`<b>Kiểm tra lại collection</b>` in guide.json, a guide-screen-*.json or guide-rule-file.json) must be
 // a name the app really shows, character for character (plan 261201-2156 phase 06 §5): renaming a button in its own
 // catalog then fails here instead of leaving the guide behind. Names at the start of a guide row are rendered from the UI
 // key itself and need no check. What counts as a UI name:
@@ -112,9 +112,9 @@ describe('guide: names in bold are names the app shows', () => {
     expect(isUiName('Review: Ổn (5 dòng)')).toBe(true); // listing.table.reviewAction, plural with {status} and {shown}
     expect(isUiName('Quy tắc › Danh mục quy tắc')).toBe(true); // section name › tab name
     expect(isUiName('Một collection')).toBe(true); // the guide's own screen name
-    expect(isUiName('Quét lại collection')).toBe(true);
-    expect(isUiName('Quét lại bộ sưu tập')).toBe(false);
-    expect(isUiName('Quét lại collection 2')).toBe(false); // "{shown} collection" needs a number before the word
+    expect(isUiName('Kiểm tra lại collection')).toBe(true);
+    expect(isUiName('Kiểm tra lại bộ sưu tập')).toBe(false);
+    expect(isUiName('Kiểm tra lại collection 2')).toBe(false); // "{shown} collection" needs a number before the word
     expect(isUiName('{shown}')).toBe(false);
     expect(isUiName('Done mọi sản phẩm PASS')).toBe(true); // fixed part of "Done mọi sản phẩm PASS ({shown})"
     expect(isUiName('Không kết nối được tới máy chủ…')).toBe(true); // "…" = rest of the message left out

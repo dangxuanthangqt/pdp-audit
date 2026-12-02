@@ -85,7 +85,7 @@
     "markFailed": "Could not mark Done",
     "undo": "Undo Done",
     "undoTitle": "Undo Done?",
-    "undoDescription": "{title} will be checked again on the next scan.",
+    "undoDescription": "{title} will be checked again on the next check.",
     "undone": "Done removed",
     "noteLabel": "Done note of {title}",
     "draftLabel": "Note for Done on {title}",

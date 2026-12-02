@@ -1,13 +1,13 @@
 {
   "name": "Một collection",
-  "description": "Quét, review, Done và xuất Excel trong một collection: từng khối, cột, nút và cách đọc các con số.",
+  "description": "Kiểm tra, review, Done và xuất Excel trong một collection: từng khối, cột, nút và cách đọc các con số.",
   "purpose": {
-    "what": "Nơi làm việc chính mỗi ngày: quét một collection, xem kết quả từng sản phẩm, review từng dòng check, bấm Done khi xong và xuất Excel.",
+    "what": "Nơi làm việc chính mỗi ngày: kiểm tra một collection, xem kết quả từng sản phẩm, review từng dòng check, bấm Done khi xong và xuất Excel.",
     "from": "Mở từ <b>Collections</b>, từ bảng bubble của collection cha, hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang. Muốn xem kỹ một sản phẩm thì bấm tên sản phẩm."
   },
   "blocks": {
-    "header": "Đầu trang: tên collection, đường dẫn Dashboard › Collections › tên, và ba nút quét, quét offline, <b>Xuất Excel</b>.",
-    "summaryLine": "Mở collection trên lovepop.com ở tab mới. Cùng dòng là số sản phẩm, số có vấn đề, số đã Done và giờ quét lần cuối (năm-tháng-ngày giờ:phút).",
+    "header": "Đầu trang: tên collection, đường dẫn Dashboard › Collections › tên, và ba nút kiểm tra, kiểm tra offline, <b>Xuất Excel</b>.",
+    "summaryLine": "Mở collection trên lovepop.com ở tab mới. Cùng dòng là số sản phẩm, số có vấn đề, số đã Done và giờ kiểm tra lần cuối (năm-tháng-ngày giờ:phút).",
     "listSource": "Dòng thứ hai nói danh sách sản phẩm lấy từ đâu: từ lưới sản phẩm của trang collection live (lưới Constructor), so với collection trong Shopify; trang không có lưới thì lấy theo Shopify. Có sản phẩm chỉ có ở một bên thì dòng này có thêm link để lọc nhanh các sản phẩm đó.",
     "imageHint": "Dòng nhắc kiểm tra ảnh cho collection này, có link mở <b>Kiểm tra ảnh</b>, chọn sẵn collection này. Cách làm đầy đủ xem màn <b>Kiểm tra ảnh</b>.",
     "bubbles": "Chỉ có khi trang collection có các nút tròn dẫn sang collection con. Bấm tiêu đề để thu gọn hoặc mở bảng; có dòng chữ nhỏ cạnh tiêu đề nghĩa là app chưa đọc được trang nên dùng danh sách nhập tay.",
@@ -17,7 +17,7 @@
     "productHeader": "Dòng đầu sản phẩm gồm: tối đa 5 ảnh nhỏ, tên (bấm để mở trang sản phẩm), link <b>Mở trang trên lovepop.com</b>, SKU · cấu hình · license, giá, tình trạng hàng, phần <b>Mô tả</b> thu gọn, kết quả chung, nút <b>Done</b> và ô ghi chú Done. Có thêm câu tiếng Anh khi sản phẩm chỉ có ở trang live hoặc chỉ có trong Shopify.",
     "pager": "Mỗi trang 100 sản phẩm. Nhiều hơn thì cuối bảng có <b>Trang trước</b>, <b>Trang sau</b> và số trang.",
     "bulkBar": "Thanh hiện ở đáy bảng khi bạn tích ít nhất một ô đầu dòng; giải thích ở mục Nút, bộ lọc.",
-    "membersList": "Chỉ hiện khi collection chưa quét mà danh sách sản phẩm đã được đọc: một băng báo các sản phẩm chưa kiểm tra, rồi bảng sản phẩm (tên, SKU, giá, còn hàng, loại) theo thứ tự trên trang collection. Bấm tên để mở trang sản phẩm."
+    "membersList": "Chỉ hiện khi collection chưa kiểm tra mà danh sách sản phẩm đã được đọc: một băng báo các sản phẩm chưa kiểm tra, rồi bảng sản phẩm (tên, SKU, giá, còn hàng, loại) theo thứ tự trên trang collection. Bấm tên để mở trang sản phẩm."
   },
   "columns": {
     "colSelect": "Ô tích đầu mỗi dòng để chọn nhiều dòng cùng lúc. Ô trên tiêu đề chọn hoặc bỏ mọi dòng của trang đang xem (dòng đạt đang thu gọn không tính).",
@@ -29,13 +29,13 @@
     "colNote": "Ghi chú tự do cho dòng, tự lưu sau 1 giây ngừng gõ hoặc khi bấm ra ngoài ô. Dưới ô hiện <b>Đang lưu…</b> rồi <b>Đã lưu</b>.",
     "colBubble": "Chữ trên nút tròn của trang collection cha.",
     "colBubbleCollection": "Handle của collection con; bấm để mở.",
-    "colBubbleCounts": "Bốn cột <b>Sản phẩm</b>, <b>Lỗi</b>, <b>Kiểm thủ công</b>, <b>Ảnh chờ</b> tính y như ở bảng Collections. Collection con chưa quét thì cả hàng ghi <b>Chưa quét</b>.",
-    "colBubbleScanned": "Lần quét cuối của collection con, cùng cách ghi như ở Collections."
+    "colBubbleCounts": "Bốn cột <b>Sản phẩm</b>, <b>Lỗi</b>, <b>Kiểm thủ công</b>, <b>Ảnh chờ</b> tính y như ở bảng Collections. Collection con chưa kiểm tra thì cả hàng ghi <b>Chưa kiểm tra</b>.",
+    "colBubbleScanned": "Lần kiểm tra cuối của collection con, cùng cách ghi như ở Collections."
   },
   "controls": {
-    "scanButton": "Đọc lại collection trên lovepop.com (danh sách sản phẩm, trang từng sản phẩm) rồi kiểm tra lại mọi sản phẩm chưa Done theo quy tắc hiện tại, khoảng 1 giây mỗi sản phẩm. Collection chưa quét lần nào thì nút ghi <b>Quét collection</b>.",
+    "scanButton": "Đọc lại collection trên lovepop.com (danh sách sản phẩm, trang từng sản phẩm) rồi kiểm tra lại mọi sản phẩm chưa Done theo quy tắc hiện tại, khoảng 1 giây mỗi sản phẩm. Collection chưa kiểm tra lần nào thì nút ghi <b>Kiểm tra collection</b>.",
     "scanOffline": "Dùng khi lovepop.com đang chặn: không gửi yêu cầu nào tới lovepop.com, lấy lưới Constructor và dữ liệu sản phẩm từ lần <b>Làm mới sản phẩm trên site</b> gần nhất. Nhãn Flash Sale không được đọc lại; sản phẩm chưa được đọc từ site bị bỏ ra.",
-    "jobProgress": "Bấm quét xong, dưới nút hiện tiến độ: <b>Đang chờ</b>, <b>Đang chạy</b>, rồi <b>Hoàn tất</b> hoặc <b>Thất bại</b>; khi xong trang tự cập nhật. Trong lúc chạy, nút bị khoá để không quét trùng.",
+    "jobProgress": "Bấm kiểm tra xong, dưới nút hiện tiến độ: <b>Đang chờ</b>, <b>Đang chạy</b>, rồi <b>Hoàn tất</b> hoặc <b>Thất bại</b>; khi xong trang tự cập nhật. Trong lúc chạy, nút bị khoá để không kiểm tra trùng.",
     "exportButton": "Tải file Excel gồm đúng các sản phẩm khớp bộ lọc đang chọn, ở mọi trang chứ không chỉ trang đang xem, kèm mọi dòng check của chúng (cả dòng đạt). Sản phẩm Done chỉ có trong file khi bật <b>Hiện sản phẩm đã Done</b>.",
     "doneAllPass": "Đánh dấu Done một lần mọi sản phẩm chưa Done không có dòng Lỗi, Kiểm thủ công, Thiếu tham chiếu và không có dòng review Cần sửa; dòng Chờ xử lý không cản. Tính trên cả collection, không theo bộ lọc; app hỏi lại, bấm <b>Đánh dấu Done</b> để làm. Hộp hỏi lại nhắc đây là cả collection.",
     "collapse": "Bật sẵn: gom các dòng Đạt và Bỏ qua của mỗi sản phẩm thành một dòng chữ xanh; bấm dòng đó để mở ra hoặc gom lại. App nhớ lựa chọn này trên trình duyệt bạn đang dùng.",
@@ -46,36 +46,36 @@
     "issuesOnly": "Chỉ giữ sản phẩm có ít nhất một dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu (trong nhóm hoặc check đang lọc).",
     "showDone": "Hiện cả sản phẩm đã Done, mặc định bị ẩn, để xem lại hoặc <b>Hoàn tác Done</b>.",
     "clearFilters": "Hiện khi có bộ lọc; bấm để bỏ hết. Bộ lọc và số trang nằm trong địa chỉ trang, nên gửi link là người khác thấy đúng như bạn.",
-    "doneButton": "Đánh dấu đã xem xong sản phẩm: sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại khi quét, cho tới khi nội dung của nó đổi. Gõ vào ô <b>Ghi chú Done</b> trước khi bấm thì ghi chú được lưu cùng.",
-    "undoDone": "Có ở sản phẩm đã Done. App hỏi lại; bỏ Done xong, sản phẩm được kiểm tra lại ở lần quét tiếp theo.",
+    "doneButton": "Đánh dấu đã xem xong sản phẩm: sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại khi kiểm tra, cho tới khi nội dung của nó đổi. Gõ vào ô <b>Ghi chú Done</b> trước khi bấm thì ghi chú được lưu cùng.",
+    "undoDone": "Có ở sản phẩm đã Done. App hỏi lại; bỏ Done xong, sản phẩm được kiểm tra lại ở lần kiểm tra tiếp theo.",
     "doneNote": "Trước khi Done là ghi chú nháp, lưu cùng lúc bấm <b>Done</b>. Sau khi Done thì sửa được và tự lưu như ô ghi chú dòng.",
     "bulkReview": "Tích các dòng check, thanh dưới đáy có ba nút đặt cùng một review (Ổn, Cần sửa, Đã sửa) cho mọi dòng đã chọn, và <b>Xóa review</b> để bỏ review của chúng.",
     "bulkDone": "Tích dòng đầu của sản phẩm (dòng có tên) thì thanh có thêm nút Done cho mọi sản phẩm đã chọn. Sản phẩm đã rời collection thì bị bỏ qua và được báo tên.",
     "bulkClear": "Bỏ mọi dòng đang chọn. Làm xong một thao tác hàng loạt thì lựa chọn tự bỏ; nếu lỗi thì lựa chọn còn nguyên để thử lại.",
     "details": "Mở căn cứ của dòng. Với dòng ảnh, chi tiết được tải khi mở; tải lỗi thì bấm <b>Thử lại</b> ngay đó.",
-    "readMembers": "Chỉ hiện trên collection chưa quét. Đọc danh sách sản phẩm của riêng collection này từ dịch vụ tìm kiếm của site, rồi lấy dữ liệu từng sản phẩm từ lần Làm mới sản phẩm trên site. Không gửi yêu cầu nào tới lovepop.com, không mở trang sản phẩm và không chấm điểm; collection vẫn là chưa quét."
+    "readMembers": "Chỉ hiện trên collection chưa kiểm tra. Đọc danh sách sản phẩm của riêng collection này từ dịch vụ tìm kiếm của site, rồi lấy dữ liệu từng sản phẩm từ lần Làm mới sản phẩm trên site. Không gửi yêu cầu nào tới lovepop.com, không mở trang sản phẩm và không chấm điểm; collection vẫn là chưa kiểm tra."
   },
   "numbers": {
     "numSummary": "Ở dòng tóm tắt: số sản phẩm gồm cả sản phẩm Done; số có vấn đề là sản phẩm chưa Done có ít nhất một dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu; số đã Done là sản phẩm đang Done. Số có vấn đề tính cả dòng ảnh, nên có thể lớn hơn số ở cột Lỗi, Kiểm thủ công của Collections.",
     "numShown": "\"Đang hiện X / Y sản phẩm\": X là số sản phẩm khớp bộ lọc trên mọi trang, Y là tổng của collection kể cả Done. Quá 100 sản phẩm thì thêm số trang.",
     "numWorst": "Nhãn ở dòng đầu sản phẩm và màu vạch bên trái tên là kết quả xấu nhất trong mọi dòng, theo thứ tự Lỗi, Kiểm thủ công, Thiếu tham chiếu, Chờ xử lý, Đạt, Bỏ qua. Ví dụ mọi dòng Đạt nhưng ảnh chưa kiểm thì sản phẩm là <b>Chờ xử lý</b>.",
     "numAllPass": "Số trong nút Done mọi sản phẩm PASS là số sản phẩm đủ điều kiện ở cả collection; bằng 0 thì nút ẩn.",
-    "numResultChanged": "<b>Kết quả đã đổi từ lúc review</b>: lúc bạn review, app nhớ kết quả tự động khi đó; lần quét sau ra kết quả khác thì hiện nhãn này, review vẫn giữ. Đặt lại review cho dòng thì nhãn mất.",
+    "numResultChanged": "<b>Kết quả đã đổi từ lúc review</b>: lúc bạn review, app nhớ kết quả tự động khi đó; lần kiểm tra sau ra kết quả khác thì hiện nhãn này, review vẫn giữ. Đặt lại review cho dòng thì nhãn mất.",
     "numFixedFailing": "<b>Đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi</b>: dòng có review <b>Đã sửa</b>, nhưng lần check chạy sau lúc review vẫn ra <b>Lỗi</b>.",
-    "numReopened": "Dòng \"Đã đổi từ khi Done ngày …\" ở dòng đầu sản phẩm: sản phẩm từng Done, nhưng lần quét sau thấy nội dung trên site hoặc trong Odoo đã đổi (giá, tên, mô tả, Cover, Inside, ảnh, Flash Sale, các trường Odoo dùng để kiểm tra), nên tự mở lại và kiểm tra lại. Phần sau dấu hai chấm liệt kê thay đổi bằng tiếng Anh, vd. price $19 → $24."
+    "numReopened": "Dòng \"Đã đổi từ khi Done ngày …\" ở dòng đầu sản phẩm: sản phẩm từng Done, nhưng lần kiểm tra sau thấy nội dung trên site hoặc trong Odoo đã đổi (giá, tên, mô tả, Cover, Inside, ảnh, Flash Sale, các trường Odoo dùng để kiểm tra), nên tự mở lại và kiểm tra lại. Phần sau dấu hai chấm liệt kê thay đổi bằng tiếng Anh, vd. price $19 → $24."
   },
   "states": {
-    "notScanned": "Chưa có kết quả nào. Bấm <b>Quét collection</b> ở đầu trang rồi chờ trang tự cập nhật; mở một handle app chưa biết cũng ra trang này.",
+    "notScanned": "Chưa có kết quả nào. Bấm <b>Kiểm tra collection</b> ở đầu trang rồi chờ trang tự cập nhật; mở một handle app chưa biết cũng ra trang này.",
     "noMatch": "Bộ lọc đang loại hết sản phẩm. Bỏ bớt bộ lọc hoặc bấm <b>Xóa bộ lọc</b>; sản phẩm Done bị ẩn nếu chưa bật <b>Hiện sản phẩm đã Done</b>.",
-    "rulesInvalid": "Hai nút quét bị khoá, dưới nút ghi lý do; review, Done và <b>Xuất Excel</b> vẫn dùng được. Chép các dòng lỗi tiếng Anh trong khung xám gửi lập trình viên, quét lại khi quy tắc đã sửa.",
-    "sameJob": "Đang có một lần quét chạy cho cùng collection và cùng chế độ (online hoặc offline), do bạn hoặc người khác đã bấm. App không tạo thêm mà theo dõi job đó.",
+    "rulesInvalid": "Hai nút kiểm tra bị khoá, dưới nút ghi lý do; review, Done và <b>Xuất Excel</b> vẫn dùng được. Chép các dòng lỗi tiếng Anh trong khung xám gửi lập trình viên, kiểm tra lại khi quy tắc đã sửa.",
+    "sameJob": "Đang có một lần kiểm tra chạy cho cùng collection và cùng chế độ (online hoặc offline), do bạn hoặc người khác đã bấm. App không tạo thêm mà theo dõi job đó.",
     "jobQueued": "Tiến độ đứng mãi ở <b>Đang chờ</b>: xem mục Khi gặp sự cố.",
-    "blocked429": "Băng này hiện ở đầu mọi trang khi lovepop.com chặn trong vòng 1 giờ qua; lúc đó quét online sẽ <b>Thất bại</b>. Dùng <b>Quét offline (dùng cache)</b>, hoặc đợi ít nhất 30 phút rồi quét lại.",
-    "jobFailed": "Dưới nút có một dòng lỗi tiếng Anh. Quét lại một lần; vẫn lỗi thì gửi dòng đó cho lập trình viên.",
-    "notInOdoo": "Sản phẩm mang cấu hình Not in Odoo: SKU trên site không có trong file Odoo đang nạp. Dòng Price và Name – pattern ra <b>Kiểm thủ công</b>, các dòng so với Odoo ra <b>Bỏ qua</b>; nạp file Odoo mới nhất rồi quét lại, vẫn vậy thì soát SKU ở cả hai bên.",
+    "blocked429": "Băng này hiện ở đầu mọi trang khi lovepop.com chặn trong vòng 1 giờ qua; lúc đó kiểm tra online sẽ <b>Thất bại</b>. Dùng <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b>, hoặc đợi ít nhất 30 phút rồi kiểm tra lại.",
+    "jobFailed": "Dưới nút có một dòng lỗi tiếng Anh. Kiểm tra lại một lần; vẫn lỗi thì gửi dòng đó cho lập trình viên.",
+    "notInOdoo": "Sản phẩm mang cấu hình Not in Odoo: SKU trên site không có trong file Odoo đang nạp. Dòng Price và Name – pattern ra <b>Kiểm thủ công</b>, các dòng so với Odoo ra <b>Bỏ qua</b>; nạp file Odoo mới nhất rồi kiểm tra lại, vẫn vậy thì soát SKU ở cả hai bên.",
     "doneGone": "Sản phẩm đã rời collection từ lúc trang được mở nên chưa Done được. Tải lại trang.",
     "saveFailed": "Ô review quay về giá trị cũ, chọn lại để thử. Ô ghi chú lỗi thì chữ vẫn còn trong ô, bấm ra ngoài để lưu lại.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố.",
-    "stNoList": "Collection chưa quét và chưa đọc danh sách: bấm nút để đọc. Báo lỗi chưa đọc sản phẩm trên site thì bấm Làm mới sản phẩm trên site ở Dashboard trước. Sản phẩm có trên trang collection mà chưa có trong dữ liệu đã đọc thì bị bỏ ra và ghi trong kết quả job."
+    "stNoList": "Collection chưa kiểm tra và chưa đọc danh sách: bấm nút để đọc. Báo lỗi chưa đọc sản phẩm trên site thì bấm Làm mới sản phẩm trên site ở Dashboard trước. Sản phẩm có trên trang collection mà chưa có trong dữ liệu đã đọc thì bị bỏ ra và ghi trong kết quả job."
   }
 }

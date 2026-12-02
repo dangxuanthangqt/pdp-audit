@@ -51,7 +51,7 @@ describe('/rules/import', () => {
     setDefaultRuleSourceForTests(() => brokenThresholdsSource());
     try {
       renderPageUi(h('div', null, await RulesImportPage()));
-      expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
+      expect(screen.getByText('Quy tắc đang có lỗi, việc kiểm tra tạm dừng')).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Chọn tệp' }).hasAttribute('disabled')).toBe(false);
     } finally {
       setDefaultRuleSourceForTests(importedRuleSource);

@@ -88,9 +88,9 @@ describe('Collections', () => {
     const view = mounted(await CollectionsPage({ searchParams: search() }));
     expect(screen.getByRole('table', { name: 'Danh sách collection' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Holiday Card Packs' })).toHaveProperty('href', expect.stringMatching(/\/collections\/holiday-card-packs$/));
-    expect(screen.getByText('Chưa quét')).toBeTruthy();
+    expect(screen.getByText('Chưa kiểm tra')).toBeTruthy();
     expect(screen.getByText(/bubble “Packs” trên holiday-card-packs/)).toBeTruthy();
-    expect(screen.getByRole('checkbox', { name: 'Chỉ collection đã quét' })).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: 'Chỉ collection đã kiểm tra' })).toBeTruthy();
     expect(screen.getByRole('checkbox', { name: 'Hiện tất cả collection đã publish' })).toBeTruthy();
     await noViolations(view.container);
 
@@ -141,12 +141,12 @@ describe('Collection detail', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'mở màn Kiểm tra ảnh' }).getAttribute('href')).toBe('/image-check?collection=holiday-card-packs');
     expect(screen.getByRole('link', { name: /Collection trên lovepop.com/ })).toHaveProperty('href', 'https://www.lovepop.com/collections/holiday-card-packs');
-    expect(screen.getByRole('button', { name: 'Quét lại collection' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Quét offline/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra lại collection' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Kiểm tra offline/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Xuất Excel' }).getAttribute('href')).toBe('/api/export?collection=holiday-card-packs');
     expect(screen.getByRole('button', { name: /^Done mọi sản phẩm PASS \(\d+\)$/ })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Bubble của collection Holiday Card Packs' })).toBeTruthy();
-    expect(screen.getByText('Chưa quét', { selector: 'td' })).toBeTruthy();
+    expect(screen.getByText('Chưa kiểm tra', { selector: 'td' })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Sản phẩm của collection Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('search')).toBeTruthy();
     await noViolations(view.container);
@@ -180,7 +180,7 @@ describe('Collection detail', () => {
     mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
     expect(screen.getByText('Chưa đọc danh sách sản phẩm của collection này')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Xem danh sách sản phẩm' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Quét collection' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra collection' })).toBeTruthy();
     expect(screen.queryByRole('table', { name: /Sản phẩm của collection/ })).toBeNull();
   });
 
@@ -198,8 +198,8 @@ describe('Collection detail', () => {
     neverScanned();
     vi.mocked(loadCollectionMembers).mockResolvedValue(failed(new Error('no such table: collection_products')));
     mounted(await CollectionPage({ params: params('never-scanned'), searchParams: search() }));
-    expect(screen.getByText('Collection này chưa được quét')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Quét collection' })).toBeTruthy();
+    expect(screen.getByText('Collection này chưa được kiểm tra')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Kiểm tra collection' })).toBeTruthy();
   });
 
   it('shows a pager when there is more than one page and links keep the filters', async () => {

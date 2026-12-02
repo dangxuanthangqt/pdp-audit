@@ -38,7 +38,7 @@ describe('/image-check layout', () => {
     // progress
     const table = screen.getByRole('table', { name: 'Tiến độ kiểm tra ảnh của collection và các bubble' });
     expect(within(table).getByRole('rowheader', { name: /Santa/ })).toBeTruthy();
-    expect(within(table).getByText(/Chưa quét collection này/)).toBeTruthy();
+    expect(within(table).getByText(/Chưa kiểm tra collection này/)).toBeTruthy();
     expect(screen.getByRole('progressbar', { name: 'Đã check ảnh trong santa-cards' }).getAttribute('aria-valuenow')).toBe('6');
     expect(within(screen.getByRole('list', { name: 'Các bước kiểm tra ảnh' }).parentElement!).getByText('Chờ check · sentiment').nextElementSibling?.textContent).toBe('4');
     // accuracy
@@ -65,7 +65,7 @@ describe('/image-check layout', () => {
     vi.mocked(loadImageCheck).mockResolvedValue(ok({ collections: [], initial: null, accuracy: [] }));
     api();
     renderPageUi(h('div', null, await ImageCheckPage({ searchParams: Promise.resolve({}) })));
-    expect(screen.getByText('Chưa có collection nào được quét')).toBeTruthy();
+    expect(screen.getByText('Chưa có collection nào được kiểm tra')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' }).getAttribute('href')).toBe('/sources');
     expect(screen.getByText(/Chưa có đánh giá Đúng\/Sai nào/)).toBeTruthy();
     vi.mocked(loadImageCheck).mockResolvedValue(failed(new Error('no such table: image_checks')));

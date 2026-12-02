@@ -3,7 +3,7 @@
   "purpose": {
     "what": "Season lists the occasions in the next 90 days, nearest first, so you know which season's products to check first. This table is the same as the <b>Priority – upcoming seasons</b> block on the Dashboard.",
     "twoParts": "Each occasion has two parts: A is the collections on sale whose name matches the occasion's keywords; B is the Odoo products with this occasion, on sale on the site, but in none of the part A collections. A product sits in one part only, and the collection comes first.",
-    "next": "Press an occasion's name to open its page, scan the part A collections and check part B."
+    "next": "Press an occasion's name to open its page, check the part A collections and check part B."
   },
   "blocks": {
     "panel": "The only block on the page; the top right of the title gives how many days ahead it looks (90 by default).",
@@ -14,7 +14,7 @@
     "colOccasion": "The occasion's name as in Odoo (in English); if the calendar calls it something else, the calendar's name is in brackets. Press it to open the occasion's page.",
     "colDate": "The occasion's date or date range (months in English). Hover to see the source; when another source gives a different date, a small \"other source\" line appears.",
     "colLeft": "How long until the occasion, in English: \"tomorrow\", \"in 14 days\", \"today\", or \"in progress (until …)\" while it is on.",
-    "colCollections": "The number of part A collections, with their total products (PDP), Fail count and Done percentage once the product lists are loaded. Press it to open the list of collections with their products, Fail, Done, or <b>not scanned</b>.",
+    "colCollections": "The number of part A collections, with their total products (PDP), Fail count and Done percentage once the product lists are loaded. Press it to open the list of collections with their products, Fail, Done, or <b>not checked</b>.",
     "colPartB": "The number of part B products of the occasion; press it to open the occasion's page."
   },
   "controls": {

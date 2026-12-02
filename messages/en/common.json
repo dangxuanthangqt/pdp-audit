@@ -35,7 +35,7 @@
     "stale": "{label}: <time>{age}</time> (stale)"
   },
   "scanAge": {
-    "never": "Not scanned",
+    "never": "Not checked",
     "stale": "{age} · stale"
   },
   "actions": {

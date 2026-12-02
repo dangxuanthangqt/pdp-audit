@@ -1,7 +1,7 @@
 {
   "title": "Dashboard",
-  "description": "Xem việc nên làm trước. Đầu ngày, nạp file Odoo mới ở Nguồn dữ liệu · Jobs, rồi mở collection cần quét.",
-  "exportAll": "Xuất Excel mọi collection đã quét",
+  "description": "Xem việc nên làm trước. Đầu ngày, nạp file Odoo mới ở Nguồn dữ liệu · Jobs, rồi mở collection cần kiểm tra.",
+  "exportAll": "Xuất Excel mọi collection đã kiểm tra",
   "statsRegion": "Số liệu tổng",
   "dataAge": {
     "region": "Tuổi dữ liệu",
@@ -13,7 +13,7 @@
     "catalogCount": "Xem {n, plural, other {<num>{count}</num> sản phẩm}}",
     "rulesModified": "Quy tắc đổi lần cuối: <num>{at}</num>",
     "refreshCatalog": "Làm mới sản phẩm trên site",
-    "refreshHint": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa quét hay chấm điểm collection nào."
+    "refreshHint": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa kiểm tra collection nào."
   },
   "health": {
     "title": "Tình trạng kiểm tra",
@@ -26,7 +26,7 @@
     },
     "ringLabel": "{percent}% không cần xử lý",
     "ringCaption": "không cần xử lý",
-    "note": "Tính trên mọi sản phẩm đã quét, kể cả sản phẩm đã Done (Done tính là không cần xử lý)."
+    "note": "Tính trên mọi sản phẩm đã kiểm tra, kể cả sản phẩm đã Done (Done tính là không cần xử lý)."
   },
   "tiles": {
     "reviewOk": "Review {status}",
@@ -66,6 +66,6 @@
       "sitePrices": "Giá trên site",
       "examples": "Ví dụ"
     },
-    "empty": "Không có trường hợp nào trong các collection đã quét."
+    "empty": "Không có trường hợp nào trong các collection đã kiểm tra."
   }
 }

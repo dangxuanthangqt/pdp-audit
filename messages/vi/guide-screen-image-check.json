@@ -2,7 +2,7 @@
   "description": "Chuẩn bị ảnh cho Claude Code chấm, nhập kết quả về app và xem Claude Code chấm đúng tới đâu.",
   "purpose": {
     "what": "Kiểm tra ảnh so ảnh từng sản phẩm với tên, mô tả, chữ Cover/Inside và cấu hình, để bắt ảnh sai loại, sai chữ hay lẫn ảnh sản phẩm khác. Claude Code chấm; app chuẩn bị ảnh và lưu kết quả.",
-    "when": "Làm sau khi đã quét collection. Vào từ thanh bên, hoặc từ dòng <b>Kiểm tra ảnh đang chờ</b> trên Dashboard.",
+    "when": "Làm sau khi đã kiểm tra collection. Vào từ thanh bên, hoặc từ dòng <b>Kiểm tra ảnh đang chờ</b> trên Dashboard.",
     "next": "Nhập xong thì mở từng sản phẩm để xem kết quả ảnh và bấm <b>Đúng</b> hoặc <b>Sai</b> cho từng mục chấm."
   },
   "blocks": {
@@ -16,7 +16,7 @@
   },
   "columns": {
     "colCollection": "Dòng <b>Trang chính</b> là collection đang chọn; các dòng sau là bubble của nó, ghi tên bubble và handle.",
-    "colProducts": "Số sản phẩm của collection đó theo lần quét gần nhất.",
+    "colProducts": "Số sản phẩm của collection đó theo lần kiểm tra gần nhất.",
     "colPending": "Sản phẩm chưa có kết quả ảnh, hoặc có rồi nhưng tên, mô tả, chữ, ảnh hay cấu hình đã đổi từ lần chấm đó.",
     "colChecked": "Thanh và số \"đã check trên tổng\" của collection đó.",
     "colVersion": "Phiên bản bộ hướng dẫn chấm mà Claude Code dùng; cách chấm đổi thì phiên bản đổi. <b>Không có phiên bản</b>: kết quả nhập không kèm phiên bản, thường là lô cũ.",
@@ -27,7 +27,7 @@
     "colByCheck": "Sáu cột, mỗi cột một mục chấm: Product type (đúng loại sản phẩm), Subject (nhân vật, con vật chính khớp tên), Cover text (chữ bìa), Inside text (chữ bên trong), Feature claims (tính năng như đèn, nhạc có thấy trong ảnh), Wrong images (lẫn ảnh sản phẩm khác). Mỗi ô ghi số đúng/sai; \"–\" là chưa ai đánh giá mục đó."
   },
   "controls": {
-    "collectionPick": "Chọn collection, gõ để tìm; chỉ có collection đã quét và có sản phẩm. Đổi collection thì ba bước và bảng tiến độ đổi theo; ô bị khoá khi đang chuẩn bị.",
+    "collectionPick": "Chọn collection, gõ để tìm; chỉ có collection đã kiểm tra và có sản phẩm. Đổi collection thì ba bước và bảng tiến độ đổi theo; ô bị khoá khi đang chuẩn bị.",
     "sentiment": "<b>Tất cả</b>, <b>Chỉ sentiment</b> hoặc <b>Bỏ sentiment</b>. Sản phẩm sentiment là sản phẩm có cấu hình Odoo chứa chữ \"sentiment\".",
     "limit": "Chỉ lấy N sản phẩm đầu tiên theo thứ tự trên trang, sau khi đã bỏ sản phẩm không cần chấm; để trống là lấy hết. Nhận số nguyên từ 1 đến 10,000.",
     "onlyChanged": "Mặc định được tích: bỏ qua sản phẩm đã chấm mà nội dung chưa đổi. Bỏ tích để chấm lại cả những sản phẩm đó.",
@@ -40,7 +40,7 @@
     "retry": "Hiện khi không đọc được tiến độ: bấm để đọc lại."
   },
   "numbers": {
-    "nOption": "Số sản phẩm của collection theo lần quét gần nhất.",
+    "nOption": "Số sản phẩm của collection theo lần kiểm tra gần nhất.",
     "nHint": "Đã check trên tổng, tính cả các bubble.",
     "nChecked": "Sản phẩm có kết quả ảnh còn khớp nội dung hiện tại. Sản phẩm có cấu hình không cần kiểm tra (gói đăng ký, dịch vụ…) cũng được tính vào đây dù không chấm.",
     "nPending": "Sản phẩm chưa chấm hoặc nội dung đã đổi, tách thành sentiment và loại khác. Số này có thể không về 0: sản phẩm đã Done hoặc không có ảnh vẫn đếm ở đây nhưng bước Chuẩn bị bỏ qua chúng.",
@@ -52,7 +52,7 @@
     "nAccuracyColors": "Màu cột Chính xác theo dòng chú thích ngay dưới bảng. Mỗi mục của mỗi kết quả chỉ có một đánh giá mới nhất: bấm nút khác thì đổi, bấm lại nút đang chọn thì bỏ và không còn được tính. Đánh giá của lần chấm trước vẫn tính cho phiên bản cũ."
   },
   "states": {
-    "stEmpty": "Chưa quét collection nào nên chưa có gì để chấm. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, quét một collection rồi quay lại.",
+    "stEmpty": "Chưa kiểm tra collection nào nên chưa có gì để chấm. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, kiểm tra một collection rồi quay lại.",
     "stNotPrepared": "Collection này chưa có lô ảnh: làm bước 1 trước, nếu không Claude Code không có gì để chấm.",
     "stNothingToCheck": "Lô 0 sản phẩm: đọc dòng bỏ qua để biết vì sao. Muốn chấm lại sản phẩm đã chấm thì bỏ tích ô \"chỉ sản phẩm chưa check\" rồi chuẩn bị lại.",
     "stBatchBroken": "Lô ảnh trên máy bị hỏng: bấm Chuẩn bị để tạo lại.",

@@ -7,7 +7,7 @@
   },
   "form": {
     "scope": "Scope",
-    "scopeAll": "Every scanned collection",
+    "scopeAll": "Every checked collection",
     "scopeCollection": "One collection",
     "scopeSeason": "One season",
     "collection": "Collection",
