@@ -10,7 +10,8 @@ import { ApplyResult, CheckResult, DraftState } from './draft-api-types';
 
 const DRAFTS = '/api/rules/drafts';
 
-async function call(url: string, init: RequestInit): Promise<unknown> {
+/** One fetch of JSON: a refused call or a lost connection rejects with an ApiError (also used by the unit form's client, profile/profile-rules-api.ts). */
+export async function call(url: string, init: RequestInit): Promise<unknown> {
   let res: Response;
   try {
     res = await fetch(url, { cache: 'no-store', ...init });
@@ -25,7 +26,8 @@ async function call(url: string, init: RequestInit): Promise<unknown> {
   throw new ApiError(clientErrorText('httpStatus', { status: String(res.status) }), res.status, body, 'httpStatus', { status: String(res.status) });
 }
 
-function parsed<T>(schema: z.ZodType<T>, body: unknown): T {
+/** The body as the schema says, or an ApiError: never a half-filled screen. */
+export function parsed<T>(schema: z.ZodType<T>, body: unknown): T {
   const result = schema.safeParse(body);
   if (!result.success) throw new ApiError(clientErrorText('unknown'), 200, body, 'unknown');
   return result.data;
