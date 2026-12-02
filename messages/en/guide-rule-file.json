@@ -1,1 +1,313 @@
-{}
+{
+  "title": "Writing the rules file",
+  "description": "What the rules file holds, what is required, and what the app says when something is wrong. Example files to download.",
+  "parts": {
+    "structure": "What the file looks like",
+    "profile": "Product profile",
+    "price": "Price methods",
+    "shared": "Shared settings",
+    "mistakes": "Common mistakes",
+    "downloads": "Downloads",
+    "workflow": "From file to rules"
+  },
+  "structure": {
+    "intro": "A rules file is a JSON file. The example below is the smallest file that can be imported: it adds one profile that has only a name and prices.",
+    "codeLabel": "Minimal example file",
+    "header": {
+      "title": "The start of the file",
+      "body": "The start of the file has six keys: <code>format</code>, <code>format_version</code>, <code>scope</code>, <code>exported_at</code>, <code>rules_version</code> and <code>units</code>. The app only reads <code>exported_at</code> and <code>rules_version</code> for reference, but a file that lacks either one is still refused. A file with any other key is refused too, <code>\"$schema\"</code> included."
+    },
+    "units": {
+      "title": "Units",
+      "body": "<code>units</code> is the list of units. Each unit is a product profile or a shared settings group, written as <code>unit</code> (its name), <code>kind</code> (its type), <code>schema_version</code> (the version of its structure: take the number from an exported rule set) and <code>value</code> (its content).",
+      "names": "A profile: <code>unit</code> is <code>product-types/</code> plus the profile code (the configuration name in lower case joined by hyphens, for example <code>\"Example Card\"</code> becomes <code>product-types/example-card</code>) and <code>kind</code> is <code>\"product-type\"</code>. A shared group: <code>unit</code> is <code>shared/</code> plus the group name and <code>kind</code> is the group name itself, for example <code>shared/seasons</code> goes with <code>\"seasons\"</code>."
+    },
+    "scope": {
+      "title": "What the file replaces",
+      "intro": "<code>scope</code> says what the file replaces.",
+      "partial": "<code>\"partial\"</code>: only the units in the file change, absent units are kept. A unit that is present is replaced as a whole, field by field is never merged: to rewrite a profile, write all of it.",
+      "full": "<code>\"full\"</code>: the file is the whole rule set. A profile that is not in the file is deleted, and the file must hold all {shared} shared groups: a missing group gets the file refused.",
+      "advice": "To add or change a few profiles, use <code>\"partial\"</code>. To change a shared group, download the current rules and edit just the part you need. The two example files on this page hold only “Example …” profiles and no shared group, so importing an example can never overwrite the real seasons or Odoo columns."
+    },
+    "order": {
+      "title": "Order inside a list",
+      "matters": "In some lists the order matters: <code>packs</code> (the first pack that matches, from the top, is used, so put specific packs first), <code>title_variants</code> and <code>title_edge_cases</code> (if a name has several of the keywords, the one higher up is used), <code>language_prefixes</code> (the prefixes are removed one after the other from the top), <code>occasions</code> (the order of the occasions decides the season result) and <code>children</code> (the order of the bubbles on the page).",
+      "free": "In word lists such as <code>capitalization_whitelist</code>, <code>brand_words</code>, <code>description_words</code> or <code>exclude_keywords</code> the order means nothing. But a changed order of any list still shows in History as a change."
+    },
+    "decision": {
+      "title": "The decision part",
+      "body": "Many parts may carry a <code>decision</code>: who decided the value (<code>decided_by</code>, required), the date (<code>decided_on</code>, written like <code>\"2026-12-02\"</code>, may be left out), the source (<code>source</code>, required) and a note (<code>note</code>, may be left out). A <code>decision</code> is always optional, but once written it needs a person and a source. The tables below do not repeat it."
+    },
+    "warning": {
+      "title": "Importing an example adds real profiles",
+      "body": "Importing an example file adds profiles named “Example …” to the real rules. To remove them: use <b>Undo this change</b> in History, or delete the profiles one by one."
+    }
+  },
+  "table": {
+    "field": "Field",
+    "meaning": "Meaning",
+    "allowed": "Allowed values",
+    "required": "Required",
+    "yes": "Required",
+    "optional": "Optional",
+    "ifParent": "Required when <code>{parent}</code> is there",
+    "oneOf": "One of:",
+    "type": {
+      "string": "text",
+      "stringNotEmpty": "text, not empty",
+      "integer": "whole number",
+      "integerMin": "whole number, {min} or more",
+      "number": "number",
+      "boolean": "<code>true</code> or <code>false</code>",
+      "object": "group of fields",
+      "map": "table: each row is named by a key",
+      "array": "list",
+      "listOfText": "list of text",
+      "listOfNumber": "list of numbers",
+      "listOfWordItem": "list of text, each item is text or a group of <code>value</code> and <code>decision</code>",
+      "listOfGroupsNullable": "list of groups of fields, or <code>null</code>",
+      "listOfWordItemNullable": "list of text (each item is text or a group of <code>value</code> and <code>decision</code>), or <code>null</code>",
+      "listOfGroups": "list of groups of fields",
+      "price": "a price: a number, a pair <code>old</code> and <code>new</code>, or a word in quotes <code>\"not-sold\"</code> / <code>\"unknown\"</code>",
+      "amount": "a price: a number, or a word in quotes <code>\"not-sold\"</code> / <code>\"unknown\"</code>",
+      "nullText": "text or <code>null</code>"
+    },
+    "atLeast": "at least {min} items",
+    "pathNote": "In the Field column, <code>[]</code> stands for each item of a list and <code>*</code> for each row of a table.",
+    "keyedBy": "Each item is told apart by:"
+  },
+  "field": {
+    "configuration": "The product type, letter for letter as the Product Configuration value in Odoo. The profile code (the unit name) is made from it.",
+    "group": "The group the profile is listed under on the Rules page. For display only: the checks do not read this field.",
+    "audited": "<code>true</code>: the profile is checked for price and name. <code>false</code>: this type is not checked, every item shows Skipped, and the profile may not have <code>price</code> or <code>name</code>.",
+    "price": "The price method and the prices of that method. A checked profile without it leaves its products with No reference. The fields of each method are in the Price methods part.",
+    "method": "The price method, one of {methods}. Each method has its own fields, listed in the Price methods part.",
+    "name": "The product names that are accepted. Exactly one of three is needed: <code>patterns</code>, <code>pattern_set</code> or <code>rule</code>.",
+    "patterns": "The product names that are accepted. Use {tokenName} for the name, {tokenN} for a number, {tokenRecipient} for the recipient and [an optional part] for a part that may or may not be there. Every [ needs its ]; at most 3 free parts for the name and the recipient.",
+    "patternSet": "The name of a shared pattern set in the <code>naming</code> group, for example <code>\"sentiment\"</code>. The set must already be there.",
+    "rule": "The only value is <code>\"pass_all\"</code>: the name is not checked, any name passes.",
+    "note": "A free note for readers. The app does not read it.",
+    "description": "What the description needs for its Cover and Inside lines. Left out, it counts as <code>\"auto\"</code>.",
+    "coverInside": "<code>\"auto\"</code>: the app decides, a single card needs them. <code>\"exempt\"</code>: never needed. <code>\"old_exempt\"</code>: old SKUs are exempt. <code>\"front\"</code>: a <code>\"Front:\"</code> line is needed in place of Cover and Inside. <code>\"required\"</code>: always needed.",
+    "notes": "Free notes for readers, one per line. The app does not read them.",
+    "prices": "The prices of the profile: the version without a license and the one with a license.",
+    "nonLicense": "The price of the version without a license (non-license). With no price, write a word in quotes: <code>\"not-sold\"</code> (this version is not sold) or <code>\"unknown\"</code> (not confirmed yet). Where a pair <code>old</code> and <code>new</code> is accepted (see the column beside), an old SKU uses the <code>old</code> price.",
+    "license": "The price of the version with a license (license), written like the price of the version without one.",
+    "singleItem": "<code>true</code>: this price is for one item. A product whose unit count in Odoo is above 1 is a special pack and shows Manual check.",
+    "titleVariants": "A word in the product name that brings another price (for example Gold). A product with that word uses the price of that row instead of the general price. If a name has several of the keywords, the row higher up is used.",
+    "titleVariantKeyword": "The word to look for in the product name.",
+    "titleVariantName": "The name of this variant, so readers recognise it.",
+    "titleVariantPrices": "The prices of this variant.",
+    "manualPrices": "A price above the rule that may still be right: a product with this price shows Manual check instead of Fail.",
+    "manualLicense": "Which version this price belongs to.",
+    "manualPrice": "The accepted price, a whole number.",
+    "manualNote": "Why this price is accepted.",
+    "variants": "Prices by the sub-type of the product (for example <code>\"standard\"</code>, <code>\"removable\"</code>). Each row is a sub-type and its name is the key; a key may not be empty or only digits. The order of the rows does not change the result.",
+    "wreathVariants": "The prices of a new and an old wreath.",
+    "wreathNew": "A wreath whose CP number is at or above <code>wreath_new_min</code> (the <code>thresholds</code> group).",
+    "wreathOld": "Any other wreath.",
+    "allowed": "The accepted prices of a Nesting Card.",
+    "allowedNonLicense": "The accepted prices of the version without a license.",
+    "allowedLicense": "The price of the version with a license.",
+    "fixedBySize": "Fixed prices for a few pack sizes. A size that is not listed is compared with the most common price of similar products.",
+    "size": "The pack size, how many items are in the pack.",
+    "packs": "The packs or bundles with a fixed price. The first pack that matches, from the top, is used, so put specific packs first. When none matches, the most common price of similar products applies.",
+    "packsUnused": "This method does not read packs: packs written here have no effect and the app warns about them. If you need packs, use the <code>\"pack\"</code> method.",
+    "packName": "The name of the pack, as readers call it.",
+    "packSubtype": "The sub-type of the pack (for example <code>\"light_up\"</code>). The same size with another sub-type is another row.",
+    "packSize": "The pack size, how many items are in the pack.",
+    "bySize": "One price for each pack size.",
+    "byKeyword": "Prices by the keyword of the variant in the product name (for example <code>\"12-day\"</code>). Each row is a keyword and the keyword is the key of the row; a key may not be empty or only digits. The order of the rows does not change the result.",
+    "bundles": "The fixed price of a card and bouquet pair.",
+    "bundleName": "The name of the bundle.",
+    "bundleCard": "The name of the card in the pair.",
+    "bundleBouquet": "The name of the bouquet in the pair.",
+    "oldSkuMax": "An SKU number at or below this is an old SKU. Prices by SKU age (a pair <code>old</code> and <code>new</code>) and the Cover/Inside exemption for old SKUs read this number.",
+    "wreathNewMin": "A wreath whose CP number is at or above this uses the price of a new wreath.",
+    "minParagraphWords": "The least number of words a product description paragraph needs.",
+    "titleEdgeCases": "A word in the product name that makes the product an edge case, in every profile. If a name has several of the keywords, the row higher up is used; the <code>title_variants</code> of the profile are tried first.",
+    "edgeKeyword": "The word to look for in the product name.",
+    "edgeStatus": "The price result of a product with this word: <code>\"MANUAL\"</code> is Manual check, <code>\"NO_REFERENCE\"</code> is No reference.",
+    "edgeReason": "The reason, shown to whoever reads the result.",
+    "patternSets": "The shared sets of name patterns. Each set has a name, which is the key of the row; a profile calls the set by that name in <code>name.pattern_set</code>. A key may not be empty or only digits.",
+    "trademarks": "A brand word must be written with its ™ or ® symbol.",
+    "trademarkWord": "The brand word, as it stands in a name.",
+    "trademarkForm": "The correct form: the word with its symbol, for example <code>\"Petal Pressed™\"</code>.",
+    "capitalizationWhitelist": "A word that may start with a lower-case letter in a product name without an error. The order means nothing.",
+    "brandWords": "A word the app does not count as a spelling mistake in a product name; descriptions use this list too. The order means nothing.",
+    "descriptionWords": "A word the app does not count as a spelling mistake in a product description. The order means nothing.",
+    "languagePrefixes": "A word in front of the recipient that the app ignores, for example “for Spanish Mom”. The prefixes are removed one after the other from the top, so the order matters.",
+    "recipients": "A recipient label in Odoo and the words accepted after “Sentiment Set for …”.",
+    "recipient": "The recipient label, exactly as in Odoo.",
+    "recipientWords": "The words accepted after “Sentiment Set for …”.",
+    "columns": "The column name of each Odoo field in the Excel file exported from Odoo. A column name must match letter for letter, or the next Odoo load is refused. There must be a column for <code>record_id</code>, <code>bundle_component_sku</code> and <code>bundle_component_qty</code>.",
+    "columnField": "The field code of the app, kept as in an exported rule set.",
+    "columnHeader": "The column name in the Excel file exported from Odoo, letter for letter.",
+    "lookaheadDays": "The Season page looks this many days ahead. Left out, the app uses its default.",
+    "membershipMaxAgeHours": "The greatest age of the collection list, in hours. Left out, the app uses its default.",
+    "calendarMaxAgeDays": "The greatest age of the holiday calendar, in days. Left out, the app uses its default.",
+    "occasions": "The occasions; their order decides the season result. Each occasion takes its date from the first of <code>fixed</code>, <code>range</code> and <code>rule</code> that has a value.",
+    "occasion": "The name of the occasion, exactly as the occasion value in Odoo.",
+    "google": "The name of this occasion in Google Calendar.",
+    "hebcal": "The name of this occasion in Hebcal.",
+    "nagerSg": "The name of this occasion in Nager (Singapore).",
+    "fixed": "One fixed day, written month-day, for example <code>\"12-25\"</code>.",
+    "range": "A range of days: the first and the last day, written month-day, for example <code>\"12-26\"</code> and <code>\"01-01\"</code>.",
+    "occasionRule": "A rule that works out the day, for example <code>\"4th thu nov\"</code>.",
+    "keywords": "A collection with this keyword belongs to the occasion.",
+    "excludeKeywords": "A collection with this keyword does not belong to the occasion.",
+    "excluded": "An occasion that is in the calendar and that the app skips.",
+    "parents": "A parent collection and its hand-entered bubbles, used when the parent page cannot be read.",
+    "parent": "The parent collection.",
+    "children": "The bubbles of the parent collection, in the order of the bubbles on the page.",
+    "handle": "The handle of the child collection.",
+    "label": "The label shown on the bubble."
+  },
+  "price": {
+    "intro": "A checked profile picks one price method in <code>price.method</code>. Each method has its own fields, so the tables are split by method. A price is a number (for example <code>12.99</code>, not in quotes), a pair <code>old</code> and <code>new</code>, or a word in quotes: <code>\"not-sold\"</code> (this version is not sold) or <code>\"unknown\"</code> (not confirmed yet). Both words give No reference; they differ in that <code>\"unknown\"</code> is counted as work still to do.",
+    "caption": "Fields when the price method is {method}",
+    "fixed": "One fixed price per version. It may add a price for a word in the name, prices above the rule that may still be right, and a mark for a single item.",
+    "variants": "The price depends on the sub-type of the product, for example standard or removable.",
+    "wreath_age": "Wreaths: a price for a new and an old wreath, split by the CP number against the threshold <code>wreath_new_min</code>.",
+    "nesting": "Nesting Card: the accepted prices of the version without a license and one price of the version with a license.",
+    "peer_mode": "No fixed price: the most common price of similar products is used. Fixed prices may be added for a few pack sizes.",
+    "by_pack_size": "One price for each pack size.",
+    "by_variant_keyword": "Prices by the keyword of the variant in the product name.",
+    "pack": "Packs and bundles: when a pack or bundle matches, its fixed price is used, otherwise the most common price of similar products."
+  },
+  "profile": {
+    "intro": "A profile says the right price, name and description of one product type, that is one Product Configuration value in Odoo. The Required column counts the part that holds the field: <code>price.method</code> is required, but only when the profile has a <code>price</code>.",
+    "caption": "Fields of a product profile",
+    "sets": "The shared pattern set names for <code>name.pattern_set</code> are in the <code>naming</code> group; see the list on the Rules page."
+  },
+  "constraints": {
+    "title": "What the schema cannot say",
+    "intro": "The JSON schema (the file from <b>Download schema</b>) cannot express the constraints below, but the app still checks them. Each line is the sentence the app gives when a file breaks one."
+  },
+  "shared": {
+    "intro": "{shared} groups of settings that every profile shares. Each group is one unit, so rewriting a group replaces all of it. The group names are the ones on the Rules page, under Shared settings.",
+    "caption": "Fields of the {group} group",
+    "units": {
+      "thresholds": "Three numbers that many rules read.",
+      "title-keywords": "Words in the name that make a product an edge case in every profile.",
+      "naming": "The shared name pattern sets, the brand words, and the words that may be lower case in a name.",
+      "spelling": "Words the app does not count as spelling mistakes.",
+      "recipients": "Recipients, and the words that stand in front of the recipient in a name.",
+      "odoo-columns": "The column name of each field in the Excel file exported from Odoo. A wrong column name gets the next Odoo load refused.",
+      "seasons": "The holidays, how their dates are worked out and the keywords that pick their collections, plus a few numbers for the Season page.",
+      "collection-children": "Hand-entered bubbles: a parent collection and its child collections."
+    }
+  },
+  "mistakes": {
+    "intro": "Each mistake below is a real file that the app refuses. The sentence is what the app shows, exactly as you will see it, and the technical line in English sits under it. Importing is all or nothing: one mistake gets the whole file refused and nothing is imported. A mistake file is only for seeing the sentence: do not fix it and import it as a real file; to change a shared group, download the current rules.",
+    "sameSentence": "The app uses one general sentence for several mistakes of this kind. The technical line under the sentence says which one it is.",
+    "group": {
+      "file": "The whole file or a whole unit is refused",
+      "fields": "A wrong word or a wrong type",
+      "names": "The name part",
+      "odoo": "Odoo columns"
+    },
+    "sentence": "The app says",
+    "technical": "Technical line",
+    "fix": "How to fix it",
+    "viewFile": "View the file",
+    "fileLabel": "Mistake file: {name}",
+    "download": "Download this mistake file",
+    "downloadLabel": "Download this mistake file: {name}",
+    "viewFileLabel": "View the file: {name}",
+    "item": {
+      "not-a-json-file": {
+        "name": "The file is not valid JSON",
+        "fix": "Usually an extra comma at the end of a list or a group, a missing bracket or quote, or a comment (JSON does not allow comments). Open the file in an editor that colours JSON to see the spot; here it is the extra comma before the closing square bracket."
+      },
+      "wrong-format-name": {
+        "name": "Wrong format name",
+        "fix": "<code>format</code> must be exactly <code>\"pdp-audit-rules\"</code>. This file says <code>\"rules\"</code>. This is the general sentence of a file, see the technical line."
+      },
+      "format-version-too-new": {
+        "name": "A format newer than the app",
+        "fix": "The file was made by a newer app: <code>format_version</code> is above the number this app reads. Update the app and import again. Do not lower the number by hand, because the structure inside differs too."
+      },
+      "schema-version-too-new": {
+        "name": "A unit structure newer than the app",
+        "fix": "A unit has a <code>schema_version</code> above the number this app reads. Update the app and import again; keep the number as in an exported rule set, do not guess."
+      },
+      "unit-listed-twice": {
+        "name": "A unit twice",
+        "fix": "A unit may appear only once in <code>units</code>. Keep one copy and delete the other. This is the general sentence of a file, the technical line says “listed twice”."
+      },
+      "kind-does-not-match-unit": {
+        "name": "A kind that does not match the unit name",
+        "fix": "<code>kind</code> must match <code>unit</code>: <code>\"product-type\"</code> for a profile, the group name itself for a shared group. Here a profile says <code>\"seasons\"</code>. This is the general sentence of a file, see the technical line."
+      },
+      "full-file-without-shared-units": {
+        "name": "A full file without the shared groups",
+        "fix": "A <code>\"full\"</code> file must hold all {shared} shared groups; for each group that is missing the app gives one mistake. To only add or change a few profiles, change <code>scope</code> to <code>\"partial\"</code>; to send the whole set, download the current rules and edit them."
+      },
+      "missing-required-field": {
+        "name": "A required field is missing",
+        "fix": "This profile has no <code>group</code>. The Required column of the profile table says which fields may not be left out."
+      },
+      "misspelled-field-name": {
+        "name": "A misspelled field name",
+        "fix": "A field name must be exact. Here <code>price</code> was typed as <code>prise</code>. Correct the name, or delete the field if it is not needed."
+      },
+      "price-written-as-text": {
+        "name": "A price written as text",
+        "fix": "A number is not in quotes: <code>12.99</code>, not <code>\"12.99\"</code>. With no price, write a word in quotes: <code>\"not-sold\"</code> or <code>\"unknown\"</code>."
+      },
+      "unknown-price-method": {
+        "name": "A price method that does not exist",
+        "fix": "<code>method</code> must be one of the {methods} methods in the Price methods part; the sentence lists all {methods}. Here it says <code>\"flat\"</code>."
+      },
+      "number-only-map-key": {
+        "name": "A key that is only digits",
+        "fix": "The key of a table row (sub-type, keyword, pattern set name) may not be only digits, because JSON moves number keys to the front and the order shifts. Add letters, for example <code>\"size-3\"</code> instead of <code>\"3\"</code>."
+      },
+      "two-name-sources": {
+        "name": "Two sources for the name",
+        "fix": "<code>name</code> uses exactly one of <code>patterns</code>, <code>pattern_set</code> or <code>rule</code>. Keep one and delete the others."
+      },
+      "unknown-pattern-set": {
+        "name": "A pattern set that does not exist",
+        "fix": "The name in <code>pattern_set</code> must already be in the <code>naming</code> group. Here <code>\"sentimental\"</code> has extra letters; the set is <code>\"sentiment\"</code>. The sets that exist are listed on the Rules page, under Shared settings."
+      },
+      "odoo-columns-without-record-id": {
+        "name": "The Odoo columns miss a required column",
+        "fix": "The Odoo columns must have a column for <code>record_id</code>, <code>bundle_component_sku</code> and <code>bundle_component_qty</code>; for each one that is missing the app gives a mistake. A shared group is replaced as a whole, so do not write this table from scratch: download the current rules and edit just the row you need."
+      }
+    }
+  },
+  "downloads": {
+    "intro": "Download, edit, then import on the Import rules file page. An example file only adds “Example …” profiles, so a trial import does no harm to the real rules, and it can be undone.",
+    "minimal": {
+      "title": "Minimal example",
+      "body": "One profile with only a name and prices. Change the name and prices, then import to add your own profile.",
+      "action": "Download the minimal example"
+    },
+    "everyKind": {
+      "title": "Example with every kind",
+      "body": "Nine example profiles: all eight price methods, the three ways to write a name, the prices <code>\"not-sold\"</code> and <code>\"unknown\"</code>, notes and decisions. Use it to see how each part is written.",
+      "action": "Download the example with every kind",
+      "label": "Example file with every kind"
+    },
+    "current": {
+      "title": "The current rules",
+      "body": "The whole rule set in use, as a <code>\"full\"</code> file. This is the best place to start when you change a shared group, because a shared group is replaced as a whole."
+    },
+    "schema": {
+      "title": "Schema",
+      "body": "The schema is for editors that support JSON Schema. Do not add <code>\"$schema\"</code> to the file: it would be refused."
+    }
+  },
+  "workflow": {
+    "intro": "From having a file to the rules changing, step by step:",
+    "step1": "Use <b>Download current rules</b> to get the full file. To add a new profile you may start from an example file instead.",
+    "step2": "Edit the file in a plain text editor: keep the full file and change only what you need, or write a small <code>\"partial\"</code> file with just the units to change.",
+    "step3": "Open <b>Import rules file</b> and choose the file.",
+    "step4": "Use <b>Check file</b>. If there is a mistake the whole file is refused and nothing is imported: fix it from the sentence (see Common mistakes) and choose the file again.",
+    "step5": "Look at the changes and at how many products would change result if you applied them.",
+    "step6": "Use <b>Apply changes…</b> and write the reason. The app backs up the data before it writes.",
+    "step7": "If it was a mistake, open History and use <b>Undo this change</b>."
+  }
+}

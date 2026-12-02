@@ -1,0 +1,26 @@
+{
+  "format": "pdp-audit-rules",
+  "format_version": 1,
+  "scope": "partial",
+  "exported_at": "2026-12-02T10:00:00",
+  "rules_version": 1,
+  "units": [
+    {
+      "unit": "shared/odoo-columns",
+      "kind": "odoo-columns",
+      "schema_version": 1,
+      "value": {
+        "columns": [
+          {
+            "field": "sku",
+            "header": "default_code"
+          },
+          {
+            "field": "retail_price",
+            "header": "list_price"
+          }
+        ]
+      }
+    }
+  ]
+}
