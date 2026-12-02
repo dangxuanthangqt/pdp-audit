@@ -17,7 +17,8 @@
     "odooDataLink": "The button right under the preview table: it opens the full page with search and filters.",
     "odooDataPage": "A view-only page: the products of the most recently loaded Odoo file, with a line saying which file, exported when and loaded when. Every load replaces all earlier data, so only the latest file is here; older files cannot be browsed.",
     "odooDataDetail": "Click a SKU in the table to open that product's page: every field taken from Odoo (column names stay in English) and the components if it is a bundle. The description is shown as the text in the file, not rendered as a web page.",
-    "odooDataPreview": "Under the upload history: the most recently loaded file, the number of products and the first few of them. Click a SKU to see every field of that product."
+    "odooDataPreview": "Under the upload history: the most recently loaded file, the number of products and the first few of them. Click a SKU to see every field of that product.",
+    "catalogDataPage": "A view-only page: every product the app read from lovepop.com, opened from the Catalog line on the Dashboard. Click a product name to open its detail page."
   },
   "columns": {
     "colJobNumber": "The job's number, growing in the order jobs were created. This column stays in place when you scroll the table sideways.",
@@ -40,7 +41,14 @@
     "colOdooPrice": "The retail price in Odoo, shown with 2 decimals.",
     "colOdooStatus": "The Shopify status written in Odoo.",
     "colOdooLaunch": "The launch date written in Odoo.",
-    "colOdooOnline": "Yes when Odoo counts the product as sold online (Active on Shopify and in the Online Store channel)."
+    "colOdooOnline": "Yes when Odoo counts the product as sold online (Active on Shopify and in the Online Store channel).",
+    "colCatTitle": "The product name on lovepop.com. Click it to open the product page; this column stays in place when you scroll the table sideways.",
+    "colCatSku": "The product's real SKU on lovepop.com; empty when it has none.",
+    "colCatPrice": "The current price on lovepop.com, shown with 2 decimals.",
+    "colCatAvailable": "Yes when lovepop.com still sells this product.",
+    "colCatType": "The product type from Shopify, not the configuration in Odoo.",
+    "colCatHandle": "The last part of the product's link on lovepop.com.",
+    "colCatSeen": "The last time the app saw this product while reading the catalog."
   },
   "controls": {
     "chooseFile": "Opens the file picker, or drag the file and drop it on the dashed box. Once chosen, the file's name and size show below.",
@@ -58,7 +66,10 @@
     "downloadLog": "Downloads the whole block log to send to IT. Only shown once there has been at least one block.",
     "odooSearch": "Type part of a SKU or a name; capital letters do not matter.",
     "odooConfig": "Keep only the products of one configuration. You can type in this box to search the list.",
-    "odooActiveOnly": "Tick to hide the products that are not sold online."
+    "odooActiveOnly": "Tick to hide the products that are not sold online.",
+    "catalogSearch": "Type part of a name, SKU or handle; capital letters do not matter.",
+    "catalogType": "Keep only the products of one type. You can type in this box to search the list.",
+    "catalogAvailableOnly": "Tick to hide products that are out of stock."
   },
   "numbers": {
     "nBlockedTotal": "Counts every block in the log since the beginning, not just today.",
@@ -71,7 +82,8 @@
     "nLoaded": "When the file's data went into the app. <b>not loaded</b>: the file is valid but is still loading or the load stopped halfway; if it stays like that, upload the file again.",
     "nProgress": "The progress bar: tasks done out of the total; when the job does not know the total yet, the bar moves back and forth. The page reads the progress again every 2 seconds, no need to reload.",
     "nOdooCounts": "The rows shown after filtering, out of all the products in the file.",
-    "nOdooWarnings": "Warnings (in English) that the load recorded, such as a row without a SKU; shown as one orange line at the top of the page, click it to open the list."
+    "nOdooWarnings": "Warnings (in English) that the load recorded, such as a row without a SKU; shown as one orange line at the top of the page, click it to open the list.",
+    "nCatalogCounts": "The rows shown after filtering, out of all the products the app has stored. The total can be larger than the number on the Dashboard when some products were not seen in the latest read (see the last seen column)."
   },
   "states": {
     "stNoUpload": "No Odoo file has been uploaded here yet: upload the latest full export. If the app has never had Odoo data, scan jobs will fail with an error line saying the Odoo file is missing.",
@@ -86,6 +98,8 @@
     "stPollLost": "The page briefly lost the connection while reading the progress and is retrying by itself; the job keeps running normally.",
     "stLoadError": "The page could not read its data; the reason is right below. Reload the page; if it still fails, send the reason to the developer.",
     "stOdooNone": "No file has been loaded: upload an Odoo file in the Odoo file box, then come back.",
-    "stOdooNoMatch": "The filters remove every row: drop a filter or change the search."
+    "stOdooNoMatch": "The filters remove every row: drop a filter or change the search.",
+    "stCatalogNone": "The catalog has not been read yet: press the refresh catalog button, then come back.",
+    "stCatalogNoMatch": "The filters remove every row: drop a filter or change the search."
   }
 }

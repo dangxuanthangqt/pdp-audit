@@ -6,7 +6,7 @@
   },
   "blocks": {
     "dataAge": "Dải đầu trang: mỗi nguồn dữ liệu được cập nhật cách đây bao lâu, kèm nút <b>Làm mới catalog</b>. Nguồn nào cũ thì hiện thêm chữ \"(đã cũ)\" trên nền màu (xem mục Con số).",
-    "ageCatalog": "Lần cuối app đọc toàn bộ sản phẩm đang bán trên lovepop.com. Dòng \"Catalog: … sản phẩm\" bên cạnh là số sản phẩm đọc được lần đó.",
+    "ageCatalog": "Lần cuối app đọc toàn bộ sản phẩm đang bán trên lovepop.com. Dòng \"Catalog: … sản phẩm\" bên cạnh là số sản phẩm đọc được lần đó. Bấm vào dòng đó để xem danh sách sản phẩm.",
     "ageOdoo": "Tuổi của file Odoo đang dùng, trong ngoặc là tên file đó.",
     "ageLinks": "Lần cuối app đọc trang chủ lovepop.com để biết collection nào đang có link (menu, chân trang, thân trang). Collection có link mới được coi là \"đang bán\".",
     "ageHolidays": "Lần cuối app lấy ngày các dịp lễ từ lịch trên mạng.",

@@ -8,7 +8,7 @@ export const DASHBOARD_GUIDE_SCREEN: GuideScreenSpec = {
   ],
   blocks: [
     { id: 'dataAge', label: { key: 'dashboard.dataAge.region' }, to: '#numbers' },
-    { id: 'ageCatalog', label: { key: 'dashboard.dataAge.catalog' } },
+    { id: 'ageCatalog', label: { key: 'dashboard.dataAge.catalog' }, to: '/sources/catalog' },
     { id: 'ageOdoo', label: { key: 'dashboard.dataAge.odooWithSource', values: { source: '…' } }, to: '/sources#odoo-upload' },
     { id: 'ageLinks', label: { key: 'dashboard.dataAge.homeLinks' } },
     { id: 'ageHolidays', label: { key: 'dashboard.dataAge.holidays' }, to: '/guide/season' },

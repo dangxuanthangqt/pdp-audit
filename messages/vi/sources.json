@@ -168,5 +168,38 @@
       "open": "Xem tất cả, tìm kiếm và lọc",
       "hint": "Bấm một SKU để xem mọi trường của sản phẩm đó."
     }
+  },
+  "catalogData": {
+    "title": "Catalog lovepop.com đã đọc",
+    "description": "Xem các sản phẩm app đã đọc từ lovepop.com. Chỉ xem, không sửa được ở đây.",
+    "refreshedAt": "Đọc từ lovepop.com lúc <num>{at}</num>",
+    "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
+    "none": {
+      "title": "Chưa đọc catalog",
+      "description": "Bấm nút Làm mới catalog ở trang Nguồn dữ liệu để đọc sản phẩm từ lovepop.com.",
+      "action": "Tới trang Nguồn dữ liệu"
+    },
+    "filters": {
+      "search": "Tìm tên, SKU hoặc handle",
+      "searchPlaceholder": "Tên, SKU hoặc handle",
+      "type": "Loại sản phẩm",
+      "availableOnly": "Chỉ còn hàng"
+    },
+    "table": {
+      "label": "Sản phẩm catalog lovepop.com",
+      "emptyTitle": "Không có sản phẩm nào khớp",
+      "emptyDescription": "Thử bỏ bớt bộ lọc hoặc tìm từ khác.",
+      "yes": "Có",
+      "no": "Không",
+      "columns": {
+        "title": "Tên sản phẩm",
+        "sku": "SKU",
+        "price": "Giá",
+        "available": "Còn hàng",
+        "type": "Loại",
+        "handle": "Handle",
+        "seen": "Thấy lần cuối"
+      }
+    }
   }
 }

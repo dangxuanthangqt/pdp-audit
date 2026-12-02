@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
@@ -25,7 +26,12 @@ export function DataAgeBar({ status, linksRefreshedAt, holidaysFetchedAt, now, j
         <DataFreshness label={status.odoo_source ? t('odooWithSource', { source: status.odoo_source }) : t('odoo')} timestamp={status.odoo_source_date} staleAfterHours={24 * 14} now={now} />
         <DataFreshness label={t('homeLinks')} timestamp={linksRefreshedAt} now={now} />
         <DataFreshness label={t('holidays')} timestamp={holidaysFetchedAt} staleAfterHours={24 * 7} now={now} />
-        {status.catalog_count ? <p className="py-1 text-sm">{t.rich('catalogCount', { n: status.catalog_count, count: String(status.catalog_count), num })}</p> : null}
+        {status.catalog_count ? (
+          // Opens the list of those products (a plain text count gave no way to see them).
+          <Link href="/sources/catalog" className="inline-flex min-h-8 items-center py-1 text-sm underline decoration-dotted underline-offset-4 hover:decoration-solid">
+            {t.rich('catalogCount', { n: status.catalog_count, count: String(status.catalog_count), num })}
+          </Link>
+        ) : null}
         {rulesModified ? <p className="py-1 text-sm">{t.rich('rulesModified', { at: rulesModified.slice(0, 16).replace('T', ' '), num })}</p> : null}
       </div>
       <div className="shrink-0">

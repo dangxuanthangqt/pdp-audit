@@ -6,7 +6,7 @@
   },
   "blocks": {
     "dataAge": "The strip at the top: how long ago each data source was updated, with the <b>Refresh catalog</b> button. A stale source also shows \"(stale)\" on a coloured background (see Figures).",
-    "ageCatalog": "The last time the app read every product on sale on lovepop.com. The line \"Catalog: … products\" next to it is the number of products read that time.",
+    "ageCatalog": "The last time the app read every product on sale on lovepop.com. The line \"Catalog: … products\" next to it is the number of products read that time. Click that line to browse the products.",
     "ageOdoo": "The age of the Odoo file in use, with that file's name in brackets.",
     "ageLinks": "The last time the app read the lovepop.com home page to see which collections have a link (menu, footer, page body). Only a collection with a link counts as \"on sale\".",
     "ageHolidays": "The last time the app fetched the holiday dates from the online calendars.",
