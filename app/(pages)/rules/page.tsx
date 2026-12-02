@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Suspense, type ReactNode } from 'react';
@@ -14,6 +15,7 @@ import { RulesStateBanner } from '@/components/features/rules-reports/rules-stat
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { Panel } from '@/components/features/shared/panel';
 import { EmptyState } from '@/components/ui/empty-state';
+import { buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatInteger } from '@/i18n/format-integer';
 import type { ProductTypeGroup } from '@/lib/rules/standard/schemas-product-type';
@@ -48,6 +50,7 @@ export default async function RulesPage({ searchParams }: { searchParams: Promis
 
   const { state, rows, groups, filter, shown } = loaded.data;
   const t = await getTranslations('rules');
+  const tEdit = await getTranslations('rulesProfileEdit');
   const groupLabel = (group: ProductTypeGroup) => t(`labels.productTypeGroup.${group}`);
   const title = filter.group ? groupLabel(filter.group) : t('tabs.productTypes');
   const fields: FilterField[] = [
@@ -70,7 +73,15 @@ export default async function RulesPage({ searchParams }: { searchParams: Promis
       <Suspense fallback={<Skeleton className="h-16" />}>
         <FilterBar fields={fields} />
       </Suspense>
-      <Panel id="product-types" title={title} hint={t('productTypes.hint', { n: shown.length, shown: formatInteger(shown.length) })}>
+      <Panel
+        id="product-types" title={title} hint={t('productTypes.hint', { n: shown.length, shown: formatInteger(shown.length) })}
+        actions={(
+          <Link href="/rules/product-types/new" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+            <Plus aria-hidden="true" />
+            {tEdit('entry.add')}
+          </Link>
+        )}
+      >
         {shown.length ? (
           <ScrollFadeRegion label={title}>
             <ProductTypeTable rows={shown} withGroup={filter.group === null} labelledBy="product-types-title" />

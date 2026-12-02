@@ -11,6 +11,7 @@ import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import type { ApplyProblem } from './apply-error-text';
 import { ReasonField, REASON_MAX } from './reason-field';
+import type { ReviewCopy } from './review-copy';
 
 export interface ConfirmChangeDialogProps {
   open: boolean;
@@ -30,6 +31,8 @@ export interface ConfirmChangeDialogProps {
   error: ApplyProblem | null;
   onSubmit: (reason: string) => void;
   onRecheck: () => void;
+  /** Other words for what is written for a file (the profile form's own). */
+  copy?: ReviewCopy;
 }
 
 /**
@@ -38,7 +41,7 @@ export interface ConfirmChangeDialogProps {
  * dialog into its explanation. Same box as every modal of the app (dialog-classes.ts). The focus opens in the reason.
  */
 export function ConfirmChangeDialog(props: ConfirmChangeDialogProps) {
-  const { open, onOpenChange, summary, removing, impactUnknown, reason, onReasonChange, pending, conflict, error, onSubmit, onRecheck } = props;
+  const { open, onOpenChange, summary, removing, impactUnknown, reason, onReasonChange, pending, conflict, error, onSubmit, onRecheck, copy } = props;
   const t = useTranslations('rulesEdit');
   const tActions = useTranslations('common.actions');
   const restoreFocus = useRestoreFocus();
@@ -75,14 +78,14 @@ export function ConfirmChangeDialog(props: ConfirmChangeDialogProps) {
             <>
               <DialogTitle className={cn(dialogTitleClasses, 'flex items-center gap-2')}>
                 <AlertTriangle aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
-                {t('confirm.conflict.title')}
+                {copy?.conflictTitle ?? t('confirm.conflict.title')}
               </DialogTitle>
-              <DialogDescription className={dialogDescriptionClasses}>{t('confirm.conflict.body')}</DialogDescription>
+              <DialogDescription className={dialogDescriptionClasses}>{copy?.conflictBody ?? t('confirm.conflict.body')}</DialogDescription>
               <div className={dialogFooterClasses}>
                 <DialogClose asChild>
                   <Button variant="secondary">{tActions('close')}</Button>
                 </DialogClose>
-                <Button onClick={onRecheck}>{t('impact.recheck')}</Button>
+                <Button onClick={onRecheck}>{copy?.conflictAction ?? t('impact.recheck')}</Button>
               </div>
             </>
           ) : (
@@ -96,14 +99,14 @@ export function ConfirmChangeDialog(props: ConfirmChangeDialogProps) {
               {removing > 0 ? (
                 <p className="mt-3 flex items-start gap-2 text-sm font-medium text-danger">
                   <Trash2 aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                  {t('diff.fullRemoves.title', { n: removing, shown: formatInteger(removing) })}
+                  {copy?.removingTitle ?? t('diff.fullRemoves.title', { n: removing, shown: formatInteger(removing) })}
                 </p>
               ) : null}
               {impactUnknown ? <p className="mt-3 text-sm text-pretty text-muted-foreground">{t('confirm.impactUnknown')}</p> : null}
-              <ReasonField value={reason} onChange={(next) => { setComplained(false); onReasonChange(next); }} invalid={complained && empty} fieldRef={fieldRef} />
+              <ReasonField value={reason} onChange={(next) => { setComplained(false); onReasonChange(next); }} invalid={complained && empty} fieldRef={fieldRef} copy={copy} />
               {error ? (
                 <p role="alert" className="mt-3 text-sm font-medium text-pretty text-status-fail">
-                  {'key' in error ? t(`confirm.error.${error.key}`, { max: String(REASON_MAX) }) : error.text}
+                  {'key' in error ? (copy?.applyErrors?.[error.key] ?? t(`confirm.error.${error.key}`, { max: String(REASON_MAX) })) : error.text}
                 </p>
               ) : null}
               <div className={dialogFooterClasses}>

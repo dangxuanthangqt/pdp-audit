@@ -1,1 +1,219 @@
-{}
+{
+  "entry": {
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "add": "Add product type",
+    "editLabel": "Edit product type {name}",
+    "duplicateLabel": "Duplicate product type {name}"
+  },
+  "page": {
+    "editTitle": "Edit product type",
+    "newTitle": "Add product type",
+    "editDescription": "Change the price, name and description rules of one product type. The app checks as you type and saves only when you confirm.",
+    "newDescription": "Add a profile for an Odoo configuration. The configuration name must match Odoo; the app checks as you type and saves only when you confirm.",
+    "formLabel": "Product type form"
+  },
+  "section": {
+    "general": "General",
+    "price": "Price"
+  },
+  "field": {
+    "required": "(required)",
+    "technical": "Technical line"
+  },
+  "general": {
+    "configuration": "Configuration",
+    "configurationHint": "Exactly as in Odoo.",
+    "slug": "Code: {slug}",
+    "slugSame": "Code unchanged: {slug}",
+    "group": "Group",
+    "groupChoose": "Choose a group",
+    "audit": "Audit",
+    "auditHint": "Not audited: the app skips this type, every item shows Skipped, and the profile has no price or name part.",
+    "auditOffNote": "When you save, the price and name of this profile are dropped. Turn audit back on and what you entered returns."
+  },
+  "name": {
+    "kind": "Kind of name rule",
+    "kindNone": "No name rule",
+    "kindNoneNote": "An audited profile with no name rule gives titles No reference.",
+    "patterns": "Name patterns",
+    "patternsHint": "Use {tokenName} for the name, {tokenN} for a number, {tokenRecipient} for the recipient, [optional part] for a part that may or may not be there. Each [ needs a matching ].",
+    "pattern": "Pattern",
+    "set": "Shared pattern set",
+    "setChoose": "Choose a set",
+    "passAll": "No name check: any title passes.",
+    "note": "Note on the name part"
+  },
+  "description": {
+    "coverInside": "Cover / Inside lines"
+  },
+  "notes": {
+    "note": "Note",
+    "hint": "English text, kept as in the rules."
+  },
+  "price": {
+    "method": "Price method",
+    "methodNone": "No price rule",
+    "methodNoneNote": "An audited profile with no price rule gives its products No reference.",
+    "switched": "The price method changed. When you save, the part of the old method ({old}) is dropped; switch back and what you entered returns.",
+    "hint": {
+      "fixed": "One price for non-license and one for license. You may add prices by a word in the title, and prices above the rule that can still be right.",
+      "variants": "The price depends on the product sub-type, for example standard or removable. Each row is one sub-type.",
+      "wreath_age": "A price for new and for old wreaths, told apart by the SKU number against the new-wreath threshold in the shared settings.",
+      "nesting": "The non-license prices that are accepted and one license price.",
+      "peer_mode": "No fixed price: the most common price of products of the same type. You may add fixed prices by pack size and packs.",
+      "by_pack_size": "One price for each pack size.",
+      "by_variant_keyword": "A price by the variant keyword. Each row is one keyword.",
+      "pack": "When a pack or bundle matches, its fixed price is used; otherwise the most common price of products of the same type."
+    },
+    "singleItem": "Sold as one item",
+    "singleItemHint": "An Odoo unit count above 1 makes the product a special pack, shown as Manual check."
+  },
+  "choice": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "pair": {
+    "kind": "Price type",
+    "kindNone": "Not given",
+    "kindNumber": "One price",
+    "kindOldNew": "By SKU age (old / new)",
+    "amount": "Amount",
+    "old": "Old price",
+    "new": "New price",
+    "hint": "Type a number, for example 12.99.",
+    "oldNewHint": "Old SKUs (by the threshold in the shared settings) use the old price."
+  },
+  "row": {
+    "name": "Name",
+    "keyword": "Keyword",
+    "size": "Pack size",
+    "subtype": "Sub-type",
+    "card": "Card",
+    "bouquet": "Bouquet",
+    "licenseKind": "Applies to",
+    "price": "Price (whole number)",
+    "note": "Note"
+  },
+  "map": {
+    "variantKey": "Sub-type",
+    "keywordKey": "Keyword",
+    "duplicateKey": "This key is already used in another row. Each key has one row.",
+    "hint": "The order of the rows does not matter."
+  },
+  "wreath": {
+    "new": "New wreath",
+    "old": "Old wreath"
+  },
+  "nesting": {
+    "allowed": "Accepted non-license prices",
+    "value": "Price",
+    "license": "License price"
+  },
+  "list": {
+    "manualPrices": "Manual prices",
+    "add": "Add row",
+    "addLabel": "Add row to {list}",
+    "removeLabel": "Remove row {n} of {list}",
+    "up": "Up",
+    "down": "Down",
+    "remove": "Delete",
+    "moveUp": "Move row {n} of {list} up",
+    "moveDown": "Move row {n} of {list} down",
+    "moved": "Row moved to position {pos} of {total}.",
+    "added": "Row {n} added.",
+    "removed": "Row {n} removed.",
+    "empty": "No rows yet.",
+    "rowLabel": "Row {n}",
+    "orderKept": "Row order is kept as you arrange it; changing it is a change too.",
+    "orderFirstMatch": "The first row that matches, from the top, is used. Put specific rows first."
+  },
+  "decision": {
+    "heading": "Decision",
+    "empty": "Nobody recorded yet.",
+    "hint": "Who settled this value, when and on what basis. Only the latest is kept; every change is already in the History.",
+    "by": "Decided by",
+    "on": "Date (year-month-day)",
+    "source": "Source",
+    "note": "Note",
+    "fill": "Fill in: me, today",
+    "changedHint": "This part changed, the decision is still the previous one."
+  },
+  "check": {
+    "idle": "Nothing changed yet.",
+    "running": "Checking…",
+    "ok": "No errors found.",
+    "errors": "{n, plural, one {There is {shown} error to fix.} other {There are {shown} errors to fix.}}",
+    "warnings": "{n, plural, one {{shown} warning, it does not block saving.} other {{shown} warnings, they do not block saving.}}",
+    "offline": "Could not check: no connection.",
+    "retry": "Check again",
+    "needConfiguration": "Enter the configuration name to check.",
+    "taken": "Another profile already uses this code.",
+    "focusFirst": "{n, plural, one {There is {shown} error. Moved to the first field.} other {There are {shown} errors. Moved to the first field.}}"
+  },
+  "issues": {
+    "orphan": "Errors not tied to one field",
+    "related": "Related to another product type"
+  },
+  "slug": {
+    "taken": "A product type already uses the code {slug}. Each configuration has one profile; edit that one.",
+    "open": "Open that profile"
+  },
+  "duplicate": {
+    "banner": "Duplicating {name}. Enter a new configuration name; the Decisions are not copied."
+  },
+  "rename": {
+    "title": "Renaming the product type",
+    "body": "The code changes from {old} to {new}. Saving deletes the old profile and adds the new one; products with the old configuration will have no profile. You will see how many products are affected in the next step."
+  },
+  "conflict": {
+    "title": "The rules were just changed by set #{id}",
+    "titleUnknown": "The rules were just changed",
+    "detail": "Set #{id} · {source} · {at}",
+    "body": "Someone changed the rules after you opened this profile. Open the new version to edit on the new rules; what you typed will not be kept.",
+    "reopen": "Open the new version"
+  },
+  "leave": {
+    "title": "Leave this page?",
+    "body": "You changed the profile but have not saved. If you leave, your changes are lost.",
+    "confirm": "Leave"
+  },
+  "review": {
+    "open": "Review the changes",
+    "folded": "Reviewing the changes to this profile.",
+    "nothing": "Nothing differs from the rules in use.",
+    "back": "Back to editing",
+    "backFailed": "Could not go back. Check that the app is still running and try again.",
+    "recheck": "Review the changes again",
+    "intro": "When you apply, the app records one change in the History with the reason you give.",
+    "lockedStale": "Review the changes again first, then you can apply.",
+    "reasonHint": "Recorded in the History with this change. Up to {max} characters.",
+    "removingTitle": "{n, plural, one {This product type will be deleted} other {These product types will be deleted}}",
+    "changesPanel": "Changes and impact",
+    "applyPanel": "Apply",
+    "slowBody": "Working out the impact is taking longer than usual. You can wait or review the changes again to recalculate. Apply opens when it is done.",
+    "code": {
+      "DRAFT_BLOCKED": "The change has errors, so the impact could not be worked out. Go back and fix them.",
+      "DRAFT_CORRUPT": "The saved copy of this change is damaged, so the impact could not be worked out. Review the changes again.",
+      "IMPACT_JOB_FAILED": "Working out the impact failed or was stopped. You can still apply, but you do not know how many products this change affects. Press Review the changes again to recalculate.",
+      "IMPACT_NOT_COMPUTED": "The impact was not worked out for this change, so you do not know how many products it affects."
+    },
+    "error": {
+      "notOpen": "This change was already applied or cancelled. Review the changes again if you need to.",
+      "nothing": "Nothing differs from the rules in use any more, so there is nothing to apply.",
+      "blocked": "The change has errors, so it cannot be applied. Go back and fix them."
+    }
+  },
+  "delete": {
+    "heading": "Delete product type",
+    "action": "Delete product type",
+    "body": "If you delete this profile, products with the configuration <en>{name}</en> have no profile to be checked against. You will see how many products are affected before you confirm."
+  },
+  "done": {
+    "edit": "Product type saved",
+    "new": "Product type added",
+    "delete": "Product type deleted",
+    "toList": "Back to the product types",
+    "keepEditing": "Edit again"
+  }
+}

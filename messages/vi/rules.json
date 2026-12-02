@@ -1,6 +1,6 @@
 {
   "title": "Quy tắc",
-  "description": "Quy tắc kiểm tra đang dùng. Muốn đổi nhiều quy tắc một lần thì nhập tệp. Văn bản quy tắc giữ tiếng Anh.",
+  "description": "Quy tắc kiểm tra đang dùng. Đổi một hồ sơ thì bấm Sửa trong dòng của nó, đổi nhiều quy tắc thì nhập tệp. Văn bản quy tắc giữ tiếng Anh.",
   "tabs": {
     "productTypes": "Hồ sơ sản phẩm",
     "catalog": "Danh mục quy tắc",

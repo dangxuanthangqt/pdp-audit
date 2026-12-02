@@ -24,7 +24,7 @@
       "imageCheck": "<b>Image check</b>: press <b>Prepare</b>, run the command shown on the page in Claude Code (<b>Copy</b> button), then press <b>Import results</b>. Afterwards, press <b>Correct</b> or <b>Incorrect</b> on the product page to rate each result.",
       "mismatches": "<b>Source mismatches</b>: products only on the live page, only in Shopify, missing from Odoo, or with a duplicate name. Press a name to open the product.",
       "reports": "<b>Reports</b>: download Excel by scope (every scanned collection, one collection, one season) and filters; see the rows reported as <b>Wrong rule</b>.",
-      "rules": "<b>Rules</b>: browse the 4 tabs <b>Product types</b>, <b>Rule catalog</b>, <b>Shared settings</b>, <b>History</b>; the <b>Import rules file</b> button changes many rules at once.",
+      "rules": "<b>Rules</b>: browse the 4 tabs <b>Product types</b>, <b>Rule catalog</b>, <b>Shared settings</b>, <b>History</b>; the <b>Import rules file</b> button changes many rules at once, <b>Edit</b> and <b>Duplicate</b> change one product type.",
       "backup": "<b>Settings</b>: press <b>Back up database now</b>; the app keeps the latest backups. From time to time, ask the person in charge to copy the backups somewhere else."
     }
   },
@@ -38,7 +38,7 @@
     "mismatches": "<b>Source mismatches</b> — products that do not match between the live page, Shopify and Odoo.",
     "imageCheck": "<b>Image check</b> — compares images with the title, description, Cover/Inside and configuration.",
     "reports": "<b>Reports</b> — download Excel by filter and see the rows reported as a wrong rule.",
-    "rulesProductTypes": "<b>Rules › Product types</b> — the rules of each configuration: how the price is worked out, title patterns, Cover/Inside.",
+    "rulesProductTypes": "<b>Rules › Product types</b> — the rules of each configuration: how the price is worked out, title patterns, Cover/Inside; Edit, Duplicate each product type.",
     "rulesCatalog": "<b>Rules › Rule catalog</b> — every rule by group: Price, Title, Description, Season, Image…",
     "rulesShared": "<b>Rules › Shared settings</b> — settings used everywhere, such as thresholds, spelling, recipients, Odoo columns.",
     "rulesHistory": "<b>Rules › History</b> — current rule errors, new Odoo values, and who changed which rule when.",

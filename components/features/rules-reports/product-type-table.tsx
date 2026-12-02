@@ -60,7 +60,7 @@ function ProductTypeBody({ row, withGroup, columns }: { row: ProductTypeRowView;
       </tr>
       <tr data-detail="" className="hidden">
         <td colSpan={columns} className="border-b border-border bg-surface px-4 py-4">
-          <ProductTypeRowDetail detail={row.detail} />
+          <ProductTypeRowDetail detail={row.detail} slug={row.slug} name={row.configuration} />
         </td>
       </tr>
     </tbody>

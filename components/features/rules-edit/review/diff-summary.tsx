@@ -10,6 +10,7 @@ import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import { summarizeDiff } from './diff-view-model';
 import type { CheckResult } from './draft-api-types';
+import type { ReviewCopy } from './review-copy';
 import { UnitDiffDetail } from './unit-diff-detail';
 
 /** Units listed at once; the rest after "Show N more units". */
@@ -45,13 +46,15 @@ interface DiffSummaryProps {
   discarding: boolean;
   /** The server did not accept the discard: the screen stays and says so. */
   discardFailed: boolean;
+  /** Other words for what is written for a file (the profile form's "back to editing"). */
+  copy?: Pick<ReviewCopy, 'discard' | 'discardFailed'>;
 }
 
 /**
  * Step 3, the change: which file and how much of the rules it covers, the three cards (Added / Changed / Removed, in
  * units), the warning when a full file deletes product types (the riskiest thing this screen does), then the units.
  */
-export function DiffSummary({ result, focusRef, onDiscard, discarding, discardFailed }: DiffSummaryProps) {
+export function DiffSummary({ result, focusRef, onDiscard, discarding, discardFailed, copy }: DiffSummaryProps) {
   const t = useTranslations('rulesEdit');
   const [all, setAll] = useState(false);
   const { diff, file } = result;
@@ -107,8 +110,8 @@ export function DiffSummary({ result, focusRef, onDiscard, discarding, discardFa
         </Button>
       ) : null}
       <div className="flex flex-col items-start gap-2">
-        <Button variant="secondary" loading={discarding} onClick={onDiscard}>{t('diff.discard')}</Button>
-        {discardFailed ? <p role="alert" className="text-sm font-medium text-pretty text-status-fail">{t('diff.discardFailed')}</p> : null}
+        <Button variant="secondary" loading={discarding} onClick={onDiscard}>{copy?.discard ?? t('diff.discard')}</Button>
+        {discardFailed ? <p role="alert" className="text-sm font-medium text-pretty text-status-fail">{copy?.discardFailed ?? t('diff.discardFailed')}</p> : null}
       </div>
     </div>
   );

@@ -1,9 +1,10 @@
 {
   "description": "Xem app đang chấm sản phẩm theo quy tắc nào, quy tắc đang lỗi ở đâu và Odoo có giá trị gì mới.",
   "purpose": {
-    "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Bốn thẻ chỉ để xem; đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
+    "what": "Trang <b>Quy tắc</b> cho biết app dựa vào đâu để ra <b>Đạt</b>, <b>Lỗi</b> hay <b>Kiểm thủ công</b>: giá chuẩn, mẫu tên, Cover/Inside của từng loại sản phẩm và mọi quy tắc kiểm tra. Xem là chính: đổi một hồ sơ thì bấm <b>Sửa</b> trong dòng của nó, đổi nhiều quy tắc một lần thì nhập tệp. Thấy một quy tắc sai mà không biết sửa thế nào thì báo lập trình viên.",
     "when": "Vào khi một dòng check ra kết quả lạ và bạn muốn biết quy tắc nói gì, khi Dashboard báo Odoo có giá trị chưa có trong quy tắc, hoặc khi có băng đỏ báo quy tắc lỗi.",
     "tabs": "Trang có bốn thẻ: <b>Hồ sơ sản phẩm</b> (quy tắc của từng loại sản phẩm), <b>Danh mục quy tắc</b> (mọi quy tắc kiểm tra), <b>Cấu hình chung</b> (thiết lập dùng chung) và <b>Lịch sử</b> (lỗi hiện tại, giá trị Odoo mới, các lần thay đổi).",
+    "edit": "Muốn đổi một hồ sơ: mở dòng của nó ở thẻ <b>Hồ sơ sản phẩm</b> rồi bấm <b>Sửa</b>; muốn thêm hồ sơ mới thì bấm <b>Thêm hồ sơ</b>. Cách làm ở phần <b>Sửa hồ sơ sản phẩm</b> bên dưới.",
     "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
     "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>.",
@@ -124,6 +125,36 @@
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
       "hiRejected": "Link có bộ lọc không còn đúng (ví dụ hồ sơ đã bỏ); app bỏ bộ lọc đó, ghi tên nó ngay dưới rồi hiện như chưa lọc."
+    }
+  },
+  "profileEdit": {
+    "blocks": {
+      "peFlow": "Mỗi hồ sơ sửa ở một trang riêng: sửa, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước xác nhận; rời trang trước đó thì không có gì thay đổi.",
+      "peEntry": "Mở dòng của hồ sơ ở thẻ Hồ sơ sản phẩm rồi bấm <b>Sửa</b>. <b>Nhân bản</b> mở trang thêm với giá trị chép từ hồ sơ đó (không chép Quyết định) và tên cấu hình để trống. <b>Thêm hồ sơ</b> ở đầu bảng mở trang trống.",
+      "peGeneral": "Tên cấu hình phải đúng như trong Odoo; mã hồ sơ suy ra từ tên và không sửa riêng. Nhóm quyết định hồ sơ nằm ở thẻ nào của bảng. Tắt audit thì hồ sơ không có phần giá và tên.",
+      "pePrice": "Chọn một trong tám cách tính giá; mỗi cách có các ô riêng. Đổi cách thì phần giá của cách cũ bị bỏ khi lưu, đổi lại thì quay về.",
+      "pePair": "Mỗi giá có thể để trống, là một số, là cặp cũ/mới theo tuổi SKU, <b>Không bán bản này</b> hoặc <b>Chưa xác nhận</b>.",
+      "peLists": "Mỗi dòng của danh sách có nút <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; <b>Thêm dòng</b> ở cuối. Thứ tự dòng được giữ như bạn xếp và đổi thứ tự cũng ghi vào Lịch sử.",
+      "peName": "Tên theo một trong ba kiểu: mẫu riêng, bộ mẫu chung hoặc không kiểm tên. Mỗi dấu [ trong mẫu phải có dấu ] đi kèm.",
+      "peDecision": "Mục gập ghi ai chốt giá trị, ngày nào, theo nguồn nào. <b>Điền: tôi, hôm nay</b> điền nhanh. Dòng sửa mà chưa ghi quyết định sẽ hiện cảnh báo ở thẻ Hồ sơ sản phẩm.",
+      "peReview": "<b>Xem thay đổi</b> cho thấy từng chỗ đổi, số sản phẩm đổi kết quả, rồi xin lý do. Cách đọc giống phần Nhập tệp quy tắc."
+    },
+    "controls": {
+      "ctlEdit": "Mở trang sửa của hồ sơ.",
+      "ctlDuplicate": "Mở trang thêm với giá trị chép từ hồ sơ này.",
+      "ctlAdd": "Mở trang thêm trống.",
+      "ctlBack": "Bỏ phần xem thay đổi và quay lại form; những gì bạn đã gõ vẫn còn.",
+      "ctlDelete": "Xóa cả hồ sơ. App cho xem số sản phẩm bị ảnh hưởng và hỏi lý do trước khi xóa."
+    },
+    "numbers": {
+      "numSlug": "Mã hồ sơ là tên cấu hình viết thường, bỏ dấu, nối bằng gạch ngang; hai cấu hình cho cùng một mã thì chỉ được một hồ sơ."
+    },
+    "states": {
+      "peCheck": "Dòng trên nút <b>Xem thay đổi</b> báo đang kiểm, có lỗi hay chưa. Mất kết nối thì bấm <b>Kiểm tra lại</b>.",
+      "peConflict": "Có người sửa quy tắc sau lúc bạn mở trang. Bấm <b>Mở lại bản mới</b>; phần bạn đã gõ không được giữ.",
+      "peTaken": "Mã này đã có hồ sơ. Bấm <b>Mở hồ sơ đó</b> để sửa hồ sơ ấy thay vì thêm mới.",
+      "peRename": "Đổi tên cấu hình đổi cả mã: hồ sơ cũ bị xóa, hồ sơ mới được thêm; xem số sản phẩm bị ảnh hưởng ở bước sau.",
+      "peDone": "<b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do."
     }
   },
   "import": {
