@@ -14,7 +14,7 @@ import {
   type DataTableColumn,
   type RowSelectionState,
 } from './data-table-features';
-import { EmptyBodyRow, ROW_CLASSES, SELECT_COLUMN_ID, SpacerRow, createSelectionColumn, stickyCellClass } from './selection-column';
+import { EmptyBodyRow, ROW_CLASSES, SELECT_COLUMN_ID, SpacerRow, createSelectionColumn, stickyCellClass, fullRowPinClass } from './selection-column';
 import type { DataTableProps } from './data-table-props';
 import { SortHeader, ariaSort } from './sort-header';
 
@@ -102,6 +102,7 @@ export function DataTable<T extends RowData>({
   const isEmpty = rows.length === 0;
 
   const stickyFor = (index: number): string => stickyCellClass(index, enableSelection, stickyFirstColumn);
+  const fullRowPin = fullRowPinClass(enableSelection, stickyFirstColumn);
   // No rows: nothing to sort, so the headers are plain text (no button, no arrow, no aria-sort) until rows arrive.
   const canSort = (column: { getCanSort: () => boolean }): boolean => !isEmpty && column.getCanSort();
   // No rows: no fixed widths either, the header fits its card instead of scrolling sideways over one empty line.
@@ -115,7 +116,7 @@ export function DataTable<T extends RowData>({
       aria-label={t('scrollable', { label })}
       tabIndex={0}
       // evon:ui-ux card (Mint sương): white, no border, soft shadow. `relative` keeps sr-only labels inside the clip.
-      className={cn('relative max-h-[70dvh] overflow-auto rounded-card bg-surface shadow-card', className)}
+      className={cn('relative @container max-h-[70dvh] overflow-auto rounded-card bg-surface shadow-card', className)}
     >
       <table aria-rowcount={rows.length + 1} className={cn('w-full border-collapse text-sm', fixedWidths && 'table-fixed')}>
         <caption className="sr-only">{label}</caption>
@@ -169,12 +170,12 @@ export function DataTable<T extends RowData>({
                 {full !== undefined ? (
                   <>
                     {enableSelection ? (
-                      <td className="px-3 py-1 align-middle">
+                      <td className={cn('px-3 py-1 align-middle', stickyFor(0) && 'bg-inherit', stickyFor(0))}>
                         <table.FlexRender cell={cells[0]!} />
                       </td>
                     ) : null}
                     <td colSpan={colCount - (enableSelection ? 1 : 0)} className="px-3 py-1 align-middle wrap-anywhere">
-                      {full}
+                      <div className={fullRowPin}>{full}</div>
                     </td>
                   </>
                 ) : (

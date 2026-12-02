@@ -110,6 +110,18 @@ describe('DataTable', () => {
     expect(within(bodyRows()[0] as HTMLElement).getAllByRole('cell')[1]!.className).toMatch(/(^| )md:sticky( |$)/);
   });
 
+  it('full-width rows keep their checkbox and their content in view when the table scrolls sideways (md up)', () => {
+    const data = repeatRows(5);
+    renderUi(h(TestTable, { data, stickyFirstColumn: true, enableSelection: true, renderFullRow: (r: { id: string }) => (r.id === data[0]!.id ? h('div', null, 'Sản phẩm A') : undefined) }));
+    const [checkboxCell, fullCell] = within(bodyRows()[0] as HTMLElement).getAllByRole('cell');
+    expect(checkboxCell!.className).toMatch(/(^| )md:sticky( |$)/);
+    // The content is pinned next to the checkbox and as wide as the visible frame, so nothing slides out of view.
+    const content = within(fullCell!).getByText('Sản phẩm A').parentElement!;
+    expect(content.className).toMatch(/(^| )md:sticky( |$)/);
+    expect(content.className).toMatch(/md:w-\[calc\(100cqw/);
+    expect(screen.getByRole('region', { name: /Kết quả kiểm tra/ }).className).toMatch(/(^| )@container( |$)/);
+  });
+
   it('keeps the scroll region keyboard-reachable and has no serious axe violations', async () => {
     const { container } = renderUi(h(TestTable, { data: repeatRows(40), enableSelection: true }));
     expect(screen.getByRole('region', { name: /Kết quả kiểm tra/ }).getAttribute('tabindex')).toBe('0');

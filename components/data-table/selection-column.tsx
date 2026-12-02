@@ -86,3 +86,14 @@ export function EmptyBodyRow({ colSpan, children }: { colSpan: number; children?
     </tr>
   );
 }
+
+/**
+ * A full-width row (renderFullRow) spans every column, so nothing of it would stay pinned on a sideways scroll while the
+ * header and the other rows keep their pinned columns. From md its content sticks next to the checkbox column and is
+ * exactly as wide as the visible frame (cqw of the `@container` scroller, minus the checkbox column and the cell padding).
+ */
+export function fullRowPinClass(enableSelection: boolean, stickyFirstColumn: boolean): string | undefined {
+  if (enableSelection) return 'md:sticky md:left-14 md:w-[calc(100cqw-4.25rem)]';
+  if (stickyFirstColumn) return 'md:sticky md:left-3 md:w-[calc(100cqw-1.5rem)]';
+  return undefined;
+}
