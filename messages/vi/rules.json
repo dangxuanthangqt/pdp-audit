@@ -50,8 +50,7 @@
       "not-audited": "Hồ sơ không audit",
       "price-method": "Hồ sơ tính giá “{method}”"
     },
-    "params": "Tham số",
-    "code": "Mã kiểm"
+    "params": "Tham số"
   },
   "shared": {
     "keyColumn": "Khoá",

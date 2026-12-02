@@ -37,8 +37,6 @@ export interface CatalogRuleView {
   /** The product types it applies to, in model order. */
   productTypes: { slug: string; configuration: string; href: string }[];
   params: CatalogParamView[];
-  /** `<file>#<symbol>` of the checker, or `removed`. */
-  code: string;
   decision: Decision;
   issues: IssueView[];
 }
@@ -74,7 +72,7 @@ export function catalogView({ loaded }: { loaded: Pick<LoadRulesResult, 'issues'
       const slug = productTypeSlug(pt.configuration);
       return { slug, configuration: pt.configuration, href: productTypeHref(slug) };
     }),
-    params: rule.params.map(catalogParamView), code: rule.code, decision: rule.decision,
+    params: rule.params.map(catalogParamView), decision: rule.decision,
     issues: issues.filter((i) => i.unit === catalogUnitKey(rule.id)).map(toIssueView),
   });
   return {

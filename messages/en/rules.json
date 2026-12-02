@@ -50,8 +50,7 @@
       "not-audited": "Product types not audited",
       "price-method": "Product types priced “{method}”"
     },
-    "params": "Parameters",
-    "code": "Check code"
+    "params": "Parameters"
   },
   "shared": {
     "keyColumn": "Key",

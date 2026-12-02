@@ -76,8 +76,6 @@ export function RuleCatalogRuleCard({ rule }: { rule: CatalogRuleView }) {
             </dd>
           </>
         ) : null}
-        <dt className={DT}>{t('catalog.code')}</dt>
-        <dd><code lang="en" className="text-xs wrap-anywhere">{rule.code}</code></dd>
       </dl>
       <DecisionLabel decision={rule.decision} />
       <RuleIssueLines issues={rule.issues} />
