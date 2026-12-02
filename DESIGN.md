@@ -27,7 +27,7 @@ Skill evon:ui-ux đọc file này trước khi dựng. Sửa tay được; file 
 - Hợp đồng hành vi component (DataTable, FilterBar, Toast…) ở `docs/design-system.md`, đổi dáng không đổi hành vi
 - Cỡ chỗ bấm: từ 768px nút và ô nhập cao 40px, nút nhỏ 32px (theo skill); dưới 768px giữ 44px. Vẫn trên chuẩn WCAG 2.2 AA (24px)
 - Thanh cuộn: 8px, luôn thấy (mờ khi đứng yên, đậm khi rê), không ẩn hẳn như mặc định của skill, vì Vi dùng chuột trên Windows và bảng dài
-- Trang `/design-system` là trang tạm để duyệt, không giao cho Vi, không vào menu
+- Trang tạm `/design-system` (chỉ để duyệt) đã gỡ ở phase 11; token và hợp đồng component xem `docs/design-system.md`
 - Dashboard `/` theo hướng B (đè F23, F22): khối hiện dần, số đếm lên, thanh trạng thái và thanh mọc ra, bản đồ nhiệt collection theo tỉ lệ lỗi, rê vào card/ô thì nhấc, chấm job nhịp + thanh tiến độ ánh chạy. Chỉ dashboard; màn khác theo luật thường. Tắt hết khi `prefers-reduced-motion`. Chỉ CSS + JS thuần, không thêm thư viện; mọi nguồn tham khảo phải miễn phí (MIT)
 - Mẫu đã duyệt (bố cục, màu, chuyển động): `plans/261201-1558-evondevkit-ui-ux-redesign/visuals/mint-dashboard-suggestion.html`, tab **Mint sương**. Thay cho mẫu "khung xanh" và B+ trước đó
 - Đầu trang có thanh "Mở collection" dạng ô tìm kiếm bo tròn (thay ô nhập trong dashboard)

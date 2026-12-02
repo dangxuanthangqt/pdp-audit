@@ -90,7 +90,7 @@ describe('light only', () => {
     try {
       css = readFileSync(file, 'utf8');
     } catch {
-      return; // the design-system source lives outside the repo; the byte copy in styles/ is always checked
+      return; // the design-system/pdp-audit source lives outside the repo; the byte copy in styles/ is always checked
     }
     expect(css).not.toMatch(/prefers-color-scheme:\s*dark|data-theme\s*=\s*["']?dark|\.dark\b|\.force-dark|color-scheme:\s*dark|@custom-variant\s+dark/);
     if (file !== path.join(ROOT, 'app/globals.css')) expect(css).toMatch(/:root\s*\{\s*\/\*[^]*?\*\/\s*color-scheme:\s*light;/);
