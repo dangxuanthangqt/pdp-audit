@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import { CatalogHealthPanel } from '@/components/features/dashboard/catalog-health-panel';
 import { CollectionHeatmap } from '@/components/features/dashboard/collection-heatmap';
 import { DataAgeBar } from '@/components/features/dashboard/data-age-bar';
-import { JobStrip } from '@/components/features/dashboard/job-strip';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import { MissingReferencesPanel } from '@/components/features/dashboard/missing-references-panel';
 import { ReopenedPanel } from '@/components/features/dashboard/reopened-panel';
@@ -54,7 +53,6 @@ export default async function DashboardPage() {
         jobDisabledReason={reason}
       />
       <UnknownOdooValuesBanner />
-      <JobStrip />
       {/* One region for every summary number: E2E and axe find the tiles by this name. */}
       <section aria-label={t('statsRegion')} className="dash-stats flex flex-col gap-5">
         <div className="dash-row grid gap-5">

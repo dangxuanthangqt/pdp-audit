@@ -46,6 +46,17 @@ describe('JobHistory', () => {
     expect(screen.getByText('3 products scanned')).toBeTruthy();
   });
 
+  it('shows a stopped scan\'s JSON detail as "handle · Xong N", not as raw JSON; a plain message stays as text', () => {
+    const detail = JSON.stringify({ v: 1, handle: 'woodland-pack', sku: 'VB2', source: 'network', outcome: 'ok', done: 1240, errors: 2, flash_sale: 5, not_in_odoo: 1 });
+    renderPageUi(h(JobHistory, { jobs: [
+      job({ id: 5, type: 'scan', status: 'failed', progress_message: detail, error: 'stopped' }),
+      job({ id: 4, type: 'season', progress_message: 'Collection list 2/5: xmas' }),
+    ] }));
+    expect(screen.getByText('woodland-pack · Xong 1,240')).toBeTruthy();
+    expect(screen.getByText('Collection list 2/5: xmas')).toBeTruthy();
+    expect(document.body.textContent).not.toContain('"v":1');
+  });
+
   it('names the rule impact job by its label, not by its type', () => {
     renderPageUi(h(JobHistory, { jobs: [job({ type: 'rules-impact', result: { outcome: 'done' } })] }));
     expect(screen.getByText('Xem trước tác động quy tắc')).toBeTruthy();

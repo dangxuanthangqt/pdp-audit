@@ -84,7 +84,50 @@
     "retrying": "Connection lost while reading progress, retrying: {error}",
     "queued": "Queued job #{id}: {label}",
     "attached": "Job #{id} of the same type is already running, following it",
-    "createFailed": "Could not create the job: {label}"
+    "createFailed": "Could not create the job: {label}",
+    "type": {
+      "catalog": "Refresh catalog",
+      "check": "Re-check collection",
+      "scan": "Scan collection",
+      "season": "Refresh season",
+      "holidays": "Refresh holiday calendar",
+      "checkAccess": "Check access",
+      "odooValidate": "Check Odoo file",
+      "odooLoad": "Load Odoo file",
+      "rulesImpact": "Rule impact preview",
+      "imagePrepare": "Prepare image check",
+      "imageImport": "Import image check results"
+    },
+    "queueWarning": {
+      "title": "Other jobs are ahead of yours",
+      "intro": "Jobs run one at a time, so yours will wait behind:",
+      "introQueued": "Jobs run one at a time, so yours will wait behind them.",
+      "queuedOnly": "{n, plural, one {{shown} job is already queued ahead of yours.} other {{shown} jobs are already queued ahead of yours.}}",
+      "queuedAhead": "{n, plural, one {{shown} more job is also queued ahead of yours.} other {{shown} more jobs are also queued ahead of yours.}}",
+      "after": "Your job “{label}” will run after these finish.",
+      "confirm": "Add to queue"
+    },
+    "strip": {
+      "region": "Running and queued jobs",
+      "elapsed": "Running for {duration}",
+      "eta": "About {duration} left",
+      "moreQueued": "{n, plural, one {+{shown} more job queued} other {+{shown} more jobs queued}}"
+    },
+    "detail": {
+      "done": "Done {shown}",
+      "errors": "Errors {shown}",
+      "flashSale": "Flash Sale {shown}",
+      "notInOdoo": "Not in Odoo {shown}",
+      "speed": "{n, plural, one {{shown} product/min} other {{shown} products/min}}",
+      "source": {
+        "cache": "saved copy",
+        "network": "fetched"
+      },
+      "outcome": {
+        "htmlError": "page error",
+        "flashSale": "on Flash Sale"
+      }
+    }
   },
   "jobResult": {
     "details": "Details ({n, plural, one {{shown} line} other {{shown} lines}})",

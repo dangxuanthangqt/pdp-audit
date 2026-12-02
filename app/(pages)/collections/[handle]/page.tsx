@@ -10,6 +10,8 @@ import { ProductListing } from '@/components/features/listing/product-listing';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { jobDisabledReason, readRuleStatus, RuleProblemNotice } from '@/components/features/shared/rule-status';
 import { PageHeader } from '@/components/shell/page-header';
+import { getDbHandle } from '@/lib/db/client';
+import { findActiveJobId } from '@/lib/db/jobs-repo';
 import { EmptyState } from '@/components/ui/empty-state';
 import { detailCrumbs } from '@/lib/ui/nav-items';
 
@@ -24,6 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: (await params).handle };
 }
 
+/** The scan or check of this collection that is still running or queued, if any. A database error just means no panel. */
+function activeJobFor(handle: string): number | undefined {
+  try {
+    return findActiveJobId(getDbHandle().db, handle) ?? undefined;
+  } catch (err) {
+    console.error('[collection page] could not look up the active job:', err);
+    return undefined;
+  }
+}
+
 export default async function CollectionPage({ params, searchParams }: Props) {
   const { handle } = await params;
   const filters = parseListingFilters(await searchParams);
@@ -34,13 +46,14 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const tSection = await getTranslations('shell.sections');
   const t = await getTranslations('collectionDetail');
   const rules = readRuleStatus();
+  const activeJobId = activeJobFor(view.handle);
   const exportHref = `/api/export?collection=${encodeURIComponent(view.handle)}${filtersToQuery(filters, { page: 1 }) ? `&${filtersToQuery(filters, { page: 1 })}` : ''}`;
   return (
     <>
       <PageHeader
         title={view.title}
         crumbs={detailCrumbs({ label: tSection('collections'), href: '/collections' }, view.title, (key) => tSection(key))}
-        actions={<CollectionActions handle={view.handle} scanned={view.scanned} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} />}
+        actions={<CollectionActions handle={view.handle} scanned={view.scanned} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} attachJobId={activeJobId} />}
       />
       <RuleProblemNotice status={rules} />
       <CollectionSummary view={view}>

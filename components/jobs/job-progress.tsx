@@ -9,6 +9,7 @@ import { useToast } from '@/components/ui/toast';
 import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
 import { fetchJobSnapshot, isTerminal, type JobFetcher, type JobSnapshot, type JobStatus } from '@/lib/ui/job-snapshot';
+import { JobDetailLine } from './job-detail-line';
 import { JobResultBlock } from './job-result-block';
 
 interface JobProgressProps {
@@ -125,7 +126,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           )}
         </div>
       ) : null}
-      {job.progress_message ? <p className="wrap-anywhere text-muted-foreground">{job.progress_message}</p> : null}
+      {job.status === 'running' ? <JobDetailLine message={job.progress_message} /> : null}
       {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
       {isTerminal(job.status) && onDismiss ? (

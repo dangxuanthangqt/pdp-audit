@@ -84,7 +84,50 @@
     "retrying": "Mất kết nối khi đọc tiến độ, đang thử lại: {error}",
     "queued": "Đã xếp job #{id}: {label}",
     "attached": "Đang có job #{id} cùng loại, theo dõi job đó",
-    "createFailed": "Không tạo được job: {label}"
+    "createFailed": "Không tạo được job: {label}",
+    "type": {
+      "catalog": "Làm mới catalog",
+      "check": "Check lại collection",
+      "scan": "Quét collection",
+      "season": "Làm mới mùa",
+      "holidays": "Làm mới lịch lễ",
+      "checkAccess": "Kiểm tra truy cập",
+      "odooValidate": "Kiểm tra file Odoo",
+      "odooLoad": "Nạp file Odoo",
+      "rulesImpact": "Xem trước tác động quy tắc",
+      "imagePrepare": "Chuẩn bị kiểm tra ảnh",
+      "imageImport": "Nhập kết quả kiểm tra ảnh"
+    },
+    "queueWarning": {
+      "title": "Đang có job chạy trước job của bạn",
+      "intro": "Máy chủ chỉ chạy một job một lúc, nên job của bạn sẽ xếp phía sau:",
+      "introQueued": "Máy chủ chỉ chạy một job một lúc, nên job của bạn sẽ xếp phía sau.",
+      "queuedOnly": "{n, plural, other {Đang có {shown} job chờ trước job của bạn.}}",
+      "queuedAhead": "{n, plural, other {Ngoài ra còn {shown} job nữa đang chờ trước job của bạn.}}",
+      "after": "Job “{label}” của bạn sẽ chạy sau khi các job này xong.",
+      "confirm": "Xếp hàng"
+    },
+    "strip": {
+      "region": "Job đang chạy và đang chờ",
+      "elapsed": "Đã chạy {duration}",
+      "eta": "Còn khoảng {duration}",
+      "moreQueued": "{n, plural, other {+{shown} job nữa đang chờ}}"
+    },
+    "detail": {
+      "done": "Xong {shown}",
+      "errors": "Lỗi {shown}",
+      "flashSale": "Flash Sale {shown}",
+      "notInOdoo": "Không có trong Odoo {shown}",
+      "speed": "{n, plural, other {{shown} sản phẩm/phút}}",
+      "source": {
+        "cache": "bản đã lưu",
+        "network": "tải mới"
+      },
+      "outcome": {
+        "htmlError": "lỗi trang sản phẩm",
+        "flashSale": "đang Flash Sale"
+      }
+    }
   },
   "jobResult": {
     "details": "{n, plural, other {Chi tiết ({shown} dòng)}}",

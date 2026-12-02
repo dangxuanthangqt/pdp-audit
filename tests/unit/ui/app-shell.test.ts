@@ -11,7 +11,8 @@ import viMessages from '@/messages/vi/index.ts';
 import { renderUi, seriousViolations } from './helpers';
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
-vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
+// useRouter: the job strip in the shell refreshes the page when a job ends.
+vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname, useRouter: () => ({ refresh: vi.fn() }) }));
 
 const shell = (extra: { banners?: ReactNode } = {}) =>
   h(AppShell, { banners: extra.banners, children: h(PageHeader, { title: 'Collections', description: 'Danh sách collection' }) });

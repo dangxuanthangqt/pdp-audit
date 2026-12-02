@@ -2,11 +2,14 @@
 
 import { CalendarSync, Database, RefreshCw, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
+import { jobsAhead, type ActiveJob } from '@/lib/ui/jobs-ahead';
+import { listActiveJobs } from './active-jobs-api';
 import { createJob, type JobType } from './api-client';
+import { QueueWarningDialog } from './queue-warning-dialog';
 import { RULES_INVALID_REASON } from './rules-invalid-reason';
 import { useErrorText } from './use-error-text';
 
@@ -26,6 +29,8 @@ interface JobLauncherProps {
   size?: ButtonProps['size'];
   /** Set when the page should not offer the job (e.g. a rules file is invalid). */
   disabledReason?: string;
+  /** A job already unfinished for this page (found by the server): follow it once on mount, as if this button had started it. */
+  attachJobId?: number;
 }
 
 /**
@@ -34,7 +39,7 @@ interface JobLauncherProps {
  * A duplicate (409) attaches to the job already running instead of failing. The button stays disabled while a job it
  * started is unfinished, so a double click cannot queue the same work twice.
  */
-export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason }: JobLauncherProps) {
+export function JobLauncher({ type, payload, label, icon, variant, size, disabledReason, attachJobId }: JobLauncherProps) {
   const Icon = icon ? ICONS[icon] : undefined;
   const t = useTranslations('common.job');
   const tRules = useTranslations('errors.rules');
@@ -43,9 +48,19 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
   // The rules-invalid reason arrives in the default locale (a page passes a plain string): show it in the UI language.
   const reason = disabledReason === RULES_INVALID_REASON ? tRules('invalidReason') : disabledReason;
   const [requesting, setRequesting] = useState(false);
+  const [warning, setWarning] = useState<{ ahead: ActiveJob[]; nowMs: number } | null>(null);
   const { running, follow, panel } = useFollowedJob();
 
-  async function start() {
+  // Only the job the page was rendered with: a later change of the prop (a refresh) must not switch the panel to another job.
+  const attached = useRef(false);
+  useEffect(() => {
+    if (attachJobId === undefined || attached.current) return;
+    attached.current = true;
+    follow(attachJobId);
+  }, [attachJobId, follow]);
+
+  /** Ask the server for the job; a duplicate (409) attaches to the job already there. */
+  async function submit() {
     setRequesting(true);
     try {
       const ticket = await createJob(type, payload);
@@ -61,6 +76,16 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
     }
   }
 
+  /** Other jobs unfinished: ask first (the server runs one job at a time, so this one would wait). Nothing ahead, or the list unreadable: create it. */
+  async function start() {
+    setRequesting(true);
+    const { jobs, nowMs } = await listActiveJobs();
+    const ahead = jobsAhead(jobs, type, payload);
+    setRequesting(false);
+    if (ahead.length === 0) return submit();
+    setWarning({ ahead, nowMs });
+  }
+
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <Button variant={variant} size={size} loading={requesting} disabled={running || reason !== undefined} onClick={() => void start()} title={reason}>
@@ -69,6 +94,19 @@ export function JobLauncher({ type, payload, label, icon, variant, size, disable
       </Button>
       {reason ? <p className="text-xs text-muted-foreground">{reason}</p> : null}
       {panel}
+      {warning ? (
+        <QueueWarningDialog
+          open
+          onOpenChange={(open) => !open && setWarning(null)}
+          ahead={warning.ahead}
+          label={label}
+          nowMs={warning.nowMs}
+          onConfirm={() => {
+            setWarning(null);
+            void submit();
+          }}
+        />
+      ) : null}
     </div>
   );
 }
