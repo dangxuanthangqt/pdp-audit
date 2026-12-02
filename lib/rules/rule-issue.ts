@@ -46,6 +46,10 @@ export const RULE_SCHEMA_TOO_NEW = 'RULE_SCHEMA_TOO_NEW';
 export const RULE_SCHEMA_UNKNOWN = 'RULE_SCHEMA_UNKNOWN';
 export const COMPILED_SHAPE_INVALID = 'COMPILED_SHAPE_INVALID';
 export const UNKNOWN_PATTERN_SET = 'UNKNOWN_PATTERN_SET';
+/** A title pattern the checker cannot compile (a `[` without its `]` or the other way round): every scan would fail. */
+export const NAME_PATTERN_INVALID = 'NAME_PATTERN_INVALID';
+/** A title pattern with more than 3 free parts (`{name}` / `{recipient}`): matching a title that does not fit it takes very long (the cost grows about 20 times per part). */
+export const NAME_PATTERN_TOO_COMPLEX = 'NAME_PATTERN_TOO_COMPLEX';
 /** Two product types with one configuration or one slug. */
 export const DUPLICATE_CONFIGURATION = 'DUPLICATE_CONFIGURATION';
 export const SEASON_DUPLICATE_OCCASION = 'SEASON_DUPLICATE_OCCASION';

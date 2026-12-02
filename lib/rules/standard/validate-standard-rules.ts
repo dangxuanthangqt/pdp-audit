@@ -26,6 +26,7 @@ import type { ProductType } from './schemas-product-type';
 import { SHARED_UNIT_NAMES, type SharedUnitName } from './schemas-shared';
 import type { StandardRuleData } from './standard-rule-data';
 import { validateCardBouquets, validatePriceEntries } from './validate-price-entries';
+import { validateNamePatterns } from './validate-name-patterns';
 import { validateProfile } from './validate-profiles';
 import { validateReferences } from './validate-references';
 import { validateSharedUnits } from './validate-shared-units';
@@ -100,6 +101,7 @@ export function validateRuleSet(model: StandardRuleSet, opts: ValidateOptions = 
     ...compileIssues(model.data, profiles),
     ...profiles.flatMap((pt) => [...validateProfile(pt), ...validatePriceEntries(pt)]),
     ...validateCardBouquets(profiles),
+    ...validateNamePatterns(profiles, shared.naming),
     ...validateSharedUnits(shared),
     ...validateReferences(model.catalog, shared, profiles),
     ...profiles.flatMap((pt) => validateWordListsAndDecisions(pt.unit, pt.product)),
