@@ -1,7 +1,7 @@
 {
   "description": "What each block on the Dashboard tells you, what each figure counts, what each button does and what to do when something looks odd.",
   "purpose": {
-    "what": "The Dashboard is the first page when you open the app: is the data stale, how many products still need work, which collections have the most Fail, which seasons are coming. Come here at the start of the day, after loading the new Odoo file in <b>Data sources · Jobs</b>.",
+    "what": "The Dashboard is the first page when you open the app: is the data stale, how many products still need work, which collections have the most Fail, which seasons are coming. Come here at the start of the day, after loading the new Odoo file in <b>Data sources · Tasks</b>.",
     "next": "From here, press a figure or a collection tile to go straight to the work: <b>Collections</b>, a collection, <b>Image check</b> or an occasion in <b>Season</b>."
   },
   "blocks": {
@@ -12,7 +12,7 @@
     "ageHolidays": "The last time the app fetched the holiday dates from the online calendars.",
     "rulesModified": "The last time the rules were changed.",
     "newOdooValues": "A yellow banner that appears only when an Odoo upload met a new value the rules do not know yet (for example a new license). It shows up to 3 lines, each saying which value and how many products have it.",
-    "jobStrip": "While a job is running or waiting, a card shows at the top of the content on every page, not only the Dashboard: job type, collection, done out of total, time elapsed and remaining, the product being handled and the counters. It is still there after a reload. When the job ends, the page reloads the new figures and the card goes away.",
+    "jobStrip": "While a task is running or waiting, a card shows at the top of the content on every page, not only the Dashboard: task type, collection, done out of total, time elapsed and remaining, the product being handled and the counters. It is still there after a reload. When the task ends, the page reloads the new figures and the card goes away.",
     "health": "The overall picture of every product that has a check result: the big number is the total, the coloured bar splits it into 4 groups, the ring on the right is the share that needs no action.",
     "reviewTiles": "Four tiles next to Check status count review results and Done: <b>OK</b>, <b>Fixed</b>, <b>Needs fix</b>, products Done.",
     "heatmap": "Up to 8 tiles, one per checked collection on sale, highest share of products with Fail first. The darker the colour, the higher the share.",
@@ -31,7 +31,7 @@
   "controls": {
     "exportAll": "Downloads one Excel file with every check row of every checked collection, unfiltered. When done it says Downloaded with the file name; for filters or another scope use <b>Reports</b>.",
     "refreshCatalog": "Reads again the collection list, the home page links and every product on sale on lovepop.com. Progress shows right under the button; when done the page updates itself.",
-    "jobAttached": "Pressing a button while a job of the same type with the same parameters is running does not create a new job: the app follows the running one.",
+    "jobAttached": "Pressing a button while a task of the same type with the same parameters is running does not create a new task: the app follows the running one.",
     "healthLegend": "Each legend item under the coloured bar is a link: <b>With Fail</b> and <b>Manual check left</b> open Collections showing only checked collections; <b>No reference only</b> scrolls down to the Missing reference prices table. An item at 0 cannot be pressed.",
     "heatCell": "Press a collection tile to open that collection, already filtered on <b>Result</b> = <b>Fail</b>.",
     "allCollections": "Opens Collections; the number is how many collections have a link on the home page. If the home page was never read, it is every published collection.",
@@ -55,11 +55,11 @@
     "heatRate": "The big number in a tile = products not yet Done with a Fail row divided by all products of the collection. The colour has 5 levels: under 2%, from 2%, 4%, 10% and 20% or more (darkest). At the same share, the collection with more products with Fail comes first."
   },
   "states": {
-    "firstUse": "First use: the sources say no data yet and there is no collection tile (only the button to see Collections). Load the Odoo file in Data sources · Jobs, press <b>Refresh site products</b>, then open a collection to check.",
+    "firstUse": "First use: the sources say no data yet and there is no collection tile (only the button to see Collections). Load the Odoo file in Data sources · Tasks, press <b>Refresh site products</b>, then open a collection to check.",
     "staleData": "Odoo stale: load a new Odoo file; Site products or Home page links stale: press <b>Refresh site products</b>; Holiday calendar stale: press <b>Refresh holiday calendar</b>.",
     "rulesInvalid": "A red banner at the top, the <b>Refresh site products</b> and <b>Refresh holiday calendar</b> buttons are locked, with the reason under them. Copy the error details to the developer.",
     "emptyMissingRefs": "The Missing reference prices table has no rows: nothing to do here.",
-    "hiddenBlocks": "The new Odoo values banner, the running job card and Done reopened because the data changed only show when they have something; not seeing them is normal.",
+    "hiddenBlocks": "The new Odoo values banner, the running task card and Done reopened because the data changed only show when they have something; not seeing them is normal.",
     "loadError": "The blocks are replaced by one red error line with the reason. Reload the page; if it still fails, send the error to the developer.",
     "exportFailed": "The Excel download failed: press the button once more."
   }

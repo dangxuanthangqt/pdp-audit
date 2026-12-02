@@ -1,6 +1,6 @@
 {
   "title": "Dashboard",
-  "description": "Xem việc nên làm trước. Đầu ngày, nạp file Odoo mới ở Nguồn dữ liệu · Jobs, rồi mở collection cần kiểm tra.",
+  "description": "Xem việc nên làm trước. Đầu ngày, nạp file Odoo mới ở Nguồn dữ liệu · Lần chạy, rồi mở collection cần kiểm tra.",
   "exportAll": "Xuất Excel mọi collection đã kiểm tra",
   "statsRegion": "Số liệu tổng",
   "dataAge": {

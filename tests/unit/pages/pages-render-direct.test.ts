@@ -44,11 +44,11 @@ afterEach(() => {
 describe('Pages that read tables and files directly', () => {
   it('Sources: upload, job buttons, empty histories and no 429 banner on a fresh install', async () => {
     const view = mounted(await SourcesPage());
-    expect(screen.getByRole('heading', { level: 1, name: 'Nguồn dữ liệu · Jobs' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Nguồn dữ liệu · Lần chạy' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Chọn file .xlsx' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Kiểm tra truy cập/ })).toBeTruthy();
-    expect(screen.getByText('Chưa có job nào. Bấm một nút ở trên để bắt đầu.')).toBeTruthy();
+    expect(screen.getByText('Chưa có lần chạy nào. Bấm một nút ở trên để bắt đầu.')).toBeTruthy();
     expect(screen.getByText('Chưa có lần bị chặn nào.')).toBeTruthy();
     expect(screen.queryByText(/đã chặn \d+ lần/)).toBeNull();
     await noViolations(view.container);

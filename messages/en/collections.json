@@ -40,8 +40,8 @@
     "emptyDescription": "Change the search or turn off the “Checked collections only” filter.",
     "firstUse": {
       "title": "No collections yet.",
-      "description": "Press Refresh site products in Data sources · Jobs to read the collection list from lovepop.com.",
-      "action": "Open Data sources · Jobs"
+      "description": "Press Refresh site products in Data sources · Tasks to read the collection list from lovepop.com.",
+      "action": "Open Data sources · Tasks"
     }
   }
 }

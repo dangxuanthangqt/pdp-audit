@@ -33,9 +33,9 @@
     "httpStatus": "Máy chủ trả về lỗi {status}",
     "badDoneResult": "Máy chủ trả về kết quả Done sai dạng.",
     "badDoneAllPassResult": "Máy chủ trả về dữ liệu \"Done mọi sản phẩm PASS\" sai dạng.",
-    "noJobId": "Máy chủ không trả về mã job.",
+    "noJobId": "Máy chủ không trả về mã lần chạy.",
     "badBackupResult": "Máy chủ trả về kết quả sao lưu sai dạng.",
     "jobHttpStatus": "GET /api/jobs/{jobId} trả về {status}",
-    "jobBadShape": "GET /api/jobs/{jobId}: dữ liệu job sai dạng tại \"{path}\": {issue}"
+    "jobBadShape": "GET /api/jobs/{jobId}: dữ liệu lần chạy sai dạng tại \"{path}\": {issue}"
   }
 }

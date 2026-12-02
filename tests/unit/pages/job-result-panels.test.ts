@@ -27,7 +27,7 @@ describe('JobLauncher keeps the result until closed', () => {
     await waitFor(() => expect(router.refresh).toHaveBeenCalled(), { timeout: 5000 });
     expect(document.querySelector('pre')?.textContent).toContain('1) lovepop.com access (Cloudflare)');
     expect(button).toHaveProperty('disabled', false);
-    await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả job #7' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả lần chạy #7' }));
     expect(document.querySelector('pre')).toBeNull();
   });
 });

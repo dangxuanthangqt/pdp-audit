@@ -52,11 +52,11 @@
     "nAccuracyColors": "Màu cột Chính xác theo dòng chú thích ngay dưới bảng. Mỗi mục của mỗi kết quả chỉ có một đánh giá mới nhất: bấm nút khác thì đổi, bấm lại nút đang chọn thì bỏ và không còn được tính. Đánh giá của lần chấm trước vẫn tính cho phiên bản cũ."
   },
   "states": {
-    "stEmpty": "Chưa kiểm tra collection nào nên chưa có gì để chấm. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, kiểm tra một collection rồi quay lại.",
+    "stEmpty": "Chưa kiểm tra collection nào nên chưa có gì để chấm. Bấm <b>Mở Nguồn dữ liệu · Lần chạy</b>, kiểm tra một collection rồi quay lại.",
     "stNotPrepared": "Collection này chưa có lô ảnh: làm bước 1 trước, nếu không Claude Code không có gì để chấm.",
     "stNothingToCheck": "Lô 0 sản phẩm: đọc dòng bỏ qua để biết vì sao. Muốn chấm lại sản phẩm đã chấm thì bỏ tích ô \"chỉ sản phẩm chưa check\" rồi chuẩn bị lại.",
     "stBatchBroken": "Lô ảnh trên máy bị hỏng: bấm Chuẩn bị để tạo lại.",
-    "stNoResults": "Claude Code chưa ghi file kết quả nào. Chấm xong mà vẫn thấy dòng này thì tải lại trang: danh sách file chỉ đọc lại khi mở trang, đổi collection hoặc khi một job xong.",
+    "stNoResults": "Claude Code chưa ghi file kết quả nào. Chấm xong mà vẫn thấy dòng này thì tải lại trang: danh sách file chỉ đọc lại khi mở trang, đổi collection hoặc khi một lần chạy xong.",
     "stRefused": "Không kết quả nào được lưu, kể cả ở file không có lỗi; bên dưới liệt kê mọi lỗi (tiếng Anh), gom theo file. Nhờ Claude Code sửa đúng các lỗi đó rồi bấm <b>Nhập kết quả</b> lại.",
     "stRefusedKinds": "Lỗi có thể nằm ở cả file (không đọc được, sai khuôn) hoặc ở từng sản phẩm: sản phẩm không có trong app, ghi hai lần, thiếu mục chấm, chấm Lỗi hay Kiểm thủ công mà không ghi lý do, hoặc kết luận chung không khớp các mục.",
     "stProgressError": "Không đọc được tiến độ: bấm <b>Thử lại</b>; vẫn lỗi thì tải lại trang.",

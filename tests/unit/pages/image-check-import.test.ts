@@ -95,10 +95,10 @@ describe('step 3: Nhập kết quả', () => {
     await mount();
     await screen.findByText('2 file kết quả');
     await userEvent.click(screen.getByRole('button', { name: 'Nhập kết quả' }));
-    expect(await screen.findByText('Không tạo được job nhập')).toBeTruthy();
+    expect(await screen.findByText('Không tạo được lần chạy nhập')).toBeTruthy();
     expect(screen.getByText("Batch 'pop-up-christmas-cards' has no results file yet.")).toBeTruthy();
     answer = { status: 409, body: { error: 'Job #14 is already running.', job: { id: 14 } } };
     await userEvent.click(screen.getByRole('button', { name: 'Nhập kết quả' }));
-    expect(await screen.findByText('Đang có job nhập #14 cho collection này, theo dõi job đó')).toBeTruthy();
+    expect(await screen.findByText('Đang có lần chạy nhập #14 cho collection này, theo dõi lần chạy đó')).toBeTruthy();
   });
 });

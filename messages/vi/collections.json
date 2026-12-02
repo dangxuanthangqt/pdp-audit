@@ -40,8 +40,8 @@
     "emptyDescription": "Đổi từ khóa tìm kiếm hoặc bỏ bộ lọc “Chỉ collection đã kiểm tra”.",
     "firstUse": {
       "title": "Chưa có collection nào.",
-      "description": "Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.",
-      "action": "Mở Nguồn dữ liệu · Jobs"
+      "description": "Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Lần chạy để đọc danh sách collection từ lovepop.com.",
+      "action": "Mở Nguồn dữ liệu · Lần chạy"
     }
   }
 }

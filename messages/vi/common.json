@@ -71,20 +71,22 @@
       "queued": "Đang chờ",
       "running": "Đang chạy",
       "done": "Hoàn tất",
-      "failed": "Thất bại"
+      "failed": "Thất bại",
+      "cancelled": "Đã huỷ"
     },
     "progressText": "{status} · {current}/{total}",
-    "toastDone": "Job hoàn tất",
-    "toastFailed": "Job thất bại",
-    "reading": "Đang đọc trạng thái job #{id}…",
-    "readFailed": "Chưa đọc được trạng thái job #{id}: {error}",
-    "unreadable": "Không đọc được trạng thái job",
-    "progressLabel": "Tiến độ job #{id}",
-    "dismissLabel": "Đóng kết quả job #{id}",
+    "toastDone": "Lần chạy hoàn tất",
+    "toastFailed": "Lần chạy thất bại",
+    "toastCancelled": "Lần chạy đã huỷ",
+    "reading": "Đang đọc trạng thái lần chạy #{id}…",
+    "readFailed": "Chưa đọc được trạng thái lần chạy #{id}: {error}",
+    "unreadable": "Không đọc được trạng thái lần chạy",
+    "progressLabel": "Tiến độ lần chạy #{id}",
+    "dismissLabel": "Đóng kết quả lần chạy #{id}",
     "retrying": "Mất kết nối khi đọc tiến độ, đang thử lại: {error}",
-    "queued": "Đã xếp job #{id}: {label}",
-    "attached": "Đang có job #{id} cùng loại, theo dõi job đó",
-    "createFailed": "Không tạo được job: {label}",
+    "queued": "Đã xếp lần chạy #{id}: {label}",
+    "attached": "Đang có lần chạy #{id} cùng loại, theo dõi lần chạy đó",
+    "createFailed": "Không tạo được lần chạy: {label}",
     "type": {
       "catalog": "Làm mới catalog",
       "check": "Check lại collection",
@@ -99,19 +101,19 @@
       "imageImport": "Nhập kết quả kiểm tra ảnh"
     },
     "queueWarning": {
-      "title": "Đang có job chạy trước job của bạn",
-      "intro": "Máy chủ chỉ chạy một job một lúc, nên job của bạn sẽ xếp phía sau:",
-      "introQueued": "Máy chủ chỉ chạy một job một lúc, nên job của bạn sẽ xếp phía sau.",
-      "queuedOnly": "{n, plural, other {Đang có {shown} job chờ trước job của bạn.}}",
-      "queuedAhead": "{n, plural, other {Ngoài ra còn {shown} job nữa đang chờ trước job của bạn.}}",
-      "after": "Job “{label}” của bạn sẽ chạy sau khi các job này xong.",
+      "title": "Đang có lần chạy khác chạy trước lần chạy của bạn",
+      "intro": "Máy chủ chỉ làm một lần chạy một lúc, nên lần chạy của bạn sẽ xếp phía sau:",
+      "introQueued": "Máy chủ chỉ làm một lần chạy một lúc, nên lần chạy của bạn sẽ xếp phía sau.",
+      "queuedOnly": "{n, plural, other {Đang có {shown} lần chạy chờ trước lần chạy của bạn.}}",
+      "queuedAhead": "{n, plural, other {Ngoài ra còn {shown} lần chạy nữa đang chờ trước lần chạy của bạn.}}",
+      "after": "Lần chạy “{label}” của bạn sẽ chạy sau khi các lần chạy này xong.",
       "confirm": "Xếp hàng"
     },
     "strip": {
-      "region": "Job đang chạy và đang chờ",
+      "region": "Lần chạy đang chạy và đang chờ",
       "elapsed": "Đã chạy {duration}",
       "eta": "Còn khoảng {duration}",
-      "moreQueued": "{n, plural, other {+{shown} job nữa đang chờ}}"
+      "moreQueued": "{n, plural, other {+{shown} lần chạy nữa đang chờ}}"
     },
     "detail": {
       "done": "Xong {shown}",
@@ -127,6 +129,17 @@
         "htmlError": "lỗi trang sản phẩm",
         "flashSale": "đang Flash Sale"
       }
+    },
+    "stopping": "Đang dừng…",
+    "cancel": {
+      "button": "Huỷ lần chạy",
+      "buttonLabel": "Huỷ lần chạy #{id}",
+      "confirmTitle": "Huỷ lần chạy #{id}?",
+      "confirmBody": "“{name}” sẽ dừng sau vài giây. Dữ liệu đã đọc tới giờ vẫn được giữ; muốn có đủ kết quả thì phải chạy lại.",
+      "confirmYes": "Huỷ lần chạy",
+      "keep": "Giữ lại, cho chạy tiếp",
+      "failed": "Không huỷ được lần chạy #{id}. Thử lại sau ít phút.",
+      "alreadyEnded": "Lần chạy #{id} đã kết thúc hoặc không huỷ được nữa."
     }
   },
   "jobResult": {

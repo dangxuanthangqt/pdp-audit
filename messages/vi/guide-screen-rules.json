@@ -131,7 +131,7 @@
       "hiNoIssues": "Quy tắc không có lỗi hay cảnh báo nào; không cần làm gì.",
       "hiNewValues": "Có dòng ở <b>Giá trị Odoo mới</b>: nếu là hàng thật cần kiểm, thêm vào quy tắc (<b>Tạo hồ sơ</b> cho cấu hình, form nhóm cho người nhận và dịp) hoặc bấm <b>Đã xem</b> nếu không cần quy tắc. Dòng <b>Chưa có hồ sơ</b> cho tới khi có hồ sơ thì sản phẩm của nó ra <b>Thiếu tham chiếu</b>.",
       "hiNoOdooValues": "Mọi giá trị trong file Odoo đều đã có trong quy tắc.",
-      "hiOdooNotLoaded": "Khung ghi <b>Chưa nạp file Odoo</b> thì chưa có file Odoo nào được nạp, nên chưa so được giá trị nào. Nạp file ở <b>Nguồn dữ liệu · Jobs</b>.",
+      "hiOdooNotLoaded": "Khung ghi <b>Chưa nạp file Odoo</b> thì chưa có file Odoo nào được nạp, nên chưa so được giá trị nào. Nạp file ở <b>Nguồn dữ liệu · Lần chạy</b>.",
       "hiNoChanges": "Không lần đổi nào khớp bộ lọc; đổi hoặc bỏ bộ lọc.",
       "hiUndone": "Lần đã bị hoàn tác ghi dòng này ở cột Nguồn và ở đầu chi tiết, kèm link tới lần đã hoàn tác nó. Nếu lần hoàn tác đó lại bị hoàn tác thì lần đầu có hiệu lực trở lại và không ghi dòng này nữa.",
       "hiNotUndoable": "Lần do app tự ghi (nguồn <b>Dữ liệu gốc</b>, <b>Nâng cấp</b> hoặc <b>Đồng bộ từ file gốc</b>) không có nút <b>Hoàn tác lần này</b>; đầu chi tiết của nó nói lý do.",

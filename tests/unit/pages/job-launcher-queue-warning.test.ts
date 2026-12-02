@@ -23,7 +23,7 @@ describe('JobLauncher second-job warning', () => {
     const api = mockFetch({ 'GET /api/jobs': { body: { jobs: [] } }, 'POST /api/jobs': { body: { id: 7 } }, 'GET /api/jobs/7': { body: JOB_DONE } });
     renderPageUi(h(JobLauncher, SCAN_B));
     await userEvent.click(screen.getByRole('button', { name: 'Quét collection' }));
-    expect(await screen.findByText(/Đã xếp job #7/)).toBeTruthy();
+    expect(await screen.findByText(/Đã xếp lần chạy #7/)).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(api.callsTo('GET', '/api/jobs')[0]!.url).toBe('/api/jobs?status=running,queued&limit=200');
     expect(api.callsTo('POST', '/api/jobs')).toHaveLength(1);
@@ -41,10 +41,10 @@ describe('JobLauncher second-job warning', () => {
     expect(dialog.textContent).toContain('#3');
     expect(dialog.textContent).toContain('valentines-day');
     expect(dialog.textContent).toContain('120/600');
-    expect(dialog.textContent).toContain('1 job nữa đang chờ');
+    expect(dialog.textContent).toContain('1 lần chạy nữa đang chờ');
     expect(api.callsTo('POST', '/api/jobs')).toHaveLength(0);
     await userEvent.click(screen.getByRole('button', { name: 'Xếp hàng' }));
-    expect(await screen.findByText(/Đã xếp job #7/)).toBeTruthy();
+    expect(await screen.findByText(/Đã xếp lần chạy #7/)).toBeTruthy();
     expect(api.callsTo('POST', '/api/jobs')).toHaveLength(1);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -68,7 +68,7 @@ describe('JobLauncher second-job warning', () => {
     });
     renderPageUi(h(JobLauncher, SCAN_B));
     await userEvent.click(screen.getByRole('button', { name: 'Quét collection' }));
-    expect(await screen.findByText(/Đang có job #3 cùng loại/)).toBeTruthy();
+    expect(await screen.findByText(/Đang có lần chạy #3 cùng loại/)).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -77,9 +77,9 @@ describe('JobLauncher second-job warning', () => {
     renderPageUi(h(JobLauncher, SCAN_B));
     await userEvent.click(screen.getByRole('button', { name: 'Quét collection' }));
     const dialog = await screen.findByRole('dialog');
-    expect(dialog.textContent).toContain('nên job của bạn sẽ xếp phía sau.');
+    expect(dialog.textContent).toContain('nên lần chạy của bạn sẽ xếp phía sau.');
     expect(dialog.textContent).not.toContain('phía sau:');
-    expect(dialog.textContent).toContain('Đang có 1 job chờ trước job của bạn.');
+    expect(dialog.textContent).toContain('Đang có 1 lần chạy chờ trước lần chạy của bạn.');
     expect(dialog.textContent).not.toContain('Ngoài ra');
   });
 
@@ -98,7 +98,7 @@ describe('JobLauncher second-job warning', () => {
     const api = mockFetch({ 'GET /api/jobs': new TypeError('fetch failed'), 'POST /api/jobs': { body: { id: 7 } }, 'GET /api/jobs/7': { body: JOB_DONE } });
     renderPageUi(h(JobLauncher, SCAN_B));
     await userEvent.click(screen.getByRole('button', { name: 'Quét collection' }));
-    expect(await screen.findByText(/Đã xếp job #7/)).toBeTruthy();
+    expect(await screen.findByText(/Đã xếp lần chạy #7/)).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(api.callsTo('POST', '/api/jobs')).toHaveLength(1);
   });
@@ -111,7 +111,7 @@ describe('JobLauncher second-job warning', () => {
     });
     renderPageUi(h(JobLauncher, SCAN_B));
     await userEvent.click(screen.getByRole('button', { name: 'Quét collection' }));
-    expect(await screen.findByText(/Đang có job #12 cùng loại/)).toBeTruthy();
+    expect(await screen.findByText(/Đang có lần chạy #12 cùng loại/)).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(api.callsTo('POST', '/api/jobs')).toHaveLength(1);
   });

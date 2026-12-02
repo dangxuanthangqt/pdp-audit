@@ -92,7 +92,7 @@ describe('JobProgress when the job is done', () => {
       });
       expect(screen.getByText('HTTP 200', { selector: 'p' })).toBeTruthy();
       expect(document.querySelector('pre')?.textContent).toBe('1) lovepop.com access\n   Tool: HTTP 200');
-      await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả job #9' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả lần chạy #9' }));
       expect(onDismiss).toHaveBeenCalledOnce();
     } finally {
       vi.useRealTimers();

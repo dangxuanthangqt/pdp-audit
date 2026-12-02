@@ -35,8 +35,8 @@
   "controls": {
     "scanButton": "Đọc lại collection trên lovepop.com (danh sách sản phẩm, trang từng sản phẩm) rồi kiểm tra lại mọi sản phẩm chưa Done theo quy tắc hiện tại, khoảng 1 giây mỗi sản phẩm. Collection chưa kiểm tra lần nào thì nút ghi <b>Kiểm tra collection</b>.",
     "scanOffline": "Dùng khi lovepop.com đang chặn: không gửi yêu cầu nào tới lovepop.com, lấy lưới Constructor và dữ liệu sản phẩm từ lần <b>Làm mới sản phẩm trên site</b> gần nhất. Nhãn Flash Sale không được đọc lại; sản phẩm chưa được đọc từ site bị bỏ ra.",
-    "jobProgress": "Bấm kiểm tra xong, dưới nút hiện tiến độ: <b>Đang chờ</b>, <b>Đang chạy</b>, rồi <b>Hoàn tất</b> hoặc <b>Thất bại</b>; khi xong trang tự cập nhật. Khi đang chạy, ngay dưới đó có dòng sản phẩm đang xử lý và bộ đếm. Tải lại trang hoặc quay lại sau vẫn thấy tiến độ, và thẻ job ở đầu trang luôn hiện nó. Trong lúc chạy, nút bị khoá để không kiểm tra trùng.",
-    "queueWarning": "Bấm kiểm tra khi đã có job khác đang chạy hoặc đang chờ thì app hỏi trước: hộp thoại nêu job đang chạy (số đã xong trên tổng, thời gian còn lại) và cho biết job của bạn sẽ chạy sau đó, vì app chỉ chạy một job một lúc. Chọn xếp hàng để giữ job, hoặc hủy để không tạo gì.",
+    "jobProgress": "Bấm kiểm tra xong, dưới nút hiện tiến độ: <b>Đang chờ</b>, <b>Đang chạy</b>, rồi <b>Hoàn tất</b> hoặc <b>Thất bại</b>; khi xong trang tự cập nhật. Khi đang chạy, ngay dưới đó có dòng sản phẩm đang xử lý và bộ đếm. Tải lại trang hoặc quay lại sau vẫn thấy tiến độ, và thẻ lần chạy ở đầu trang luôn hiện nó. Trong lúc chạy, nút bị khoá để không kiểm tra trùng.",
+    "queueWarning": "Bấm kiểm tra khi đã có lần chạy khác đang chạy hoặc đang chờ thì app hỏi trước: hộp thoại nêu lần chạy đang chạy (số đã xong trên tổng, thời gian còn lại) và cho biết lần chạy của bạn sẽ chạy sau đó, vì app chỉ chạy một lần chạy một lúc. Chọn xếp hàng để giữ lần chạy, hoặc hủy để không tạo gì.",
     "exportButton": "Tải file Excel gồm đúng các sản phẩm khớp bộ lọc đang chọn, ở mọi trang chứ không chỉ trang đang xem, kèm mọi dòng check của chúng (cả dòng đạt). Sản phẩm Done chỉ có trong file khi bật <b>Hiện sản phẩm đã Done</b>.",
     "doneAllPass": "Đánh dấu Done một lần mọi sản phẩm chưa Done không có dòng Lỗi, Kiểm thủ công, Thiếu tham chiếu và không có dòng review Cần sửa; dòng Chờ xử lý không cản. Tính trên cả collection, không theo bộ lọc; app hỏi lại, bấm <b>Đánh dấu Done</b> để làm. Hộp hỏi lại nhắc đây là cả collection.",
     "collapse": "Bật sẵn: gom các dòng Đạt và Bỏ qua của mỗi sản phẩm thành một dòng chữ xanh; bấm dòng đó để mở ra hoặc gom lại. App nhớ lựa chọn này trên trình duyệt bạn đang dùng.",
@@ -69,7 +69,7 @@
     "notScanned": "Chưa có kết quả nào. Bấm <b>Kiểm tra collection</b> ở đầu trang rồi chờ trang tự cập nhật; mở một handle app chưa biết cũng ra trang này.",
     "noMatch": "Bộ lọc đang loại hết sản phẩm. Bỏ bớt bộ lọc hoặc bấm <b>Xóa bộ lọc</b>; sản phẩm Done bị ẩn nếu chưa bật <b>Hiện sản phẩm đã Done</b>.",
     "rulesInvalid": "Hai nút kiểm tra bị khoá, dưới nút ghi lý do; review, Done và <b>Xuất Excel</b> vẫn dùng được. Chép các dòng lỗi tiếng Anh trong khung xám gửi lập trình viên, kiểm tra lại khi quy tắc đã sửa.",
-    "sameJob": "Đang có một lần kiểm tra chạy cho cùng collection và cùng chế độ (online hoặc offline), do bạn hoặc người khác đã bấm. App không tạo thêm mà theo dõi job đó.",
+    "sameJob": "Đang có một lần kiểm tra chạy cho cùng collection và cùng chế độ (online hoặc offline), do bạn hoặc người khác đã bấm. App không tạo thêm mà theo dõi lần chạy đó.",
     "jobQueued": "Tiến độ đứng mãi ở <b>Đang chờ</b>: xem mục Khi gặp sự cố.",
     "blocked429": "Băng này hiện ở đầu mọi trang khi lovepop.com chặn trong vòng 1 giờ qua; lúc đó kiểm tra online sẽ <b>Thất bại</b>. Dùng <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b>, hoặc đợi ít nhất 30 phút rồi kiểm tra lại.",
     "jobFailed": "Dưới nút có một dòng lỗi tiếng Anh. Kiểm tra lại một lần; vẫn lỗi thì gửi dòng đó cho lập trình viên.",
@@ -77,6 +77,6 @@
     "doneGone": "Sản phẩm đã rời collection từ lúc trang được mở nên chưa Done được. Tải lại trang.",
     "saveFailed": "Ô review quay về giá trị cũ, chọn lại để thử. Ô ghi chú lỗi thì chữ vẫn còn trong ô, bấm ra ngoài để lưu lại.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố.",
-    "stNoList": "Collection chưa kiểm tra và chưa đọc danh sách: bấm nút để đọc. Báo lỗi chưa đọc sản phẩm trên site thì bấm Làm mới sản phẩm trên site ở Dashboard trước. Sản phẩm có trên trang collection mà chưa có trong dữ liệu đã đọc thì bị bỏ ra và ghi trong kết quả job."
+    "stNoList": "Collection chưa kiểm tra và chưa đọc danh sách: bấm nút để đọc. Báo lỗi chưa đọc sản phẩm trên site thì bấm Làm mới sản phẩm trên site ở Dashboard trước. Sản phẩm có trên trang collection mà chưa có trong dữ liệu đã đọc thì bị bỏ ra và ghi trong kết quả lần chạy."
   }
 }

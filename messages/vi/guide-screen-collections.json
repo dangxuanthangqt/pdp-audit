@@ -1,7 +1,7 @@
 {
   "description": "Đọc bảng Collections: từng cột, từng bộ lọc, các con số được tính thế nào và gặp tình huống lạ thì làm gì.",
   "purpose": {
-    "what": "Danh sách collection trên lovepop.com, mỗi dòng cho biết số sản phẩm, lần kiểm tra cuối, số sản phẩm lỗi và tiến độ Done. Vào đây đầu buổi làm để chọn collection cần kiểm tra hoặc review, sau khi đã nạp file Odoo mới ở <b>Nguồn dữ liệu · Jobs</b>.",
+    "what": "Danh sách collection trên lovepop.com, mỗi dòng cho biết số sản phẩm, lần kiểm tra cuối, số sản phẩm lỗi và tiến độ Done. Vào đây đầu buổi làm để chọn collection cần kiểm tra hoặc review, sau khi đã nạp file Odoo mới ở <b>Nguồn dữ liệu · Lần chạy</b>.",
     "next": "Bấm tên một collection để mở nó: ở đó bạn kiểm tra, review và bấm Done."
   },
   "blocks": {
@@ -38,7 +38,7 @@
     "numFormat": "Số lớn dùng dấu phẩy ngăn hàng nghìn: 1,240 là một nghìn hai trăm bốn mươi."
   },
   "states": {
-    "firstUse": "App chưa đọc danh sách collection lần nào. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, rồi bấm <b>Làm mới sản phẩm trên site</b> ở đó.",
+    "firstUse": "App chưa đọc danh sách collection lần nào. Bấm <b>Mở Nguồn dữ liệu · Lần chạy</b>, rồi bấm <b>Làm mới sản phẩm trên site</b> ở đó.",
     "noMatch": "Từ khoá hoặc bộ lọc đang loại hết. Đổi từ khoá, bỏ tích <b>Chỉ collection đã kiểm tra</b>, hoặc bấm <b>Xóa bộ lọc</b>.",
     "linksUnknown": "Dòng phạm vi báo app chưa đọc trang chủ lovepop.com: bảng đang hiện mọi collection đã publish. Bấm <b>Làm mới sản phẩm trên site</b> ở Dashboard để app đọc trang chủ và chỉ giữ collection đang bán.",
     "siteLinksError": "Bấm <b>Làm mới sản phẩm trên site</b> để đọc lại trang chủ. Vẫn lỗi thì chép lời lỗi trong băng gửi lập trình viên.",
