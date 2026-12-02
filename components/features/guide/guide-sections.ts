@@ -1,5 +1,6 @@
 // Structure of the /guide page: which item links where. The words live in messages/{vi,en}/guide.json under the same ids,
 // so a page can be renamed or moved here without touching the text. Plain module (no 'use client'): server components import it.
+import { RULE_FILE_GUIDE_ROUTE } from '@/components/features/rules-edit/rules-edit-routes';
 import type { RulesTab } from '@/components/features/rules-reports/rules-section-tabs';
 import type { CheckStatus, ReviewStatus } from '@/lib/checks/model';
 import type { NavKey } from '@/lib/ui/nav-items';
@@ -41,13 +42,20 @@ export const GUIDE_STEPS: readonly {
   { id: 'step5', to: COLLECTIONS },
 ];
 
-/** Side flows (`guide.workflow.side.<id>`), each with the page it happens on. */
-export const GUIDE_SIDE_FLOWS: readonly { id: 'season' | 'imageCheck' | 'mismatches' | 'reports' | 'rules' | 'backup'; to: GuideTarget }[] = [
+/**
+ * Side flows (`guide.workflow.side.<id>`), each with the page it happens on. The rules-file guide is not a page of the app
+ * but a guide page: its link is worded as the button that leads there from /rules/import (`rulesEdit.entry.ruleFile`).
+ */
+export const GUIDE_SIDE_FLOWS: readonly (
+  | { id: 'season' | 'imageCheck' | 'mismatches' | 'reports' | 'rules' | 'backup'; to: GuideTarget }
+  | { id: 'ruleFile'; guidePage: string }
+)[] = [
   { id: 'season', to: { href: '/season', section: 'season' } },
   { id: 'imageCheck', to: { href: '/image-check', section: 'imageCheck' } },
   { id: 'mismatches', to: { href: '/mismatches', section: 'mismatches' } },
   { id: 'reports', to: { href: '/reports', section: 'reports' } },
   { id: 'rules', to: { href: '/rules', section: 'rules' } },
+  { id: 'ruleFile', guidePage: RULE_FILE_GUIDE_ROUTE },
   { id: 'backup', to: { href: '/settings#settings-backup', section: 'settings' } },
 ];
 

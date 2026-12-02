@@ -29,6 +29,7 @@ describe('import flow: choosing the file', () => {
     expect(screen.queryByRole('button', { name: /Áp dụng/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Tải bộ quy tắc hiện tại' }).getAttribute('href')).toBe('/api/rules/export');
     expect(screen.getByRole('link', { name: 'Tải lược đồ' }).getAttribute('href')).toBe('/api/rules/schema');
+    expect(screen.getByRole('link', { name: 'Cách viết tệp' }).getAttribute('href')).toBe('/guide/rule-file');
     expect(screen.getByRole('link', { name: 'Xem hướng dẫn' }).getAttribute('href')).toBe('/guide/rules#import');
   });
 

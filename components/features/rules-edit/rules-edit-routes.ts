@@ -4,6 +4,8 @@
 export const RULES_IMPORT_ROUTE = '/rules/import';
 export const RULES_EXPORT_URL = '/api/rules/export';
 export const RULES_SCHEMA_URL = '/api/rules/schema';
+/** How to write a rules file: the guide page with the field tables, the example files and the common mistakes. */
+export const RULE_FILE_GUIDE_ROUTE = '/guide/rule-file';
 
 /** The edit page of one shared setting (`thresholds`, `odoo-columns`, …). */
 export const sharedUnitEditHref = (name: string): string => `/rules/shared/${name}/edit`;

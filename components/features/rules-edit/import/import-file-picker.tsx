@@ -1,10 +1,10 @@
 'use client';
 
-import { BookOpen, Download, FileJson, FileCode2, ShieldCheck } from 'lucide-react';
+import { BookOpen, Download, FileCode2, FileJson, FileText, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type DragEvent } from 'react';
-import { RULES_EXPORT_URL, RULES_SCHEMA_URL } from '../rules-edit-routes';
+import { RULE_FILE_GUIDE_ROUTE, RULES_EXPORT_URL, RULES_SCHEMA_URL } from '../rules-edit-routes';
 import { Button } from '@/components/ui/button';
 import { LINK_CHIP, LINK_CHIP_EXTERNAL } from '@/components/ui/link-chip-classes';
 import { cn } from '@/lib/ui/cn';
@@ -129,6 +129,10 @@ export function ImportFilePicker({ file, problem, note, checking, hasResult, can
             <FileCode2 aria-hidden="true" className="size-3" />
             {t('entry.schema')}
           </a>
+          <Link href={RULE_FILE_GUIDE_ROUTE} className={CHIP}>
+            <FileText aria-hidden="true" className="size-3" />
+            {t('entry.ruleFile')}
+          </Link>
           <Link href="/guide/rules#import" className={CHIP}>
             <BookOpen aria-hidden="true" className="size-3" />
             {t('entry.guide')}

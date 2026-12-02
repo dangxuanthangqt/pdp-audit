@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Panel } from '@/components/features/shared/panel';
 import { GUIDE_SIDE_FLOWS, GUIDE_STEPS } from './guide-sections';
-import { boldName, GuideTargetLink } from './guide-target-link';
+import { boldName, GuideLink, GuideTargetLink } from './guide-target-link';
 
 /**
  * Rich-text tags for a step: the message opens with `<b>Bước N · …</b>`, which becomes the step's h3; every later `<b>` is a
@@ -26,6 +26,7 @@ const TEXT = 'max-w-[72ch] text-sm/6 text-pretty';
 /** (a) Daily workflow: an ordered list of steps 1–5, then the side flows. */
 export async function GuideWorkflowSteps() {
   const t = await getTranslations('guide');
+  const entry = await getTranslations('rulesEdit.entry');
   return (
     <Panel id="workflow" title={t('toc.workflow')}>
       <ol className="flex flex-col gap-6">
@@ -44,7 +45,7 @@ export async function GuideWorkflowSteps() {
         {GUIDE_SIDE_FLOWS.map((flow) => (
           <li key={flow.id} className={ITEM}>
             <p className={TEXT}>{t.rich(`workflow.side.${flow.id}`, { b: boldName })}</p>
-            <GuideTargetLink to={flow.to} />
+            {'guidePage' in flow ? <GuideLink href={flow.guidePage} label={entry('ruleFile')} /> : <GuideTargetLink to={flow.to} />}
           </li>
         ))}
       </ul>

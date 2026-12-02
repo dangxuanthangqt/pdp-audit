@@ -3,7 +3,8 @@
     "import": "Nhập tệp quy tắc",
     "export": "Tải bộ quy tắc hiện tại",
     "schema": "Tải lược đồ",
-    "guide": "Xem hướng dẫn"
+    "guide": "Xem hướng dẫn",
+    "ruleFile": "Cách viết tệp"
   },
   "page": {
     "description": "Đổi nhiều quy tắc một lần bằng tệp. App kiểm cả tệp, cho xem thay đổi và ảnh hưởng, chỉ áp dụng khi bạn xác nhận.",
