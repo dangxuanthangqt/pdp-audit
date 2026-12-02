@@ -9,7 +9,7 @@
     "descriptionChecked": "{nCollections, plural, other {{collections} collection theo mùa}} ({pdps} PDP) · {nPartB, plural, other {{partB} sản phẩm Odoo}} “{title}” chưa nằm trong collection nào · check lần cuối {checkedAt}",
     "refresh": "Làm mới danh sách và check",
     "export": "Xuất Excel",
-    "intro": "<back>‹ Tất cả các dịp</back> · Làm mới danh sách và check đọc lại lưới sản phẩm live của mỗi collection theo mùa cũ hơn 24 giờ, rồi check các sản phẩm bên dưới từ catalog index. Trang PDP chỉ được mở khi nhãn Flash Sale có thể đổi kết quả giá. Mở từng collection để quét và check sản phẩm riêng của nó.",
+    "intro": "<back>‹ Tất cả các dịp</back> · Nút Làm mới danh sách và check đọc lại danh sách sản phẩm trên lovepop.com của các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ, rồi kiểm tra các sản phẩm bên dưới theo dữ liệu catalog đã có. App chỉ mở trang từng sản phẩm khi nhãn Flash Sale có thể làm đổi kết quả giá. Muốn quét và kiểm tra đầy đủ một collection thì mở collection đó.",
     "partBTitle": "B. Chưa nằm trong collection {title} nào",
     "partBScope": "(dịp Odoo = {title}, đang bán trên site)"
   },
@@ -71,7 +71,10 @@
   "partB": {
     "incompleteTitle": "Danh sách này có thể chưa đầy đủ",
     "incomplete": "{notLoaded, plural, other {{notLoadedShown} danh sách collection theo mùa chưa tải}}. Bấm Làm mới danh sách và check.",
+    "incompleteOnlyStale": "{stale, plural, other {{staleShown} danh sách collection theo mùa cũ hơn 24 giờ}}. Bấm Làm mới danh sách và check.",
     "incompleteStale": "{notLoaded, plural, other {{notLoadedShown} danh sách collection theo mùa chưa tải}} và {stale, plural, other {{staleShown} danh sách cũ hơn 24 giờ}}. Bấm Làm mới danh sách và check.",
-    "notOnSite": "{n, plural, other {{shown} SKU Odoo}} có dịp này không có trong catalog index (không bán trên site, hoặc index cũ): <num>{skus}</num>"
+    "notOnSite": "{n, plural, other {{shown} SKU Odoo}} có dịp này không có trong catalog đã đọc (không bán trên site, hoặc catalog đã cũ): <num>{skus}</num>",
+    "emptyTitle": "Phần B chưa có sản phẩm nào",
+    "emptyDescription": "Mọi sản phẩm Odoo của dịp này đã nằm trong một collection theo mùa, hoặc đã Done (bật Hiện sản phẩm đã Done để xem)."
   }
 }

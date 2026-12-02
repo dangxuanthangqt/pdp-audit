@@ -1,5 +1,5 @@
 // A job button (JobLauncher) and the progress panel it renders under itself (JobProgress: a status line that goes
-// "Đang chờ worker nhận job" → "Đang chạy" → "Hoàn tất" / "Thất bại", then the result or the error).
+// "Đang chờ" → "Đang chạy" → "Hoàn tất" / "Thất bại", then the result or the error).
 
 import type { Locator, Page } from '@playwright/test';
 import { expect } from './e2e-test';

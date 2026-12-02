@@ -46,7 +46,8 @@
       "numCompare": "Giá site bằng giá chuẩn thì <b>Đạt</b>, cao hơn thì <b>Lỗi</b>. Thấp hơn: SKU cũ (số SKU từ 5000 trở xuống) thì <b>Đạt</b>, SKU mới hoặc không xác định được tuổi SKU thì <b>Kiểm thủ công</b>. Không có giá chuẩn cho loại bản quyền của sản phẩm thì <b>Thiếu tham chiếu</b>.",
       "numMethods": "Cột <b>Cách tính giá</b> có tám cách tìm giá chuẩn, từ <b>Giá cố định</b> (một giá non-license, một giá license) tới <b>Theo sản phẩm cùng loại</b> (giá bán gặp nhiều nhất trong nhóm cùng loại trên site), và kết quả từng cách xem ở quy tắc PRICE-REF tương ứng trong <b>Danh mục quy tắc</b>.",
       "numNullPrice": "<b>Chưa xác nhận</b>: chưa ai chốt giá này; <b>Không bán bản này</b>: loại này không bán bản đó. Cả hai đều là không có giá để so, nên sản phẩm loại đó ra <b>Thiếu tham chiếu</b> ở mục giá.",
-      "numExtraPrice": "Dòng có nhãn <b>Kiểm thủ công</b> dưới bảng giá là giá được phép riêng: giá site đúng bằng số đó thì ra <b>Kiểm thủ công</b> thay vì <b>Lỗi</b> (ví dụ Bouquet & Sentiment Card $26). Bảng <b>Biến thể theo tên</b>: tiêu đề có từ khoá như Grand Bouquet thì dùng giá riêng của từ khoá."
+      "numExtraPrice": "Dòng có nhãn <b>Kiểm thủ công</b> dưới bảng giá là giá được phép riêng: giá site đúng bằng số đó thì ra <b>Kiểm thủ công</b> thay vì <b>Lỗi</b> (ví dụ Bouquet & Sentiment Card $26). Bảng <b>Biến thể theo tên</b>: tiêu đề có từ khoá như Grand Bouquet thì dùng giá riêng của từ khoá.",
+      "numSingleItem": "Nhãn <b>Bán một món</b> trên đầu bảng giá: hồ sơ đánh dấu sản phẩm bán từng món; sản phẩm bán theo gói nhiều món thì app không so giá mà ra <b>Kiểm thủ công</b>."
     },
     "states": {
       "ptEmpty": "Không hồ sơ nào khớp nhóm, ô <b>Audit</b> và ô tìm đang chọn. Bỏ bớt bộ lọc hoặc bấm <b>Xóa bộ lọc</b>.",

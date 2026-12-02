@@ -3,18 +3,18 @@
   "description": "How to read a product page: every check row, the Wrong rule box, the image check result, site and Odoo data, history.",
   "purpose": {
     "what": "A close look at one product: every check row unfolded, reporting a wrong rule, grading the image check result, comparing site data with Odoo and seeing the review history.",
-    "from": "Open it by pressing a product name in a collection or an occasion. The <b>Products</b> step of the trail at the top leads to <b>Collections</b>, because the app has no product list of its own."
+    "from": "Open it by pressing a product name in a collection or an occasion. The <b>Collections</b> step of the trail at the top leads to the list of collections, because the app has no product list of its own."
   },
   "blocks": {
     "header": "Opens the product on lovepop.com in a new tab. Next to it are the product name and the SKU · configuration · license line.",
     "inCollections": "The collections that contain this product; press a name to open the collection.",
     "reopenedBanner": "The product was Done but its content changed, so it reopened by itself; the banner lists the changes in English.",
     "fixedBanner": "Lists the checks you set to <b>Fixed</b> that still give <b>Fail</b> on a later check: fix them again on the site or in Odoo, or change the review.",
-    "donePanel": "The product's overall result, the <b>Done</b> button (or <b>Undo Done</b>) and the Done note box, as on the product's first row in a collection. The difference: after Done the product stays on the page.",
+    "donePanel": "The <b>Status</b> box: the product's overall result, the <b>Done</b> button (or <b>Undo Done</b>) and the Done note box, as on the product's first row in a collection. The difference: after Done the product stays on the page.",
     "checksPanel": "A table of every check row of the product, passing rows not folded; the number next to the title is the number of rows.",
-    "imagePanel": "The image check result compared with the product's description, and where you grade whether Claude Code was right or wrong.",
+    "imagePanel": "The image check result compared with the product's description, and where you grade whether Claude Code was right or wrong. When the images have not been checked, the box has only the Pending label and a sentence pointing to the Image check screen.",
     "imagesPanel": "Every image of the product on the site; press one to see it large.",
-    "sitePanel": "The data the app uses: name, SKU, handle, price, compare-at price, stock, Flash Sale, Cover, Inside, description. Only Configuration and License come from Odoo.",
+    "sitePanel": "The data the app uses: name, SKU, handle, price, compare-at price, stock, Flash Sale, Cover, Inside, description. Only Configuration and License come from Odoo, so their names end with (Odoo).",
     "odooPanel": "Every field of the product in the loaded Odoo file, with the field names in English, sorted A→Z; long values scroll inside their box.",
     "historyPanel": "The latest check and the latest review of each row; the row with the newest change is on top."
   },
@@ -44,7 +44,7 @@
   },
   "numbers": {
     "numRows": "17 automatic checks on price, title and description plus 1 image row.",
-    "numWorst": "The label in the <b>Done</b> box is the worst result among all rows, worked out as in a collection.",
+    "numWorst": "The label in the <b>Status</b> box is the worst result among all rows, worked out as in a collection.",
     "numImage": "The image row is <b>Pending</b> before the image check, or when the title, description, Cover, Inside, image list or configuration changed after the check (the reason gives the date of the previous check and its result). <b>Skipped</b> when the configuration is not image-checked; otherwise it is the result Claude Code gave.",
     "numFlash": "Flash Sale shows <b>Yes</b>, <b>No</b>, or <b>Unknown (PDP page not loaded)</b> when the app has not read the product page.",
     "numLicense": "License shows Non-license when no license name could be taken from Odoo.",

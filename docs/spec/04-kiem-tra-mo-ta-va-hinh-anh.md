@@ -269,7 +269,7 @@ vào lại lô kế tiếp. Quét lại mà nội dung không đổi thì kết 
 
 Mục đích: Ảnh trên PDP phải khớp tiêu đề, mô tả, Cover, Inside và cấu hình; Claude Code chấm theo từng collection rồi người dùng đánh giá Đúng hoặc Sai.
 
-Dòng `image_desc` luôn có câu quy tắc `Images match the title, description, Cover/Inside and configuration (docs/IMAGE_DESC_CHECK.md)`. Đoạn "(docs/IMAGE_DESC_CHECK.md)" là một phần chữ app đang hiển thị nên được trích nguyên văn; đổi hay bỏ nó là quyết định của chủ đặc tả và phải sửa đồng thời ở app và ở đây.
+Dòng `image_desc` luôn có câu quy tắc `Images match the title, description, Cover/Inside and configuration`. Bản Python còn ghi thêm " (docs/IMAGE_DESC_CHECK.md)" ở cuối; app bỏ đoạn đó vì người dùng không mở được đường dẫn (quyết định 02/12, [python-deviations.md](../decisions/python-deviations.md) mục 18).
 
 | # | Điều kiện | Trạng thái | Lý do hiển thị |
 |---|---|---|---|

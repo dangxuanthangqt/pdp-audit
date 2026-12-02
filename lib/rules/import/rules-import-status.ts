@@ -17,11 +17,11 @@ export const RULES_IMPORT_ERROR_META_KEY = 'rules_import_error';
 
 const BLOCKS = {
   [RULES_STALE]: {
-    vi: 'Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.',
+    vi: 'Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên và gửi kèm dòng lỗi bên dưới. Trong lúc chờ, app vẫn nạp được file Odoo.',
     technical: (error: string) => `Stored rules cannot be upgraded: ${error} (developer: fix the upgrade step, or restore the latest backup of the database)`,
   },
   [RULES_EMPTY]: {
-    vi: 'Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên hoặc khôi phục bản sao lưu mới nhất.',
+    vi: 'Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên.',
     technical: (error: string) => `Rules seed failed: ${error} (developer: fix rules/rules-seed.json, or restore the latest backup of the database)`,
   },
   [RULE_SCHEMA_TOO_NEW]: {

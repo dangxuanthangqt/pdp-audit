@@ -19,8 +19,11 @@ interface ProductListingProps {
 /** Filters, then one tool row (count left; collapse toggle and page actions right), the product table and the pager at its end, shared by the collection and season pages. The products go to the browser in the compact listing payload. */
 export function ProductListing({ view, filters, toolbarEnd }: ProductListingProps) {
   const t = useTranslations('listing');
+  const tPartB = useTranslations('season.partB');
   const seasonPage = view.kind === 'season';
   const counts = { n: view.total, shown: formatInteger(view.shown_count), total: formatInteger(view.total), page: formatInteger(view.page), pages: formatInteger(view.pages) };
+  // Part B with nothing in it and no filter set: say it is really empty (the filter message would be untrue).
+  const emptyWhenUnfiltered = seasonPage && !filtersToQuery(filters, { page: 1 }) ? { title: tPartB('emptyTitle'), description: tPartB('emptyDescription') } : undefined;
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <Suspense fallback={<Skeleton className="h-24" />}>
@@ -36,6 +39,7 @@ export function ProductListing({ view, filters, toolbarEnd }: ProductListingProp
           </p>
         }
         toolbarEnd={toolbarEnd}
+        emptyWhenUnfiltered={emptyWhenUnfiltered}
       />
       <ListingPager basePath={view.base_url} query={filtersToQuery(filters, { page: 1 })} page={view.page} pages={view.pages} />
     </div>

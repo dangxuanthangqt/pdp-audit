@@ -15,6 +15,12 @@
   "load": {
     "title": "Không đọc được dữ liệu"
   },
+  "notFound": {
+    "title": "Không tìm thấy trang này",
+    "body": "Địa chỉ có thể bị gõ sai, hoặc sản phẩm, dịp hay collection này không còn trong dữ liệu. Thử mở lại từ danh sách.",
+    "home": "Về Dashboard",
+    "collections": "Xem Collections"
+  },
   "rules": {
     "noticeTitle": "Quy tắc đang có lỗi, quét và kiểm tra tạm dừng",
     "noticeBody": "Quét và kiểm tra chạy lại khi quy tắc hợp lệ. Chi tiết (tiếng Anh, theo từng quy tắc và khóa):",

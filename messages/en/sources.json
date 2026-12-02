@@ -16,8 +16,8 @@
     "checkAccess": "Check access to lovepop.com"
   },
   "activeJobs": {
-    "region": "Running jobs",
-    "title": "Running",
+    "region": "Running or queued jobs",
+    "title": "Running or queued",
     "job": "Job #{id}"
   },
   "scan": {

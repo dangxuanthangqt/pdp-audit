@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { CollectionActions, DoneAllPassAction } from '@/components/features/collection-detail/collection-actions';
 import { BubbleTable } from '@/components/features/collection-detail/bubble-table';
@@ -45,8 +46,9 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       <CollectionSummary view={view}>
         <p>
           {t.rich('checkImagesHint', {
-            handle: view.handle,
-            code: (chunks) => <code className="rounded-md bg-surface-hover px-1.5 py-0.5 text-xs text-foreground">{chunks}</code>,
+            link: (chunks) => (
+              <Link href={`/image-check?collection=${encodeURIComponent(view.handle)}`} className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
+            ),
           })}
         </p>
       </CollectionSummary>

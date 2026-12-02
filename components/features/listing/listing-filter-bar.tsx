@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { FilterBar } from '@/components/data-table/filter-bar';
-import { AREAS, ITEMS } from '@/lib/domain/check-items';
+import { AREAS, ITEMS, type Area } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
 import type { FilterField } from '@/lib/ui/url-filters';
 
@@ -19,9 +19,10 @@ interface ListingFilterBarProps {
 export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: ListingFilterBarProps) {
   const t = useTranslations('common');
   const tf = useTranslations('listing.filters');
+  const tArea = useTranslations('common.checkArea');
   const fields = useMemo<FilterField[]>(() => {
     const list: FilterField[] = [
-      { key: 'area', label: tf('area'), type: 'select', options: Object.entries(AREAS).filter(([k]) => seasonPage || k !== 'season').map(([value, label]) => ({ value, label })) },
+      { key: 'area', label: tf('area'), type: 'select', options: (Object.keys(AREAS) as Area[]).filter((k) => seasonPage || k !== 'season').map((value) => ({ value, label: tArea(value) })) },
       { key: 'item', label: tf('item'), type: 'select', searchable: true, options: ITEMS.filter(([, , area]) => seasonPage || area !== 'season').map(([value, label]) => ({ value, label })) },
       { key: 'status', label: tf('status'), type: 'select', options: STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })) },
       {
@@ -46,7 +47,7 @@ export function ListingFilterBar({ configs, seasonPage, hasListingSplit }: Listi
       { key: 'show_done', label: tf('showDone'), type: 'toggle' },
     );
     return list;
-  }, [configs, seasonPage, hasListingSplit, t, tf]);
+  }, [configs, seasonPage, hasListingSplit, t, tf, tArea]);
 
   return <FilterBar fields={fields} />;
 }

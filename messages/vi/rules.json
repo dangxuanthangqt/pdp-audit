@@ -12,8 +12,8 @@
     "staleTitle": "Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng",
     "emptyTitle": "Chưa có quy tắc",
     "message": {
-      "RULES_STALE": "Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên (gửi kèm dòng lỗi bên dưới); nếu cần dùng ngay, khôi phục bản sao lưu mới nhất trong `data\\backups` theo hướng dẫn.",
-      "RULES_EMPTY": "Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên hoặc khôi phục bản sao lưu mới nhất."
+      "RULES_STALE": "Quy tắc đang lưu không dùng được với bản app này nên tạm dừng kiểm tra để tránh chấm sai. Quy tắc đang dùng vẫn xem được ở trang Quy tắc. Hãy báo lập trình viên và gửi kèm dòng lỗi bên dưới. Trong lúc chờ, app vẫn nạp được file Odoo.",
+      "RULES_EMPTY": "Chưa có quy tắc trong cơ sở dữ liệu. Hãy báo lập trình viên."
     }
   },
   "productTypes": {
@@ -151,7 +151,10 @@
       "by_variant_keyword": "Theo từ khoá biến thể",
       "packs": "Các pack",
       "card_bouquet_bundles": "Bundle thiệp + hoa",
-      "title_variants": "Biến thể theo tên"
+      "title_variants": "Biến thể theo tên",
+      "colNonLicense": "Non-license",
+      "colLicense": "License",
+      "singleItem": "Bán một món"
     },
     "nameKind": {
       "patterns": "Mẫu riêng",

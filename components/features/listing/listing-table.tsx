@@ -27,6 +27,8 @@ interface ListingTableProps {
   /** Tool row above the table: left side (the "Đang hiện …" count) and extra actions on the right. */
   toolbarStart?: ReactNode;
   toolbarEnd?: ReactNode;
+  /** Words for an empty table when no filter is set (the default "no product matches the filters" would be untrue then). */
+  emptyWhenUnfiltered?: { title: string; description: string };
 }
 
 /** Product headers and the folded-PASS line span the row; check rows use the columns. */
@@ -35,7 +37,7 @@ const renderFullRow = (r: ListingRow) =>
 // Product rows on the page mint (--surface-hover), apart from the --item-hover a check row takes on hover (I10).
 const rowClassName = (r: ListingRow) => (r.kind === 'product' ? 'bg-surface-hover' : undefined);
 
-export function ListingTable({ products, showDone, label, toolbarStart, toolbarEnd }: ListingTableProps) {
+export function ListingTable({ products, showDone, label, toolbarStart, toolbarEnd, emptyWhenUnfiltered }: ListingTableProps) {
   const tReview = useTranslations('common.review');
   const t = useTranslations('listing');
   const tColumns = useTranslations('listing.columns');
@@ -106,7 +108,7 @@ export function ListingTable({ products, showDone, label, toolbarStart, toolbarE
           getRowClassName={rowClassName}
           stickyFirstColumn
           rowHeight={64}
-          emptyState={<EmptyState title={t('table.emptyTitle')} description={t('table.emptyDescription')} />}
+          emptyState={<EmptyState title={emptyWhenUnfiltered?.title ?? t('table.emptyTitle')} description={emptyWhenUnfiltered?.description ?? t('table.emptyDescription')} />}
         />
         <BulkActionBar selectedCount={selectedCount} actions={actions} onClear={() => setSelection({})} />
       </div>

@@ -22,8 +22,8 @@
     "missingRefs": "Every <b>No reference</b> case grouped by what is missing, so you can send the additions once instead of product by product. Done products are not counted."
   },
   "columns": {
-    "colArea": "The check group that is missing: Price, Name, Description… (names stay in English).",
-    "colMissing": "What is missing, in English: configuration, type, pieces per pack, license, joined with \"·\". When they cannot be combined, it is the reason of the check row.",
+    "colArea": "The check area that is missing: Price, Name, Description…",
+    "colMissing": "What is missing, in English: configuration, type, pieces per pack, license, joined with \"·\", each shown once. When they cannot be combined, it is the reason of the check row.",
     "colSku": "How many products miss exactly that; the grey bar next to the number helps compare rows at a glance. Rows with the most products come first.",
     "colSitePrices": "The prices those products sell at on the site, with the number of products at each price, e.g. two products at $19.",
     "colExamples": "Up to 4 SKUs as examples; press one to open the product page on lovepop.com in a new tab."
@@ -37,9 +37,9 @@
     "allCollections": "Opens Collections; the number is how many collections have a link on the home page. If the home page was never read, it is every published collection.",
     "todoFail": "Opens Collections showing only scanned collections, so you can pick a collection with Fail to work on.",
     "todoManual": "Same as above, for the rows the app cannot decide on its own.",
-    "todoNoRef": "Scrolls down to the Missing reference prices table at the bottom of the page.",
+    "todoNoRef": "Scrolls down to the Missing reference prices table at the bottom of the page. The table says which check area lacks a price or a rule.",
     "todoImages": "Opens the Image check page.",
-    "reopenedLink": "Press a product name in Done reopened because the site changed to open that product, review it, then press <b>Done</b> again; the product leaves this list.",
+    "reopenedLink": "Press a product name in Done reopened because the data changed to open that product, review it, then press <b>Done</b> again; the product leaves this list.",
     "odooValuesLink": "Opens the full list on the Rules page. Then ask the developer to add rules for the new value.",
     "seasonRefresh": "The button of the Priority – upcoming seasons block; see the Season guide."
   },
@@ -59,7 +59,7 @@
     "staleData": "Odoo stale: load a new Odoo file; Catalog or Home page links stale: press <b>Refresh catalog</b>; Holiday calendar stale: press <b>Refresh holiday calendar</b>.",
     "rulesInvalid": "A red banner at the top, the <b>Refresh catalog</b> and <b>Refresh holiday calendar</b> buttons are locked, with the reason under them. Copy the error details to the developer.",
     "emptyMissingRefs": "The Missing reference prices table has no rows: nothing to do here.",
-    "hiddenBlocks": "The new Odoo values banner, the running job card and Done reopened because the site changed only show when they have something; not seeing them is normal.",
+    "hiddenBlocks": "The new Odoo values banner, the running job card and Done reopened because the data changed only show when they have something; not seeing them is normal.",
     "loadError": "The blocks are replaced by one red error line with the reason. Reload the page; if it still fails, send the error to the developer.",
     "exportFailed": "The Excel download failed: press the button once more."
   }

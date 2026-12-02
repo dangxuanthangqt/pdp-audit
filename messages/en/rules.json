@@ -12,8 +12,8 @@
     "staleTitle": "Showing the last good rules, checks paused",
     "emptyTitle": "No rules yet",
     "message": {
-      "RULES_STALE": "The stored rules cannot be used by this app version, so checks are paused to avoid wrong grades. The rules in use can still be viewed on the Rules page. Tell a developer (send the error line below); if you need the app right away, restore the latest backup in `data\\backups` as described in the guide.",
-      "RULES_EMPTY": "There are no rules in the database. Tell a developer or restore the latest backup."
+      "RULES_STALE": "The stored rules cannot be used by this app version, so checks are paused to avoid wrong grades. The rules in use can still be viewed on the Rules page. Tell a developer and send the error line below. Meanwhile the app can still load the Odoo file.",
+      "RULES_EMPTY": "There are no rules in the database. Tell a developer."
     }
   },
   "productTypes": {
@@ -151,7 +151,10 @@
       "by_variant_keyword": "By variant keyword",
       "packs": "Packs",
       "card_bouquet_bundles": "Card + bouquet bundles",
-      "title_variants": "Variants by title"
+      "title_variants": "Variants by title",
+      "colNonLicense": "Non-license",
+      "colLicense": "License",
+      "singleItem": "Single item"
     },
     "nameKind": {
       "patterns": "Own patterns",

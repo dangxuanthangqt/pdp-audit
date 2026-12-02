@@ -16,8 +16,8 @@
     "checkAccess": "Kiểm tra truy cập lovepop.com"
   },
   "activeJobs": {
-    "region": "Job đang chạy",
-    "title": "Đang chạy",
+    "region": "Job đang chạy hoặc đang chờ",
+    "title": "Đang chạy hoặc đang chờ",
     "job": "Job #{id}"
   },
   "scan": {

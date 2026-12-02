@@ -58,7 +58,7 @@ export const SEASON_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
   states: [
     { id: 'incomplete', label: { key: 'season.partB.incompleteTitle' } },
     { id: 'noPartA', label: { key: 'season.partA.empty' }, to: '/guide/rules' },
-    { id: 'emptyB', label: { key: 'listing.table.emptyTitle' } },
+    { id: 'emptyB', label: { key: 'season.partB.emptyTitle' } },
     { id: 'rulesInvalid', label: { key: 'errors.rules.noticeTitle' }, to: '/guide/rules' },
     { id: 'unknownSlug', to: '/season' },
     { id: 'loadError', label: { key: 'errors.load.title' } },

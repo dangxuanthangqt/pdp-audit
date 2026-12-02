@@ -21,7 +21,7 @@ export function ActiveJobs({ ids }: { ids: readonly number[] }) {
   }
   if (!shown.length) return null;
   return (
-    // Panel look (white card, soft shadow, forest-green title) while keeping its own region name "Job đang chạy".
+    // Panel look (white card, soft shadow, forest-green title) while keeping its own region name "Job đang chạy hoặc đang chờ".
     <section aria-label={t('region')} className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card sm:p-5">
       <h2 className="text-lg font-semibold text-heading">{t('title')}</h2>
       {shown.map((id) => (

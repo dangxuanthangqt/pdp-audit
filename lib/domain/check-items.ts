@@ -64,6 +64,7 @@ export const AUTO_CHECK_ITEMS: readonly AutoCheckItem[] = [...PRICE_ITEMS, ...NA
 
 export const AREAS = { price: 'Price', name: 'Name', desc: 'Description', image: 'Image-Description', season: 'Season' } as const;
 export type Area = keyof typeof AREAS;
+export const isArea = (v: unknown): v is Area => typeof v === 'string' && Object.hasOwn(AREAS, v);
 
 /** `views.ITEMS`: (item, label, area) in display order. */
 export const ITEMS: readonly (readonly [CheckItem, string, Area])[] = [

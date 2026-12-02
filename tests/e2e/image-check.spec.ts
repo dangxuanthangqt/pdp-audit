@@ -68,5 +68,5 @@ test('prepare with the CDN stub, refuse a broken results file, import the valid 
   await expect(slot).toContainText(`E2E: the pictured subject is not the one in the title (${failed!.handle})`);
   await expect(slot).toContainText('E2E: the card shows a different subject');
   await page.goto(`/products/${passed!.handle}`);
-  await expect(page.getByRole('region', { name: 'Đúng/Sai ảnh' })).not.toContainText('chưa có kết quả kiểm tra ảnh');
+  await expect(page.getByRole('region', { name: 'Đúng/Sai ảnh' })).not.toContainText('chưa được kiểm tra ảnh');
 });

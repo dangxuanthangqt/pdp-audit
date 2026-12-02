@@ -21,7 +21,7 @@ import type { Filters, ProductRow, ProductView, Signoff } from './types';
 /** `season_gap_row(season)`: Part B products of a season page. */
 export const seasonGapRow = (season: string): BaseRow => ({
   status: MANUAL, reason: `Not yet in any ${season} collection`, site_value: '',
-  rule_text: 'Odoo occasion is this season, but the product is in none of its collections (docs/SEASONS.md)',
+  rule_text: 'Odoo occasion is this season, but the product is in none of its collections',
   basis: [], detail: {}, checked_at: null,
 });
 

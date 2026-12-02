@@ -125,3 +125,7 @@ still holds the original tokens in git history; squash/rewrite before the first 
   samples must come from phase 03 when the worker runs.
 - The 1,581 "scanned" products: only 387 have PDP HTML in the DB (`flash_sale` known); the rest run with `flash_sale=None`,
   exactly as the Python tool did.
+
+- `tests/fixtures/golden/excel-shape.json` was edited by hand on 2026-12-02 (deviation 18 in `docs/decisions/python-deviations.md`): the sentence
+  " (docs/IMAGE_DESC_CHECK.md)" was removed from the image-row reason. If `export-excel-shape.py` regenerates the file, strip that sentence
+  again and update `tests/fixtures/golden/MANIFEST.json` (bytes + sha256), or the workbook comparison under `PARITY_PYTHON_DB` fails.

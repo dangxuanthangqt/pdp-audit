@@ -25,7 +25,7 @@
     },
     "ringLabel": "{percent}% không cần xử lý",
     "ringCaption": "không cần xử lý",
-    "note": "Số liệu tính trên các sản phẩm đã quét và chưa Done."
+    "note": "Tính trên mọi sản phẩm đã quét, kể cả sản phẩm đã Done (Done tính là không cần xử lý)."
   },
   "tiles": {
     "reviewOk": "Review {status}",
@@ -45,11 +45,11 @@
     "manual": "Có dòng Kiểm thủ công",
     "manualHint": "Quy tắc không tự kết luận được",
     "noReference": "Có dòng Thiếu tham chiếu",
-    "noReferenceHint": "Nạp lại file Odoo ở Nguồn dữ liệu",
+    "noReferenceHint": "Thiếu giá tham chiếu trong quy tắc, xem bảng bên dưới",
     "pendingImages": "Kiểm tra ảnh đang chờ"
   },
   "reopened": {
-    "title": "Done bị mở lại vì site đổi",
+    "title": "Done bị mở lại vì dữ liệu đổi",
     "count": "{n, plural, other {{shown} sản phẩm}}",
     "reopenedOn": "mở lại {day}: "
   },

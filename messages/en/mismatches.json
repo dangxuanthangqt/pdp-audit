@@ -13,7 +13,7 @@
     "product": "Product",
     "sku": "SKU",
     "handle": "Handle",
-    "collection": "Collection",
+    "collection": "In collections",
     "detail": "Details"
   },
   "emptyGroup": "No products in this group"

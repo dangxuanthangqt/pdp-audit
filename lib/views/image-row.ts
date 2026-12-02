@@ -10,8 +10,8 @@ import { currentSkipConfigurations, isSkippedConfiguration } from '@/lib/rules/s
 import type { CheckProduct } from '@/lib/domain/product';
 import { imageResultFromColumns, isImageStale, storedImageResult, type StoredImageResult } from '@/lib/signoff/image-staleness';
 
-/** `image_desc.RULE_TEXT`. */
-export const IMAGE_RULE_TEXT = 'Images match the title, description, Cover/Inside and configuration (docs/IMAGE_DESC_CHECK.md)';
+/** `image_desc.RULE_TEXT` without Python's trailing "(docs/IMAGE_DESC_CHECK.md)" (docs/decisions/python-deviations.md entry 18). */
+export const IMAGE_RULE_TEXT = 'Images match the title, description, Cover/Inside and configuration';
 /** `image_desc.CHECK_LABELS`: the six per-aspect verdicts of an image check, in Python order. */
 export const IMAGE_CHECK_LABELS: Readonly<Record<string, string>> = {
   product_type_match: 'Product type', subject_match: 'Subject', cover_text_match: 'Cover text',
