@@ -49,6 +49,20 @@ describe('resolveRuleTargets', () => {
     expect(at('price', 'Not Applicable')).toEqual([]);
   });
 
+  it("every audited profile of the seed: the profile's own price comes before any shared number, whatever the catalog order", () => {
+    const audited = productTypes.filter((p) => p.audited);
+    expect(audited.length).toBeGreaterThan(50);
+    let withProfilePrice = 0;
+    for (const p of audited) {
+      const targets = at('price', p.configuration);
+      if (!targets.some((t) => t.kind === 'profile')) continue;
+      withProfilePrice += 1;
+      expect(targets[0]!.kind, p.configuration).toBe('profile');
+      expect(targets.filter((t) => t.kind === 'profile'), p.configuration).toHaveLength(1);
+    }
+    expect(withProfilePrice).toBeGreaterThan(50);
+  });
+
   it('every catalog item resolves without throwing, for every real profile', () => {
     const items = new Set(catalog.flatMap((r) => r.check_items));
     for (const p of productTypes) for (const item of items) expect(() => at(item, p.configuration)).not.toThrow();

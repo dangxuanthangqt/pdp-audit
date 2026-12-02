@@ -2,6 +2,7 @@
 
 import { AlertTriangle, Ban, ChevronDown, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { EditRuleChip } from '@/components/features/rules-edit/rule-links/edit-rule-chip';
 import { AutosaveNote } from '@/components/features/shared/autosave-note';
 import { ResultChangedBadge } from '@/components/status/review-badge';
 import { ReviewStatusSelect } from '@/components/status/review-status-select';
@@ -35,19 +36,25 @@ export function CheckSiteCell({ row }: { row: ProductRow }) {
   return <span className="wrap-anywhere">{row.site_value || '–'}</span>;
 }
 
-/** The rule text (or the Odoo title with the expected characters marked) and its "Chi tiết"; a row whose detail the page left out (`detail_deferred`) loads it when opened. */
-export function CheckRuleCell({ handle, row }: { handle: string; row: ProductRow }) {
+/**
+ * The rule text (or the Odoo title with the expected characters marked) and its "Chi tiết" (a row whose detail the page left out,
+ * `detail_deferred`, loads it when opened), then where to edit that rule when the page gave links for the row.
+ */
+export function CheckRuleCell({ handle, configuration, row }: { handle: string; configuration: string; row: ProductRow }) {
   const diff = checkTitleDiff(row);
   return (
-    <div lang="en" className="flex flex-col gap-1 text-xs text-muted-foreground">
-      {diff ? (
-        <span>
-          Odoo: <span className="text-foreground"><TitleDiffText ops={diff} side="odoo" /></span>
-        </span>
-      ) : (
-        <span className="wrap-anywhere">{row.rule_text || '–'}</span>
-      )}
-      {row.detail_deferred ? <DeferredCheckDetails handle={handle} item={row.item} /> : <CheckDetails row={row} />}
+    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+      <div lang="en" className="flex flex-col gap-1">
+        {diff ? (
+          <span>
+            Odoo: <span className="text-foreground"><TitleDiffText ops={diff} side="odoo" /></span>
+          </span>
+        ) : (
+          <span className="wrap-anywhere">{row.rule_text || '–'}</span>
+        )}
+        {row.detail_deferred ? <DeferredCheckDetails handle={handle} item={row.item} /> : <CheckDetails row={row} />}
+      </div>
+      <EditRuleChip configuration={configuration} item={row.item} status={row.status} />
     </div>
   );
 }

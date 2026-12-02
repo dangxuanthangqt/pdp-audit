@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { SEVERITY, type CheckStatus } from '@/lib/checks/model';
 import { ITEM_AREA, ITEM_LABEL, type CheckItem } from '@/lib/domain/check-items';
+import type { RuleLinkMap } from '@/lib/rules/locate/rule-links-for-rows';
 import { CollectionView, Dashboard, ProductDetail, ProductRow, ProductView, SeasonView, type Dashboard as DashboardDto } from '@/lib/views/types';
 
 const GOLDEN = path.resolve(process.cwd(), 'tests/fixtures/golden');
@@ -55,21 +56,23 @@ export function goldenProducts(count = 111): ProductView[] {
   });
 }
 
-export function collectionView(products: ProductView[], over: Record<string, unknown> = {}) {
-  return CollectionView.parse({
+/** What `loadCollection` returns: the read model plus the rule links of its rows (none unless a test gives some). */
+export function collectionView(products: ProductView[], over: Record<string, unknown> = {}, ruleLinks: RuleLinkMap = {}) {
+  return { ...CollectionView.parse({
     kind: 'collection', base_url: '/collections/holiday-card-packs', handle: 'holiday-card-packs', title: 'Holiday Card Packs',
     url: 'https://www.lovepop.com/collections/holiday-card-packs', scanned: true, last_scanned_at: '2026-11-17T14:21:17', constructor_id: 'holiday-card-packs',
     grid_count: products.length, shopify_count: products.length, grid_error: null, children: [], children_source: null,
     total: products.length, done: 0, with_issues: products.filter((p) => p.worst !== 'PASS').length, shown_count: products.length, products, page: 1, pages: 1,
     configs: [...new Set(products.map((p) => p.configuration))].sort(), all_pass_keys: products.filter((p) => p.worst === 'PASS' || p.worst === 'SKIPPED').map((p) => p.key),
     grid_only: 0, shopify_only: 0, ...over,
-  });
+  }), ruleLinks };
 }
 
-export function productDetail(handle?: string) {
+/** What `loadProduct` returns: the read model plus the rule links of its rows (none unless a test gives some). */
+export function productDetail(handle?: string, ruleLinks: RuleLinkMap = {}) {
   const p = goldenProducts(111).find((x) => !handle || x.handle === handle)!;
   const g = golden().products.find((x) => x.handle === p.handle)!;
-  return ProductDetail.parse({ ...p, odoo: g.odoo, collections: [{ handle: 'holiday-card-packs', title: 'Holiday Card Packs' }] });
+  return { ...ProductDetail.parse({ ...p, odoo: g.odoo, collections: [{ handle: 'holiday-card-packs', title: 'Holiday Card Packs' }] }), ruleLinks };
 }
 
 const summary = (occasion: string, slug: string, products: ProductView[]) => ({

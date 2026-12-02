@@ -19,6 +19,7 @@ import SeasonIndexPage from '@/app/(pages)/season/page';
 import SeasonPage from '@/app/(pages)/season/[slug]/page';
 import { mockFetch } from './fetch-mock';
 import { collectionView, dashboard, goldenProducts, productDetail, seasonView } from './fixtures';
+import { ruleLinkKey, type RuleLinkMap } from '@/lib/rules/locate/rule-links-for-rows';
 import { currentSearch } from './navigation-mock';
 import { renderPageUi, seriousViolations, setupVirtualViewport } from './render-helpers';
 
@@ -37,6 +38,13 @@ setupVirtualViewport(1600);
 const products = goldenProducts(30);
 const mounted = (node: ReactNode) => renderPageUi(h('div', null, node));
 const search = (sp: Record<string, string> = {}) => Promise.resolve(sp);
+/** Links for the first FAIL row of a product that has a configuration: one profile place, so the page shows "Sửa quy tắc này: Giá của …". */
+function linksForFailingRow(candidates: readonly { configuration: string; rows: readonly { item: string; status: string }[] }[]) {
+  const product = candidates.find((p) => p.configuration && p.rows.some((r) => r.status === 'FAIL'))!;
+  const item = product.rows.find((r) => r.status === 'FAIL')!.item;
+  const ruleLinks: RuleLinkMap = { [ruleLinkKey(product.configuration, item)]: [{ kind: 'profile', unit: 'some-profile', field: 'price', ruleId: 'R-1' }] };
+  return { ruleLinks, name: `Sửa quy tắc này: Giá của ${product.configuration}` };
+}
 const noViolations = async (container: HTMLElement) => expect(await seriousViolations(container)).toEqual([]);
 
 beforeEach(() => {
@@ -142,6 +150,19 @@ describe('Collection detail', () => {
     await noViolations(view.container);
   });
 
+  it('passes the rule links of the loader to the table: a FAIL row gets its "Sửa quy tắc này" chip', async () => {
+    const { ruleLinks, name } = linksForFailingRow(products);
+    vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products, {}, ruleLinks)));
+    mounted(await CollectionPage({ params: params(), searchParams: search() }));
+    expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
+  });
+
+  it('shows no chip when the loader gives no links', async () => {
+    vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products)));
+    mounted(await CollectionPage({ params: params(), searchParams: search() }));
+    expect(screen.queryAllByRole('link', { name: /^Sửa quy tắc này/ })).toHaveLength(0);
+  });
+
   it('puts the active filters into the Excel link and keeps the page param out of it', async () => {
     vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products)));
     mounted(await CollectionPage({ params: params(), searchParams: search({ issues: '1', status: 'FAIL', page: '2' }) }));
@@ -195,6 +216,15 @@ describe('Product detail', () => {
     expect(screen.getByRole('link', { name: 'Holiday Card Packs' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
     await noViolations(view.container);
+  });
+
+  it('passes the rule links of the loader to the checks table: a FAIL row gets its "Sửa quy tắc này" chip', async () => {
+    const base = productDetail();
+    const rows = base.rows.map((r, i) => (i === 0 ? { ...r, status: 'FAIL' as const } : r));
+    const { ruleLinks, name } = linksForFailingRow([{ configuration: base.configuration, rows }]);
+    vi.mocked(loadProduct).mockResolvedValue(ok({ ...base, rows, ruleLinks }));
+    mounted(await ProductPage({ params: Promise.resolve({ handle: base.handle }) }));
+    expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
   });
 
   it('warns when a product reopened after Done and when a Fixed row still fails', async () => {
@@ -283,6 +313,14 @@ describe('Mismatches', () => {
     expect(screen.getByRole('link', { name: 'No Odoo' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Grid One' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Có trên site, không có trong Odoo (1)' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('says under the same-title group that its rule is fixed in the app, with no rule column or button', async () => {
+    vi.mocked(loadMismatches).mockResolvedValue(ok(groups));
+    mounted(await MismatchesPage({ searchParams: search() }));
+    expect(screen.getAllByText('Quy tắc tên trùng là cố định trong app; hãy đổi tên sản phẩm.')).toHaveLength(1);
+    expect(screen.queryByRole('columnheader', { name: 'Quy tắc' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Sửa quy tắc này/ })).toBeNull();
   });
 
   it('does not list SKUs that exist only in Odoo (the groups are exactly the four kinds)', async () => {

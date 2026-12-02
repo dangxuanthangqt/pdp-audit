@@ -10,7 +10,7 @@
     "gridOnly": "Shoppers see the product on the live collection page, but in Shopify the product is not in that collection.",
     "shopifyOnly": "The other way round: the product is in the collection in Shopify but does not show on the live collection page.",
     "notInOdoo": "A product on the site has no SKU, or its SKU is not in the Odoo file in use. This product's checks that need Odoo come out as Manual check or Skipped.",
-    "duplicateTitle": "A product whose title is the same as another product's on the site (ignoring case, spaces and quote style). These are the Fail rows of the duplicate title check.",
+    "duplicateTitle": "A product whose title is the same as another product's on the site (ignoring case, spaces and quote style). These are the Fail rows of the duplicate title check. That rule is fixed in the app, so the fix is to rename the product.",
     "groupPanel": "One frame per group: the group's name, its number of products, a line of description in English, then the table."
   },
   "columns": {

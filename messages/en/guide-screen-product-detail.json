@@ -21,7 +21,7 @@
   "columns": {
     "colCheck": "The check's name, as in the collection table.",
     "colSite": "Same as the column of the same name in a collection.",
-    "colRule": "Same as the column of the same name in a collection, with <b>Details</b>.",
+    "colRule": "Same as the column of the same name in a collection, with <b>Details</b>. A row with the status Fail, Manual check or No reference also has an <b>Edit this rule</b> button that opens that rule's own box in the edit screen; when the rule can be edited in several places the most specific one comes first and the others sit in the list that opens below it. A rule fixed in the app shows only a small line of text, no button.",
     "colResult": "Same as the column of the same name in a collection.",
     "colReview": "Choose a review, saved at once; exactly as in a collection, and shown in every collection that has this product.",
     "colNote": "A note for the row, saved automatically as in a collection.",

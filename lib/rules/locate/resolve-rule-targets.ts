@@ -16,7 +16,7 @@ export type RuleTarget =
   | { readonly kind: 'new-profile'; readonly configuration: string; readonly ruleId: string };
 
 export interface RuleTargetSource {
-  /** In catalog order (area, then order): the order of the targets follows it. */
+  /** In catalog order (area, then order): within a kind, the order of the targets follows it. */
   readonly catalog: readonly CatalogRule[];
   readonly productTypes: readonly Pick<ProductType, 'configuration' | 'audited' | 'price'>[];
 }
@@ -46,5 +46,6 @@ export function resolveRuleTargets(input: { checkItem: string; configuration: st
       targets.set(key, field.kind === 'profile' ? { kind: 'profile', unit: slug, field: field.field, ruleId: rule.id } : { kind: 'shared', unit: field.unit, field: field.field, ruleId: rule.id });
     }
   }
-  return [...targets.values()];
+  // The profile's own field before a shared setting. `sort` is stable, so the catalog order holds within each kind.
+  return [...targets.values()].sort((a, b) => Number(a.kind === 'shared') - Number(b.kind === 'shared'));
 }
