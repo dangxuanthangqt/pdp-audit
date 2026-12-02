@@ -16,6 +16,7 @@
   },
   "table": {
     "label": "Collection list",
+    "reportedByShopify": "Reported by Shopify",
     "columns": {
       "title": "Name",
       "handle": "Handle",

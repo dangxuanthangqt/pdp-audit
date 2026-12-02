@@ -16,6 +16,7 @@
   },
   "table": {
     "label": "Danh sách collection",
+    "reportedByShopify": "Shopify báo",
     "columns": {
       "title": "Tên",
       "handle": "Handle",

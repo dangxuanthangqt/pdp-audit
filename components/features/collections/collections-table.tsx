@@ -33,7 +33,14 @@ const buildColumns = (now: Date, t: Translate) => col.columns([
     ),
   }),
   col.accessor('handle', { header: t('columns.handle'), cell: (i) => <span className="num text-xs text-muted-foreground">{i.getValue()}</span> }),
-  col.accessor((c) => c.products ?? -1, { id: 'products', header: t('columns.products'), cell: ({ row: { original: c } }) => num(c.products) }),
+  col.accessor((c) => c.products ?? -1, { id: 'products', header: t('columns.products'), cell: ({ row: { original: c } }) => (
+    c.products_reported ? (
+      <span className="block text-right">
+        {num(c.products)}
+        <span className="block text-xs text-muted-foreground">{t('reportedByShopify')}</span>
+      </span>
+    ) : num(c.products)
+  ) }),
   // Right after "Sản phẩm": an unscanned row says why its counts are empty without scrolling sideways.
   col.accessor((c) => c.last_scanned_at, {
     id: 'scanned',

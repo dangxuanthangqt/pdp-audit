@@ -66,7 +66,7 @@ export function collectionsOverview(h: DbHandle) {
     const loaded = Boolean(c.membersRefreshedAt || isScanned);
     const row: DashboardCollection = {
       handle: c.handle, title: c.title || c.handle, url: collectionUrl(c.handle), products: loaded ? hs.length : c.reportedCount,
-      scanned: isScanned, last_scanned_at: c.lastScannedAt || '', on_site: Boolean(c.onSite) || !linksKnown, via: via[c.handle] ?? null,
+      products_reported: !loaded && c.reportedCount != null, scanned: isScanned, last_scanned_at: c.lastScannedAt || '', on_site: Boolean(c.onSite) || !linksKnown, via: via[c.handle] ?? null,
     };
     if (!isScanned) return row;
     const active = hs.filter((x) => !done.isDoneHandle(x));
