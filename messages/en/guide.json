@@ -80,7 +80,7 @@
       "action": "online scans will fail for now; scan with the data already downloaded: tick <b>Offline (use cache)</b> next to <b>Scan</b> on Data sources · Jobs, or press <b>Scan offline (cached)</b> inside a collection. Or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
     },
     "jobQueued": {
-      "seen": "a job stays at <b>Waiting for the worker</b>.",
+      "seen": "a job stays at <b>Queued</b>.",
       "action": "the background job runner is not running; ask the person in charge to restart the app."
     },
     "offline": {
@@ -93,7 +93,7 @@
     },
     "rulesInvalid": {
       "seen": "the banner <b>The rules have errors, scans and checks are paused</b>, and the scan buttons are locked.",
-      "action": "copy the <b>Error details</b> and send them to the developer; scan again once the rules are fixed."
+      "action": "copy the English error lines in the grey box under the banner and send them to the developer; scan again once the rules are fixed."
     },
     "rulesStale": {
       "seen": "the Rules page says <b>Showing the last good rules, checks paused</b>.",
@@ -122,6 +122,10 @@
     "loadProblem": {
       "seen": "<b>Could not read the data</b> or <b>Something went wrong while showing this page</b>.",
       "action": "reload the page (or press <b>Try again</b>); if it still fails, send the error text on the page to the developer."
+    },
+    "notFound": {
+      "seen": "<b>Page not found</b>.",
+      "action": "check the address, or open the product or occasion again from a list in the app."
     }
   },
   "openScreen": "Open screen",

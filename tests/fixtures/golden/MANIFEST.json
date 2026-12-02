@@ -29,8 +29,8 @@
       "sha256": "ed00de24f71c0ac2b23d646777d16dab9159bec12a68188a05bd3b6ac378d858"
     },
     "tests/fixtures/golden/excel-shape.json": {
-      "bytes": 240480,
-      "sha256": "1d310e2af342bad40ec39b820debe0dbc0f649c313de7d3c5aa44a3d54f8b106"
+      "bytes": 239805,
+      "sha256": "ce98727de66d89264f26ec2d7c48e275ba3cc6e2581c526d3999a9395e55c9af"
     },
     "tests/fixtures/golden/html-samples-small/collection/funny-thanksgiving-cards.html": {
       "bytes": 634934,

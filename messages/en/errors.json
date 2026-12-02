@@ -15,6 +15,12 @@
   "load": {
     "title": "Could not read the data"
   },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may be mistyped, or this product, occasion or collection is no longer in the data. Try opening it again from a list.",
+    "home": "Back to Dashboard",
+    "collections": "View Collections"
+  },
   "rules": {
     "noticeTitle": "The rules have errors, scans and checks are paused",
     "noticeBody": "Scans and checks run again once the rules are valid. Details, per rule and key:",

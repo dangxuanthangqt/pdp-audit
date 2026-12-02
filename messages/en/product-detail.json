@@ -5,10 +5,11 @@
   "reopened": "Changed since Done on {day}",
   "fixedStillFailing": "Some rows are marked Fixed, but the latest check still fails",
   "images": "Images",
-  "done": "Done",
+  "done": "Status",
   "imageCheck": {
     "title": "Image verdicts",
-    "none": "This product has no image check result yet."
+    "none": "This product has not had an image check yet. Prepare it and import the result on the Image check screen.",
+    "stale": "The product's images or text changed since the last image check. Check it again on the Image check screen."
   },
   "checks": {
     "title": "Checks",
@@ -37,8 +38,8 @@
       "name": "Name",
       "sku": "SKU",
       "handle": "Handle",
-      "configuration": "Configuration",
-      "license": "License",
+      "configuration": "Configuration (Odoo)",
+      "license": "License (Odoo)",
       "price": "Price",
       "compareAt": "Compare-at price",
       "stock": "Stock",

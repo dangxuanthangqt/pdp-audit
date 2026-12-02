@@ -16,6 +16,13 @@
     "saved": "Review saved",
     "saveFailed": "Could not save the review"
   },
+  "checkArea": {
+    "price": "Price",
+    "name": "Name",
+    "desc": "Description",
+    "image": "Image-Description",
+    "season": "Season"
+  },
   "relativeTime": {
     "justNow": "just now",
     "minutes": "{n, plural, one {{shown} minute ago} other {{shown} minutes ago}}",
@@ -61,7 +68,7 @@
   },
   "job": {
     "status": {
-      "queued": "Waiting for the worker",
+      "queued": "Queued",
       "running": "Running",
       "done": "Done",
       "failed": "Failed"

@@ -1,5 +1,5 @@
 {
-  "checkImagesHint": "To check the images against the description, type in Claude Code: <code>/check-images {handle}</code>",
+  "checkImagesHint": "To check the images against the description, <link>open Image check</link> for this collection, press Prepare, then follow the steps.",
   "notScanned": {
     "title": "This collection is not scanned yet",
     "description": "Press Scan collection above (about 1 second per product)."
@@ -10,8 +10,8 @@
     "scanOffline": "Scan offline (cached)",
     "export": "Export Excel",
     "doneAllPass": "Done all Pass products ({shown})",
-    "doneAllPassTitle": "{n, plural, one {Mark {shown} product Done?} other {Mark {shown} products Done?}}",
-    "doneAllPassDescription": "Only products with no Fail, Manual check or No reference result and no Needs fix review. Each product can be undone.",
+    "doneAllPassTitle": "{n, plural, one {Mark {shown} product in the whole collection Done?} other {Mark {shown} products in the whole collection Done?}}",
+    "doneAllPassDescription": "Ignores the filters you set. Only products with no Fail, Manual check or No reference result and no Needs fix review. Each product can be undone.",
     "doneAllPassConfirm": "Mark Done",
     "doneAllPassDone": "{n, plural, one {Marked {shown} product Done} other {Marked {shown} products Done}}"
   },

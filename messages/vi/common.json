@@ -16,6 +16,13 @@
     "saved": "Đã lưu review",
     "saveFailed": "Không lưu được review"
   },
+  "checkArea": {
+    "price": "Giá",
+    "name": "Tên",
+    "desc": "Mô tả",
+    "image": "Ảnh so với mô tả",
+    "season": "Mùa vụ"
+  },
   "relativeTime": {
     "justNow": "vừa xong",
     "minutes": "{n, plural, other {{shown} phút trước}}",
@@ -61,7 +68,7 @@
   },
   "job": {
     "status": {
-      "queued": "Đang chờ worker nhận job",
+      "queued": "Đang chờ",
       "running": "Đang chạy",
       "done": "Hoàn tất",
       "failed": "Thất bại"

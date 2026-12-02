@@ -3,18 +3,18 @@
   "description": "Đọc trang một sản phẩm: mọi dòng check, ô Quy tắc sai, kết quả kiểm tra ảnh, dữ liệu site và Odoo, lịch sử.",
   "purpose": {
     "what": "Xem kỹ một sản phẩm: mọi dòng check không gom, báo quy tắc sai, chấm kết quả kiểm tra ảnh, so dữ liệu site với Odoo và xem lịch sử review.",
-    "from": "Mở bằng cách bấm tên sản phẩm trong một collection hoặc một dịp. Mục <b>Sản phẩm</b> trên đường dẫn đầu trang đưa về <b>Collections</b>, vì app không có danh sách sản phẩm riêng."
+    "from": "Mở bằng cách bấm tên sản phẩm trong một collection hoặc một dịp. Mục <b>Collections</b> trên đường dẫn đầu trang đưa về danh sách collection, vì app không có danh sách sản phẩm riêng."
   },
   "blocks": {
     "header": "Mở sản phẩm trên lovepop.com ở tab mới. Cạnh đó là tên sản phẩm và dòng SKU · cấu hình · license.",
     "inCollections": "Các collection có sản phẩm này; bấm tên để mở collection.",
     "reopenedBanner": "Sản phẩm từng Done nhưng nội dung đã đổi nên tự mở lại; băng liệt kê thay đổi bằng tiếng Anh.",
     "fixedBanner": "Liệt kê các check bạn đã chọn <b>Đã sửa</b> mà lần check sau vẫn <b>Lỗi</b>: sửa lại trên site hoặc trong Odoo, hoặc đổi review.",
-    "donePanel": "Kết quả chung của sản phẩm, nút <b>Done</b> (hoặc <b>Hoàn tác Done</b>) và ô ghi chú Done, như ở dòng đầu sản phẩm trong collection. Khác ở chỗ Done xong sản phẩm vẫn nằm trên trang.",
+    "donePanel": "Khung <b>Tình trạng</b>: kết quả chung của sản phẩm, nút <b>Done</b> (hoặc <b>Hoàn tác Done</b>) và ô ghi chú Done, như ở dòng đầu sản phẩm trong collection. Khác ở chỗ Done xong sản phẩm vẫn nằm trên trang.",
     "checksPanel": "Bảng mọi dòng check của sản phẩm, không gom dòng đạt; số bên cạnh tiêu đề là số dòng.",
-    "imagePanel": "Kết quả kiểm tra ảnh so với mô tả của sản phẩm, và chỗ bạn chấm Claude Code đúng hay sai.",
+    "imagePanel": "Kết quả kiểm tra ảnh so với mô tả của sản phẩm, và chỗ bạn chấm Claude Code đúng hay sai. Chưa kiểm tra ảnh thì khung chỉ có nhãn Chờ xử lý và một câu chỉ sang màn Kiểm tra ảnh.",
     "imagesPanel": "Mọi ảnh của sản phẩm trên site; bấm một ảnh để xem lớn.",
-    "sitePanel": "Dữ liệu app đang dùng: tên, SKU, handle, giá bán, giá gạch, tồn kho, Flash Sale, Cover, Inside, mô tả. Riêng Configuration và License lấy từ Odoo.",
+    "sitePanel": "Dữ liệu app đang dùng: tên, SKU, handle, giá bán, giá gạch, tồn kho, Flash Sale, Cover, Inside, mô tả. Riêng Configuration và License lấy từ Odoo nên có chữ (Odoo) sau tên.",
     "odooPanel": "Mọi trường của sản phẩm trong file Odoo đang nạp, giữ tên trường tiếng Anh, xếp A→Z; giá trị dài thì cuộn trong ô.",
     "historyPanel": "Lần check gần nhất và lần review gần nhất của từng dòng; dòng có thay đổi mới nhất nằm trên cùng."
   },
@@ -44,7 +44,7 @@
   },
   "numbers": {
     "numRows": "17 check tự động về giá, tên, mô tả cộng 1 dòng ảnh.",
-    "numWorst": "Nhãn ở khung <b>Done</b> là kết quả xấu nhất trong mọi dòng, cách tính như trong collection.",
+    "numWorst": "Nhãn ở khung <b>Tình trạng</b> là kết quả xấu nhất trong mọi dòng, cách tính như trong collection.",
     "numImage": "Dòng ảnh là <b>Chờ xử lý</b> khi chưa kiểm tra ảnh, hoặc khi tên, mô tả, Cover, Inside, danh sách ảnh hay cấu hình đã đổi sau lần kiểm tra (lý do ghi ngày lần trước và kết quả cũ). <b>Bỏ qua</b> khi cấu hình không thuộc diện kiểm ảnh; còn lại là kết quả Claude Code chấm.",
     "numFlash": "Flash Sale ghi <b>Có</b>, <b>Không</b>, hoặc <b>Chưa rõ (chưa tải trang PDP)</b> khi app chưa đọc trang sản phẩm.",
     "numLicense": "License ghi Non-license khi không lấy được tên license từ Odoo.",

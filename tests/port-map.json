@@ -11,6 +11,11 @@
       "ts": "data-odoo-and-scan.test.ts: r[1].flash_sale toBe(true); the raw column is still asserted as 1 / 0 by raw SELECTs in test_catalog_refresh_keeps_pdp_fields_and_reviews",
       "why": "collectionRows returns the TS product contract, which types flash_sale as boolean (lib/domain/product.ts, drizzle integer mode 'boolean'); the stored value is unchanged"
     },
+    "tests/test_web.py::test_pages_render": {
+      "python": "tests/test_web.py:170 asserts \"/check-images xmas\" in r.text (the collection page tells the user to type that Claude Code command)",
+      "ts": "web-routes-and-pages.test.ts asserts the page contains href=\"/image-check?collection=xmas\": the hint is a link to the Image check screen with the collection chosen",
+      "why": "UI-text fixes 2026-12-02 row 12: the Image check screen has Prepare and Import, so the page links to it instead of naming a command (the command text still shows in the check table, as data)"
+    },
     "tests/test_naming.py::test_spelling": {
       "python": "tests/test_naming.py:158 @pytest.mark.skipif(SPELL is None, reason='pyspellchecker not installed')",
       "ts": "no skip: the spell checker is a dependency of the TS port, so the test always runs",

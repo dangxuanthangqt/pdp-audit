@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <PageHeader
         title={product.title}
-        crumbs={detailCrumbs({ label: tSection('products'), href: '/collections' }, product.title, (key) => tSection(key))}
+        crumbs={detailCrumbs({ label: tSection('collections'), href: '/collections' }, product.title, (key) => tSection(key))}
         description={`SKU ${product.sku || '–'} · ${product.configuration || '–'} · ${product.license || '–'}`}
         actions={
           <a href={product.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">

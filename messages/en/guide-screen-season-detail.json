@@ -6,7 +6,7 @@
     "summary": "The line under the title: the number of part A collections, their total products (PDP), the number of part B products and the last part B check."
   },
   "blocks": {
-    "intro": "The small paragraph under the title sums up the refresh button; the link at its start goes back to the list of occasions.",
+    "intro": "The small paragraph under the title sums up the refresh button (it reads again the seasonal collections never read or read over 24 hours ago); the link at its start goes back to the list of occasions.",
     "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle.",
     "partB": "The part B product list, the same kind of table as in a collection (filters, review, Done). Only the points under Columns differ.",
     "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last catalog read did not find on the site (no longer on sale, or the catalog is old). Up to 15 SKUs are listed."
@@ -37,7 +37,7 @@
   "states": {
     "incomplete": "A part A collection's list is not loaded or older than 24 hours: part B may miss products or have extra ones. Press <b>Refresh lists and check</b>.",
     "noPartA": "No collection matches the occasion's keywords: every Odoo product of the occasion is in part B.",
-    "emptyB": "When part B has no products, the table shows this sentence too, even with no filter set.",
+    "emptyB": "When part B has no products and no filter is set, the table shows <b>Part B has no products</b>; when a filter leaves no product, the table says <b>No product matches the filters</b>.",
     "rulesInvalid": "The <b>Refresh lists and check</b> button is locked until the rules are valid.",
     "unknownSlug": "An address that is not an occasion's name shows a not-found page; open the occasion from Season.",
     "loadError": "Reload the page; if it still fails, send the error to the developer."

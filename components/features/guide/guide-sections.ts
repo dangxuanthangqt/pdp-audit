@@ -109,7 +109,7 @@ export const GUIDE_OTHER_LABELS: readonly {
 
 /** Problems seen in the app (`guide.problems.<id>.{seen,action}`) and the page where they are handled. */
 export const GUIDE_PROBLEMS: readonly {
-  id: 'blocked' | 'jobQueued' | 'offline' | 'jobFailed' | 'rulesInvalid' | 'rulesStale' | 'odooRefused' | 'odooNewValues' | 'staleData' | 'imageImportRefused' | 'saveFailed' | 'loadProblem';
+  id: 'blocked' | 'jobQueued' | 'offline' | 'jobFailed' | 'rulesInvalid' | 'rulesStale' | 'odooRefused' | 'odooNewValues' | 'staleData' | 'imageImportRefused' | 'saveFailed' | 'loadProblem' | 'notFound';
   to?: GuideTarget;
 }[] = [
   { id: 'blocked', to: { href: '/sources#rate-limits', section: 'sources' } },
@@ -124,4 +124,5 @@ export const GUIDE_PROBLEMS: readonly {
   { id: 'imageImportRefused', to: { href: '/image-check', section: 'imageCheck' } },
   { id: 'saveFailed' },
   { id: 'loadProblem' },
+  { id: 'notFound' },
 ];

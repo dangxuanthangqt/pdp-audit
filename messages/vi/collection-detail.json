@@ -1,5 +1,5 @@
 {
-  "checkImagesHint": "Để chạy kiểm tra ảnh so với mô tả, gõ trong Claude Code: <code>/check-images {handle}</code>",
+  "checkImagesHint": "Muốn kiểm tra ảnh so với mô tả: <link>mở màn Kiểm tra ảnh</link> cho collection này, bấm Chuẩn bị rồi làm theo các bước.",
   "notScanned": {
     "title": "Collection này chưa được quét",
     "description": "Bấm Quét collection ở trên (khoảng 1 giây mỗi sản phẩm)."
@@ -10,8 +10,8 @@
     "scanOffline": "Quét offline (dùng cache)",
     "export": "Xuất Excel",
     "doneAllPass": "Done mọi sản phẩm PASS ({shown})",
-    "doneAllPassTitle": "{n, plural, other {Đánh dấu Done {shown} sản phẩm?}}",
-    "doneAllPassDescription": "Chỉ các sản phẩm không có lỗi, kiểm thủ công hay thiếu tham chiếu và không có review Cần sửa. Có thể hoàn tác từng sản phẩm.",
+    "doneAllPassTitle": "{n, plural, other {Đánh dấu Done {shown} sản phẩm của cả collection?}}",
+    "doneAllPassDescription": "Không theo bộ lọc đang chọn. Chỉ các sản phẩm không có lỗi, kiểm thủ công hay thiếu tham chiếu và không có review Cần sửa. Có thể hoàn tác từng sản phẩm.",
     "doneAllPassConfirm": "Đánh dấu Done",
     "doneAllPassDone": "{n, plural, other {Đã đánh dấu Done {shown} sản phẩm}}"
   },

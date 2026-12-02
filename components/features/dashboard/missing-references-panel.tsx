@@ -4,7 +4,7 @@ import { EnglishTerm, Panel } from '@/components/features/shared/panel';
 import { ArrowUpRight } from 'lucide-react';
 import { LINK_CHIP, LINK_CHIP_EXTERNAL } from '@/components/ui/link-chip-classes';
 import { formatInteger } from '@/i18n/format-integer';
-import { AREAS } from '@/lib/domain/check-items';
+import { isArea } from '@/lib/domain/check-items';
 import type { MissingReference } from '@/lib/views/types';
 
 /** The product page on the configured storefront (`storefrontUrl` = LOVEPOP_BASE_URL, with or without a trailing slash). */
@@ -12,11 +12,26 @@ export const productPageUrl = (storefrontUrl: string, handle: string): string =>
   `${storefrontUrl.replace(/\/+$/, '')}/products/${encodeURIComponent(handle)}`;
 
 /**
+ * The "what is missing" text with each piece between " · " once (case ignored; the first spelling stays): several parts of
+ * one result can carry the same word ("Assorted Pack · Assorted Pack · … non-license · non-license"). Display only, the
+ * groups are still made from the full text (lib/views/missing-references.ts).
+ */
+export function dedupeMissingWhat(what: string): string {
+  const seen = new Set<string>();
+  return what
+    .split(' · ')
+    .map((part) => part.trim())
+    .filter((part) => part && !seen.has(part.toLowerCase()) && seen.add(part.toLowerCase()))
+    .join(' · ');
+}
+
+/**
  * Every NO_REFERENCE case grouped by what is missing, so Vi can send the reference prices in one message.
  * `storefrontUrl` is read on the server (baseUrl() in the page) and passed down: this file stays free of node-only imports.
  */
 export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: readonly MissingReference[]; storefrontUrl: string }) {
   const t = useTranslations('dashboard.missingRefs');
+  const tArea = useTranslations('common.checkArea');
   const maxCount = Math.max(0, ...groups.map((g) => g.count));
   return (
     <Panel title={<>{t('title')}<EnglishTerm>Missing reference prices</EnglishTerm></>} hint={t('count', { n: groups.length, shown: formatInteger(groups.length) })} id="missing-references" className="dash-enter dash-i-7 scroll-mt-24">
@@ -37,8 +52,8 @@ export function MissingReferencesPanel({ groups, storefrontUrl }: { groups: read
             <tbody>
               {groups.map((g) => (
                 <tr key={`${g.area}|${g.what}`} className="border-b border-border align-top">
-                  <td className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">{(AREAS as Record<string, string>)[g.area] ?? g.area}</td>
-                  <td lang="en" className="px-2 py-2 text-pretty">{g.what}</td>
+                  <td className="sticky left-0 z-[1] bg-surface px-2 py-2 whitespace-nowrap">{isArea(g.area) ? tArea(g.area) : g.area}</td>
+                  <td lang="en" className="px-2 py-2 text-pretty">{dedupeMissingWhat(g.what)}</td>
                   <td className="px-2 py-2 text-right"><MagnitudeCount value={g.count} max={maxCount} /></td>
                   <td className="num px-2 py-2 text-pretty">{g.prices}</td>
                   <td className="px-2 py-2 text-xs">

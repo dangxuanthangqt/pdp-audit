@@ -22,8 +22,8 @@
     "missingRefs": "Mọi trường hợp <b>Thiếu tham chiếu</b> gom theo thứ đang thiếu, để gửi bổ sung một lần thay vì từng sản phẩm. Không tính sản phẩm đã Done."
   },
   "columns": {
-    "colArea": "Nhóm check bị thiếu: Price, Name, Description… (tên giữ tiếng Anh).",
-    "colMissing": "Thứ đang thiếu, tiếng Anh: cấu hình, kiểu, số cái trong gói, license, nối bằng dấu \"·\". Không ghép được thì là lý do của dòng check.",
+    "colArea": "Nhóm check bị thiếu: Giá, Tên, Mô tả…",
+    "colMissing": "Thứ đang thiếu, tiếng Anh: cấu hình, kiểu, số cái trong gói, license, nối bằng dấu \"·\", mỗi thứ chỉ ghi một lần. Không ghép được thì là lý do của dòng check.",
     "colSku": "Số sản phẩm đang thiếu đúng thứ đó; vạch xám cạnh số giúp so nhanh giữa các dòng. Bảng xếp dòng nhiều sản phẩm nhất lên đầu.",
     "colSitePrices": "Các giá đang bán trên site của những sản phẩm đó, kèm số sản phẩm mỗi giá, ví dụ \"$19 ×2\".",
     "colExamples": "Tối đa 4 SKU làm ví dụ; bấm để mở trang sản phẩm trên lovepop.com ở thẻ mới."
@@ -37,9 +37,9 @@
     "allCollections": "Mở Collections; con số là số collection đang có link trên trang chủ. Chưa đọc trang chủ lần nào thì là mọi collection đã publish.",
     "todoFail": "Mở Collections chỉ hiện collection đã quét, để chọn collection có lỗi mà xử lý.",
     "todoManual": "Như trên, cho các dòng app không tự kết luận được.",
-    "todoNoRef": "Cuộn xuống bảng Thiếu giá tham chiếu cuối trang.",
+    "todoNoRef": "Cuộn xuống bảng Thiếu giá tham chiếu cuối trang. Bảng nói rõ nhóm check nào thiếu giá hay quy tắc gì.",
     "todoImages": "Mở màn Kiểm tra ảnh.",
-    "reopenedLink": "Bấm tên sản phẩm trong Done bị mở lại vì site đổi để mở trang sản phẩm đó, xem lại rồi bấm <b>Done</b> lần nữa; sản phẩm rời danh sách này.",
+    "reopenedLink": "Bấm tên sản phẩm trong Done bị mở lại vì dữ liệu đổi để mở trang sản phẩm đó, xem lại rồi bấm <b>Done</b> lần nữa; sản phẩm rời danh sách này.",
     "odooValuesLink": "Mở danh sách đủ ở trang Quy tắc. Sau đó báo lập trình viên bổ sung quy tắc cho giá trị mới.",
     "seasonRefresh": "Nút của khối Ưu tiên mùa sắp tới; xem hướng dẫn Season."
   },
@@ -59,7 +59,7 @@
     "staleData": "Odoo cũ: nạp file Odoo mới; Catalog hay Link trang chủ cũ: bấm <b>Làm mới catalog</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ</b>.",
     "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới catalog</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Chép phần chi tiết lỗi gửi lập trình viên.",
     "emptyMissingRefs": "Bảng Thiếu giá tham chiếu không có dòng nào: không có việc gì ở đây.",
-    "hiddenBlocks": "Băng giá trị Odoo mới, thẻ job đang chạy và Done bị mở lại vì site đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
+    "hiddenBlocks": "Băng giá trị Odoo mới, thẻ job đang chạy và Done bị mở lại vì dữ liệu đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
     "loadError": "Thay cho các khối chỉ còn một dòng lỗi đỏ kèm lý do. Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên.",
     "exportFailed": "Tải Excel lỗi: bấm lại nút một lần nữa."
   }

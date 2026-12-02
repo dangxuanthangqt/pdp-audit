@@ -49,6 +49,7 @@ export const RULES_PRODUCT_TYPES_GUIDE_PART: GuidePart = {
       { id: 'numMethods', to: '#catalog' },
       { id: 'numNullPrice' },
       { id: 'numExtraPrice', to: '/rules/catalog#area-price' },
+      { id: 'numSingleItem' },
     ],
     states: [
       { id: 'ptEmpty', label: { key: 'rules.productTypes.emptyTitle' } },

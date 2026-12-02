@@ -80,7 +80,7 @@
       "action": "quét online lúc này sẽ thất bại; quét bằng dữ liệu đã tải: tích ô <b>Offline (dùng cache)</b> cạnh nút <b>Quét</b> ở Nguồn dữ liệu · Jobs, hoặc bấm <b>Quét offline (dùng cache)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng quét online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
     },
     "jobQueued": {
-      "seen": "job đứng mãi ở <b>Đang chờ worker nhận job</b>.",
+      "seen": "job đứng mãi ở <b>Đang chờ</b>.",
       "action": "phần chạy job nền đang tắt; báo người phụ trách bật lại app."
     },
     "offline": {
@@ -93,7 +93,7 @@
     },
     "rulesInvalid": {
       "seen": "băng <b>Quy tắc đang có lỗi, quét và kiểm tra tạm dừng</b>, nút quét bị khoá.",
-      "action": "chép phần <b>Chi tiết lỗi</b> gửi lập trình viên; quét lại sau khi quy tắc được sửa."
+      "action": "chép các dòng lỗi tiếng Anh trong khung xám dưới băng, gửi lập trình viên; quét lại sau khi quy tắc được sửa."
     },
     "rulesStale": {
       "seen": "trang Quy tắc báo <b>Đang hiện quy tắc tốt gần nhất, kiểm tra tạm dừng</b>.",
@@ -122,6 +122,10 @@
     "loadProblem": {
       "seen": "<b>Không đọc được dữ liệu</b> hoặc <b>Có lỗi khi hiển thị trang</b>.",
       "action": "tải lại trang (hoặc bấm <b>Thử lại</b>); vẫn lỗi thì gửi câu lỗi trên trang cho lập trình viên."
+    },
+    "notFound": {
+      "seen": "<b>Không tìm thấy trang này</b>.",
+      "action": "kiểm tra địa chỉ, hoặc mở lại sản phẩm, dịp từ danh sách trong app."
     }
   },
   "openScreen": "Mở màn",

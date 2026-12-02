@@ -7,13 +7,16 @@ import type { SeasonView } from '@/lib/views/types';
 export function SeasonPartBNotice({ view }: { view: SeasonView }) {
   const t = useTranslations('season.partB');
   const s = view.season;
+  // `stale` counts the lists never read too; name only the kinds that are not zero ("0 lists not loaded" says nothing).
   const lateStale = s.stale - s.not_loaded;
   const notLoaded = { notLoaded: s.not_loaded, notLoadedShown: formatInteger(s.not_loaded) };
+  const late = { stale: lateStale, staleShown: formatInteger(lateStale) };
+  const incomplete = lateStale <= 0 ? t('incomplete', notLoaded) : s.not_loaded > 0 ? t('incompleteStale', { ...notLoaded, ...late }) : t('incompleteOnlyStale', late);
   return (
     <>
       {s.not_loaded || s.stale ? (
         <Banner variant="warning" title={t('incompleteTitle')}>
-          {lateStale > 0 ? t('incompleteStale', { ...notLoaded, stale: lateStale, staleShown: formatInteger(lateStale) }) : t('incomplete', notLoaded)}
+          {incomplete}
         </Banner>
       ) : null}
       {s.not_on_site.length ? (

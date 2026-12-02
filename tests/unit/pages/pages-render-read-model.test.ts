@@ -125,11 +125,11 @@ describe('Collections', () => {
 describe('Collection detail', () => {
   const params = (handle = 'holiday-card-packs') => Promise.resolve({ handle });
 
-  it('shows the header, the Claude Code image hint, filters, the product table and the actions', async () => {
+  it('shows the header, the image check link, filters, the product table and the actions', async () => {
     vi.mocked(loadCollection).mockResolvedValue(ok(collectionView(products, { children: [{ handle: 'packs-a', label: 'Pack A', scanned: true, products: 4, fail: 1, manual: 0, pending: 2, last_scanned_at: '2026-11-17T14:21:17' }, { handle: 'packs-b', label: 'Pack B', scanned: false }], children_source: 'manual' })));
     const view = mounted(await CollectionPage({ params: params(), searchParams: search() }));
     expect(screen.getByRole('heading', { level: 1, name: 'Holiday Card Packs' })).toBeTruthy();
-    expect(screen.getByText('/check-images holiday-card-packs')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'mở màn Kiểm tra ảnh' }).getAttribute('href')).toBe('/image-check?collection=holiday-card-packs');
     expect(screen.getByRole('link', { name: /Collection trên lovepop.com/ })).toHaveProperty('href', 'https://www.lovepop.com/collections/holiday-card-packs');
     expect(screen.getByRole('button', { name: 'Quét lại collection' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Quét offline/ })).toBeTruthy();

@@ -41,6 +41,6 @@ test('Done hides the product; a price change found by an offline rescan re-opens
   expect(queryOne<{ reopened_at: string | null }>('SELECT reopened_at FROM signoffs WHERE sku = ?', SKU)?.reopened_at).toBeTruthy();
 
   await page.goto('/');
-  const reopened = page.getByRole('region', { name: /Done bị mở lại vì site đổi/ });
+  const reopened = page.getByRole('region', { name: /Done bị mở lại vì dữ liệu đổi/ });
   await expect(reopened.getByRole('listitem').filter({ has: page.getByRole('link', { name: TITLE, exact: true }) })).toContainText('price $19 → $24');
 });

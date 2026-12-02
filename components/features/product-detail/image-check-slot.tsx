@@ -6,6 +6,7 @@ import type { ImageCheckLine } from '@/components/features/image-check/image-fee
 import { CheckDetails } from '@/components/features/listing/check-details';
 import { Panel } from '@/components/features/shared/panel';
 import { StatusBadge } from '@/components/status/status-badge';
+import { PENDING } from '@/lib/checks/model';
 import { IMAGE_ITEM } from '@/lib/domain/check-items';
 import { IMAGE_CHECK_LABELS } from '@/lib/views/image-row';
 import type { ProductDetail } from '@/lib/views/types';
@@ -29,7 +30,9 @@ function imageCheckLines(detail: Record<string, unknown>): ImageCheckLine[] {
 
 /**
  * "Đúng/Sai ảnh": the image-vs-description result of this product (the `image_desc` row of the read model) and the
- * reviewer's Đúng/Sai on each of its six AI checks. Without a result the product simply has no image check yet.
+ * reviewer's Đúng/Sai on each of its six AI checks. A Pending row says in the UI language why: never checked (`none`) or
+ * images / text changed since the last check (`stale`); the English reason with the `/check-images` command stays in the
+ * check table. Without a row the product simply has no image check yet.
  */
 export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
   const t = useTranslations('productDetail.imageCheck');
@@ -39,7 +42,11 @@ export function ImageCheckSlot({ product, children }: ImageCheckSlotProps) {
       {row ? (
         <div className="flex flex-col items-start gap-2">
           <StatusBadge status={row.status} />
-          {row.reason ? <p lang="en" className="text-sm">{row.reason}</p> : null}
+          {row.status === PENDING ? (
+            <p className="text-sm">{t(row.detail.stale === true ? 'stale' : 'none')}</p>
+          ) : row.reason ? (
+            <p lang="en" className="text-sm">{row.reason}</p>
+          ) : null}
           <CheckDetails row={row} />
           <ImageFeedback handle={product.handle} checks={imageCheckLines(row.detail)} />
         </div>

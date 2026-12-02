@@ -29,7 +29,7 @@ it(`[py:${T}test_pages_render]`, async () => {
   expect(r.status).toBe(200);
   expect(r.text).toContain('Christmas Moose Plushpop Card');
   expect(r.text).not.toContain('Tree Pop-Up Card');
-  expect(r.text).toContain('/check-images xmas');
+  expect(r.text).toContain('href="/image-check?collection=xmas"'); // the image hint links to the Image check screen
   expect((await renderPage(await collectionPage(), '/collections/never-scanned', { handle: 'never-scanned' })).status).toBe(200);
   const open = await (await portedModule('app/(pages)/open/route.ts')).GET(getRequest('/open?ref=https://www.lovepop.com/collections/xmas'), noParams);
   expect(new URL(open.headers.get('location')!, 'http://127.0.0.1:3000').pathname).toBe('/collections/xmas');

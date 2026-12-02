@@ -5,10 +5,11 @@
   "reopened": "Đã đổi từ khi Done ngày {day}",
   "fixedStillFailing": "Có dòng đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi",
   "images": "Ảnh",
-  "done": "Done",
+  "done": "Tình trạng",
   "imageCheck": {
     "title": "Đúng/Sai ảnh",
-    "none": "Sản phẩm này chưa có kết quả kiểm tra ảnh."
+    "none": "Sản phẩm này chưa được kiểm tra ảnh. Chuẩn bị và nhập kết quả ở màn Kiểm tra ảnh.",
+    "stale": "Ảnh hoặc chữ của sản phẩm đã đổi từ lần kiểm tra ảnh trước. Kiểm tra lại ở màn Kiểm tra ảnh."
   },
   "checks": {
     "title": "Các check",
@@ -37,8 +38,8 @@
       "name": "Tên",
       "sku": "SKU",
       "handle": "Handle",
-      "configuration": "Configuration",
-      "license": "License",
+      "configuration": "Configuration (Odoo)",
+      "license": "License (Odoo)",
       "price": "Giá bán",
       "compareAt": "Giá gạch",
       "stock": "Tồn kho",

@@ -25,7 +25,7 @@
     },
     "ringLabel": "{percent}% need no action",
     "ringCaption": "need no action",
-    "note": "Figures cover products that are scanned and not Done."
+    "note": "Covers every scanned product, including Done ones (Done counts as no action needed)."
   },
   "tiles": {
     "reviewOk": "Review {status}",
@@ -45,11 +45,11 @@
     "manual": "Rows with Manual check",
     "manualHint": "The rule cannot decide on its own",
     "noReference": "Rows with No reference",
-    "noReferenceHint": "Reload the Odoo file in Data sources",
+    "noReferenceHint": "No reference price in the rules, see the table below",
     "pendingImages": "Image checks pending"
   },
   "reopened": {
-    "title": "Done reopened because the site changed",
+    "title": "Done reopened because the data changed",
     "count": "{n, plural, one {{shown} product} other {{shown} products}}",
     "reopenedOn": "reopened {day}: "
   },

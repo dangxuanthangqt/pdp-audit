@@ -41,8 +41,8 @@ function PriceTable({ table }: { table: PriceTableView }) {
         <thead>
           <tr>
             <th scope="col" className={`${TABLE_TH} text-left`}>{t(table.kind)}</th>
-            <th scope="col" className={`${TABLE_TH} text-right`}>Non-license</th>
-            <th scope="col" className={`${TABLE_TH} text-right`}>License</th>
+            <th scope="col" className={`${TABLE_TH} text-right`}>{t('colNonLicense')}</th>
+            <th scope="col" className={`${TABLE_TH} text-right`}>{t('colLicense')}</th>
           </tr>
         </thead>
         <tbody>
@@ -70,17 +70,18 @@ function PriceTable({ table }: { table: PriceTableView }) {
 
 /** The price part of an expanded product type: its tables, MANUAL prices, decision and the issues no row took. */
 export function ProductTypePriceTables({ price }: { price: PriceView }) {
+  const t = useTranslations('rules.labels.priceTable');
   return (
     <div className="flex flex-col gap-4">
-      {price.singleItem ? <code lang="en" className="w-fit rounded-lg bg-item-hover px-2 py-0.5 text-xs">single_item</code> : null}
-      {price.tables.map((t) => <PriceTable key={t.path} table={t} />)}
+      {price.singleItem ? <span className="w-fit rounded-lg bg-item-hover px-2 py-0.5 text-xs">{t('singleItem')}</span> : null}
+      {price.tables.map((table) => <PriceTable key={table.path} table={table} />)}
       {price.manualPrices.length ? (
         <ul className="flex flex-col gap-2 text-sm">
           {price.manualPrices.map((m) => (
             <li key={m.path} className="flex flex-col gap-1">
               <span className="flex flex-wrap items-center gap-2">
                 <StatusBadge status="MANUAL" size="sm" />
-                <span>{m.license === 'license' ? 'License' : 'Non-license'}</span>
+                <span>{m.license === 'license' ? t('colLicense') : t('colNonLicense')}</span>
                 <span className="num font-medium">{money(m.price)}</span>
                 <span lang="en" className="text-muted-foreground">{m.note}</span>
               </span>

@@ -6,7 +6,7 @@ import { API } from '@/components/features/shared/api-client';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Combobox } from '@/components/ui/combobox';
 import { Select } from '@/components/ui/select';
-import { AREAS } from '@/lib/domain/check-items';
+import { AREAS, type Area } from '@/lib/domain/check-items';
 import { REVIEW_STATUSES, STATUSES } from '@/lib/checks/model';
 import { ExcelDownloadLink } from '@/components/features/shared/excel-download-link';
 
@@ -32,6 +32,7 @@ export function exportHref(opts: { scope: Scope; collection: string; season: str
 export function ReportForm({ collections, seasons }: ReportFormProps) {
   const t = useTranslations('common');
   const tf = useTranslations('reports.form');
+  const tArea = useTranslations('common.checkArea');
   const ids = { scope: useId(), collection: useId(), season: useId(), area: useId(), status: useId(), review: useId() };
   const [scope, setScope] = useState<Scope>('all');
   const [collection, setCollection] = useState('');
@@ -89,7 +90,7 @@ export function ReportForm({ collections, seasons }: ReportFormProps) {
         <label htmlFor={ids.area} className={label}>{tf('area')}</label>
         <Select id={ids.area} value={area} onChange={(e) => setArea(e.target.value)}>
           <option value="">{t('filter.all')}</option>
-          {Object.entries(AREAS).filter(([k]) => scope === 'season' || k !== 'season').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          {(Object.keys(AREAS) as Area[]).filter((k) => scope === 'season' || k !== 'season').map((k) => <option key={k} value={k}>{tArea(k)}</option>)}
         </Select>
       </div>
       <div className="flex flex-col gap-1">

@@ -42,6 +42,11 @@ test('dashboard shows season panel, tiles, missing references and data ages from
   expect(d.missing_refs.length).toBeGreaterThan(0);
   const rows = missing.getByRole('table', { name: 'Các nhóm thiếu giá hoặc quy tắc tham chiếu' }).locator('tbody tr');
   await expect(rows).toHaveCount(d.missing_refs.length);
-  await expect(rows.locator('td:nth-child(2)')).toHaveText(d.missing_refs.map((g) => g.what));
+  // The screen shows each piece of the "what" once (row 22 of the guide issue list); the read model keeps the repeats.
+  const eachOnce = (what: string) => {
+    const seen = new Set<string>();
+    return what.split(' · ').map((p) => p.trim()).filter((p) => p && !seen.has(p.toLowerCase()) && seen.add(p.toLowerCase())).join(' · ');
+  };
+  await expect(rows.locator('td:nth-child(2)')).toHaveText(d.missing_refs.map((g) => eachOnce(g.what)));
   await expect(rows.locator('td:nth-child(3)')).toHaveText(d.missing_refs.map((g) => String(g.count)));
 });
