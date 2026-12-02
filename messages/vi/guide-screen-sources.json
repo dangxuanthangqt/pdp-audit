@@ -8,7 +8,7 @@
     "blockedBanner": "Băng vàng ở đầu trang: tổng số lần lovepop.com từ chối công cụ và lúc bị chặn gần nhất. Băng còn hiện chừng nào nhật ký còn ghi một lần chặn, kể cả lần đã lâu.",
     "hourBanner": "Băng này khác: hiện ở đầu mọi trang, chỉ khi lần chặn gần nhất chưa quá 1 giờ. Lúc đó quét online sẽ thất bại.",
     "rulesBanner": "Băng đỏ khi quy tắc đang lỗi, kèm khung chi tiết bằng tiếng Anh. Cách xử lý ở mục tình huống bên dưới.",
-    "activeJobs": "Chỉ hiện khi lúc mở trang đang có job chờ hoặc chạy, kể cả job bấm ở trang khác. Mỗi job một thanh tiến độ tự cập nhật; xong rồi vẫn nằm đây kèm kết quả cho tới khi bấm <b>Đóng</b>.",
+    "activeJobs": "Chỉ hiện khi lúc mở trang đang có job chờ hoặc chạy, kể cả job bấm ở trang khác. Mỗi job một thanh tiến độ tự cập nhật; xong rồi vẫn nằm đây kèm kết quả cho tới khi bấm <b>Đóng</b>. Các job này cũng hiện ở thẻ job đầu trang, nên cùng một job có thể thấy ở hai chỗ.",
     "odooPanel": "Khung nhận file Odoo (bản xuất danh sách sản phẩm từ Odoo, dạng Excel) và lịch sử các lần tải lên.",
     "importHistory": "Mỗi lần tải một dòng, mới nhất trên cùng, tối đa 10 lần: <b>Hợp lệ</b> hay <b>Bị từ chối</b>, tên file, lúc tải và các con số (xem mục con số). Cảnh báo tiếng Anh màu cam nằm ngay dưới dòng đó.",
     "jobsPanel": "Ba nút job lấy dữ liệu và ô quét một collection. Tiến độ rồi kết quả của job hiện ngay dưới nút vừa bấm.",

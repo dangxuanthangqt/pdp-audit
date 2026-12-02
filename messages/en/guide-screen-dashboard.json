@@ -12,7 +12,7 @@
     "ageHolidays": "The last time the app fetched the holiday dates from the online calendars.",
     "rulesModified": "The last time the rules were changed.",
     "newOdooValues": "A yellow banner that appears only when an Odoo upload met a new value the rules do not know yet (for example a new license). It shows up to 3 lines, each saying which value and how many products have it.",
-    "jobStrip": "While a job is running, a thin card near the top shows a progress bar and the current step (in English). When the job ends, the page reloads the new figures and the card goes away.",
+    "jobStrip": "While a job is running or waiting, a card shows at the top of the content on every page, not only the Dashboard: job type, collection, done out of total, time elapsed and remaining, the product being handled and the counters. It is still there after a reload. When the job ends, the page reloads the new figures and the card goes away.",
     "health": "The overall picture of every product that has a check result: the big number is the total, the coloured bar splits it into 4 groups, the ring on the right is the share that needs no action.",
     "reviewTiles": "Four tiles next to Catalog health count review results and Done: <b>OK</b>, <b>Fixed</b>, <b>Needs fix</b>, products Done.",
     "heatmap": "Up to 8 tiles, one per scanned collection on sale, highest share of products with Fail first. The darker the colour, the higher the share.",
