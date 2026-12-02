@@ -1,6 +1,6 @@
 {
   "title": "Dashboard",
-  "description": "Tổng quan kết quả kiểm tra PDP và việc nên làm trước.",
+  "description": "Xem việc nên làm trước. Đầu ngày, nạp file Odoo mới ở Nguồn dữ liệu · Jobs, rồi mở collection cần quét.",
   "exportAll": "Xuất Excel mọi collection đã quét",
   "statsRegion": "Số liệu tổng",
   "dataAge": {
