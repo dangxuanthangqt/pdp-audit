@@ -1,6 +1,6 @@
 {
   "title": "Collections",
-  "description": "Mọi collection trên site, quét tới đâu thấy số tới đó.",
+  "description": "Mọi collection trên site, quét tới đâu thấy số tới đó. Mở một collection để quét và xem lỗi từng sản phẩm.",
   "siteLinksError": "Lần đọc trang chủ gần nhất bị lỗi",
   "scope": {
     "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới catalog ở Dashboard để đọc.",
