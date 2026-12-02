@@ -1,10 +1,11 @@
-// A developer acknowledges new Odoo values (`npm run odoo:ack-values`, scripts/ack-odoo-values-cli.ts): one UPDATE of
-// the rows still `new`, `ack_source: developer`. Vi acknowledges on a page in a later plan. The Odoo load never undoes
-// it: its upsert does not touch status or the acknowledgement columns (lib/db/schema/odoo-known-values.ts).
+// Someone acknowledges new Odoo values: a developer with `npm run odoo:ack-values` (scripts/ack-odoo-values-cli.ts,
+// `ack_source: developer`) or a person in the app (POST /api/odoo-values/ack, `ack_source: app`). One UPDATE of the rows
+// still `new`; the note goes in its own column `ack_note`. The Odoo load never undoes it: its upsert does not touch
+// status or the acknowledgement columns (lib/db/schema/odoo-known-values.ts).
 
 import { and, eq } from 'drizzle-orm';
 import type { DbHandle } from '@/lib/db/client';
-import { odooKnownValues } from '@/lib/db/schema/odoo-known-values';
+import { odooKnownValues, type OdooAckSource } from '@/lib/db/schema/odoo-known-values';
 import { trackedFieldOrder, type TrackedOdooField } from './tracked-odoo-fields';
 
 export type AckTarget = { field: TrackedOdooField; value: string } | { allNew: true };
@@ -12,17 +13,20 @@ export type AckTarget = { field: TrackedOdooField; value: string } | { allNew: t
 export interface AckBy {
   /** nowIso() of the acknowledgement. */
   at: string;
-  /** Who, with the note when one is given (ackedBy): the table has no note column. */
+  /** Who: `developer` for the CLI, the name of the person for the app. */
   by: string;
+  /** Where it came from (default `developer`). */
+  source?: OdooAckSource;
+  /** Why (optional): cleaned by cleanAckNote, stored in `ack_note`. */
+  note?: string;
 }
 
 /** Longest note kept with an acknowledgement. */
 export const ACK_NOTE_MAX = 200;
 
-/** `developer`, or `developer — <note>` with the note on one line (control characters and newlines collapsed) and cut at 200. */
-export function ackedBy(note: string | undefined, who = 'developer'): string {
-  const clean = (note ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, ACK_NOTE_MAX).trim();
-  return clean ? `${who} — ${clean}` : who;
+/** A note on one line (control characters and newlines collapsed), cut at 200; '' when nothing is left. */
+export function cleanAckNote(note: string | undefined): string {
+  return (note ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, ACK_NOTE_MAX).trim();
 }
 
 export interface AcknowledgedValue {
@@ -35,7 +39,7 @@ export function acknowledgeOdooValues(h: Pick<DbHandle, 'db'>, target: AckTarget
   const isNew = eq(odooKnownValues.status, 'new');
   const where = 'allNew' in target ? isNew : and(isNew, eq(odooKnownValues.field, target.field), eq(odooKnownValues.value, target.value));
   const done = h.db.update(odooKnownValues)
-    .set({ status: 'acknowledged', acknowledgedAt: ack.at, acknowledgedBy: ack.by, ackSource: 'developer' })
+    .set({ status: 'acknowledged', acknowledgedAt: ack.at, acknowledgedBy: ack.by, ackSource: ack.source ?? 'developer', ackNote: cleanAckNote(ack.note) || null })
     .where(where).returning({ field: odooKnownValues.field, value: odooKnownValues.value }).all();
   // RETURNING has no defined order: field order, then the value.
   return done.sort((a, b) => trackedFieldOrder(a.field) - trackedFieldOrder(b.field) || (a.value < b.value ? -1 : a.value > b.value ? 1 : 0));
