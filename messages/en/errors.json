@@ -33,9 +33,9 @@
     "httpStatus": "The server returned error {status}",
     "badDoneResult": "The server returned a malformed Done result.",
     "badDoneAllPassResult": "The server returned malformed \"Done all PASS products\" data.",
-    "noJobId": "The server did not return a job id.",
+    "noJobId": "The server did not return a task id.",
     "badBackupResult": "The server returned a malformed backup result.",
     "jobHttpStatus": "GET /api/jobs/{jobId} returned {status}",
-    "jobBadShape": "GET /api/jobs/{jobId}: malformed job data at \"{path}\": {issue}"
+    "jobBadShape": "GET /api/jobs/{jobId}: malformed task data at \"{path}\": {issue}"
   }
 }

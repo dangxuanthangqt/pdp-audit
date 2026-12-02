@@ -9,7 +9,7 @@ import { StatusBadge } from '@/components/status/status-badge';
 import en from '@/messages/en/index.ts';
 import { renderUi } from './helpers';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/', useRouter: () => ({ refresh: vi.fn() }) }));
 
 describe('VI / EN switch', () => {
   it('is a form that works without JS: two submit buttons posting `locale`, the current language pressed', () => {

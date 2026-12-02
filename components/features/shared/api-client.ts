@@ -5,6 +5,7 @@
 
 import { z } from 'zod';
 import { ClientError, clientErrorText, type ClientErrorCode, type ClientErrorValues } from '@/lib/ui/client-error';
+import { JOBS_CHANGED_EVENT } from '@/lib/ui/jobs-ahead';
 
 export class ApiError extends ClientError {
   constructor(
@@ -160,6 +161,7 @@ export async function createJob(type: JobType, payload: Record<string, unknown> 
     const body = await sendJobRequest(type, payload);
     const id = jobIdFrom(body);
     if (id === null) throw clientApiError('noJobId', 200, body);
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(JOBS_CHANGED_EVENT));
     return { id, existing: false };
   } catch (error) {
     if (error instanceof ApiError && error.status === 409) {

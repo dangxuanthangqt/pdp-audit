@@ -6,6 +6,7 @@ import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { JobStatusBadge } from './job-status-badge';
 import { formatInteger } from '@/i18n/format-integer';
+import { parseProgressDetail } from '@/lib/jobs/scan-progress-detail';
 import type { JobItem } from './load-sources';
 
 /** Job type -> its name `sources.jobTypes.<key>`; an unknown type is shown as stored. */
@@ -40,9 +41,17 @@ function duration(job: JobItem): DurationParts | null {
 
 export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
   const t = useTranslations('sources');
+  const tDetail = useTranslations('common.job.detail');
   const runTime = (job: JobItem) => {
     const parts = duration(job);
     return parts ? t(`duration.${parts.unit}`, parts.values) : '–';
+  };
+  /** A scan stopped or failed mid-loop leaves its JSON detail in progress_message: shown as "handle · Xong N", never raw. */
+  const progressMessage = (message: string) => {
+    const detail = parseProgressDetail(message);
+    return detail
+      ? <span className="block wrap-anywhere text-muted-foreground">{`${detail.handle} · ${tDetail('done', { shown: n(detail.done) })}`}</span>
+      : <span lang="en" className="block wrap-anywhere text-muted-foreground">{message}</span>;
   };
   const typeName = (type: string) => {
     const key = jobTypeKey(type);
@@ -70,7 +79,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
                   <td className={TD}><JobStatusBadge status={j.status} /></td>
                   <td className={`${TD} min-w-32 text-xs`}>
                     {j.progress_total ? <span className="num whitespace-nowrap">{n(j.progress_current)}/{n(j.progress_total)}</span> : null}
-                    {j.progress_message ? <span lang="en" className="block wrap-anywhere text-muted-foreground">{j.progress_message}</span> : null}
+                    {j.progress_message ? progressMessage(j.progress_message) : null}
                   </td>
                   <td className={`num ${TD} text-xs whitespace-nowrap`}>{formatTimestamp(j.created_at)}</td>
                   <td className={`${TD} text-xs whitespace-nowrap`}>{runTime(j)}</td>

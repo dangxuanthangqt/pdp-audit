@@ -50,6 +50,7 @@ export const COLLECTION_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
     { id: 'scanButton', label: { key: 'collectionDetail.actions.rescan' } },
     { id: 'scanOffline', label: { key: 'collectionDetail.actions.scanOffline' } },
     { id: 'jobProgress' },
+    { id: 'queueWarning' },
     { id: 'exportButton', label: { key: 'collectionDetail.actions.export' } },
     { id: 'doneAllPass', label: { key: 'collectionDetail.actions.doneAllPass', values: { shown: '9' } } },
     { id: 'collapse', label: { key: 'listing.table.collapse' } },

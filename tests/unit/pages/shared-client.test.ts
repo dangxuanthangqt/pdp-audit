@@ -55,7 +55,7 @@ describe('api-client', () => {
     mockFetch({ 'POST /api/jobs': { status: 400, body: { error: 'Invalid collection handle' } } });
     await expect(createJob('scan', { handle: 'a/b' })).rejects.toThrow('Invalid collection handle');
     mockFetch({ 'POST /api/jobs': { body: { ok: true } } });
-    await expect(createJob('scan', { handle: 'x' })).rejects.toThrow('Máy chủ không trả về mã job.');
+    await expect(createJob('scan', { handle: 'x' })).rejects.toThrow('Máy chủ không trả về mã lần chạy.');
   });
 });
 
@@ -67,7 +67,7 @@ describe('JobLauncher', () => {
     const button = screen.getByRole('button', { name: 'Kiểm tra collection' });
     await userEvent.click(button);
     expect(api.callsTo('POST', '/api/jobs')[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
-    expect(await screen.findByText(/Đã xếp job #7/)).toBeTruthy();
+    expect(await screen.findByText(/Đã xếp lần chạy #7/)).toBeTruthy();
     expect(button).toHaveProperty('disabled', true); // no second job while this one runs
     await waitFor(() => expect(router.refresh).toHaveBeenCalled(), { timeout: 5000 });
     await waitFor(() => expect(button).toHaveProperty('disabled', false));

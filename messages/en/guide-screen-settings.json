@@ -13,14 +13,14 @@
     "ruleErrors": "While the rules have errors, the bottom of the page has a box in English listing each error; send that box to the developer."
   },
   "controls": {
-    "backupButton": "Makes a copy of all the app's data right away, checks the copy is sound, then deletes older copies and keeps only the newest ones. It works even while a job is running.",
+    "backupButton": "Makes a copy of all the app's data right away, checks the copy is sound, then deletes older copies and keeps only the newest ones. It works even while a task is running.",
     "backupResult": "When it is done, the copy's name, size and check result show under the button; \"ok\" means the copy is sound. Now and then, ask the person in charge to copy the backups to another place."
   },
   "numbers": {
     "nStoreUrl": "The website the app checks; normally lovepop.com.",
     "nRate": "The app calls lovepop.com at most 2 times per second; calling faster has been blocked with 429 before.",
     "nPdpHtml": "A downloaded product page is reused for 2 hours: a check again within 2 hours does not download that page again. It is kept short because promotion labels on the site change quickly.",
-    "nSecret": "A private key IT gives so lovepop.com's Cloudflare lets the tool through; the page shows only its state, never the key. <b>Not configured</b>: the tool calls like an ordinary visitor; <b>Configured but malformed</b>: check jobs will report an error, tell the developer.",
+    "nSecret": "A private key IT gives so lovepop.com's Cloudflare lets the tool through; the page shows only its state, never the key. <b>Not configured</b>: the tool calls like an ordinary visitor; <b>Configured but malformed</b>: check tasks will report an error, tell the developer.",
     "nTimezone": "The time zone used to work out holidays and the next 90 days on the Season page.",
     "nOldSkuMax": "The old_sku_max row: a SKU whose number part is not above this limit is an old SKU; price and description rules that tell old designs from new ones use this limit.",
     "nWreathNewMin": "The wreath_new_min row: wreaths with a CP number from this limit up use the new price."

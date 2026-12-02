@@ -71,20 +71,76 @@
       "queued": "Queued",
       "running": "Running",
       "done": "Done",
-      "failed": "Failed"
+      "failed": "Failed",
+      "cancelled": "Cancelled"
     },
     "progressText": "{status} · {current}/{total}",
-    "toastDone": "Job done",
-    "toastFailed": "Job failed",
-    "reading": "Reading the status of job #{id}…",
-    "readFailed": "Could not read the status of job #{id} yet: {error}",
-    "unreadable": "Could not read the job status",
-    "progressLabel": "Progress of job #{id}",
-    "dismissLabel": "Close the result of job #{id}",
+    "toastDone": "Task done",
+    "toastFailed": "Task failed",
+    "toastCancelled": "Task cancelled",
+    "reading": "Reading the status of task #{id}…",
+    "readFailed": "Could not read the status of task #{id} yet: {error}",
+    "unreadable": "Could not read the task status",
+    "progressLabel": "Progress of task #{id}",
+    "dismissLabel": "Close the result of task #{id}",
     "retrying": "Connection lost while reading progress, retrying: {error}",
-    "queued": "Queued job #{id}: {label}",
-    "attached": "Job #{id} of the same type is already running, following it",
-    "createFailed": "Could not create the job: {label}"
+    "queued": "Queued task #{id}: {label}",
+    "attached": "Task #{id} of the same type is already running, following it",
+    "createFailed": "Could not create the task: {label}",
+    "type": {
+      "catalog": "Refresh catalog",
+      "check": "Re-check collection",
+      "scan": "Scan collection",
+      "season": "Refresh season",
+      "holidays": "Refresh holiday calendar",
+      "checkAccess": "Check access",
+      "odooValidate": "Check Odoo file",
+      "odooLoad": "Load Odoo file",
+      "rulesImpact": "Rule impact preview",
+      "imagePrepare": "Prepare image check",
+      "imageImport": "Import image check results"
+    },
+    "queueWarning": {
+      "title": "Other tasks are ahead of yours",
+      "intro": "Tasks run one at a time, so yours will wait behind:",
+      "introQueued": "Tasks run one at a time, so yours will wait behind them.",
+      "queuedOnly": "{n, plural, one {{shown} task is already queued ahead of yours.} other {{shown} tasks are already queued ahead of yours.}}",
+      "queuedAhead": "{n, plural, one {{shown} more task is also queued ahead of yours.} other {{shown} more tasks are also queued ahead of yours.}}",
+      "after": "Your task “{label}” will run after these finish.",
+      "confirm": "Add to queue"
+    },
+    "strip": {
+      "region": "Running and queued tasks",
+      "elapsed": "Running for {duration}",
+      "eta": "About {duration} left",
+      "moreQueued": "{n, plural, one {+{shown} more task queued} other {+{shown} more tasks queued}}"
+    },
+    "detail": {
+      "done": "Done {shown}",
+      "errors": "Errors {shown}",
+      "flashSale": "Flash Sale {shown}",
+      "notInOdoo": "Not in Odoo {shown}",
+      "speed": "{n, plural, one {{shown} product/min} other {{shown} products/min}}",
+      "source": {
+        "cache": "saved copy",
+        "network": "fetched"
+      },
+      "outcome": {
+        "htmlError": "page error",
+        "flashSale": "on Flash Sale"
+      }
+    },
+    "stopping": "Stopping…",
+    "cancel": {
+      "button": "Cancel task",
+      "buttonLabel": "Cancel task #{id}",
+      "confirmTitle": "Cancel task #{id}?",
+      "confirmBody": "“{name}” will stop in a few seconds. What it has read so far is kept; run it again to get the full result.",
+      "confirmYes": "Cancel task",
+      "keep": "Keep it running",
+      "failed": "Could not cancel task #{id}. Try again in a moment.",
+      "alreadyEnded": "Task #{id} has already ended or can no longer be cancelled."
+    }
   },
   "jobResult": {
     "details": "Details ({n, plural, one {{shown} line} other {{shown} lines}})",

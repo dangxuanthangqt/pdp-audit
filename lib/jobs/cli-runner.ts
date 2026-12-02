@@ -5,6 +5,7 @@
 import type { DbHandle } from '@/lib/db/client';
 import type { JobRow } from '@/lib/db/schema/jobs';
 import { enqueueUnique } from './enqueue';
+import { parseProgressDetail } from './scan-progress-detail';
 import { runJobToEnd, type InlineWorker } from './run-inline';
 
 export interface CliContext {
@@ -19,6 +20,12 @@ export interface CliCommand {
   help: string;
   /** Exit code (Python cli: 0 ok, 1 failed, 2 Odoo / rules problem). */
   run(args: string[], ctx: CliContext): Promise<number>;
+}
+
+/** What `-v` prints for a progress message: a scan's JSON detail as the old "  [i/n] handle" line, anything else as it is. */
+export function verboseProgressLine(message: string, total: number | null): string {
+  const detail = parseProgressDetail(message);
+  return detail ? `  [${detail.done}/${total ?? '?'}] ${detail.handle}` : message;
 }
 
 export function makeCliContext(
@@ -42,7 +49,7 @@ export function makeCliContext(
         onUpdate: (job) => {
           if (job.status === 'queued' && !lastMessage) print(`Job #${job.id} queued; waiting for the worker …`);
           const msg = job.progressMessage ?? '';
-          if (job.status === 'running' && msg && msg !== lastMessage && opts.verbose) print(msg);
+          if (job.status === 'running' && msg && msg !== lastMessage && opts.verbose) print(verboseProgressLine(msg, job.progressTotal));
           lastMessage = msg || lastMessage || job.status;
         },
         log: (m) => print(m),

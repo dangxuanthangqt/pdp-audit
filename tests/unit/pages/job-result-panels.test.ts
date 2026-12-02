@@ -27,7 +27,7 @@ describe('JobLauncher keeps the result until closed', () => {
     await waitFor(() => expect(router.refresh).toHaveBeenCalled(), { timeout: 5000 });
     expect(document.querySelector('pre')?.textContent).toContain('1) lovepop.com access (Cloudflare)');
     expect(button).toHaveProperty('disabled', false);
-    await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả job #7' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Đóng kết quả lần chạy #7' }));
     expect(document.querySelector('pre')).toBeNull();
   });
 });
@@ -44,6 +44,17 @@ describe('JobHistory', () => {
     expect(screen.getAllByText((_, el) => el?.tagName === 'P' && el.textContent === REPORT.message)).toHaveLength(1);
     expect(document.querySelector('details pre')?.textContent).toBe('1) lovepop.com access (Cloudflare)\n   Tool (Node fetch):  HTTP 200');
     expect(screen.getByText('3 products scanned')).toBeTruthy();
+  });
+
+  it('shows a stopped scan\'s JSON detail as "handle · Xong N", not as raw JSON; a plain message stays as text', () => {
+    const detail = JSON.stringify({ v: 1, handle: 'woodland-pack', sku: 'VB2', source: 'network', outcome: 'ok', done: 1240, errors: 2, flash_sale: 5, not_in_odoo: 1 });
+    renderPageUi(h(JobHistory, { jobs: [
+      job({ id: 5, type: 'scan', status: 'failed', progress_message: detail, error: 'stopped' }),
+      job({ id: 4, type: 'season', progress_message: 'Collection list 2/5: xmas' }),
+    ] }));
+    expect(screen.getByText('woodland-pack · Xong 1,240')).toBeTruthy();
+    expect(screen.getByText('Collection list 2/5: xmas')).toBeTruthy();
+    expect(document.body.textContent).not.toContain('"v":1');
   });
 
   it('names the rule impact job by its label, not by its type', () => {

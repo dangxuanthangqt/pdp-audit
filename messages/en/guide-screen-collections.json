@@ -1,7 +1,7 @@
 {
   "description": "How to read the Collections table: every column and filter, how the figures are worked out, and what to do when something looks odd.",
   "purpose": {
-    "what": "The collections on lovepop.com; each row shows the number of products, the last check, the products with errors and the Done progress. Come here at the start of a session to pick the collection to check or review, after loading the new Odoo file in <b>Data sources · Jobs</b>.",
+    "what": "The collections on lovepop.com; each row shows the number of products, the last check, the products with errors and the Done progress. Come here at the start of a session to pick the collection to check or review, after loading the new Odoo file in <b>Data sources · Tasks</b>.",
     "next": "Press a collection's name to open it: that is where you check, review and press Done."
   },
   "blocks": {
@@ -38,7 +38,7 @@
     "numFormat": "Large numbers use a comma between thousands: 1,240 is one thousand two hundred and forty."
   },
   "states": {
-    "firstUse": "The app has never read the collection list. Press <b>Open Data sources · Jobs</b>, then <b>Refresh site products</b> there.",
+    "firstUse": "The app has never read the collection list. Press <b>Open Data sources · Tasks</b>, then <b>Refresh site products</b> there.",
     "noMatch": "The search or a filter leaves nothing. Change the search, untick <b>Checked collections only</b>, or press <b>Clear filters</b>.",
     "linksUnknown": "The scope line says the app has not read the lovepop.com home page yet: the table shows every published collection. Press <b>Refresh site products</b> on the Dashboard so the app reads the home page and keeps only collections on sale.",
     "siteLinksError": "Press <b>Refresh site products</b> to read the home page again. If it still fails, copy the error in the banner to the developer.",

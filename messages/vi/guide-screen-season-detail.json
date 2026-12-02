@@ -24,7 +24,7 @@
   },
   "controls": {
     "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu sản phẩm trên site đã đọc. Không kiểm tra các collection phần A; sản phẩm đã Done không check lại.",
-    "refreshPdp": "Trang sản phẩm trên lovepop.com chỉ được mở khi chưa rõ nhãn Flash Sale và kết quả giá đang là Lỗi hoặc Kiểm thủ công. lovepop.com chặn giữa chừng thì job dừng, phần đã đọc vẫn được giữ.",
+    "refreshPdp": "Trang sản phẩm trên lovepop.com chỉ được mở khi chưa rõ nhãn Flash Sale và kết quả giá đang là Lỗi hoặc Kiểm thủ công. lovepop.com chặn giữa chừng thì lần chạy dừng, phần đã đọc vẫn được giữ.",
     "export": "Tải Excel danh sách phần B, theo đúng bộ lọc đang chọn.",
     "filters": "Bộ lọc giống một collection; riêng <b>Nhóm check</b> có thêm \"Mùa vụ\" và <b>Check</b> có thêm \"Seasonal collection\".",
     "noBulkPass": "Trang dịp không có nút kiểm tra và không có nút Done hàng loạt cho sản phẩm đạt như ở một collection; Done từng sản phẩm hoặc chọn nhiều dòng như thường.",

@@ -1,7 +1,7 @@
 {
   "description": "Mỗi khối trên Dashboard cho biết gì, con số đếm cái gì, nút nào làm gì và gặp tình huống lạ thì làm gì.",
   "purpose": {
-    "what": "Dashboard là trang đầu tiên khi mở app: dữ liệu đã cũ chưa, còn bao nhiêu sản phẩm cần xử lý, collection nào nhiều lỗi, mùa nào sắp tới. Vào đầu ngày, sau khi nạp file Odoo mới ở <b>Nguồn dữ liệu · Jobs</b>.",
+    "what": "Dashboard là trang đầu tiên khi mở app: dữ liệu đã cũ chưa, còn bao nhiêu sản phẩm cần xử lý, collection nào nhiều lỗi, mùa nào sắp tới. Vào đầu ngày, sau khi nạp file Odoo mới ở <b>Nguồn dữ liệu · Lần chạy</b>.",
     "next": "Từ đây bấm vào con số hoặc ô collection để đi tới đúng chỗ cần làm: <b>Collections</b>, một collection, <b>Kiểm tra ảnh</b> hoặc một dịp ở <b>Season</b>."
   },
   "blocks": {
@@ -12,7 +12,7 @@
     "ageHolidays": "Lần cuối app lấy ngày các dịp lễ từ lịch trên mạng.",
     "rulesModified": "Lần gần nhất quy tắc được thay đổi.",
     "newOdooValues": "Băng vàng chỉ hiện khi lần nạp Odoo gặp giá trị mới mà quy tắc chưa biết (ví dụ một license mới). Hiện tối đa 3 câu, mỗi câu nói giá trị nào và bao nhiêu sản phẩm đang có.",
-    "jobStrip": "Khi có job đang chạy, một thẻ mỏng hiện gần đầu trang với thanh tiến độ và dòng việc đang làm (tiếng Anh). Job xong thì trang tự tải lại số mới và thẻ biến mất.",
+    "jobStrip": "Khi có lần chạy đang chạy hoặc đang chờ, một thẻ hiện ở đầu nội dung của mọi trang, không riêng Dashboard: loại lần chạy, collection, số đã xong trên tổng, thời gian đã chạy và còn lại, dòng sản phẩm đang xử lý cùng bộ đếm. Tải lại trang vẫn thấy. Lần chạy xong thì trang tự tải lại số mới và thẻ biến mất.",
     "health": "Toàn cảnh mọi sản phẩm đã có kết quả kiểm tra: số lớn là tổng, thanh màu chia tổng đó thành 4 nhóm, vòng tròn bên phải là phần trăm không cần xử lý.",
     "reviewTiles": "Bốn ô cạnh Tình trạng kiểm tra đếm kết quả review và Done: <b>Ổn</b>, <b>Đã sửa</b>, <b>Cần sửa</b>, sản phẩm đã Done.",
     "heatmap": "Tối đa 8 ô, mỗi ô một collection đang bán đã kiểm tra, xếp theo tỉ lệ sản phẩm có lỗi cao nhất trước. Màu càng đậm, tỉ lệ càng cao.",
@@ -31,7 +31,7 @@
   "controls": {
     "exportAll": "Tải một file Excel gồm mọi dòng check của mọi collection đã kiểm tra, không lọc. Xong thì báo Đã tải kèm tên file; cần lọc hay phạm vi khác thì dùng <b>Báo cáo</b>.",
     "refreshCatalog": "Đọc lại danh sách collection, link trên trang chủ và toàn bộ sản phẩm đang bán trên lovepop.com. Tiến độ hiện ngay dưới nút; xong thì trang tự cập nhật.",
-    "jobAttached": "Bấm nút khi đã có job cùng loại và cùng tham số đang chạy thì app không tạo job mới mà theo dõi job đó.",
+    "jobAttached": "Bấm nút khi đã có lần chạy cùng loại và cùng tham số đang chạy thì app không tạo lần chạy mới mà theo dõi lần chạy đó.",
     "healthLegend": "Mỗi mục chú thích dưới thanh màu là một link: <b>Có lỗi</b> và <b>Còn kiểm thủ công</b> mở Collections chỉ hiện collection đã kiểm tra; <b>Chỉ thiếu tham chiếu</b> cuộn xuống bảng Thiếu giá tham chiếu. Mục có số 0 không bấm được.",
     "heatCell": "Bấm một ô collection để mở collection đó, đã lọc sẵn <b>Kết quả</b> = <b>Lỗi</b>.",
     "allCollections": "Mở Collections; con số là số collection đang có link trên trang chủ. Chưa đọc trang chủ lần nào thì là mọi collection đã publish.",
@@ -55,11 +55,11 @@
     "heatRate": "Số lớn trong ô = sản phẩm chưa Done có dòng Lỗi chia cho mọi sản phẩm của collection. Màu chia 5 mức: dưới 2%, từ 2%, 4%, 10% và từ 20% trở lên (đậm nhất). Bằng tỉ lệ thì collection nhiều sản phẩm lỗi hơn đứng trước."
   },
   "states": {
-    "firstUse": "Lần đầu dùng: các nguồn báo chưa có dữ liệu, chưa có ô collection nào (chỉ còn nút xem Collections). Nạp file Odoo ở Nguồn dữ liệu · Jobs, bấm <b>Làm mới sản phẩm trên site</b>, rồi mở collection để kiểm tra.",
+    "firstUse": "Lần đầu dùng: các nguồn báo chưa có dữ liệu, chưa có ô collection nào (chỉ còn nút xem Collections). Nạp file Odoo ở Nguồn dữ liệu · Lần chạy, bấm <b>Làm mới sản phẩm trên site</b>, rồi mở collection để kiểm tra.",
     "staleData": "Odoo cũ: nạp file Odoo mới; Sản phẩm trên site hay Link trang chủ cũ: bấm <b>Làm mới sản phẩm trên site</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ</b>.",
     "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới sản phẩm trên site</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Chép phần chi tiết lỗi gửi lập trình viên.",
     "emptyMissingRefs": "Bảng Thiếu giá tham chiếu không có dòng nào: không có việc gì ở đây.",
-    "hiddenBlocks": "Băng giá trị Odoo mới, thẻ job đang chạy và Done bị mở lại vì dữ liệu đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
+    "hiddenBlocks": "Băng giá trị Odoo mới, thẻ lần chạy đang chạy và Done bị mở lại vì dữ liệu đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
     "loadError": "Thay cho các khối chỉ còn một dòng lỗi đỏ kèm lý do. Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên.",
     "exportFailed": "Tải Excel lỗi: bấm lại nút một lần nữa."
   }

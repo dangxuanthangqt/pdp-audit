@@ -52,11 +52,11 @@
     "nAccuracyColors": "The colours of the Accuracy column follow the legend right below the table. Each item of each result keeps only its latest verdict: pressing the other button changes it, pressing the chosen button again removes it and it no longer counts. Verdicts on an earlier grading still count for the old version."
   },
   "states": {
-    "stEmpty": "No collection has been checked yet, so there is nothing to grade. Press <b>Open Data sources · Jobs</b>, check a collection, then come back.",
+    "stEmpty": "No collection has been checked yet, so there is nothing to grade. Press <b>Open Data sources · Tasks</b>, check a collection, then come back.",
     "stNotPrepared": "This collection has no batch of images yet: do step 1 first, otherwise Claude Code has nothing to grade.",
     "stNothingToCheck": "A batch of 0 products: read the skipped line to see why. To grade already graded products again, untick the \"only products never checked\" box and prepare again.",
     "stBatchBroken": "The batch of images on the machine is broken: press Prepare to create it again.",
-    "stNoResults": "Claude Code has not written any results file yet. If you still see this after grading, reload the page: the file list is only read again when the page opens, when the collection changes or when a job finishes.",
+    "stNoResults": "Claude Code has not written any results file yet. If you still see this after grading, reload the page: the file list is only read again when the page opens, when the collection changes or when a task finishes.",
     "stRefused": "No result is stored, not even from files without errors; below is every error (in English), grouped by file. Ask Claude Code to fix exactly those errors, then press <b>Import results</b> again.",
     "stRefusedKinds": "An error can be about the whole file (unreadable, wrong layout) or about one product: a product not in the app, written twice, a graded item missing, Fail or Manual check without a reason, or an overall verdict that does not match the items.",
     "stProgressError": "The progress could not be read: press <b>Retry</b>; if it still fails, reload the page.",

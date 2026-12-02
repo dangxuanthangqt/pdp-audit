@@ -4,12 +4,15 @@
 //   422 {error, rules}              a checking job while a rule file is invalid (decision W4)
 //   400 {error, issues}             bad body
 //   413 / 415                       body over 16 KB (Content-Length checked before reading) / not application/json
-// GET /api/jobs?status=queued|running|done|failed&limit=N: the latest jobs (Job contract), newest first.
+// GET /api/jobs?status=queued|running|done|failed&limit=N: {jobs, server_now}: the latest jobs (Job contract), newest first, and
+//   the server clock in the format of started_at (the browser needs it: started_at is server-local time).
+//   `status` takes one value or a comma-separated list (`running,queued`); an unknown value is a 400.
 
-import { desc, eq } from 'drizzle-orm';
+import { desc, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDbHandle } from '@/lib/db/client';
 import { jobs } from '@/lib/db/schema/jobs';
+import { nowIso } from '@/lib/db/time';
 import { JOB_STATUSES } from '@/lib/domain/job-status';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
 import { toJobContract } from '@/lib/jobs/job-contract';
@@ -50,8 +53,14 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
+/** `status=running,queued` -> ['running', 'queued']; every value must be a job status (one bad value fails the whole query). */
+const StatusList = z
+  .string()
+  .transform((value) => value.split(',').map((s) => s.trim()))
+  .pipe(z.array(z.enum(JOB_STATUSES)).min(1));
+
 const ListQuery = z.object({
-  status: z.enum(JOB_STATUSES).optional(),
+  status: StatusList.optional(),
   limit: z.coerce.number().int().min(1).max(200).default(50),
 });
 
@@ -59,11 +68,11 @@ export function GET(request: Request): Response {
   const refused = rejectCrossSite(request);
   if (refused) return refused;
   const q = ListQuery.safeParse(Object.fromEntries(new URL(request.url).searchParams));
-  if (!q.success) return jsonError(400, 'Invalid query: status must be a job status and limit 1–200.');
+  if (!q.success) return jsonError(400, 'Invalid query: status must be one or more job statuses (comma-separated) and limit 1–200.');
   try {
     const base = getDbHandle().db.select().from(jobs);
-    const rows = (q.data.status ? base.where(eq(jobs.status, q.data.status)) : base).orderBy(desc(jobs.id)).limit(q.data.limit).all();
-    return NextResponse.json({ jobs: rows.map(toJobContract) });
+    const rows = (q.data.status ? base.where(inArray(jobs.status, q.data.status)) : base).orderBy(desc(jobs.id)).limit(q.data.limit).all();
+    return NextResponse.json({ jobs: rows.map(toJobContract), server_now: nowIso() });
   } catch (err) {
     console.error('[api/jobs] list failed:', err);
     return jsonError(503, 'Could not read the jobs (database unavailable).');

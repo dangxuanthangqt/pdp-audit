@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { GET as getJobRoute } from '@/app/api/jobs/[id]/route';
 import { GET as listJobs, POST } from '@/app/api/jobs/route';
 import { getDbHandle } from '@/lib/db/client';
+import { nowIso } from '@/lib/db/time';
+import { findActiveJobId } from '@/lib/db/jobs-repo';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
 import { loadAllRules } from '@/lib/rules/load-all-rules';
 import { Job } from '@/lib/views/types';
@@ -80,6 +82,51 @@ describe('GET /api/jobs/:id and GET /api/jobs', () => {
     const none = (await (await listJobs(new Request(`${BASE}/api/jobs?status=running`))).json()) as { jobs: Job[] };
     expect(none.jobs).toEqual([]);
     expect((await listJobs(new Request(`${BASE}/api/jobs?status=bogus`))).status).toBe(400);
+  });
+
+  it('also answers server_now, the server clock in the same naive format as started_at (the browser needs it for elapsed and ETA)', async () => {
+    const before = nowIso();
+    const body = (await (await listJobs(new Request(`${BASE}/api/jobs`))).json()) as { jobs: Job[]; server_now: string };
+    expect(body.server_now).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+    expect(body.server_now >= before).toBe(true);
+    expect(Array.isArray(body.jobs)).toBe(true);
+  });
+
+  it('takes a comma-separated status list, and refuses the whole list when one value is unknown', async () => {
+    const db = getDbHandle();
+    const first = (await (await post({ type: 'catalog' })).json()) as { job: Job };
+    await post({ type: 'holidays' });
+    db.sqlite.prepare("UPDATE jobs SET status = 'running' WHERE id = ?").run(first.job.id);
+    const list = async (query: string) => ((await (await listJobs(new Request(`${BASE}/api/jobs?${query}`))).json()) as { jobs: Job[] }).jobs;
+    expect((await list('status=running,queued')).map((j) => [j.type, j.status])).toEqual([['holidays', 'queued'], ['catalog', 'running']]);
+    expect((await list('status=running')).map((j) => j.type)).toEqual(['catalog']);
+    expect(await list('status=done,failed')).toEqual([]);
+    for (const bad of ['status=running,bogus', 'status=running,', 'status=']) {
+      expect([bad, (await listJobs(new Request(`${BASE}/api/jobs?${bad}`))).status]).toEqual([bad, 400]);
+    }
+  });
+});
+
+describe('findActiveJobId', () => {
+  const queue = (type: string, payload: object) => {
+    const res = enqueueUnique(getDbHandle(), type, payload, { createdBy: 'web' });
+    if (res.status !== 'created') throw new Error(`could not queue ${type}: ${res.status}`);
+    return res.job.id;
+  };
+
+  it('finds the unfinished job of that handle: the running one first, else the oldest queued; null otherwise', () => {
+    const db = getDbHandle();
+    expect(findActiveJobId(db.db, 'cards')).toBeNull();
+    const queuedFirst = queue('scan', { handle: 'cards' });
+    const queuedSecond = queue('check', { handle: 'cards' });
+    queue('scan', { handle: 'other' });
+    queue('holidays', {});
+    expect(findActiveJobId(db.db, 'cards')).toBe(queuedFirst);
+    db.sqlite.prepare("UPDATE jobs SET status = 'running' WHERE id = ?").run(queuedSecond);
+    expect(findActiveJobId(db.db, 'cards')).toBe(queuedSecond);
+    db.sqlite.prepare("UPDATE jobs SET status = 'done' WHERE id IN (?, ?)").run(queuedFirst, queuedSecond);
+    expect(findActiveJobId(db.db, 'cards')).toBeNull();
+    expect(findActiveJobId(db.db, 'nothing-here')).toBeNull();
   });
 });
 

@@ -1,0 +1,72 @@
+{
+  "score": 9,
+  "criticalCount": 0,
+  "decision": "SEALED",
+  "acceptanceCovered": [
+    "Global job strip shows running and queued jobs on every page and survives reload. Proof: GlobalJobStrip mounted in components/shell/app-shell.tsx:35; use-active-jobs.ts reads GET /api/jobs?status=running,queued from the database (limit 200, 2 s busy / 10 s idle polling), so a reload sees the same jobs; tests/unit/ui/global-job-strip.test.ts (list, +N collapse, hide after 5 failures and recovery, hidden tab, event-driven read, server-clock skew); vitest scoped run green.",
+    "Collection page rebuilds the scan panel from server state after reload. Proof: app/(pages)/collections/[handle]/page.tsx:32 calls findActiveJobId (lib/db/jobs-repo.ts:29, running first then oldest queued) and passes attachJobId to JobLauncher, which follows it once on mount (job-launcher.tsx attachJobId effect); tests/unit/pages job-result-panels and job-launcher tests green.",
+    "Starting a second job while another is unfinished asks the user first; Hủy creates nothing, Xếp hàng queues it, and the same running job does not open the dialog. Proof: job-launcher.tsx start() reads listActiveJobs then jobsAhead; empty result goes straight to submit, otherwise QueueWarningDialog opens; DialogClose (Hủy) only closes, onConfirm (Xếp hàng) calls submit; lib/ui/jobs-ahead.ts isSameRequest DEFAULTS verified equal to WORKER_PAYLOADS in lib/jobs/job-types.ts, and the 409 in lib/jobs/enqueue.ts stays the real duplicate guard; tests/unit/jobs-extra/jobs-ahead.test.ts and tests/unit/pages/job-launcher-queue-warning.test.ts.",
+    "Scan progress shows structured per-product detail with counters, speed and ETA in a fixed-height area that does not resize. Proof: worker/jobs/scan.ts scanProgress writes JSON v1 per PDP with count and total; lib/jobs/scan-progress-detail.ts validates it (max lengths); components/jobs/job-detail-line.tsx:39 fixed min-h-10 two truncated lines; lib/ui/job-eta.ts serverFrameNowMs gives zone-free elapsed, speed and ETA; tests job-eta.test.ts, scan-progress-detail.test.ts, scan-job-progress-detail.test.ts, job-detail-in-panels.test.ts.",
+    "Scan results are unchanged and other job types still show plain messages. Proof: lib/scan/scan-collection.ts diff keeps summary/tally semantics (continue replaced by else branch, same pushes), onItem is additive and absent-safe; tests/unit/scan/scan-collection-on-item.test.ts; parseProgressDetail returns null for plain text, broken JSON and other versions so job-detail-line.tsx, job-history.tsx:49-54 and cli-runner.ts verboseProgressLine fall back to the plain message; tests/unit/jobs-extra/cli-verbose-progress-line.test.ts.",
+    "The worker stays serial and the request rate limit is unchanged. Proof: worker/claim.ts and the HTTP client are untouched in the change set (git status); worker/jobs/scan.ts only adds progress reporting and the onItem callback, no concurrency or request-rate change; the queue warning exists precisely because jobs run one at a time."
+  ],
+  "regressionChecked": [
+    "every page rendering the app shell or JobLauncher: GlobalJobStrip polling lifecycle (timer and listener cleanup, StrictMode, hidden tab, no double timers, single router.refresh per departure) walked in use-active-jobs.ts; JobLauncher start/submit/409 paths walked; app-shell and locale-switch tests green",
+    "scan results and parity with the previous scan behaviour: scan-collection.ts diff walked line by line, onItem throw-to-stop placement after tally, worker scanProgress counted/notify closure keeps the bar from resetting; scan test folder green",
+    "progress_message readers: grep of app, components, lib, scripts and worker found job-history.tsx, cli-runner.ts, job-detail-line.tsx, job-progress.tsx, run-inline.ts (signature only) and job-snapshot.ts; all either parse safely or only compare the string; none throws on broken JSON",
+    "GET /api/jobs consumers: route.ts comma status list is validated by Zod (unknown value is 400), limit max 200 matches ACTIVE_JOBS_LIMIT, server_now added next to jobs; listActiveJobs and the strip hook tolerate a missing server_now; GET /api/jobs/[id] used by JobProgress is untouched; job-api-routes tests green",
+    "typecheck clean and scoped vitest run (jobs-extra, ui, pages, scan) 112 files, 826 tests passed; vi and en common.json keys parallel; touched files all under 200 lines"
+  ],
+  "contractStatus": "CHANGED",
+  "refuted": [],
+  "unproven": [],
+  "reachableRegressions": [],
+  "findings": [
+    {
+      "severity": "Low",
+      "category": "Contract",
+      "location": "app/api/jobs/route.ts:75",
+      "summary": "GET /api/jobs gained the additive server_now field and a comma-separated status list; existing consumers ignore the extra field and a single status still works, so no action",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Concurrency",
+      "location": "components/shell/use-active-jobs.ts:65",
+      "summary": "A JOBS_CHANGED_EVENT that arrives while a read is in flight is dropped by the busy early return; the strip may appear up to 10 s late. Fix: set a dirty flag and re-read at once after the current read",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Input validation",
+      "location": "lib/scan/scan-collection.ts:88",
+      "summary": "Only title is cut (120); sku or handle over 300 characters would fail the detail schema and show raw JSON, and slice can split an emoji surrogate pair. Fix: slice sku to 300 and cut the title with Array.from",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "API contracts",
+      "location": "lib/ui/jobs-ahead.ts:36",
+      "summary": "Client compares the stored payload without applying defaults, unlike the server which normalises both sides; a legacy row missing a defaulted key opens a harmless extra dialog (the 409 still attaches). Fix: compare (key in stored ? stored[key] : defaults[key])",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Maintainability",
+      "location": "components/shell/use-active-jobs.ts:103",
+      "summary": "router is an effect dependency; real useRouter is stable, but if its identity ever changed the effect would restart and drop runningIds (a missed refresh). Fix: keep the router in a ref and use an empty dependency array",
+      "disposition": "Defer"
+    },
+    {
+      "severity": "Low",
+      "category": "Backwards compatibility",
+      "location": "app/api/jobs/route.ts:75",
+      "summary": "server_now is stamped by the web process while started_at is stamped by the worker process; if they ever run with different PDP_TIMEZONE the time frames diverge again. Same-host start is fine today; note the assumption in the docs",
+      "disposition": "Defer"
+    }
+  ],
+  "riskGate": {
+    "touchesSensitiveArea": false,
+    "signoffRequired": false
+  }
+}

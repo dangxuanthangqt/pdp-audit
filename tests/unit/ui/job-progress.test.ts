@@ -40,7 +40,7 @@ describe('JobProgress', () => {
     await advance(0);
     await advance(2000);
     expect(onFinish).toHaveBeenCalledOnce();
-    expect(screen.getAllByText('Job hoàn tất').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Lần chạy hoàn tất').length).toBeGreaterThan(0);
     await advance(10_000);
     expect(fetchJob).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole('progressbar')).toBeNull();

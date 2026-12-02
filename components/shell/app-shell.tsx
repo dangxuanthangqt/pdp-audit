@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { GlobalJobStrip } from './global-job-strip';
 import { NavSidebar } from './nav-sidebar';
 import { OpenCollectionBar } from './open-collection-bar';
 
@@ -10,7 +11,7 @@ interface AppShellProps {
 }
 
 /**
- * Skip link + navigation + top bar (open a collection) + banner region + main landmark. Same placement on every page.
+ * Skip link + navigation + top bar (open a collection) + running-jobs strip + banner region + main landmark. Same placement on every page.
  * Mint sương frame (DESIGN.md): from lg the sidebar card floats 20 px from the edges and the column sits next to it; the
  * column is capped at 1600 px and stays left-aligned (layouts/app/shell.md: content hugs the sidebar on wide screens).
  */
@@ -30,6 +31,8 @@ export function AppShell({ children, banners }: AppShellProps) {
           <div className="flex justify-end">
             <OpenCollectionBar />
           </div>
+          {/* The job strip sits above the banners and draws nothing while no job is unfinished. */}
+          <GlobalJobStrip />
           {/* Banner region + main share one wrapper: the region stays main's previous sibling (tests rely on that order). */}
           <div className="flex flex-col gap-5">
             {banners ? <div className="flex flex-col gap-2 empty:hidden">{banners}</div> : null}

@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import type { AppDb } from './client';
 import { jobs, type JobRow } from './schema/jobs';
 import { nowIso } from './time';
@@ -20,6 +20,21 @@ export function enqueueJob(db: AppDb, input: EnqueueInput, now: string = nowIso(
 
 export function getJob(db: AppDb, id: number): JobRow | undefined {
   return db.select().from(jobs).where(eq(jobs.id, id)).get();
+}
+
+/**
+ * The unfinished job (running, else the oldest queued) whose payload names this collection `handle`, or null.
+ * A collection page uses it to show the progress of a scan or check that is already under way.
+ */
+export function findActiveJobId(db: AppDb, handle: string): number | null {
+  const row = db
+    .select({ id: jobs.id })
+    .from(jobs)
+    .where(and(inArray(jobs.status, ['running', 'queued']), sql`json_extract(${jobs.payload}, '$.handle') = ${handle}`))
+    .orderBy(desc(sql`${jobs.status} = 'running'`), asc(jobs.id))
+    .limit(1)
+    .get();
+  return row?.id ?? null;
 }
 
 const running = (id: number) => and(eq(jobs.id, id), eq(jobs.status, 'running'));
