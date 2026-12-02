@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { buttonVariants } from '@/components/ui/button';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { DataFreshness } from '@/components/status/data-freshness';
 import type { Dashboard } from '@/lib/views/types';
@@ -27,9 +28,9 @@ export function DataAgeBar({ status, linksRefreshedAt, holidaysFetchedAt, now, j
         <DataFreshness label={t('homeLinks')} timestamp={linksRefreshedAt} now={now} />
         <DataFreshness label={t('holidays')} timestamp={holidaysFetchedAt} staleAfterHours={24 * 7} now={now} />
         {status.catalog_count ? (
-          // Opens the list of those products (a plain text count gave no way to see them).
-          <Link href="/sources/catalog" className="inline-flex min-h-8 items-center py-1 text-sm underline decoration-dotted underline-offset-4 hover:decoration-solid">
-            {t.rich('catalogCount', { n: status.catalog_count, count: String(status.catalog_count), num })}
+          // Opens the list of those products; a bordered button, because a plain underlined count read as ordinary text.
+          <Link href="/sources/catalog" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+            <span>{t.rich('catalogCount', { n: status.catalog_count, count: String(status.catalog_count), num })}</span>
           </Link>
         ) : null}
         {rulesModified ? <p className="py-1 text-sm">{t.rich('rulesModified', { at: rulesModified.slice(0, 16).replace('T', ' '), num })}</p> : null}

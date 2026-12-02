@@ -117,7 +117,7 @@
   },
   "odooData": {
     "title": "Dữ liệu Odoo đã nạp",
-    "description": "Xem các sản phẩm trong file Odoo đang dùng để so sánh. Chỉ xem, không sửa được ở đây.",
+    "description": "Chỉ xem các sản phẩm của file Odoo đã nạp.",
     "warnings": "{n, plural, other {Lần nạp này có {shown} cảnh báo}}",
     "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
     "source": {
@@ -171,7 +171,7 @@
   },
   "catalogData": {
     "title": "Catalog lovepop.com đã đọc",
-    "description": "Xem các sản phẩm app đã đọc từ lovepop.com. Chỉ xem, không sửa được ở đây.",
+    "description": "Chỉ xem các sản phẩm app đã đọc từ lovepop.com.",
     "refreshedAt": "Đọc từ lovepop.com lúc <num>{at}</num>",
     "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
     "none": {

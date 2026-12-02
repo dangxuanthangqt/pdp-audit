@@ -30,6 +30,7 @@ export default async function OdooDataPage({ searchParams }: { searchParams: Pro
   const header = (
     <PageHeader
       title={t('title')}
+      description={t('description')}
       crumbs={[{ label: tSection('dashboard'), href: '/' }, { label: tSection('sources'), href: '/sources' }, { label: t('title') }]}
     />
   );

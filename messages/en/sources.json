@@ -117,7 +117,7 @@
   },
   "odooData": {
     "title": "Imported Odoo data",
-    "description": "Browse the products in the Odoo file used for comparison. View only: nothing can be edited here.",
+    "description": "View-only: the products of the loaded Odoo file.",
     "warnings": "{n, plural, one {This load had {shown} warning} other {This load had {shown} warnings}}",
     "counts": "{n, plural, other {Showing {shown} of {total} products}}",
     "source": {
@@ -171,7 +171,7 @@
   },
   "catalogData": {
     "title": "Catalog read from lovepop.com",
-    "description": "Browse the products the app read from lovepop.com. View only: nothing can be edited here.",
+    "description": "View-only: the products read from lovepop.com.",
     "refreshedAt": "Read from lovepop.com <num>{at}</num>",
     "counts": "{n, plural, other {Showing {shown} of {total} products}}",
     "none": {
