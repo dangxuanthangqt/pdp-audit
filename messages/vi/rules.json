@@ -179,7 +179,10 @@
     "changeSource": {
       "python-sync": "Đồng bộ từ file gốc",
       "seed": "Dữ liệu gốc",
-      "upgrade": "Nâng cấp"
+      "upgrade": "Nâng cấp",
+      "import": "Nhập từ file",
+      "ui": "Sửa tay",
+      "undo": "Hoàn tác"
     },
     "sourceFilePurpose": {
       "retailPrices": "Giá bán chuẩn theo configuration, kích thước, license",

@@ -28,18 +28,18 @@ describe('scripts/check-db-migrations.ts (real process)', () => {
     return file;
   }
 
-  it('a database of the previous build: OK, 0000 matches, 0001 will apply; the file is not touched', () => {
+  it('a database of the previous build: OK, 0000 matches, 0001 and 0002 will apply; the file is not touched', () => {
     const file = made(migrationsUpTo(temp.newDir(), 0));
     const before = stamp(file);
     const r = run('--db', file);
-    expect([r.status, r.stdout.trim()]).toEqual([0, 'OK: applied 0000_init matches, 0001_rules_tables will apply']);
+    expect([r.status, r.stdout.trim()]).toEqual([0, 'OK: applied 0000_init matches, 0001_rules_tables, 0002_rule_drafts_and_notes will apply']);
     expect(stamp(file)).toEqual(before);
   }, 30_000);
 
   it('an up-to-date database: OK, nothing will apply', () => {
     const file = path.join(temp.newDir(), 'current.db');
     closeHandle(openDatabase(file));
-    expect(run('--db', file).stdout.trim()).toBe('OK: applied 0000_init, 0001_rules_tables match, nothing will apply');
+    expect(run('--db', file).stdout.trim()).toBe('OK: applied 0000_init, 0001_rules_tables, 0002_rule_drafts_and_notes match, nothing will apply');
   }, 30_000);
 
   it('another 0000 than this build (in-place edit before release): MISMATCH, exit 1, the file is not touched', () => {
@@ -60,7 +60,7 @@ describe('scripts/check-db-migrations.ts (real process)', () => {
     h.sqlite.prepare('insert into __drizzle_migrations(hash, created_at) values (?, ?)').run('x', Date.now() + 10_000);
     closeHandle(h);
     const r = run('--db', newer);
-    expect([r.status, r.stdout]).toEqual([1, expect.stringMatching(/^MISMATCH: 3 migrations applied, this build bundles 2/)]);
+    expect([r.status, r.stdout]).toEqual([1, expect.stringMatching(/^MISMATCH: 4 migrations applied, this build bundles 3/)]);
 
     const foreign = path.join(temp.newDir(), 'audit.db');
     closeHandle(openDatabase(foreign, { migrate: false }));

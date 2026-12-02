@@ -10,10 +10,12 @@ import { ruleChanges, ruleChangeSets, RULES_VERSION_META_KEY } from '@/lib/db/sc
 import { diffRuleValues } from './rule-value-diff';
 
 /**
- * Where a change set comes from. Checked here, not in SQL, so later plans add `ui`, `import`, `undo` without a
- * migration. `upgrade` is written only by upgradeStoredRules (the app itself, not a person).
+ * Where a change set comes from. Checked here, not in SQL, so a new source needs no migration. `upgrade` is written
+ * only by upgradeStoredRules (the app itself, not a person). `import` (a rules file), `ui` (an edit on screen) and
+ * `undo` (the reverse of an earlier set) are written from a draft (lib/rules/edit/apply-rule-draft.ts): changes made by
+ * a person, so none of them is rebuildable and each needs `expectedVersion`.
  */
-export const RULE_CHANGE_SOURCES = ['python-sync', 'seed', 'upgrade'] as const;
+export const RULE_CHANGE_SOURCES = ['python-sync', 'seed', 'upgrade', 'import', 'ui', 'undo'] as const;
 export const RuleChangeSource = z.enum(RULE_CHANGE_SOURCES);
 export type RuleChangeSource = z.output<typeof RuleChangeSource>;
 

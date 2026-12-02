@@ -69,7 +69,7 @@ describe('Rules loaders', () => {
       expect(data(await loadRuleHistory({ set: '999' }, deps))).toMatchObject({ openSet: null, rejected: ['set'], filter: { set: null } });
       expect(seed!.openHref).toBe(`/rules/history?set=${seed!.id}`);
       expect(all.units).toHaveLength(80);
-      expect(all.sources).toEqual(['python-sync', 'seed', 'upgrade']);
+      expect(all.sources).toEqual(['python-sync', 'seed', 'upgrade', 'import', 'ui', 'undo']);
       const groups = Object.fromEntries(all.issueGroups.map((g) => [g.code, g.issues.map((i) => i.path)]));
       expect(groups.CONFIGURATION_WITHOUT_PROFILE).toEqual(['Mystery Box']);
       expect(groups.UNUSED_PACKS).toEqual(['price.packs']);

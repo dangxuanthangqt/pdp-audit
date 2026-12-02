@@ -1,11 +1,14 @@
-// Undo migration 0001 (rule tables + odoo_known_values) so the build from before plan 261201 can open the database.
+// Undo the latest rules migration so an older build can open the database: 0002 (rule_drafts, rule_catalog_notes,
+// odoo_known_values.ack_note; the rules and their history stay) first, run it again for 0001 (rule tables +
+// odoo_known_values: the build from before plan 261201).
 // Run it WITH THIS BUILD, after stopping the web app and the worker, and BEFORE `git revert` (the reverted build has
 // neither the migration nor this script). See lib/rules/history/rollback-rules-migration.ts for the checks.
 //
 //   npm run db:rollback-rules [-- --db <file>] [--force] [--export <rules:export file>]
 //
 // --db: default the app database (env PDP_DATA_DIR). --force: roll back even when change sets came from elsewhere than
-// a seed or a schema upgrade (those rules are lost; the backup keeps them). Since the cutover the database is the only
+// a seed or a schema upgrade (those rules are lost; the backup keeps them), or when 0002 holds applied drafts, catalog
+// notes or Odoo acknowledgement notes (lost too; the backup keeps them). Since the cutover the database is the only
 // copy of the rules: refused unless --force AND --export names an `npm run rules:export` file of the current rules
 // version (nothing changed since). The database is opened WITHOUT migrating it. To be removed once a later plan has
 // its own undo. Exit code: 0 rolled back or nothing to do, 1 refused or failed, 2 bad usage or no such file.
@@ -78,10 +81,14 @@ async function main(argv: string[]): Promise<number> {
       console.error(`Rollback refused: ${res.reason}`);
       return 1;
     }
-    console.log(`Rolled back migration ${RULES_MIGRATION_TAG} in ${opts.file}`);
+    console.log(`Rolled back migration ${res.migration} in ${opts.file}`);
     console.log(`  backup: ${res.backup}`);
     console.log(`  dropped tables: ${res.dropped.join(', ')}`);
-    console.log(`  removed meta keys: ${res.metaKeys.join(', ')}`);
+    if (res.metaKeys.length) console.log(`  removed meta keys: ${res.metaKeys.join(', ')}`);
+    if (res.migration !== RULES_MIGRATION_TAG) {
+      console.log('The rules and their history are untouched. Starting this build again re-creates the empty drafts and notes tables (restore the backup above to keep earlier drafts). Run this command again to undo the rule tables too.');
+      return 0;
+    }
     console.log('The older build can open this database now. Starting this build again re-creates the rule tables and refills the rules from rules/rules-seed.json (restore the backup above to keep later rule edits and their history).');
     return 0;
   } catch (err) {

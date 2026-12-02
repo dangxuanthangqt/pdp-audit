@@ -23,6 +23,9 @@ function appliedMigrations(handle: Pick<DbHandle, 'sqlite'>): AppliedMigration[]
   return handle.sqlite.prepare('select hash, created_at from __drizzle_migrations order by id').all() as AppliedMigration[];
 }
 
+/** How many migrations the database has applied (0 for a new file). */
+export const appliedMigrationCount = (handle: Pick<DbHandle, 'sqlite'>): number => appliedMigrations(handle).length;
+
 export class IncompatibleSchemaError extends Error {
   constructor(file: string, detail: string) {
     super(
