@@ -4,6 +4,8 @@
   "RULE_SCHEMA_UNKNOWN": "Không đọc được phiên bản cấu trúc của quy tắc này.",
   "COMPILED_SHAPE_INVALID": "App lỗi khi dựng quy tắc để kiểm. Báo cho người phát triển.",
   "UNKNOWN_PATTERN_SET": "Bộ mẫu tên này không có trong nhóm naming. Sửa lại tên bộ, hoặc thêm bộ đó vào naming.",
+  "NAME_PATTERN_INVALID": "Mẫu tên này không dùng được: mỗi dấu [ phải có dấu ] đi kèm. Sửa lại cho khớp cặp.",
+  "NAME_PATTERN_TOO_COMPLEX": "Mẫu tên này có quá nhiều chỗ trống: tối đa 3 chỗ cho phần tên và người nhận. Nhiều hơn thì việc kiểm tên có thể chậm đi rất nhiều.",
   "DUPLICATE_CONFIGURATION": "Hai hồ sơ trùng cấu hình. Mỗi cấu hình chỉ được một hồ sơ.",
   "SEASON_DUPLICATE_OCCASION": "Dịp này có hai lần. Gộp lại thành một.",
   "CHILDREN_DUPLICATE_PARENT": "Bộ sưu tập cha này có hai lần. Gộp lại thành một.",

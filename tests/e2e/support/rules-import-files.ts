@@ -80,8 +80,9 @@ export const countOf = (table: 'rule_change_sets' | 'rule_drafts'): number => qu
 /** Put the rules back: undo a change set made by an import (the same API the History screen will use), as its own change set. */
 export async function undoChangeSet(request: APIRequestContext, changeSetId: number): Promise<void> {
   const made = await request.post('/api/rules/drafts', { data: { undoOf: changeSetId } });
-  expect([200, 201]).toContain(made.status());
-  const { draftId } = (await made.json()) as { draftId: number | null };
+  const sent = await made.text();
+  expect([200, 201], `undo of change set ${changeSetId}: ${sent}`).toContain(made.status());
+  const { draftId } = JSON.parse(sent) as { draftId: number | null };
   expect(draftId, 'the undo must have something to undo').not.toBeNull();
   const applied = await request.post(`/api/rules/drafts/${draftId}/apply`, { data: { reason: 'e2e: put the rules back' } });
   expect(applied.status()).toBe(200);

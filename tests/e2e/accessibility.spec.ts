@@ -52,6 +52,8 @@ const PAGES: { path: string | (() => string); ready: (page: Page) => Promise<voi
   { path: '/rules/shared', ready: (page) => expect(page.locator('#shared-seasons--occasions')).toBeVisible() },
   { path: '/rules/history', ready: (page) => expect(page.locator('#change-sets')).toBeVisible() },
   { path: '/rules/import', ready: (page) => expect(page.getByRole('list', { name: 'Các bước nhập tệp quy tắc' })).toBeVisible() },
+  { path: '/rules/product-types/bouquet/edit', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
+  { path: '/rules/product-types/new', ready: (page) => expect(page.getByRole('form', { name: 'Biểu mẫu hồ sơ sản phẩm' })).toBeVisible() },
   { path: '/guide', ready: (page) => expect(page.getByRole('heading', { level: 1, name: 'Hướng dẫn' })).toBeVisible() },
   // The 12 per-screen guide pages (static text, server-rendered).
   ...GUIDE_SCREEN_SLUGS.map((slug) => ({

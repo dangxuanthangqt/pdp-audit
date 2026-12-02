@@ -4,6 +4,8 @@
   "RULE_SCHEMA_UNKNOWN": "The stored version of this rule cannot be read.",
   "COMPILED_SHAPE_INVALID": "The app failed to build these rules for checking. Tell the developer.",
   "UNKNOWN_PATTERN_SET": "This pattern set is not in the naming group. Fix its name, or add the set to the naming group.",
+  "NAME_PATTERN_INVALID": "This name pattern cannot be used: every [ needs a ] to close it. Fix the pairs.",
+  "NAME_PATTERN_TOO_COMPLEX": "This name pattern has too many blanks: at most 3 for the name and the recipient. More than that can make the name check very slow.",
   "DUPLICATE_CONFIGURATION": "Two product types have the same configuration. Keep only one.",
   "SEASON_DUPLICATE_OCCASION": "This occasion is listed twice. Merge them into one.",
   "CHILDREN_DUPLICATE_PARENT": "This parent collection is listed twice. Merge them into one.",

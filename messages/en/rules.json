@@ -1,6 +1,6 @@
 {
   "title": "Rules",
-  "description": "The check rules in use. To change many rules at once, import a file. Rule text stays in English.",
+  "description": "The check rules in use. To change one product type press Edit in its row; to change many rules, import a file. Rule text stays in English.",
   "tabs": {
     "productTypes": "Product types",
     "catalog": "Rule catalog",

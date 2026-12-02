@@ -1,9 +1,10 @@
 {
   "description": "What the app checks products against, where the rules have problems and which new values Odoo has.",
   "purpose": {
-    "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. The four tabs are for reading; to change many rules at once, import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
+    "what": "The <b>Rules</b> page shows what the app relies on to give <b>Pass</b>, <b>Fail</b> or <b>Manual check</b>: reference prices, title patterns, Cover/Inside for each product type, and every check rule. Reading is the main use: to change one product type press <b>Edit</b> in its row, to change many rules at once import a file. If a rule looks wrong and you do not know how to fix it, tell the developer.",
     "when": "Come here when a check row gives an odd result and you want to know what the rule says, when the Dashboard reports Odoo values the rules do not have yet, or when a red banner says the rules have errors.",
     "tabs": "The page has four tabs: <b>Product types</b> (the rules of each product type), <b>Rule catalog</b> (every check rule), <b>Shared settings</b> (settings used by many rules) and <b>History</b> (current errors, new Odoo values, past changes).",
+    "edit": "To change one product type: open its row on the <b>Product types</b> tab and press <b>Edit</b>; to add a new one press <b>Add product type</b>. How it works is in the <b>Edit product type</b> part below.",
     "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
     "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab.",
@@ -124,6 +125,36 @@
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
       "hiRejected": "A link carried a filter that is no longer valid (e.g. a removed product type); the app drops it, names it right below and shows the page unfiltered."
+    }
+  },
+  "profileEdit": {
+    "blocks": {
+      "peFlow": "Each product type is edited on its own page: edit, review the changes, confirm. The rules change only at the confirm step; if you leave before that, nothing changes.",
+      "peEntry": "Open a product type row on the Product types tab and press <b>Edit</b>. <b>Duplicate</b> opens the add page with the values copied from it (Decisions are not copied) and an empty configuration name. <b>Add product type</b> above the table opens an empty page.",
+      "peGeneral": "The configuration name must match Odoo; the code follows from the name and cannot be edited alone. The group decides where the profile sits in the table. Turn audit off and the profile has no price or name part.",
+      "pePrice": "Choose one of eight price methods; each has its own fields. If you change the method, the part of the old one is dropped when you save, and returns if you change back.",
+      "pePair": "Each price can be left out, be a number, be an old/new pair by SKU age, <b>Not sold in this version</b> or <b>Not confirmed yet</b>.",
+      "peLists": "Each row of a list has <b>Up</b>, <b>Down</b> and <b>Delete</b> buttons; <b>Add row</b> sits at the end. Row order is kept as you arrange it, and changing it is recorded in the History too.",
+      "peName": "A name follows one of three kinds: own patterns, a shared set or no name check. Each [ in a pattern needs a matching ].",
+      "peDecision": "The collapsed part records who settled a value, when and on what basis. <b>Fill in: me, today</b> fills it quickly. A row you change without a decision gets a warning on the Product types tab.",
+      "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part."
+    },
+    "controls": {
+      "ctlEdit": "Opens the edit page of the profile.",
+      "ctlDuplicate": "Opens the add page with the values copied from this profile.",
+      "ctlAdd": "Opens an empty add page.",
+      "ctlBack": "Drops the review and goes back to the form; what you typed is still there.",
+      "ctlDelete": "Deletes the whole profile. The app shows how many products are affected and asks for a reason first."
+    },
+    "numbers": {
+      "numSlug": "The code is the configuration name in lower case, without accents, joined by hyphens; two names that give the same code can have only one profile."
+    },
+    "states": {
+      "peCheck": "The line above the <b>Review the changes</b> button says whether it is checking, whether there are errors. If the connection is lost, press <b>Check again</b>.",
+      "peConflict": "Someone changed the rules after you opened the page. Press <b>Open the new version</b>; what you typed is not kept.",
+      "peTaken": "This code already has a profile. Press <b>Open that profile</b> to edit it instead of adding a new one.",
+      "peRename": "Renaming the configuration changes the code: the old profile is deleted and a new one added; the next step shows how many products are affected.",
+      "peDone": "<b>See it in the History</b> shows the change just recorded, with its reason."
     }
   },
   "import": {

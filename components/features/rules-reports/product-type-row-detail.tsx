@@ -1,6 +1,8 @@
+import { Copy, Pencil } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { buttonVariants } from '@/components/ui/button';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { formatInteger } from '@/i18n/format-integer';
 import { DecisionLabel } from './decision-label';
@@ -38,15 +40,34 @@ function NameBlock({ name }: { name: NameView }) {
   );
 }
 
+/** Edit and Duplicate: the way into the profile form (Delete is only at the foot of the edit page). */
+function EntryButtons({ slug, name }: { slug: string; name: string }) {
+  const t = useTranslations('rulesProfileEdit.entry');
+  const secondary = buttonVariants({ variant: 'secondary', size: 'sm' });
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Link href={`/rules/product-types/${slug}/edit`} className={secondary} aria-label={t('editLabel', { name })}>
+        <Pencil aria-hidden="true" />
+        {t('edit')}
+      </Link>
+      <Link href={`/rules/product-types/new?from=${encodeURIComponent(slug)}`} className={secondary} aria-label={t('duplicateLabel', { name })}>
+        <Copy aria-hidden="true" />
+        {t('duplicate')}
+      </Link>
+    </div>
+  );
+}
+
 /**
  * The expanded row of one product type (rule-standard-view-model.ts `detail`): prices on the left; name, Cover/Inside,
  * notes, the catalog rules that apply, the latest changes on the right. Issues sit under the cell they are about.
  */
-export function ProductTypeRowDetail({ detail }: { detail: ProductTypeDetailView }) {
+export function ProductTypeRowDetail({ detail, slug, name }: { detail: ProductTypeDetailView; slug: string; name: string }) {
   const t = useTranslations('rules');
   const { description: d } = detail;
   return (
     <div className="flex flex-col gap-4">
+      <EntryButtons slug={slug} name={name} />
       <RuleIssueLines issues={detail.issues} />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex min-w-0 flex-col gap-3">

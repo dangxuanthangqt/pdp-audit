@@ -75,7 +75,7 @@ describe('/rules header', () => {
     expect(download.getAttribute('href')).toBe('/api/rules/export');
     expect(download.hasAttribute('download')).toBe(true);
     expect(scope.queryByRole('link', { name: 'Tải lược đồ' })).toBeNull();
-    expect(screen.getByText(/Muốn đổi nhiều quy tắc một lần thì nhập tệp/)).toBeTruthy();
+    expect(screen.getByText(/Đổi một hồ sơ thì bấm Sửa trong dòng của nó, đổi nhiều quy tắc thì nhập tệp/)).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/chỉ xem/);
   }, 60_000);
 });

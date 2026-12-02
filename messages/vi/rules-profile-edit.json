@@ -1,1 +1,219 @@
-{}
+{
+  "entry": {
+    "edit": "Sửa",
+    "duplicate": "Nhân bản",
+    "add": "Thêm hồ sơ",
+    "editLabel": "Sửa hồ sơ {name}",
+    "duplicateLabel": "Nhân bản hồ sơ {name}"
+  },
+  "page": {
+    "editTitle": "Sửa hồ sơ sản phẩm",
+    "newTitle": "Thêm hồ sơ sản phẩm",
+    "editDescription": "Đổi quy tắc giá, tên và mô tả của một loại sản phẩm. App kiểm khi bạn gõ, chỉ ghi khi bạn xác nhận.",
+    "newDescription": "Thêm hồ sơ cho một cấu hình Odoo. Tên cấu hình phải đúng như trong Odoo; app kiểm khi bạn gõ, chỉ ghi khi bạn xác nhận.",
+    "formLabel": "Biểu mẫu hồ sơ sản phẩm"
+  },
+  "section": {
+    "general": "Chung",
+    "price": "Giá"
+  },
+  "field": {
+    "required": "(bắt buộc)",
+    "technical": "Dòng kỹ thuật"
+  },
+  "general": {
+    "configuration": "Cấu hình",
+    "configurationHint": "Đúng như trong Odoo.",
+    "slug": "Mã hồ sơ: {slug}",
+    "slugSame": "Mã hồ sơ giữ nguyên: {slug}",
+    "group": "Nhóm",
+    "groupChoose": "Chọn nhóm",
+    "audit": "Audit",
+    "auditHint": "Không audit: app bỏ qua loại này, mọi mục ra Bỏ qua, và hồ sơ không có phần giá và tên.",
+    "auditOffNote": "Khi lưu, phần giá và tên của hồ sơ này bị bỏ. Bật audit lại thì phần đã nhập quay về."
+  },
+  "name": {
+    "kind": "Kiểu quy tắc tên",
+    "kindNone": "Chưa có quy tắc tên",
+    "kindNoneNote": "Hồ sơ có audit mà chưa có quy tắc tên thì tên sản phẩm ra Thiếu tham chiếu.",
+    "patterns": "Mẫu tên",
+    "patternsHint": "Dùng {tokenName} cho phần tên, {tokenN} cho một số, {tokenRecipient} cho người nhận, [phần tùy chọn] cho phần có hay không đều được. Mỗi dấu [ phải có dấu ] đi kèm.",
+    "pattern": "Mẫu",
+    "set": "Bộ mẫu chung",
+    "setChoose": "Chọn bộ mẫu",
+    "passAll": "Không kiểm tên: mọi tên đều được.",
+    "note": "Ghi chú của phần tên"
+  },
+  "description": {
+    "coverInside": "Dòng Cover / Inside"
+  },
+  "notes": {
+    "note": "Ghi chú",
+    "hint": "Chữ tiếng Anh, giữ như trong quy tắc."
+  },
+  "price": {
+    "method": "Cách tính giá",
+    "methodNone": "Chưa có quy tắc giá",
+    "methodNoneNote": "Hồ sơ có audit mà chưa có quy tắc giá thì sản phẩm của nó ra Thiếu tham chiếu.",
+    "switched": "Đã đổi cách tính giá. Khi lưu, phần giá của cách cũ ({old}) bị bỏ; đổi lại thì phần đã nhập quay về.",
+    "hint": {
+      "fixed": "Một giá cho non-license và một giá cho license. Có thể thêm giá theo từ trong tên và giá cao hơn quy tắc nhưng vẫn hợp lệ.",
+      "variants": "Giá phụ thuộc loại phụ của sản phẩm, ví dụ standard hay removable. Mỗi dòng là một loại phụ.",
+      "wreath_age": "Giá cho wreath mới và wreath cũ, chia theo số SKU so với ngưỡng wreath mới ở Cấu hình chung.",
+      "nesting": "Các giá non-license được chấp nhận và một giá license.",
+      "peer_mode": "Không có giá cố định: lấy giá phổ biến nhất của các sản phẩm cùng loại. Có thể thêm giá cố định theo cỡ pack và các pack.",
+      "by_pack_size": "Mỗi cỡ pack một giá.",
+      "by_variant_keyword": "Giá theo từ khóa của biến thể. Mỗi dòng là một từ khóa.",
+      "pack": "Có pack hoặc bundle khớp thì dùng giá cố định của nó; không khớp thì lấy giá phổ biến nhất của các sản phẩm cùng loại."
+    },
+    "singleItem": "Bán một món",
+    "singleItemHint": "Số lượng đơn vị trong Odoo lớn hơn 1 thì sản phẩm là pack đặc biệt và ra Kiểm thủ công."
+  },
+  "choice": {
+    "yes": "Có",
+    "no": "Không"
+  },
+  "pair": {
+    "kind": "Kiểu giá",
+    "kindNone": "Không khai",
+    "kindNumber": "Một giá",
+    "kindOldNew": "Theo tuổi SKU (cũ / mới)",
+    "amount": "Số tiền",
+    "old": "Giá cũ",
+    "new": "Giá mới",
+    "hint": "Gõ số, ví dụ 12.99.",
+    "oldNewHint": "SKU cũ (theo ngưỡng ở Cấu hình chung) dùng giá cũ."
+  },
+  "row": {
+    "name": "Tên",
+    "keyword": "Từ khóa",
+    "size": "Cỡ pack",
+    "subtype": "Loại phụ",
+    "card": "Thiệp",
+    "bouquet": "Bó hoa",
+    "licenseKind": "Áp dụng cho",
+    "price": "Giá (số nguyên)",
+    "note": "Ghi chú"
+  },
+  "map": {
+    "variantKey": "Loại phụ",
+    "keywordKey": "Từ khóa",
+    "duplicateKey": "Khóa này đã có ở dòng khác. Mỗi khóa chỉ một dòng.",
+    "hint": "Thứ tự các dòng không ảnh hưởng kết quả."
+  },
+  "wreath": {
+    "new": "Wreath mới",
+    "old": "Wreath cũ"
+  },
+  "nesting": {
+    "allowed": "Giá non-license được chấp nhận",
+    "value": "Giá",
+    "license": "Giá license"
+  },
+  "list": {
+    "manualPrices": "Giá thủ công",
+    "add": "Thêm dòng",
+    "addLabel": "Thêm dòng vào {list}",
+    "removeLabel": "Xóa dòng {n} của {list}",
+    "up": "Lên",
+    "down": "Xuống",
+    "remove": "Xóa",
+    "moveUp": "Chuyển dòng {n} của {list} lên",
+    "moveDown": "Chuyển dòng {n} của {list} xuống",
+    "moved": "Dòng chuyển sang vị trí {pos} trên {total}.",
+    "added": "Đã thêm dòng {n}.",
+    "removed": "Đã xóa dòng {n}.",
+    "empty": "Chưa có dòng nào.",
+    "rowLabel": "Dòng {n}",
+    "orderKept": "Thứ tự dòng được giữ như bạn xếp; đổi thứ tự cũng là một thay đổi.",
+    "orderFirstMatch": "Dòng nào khớp trước từ trên xuống thì được dùng. Xếp dòng cụ thể lên trên."
+  },
+  "decision": {
+    "heading": "Quyết định",
+    "empty": "Chưa ghi ai quyết định.",
+    "hint": "Ghi ai chốt giá trị này, ngày nào, theo nguồn nào. Chỉ giữ lần chốt mới nhất; mọi lần đổi đã nằm trong Lịch sử.",
+    "by": "Người quyết",
+    "on": "Ngày (năm-tháng-ngày)",
+    "source": "Nguồn",
+    "note": "Ghi chú",
+    "fill": "Điền: tôi, hôm nay",
+    "changedHint": "Phần này đã đổi, quyết định vẫn là của lần trước."
+  },
+  "check": {
+    "idle": "Chưa đổi gì.",
+    "running": "Đang kiểm tra…",
+    "ok": "Chưa thấy lỗi.",
+    "errors": "{n, plural, other {Có {shown} lỗi cần sửa.}}",
+    "warnings": "{n, plural, other {{shown} cảnh báo, không chặn lưu.}}",
+    "offline": "Chưa kiểm tra được vì không kết nối được.",
+    "retry": "Kiểm tra lại",
+    "needConfiguration": "Nhập tên cấu hình thì mới kiểm được.",
+    "taken": "Mã hồ sơ này đã có hồ sơ khác dùng.",
+    "focusFirst": "{n, plural, other {Có {shown} lỗi. Đã chuyển tới ô đầu tiên.}}"
+  },
+  "issues": {
+    "orphan": "Lỗi chưa gắn được vào một ô",
+    "related": "Liên quan tới hồ sơ khác"
+  },
+  "slug": {
+    "taken": "Đã có hồ sơ dùng mã {slug}. Mỗi cấu hình chỉ một hồ sơ; hãy sửa hồ sơ đó.",
+    "open": "Mở hồ sơ đó"
+  },
+  "duplicate": {
+    "banner": "Đang nhân bản từ {name}. Nhập tên cấu hình mới; Quyết định không được chép."
+  },
+  "rename": {
+    "title": "Đổi tên hồ sơ",
+    "body": "Mã hồ sơ đổi từ {old} sang {new}. Lưu thì hồ sơ cũ bị xóa và hồ sơ mới được thêm; sản phẩm mang tên cấu hình cũ sẽ không còn hồ sơ. Xem số sản phẩm bị ảnh hưởng ở bước sau."
+  },
+  "conflict": {
+    "title": "Quy tắc vừa đổi bởi bộ #{id}",
+    "titleUnknown": "Quy tắc vừa đổi",
+    "detail": "Bộ #{id} · {source} · {at}",
+    "body": "Có người đã sửa quy tắc sau lúc bạn mở hồ sơ này. Mở lại bản mới để sửa trên quy tắc mới; phần bạn đã gõ sẽ không được giữ.",
+    "reopen": "Mở lại bản mới"
+  },
+  "leave": {
+    "title": "Rời trang này?",
+    "body": "Bạn đã sửa hồ sơ nhưng chưa lưu. Rời đi thì phần đã sửa sẽ mất.",
+    "confirm": "Rời đi"
+  },
+  "review": {
+    "open": "Xem thay đổi",
+    "folded": "Đang xem thay đổi của hồ sơ này.",
+    "nothing": "Chưa đổi gì so với quy tắc đang dùng.",
+    "back": "Quay lại sửa",
+    "backFailed": "Chưa quay lại được. Kiểm tra app còn chạy rồi thử lại.",
+    "recheck": "Xem thay đổi lại",
+    "intro": "Khi áp dụng, app ghi một lần thay đổi vào Lịch sử kèm lý do bạn nhập.",
+    "lockedStale": "Bấm Xem thay đổi lại trước, rồi mới áp dụng được.",
+    "reasonHint": "Ghi vào Lịch sử cùng thay đổi này. Tối đa {max} ký tự.",
+    "removingTitle": "{n, plural, other {Hồ sơ này sẽ bị xóa}}",
+    "changesPanel": "Thay đổi và ảnh hưởng",
+    "applyPanel": "Áp dụng",
+    "slowBody": "Việc tính ảnh hưởng đang mất nhiều thời gian hơn thường lệ. Bạn có thể chờ thêm hoặc xem thay đổi lại để tính lại. Nút áp dụng mở khi tính xong.",
+    "code": {
+      "DRAFT_BLOCKED": "Thay đổi có lỗi nên chưa tính được ảnh hưởng. Quay lại sửa.",
+      "DRAFT_CORRUPT": "Bản lưu của thay đổi này bị hỏng nên không tính được ảnh hưởng. Xem thay đổi lại.",
+      "IMPACT_JOB_FAILED": "Việc tính ảnh hưởng bị lỗi hoặc bị dừng giữa chừng. Bạn vẫn áp dụng được, nhưng chưa biết thay đổi này làm đổi bao nhiêu sản phẩm. Bấm Xem thay đổi lại để tính lại.",
+      "IMPACT_NOT_COMPUTED": "Ảnh hưởng chưa được tính cho thay đổi này, nên chưa biết nó làm đổi bao nhiêu sản phẩm."
+    },
+    "error": {
+      "notOpen": "Thay đổi này đã được áp dụng hoặc đã hủy. Xem thay đổi lại nếu cần.",
+      "nothing": "Không còn gì khác quy tắc đang dùng, nên không có gì để áp dụng.",
+      "blocked": "Thay đổi có lỗi nên chưa áp dụng được. Quay lại sửa."
+    }
+  },
+  "delete": {
+    "heading": "Xóa hồ sơ",
+    "action": "Xóa hồ sơ",
+    "body": "Xóa hồ sơ này thì các sản phẩm có cấu hình <en>{name}</en> không còn hồ sơ để kiểm. Bạn sẽ xem số sản phẩm bị ảnh hưởng trước khi xác nhận."
+  },
+  "done": {
+    "edit": "Đã lưu hồ sơ",
+    "new": "Đã thêm hồ sơ",
+    "delete": "Đã xóa hồ sơ",
+    "toList": "Về danh sách hồ sơ",
+    "keepEditing": "Sửa tiếp"
+  }
+}

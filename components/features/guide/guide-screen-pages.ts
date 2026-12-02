@@ -78,7 +78,7 @@ export const GUIDE_SCREEN_PAGES: Record<GuideScreenSlug, GuideScreenPage> = {
   },
   rules: {
     spec: RULES_GUIDE_SCREEN, namespace: 'guideScreenRules', name: 'shell.sections.rules',
-    routes: ['/rules', '/rules/catalog', '/rules/shared', '/rules/history', '/rules/import'],
+    routes: ['/rules', '/rules/catalog', '/rules/shared', '/rules/history', '/rules/import', '/rules/product-types/[slug]/edit', '/rules/product-types/new'],
     screen: { href: '/rules', section: 'rules' }, previous: 'dashboard', columnSources: ['rules', 'odooValues', 'rulesEdit.impact'],
   },
   sources: {

@@ -15,6 +15,7 @@ import { MISSING, type ImpactExample, type ImpactTransition } from '@/lib/rules/
 import { cn } from '@/lib/ui/cn';
 import { STATUS_META } from '@/lib/ui/status-meta';
 import type { ImpactView } from './draft-api-types';
+import type { ReviewCopy } from './review-copy';
 import { EXAMPLES_SHOWN, impactFailedKey, impactRows, NOT_MEASURED_CODE, SLOW_AFTER_MS, summaryView, type SummaryView } from './impact-view-model';
 import { useWaitedLong } from './use-waited-long';
 
@@ -112,6 +113,8 @@ interface ImpactPanelProps {
   retrying: boolean;
   onRecheck: () => void;
   rechecking: boolean;
+  /** Other words for what is written for a file. */
+  copy?: Pick<ReviewCopy, 'recheck' | 'slowBody' | 'impactCodes'>;
 }
 
 /**
@@ -119,12 +122,12 @@ interface ImpactPanelProps {
  * (its text only changes when the state changes, so a screen reader is not told at every ask), the table of status changes
  * when done, and a notice with the way out when the rules moved on (stale) or the number could not be worked out (failed).
  */
-export function ImpactPanel({ impact, retrying, onRecheck, rechecking }: ImpactPanelProps) {
+export function ImpactPanel({ impact, retrying, onRecheck, rechecking, copy }: ImpactPanelProps) {
   const t = useTranslations('rulesEdit.impact');
   const waiting = impact === null || impact.status === 'queued' || impact.status === 'running';
   const slow = useWaitedLong(waiting, SLOW_AFTER_MS);
   const recheck = (
-    <Button variant="secondary" size="sm" loading={rechecking} onClick={onRecheck}>{t('recheck')}</Button>
+    <Button variant="secondary" size="sm" loading={rechecking} onClick={onRecheck}>{copy?.recheck ?? t('recheck')}</Button>
   );
   const heading = <h3 className="text-sm font-semibold text-heading">{t('heading')}</h3>;
 
@@ -138,7 +141,7 @@ export function ImpactPanel({ impact, retrying, onRecheck, rechecking }: ImpactP
       <section className="flex flex-col gap-3">
         {heading}
         <Banner variant={notMeasured ? 'info' : 'error'} title={notMeasured ? t('notMeasured.title') : t('failed.title')} action={recheck}>
-          {key ? t(key) : t('failed.body')}
+          {key ? (copy?.impactCodes?.[impact.code as keyof NonNullable<typeof copy.impactCodes>] ?? t(key)) : t('failed.body')}
         </Banner>
       </section>
     );
@@ -163,7 +166,7 @@ export function ImpactPanel({ impact, retrying, onRecheck, rechecking }: ImpactP
         )}
         {retrying && !done ? <p className="text-muted-foreground">{t('retrying')}</p> : null}
       </div>
-      {slow ? <Banner variant="info" title={t('slow.title')} action={recheck}>{t('slow.body')}</Banner> : null}
+      {slow ? <Banner variant="info" title={t('slow.title')} action={recheck}>{copy?.slowBody ?? t('slow.body')}</Banner> : null}
       {done ? (
         <>
           {done.doneAffected > 0 ? <p className="text-sm text-pretty text-muted-foreground">{t('doneAffected', { n: done.doneAffected, shown: formatInteger(done.doneAffected) })}</p> : null}
