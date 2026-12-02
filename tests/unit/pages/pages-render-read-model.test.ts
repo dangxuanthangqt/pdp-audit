@@ -97,6 +97,29 @@ describe('Collections', () => {
     expect(screen.getByRole('link', { name: 'Never Scanned' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Holiday Card Packs' })).toBeNull();
   });
+
+  it('on a fresh install (no collection, no search or filter) says how to read the list, with a link to Data sources', async () => {
+    vi.mocked(loadDashboard).mockResolvedValue(ok({ ...dashboard(products), collections: [] }));
+    const view = mounted(await CollectionsPage({ searchParams: search() }));
+    expect(screen.getByText('Chưa có collection nào.')).toBeTruthy();
+    expect(screen.getByText('Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toHaveProperty('href', expect.stringMatching(/\/sources$/));
+    expect(screen.queryByText('Không có collection nào khớp')).toBeNull();
+    await noViolations(view.container);
+  });
+
+  it('keeps the "no match" message when a search or filter leaves no collection', async () => {
+    const cases: Record<string, string>[] = [{ q: 'nothing-like-this' }, { scanned: '1' }];
+    for (const sp of cases) {
+      // A search over real collections, and the scanned-only filter over an empty list: both are "no match", not a fresh install.
+      vi.mocked(loadDashboard).mockResolvedValue(ok({ ...dashboard(products), collections: sp.q ? dashboard(products).collections : [] }));
+      const view = mounted(await CollectionsPage({ searchParams: search(sp) }));
+      expect(screen.getByText('Không có collection nào khớp')).toBeTruthy();
+      expect(screen.queryByText('Chưa có collection nào.')).toBeNull();
+      expect(screen.queryByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toBeNull();
+      view.unmount();
+    }
+  });
 });
 
 describe('Collection detail', () => {

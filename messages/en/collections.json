@@ -36,6 +36,11 @@
     "doneProgress": "Done progress of {title}",
     "openLive": "Open {title} on lovepop.com (new tab)",
     "emptyTitle": "No collection matches",
-    "emptyDescription": "Change the search or turn off the “Scanned collections only” filter."
+    "emptyDescription": "Change the search or turn off the “Scanned collections only” filter.",
+    "firstUse": {
+      "title": "No collections yet.",
+      "description": "Press Refresh catalog in Data sources · Jobs to read the collection list from lovepop.com.",
+      "action": "Open Data sources · Jobs"
+    }
   }
 }

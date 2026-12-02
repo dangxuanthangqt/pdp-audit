@@ -9,6 +9,7 @@ import { createDataTableColumnHelper, DataTable } from '@/components/data-table/
 import { ProgressBar } from '@/components/features/shared/progress-bar';
 import { CountChip } from '@/components/status/count-chip';
 import { ScanAge } from '@/components/status/scan-age';
+import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { DashboardCollection } from '@/lib/views/types';
 
@@ -71,8 +72,12 @@ const getId = (c: DashboardCollection) => c.handle;
 /** Count columns: their cells are right-aligned, so are their headers. */
 const ALIGN_END = ['products', 'fail', 'manual', 'pending'] as const;
 
-/** `now`: the request time from the server page, in ms (a Date prop would not survive the server-to-client boundary as-is). */
-export function CollectionsTable({ rows, now }: { rows: readonly DashboardCollection[]; now: number }) {
+/**
+ * `now`: the request time from the server page, in ms (a Date prop would not survive the server-to-client boundary as-is).
+ * `firstUse`: nothing has been read yet (no collection and no search or filter), so the empty table says how to fill it
+ * instead of "no match" (page-phase-procedure §9.2: the next step is on another page, so it gets a link).
+ */
+export function CollectionsTable({ rows, now, firstUse = false }: { rows: readonly DashboardCollection[]; now: number; firstUse?: boolean }) {
   const t = useTranslations('collections.table');
   const columns = useMemo(() => buildColumns(new Date(now), t), [now, t]);
   return (
@@ -85,7 +90,17 @@ export function CollectionsTable({ rows, now }: { rows: readonly DashboardCollec
       alignEndColumns={ALIGN_END}
       rowHeight={56}
       stickyFirstColumn
-      emptyState={<EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />}
+      emptyState={
+        firstUse ? (
+          <EmptyState
+            title={t('firstUse.title')}
+            description={t('firstUse.description')}
+            action={<Link href="/sources" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>{t('firstUse.action')}</Link>}
+          />
+        ) : (
+          <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
+        )
+      }
     />
   );
 }

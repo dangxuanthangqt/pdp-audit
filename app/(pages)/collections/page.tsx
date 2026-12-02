@@ -51,7 +51,8 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
       <Suspense fallback={<Skeleton className="h-28" />}>
         <CollectionsToolbar />
       </Suspense>
-      <CollectionsTable rows={rows} now={new Date().getTime()} />
+      {/* "Show all" only widens the list, so it is not a filter here: zero collections without a search means nothing read yet. */}
+      <CollectionsTable rows={rows} now={new Date().getTime()} firstUse={d.collections.length === 0 && !filters.q && !filters.scannedOnly} />
     </>
   );
 }
