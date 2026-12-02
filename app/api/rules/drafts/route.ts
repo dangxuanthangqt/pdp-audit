@@ -43,8 +43,8 @@ const hasValues = (b: unknown): boolean => {
 };
 
 /** The answer for an outcome; a stored draft gets its impact job queued first. */
-function answer(h: ReturnType<typeof getDbHandle>, out: DraftOutcome, sha256?: string): Response {
-  if (out.draftId !== null) queueImpactJobSafely(h, out.draftId);
+async function answer(h: ReturnType<typeof getDbHandle>, out: DraftOutcome, sha256?: string): Promise<Response> {
+  if (out.draftId !== null) await queueImpactJobSafely(h, out.draftId);
   const body = outcomeBody(out);
   return Response.json(sha256 === undefined ? body : { ...body, file: { ...body.file, sha256 } }, { status: out.draftId === null ? 200 : 201 });
 }

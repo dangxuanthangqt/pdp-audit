@@ -1,12 +1,14 @@
 // GET /api/rules/drafts/[id] → the draft (who, what kind, status; not its stored change nor the unit images kept for
 // undo), how it stands on the rules now while it is open (`now`: stale, canApply, blocking, warnings, diff) and the
 // impact preview: `impact` {status: queued | running | done | stale | failed, summary? (done), code? (failed)}, see
-// lib/rules/edit/impact-state.ts and impact-summary.ts for the summary.
+// lib/rules/edit/impact-state.ts and impact-summary.ts for the summary. An open draft whose job is not there (no job,
+// the job row gone, a job done without a result) has its job queued again by this read and answers `queued`.
 // DELETE → discard an open draft ({ok: true}) and cancel its impact job; an applied draft stays.
 
 import { getDbHandle } from '@/lib/db/client';
 import { DraftId, draftSummary, issueViews, mapDraftErrors } from '@/lib/rules/edit/draft-api-boundary';
 import { evaluateRuleDraft } from '@/lib/rules/edit/evaluate-rule-draft';
+import { requeueUnmeasured } from '@/lib/rules/edit/impact-job-queue';
 import { impactView } from '@/lib/rules/edit/impact-state';
 import { discardDraft } from '@/lib/rules/edit/rule-drafts-store';
 import { ensureRulesOnce } from '@/lib/rules/app-rule-source';
@@ -25,7 +27,7 @@ export const GET = handle('api/rules/drafts/[id]', (_request, ctx) =>
     return Response.json({
       draft: draftSummary(draft),
       now: now && { ...rest, blocking: issueViews(blocking, fileUnits), warnings: issueViews(warnings, fileUnits) },
-      impact: impactView(h, draft, now?.rulesVersion ?? null),
+      impact: requeueUnmeasured(h, draft, impactView(h, draft, now?.rulesVersion ?? null)),
     });
   }),
 );

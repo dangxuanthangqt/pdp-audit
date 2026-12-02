@@ -36,9 +36,14 @@ export type ImpactView =
 
 export const doneImpact = (baseVersion: number, summary: ImpactSummary): StoredImpact => ({ status: 'done', baseVersion, computedAt: nowIso(), summary });
 
-/** Write the result — only while the draft is open (a discarded or applied draft keeps what it has). False = not written. */
+/**
+ * Write the result — only while the draft is open (a discarded or applied draft keeps what it has). False = not written.
+ * What is written is checked in the form it will be read back (after JSON: a key that is undefined is dropped), so a bad
+ * summary throws here and fails the job (IMPACT_JOB_FAILED) instead of reading as "not computed".
+ */
 export function recordImpact(h: Db, draftId: number, impact: StoredImpact): boolean {
-  const done = h.db.update(ruleDrafts).set({ impactJson: JSON.stringify(impact) }).where(and(eq(ruleDrafts.id, draftId), eq(ruleDrafts.status, 'open'))).run();
+  const text = JSON.stringify(Stored.parse(JSON.parse(JSON.stringify(impact))));
+  const done = h.db.update(ruleDrafts).set({ impactJson: text }).where(and(eq(ruleDrafts.id, draftId), eq(ruleDrafts.status, 'open'))).run();
   return done.changes === 1;
 }
 
