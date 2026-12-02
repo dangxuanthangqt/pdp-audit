@@ -16,7 +16,8 @@
     "productTable": "The main table: each product has a coloured first row, followed by its check rows. Products are in the same order as on the live collection page.",
     "productHeader": "The product's first row holds up to 5 thumbnails, the name (press it to open the product page), the <b>Open the page on lovepop.com</b> link, SKU · configuration · license, price, stock, a folded <b>Description</b>, the overall result, the <b>Done</b> button and the Done note box. An extra English sentence appears when the product is only on the live page or only in Shopify.",
     "pager": "100 products per page. With more, the end of the table has <b>Previous page</b>, <b>Next page</b> and the page number.",
-    "bulkBar": "A bar at the bottom of the table when you tick at least one box at the start of a row; explained under Buttons and filters."
+    "bulkBar": "A bar at the bottom of the table when you tick at least one box at the start of a row; explained under Buttons and filters.",
+    "membersList": "Only shown when the collection is not scanned but its product list was read: a banner saying the products are not checked yet, then the product table (name, SKU, price, in stock, type) in the order of the collection page. Click a name to open the product page."
   },
   "columns": {
     "colSelect": "A tick box at the start of each row to select several rows at once. The box in the header selects or clears every row of the page you are on (folded passing rows do not count).",
@@ -51,7 +52,8 @@
     "bulkReview": "Tick check rows and the bar at the bottom has three buttons that set the same review (OK, Needs fix, Fixed) on every selected row, plus <b>Clear review</b> to remove their review.",
     "bulkDone": "Tick a product's first row (the row with its name) and the bar also gets a Done button for every selected product. Products that left the collection are skipped and named.",
     "bulkClear": "Clears every selected row. After a bulk action the selection clears itself; if it fails, the selection stays so you can try again.",
-    "details": "Opens the basis of the row. For the image row the details load when opened; if loading fails, press <b>Retry</b> right there."
+    "details": "Opens the basis of the row. For the image row the details load when opened; if loading fails, press <b>Retry</b> right there.",
+    "readMembers": "Only on a collection that is not scanned. Reads the product list of this collection alone from the site's search service, then takes each product's data from the last Refresh site products. It sends no request to lovepop.com, opens no product page and checks nothing; the collection stays not scanned."
   },
   "numbers": {
     "numSummary": "On the summary line: products include Done ones; with issues means products not yet Done with at least one Fail, Manual check or No reference row; Done means products currently Done. With issues includes the image row, so it can be higher than the Fail and Manual check columns in Collections.",
@@ -73,6 +75,7 @@
     "notInOdoo": "Products with the configuration Not in Odoo: the SKU on the site is not in the loaded Odoo file. The Price and Name – pattern rows give <b>Manual check</b> and the rows compared with Odoo give <b>Skipped</b>; load the latest Odoo file and scan again, and if nothing changes, check the SKU on both sides.",
     "doneGone": "The product left the collection after the page was opened, so it could not be marked Done. Reload the page.",
     "saveFailed": "The review box goes back to its old value; choose again to retry. If a note fails, its text stays in the box; click outside to save it again.",
-    "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong."
+    "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong.",
+    "stNoList": "The collection is not scanned and its list was not read: press the button to read it. If it says the site products were not read, press Refresh site products on the Dashboard first. A product on the collection page that is not in the data already read is left out and listed in the job result."
   }
 }

@@ -46,7 +46,7 @@ const buildColumns = (t: Translate) => col.columns([
 const WIDTHS = { title: 320, sku: 110, price: 90, available: 100, type: 170, handle: 260, seen: 140 };
 const getId = (r: CatalogRow) => r.handle;
 
-export function CatalogDataTable({ rows }: { rows: readonly CatalogRow[] }) {
+export function CatalogDataTable({ rows, className = 'max-h-[max(26rem,calc(100dvh-25rem))]' }: { rows: readonly CatalogRow[]; className?: string }) {
   const t = useTranslations('sources.catalogData.table');
   const columns = useMemo(() => buildColumns(t), [t]);
   return (
@@ -59,8 +59,8 @@ export function CatalogDataTable({ rows }: { rows: readonly CatalogRow[] }) {
       alignEndColumns={['price']}
       rowHeight={48}
       stickyFirstColumn
-      // Same sizing as the Odoo table: the rest of the screen, never under 26rem.
-      className="max-h-[max(26rem,calc(100dvh-25rem))]"
+      // Default sizing = the Odoo table's: the rest of the screen, never under 26rem. A page with more above passes its own.
+      className={className}
       emptyState={<EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />}
     />
   );

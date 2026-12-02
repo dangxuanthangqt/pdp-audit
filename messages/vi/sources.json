@@ -86,7 +86,8 @@
     "odooLoad": "Nạp file Odoo",
     "rulesImpact": "Xem trước tác động quy tắc",
     "imagePrepare": "Chuẩn bị kiểm tra ảnh",
-    "imageImport": "Nhập kết quả kiểm tra ảnh"
+    "imageImport": "Nhập kết quả kiểm tra ảnh",
+    "members": "Đọc danh sách sản phẩm của collection"
   },
   "jobStatus": {
     "queued": "Đang chờ",

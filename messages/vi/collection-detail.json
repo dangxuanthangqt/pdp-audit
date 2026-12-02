@@ -49,5 +49,16 @@
       "manual": "cần kiểm thủ công",
       "pending": "ảnh chờ"
     }
+  },
+  "members": {
+    "read": "Xem danh sách sản phẩm",
+    "none": {
+      "title": "Chưa đọc danh sách sản phẩm của collection này",
+      "description": "Bấm nút bên dưới để đọc danh sách sản phẩm của riêng collection này. Chỉ vài giây, không mở từng sản phẩm và chưa kiểm tra gì. Cần bấm Làm mới sản phẩm trên site trước nếu chưa bấm."
+    },
+    "banner": {
+      "title": "Danh sách sản phẩm chưa được kiểm tra",
+      "body": "{n, plural, other {{shown} sản phẩm, đọc lúc {at}. Bấm Quét collection ở trên để kiểm tra từng sản phẩm.}}"
+    }
   }
 }

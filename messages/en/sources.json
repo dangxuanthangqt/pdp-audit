@@ -86,7 +86,8 @@
     "odooLoad": "Load Odoo file",
     "rulesImpact": "Rule impact preview",
     "imagePrepare": "Prepare image check",
-    "imageImport": "Import image check results"
+    "imageImport": "Import image check results",
+    "members": "Read a collection's product list"
   },
   "jobStatus": {
     "queued": "Queued",

@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { isValidHandle } from '@/lib/fetch/storefront';
 
-export const PHASE05_JOB_TYPES = ['catalog', 'scan', 'check', 'season', 'holidays', 'check-access', 'odoo-load', 'rules-impact'] as const;
+export const PHASE05_JOB_TYPES = ['catalog', 'scan', 'check', 'season', 'holidays', 'check-access', 'odoo-load', 'rules-impact', 'members'] as const;
 export type Phase05JobType = (typeof PHASE05_JOB_TYPES)[number];
 
 /** A Shopify handle as it may enter through an API (letters, digits, "_" and "-"; no "/", "%", "." or spaces). */
@@ -24,6 +24,8 @@ export const ScanPayload = z.strictObject({
   fetchPdp: z.boolean().default(true),
   only: Only.nullable().default(null),
 });
+/** Only the product list of one collection (no PDP, no checks): the grid from Constructor, the product data from the local catalog. */
+export const MembersPayload = z.strictObject({ handle: Handle, gridId: Handle.nullable().default(null) });
 export const CheckPayload = z.strictObject({ handle: Handle, only: Only.nullable().default(null) });
 export const SeasonPayload = z.strictObject({ occasion: z.string().min(1).max(100) });
 export const EmptyPayload = z.strictObject({});
@@ -38,7 +40,7 @@ export const RulesImpactPayload = z.strictObject({ draftId: z.number().int().pos
 
 export const WORKER_PAYLOADS = {
   catalog: CatalogPayload, scan: ScanPayload, check: CheckPayload, season: SeasonPayload, holidays: EmptyPayload,
-  'check-access': EmptyPayload, 'odoo-load': OdooLoadPayload, 'rules-impact': RulesImpactPayload,
+  'check-access': EmptyPayload, 'odoo-load': OdooLoadPayload, 'rules-impact': RulesImpactPayload, members: MembersPayload,
 } as const satisfies Record<Phase05JobType, z.ZodType>;
 
 /**
@@ -50,6 +52,7 @@ export const JobRequest = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('catalog'), payload: CatalogPayload.default({ collectionsOnly: false }) }),
   z.strictObject({ type: z.literal('scan'), payload: ScanPayload }),
   z.strictObject({ type: z.literal('check'), payload: CheckPayload }),
+  z.strictObject({ type: z.literal('members'), payload: MembersPayload }),
   z.strictObject({ type: z.literal('season'), payload: SeasonPayload }),
   z.strictObject({ type: z.literal('holidays'), payload: EmptyPayload.default({}) }),
   z.strictObject({ type: z.literal('check-access'), payload: EmptyPayload.default({}) }),

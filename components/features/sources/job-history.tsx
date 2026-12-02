@@ -16,6 +16,7 @@ const JOB_TYPE_KEY = {
   season: 'season',
   holidays: 'holidays',
   'check-access': 'checkAccess',
+  members: 'members',
   'odoo-validate': 'odooValidate',
   'odoo-load': 'odooLoad',
   'rules-impact': 'rulesImpact',

@@ -49,5 +49,16 @@
       "manual": "need a manual check",
       "pending": "images pending"
     }
+  },
+  "members": {
+    "read": "View the product list",
+    "none": {
+      "title": "The product list of this collection has not been read yet",
+      "description": "Press the button below to read the products of this collection only. It takes a few seconds, opens no product page and checks nothing. Press Refresh site products first if you have not."
+    },
+    "banner": {
+      "title": "Products not checked yet",
+      "body": "{n, plural, one {{shown} product, read {at}. Press Scan collection above to check each product.} other {{shown} products, read {at}. Press Scan collection above to check each product.}}"
+    }
   }
 }

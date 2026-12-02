@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { CollectionActions, DoneAllPassAction } from '@/components/features/collection-detail/collection-actions';
 import { BubbleTable } from '@/components/features/collection-detail/bubble-table';
+import { CollectionMembers } from '@/components/features/collection-detail/collection-members';
+import { loadCollectionMembers } from '@/components/features/collection-detail/load-collection-members';
 import { CollectionSummary } from '@/components/features/collection-detail/collection-summary';
 import { loadCollection } from '@/components/features/collection-detail/load-collection';
 import { filtersToQuery, parseListingFilters, type SearchParamsInput } from '@/components/features/listing/listing-filters';
@@ -34,6 +36,8 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const tSection = await getTranslations('shell.sections');
   const t = await getTranslations('collectionDetail');
   const rules = readRuleStatus();
+  // Never scanned: show the product list when it was read (or the button that reads it) instead of just "not scanned".
+  const members = view.scanned ? null : await loadCollectionMembers(view.handle);
   const exportHref = `/api/export?collection=${encodeURIComponent(view.handle)}${filtersToQuery(filters, { page: 1 }) ? `&${filtersToQuery(filters, { page: 1 })}` : ''}`;
   return (
     <>
@@ -55,6 +59,8 @@ export default async function CollectionPage({ params, searchParams }: Props) {
       <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={new Date()} />
       {view.scanned ? (
         <ProductListing view={view} filters={filters} ruleLinks={view.ruleLinks} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
+      ) : members?.state === 'ok' ? (
+        <CollectionMembers handle={view.handle} members={members.data} />
       ) : (
         <div className="rounded-card bg-surface shadow-card">
           <EmptyState title={t('notScanned.title')} description={t('notScanned.description')} />

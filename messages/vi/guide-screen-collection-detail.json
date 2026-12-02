@@ -16,7 +16,8 @@
     "productTable": "Bảng chính: mỗi sản phẩm có một dòng đầu nền màu, tiếp theo là các dòng check của nó. Sản phẩm xếp đúng thứ tự trên trang collection live.",
     "productHeader": "Dòng đầu sản phẩm gồm: tối đa 5 ảnh nhỏ, tên (bấm để mở trang sản phẩm), link <b>Mở trang trên lovepop.com</b>, SKU · cấu hình · license, giá, tình trạng hàng, phần <b>Mô tả</b> thu gọn, kết quả chung, nút <b>Done</b> và ô ghi chú Done. Có thêm câu tiếng Anh khi sản phẩm chỉ có ở trang live hoặc chỉ có trong Shopify.",
     "pager": "Mỗi trang 100 sản phẩm. Nhiều hơn thì cuối bảng có <b>Trang trước</b>, <b>Trang sau</b> và số trang.",
-    "bulkBar": "Thanh hiện ở đáy bảng khi bạn tích ít nhất một ô đầu dòng; giải thích ở mục Nút, bộ lọc."
+    "bulkBar": "Thanh hiện ở đáy bảng khi bạn tích ít nhất một ô đầu dòng; giải thích ở mục Nút, bộ lọc.",
+    "membersList": "Chỉ hiện khi collection chưa quét mà danh sách sản phẩm đã được đọc: một băng báo các sản phẩm chưa kiểm tra, rồi bảng sản phẩm (tên, SKU, giá, còn hàng, loại) theo thứ tự trên trang collection. Bấm tên để mở trang sản phẩm."
   },
   "columns": {
     "colSelect": "Ô tích đầu mỗi dòng để chọn nhiều dòng cùng lúc. Ô trên tiêu đề chọn hoặc bỏ mọi dòng của trang đang xem (dòng đạt đang thu gọn không tính).",
@@ -51,7 +52,8 @@
     "bulkReview": "Tích các dòng check, thanh dưới đáy có ba nút đặt cùng một review (Ổn, Cần sửa, Đã sửa) cho mọi dòng đã chọn, và <b>Xóa review</b> để bỏ review của chúng.",
     "bulkDone": "Tích dòng đầu của sản phẩm (dòng có tên) thì thanh có thêm nút Done cho mọi sản phẩm đã chọn. Sản phẩm đã rời collection thì bị bỏ qua và được báo tên.",
     "bulkClear": "Bỏ mọi dòng đang chọn. Làm xong một thao tác hàng loạt thì lựa chọn tự bỏ; nếu lỗi thì lựa chọn còn nguyên để thử lại.",
-    "details": "Mở căn cứ của dòng. Với dòng ảnh, chi tiết được tải khi mở; tải lỗi thì bấm <b>Thử lại</b> ngay đó."
+    "details": "Mở căn cứ của dòng. Với dòng ảnh, chi tiết được tải khi mở; tải lỗi thì bấm <b>Thử lại</b> ngay đó.",
+    "readMembers": "Chỉ hiện trên collection chưa quét. Đọc danh sách sản phẩm của riêng collection này từ dịch vụ tìm kiếm của site, rồi lấy dữ liệu từng sản phẩm từ lần Làm mới sản phẩm trên site. Không gửi yêu cầu nào tới lovepop.com, không mở trang sản phẩm và không chấm điểm; collection vẫn là chưa quét."
   },
   "numbers": {
     "numSummary": "Ở dòng tóm tắt: số sản phẩm gồm cả sản phẩm Done; số có vấn đề là sản phẩm chưa Done có ít nhất một dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu; số đã Done là sản phẩm đang Done. Số có vấn đề tính cả dòng ảnh, nên có thể lớn hơn số ở cột Lỗi, Kiểm thủ công của Collections.",
@@ -73,6 +75,7 @@
     "notInOdoo": "Sản phẩm mang cấu hình Not in Odoo: SKU trên site không có trong file Odoo đang nạp. Dòng Price và Name – pattern ra <b>Kiểm thủ công</b>, các dòng so với Odoo ra <b>Bỏ qua</b>; nạp file Odoo mới nhất rồi quét lại, vẫn vậy thì soát SKU ở cả hai bên.",
     "doneGone": "Sản phẩm đã rời collection từ lúc trang được mở nên chưa Done được. Tải lại trang.",
     "saveFailed": "Ô review quay về giá trị cũ, chọn lại để thử. Ô ghi chú lỗi thì chữ vẫn còn trong ô, bấm ra ngoài để lưu lại.",
-    "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
+    "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố.",
+    "stNoList": "Collection chưa quét và chưa đọc danh sách: bấm nút để đọc. Báo lỗi chưa đọc sản phẩm trên site thì bấm Làm mới sản phẩm trên site ở Dashboard trước. Sản phẩm có trên trang collection mà chưa có trong dữ liệu đã đọc thì bị bỏ ra và ghi trong kết quả job."
   }
 }
