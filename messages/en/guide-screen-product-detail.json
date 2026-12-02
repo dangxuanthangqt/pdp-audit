@@ -51,7 +51,7 @@
     "numHistoryOrder": "The History table is sorted by each row's latest moment: check time or review time, whichever is later."
   },
   "states": {
-    "notInOdoo": "Load the latest Odoo file in <b>Data sources · Jobs</b> and scan the collection again; if nothing changes, check the SKU on the site and in Odoo.",
+    "notInOdoo": "Load the latest Odoo file in <b>Data sources · Tasks</b> and scan the collection again; if nothing changes, check the SKU on the site and in Odoo.",
     "imageNotChecked": "The <b>Image verdicts</b> box has only the <b>Pending</b> label and an English reason, with no Correct/Incorrect buttons: the product's images were not checked yet. Follow the <b>Image check</b> screen.",
     "feedbackReadFailed": "The saved verdicts could not be read; press <b>Retry</b> right next to it.",
     "noImages": "The site has no image for this product yet.",

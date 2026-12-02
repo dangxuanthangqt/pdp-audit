@@ -1,6 +1,6 @@
 {
   "title": "Dashboard",
-  "description": "See what to fix first. Start the day by uploading the new Odoo file in Data sources · Jobs, then open the collections to scan.",
+  "description": "See what to fix first. Start the day by uploading the new Odoo file in Data sources · Tasks, then open the collections to scan.",
   "exportAll": "Export Excel of every scanned collection",
   "statsRegion": "Summary figures",
   "dataAge": {

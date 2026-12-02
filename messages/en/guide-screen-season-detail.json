@@ -24,7 +24,7 @@
   },
   "controls": {
     "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the catalog data. It does not scan the part A collections; Done products are not checked again.",
-    "refreshPdp": "A product page on lovepop.com is opened only when the Flash Sale label is unknown and the price result is Fail or Manual check. If lovepop.com blocks it halfway, the job stops and what was read is kept.",
+    "refreshPdp": "A product page on lovepop.com is opened only when the Flash Sale label is unknown and the price result is Fail or Manual check. If lovepop.com blocks it halfway, the task stops and what was read is kept.",
     "export": "Downloads the part B list as Excel, with the filters currently chosen.",
     "filters": "The same filters as in a collection; only <b>Check area</b> has an extra \"Season\" and <b>Check</b> an extra \"Seasonal collection\".",
     "noBulkPass": "The occasion page has no scan button and no bulk Done button for passing products as a collection has; mark products Done one by one or select several rows as usual.",

@@ -3,8 +3,8 @@
   "description": "So ảnh sản phẩm với tiêu đề, mô tả, Cover/Inside và cấu hình. Claude Code chấm; app chuẩn bị dữ liệu và lưu kết quả.",
   "empty": {
     "title": "Chưa có collection nào được quét",
-    "description": "Quét một collection ở trang Nguồn dữ liệu · Jobs trước, rồi quay lại đây để chuẩn bị ảnh.",
-    "action": "Mở Nguồn dữ liệu · Jobs"
+    "description": "Quét một collection ở trang Nguồn dữ liệu · Lần chạy trước, rồi quay lại đây để chuẩn bị ảnh.",
+    "action": "Mở Nguồn dữ liệu · Lần chạy"
   },
   "stepsLabel": "Các bước kiểm tra ảnh",
   "stepTitle": "Bước {step}/3 · {title}",
@@ -36,9 +36,9 @@
     "onlyChanged": "Chỉ sản phẩm chưa check hoặc đã đổi từ lần check trước",
     "bubbles": "Gồm cả các bubble của collection",
     "submit": "Chuẩn bị",
-    "attached": "Đang có job chuẩn bị #{id} cho collection này, theo dõi job đó",
-    "queued": "Đã xếp job chuẩn bị #{id}: {collection}",
-    "createFailed": "Không tạo được job chuẩn bị"
+    "attached": "Đang có lần chạy chuẩn bị #{id} cho collection này, theo dõi lần chạy đó",
+    "queued": "Đã xếp lần chạy chuẩn bị #{id}: {collection}",
+    "createFailed": "Không tạo được lần chạy chuẩn bị"
   },
   "prepareOutcome": {
     "none": "Không có sản phẩm nào cần chấm.",
@@ -91,10 +91,10 @@
     "fileEmpty": "Không tìm thấy file nào",
     "submit": "Nhập kết quả",
     "noFilesHint": "Chạy bước 2 xong thì file kết quả xuất hiện ở đây.",
-    "attached": "Đang có job nhập #{id} cho collection này, theo dõi job đó",
-    "queued": "Đã xếp job nhập #{id}: {collection}",
-    "createFailed": "Không tạo được job nhập",
-    "failedNoMessage": "Job nhập thất bại, không có thông báo lỗi.",
+    "attached": "Đang có lần chạy nhập #{id} cho collection này, theo dõi lần chạy đó",
+    "queued": "Đã xếp lần chạy nhập #{id}: {collection}",
+    "createFailed": "Không tạo được lần chạy nhập",
+    "failedNoMessage": "Lần chạy nhập thất bại, không có thông báo lỗi.",
     "refused": "Nhập thất bại: file bị từ chối cả file, chưa có kết quả nào được lưu. Sửa các lỗi dưới đây (nhờ Claude Code ghi lại file) rồi nhập lại.",
     "problemsLabel": "Các lỗi của file kết quả"
   },

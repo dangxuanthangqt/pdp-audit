@@ -61,7 +61,7 @@ describe('GlobalJobStrip', () => {
     await poll(0);
     expect(screen.getByRole('link', { name: /Làm mới catalog/ }).getAttribute('href')).toBe('/sources');
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByText('+2 job nữa đang chờ')).toBeTruthy();
+    expect(screen.getByText('+2 lần chạy nữa đang chờ')).toBeTruthy();
   });
 
   it('draws nothing while no job is unfinished', async () => {

@@ -66,7 +66,7 @@ describe('/image-check layout', () => {
     api();
     renderPageUi(h('div', null, await ImageCheckPage({ searchParams: Promise.resolve({}) })));
     expect(screen.getByText('Chưa có collection nào được quét')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' }).getAttribute('href')).toBe('/sources');
+    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Lần chạy' }).getAttribute('href')).toBe('/sources');
     expect(screen.getByText(/Chưa có đánh giá Đúng\/Sai nào/)).toBeTruthy();
     vi.mocked(loadImageCheck).mockResolvedValue(failed(new Error('no such table: image_checks')));
     renderPageUi(h('div', null, await ImageCheckPage({ searchParams: Promise.resolve({}) })));
@@ -124,8 +124,8 @@ describe('step 1: Chuẩn bị', () => {
     await mount();
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Chuẩn bị' }));
-    expect(await screen.findByText('Đang có job chuẩn bị #9 cho collection này, theo dõi job đó')).toBeTruthy();
-    expect(await screen.findByRole('progressbar', { name: 'Tiến độ job #9' })).toBeTruthy();
+    expect(await screen.findByText('Đang có lần chạy chuẩn bị #9 cho collection này, theo dõi lần chạy đó')).toBeTruthy();
+    expect(await screen.findByRole('progressbar', { name: 'Tiến độ lần chạy #9' })).toBeTruthy();
     expect(fetchApi.callsTo('GET', '/api/jobs/9').length).toBeGreaterThan(0);
   });
 
@@ -133,7 +133,7 @@ describe('step 1: Chuẩn bị', () => {
     api({ 'POST /api/image-check/prepare': { status: 400, body: { error: 'limit: Too small' } } });
     await mount();
     await userEvent.click(screen.getByRole('button', { name: 'Chuẩn bị' }));
-    expect(await screen.findByText('Không tạo được job chuẩn bị')).toBeTruthy();
+    expect(await screen.findByText('Không tạo được lần chạy chuẩn bị')).toBeTruthy();
     expect(screen.getByText('limit: Too small')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Chuẩn bị' })).toHaveProperty('disabled', false);
   });

@@ -51,7 +51,7 @@
     "numHistoryOrder": "Bảng Lịch sử xếp theo mốc mới nhất của mỗi dòng: giờ check hoặc giờ review, lấy cái sau hơn."
   },
   "states": {
-    "notInOdoo": "Nạp file Odoo mới nhất ở <b>Nguồn dữ liệu · Jobs</b> rồi quét lại collection; vẫn vậy thì soát SKU trên site và trong Odoo.",
+    "notInOdoo": "Nạp file Odoo mới nhất ở <b>Nguồn dữ liệu · Lần chạy</b> rồi quét lại collection; vẫn vậy thì soát SKU trên site và trong Odoo.",
     "imageNotChecked": "Khung <b>Đúng/Sai ảnh</b> chỉ có nhãn <b>Chờ xử lý</b> và lý do tiếng Anh, không có nút Đúng/Sai: sản phẩm chưa được kiểm tra ảnh. Làm theo màn <b>Kiểm tra ảnh</b>.",
     "feedbackReadFailed": "Không đọc được đánh giá đã lưu; bấm <b>Thử lại</b> ngay cạnh.",
     "noImages": "Site chưa có ảnh nào cho sản phẩm này.",

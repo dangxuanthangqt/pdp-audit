@@ -74,17 +74,17 @@
       "failed": "Failed"
     },
     "progressText": "{status} · {current}/{total}",
-    "toastDone": "Job done",
-    "toastFailed": "Job failed",
-    "reading": "Reading the status of job #{id}…",
-    "readFailed": "Could not read the status of job #{id} yet: {error}",
-    "unreadable": "Could not read the job status",
-    "progressLabel": "Progress of job #{id}",
-    "dismissLabel": "Close the result of job #{id}",
+    "toastDone": "Task done",
+    "toastFailed": "Task failed",
+    "reading": "Reading the status of task #{id}…",
+    "readFailed": "Could not read the status of task #{id} yet: {error}",
+    "unreadable": "Could not read the task status",
+    "progressLabel": "Progress of task #{id}",
+    "dismissLabel": "Close the result of task #{id}",
     "retrying": "Connection lost while reading progress, retrying: {error}",
-    "queued": "Queued job #{id}: {label}",
-    "attached": "Job #{id} of the same type is already running, following it",
-    "createFailed": "Could not create the job: {label}",
+    "queued": "Queued task #{id}: {label}",
+    "attached": "Task #{id} of the same type is already running, following it",
+    "createFailed": "Could not create the task: {label}",
     "type": {
       "catalog": "Refresh catalog",
       "check": "Re-check collection",
@@ -99,19 +99,19 @@
       "imageImport": "Import image check results"
     },
     "queueWarning": {
-      "title": "Other jobs are ahead of yours",
-      "intro": "Jobs run one at a time, so yours will wait behind:",
-      "introQueued": "Jobs run one at a time, so yours will wait behind them.",
-      "queuedOnly": "{n, plural, one {{shown} job is already queued ahead of yours.} other {{shown} jobs are already queued ahead of yours.}}",
-      "queuedAhead": "{n, plural, one {{shown} more job is also queued ahead of yours.} other {{shown} more jobs are also queued ahead of yours.}}",
-      "after": "Your job “{label}” will run after these finish.",
+      "title": "Other tasks are ahead of yours",
+      "intro": "Tasks run one at a time, so yours will wait behind:",
+      "introQueued": "Tasks run one at a time, so yours will wait behind them.",
+      "queuedOnly": "{n, plural, one {{shown} task is already queued ahead of yours.} other {{shown} tasks are already queued ahead of yours.}}",
+      "queuedAhead": "{n, plural, one {{shown} more task is also queued ahead of yours.} other {{shown} more tasks are also queued ahead of yours.}}",
+      "after": "Your task “{label}” will run after these finish.",
       "confirm": "Add to queue"
     },
     "strip": {
-      "region": "Running and queued jobs",
+      "region": "Running and queued tasks",
       "elapsed": "Running for {duration}",
       "eta": "About {duration} left",
-      "moreQueued": "{n, plural, one {+{shown} more job queued} other {+{shown} more jobs queued}}"
+      "moreQueued": "{n, plural, one {+{shown} more task queued} other {+{shown} more tasks queued}}"
     },
     "detail": {
       "done": "Done {shown}",

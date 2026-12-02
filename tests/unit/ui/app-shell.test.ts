@@ -44,7 +44,7 @@ describe('AppShell', () => {
     ['/', 'Dashboard'],
     ['/collections', 'Collections'],
     ['/collections/gift-sets', 'Collections'],
-    ['/sources', 'Nguồn dữ liệu · Jobs'],
+    ['/sources', 'Nguồn dữ liệu · Lần chạy'],
   ])('marks the current section with aria-current for %s', (pathname, label) => {
     nav.pathname = pathname;
     renderUi(shell());

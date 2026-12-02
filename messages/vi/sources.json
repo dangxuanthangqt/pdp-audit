@@ -1,6 +1,6 @@
 {
-  "title": "Nguồn dữ liệu · Jobs",
-  "description": "Nạp file Odoo, làm mới catalog, quét collection và theo dõi các job.",
+  "title": "Nguồn dữ liệu · Lần chạy",
+  "description": "Nạp file Odoo, làm mới catalog, quét collection và theo dõi các lần chạy.",
   "blocked": {
     "title": "{n, plural, other {lovepop.com đã chặn {shown} lần (HTTP 429)}}",
     "body": "Lần gần nhất: <num>{at}</num>. Xem log bên dưới và gửi cho IT."
@@ -10,23 +10,23 @@
     "historyTitle": "Lịch sử tải lên và kết quả kiểm tra"
   },
   "jobs": {
-    "title": "Chạy job",
+    "title": "Bắt đầu một lần chạy",
     "refreshCatalog": "Làm mới catalog",
     "refreshHolidays": "Làm mới lịch lễ",
     "checkAccess": "Kiểm tra truy cập lovepop.com"
   },
   "activeJobs": {
-    "region": "Job đang chạy hoặc đang chờ",
+    "region": "Lần chạy đang chạy hoặc đang chờ",
     "title": "Đang chạy hoặc đang chờ",
-    "job": "Job #{id}"
+    "job": "Lần chạy #{id}"
   },
   "scan": {
     "label": "Quét collection (handle hoặc URL)",
     "offline": "Offline (dùng cache)",
     "submit": "Quét",
     "invalidHandle": "Nhập handle collection (ví dụ holiday-card-packs) hoặc URL collection trên lovepop.com.",
-    "queued": "Đã xếp job quét #{id}: {handle}",
-    "createFailed": "Không tạo được job quét"
+    "queued": "Đã xếp lần chạy quét #{id}: {handle}",
+    "createFailed": "Không tạo được lần chạy quét"
   },
   "upload": {
     "dropHint": "Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.",
@@ -34,9 +34,9 @@
     "fileLabel": "File Odoo .xlsx",
     "chosen": "Đã chọn: <num>{name}</num> ({size} KB)",
     "submit": "Tải lên và kiểm tra",
-    "uploaded": "Đã tải {name} lên, đang kiểm tra (job #{id})",
+    "uploaded": "Đã tải {name} lên, đang kiểm tra (lần chạy #{id})",
     "failed": "Không tải được file Odoo",
-    "noJobId": "Máy chủ nhận file nhưng không trả mã job kiểm tra.",
+    "noJobId": "Máy chủ nhận file nhưng không trả mã lần chạy kiểm tra.",
     "problem": {
       "notXlsx": "Chỉ nhận file Excel .xlsx (bản xuất từ Odoo).",
       "empty": "File rỗng.",
@@ -55,10 +55,10 @@
     "notLoaded": "chưa nạp"
   },
   "history": {
-    "title": "Lịch sử job",
-    "count": "{n, plural, other {{shown} job gần nhất}}",
-    "region": "Lịch sử job (cuộn ngang nếu thiếu chỗ)",
-    "caption": "Các job gần nhất, mới nhất trước",
+    "title": "Lịch sử lần chạy",
+    "count": "{n, plural, other {{shown} lần chạy gần nhất}}",
+    "region": "Lịch sử lần chạy (cuộn ngang nếu thiếu chỗ)",
+    "caption": "Các lần chạy gần nhất, mới nhất trước",
     "columns": {
       "type": "Loại",
       "status": "Trạng thái",
@@ -68,7 +68,7 @@
       "result": "Kết quả",
       "error": "Lỗi"
     },
-    "empty": "Chưa có job nào. Bấm một nút ở trên để bắt đầu."
+    "empty": "Chưa có lần chạy nào. Bấm một nút ở trên để bắt đầu."
   },
   "jobTypes": {
     "catalog": "Làm mới catalog",

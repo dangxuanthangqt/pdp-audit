@@ -3,8 +3,8 @@
   "description": "Compares product images with the title, description, Cover/Inside and configuration. Claude Code grades; the app prepares the data and stores the results.",
   "empty": {
     "title": "No collection scanned yet",
-    "description": "Scan a collection on the Data sources · Jobs page first, then come back here to prepare images.",
-    "action": "Open Data sources · Jobs"
+    "description": "Scan a collection on the Data sources · Tasks page first, then come back here to prepare images.",
+    "action": "Open Data sources · Tasks"
   },
   "stepsLabel": "Image check steps",
   "stepTitle": "Step {step}/3 · {title}",
@@ -36,9 +36,9 @@
     "onlyChanged": "Only products never checked or changed since the last check",
     "bubbles": "Include the collection bubbles",
     "submit": "Prepare",
-    "attached": "Prepare job #{id} is already running for this collection, following it",
-    "queued": "Prepare job #{id} queued: {collection}",
-    "createFailed": "Could not create the prepare job"
+    "attached": "Prepare task #{id} is already running for this collection, following it",
+    "queued": "Prepare task #{id} queued: {collection}",
+    "createFailed": "Could not create the prepare task"
   },
   "prepareOutcome": {
     "none": "No products to grade.",
@@ -91,10 +91,10 @@
     "fileEmpty": "No file found",
     "submit": "Import results",
     "noFilesHint": "Once step 2 is done, the results files show up here.",
-    "attached": "Import job #{id} is already running for this collection, following it",
-    "queued": "Import job #{id} queued: {collection}",
-    "createFailed": "Could not create the import job",
-    "failedNoMessage": "The import job failed without an error message.",
+    "attached": "Import task #{id} is already running for this collection, following it",
+    "queued": "Import task #{id} queued: {collection}",
+    "createFailed": "Could not create the import task",
+    "failedNoMessage": "The import task failed without an error message.",
     "refused": "Import failed: the whole file was rejected and no result was stored. Fix the errors below (ask Claude Code to rewrite the file), then import again.",
     "problemsLabel": "Errors in the results file"
   },

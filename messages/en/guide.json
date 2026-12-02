@@ -9,8 +9,8 @@
     "troubleshooting": "When something goes wrong"
   },
   "workflow": {
-    "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Jobs</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
-    "step1b": "If the Dashboard shows <b>Catalog: no data yet</b> (first use) or <b>Catalog: … (stale)</b>, press <b>Refresh catalog</b>, on the Data sources · Jobs page or next to it on the Dashboard.",
+    "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Tasks</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
+    "step1b": "If the Dashboard shows <b>Catalog: no data yet</b> (first use) or <b>Catalog: … (stale)</b>, press <b>Refresh catalog</b>, on the Data sources · Tasks page or next to it on the Dashboard.",
     "step2": "<b>Step 2 · Scan a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Scan collection</b> or <b>Rescan collection</b>. Each product takes about 1 second; the page updates itself when the scan ends.",
     "step2b": "While lovepop.com is blocking the tool, use <b>Scan offline (cached)</b>: it scans with the data already downloaded and does not open lovepop.com again.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
@@ -43,7 +43,7 @@
     "rulesCatalog": "<b>Rules › Rule catalog</b> — every rule by group: Price, Title, Description, Season, Image…",
     "rulesShared": "<b>Rules › Shared settings</b> — settings used everywhere, such as thresholds, spelling, recipients, Odoo columns; edit each group.",
     "rulesHistory": "<b>Rules › History</b> — current rule errors, new Odoo values, and who changed which rule when.",
-    "sources": "<b>Data sources · Jobs</b> — load the Odoo file, run jobs, see the job history and the 429 block log. Go here at the start of the day and when a job fails.",
+    "sources": "<b>Data sources · Tasks</b> — load the Odoo file, run tasks, see the task history and the 429 block log. Go here at the start of the day and when a task fails.",
     "settings": "<b>Settings</b> — the configuration in use (read only) and backups."
   },
   "glossary": {
@@ -70,7 +70,7 @@
     "freshnessMissing": "<b>…: no data yet</b> — that source has never been loaded.",
     "freshnessStale": "<b>… (stale)</b> — Catalog and Home page links older than 24 hours, Odoo older than 14 days, Holiday calendar older than 7 days.",
     "scanAge": "<b>Not scanned</b> / <b>… · stale</b> in the <b>Last scan</b> column — never scanned, or the last scan is more than 24 hours old.",
-    "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> — the state of a job.",
+    "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> — the state of a task.",
     "english": "Reasons, rule text and error details stay in English."
   },
   "problems": {
@@ -78,18 +78,18 @@
     "action": "Do this",
     "blocked": {
       "seen": "the banner <b>lovepop.com is blocking the tool (HTTP 429)</b> at the top of the page (the last block was less than 1 hour ago).",
-      "action": "online scans will fail for now; scan with the data already downloaded: tick <b>Offline (use cache)</b> next to <b>Scan</b> on Data sources · Jobs, or press <b>Scan offline (cached)</b> inside a collection. Or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
+      "action": "online scans will fail for now; scan with the data already downloaded: tick <b>Offline (use cache)</b> next to <b>Scan</b> on Data sources · Tasks, or press <b>Scan offline (cached)</b> inside a collection. Or wait and try again, and do not scan online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
     },
     "jobQueued": {
-      "seen": "a job stays at <b>Queued</b>.",
-      "action": "the background job runner is not running; ask the person in charge to restart the app."
+      "seen": "a task stays at <b>Queued</b>.",
+      "action": "the background task runner is not running; ask the person in charge to restart the app."
     },
     "offline": {
       "seen": "<b>Could not reach the server…</b>",
       "action": "the app is stopped or the connection is lost; ask the person in charge to restart the app, then reload the page."
     },
     "jobFailed": {
-      "seen": "a job is <b>Failed</b> with a line of error text in English.",
+      "seen": "a task is <b>Failed</b> with a line of error text in English.",
       "action": "if it was blocked (429), do as above; otherwise run it once more, and if it fails again, send the error line to the developer."
     },
     "rulesInvalid": {

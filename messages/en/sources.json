@@ -1,6 +1,6 @@
 {
-  "title": "Data sources · Jobs",
-  "description": "Load the Odoo file, refresh the catalog, scan collections and follow the jobs.",
+  "title": "Data sources · Tasks",
+  "description": "Load the Odoo file, refresh the catalog, scan collections and follow the tasks.",
   "blocked": {
     "title": "{n, plural, one {lovepop.com blocked us {shown} time (HTTP 429)} other {lovepop.com blocked us {shown} times (HTTP 429)}}",
     "body": "Latest: <num>{at}</num>. See the log below and send it to IT."
@@ -10,23 +10,23 @@
     "historyTitle": "Upload history and check results"
   },
   "jobs": {
-    "title": "Run a job",
+    "title": "Run a task",
     "refreshCatalog": "Refresh catalog",
     "refreshHolidays": "Refresh holiday calendar",
     "checkAccess": "Check access to lovepop.com"
   },
   "activeJobs": {
-    "region": "Running or queued jobs",
+    "region": "Running or queued tasks",
     "title": "Running or queued",
-    "job": "Job #{id}"
+    "job": "Task #{id}"
   },
   "scan": {
     "label": "Scan a collection (handle or URL)",
     "offline": "Offline (use cache)",
     "submit": "Scan",
     "invalidHandle": "Enter a collection handle (for example holiday-card-packs) or a collection URL on lovepop.com.",
-    "queued": "Queued scan job #{id}: {handle}",
-    "createFailed": "Could not create the scan job"
+    "queued": "Queued scan task #{id}: {handle}",
+    "createFailed": "Could not create the scan task"
   },
   "upload": {
     "dropHint": "Drop the Odoo .xlsx file here, or choose it with the button below.",
@@ -34,9 +34,9 @@
     "fileLabel": "Odoo .xlsx file",
     "chosen": "Selected: <num>{name}</num> ({size} KB)",
     "submit": "Upload and check",
-    "uploaded": "Uploaded {name}, checking it (job #{id})",
+    "uploaded": "Uploaded {name}, checking it (task #{id})",
     "failed": "Could not upload the Odoo file",
-    "noJobId": "The server received the file but returned no check job id.",
+    "noJobId": "The server received the file but returned no check task id.",
     "problem": {
       "notXlsx": "Only Excel .xlsx files are accepted (the Odoo export).",
       "empty": "The file is empty.",
@@ -55,10 +55,10 @@
     "notLoaded": "not loaded"
   },
   "history": {
-    "title": "Job history",
-    "count": "{n, plural, one {latest job} other {latest {shown} jobs}}",
-    "region": "Job history (scroll sideways if needed)",
-    "caption": "Latest jobs, newest first",
+    "title": "Task history",
+    "count": "{n, plural, one {latest task} other {latest {shown} tasks}}",
+    "region": "Task history (scroll sideways if needed)",
+    "caption": "Latest tasks, newest first",
     "columns": {
       "type": "Type",
       "status": "Status",
@@ -68,7 +68,7 @@
       "result": "Result",
       "error": "Error"
     },
-    "empty": "No jobs yet. Press a button above to start one."
+    "empty": "No tasks yet. Press a button above to start one."
   },
   "jobTypes": {
     "catalog": "Refresh catalog",

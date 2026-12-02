@@ -39,8 +39,8 @@
     "emptyDescription": "Change the search or turn off the “Scanned collections only” filter.",
     "firstUse": {
       "title": "No collections yet.",
-      "description": "Press Refresh catalog in Data sources · Jobs to read the collection list from lovepop.com.",
-      "action": "Open Data sources · Jobs"
+      "description": "Press Refresh catalog in Data sources · Tasks to read the collection list from lovepop.com.",
+      "action": "Open Data sources · Tasks"
     }
   }
 }

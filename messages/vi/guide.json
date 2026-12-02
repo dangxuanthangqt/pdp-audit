@@ -9,8 +9,8 @@
     "troubleshooting": "Khi gặp sự cố"
   },
   "workflow": {
-    "step1": "<b>Bước 1 · Nạp file Odoo mới nhất.</b> Ở <b>Nguồn dữ liệu · Jobs</b>, kéo file Odoo .xlsx vào khung <b>File Odoo</b>, bấm <b>Tải lên và kiểm tra</b> rồi chờ <b>Hoàn tất</b>. File mới thay toàn bộ dữ liệu Odoo cũ, nên luôn dùng bản xuất đầy đủ.",
-    "step1b": "Dashboard báo <b>Catalog: chưa có dữ liệu</b> (lần đầu dùng) hoặc <b>Catalog: … (đã cũ)</b> thì bấm <b>Làm mới catalog</b>, ở trang Nguồn dữ liệu · Jobs hoặc ngay cạnh đó trên Dashboard.",
+    "step1": "<b>Bước 1 · Nạp file Odoo mới nhất.</b> Ở <b>Nguồn dữ liệu · Lần chạy</b>, kéo file Odoo .xlsx vào khung <b>File Odoo</b>, bấm <b>Tải lên và kiểm tra</b> rồi chờ <b>Hoàn tất</b>. File mới thay toàn bộ dữ liệu Odoo cũ, nên luôn dùng bản xuất đầy đủ.",
+    "step1b": "Dashboard báo <b>Catalog: chưa có dữ liệu</b> (lần đầu dùng) hoặc <b>Catalog: … (đã cũ)</b> thì bấm <b>Làm mới catalog</b>, ở trang Nguồn dữ liệu · Lần chạy hoặc ngay cạnh đó trên Dashboard.",
     "step2": "<b>Bước 2 · Quét collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Quét collection</b> hoặc <b>Quét lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong.",
     "step2b": "Khi lovepop.com đang chặn, dùng <b>Quét offline (dùng cache)</b>: quét bằng dữ liệu đã tải, không mở lại trang trên lovepop.com.",
     "step3": "<b>Bước 3 · Review.</b> Ở mỗi dòng check, chọn <b>Ổn</b>, <b>Cần sửa</b> hoặc <b>Đã sửa</b> ở cột <b>Review</b>, ghi chú nếu cần (tự lưu). Review nhiều dòng: tích ô đầu dòng rồi bấm nút trên thanh hiện ra, ví dụ <b>Review: Ổn (5 dòng)</b>.",
@@ -43,7 +43,7 @@
     "rulesCatalog": "<b>Quy tắc › Danh mục quy tắc</b> — mọi quy tắc theo nhóm: Giá, Tên, Mô tả, Mùa vụ, Ảnh…",
     "rulesShared": "<b>Quy tắc › Cấu hình chung</b> — thiết lập dùng chung như ngưỡng, chính tả, người nhận, cột Odoo; Sửa từng nhóm.",
     "rulesHistory": "<b>Quy tắc › Lịch sử</b> — lỗi quy tắc hiện tại, giá trị Odoo mới, ai đổi quy tắc gì và khi nào.",
-    "sources": "<b>Nguồn dữ liệu · Jobs</b> — nạp file Odoo, chạy job, xem lịch sử job và log chặn 429. Vào đầu ngày và khi job lỗi.",
+    "sources": "<b>Nguồn dữ liệu · Lần chạy</b> — nạp file Odoo, bắt đầu lần chạy, xem lịch sử lần chạy và log chặn 429. Vào đầu ngày và khi lần chạy lỗi.",
     "settings": "<b>Cài đặt</b> — cấu hình đang dùng (chỉ xem) và sao lưu."
   },
   "glossary": {
@@ -70,7 +70,7 @@
     "freshnessMissing": "<b>…: chưa có dữ liệu</b> — nguồn đó chưa nạp lần nào.",
     "freshnessStale": "<b>… (đã cũ)</b> — Catalog và Link trang chủ quá 24 giờ, Odoo quá 14 ngày, Lịch lễ quá 7 ngày.",
     "scanAge": "<b>Chưa quét</b> / <b>… · cũ</b> ở cột <b>Lần quét cuối</b> — chưa quét lần nào, hoặc lần quét gần nhất đã hơn 24 giờ.",
-    "jobStatus": "<b>Đang chờ</b> · <b>Đang chạy</b> · <b>Hoàn tất</b> · <b>Thất bại</b> — trạng thái của một job.",
+    "jobStatus": "<b>Đang chờ</b> · <b>Đang chạy</b> · <b>Hoàn tất</b> · <b>Thất bại</b> — trạng thái của một lần chạy.",
     "english": "Lý do, văn bản quy tắc và chi tiết lỗi giữ tiếng Anh."
   },
   "problems": {
@@ -78,18 +78,18 @@
     "action": "Làm",
     "blocked": {
       "seen": "băng <b>lovepop.com đang chặn công cụ (HTTP 429)</b> ở đầu trang (lần chặn gần nhất chưa quá 1 giờ).",
-      "action": "quét online lúc này sẽ thất bại; quét bằng dữ liệu đã tải: tích ô <b>Offline (dùng cache)</b> cạnh nút <b>Quét</b> ở Nguồn dữ liệu · Jobs, hoặc bấm <b>Quét offline (dùng cache)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng quét online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
+      "action": "quét online lúc này sẽ thất bại; quét bằng dữ liệu đã tải: tích ô <b>Offline (dùng cache)</b> cạnh nút <b>Quét</b> ở Nguồn dữ liệu · Lần chạy, hoặc bấm <b>Quét offline (dùng cache)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng quét online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
     },
     "jobQueued": {
-      "seen": "job đứng mãi ở <b>Đang chờ</b>.",
-      "action": "phần chạy job nền đang tắt; báo người phụ trách bật lại app."
+      "seen": "lần chạy đứng mãi ở <b>Đang chờ</b>.",
+      "action": "phần chạy nền đang tắt; báo người phụ trách bật lại app."
     },
     "offline": {
       "seen": "<b>Không kết nối được tới máy chủ…</b>",
       "action": "app đang tắt hoặc mất kết nối; báo người phụ trách bật lại app, rồi tải lại trang."
     },
     "jobFailed": {
-      "seen": "job <b>Thất bại</b> kèm một dòng lỗi tiếng Anh.",
+      "seen": "lần chạy <b>Thất bại</b> kèm một dòng lỗi tiếng Anh.",
       "action": "bị chặn 429 thì làm như mục trên; lỗi khác thì chạy lại một lần, vẫn lỗi thì gửi dòng lỗi cho lập trình viên."
     },
     "rulesInvalid": {

@@ -102,8 +102,8 @@ describe('Collections', () => {
     vi.mocked(loadDashboard).mockResolvedValue(ok({ ...dashboard(products), collections: [] }));
     const view = mounted(await CollectionsPage({ searchParams: search() }));
     expect(screen.getByText('Chưa có collection nào.')).toBeTruthy();
-    expect(screen.getByText('Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toHaveProperty('href', expect.stringMatching(/\/sources$/));
+    expect(screen.getByText('Bấm Làm mới catalog ở Nguồn dữ liệu · Lần chạy để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Lần chạy' })).toHaveProperty('href', expect.stringMatching(/\/sources$/));
     expect(screen.queryByText('Không có collection nào khớp')).toBeNull();
     await noViolations(view.container);
   });
@@ -116,7 +116,7 @@ describe('Collections', () => {
       const view = mounted(await CollectionsPage({ searchParams: search(sp) }));
       expect(screen.getByText('Không có collection nào khớp')).toBeTruthy();
       expect(screen.queryByText('Chưa có collection nào.')).toBeNull();
-      expect(screen.queryByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toBeNull();
+      expect(screen.queryByRole('link', { name: 'Mở Nguồn dữ liệu · Lần chạy' })).toBeNull();
       view.unmount();
     }
   });

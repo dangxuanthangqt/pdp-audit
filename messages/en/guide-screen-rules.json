@@ -131,7 +131,7 @@
       "hiNoIssues": "The rules have no errors or warnings; nothing to do.",
       "hiNewValues": "There are rows in <b>New Odoo values</b>: if one is a real item to check, add it to the rules (<b>Create profile</b> for a configuration, the group's form for recipients and occasions) or press <b>Mark as seen</b> if it needs no rule. A <b>No product type</b> row stays until a profile exists, and its products give <b>No reference</b> until then.",
       "hiNoOdooValues": "Every value in the Odoo file is already in the rules.",
-      "hiOdooNotLoaded": "When the block says <b>No Odoo file loaded</b>, no Odoo file has been loaded yet, so no value can be compared. Load a file under <b>Data sources · Jobs</b>.",
+      "hiOdooNotLoaded": "When the block says <b>No Odoo file loaded</b>, no Odoo file has been loaded yet, so no value can be compared. Load a file under <b>Data sources · Tasks</b>.",
       "hiNoChanges": "No change matches the filters; change or remove them.",
       "hiUndone": "A change set that was undone shows this line in the Source column and at the top of its details, with a link to the set that undid it. If that undo is itself undone, the first set is in effect again and the line goes away.",
       "hiNotUndoable": "A change written by the app itself (source <b>Seed data</b>, <b>Upgrade</b> or <b>Synced from the original files</b>) has no <b>Undo this change</b> button; the top of its details says why.",
