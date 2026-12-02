@@ -114,5 +114,53 @@
     "title": "lovepop.com is blocking the tool (HTTP 429)",
     "viewLog": "View log",
     "body": "Last blocked at <num>{at}</num>. Online scans will fail; use an offline scan or wait and try again."
+  },
+  "odooData": {
+    "title": "Imported Odoo data",
+    "description": "Browse the products in the Odoo file used for comparison. View only: nothing can be edited here.",
+    "open": "View imported data",
+    "warnings": "{n, plural, one {This load had {shown} warning} other {This load had {shown} warnings}}",
+    "counts": "{n, plural, other {Showing {shown} of {total} products}}",
+    "source": {
+      "file": "File <num>{name}</num>",
+      "exportedOn": "exported <num>{day}</num>",
+      "loadedAt": "loaded <num>{at}</num>"
+    },
+    "none": {
+      "title": "No Odoo data loaded yet",
+      "description": "Upload an Odoo .xlsx file on the Data sources page and the products will show up here.",
+      "action": "Upload an Odoo file"
+    },
+    "filters": {
+      "search": "Search SKU or name",
+      "searchPlaceholder": "SKU or product name",
+      "config": "Product configuration",
+      "activeOnly": "Active online only"
+    },
+    "table": {
+      "label": "Imported Odoo products",
+      "emptyTitle": "No product matches",
+      "emptyDescription": "Remove a filter or try another search.",
+      "yes": "Yes",
+      "no": "No",
+      "columns": {
+        "sku": "SKU",
+        "name": "Display name",
+        "configuration": "Configuration",
+        "type": "Type",
+        "price": "Price",
+        "status": "Status",
+        "launch": "Launch date",
+        "online": "Online"
+      }
+    },
+    "detail": {
+      "fields": "All fields",
+      "online": "active online",
+      "offline": "not active online",
+      "empty": "(empty)",
+      "components": "Bundle components",
+      "qty": "qty {qty}"
+    }
   }
 }

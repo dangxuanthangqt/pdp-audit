@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { JobLauncher } from '@/components/features/shared/job-launcher';
 import { LoadProblem } from '@/components/features/shared/load-problem';
@@ -13,6 +14,7 @@ import { RateLimitPanel } from '@/components/features/sources/rate-limit-panel';
 import { ScanJobForm } from '@/components/features/sources/scan-job-form';
 import { Banner } from '@/components/shell/banner';
 import { PageHeader } from '@/components/shell/page-header';
+import { buttonVariants } from '@/components/ui/button';
 import { formatInteger } from '@/i18n/format-integer';
 
 export const dynamic = 'force-dynamic';
@@ -45,7 +47,11 @@ export default async function SourcesPage() {
         </Banner>
       ) : null}
       <ActiveJobs ids={active} />
-      <Panel title={t('odoo.title')} id="odoo-upload">
+      <Panel
+        title={t('odoo.title')}
+        id="odoo-upload"
+        actions={<Link href="/sources/odoo" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>{t('odooData.open')}</Link>}
+      >
         <OdooUploadForm />
         <h3 className="mt-2 text-sm font-semibold text-heading">{t('odoo.historyTitle')}</h3>
         <ImportHistory imports={imports} />

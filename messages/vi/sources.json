@@ -114,5 +114,53 @@
     "title": "lovepop.com đang chặn công cụ (HTTP 429)",
     "viewLog": "Xem log",
     "body": "Lần chặn gần nhất lúc <num>{at}</num>. Quét online sẽ thất bại; dùng quét offline hoặc đợi rồi thử lại."
+  },
+  "odooData": {
+    "title": "Dữ liệu Odoo đã nạp",
+    "description": "Xem các sản phẩm trong file Odoo đang dùng để so sánh. Chỉ xem, không sửa được ở đây.",
+    "open": "Xem dữ liệu đã nạp",
+    "warnings": "{n, plural, other {Lần nạp này có {shown} cảnh báo}}",
+    "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
+    "source": {
+      "file": "File <num>{name}</num>",
+      "exportedOn": "xuất ngày <num>{day}</num>",
+      "loadedAt": "nạp lúc <num>{at}</num>"
+    },
+    "none": {
+      "title": "Chưa nạp dữ liệu Odoo",
+      "description": "Tải một file Odoo .xlsx lên ở trang Nguồn dữ liệu, sản phẩm sẽ hiện ở đây.",
+      "action": "Tải file Odoo lên"
+    },
+    "filters": {
+      "search": "Tìm SKU hoặc tên",
+      "searchPlaceholder": "SKU hoặc tên sản phẩm",
+      "config": "Cấu hình sản phẩm",
+      "activeOnly": "Chỉ đang bán online"
+    },
+    "table": {
+      "label": "Sản phẩm Odoo đã nạp",
+      "emptyTitle": "Không có sản phẩm nào khớp",
+      "emptyDescription": "Thử bỏ bớt bộ lọc hoặc tìm từ khác.",
+      "yes": "Có",
+      "no": "Không",
+      "columns": {
+        "sku": "SKU",
+        "name": "Tên hiển thị",
+        "configuration": "Cấu hình",
+        "type": "Loại",
+        "price": "Giá bán",
+        "status": "Trạng thái",
+        "launch": "Ngày ra mắt",
+        "online": "Bán online"
+      }
+    },
+    "detail": {
+      "fields": "Tất cả các trường",
+      "online": "đang bán online",
+      "offline": "không bán online",
+      "empty": "(trống)",
+      "components": "Thành phần trong bộ",
+      "qty": "số lượng {qty}"
+    }
   }
 }

@@ -13,7 +13,10 @@
     "importHistory": "Mỗi lần tải một dòng, mới nhất trên cùng, tối đa 10 lần: <b>Hợp lệ</b> hay <b>Bị từ chối</b>, tên file, lúc tải và các con số (xem mục con số). Cảnh báo tiếng Anh màu cam nằm ngay dưới dòng đó.",
     "jobsPanel": "Ba nút job lấy dữ liệu và ô quét một collection. Tiến độ rồi kết quả của job hiện ngay dưới nút vừa bấm.",
     "jobHistory": "Bảng 50 job gần nhất, mới nhất trên cùng, gồm cả job bấm ở Dashboard, Season, trong một collection hay ở Kiểm tra ảnh.",
-    "rateLimitLog": "Bằng chứng từng lần lovepop.com chặn công cụ: lúc nào, trang nào, máy chủ trả gì. IT cần bảng này để tìm nguyên nhân."
+    "rateLimitLog": "Bằng chứng từng lần lovepop.com chặn công cụ: lúc nào, trang nào, máy chủ trả gì. IT cần bảng này để tìm nguyên nhân.",
+    "odooDataLink": "Nút ở góc khung File Odoo, mở trang xem các sản phẩm của file đã nạp.",
+    "odooDataPage": "Trang chỉ để xem: bảng sản phẩm của file Odoo nạp gần nhất, kèm dòng cho biết file nào, xuất ngày nào, nạp lúc nào. Mỗi lần nạp thay toàn bộ dữ liệu cũ nên chỉ có bản mới nhất, file cũ không xem lại ở đây.",
+    "odooDataDetail": "Bấm một SKU trong bảng để mở trang của sản phẩm đó: mọi trường lấy từ Odoo (tên cột giữ tiếng Anh) và các thành phần nếu là bộ. Mô tả hiện đúng như chữ trong file, không dựng thành trang web."
   },
   "columns": {
     "colJobNumber": "Số của job, tăng dần theo lúc tạo. Cột này đứng yên khi cuộn bảng sang ngang.",
@@ -28,7 +31,15 @@
     "colCode": "Mã lovepop.com trả về, thường là 429: gọi quá nhiều nên bị chặn.",
     "colUrl": "Trang trên lovepop.com mà công cụ đang mở lúc bị chặn.",
     "colTechHeaders": "Ba cột giữ tên tiếng Anh: máy chủ trả lời, mã tra cứu của Cloudflare và thời gian lovepop.com bảo nên chờ. Chỉ IT cần đọc.",
-    "colBody": "Khoảng 80 ký tự đầu của trang lovepop.com trả về khi chặn."
+    "colBody": "Khoảng 80 ký tự đầu của trang lovepop.com trả về khi chặn.",
+    "colOdooSku": "SKU của sản phẩm. Bấm vào để mở trang chi tiết; cột này đứng yên khi cuộn bảng sang ngang.",
+    "colOdooName": "Tên sản phẩm hiển thị trên web, theo Odoo.",
+    "colOdooConfiguration": "Cấu hình sản phẩm (Product Configuration), cái mà mọi quy tắc dựa vào.",
+    "colOdooType": "Loại sản phẩm, chi tiết hơn cấu hình, ví dụ Removable Plushpop Card.",
+    "colOdooPrice": "Giá bán lẻ trong Odoo, hiện 2 số lẻ.",
+    "colOdooStatus": "Trạng thái Shopify ghi trong Odoo.",
+    "colOdooLaunch": "Ngày ra mắt ghi trong Odoo.",
+    "colOdooOnline": "Có nếu Odoo coi sản phẩm là đang bán online (Active trên Shopify và có kênh Online Store)."
   },
   "controls": {
     "chooseFile": "Mở hộp chọn file, hoặc kéo file thả vào khung nét đứt. Chọn xong thì tên và dung lượng file hiện bên dưới.",
@@ -43,7 +54,10 @@
     "sameJob": "Bấm một job khi job y hệt đang chờ hoặc đang chạy thì app không tạo job mới mà theo dõi luôn job đó.",
     "closeJob": "Ẩn khung kết quả của job đã xong; job vẫn nằm trong <b>Lịch sử job</b>.",
     "viewLog": "Nút trên băng 1 giờ: nhảy tới bảng <b>Log chặn 429</b>.",
-    "downloadLog": "Tải về toàn bộ nhật ký chặn để gửi IT. Chỉ hiện khi đã có ít nhất một lần chặn."
+    "downloadLog": "Tải về toàn bộ nhật ký chặn để gửi IT. Chỉ hiện khi đã có ít nhất một lần chặn.",
+    "odooSearch": "Gõ một phần SKU hoặc tên, không phân biệt hoa thường.",
+    "odooConfig": "Chỉ giữ sản phẩm của một cấu hình. Ô này gõ được để tìm trong danh sách.",
+    "odooActiveOnly": "Tích để ẩn các sản phẩm không bán online."
   },
   "numbers": {
     "nBlockedTotal": "Đếm mọi lần chặn có trong nhật ký từ trước tới nay, không chỉ hôm nay.",
@@ -54,7 +68,9 @@
     "nActiveOnline": "Số sản phẩm Odoo ghi là Active trên Shopify và có bán ở kênh Online Store.",
     "nExportedOn": "Ngày ghi trong tên file (dạng năm-tháng-ngày); tên không có ngày thì lấy ngày lưu của file.",
     "nLoaded": "Lúc dữ liệu trong file vào app. <b>chưa nạp</b>: file hợp lệ nhưng đang nạp hoặc nạp bị dừng giữa chừng; đứng mãi như vậy thì tải file lên lại.",
-    "nProgress": "Thanh tiến độ: số việc đã xong trên tổng; job chưa biết tổng thì thanh chạy qua lại. Trang tự đọc lại tiến độ mỗi 2 giây, không cần tải lại."
+    "nProgress": "Thanh tiến độ: số việc đã xong trên tổng; job chưa biết tổng thì thanh chạy qua lại. Trang tự đọc lại tiến độ mỗi 2 giây, không cần tải lại.",
+    "nOdooCounts": "Số dòng đang hiện sau khi lọc, trên tổng số sản phẩm của file.",
+    "nOdooWarnings": "Cảnh báo (tiếng Anh) mà lần nạp ghi lại, như dòng thiếu SKU; hiện trong băng vàng đầu trang."
   },
   "states": {
     "stNoUpload": "Chưa tải file Odoo nào ở đây: tải bản xuất đầy đủ mới nhất lên. Nếu app chưa từng có dữ liệu Odoo, job quét sẽ thất bại với dòng lỗi báo thiếu file Odoo.",
@@ -67,6 +83,8 @@
     "stRulesInvalid": "Khi quy tắc lỗi, nút <b>Quét</b>, <b>Làm mới catalog</b> và <b>Làm mới lịch lễ</b> bị khoá, dòng chữ xám dưới nút nói lý do. Tải file Odoo và kiểm tra truy cập vẫn dùng được; báo lập trình viên và quét lại khi quy tắc đã sửa.",
     "stBadHandle": "Ô quét không nhận ra collection: gõ đúng handle hoặc dán đúng link collection. Chữ đã gõ vẫn giữ trong ô để sửa.",
     "stPollLost": "Trang tạm mất kết nối khi đọc tiến độ và đang tự thử lại; job vẫn chạy bình thường.",
-    "stLoadError": "Trang không đọc được dữ liệu, lý do hiện ngay dưới. Tải lại trang; vẫn lỗi thì gửi lý do cho lập trình viên."
+    "stLoadError": "Trang không đọc được dữ liệu, lý do hiện ngay dưới. Tải lại trang; vẫn lỗi thì gửi lý do cho lập trình viên.",
+    "stOdooNone": "Chưa có file nào được nạp: tải file Odoo lên ở khung File Odoo rồi quay lại.",
+    "stOdooNoMatch": "Bộ lọc loại hết các dòng: bỏ bớt bộ lọc hoặc đổi từ tìm."
   }
 }
