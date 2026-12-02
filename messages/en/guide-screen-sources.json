@@ -1,7 +1,7 @@
 {
   "description": "Bring data into the app, run the jobs that fetch it, and see which jobs finished and which failed.",
   "purpose": {
-    "what": "This is the way data gets into the app: the Odoo file, the product list on lovepop.com (the catalog), the holiday calendar and the scan of each collection. Every job is recorded here, whichever page it was started from.",
+    "what": "This is the way data gets into the app: the Odoo file, the product list on lovepop.com, the holiday calendar and the scan of each collection. Every job is recorded here, whichever page it was started from.",
     "when": "Come here at the start of the day to load the new Odoo file, when the Dashboard says the data is old, and when a job reports an error. Once loaded, go to <b>Collections</b> to scan and review."
   },
   "blocks": {
@@ -18,11 +18,11 @@
     "odooDataPage": "A view-only page: the products of the most recently loaded Odoo file, with a line saying which file, exported when and loaded when. Every load replaces all earlier data, so only the latest file is here; older files cannot be browsed.",
     "odooDataDetail": "Click a SKU in the table to open that product's page: every field taken from Odoo (column names stay in English) and the components if it is a bundle. The description is shown as the text in the file, not rendered as a web page.",
     "odooDataPreview": "Under the upload history: the most recently loaded file, the number of products and the first few of them. Click a SKU to see every field of that product.",
-    "catalogDataPage": "A view-only page: every product the app read from lovepop.com, opened from the Catalog line on the Dashboard. Click a product name to open its detail page."
+    "catalogDataPage": "A view-only page: every product the app read from lovepop.com, opened from the \"View … products\" button on the Dashboard. Click a product name to open its detail page."
   },
   "columns": {
     "colJobNumber": "The job's number, growing in the order jobs were created. This column stays in place when you scroll the table sideways.",
-    "colType": "What the job does, for example <b>Refresh catalog</b>, <b>Scan collection</b>, <b>Refresh holiday calendar</b>, <b>Check access</b>, <b>Load Odoo file</b>, <b>Prepare image check</b>, <b>Import image check results</b>.",
+    "colType": "What the job does, for example <b>Refresh site products</b>, <b>Scan collection</b>, <b>Refresh holiday calendar</b>, <b>Check access</b>, <b>Load Odoo file</b>, <b>Prepare image check</b>, <b>Import image check results</b>.",
     "colStatus": "<b>Queued</b> (nobody has picked it up yet), <b>Running</b>, <b>Done</b> (green) or <b>Failed</b> (red).",
     "colProgress": "How much is done out of the total (e.g. 12/40), with a line in English on what it is doing.",
     "colCreatedAt": "The date and time the button that created the job was pressed.",
@@ -48,17 +48,17 @@
     "colCatAvailable": "Yes when lovepop.com still sells this product.",
     "colCatType": "The product type from Shopify, not the configuration in Odoo.",
     "colCatHandle": "The last part of the product's link on lovepop.com.",
-    "colCatSeen": "The last time the app saw this product while reading the catalog."
+    "colCatSeen": "The last time the app saw this product while reading the site products."
   },
   "controls": {
     "chooseFile": "Opens the file picker, or drag the file and drop it on the dashed box. Once chosen, the file's name and size show below.",
     "uploadButton": "Sends the file; the app checks the whole file before loading it, and the progress shows right below the button. The button is greyed out when no file is chosen, the file is not valid, or the previous upload has not finished.",
     "replaceAll": "A valid file replaces all the old Odoo data, so always upload the full export. The old data is only replaced once the new file has been read completely.",
-    "refreshCatalog": "Reads again the list of collections and every product on lovepop.com; if there is a newer Odoo file, it loads that too. Press it when the Dashboard says the catalog is old or missing.",
+    "refreshCatalog": "Reads again the list of collections and every product on lovepop.com; if there is a newer Odoo file, it loads that too. Press it when the Dashboard says the site products are old or missing.",
     "refreshHolidays": "Fetches the holidays of last year, this year and next year for the Season page. If one source fails, its old dates are kept.",
     "checkAccess": "Sends two requests to lovepop.com, one from the tool and one the way a normal visitor calls, with the age of the product data and of the Odoo file. Press it when you suspect a block, then send the report (in English) to IT.",
     "scanInput": "Type the collection's handle (like the greyed-out sample in the box) or paste the collection's link on lovepop.com.",
-    "offlineBox": "Tick it and the scan sends no request to lovepop.com: the product list comes from the site's search service, the content from the catalog downloaded last time. Use it while you are blocked.",
+    "offlineBox": "Tick it and the scan sends no request to lovepop.com: the product list comes from the site's search service, the content from the products read last time. Use it while you are blocked.",
     "scanButton": "Queues a collection scan: reads the product list, opens each product page and grades it against the rules, like the <b>Scan collection</b> button inside a collection. The button is locked while the rules have errors or the scan job you just started has not finished.",
     "sameJob": "When you start a job while an identical one is queued or running, the app does not create a new job but follows that one.",
     "closeJob": "Hides the result box of a finished job; the job stays in <b>Job history</b>.",
@@ -93,13 +93,13 @@
     "stQueued": "A job stuck in this state: the part that runs background jobs is off. Ask the person in charge to start the app again; queued jobs will run once it is back.",
     "stFailed": "Read the error line under the button or in the <b>Error</b> column. Blocked with 429: do as in the next row; any other error: run it once more, and if it still fails send the error line to the developer.",
     "stBlocked": "Online scans will fail for now; what was read before the block is kept. Scan with the <b>Offline (use cache)</b> box or wait and try again; if the block lasts, press <b>Check access to lovepop.com</b> and <b>Download log for IT</b>.",
-    "stRulesInvalid": "While the rules have errors, <b>Scan</b>, <b>Refresh catalog</b> and <b>Refresh holiday calendar</b> are locked, and a grey line under the button gives the reason. Uploading the Odoo file and checking access still work; tell the developer and scan again once the rules are fixed.",
+    "stRulesInvalid": "While the rules have errors, <b>Scan</b>, <b>Refresh site products</b> and <b>Refresh holiday calendar</b> are locked, and a grey line under the button gives the reason. Uploading the Odoo file and checking access still work; tell the developer and scan again once the rules are fixed.",
     "stBadHandle": "The scan box does not recognise a collection: type the right handle or paste the right collection link. What you typed stays in the box so you can fix it.",
     "stPollLost": "The page briefly lost the connection while reading the progress and is retrying by itself; the job keeps running normally.",
     "stLoadError": "The page could not read its data; the reason is right below. Reload the page; if it still fails, send the reason to the developer.",
     "stOdooNone": "No file has been loaded: upload an Odoo file in the Odoo file box, then come back.",
     "stOdooNoMatch": "The filters remove every row: drop a filter or change the search.",
-    "stCatalogNone": "The catalog has not been read yet: press the refresh catalog button, then come back.",
+    "stCatalogNone": "The site products have not been read yet: press the refresh site products button, then come back.",
     "stCatalogNoMatch": "The filters remove every row: drop a filter or change the search."
   }
 }

@@ -9,7 +9,7 @@
     "descriptionChecked": "{nCollections, plural, one {{collections} seasonal collection} other {{collections} seasonal collections}} ({pdps} PDP) · {nPartB, plural, one {{partB} Odoo product} other {{partB} Odoo products}} “{title}” not in any collection yet · last checked {checkedAt}",
     "refresh": "Refresh lists and check",
     "export": "Export Excel",
-    "intro": "<back>‹ All occasions</back> · Refresh lists and check reads again the product list from lovepop.com for every seasonal collection that was never read or was read over 24 hours ago, then checks the products below with the catalog data already read. The app opens a product's page only when its Flash Sale label could change the price result. To scan and check a collection in full, open that collection.",
+    "intro": "<back>‹ All occasions</back> · Refresh lists and check reads again the product list from lovepop.com for every seasonal collection that was never read or was read over 24 hours ago, then checks the products below with the product data already read. The app opens a product's page only when its Flash Sale label could change the price result. To scan and check a collection in full, open that collection.",
     "partBTitle": "B. Not yet in any {title} collection",
     "partBScope": "(Odoo occasion = {title}, on sale on the site)"
   },
@@ -73,7 +73,7 @@
     "incomplete": "{notLoaded, plural, one {{notLoadedShown} seasonal collection list not loaded} other {{notLoadedShown} seasonal collection lists not loaded}}. Press Refresh lists and check.",
     "incompleteOnlyStale": "{stale, plural, one {{staleShown} seasonal collection list older than 24 hours} other {{staleShown} seasonal collection lists older than 24 hours}}. Press Refresh lists and check.",
     "incompleteStale": "{notLoaded, plural, one {{notLoadedShown} seasonal collection list not loaded} other {{notLoadedShown} seasonal collection lists not loaded}} and {stale, plural, one {{staleShown} list older than 24 hours} other {{staleShown} lists older than 24 hours}}. Press Refresh lists and check.",
-    "notOnSite": "{n, plural, one {{shown} Odoo SKU} other {{shown} Odoo SKUs}} with this occasion are not in the catalog already read (not on sale on the site, or the catalog is old): <num>{skus}</num>",
+    "notOnSite": "{n, plural, one {{shown} Odoo SKU} other {{shown} Odoo SKUs}} with this occasion are not in the products already read (not on sale on the site, or the data is old): <num>{skus}</num>",
     "emptyTitle": "Part B has no products",
     "emptyDescription": "Every Odoo product of this occasion is already in a seasonal collection, or is Done (turn on Show Done products to see them)."
   }

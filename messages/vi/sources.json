@@ -1,6 +1,6 @@
 {
   "title": "Nguồn dữ liệu · Jobs",
-  "description": "Nạp file Odoo, làm mới catalog, quét collection và theo dõi các job.",
+  "description": "Nạp file Odoo, làm mới sản phẩm trên site, quét collection và theo dõi các job.",
   "blocked": {
     "title": "{n, plural, other {lovepop.com đã chặn {shown} lần (HTTP 429)}}",
     "body": "Lần gần nhất: <num>{at}</num>. Xem log bên dưới và gửi cho IT."
@@ -11,9 +11,14 @@
   },
   "jobs": {
     "title": "Chạy job",
-    "refreshCatalog": "Làm mới catalog",
+    "refreshCatalog": "Làm mới sản phẩm trên site",
     "refreshHolidays": "Làm mới lịch lễ",
-    "checkAccess": "Kiểm tra truy cập lovepop.com"
+    "checkAccess": "Kiểm tra truy cập lovepop.com",
+    "hint": {
+      "catalog": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com, rồi nạp file Odoo nếu có bản mới hơn. Chưa quét hay chấm điểm collection nào.",
+      "holidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season.",
+      "access": "Gửi hai yêu cầu thử tới lovepop.com để biết công cụ có đang bị chặn không."
+    }
   },
   "activeJobs": {
     "region": "Job đang chạy hoặc đang chờ",
@@ -71,7 +76,7 @@
     "empty": "Chưa có job nào. Bấm một nút ở trên để bắt đầu."
   },
   "jobTypes": {
-    "catalog": "Làm mới catalog",
+    "catalog": "Làm mới sản phẩm trên site",
     "check": "Check lại collection",
     "scan": "Quét collection",
     "season": "Làm mới mùa",
@@ -170,13 +175,13 @@
     }
   },
   "catalogData": {
-    "title": "Catalog lovepop.com đã đọc",
+    "title": "Sản phẩm trên lovepop.com",
     "description": "Chỉ xem các sản phẩm app đã đọc từ lovepop.com.",
     "refreshedAt": "Đọc từ lovepop.com lúc <num>{at}</num>",
     "counts": "{n, plural, other {Đang hiện {shown} trên {total} sản phẩm}}",
     "none": {
-      "title": "Chưa đọc catalog",
-      "description": "Bấm nút Làm mới catalog ở trang Nguồn dữ liệu để đọc sản phẩm từ lovepop.com.",
+      "title": "Chưa đọc sản phẩm từ lovepop.com",
+      "description": "Bấm nút Làm mới sản phẩm trên site ở trang Nguồn dữ liệu để đọc sản phẩm từ lovepop.com.",
       "action": "Tới trang Nguồn dữ liệu"
     },
     "filters": {
@@ -186,7 +191,7 @@
       "availableOnly": "Chỉ còn hàng"
     },
     "table": {
-      "label": "Sản phẩm catalog lovepop.com",
+      "label": "Sản phẩm trên lovepop.com",
       "emptyTitle": "Không có sản phẩm nào khớp",
       "emptyDescription": "Thử bỏ bớt bộ lọc hoặc tìm từ khác.",
       "yes": "Có",

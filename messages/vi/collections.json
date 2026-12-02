@@ -3,7 +3,7 @@
   "description": "Mọi collection trên site, quét tới đâu thấy số tới đó. Mở một collection để quét và xem lỗi từng sản phẩm.",
   "siteLinksError": "Lần đọc trang chủ gần nhất bị lỗi",
   "scope": {
-    "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới catalog ở Dashboard để đọc.",
+    "unknown": "Đang hiện mọi collection đã publish vì chưa đọc danh sách collection được link trên trang chủ lovepop.com. Bấm Làm mới sản phẩm trên site ở Dashboard để đọc.",
     "all": "{n, plural, other {Đang hiện cả {shown} collection đã publish, kể cả những cái không được link ở trang chủ.}}",
     "onSite": "Chỉ hiện {onSiteN, plural, other {{onSite} collection}} đang bán (được link từ trang chủ lovepop.com, đọc lúc {at}). {hiddenN, plural, other {{hidden} collection}} còn lại bị ẩn.",
     "counts": "Hiện {rows}, đã quét {scanned}."
@@ -39,7 +39,7 @@
     "emptyDescription": "Đổi từ khóa tìm kiếm hoặc bỏ bộ lọc “Chỉ collection đã quét”.",
     "firstUse": {
       "title": "Chưa có collection nào.",
-      "description": "Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.",
+      "description": "Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.",
       "action": "Mở Nguồn dữ liệu · Jobs"
     }
   }

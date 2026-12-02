@@ -1,6 +1,6 @@
 {
   "title": "Data sources · Jobs",
-  "description": "Load the Odoo file, refresh the catalog, scan collections and follow the jobs.",
+  "description": "Load the Odoo file, refresh the site products, scan collections and follow the jobs.",
   "blocked": {
     "title": "{n, plural, one {lovepop.com blocked us {shown} time (HTTP 429)} other {lovepop.com blocked us {shown} times (HTTP 429)}}",
     "body": "Latest: <num>{at}</num>. See the log below and send it to IT."
@@ -11,9 +11,14 @@
   },
   "jobs": {
     "title": "Run a job",
-    "refreshCatalog": "Refresh catalog",
+    "refreshCatalog": "Refresh site products",
     "refreshHolidays": "Refresh holiday calendar",
-    "checkAccess": "Check access to lovepop.com"
+    "checkAccess": "Check access to lovepop.com",
+    "hint": {
+      "catalog": "Reads again the collection list and every product on lovepop.com, then loads the Odoo file if there is a newer one. It does not scan or check any collection.",
+      "holidays": "Gets the holidays of last year, this year and next year for the Season screen.",
+      "access": "Sends two test requests to lovepop.com to see whether the tool is being blocked."
+    }
   },
   "activeJobs": {
     "region": "Running or queued jobs",
@@ -71,7 +76,7 @@
     "empty": "No jobs yet. Press a button above to start one."
   },
   "jobTypes": {
-    "catalog": "Refresh catalog",
+    "catalog": "Refresh site products",
     "check": "Re-check collection",
     "scan": "Scan collection",
     "season": "Refresh season",
@@ -170,13 +175,13 @@
     }
   },
   "catalogData": {
-    "title": "Catalog read from lovepop.com",
+    "title": "Products on lovepop.com",
     "description": "View-only: the products read from lovepop.com.",
     "refreshedAt": "Read from lovepop.com <num>{at}</num>",
     "counts": "{n, plural, other {Showing {shown} of {total} products}}",
     "none": {
-      "title": "The catalog has not been read yet",
-      "description": "Press the Refresh catalog button on the Data sources page to read the products from lovepop.com.",
+      "title": "The site products have not been read yet",
+      "description": "Press the Refresh site products button on the Data sources page to read the products from lovepop.com.",
       "action": "Go to Data sources"
     },
     "filters": {
@@ -186,7 +191,7 @@
       "availableOnly": "In stock only"
     },
     "table": {
-      "label": "Products of the lovepop.com catalog",
+      "label": "Products on lovepop.com",
       "emptyTitle": "No product matches",
       "emptyDescription": "Remove a filter or try another search.",
       "yes": "Yes",

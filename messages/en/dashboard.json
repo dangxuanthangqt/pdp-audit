@@ -5,17 +5,18 @@
   "statsRegion": "Summary figures",
   "dataAge": {
     "region": "Data age",
-    "catalog": "Catalog",
+    "catalog": "Site products",
     "odoo": "Odoo",
     "odooWithSource": "Odoo ({source})",
     "homeLinks": "Home page links",
     "holidays": "Holiday calendar",
-    "catalogCount": "Catalog: {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
+    "catalogCount": "View {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
     "rulesModified": "Rules last changed: <num>{at}</num>",
-    "refreshCatalog": "Refresh catalog"
+    "refreshCatalog": "Refresh site products",
+    "refreshHint": "Reads again the collection list and every product on lovepop.com, then loads the Odoo file if there is a newer one. It does not scan or check any collection."
   },
   "health": {
-    "title": "Catalog health",
+    "title": "Check status",
     "audited": "Products checked",
     "buckets": {
       "clean": "No action needed",

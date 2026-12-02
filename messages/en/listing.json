@@ -90,7 +90,7 @@
     "noteLabel": "Done note of {title}",
     "draftLabel": "Note for Done on {title}",
     "notePlaceholder": "Done note",
-    "goneOne": "{title} is no longer in the data (it left the catalog after the page was opened), not marked Done. Reload the page.",
-    "goneMany": "{n, plural, one {{shown} product is no longer in the data (it left the catalog after the page was opened), not marked Done. Reload the page.} other {{shown} products are no longer in the data (they left the catalog after the page was opened), not marked Done. Reload the page.}}"
+    "goneOne": "{title} is no longer in the data (it was removed from the site after the page was opened), not marked Done. Reload the page.",
+    "goneMany": "{n, plural, one {{shown} product is no longer in the data (it was removed from the site after the page was opened), not marked Done. Reload the page.} other {{shown} products are no longer in the data (they were removed from the site after the page was opened), not marked Done. Reload the page.}}"
   }
 }

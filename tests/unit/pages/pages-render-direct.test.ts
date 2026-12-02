@@ -46,7 +46,7 @@ describe('Pages that read tables and files directly', () => {
     const view = mounted(await SourcesPage());
     expect(screen.getByRole('heading', { level: 1, name: 'Nguồn dữ liệu · Jobs' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Chọn file .xlsx' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Kiểm tra truy cập/ })).toBeTruthy();
     expect(screen.getByText('Chưa có job nào. Bấm một nút ở trên để bắt đầu.')).toBeTruthy();
     expect(screen.getByText('Chưa có lần bị chặn nào.')).toBeTruthy();
@@ -98,7 +98,7 @@ describe('Pages that read tables and files directly', () => {
       mounted(await SourcesPage());
       expect(screen.getByText('Quy tắc đang có lỗi, quét và kiểm tra tạm dừng')).toBeTruthy();
       expect(screen.getByLabelText('Chi tiết lỗi').textContent).toMatch(/^shared\/thresholds › /);
-      expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toHaveProperty('disabled', true);
+      expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toHaveProperty('disabled', true);
       expect(screen.getByRole('button', { name: 'Quét' })).toHaveProperty('disabled', true);
     } finally {
       setDefaultRuleSourceForTests(importedRuleSource);

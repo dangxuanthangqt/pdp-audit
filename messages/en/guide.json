@@ -10,7 +10,7 @@
   },
   "workflow": {
     "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Jobs</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
-    "step1b": "If the Dashboard shows <b>Catalog: no data yet</b> (first use) or <b>Catalog: … (stale)</b>, press <b>Refresh catalog</b>, on the Data sources · Jobs page or next to it on the Dashboard.",
+    "step1b": "If the Dashboard shows <b>Site products: no data yet</b> (first use) or <b>Site products: … (stale)</b>, press <b>Refresh site products</b>, on the Data sources · Jobs page or next to it on the Dashboard.",
     "step2": "<b>Step 2 · Scan a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Scan collection</b> or <b>Rescan collection</b>. Each product takes about 1 second; the page updates itself when the scan ends.",
     "step2b": "While lovepop.com is blocking the tool, use <b>Scan offline (cached)</b>: it scans with the data already downloaded and does not open lovepop.com again.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
@@ -68,7 +68,7 @@
     "done": "<b>Done at …</b> — finished; not checked again until its content changes.",
     "reopened": "<b>Changed since Done on …</b> — the product was reopened; the rest of the line lists the change (for example price $19 → $24).",
     "freshnessMissing": "<b>…: no data yet</b> — that source has never been loaded.",
-    "freshnessStale": "<b>… (stale)</b> — Catalog and Home page links older than 24 hours, Odoo older than 14 days, Holiday calendar older than 7 days.",
+    "freshnessStale": "<b>… (stale)</b> — Site products and Home page links older than 24 hours, Odoo older than 14 days, Holiday calendar older than 7 days.",
     "scanAge": "<b>Not scanned</b> / <b>… · stale</b> in the <b>Last scan</b> column — never scanned, or the last scan is more than 24 hours old.",
     "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> — the state of a job.",
     "english": "Reasons, rule text and error details stay in English."

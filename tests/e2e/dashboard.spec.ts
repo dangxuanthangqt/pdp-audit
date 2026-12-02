@@ -11,11 +11,11 @@ test('dashboard shows season panel, tiles, missing references and data ages from
 
   // Data ages: every source with its age, the catalog size.
   const ages = page.getByRole('region', { name: 'Tuổi dữ liệu' });
-  await expect(ages).toContainText('Catalog:');
+  await expect(ages).toContainText('Sản phẩm trên site:');
   await expect(ages).toContainText(`Odoo (${d.status.odoo_source}):`);
   await expect(ages).toContainText('Link trang chủ:');
   await expect(ages).toContainText('Lịch lễ:');
-  await expect(ages).toContainText(`Catalog: ${d.status.catalog_count} sản phẩm`);
+  await expect(ages).toContainText(`Xem ${d.status.catalog_count} sản phẩm`);
   await expect(ages.locator('time')).toHaveCount(4);
 
   // Season panel: one row per upcoming occasion, in the read model's order.

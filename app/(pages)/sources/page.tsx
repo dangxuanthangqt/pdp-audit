@@ -60,9 +60,9 @@ export default async function SourcesPage() {
       <Panel title={t('jobs.title')} id="job-actions">
         {/* One column, three equal columns from xl (narrower, "Kiểm tra truy cập lovepop.com" would wrap inside its button): each launcher keeps its progress panel under its own button. */}
         <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3">
-          <JobLauncher type="catalog" label={t('jobs.refreshCatalog')} icon="catalog" variant="secondary" disabledReason={reason} />
-          <JobLauncher type="holidays" label={t('jobs.refreshHolidays')} icon="calendar" variant="secondary" disabledReason={reason} />
-          <JobLauncher type="check-access" label={t('jobs.checkAccess')} icon="access" variant="secondary" />
+          <JobLauncher type="catalog" label={t('jobs.refreshCatalog')} hint={t('jobs.hint.catalog')} icon="catalog" variant="secondary" disabledReason={reason} />
+          <JobLauncher type="holidays" label={t('jobs.refreshHolidays')} hint={t('jobs.hint.holidays')} icon="calendar" variant="secondary" disabledReason={reason} />
+          <JobLauncher type="check-access" label={t('jobs.checkAccess')} hint={t('jobs.hint.access')} icon="access" variant="secondary" />
         </div>
         <ScanJobForm disabledReason={reason} />
       </Panel>

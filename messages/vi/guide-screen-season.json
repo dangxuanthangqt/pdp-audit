@@ -25,7 +25,7 @@
     "window": "Dịp hiện trong bảng nếu có ít nhất một ngày nằm trong khoảng hôm nay tới 90 ngày sau; dịp đang diễn ra vẫn hiện, dịp đã qua thì không.",
     "pdp": "PDP là số sản phẩm khác nhau trong mọi collection phần A (một sản phẩm ở hai collection chỉ tính một). \"lỗi\" đếm sản phẩm chưa Done có dòng Lỗi; phần trăm Done = sản phẩm đã Done chia PDP.",
     "notLoaded": "Số collection phần A chưa đọc danh sách sản phẩm lần nào.",
-    "partB": "Đếm sản phẩm Odoo đang bật bán online, có dịp này, có trong lần đọc catalog gần nhất và không nằm trong collection phần A nào. Cấu hình không kiểm tra thì không tính.",
+    "partB": "Đếm sản phẩm Odoo đang bật bán online, có dịp này, có trong lần đọc sản phẩm trên site gần nhất và không nằm trong collection phần A nào. Cấu hình không kiểm tra thì không tính.",
     "approx": "Hiện khi có collection phần A chưa đọc danh sách hoặc danh sách cũ hơn 24 giờ: số phần B có thể chưa đúng. Mở trang dịp, bấm <b>Làm mới danh sách và check</b>."
   },
   "states": {

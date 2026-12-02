@@ -1,7 +1,7 @@
 {
   "description": "Đưa dữ liệu vào app, chạy job lấy dữ liệu và xem job nào xong, job nào lỗi.",
   "purpose": {
-    "what": "Đây là cửa đưa dữ liệu vào app: file Odoo, danh sách sản phẩm trên lovepop.com (catalog), lịch lễ và kết quả quét từng collection. Mọi job, bấm ở trang nào, cũng được ghi lại ở đây.",
+    "what": "Đây là cửa đưa dữ liệu vào app: file Odoo, danh sách sản phẩm trên lovepop.com, lịch lễ và kết quả quét từng collection. Mọi job, bấm ở trang nào, cũng được ghi lại ở đây.",
     "when": "Vào đầu ngày để nạp file Odoo mới, khi Dashboard báo dữ liệu cũ, và khi một job báo lỗi. Nạp xong thì sang <b>Collections</b> để quét và review."
   },
   "blocks": {
@@ -18,11 +18,11 @@
     "odooDataPage": "Trang chỉ để xem: bảng sản phẩm của file Odoo nạp gần nhất, kèm dòng cho biết file nào, xuất ngày nào, nạp lúc nào. Mỗi lần nạp thay toàn bộ dữ liệu cũ nên chỉ có bản mới nhất, file cũ không xem lại ở đây.",
     "odooDataDetail": "Bấm một SKU trong bảng để mở trang của sản phẩm đó: mọi trường lấy từ Odoo (tên cột giữ tiếng Anh) và các thành phần nếu là bộ. Mô tả hiện đúng như chữ trong file, không dựng thành trang web.",
     "odooDataPreview": "Nằm dưới lịch sử tải lên: tên file nạp gần nhất, tổng số sản phẩm và vài sản phẩm đầu. Bấm một SKU để xem mọi trường của sản phẩm đó.",
-    "catalogDataPage": "Trang chỉ để xem: mọi sản phẩm app đã đọc từ lovepop.com, mở từ dòng Catalog trên Dashboard. Bấm tên một sản phẩm để mở trang chi tiết của nó."
+    "catalogDataPage": "Trang chỉ để xem: mọi sản phẩm app đã đọc từ lovepop.com, mở từ nút \"Xem … sản phẩm\" trên Dashboard. Bấm tên một sản phẩm để mở trang chi tiết của nó."
   },
   "columns": {
     "colJobNumber": "Số của job, tăng dần theo lúc tạo. Cột này đứng yên khi cuộn bảng sang ngang.",
-    "colType": "Job làm gì, ví dụ <b>Làm mới catalog</b>, <b>Quét collection</b>, <b>Làm mới lịch lễ</b>, <b>Kiểm tra truy cập</b>, <b>Nạp file Odoo</b>, <b>Chuẩn bị kiểm tra ảnh</b>, <b>Nhập kết quả kiểm tra ảnh</b>.",
+    "colType": "Job làm gì, ví dụ <b>Làm mới sản phẩm trên site</b>, <b>Quét collection</b>, <b>Làm mới lịch lễ</b>, <b>Kiểm tra truy cập</b>, <b>Nạp file Odoo</b>, <b>Chuẩn bị kiểm tra ảnh</b>, <b>Nhập kết quả kiểm tra ảnh</b>.",
     "colStatus": "<b>Đang chờ</b> (chưa có ai nhận làm), <b>Đang chạy</b>, <b>Hoàn tất</b> (xanh) hoặc <b>Thất bại</b> (đỏ).",
     "colProgress": "Đã làm bao nhiêu trên tổng (vd 12/40), kèm dòng việc đang làm bằng tiếng Anh.",
     "colCreatedAt": "Ngày giờ bấm nút tạo job.",
@@ -48,17 +48,17 @@
     "colCatAvailable": "Có nếu lovepop.com còn bán sản phẩm này.",
     "colCatType": "Loại sản phẩm theo Shopify, không phải cấu hình trong Odoo.",
     "colCatHandle": "Phần cuối của link sản phẩm trên lovepop.com.",
-    "colCatSeen": "Lần cuối app thấy sản phẩm này khi đọc catalog."
+    "colCatSeen": "Lần cuối app thấy sản phẩm này khi đọc sản phẩm trên site."
   },
   "controls": {
     "chooseFile": "Mở hộp chọn file, hoặc kéo file thả vào khung nét đứt. Chọn xong thì tên và dung lượng file hiện bên dưới.",
     "uploadButton": "Gửi file lên; app kiểm tra cả file rồi mới nạp, tiến độ hiện ngay dưới nút. Nút mờ khi chưa chọn file, file không hợp lệ, hoặc lần tải trước chưa xong.",
     "replaceAll": "Một file hợp lệ thay toàn bộ dữ liệu Odoo cũ, nên luôn tải bản xuất đầy đủ. Dữ liệu cũ chỉ bị thay khi file mới đã đọc xong.",
-    "refreshCatalog": "Đọc lại danh sách collection và mọi sản phẩm đang có trên lovepop.com; có file Odoo mới hơn thì nạp luôn. Bấm khi Dashboard báo catalog cũ hoặc chưa có.",
+    "refreshCatalog": "Đọc lại danh sách collection và mọi sản phẩm đang có trên lovepop.com; có file Odoo mới hơn thì nạp luôn. Bấm khi Dashboard báo sản phẩm trên site cũ hoặc chưa có.",
     "refreshHolidays": "Lấy ngày lễ năm trước, năm nay và năm sau cho màn Season. Nguồn nào lỗi thì giữ ngày cũ của nguồn đó.",
     "checkAccess": "Gửi hai yêu cầu tới lovepop.com, một từ công cụ và một theo cách gọi thông thường, kèm tuổi dữ liệu sản phẩm và file Odoo. Bấm khi nghi bị chặn rồi gửi báo cáo (tiếng Anh) cho IT.",
     "scanInput": "Gõ handle của collection (như chữ mờ mẫu trong ô) hoặc dán link collection trên lovepop.com.",
-    "offlineBox": "Tích ô này thì lần quét không gửi yêu cầu nào tới lovepop.com: danh sách sản phẩm lấy từ dịch vụ tìm kiếm của site, nội dung lấy từ catalog đã tải lần trước. Dùng khi đang bị chặn.",
+    "offlineBox": "Tích ô này thì lần quét không gửi yêu cầu nào tới lovepop.com: danh sách sản phẩm lấy từ dịch vụ tìm kiếm của site, nội dung lấy từ sản phẩm đã đọc lần trước. Dùng khi đang bị chặn.",
     "scanButton": "Xếp job quét collection: đọc danh sách sản phẩm, mở từng trang sản phẩm rồi chấm theo quy tắc, giống nút <b>Quét collection</b> trong một collection. Nút khoá khi quy tắc đang lỗi hoặc job quét vừa bấm chưa xong.",
     "sameJob": "Bấm một job khi job y hệt đang chờ hoặc đang chạy thì app không tạo job mới mà theo dõi luôn job đó.",
     "closeJob": "Ẩn khung kết quả của job đã xong; job vẫn nằm trong <b>Lịch sử job</b>.",
@@ -93,13 +93,13 @@
     "stQueued": "Job đứng mãi ở trạng thái này: phần chạy job nền đang tắt. Báo người phụ trách bật lại app; job đã xếp sẽ chạy khi app bật lại.",
     "stFailed": "Đọc dòng lỗi dưới nút hoặc ở cột <b>Lỗi</b>. Bị chặn 429 thì làm như dòng dưới; lỗi khác thì chạy lại một lần, vẫn lỗi thì gửi dòng lỗi cho lập trình viên.",
     "stBlocked": "Quét online lúc này sẽ thất bại, phần đã đọc trước lúc bị chặn vẫn được giữ. Quét bằng ô <b>Offline (dùng cache)</b> hoặc đợi rồi thử lại; chặn kéo dài thì bấm <b>Kiểm tra truy cập lovepop.com</b> và <b>Tải log để gửi IT</b>.",
-    "stRulesInvalid": "Khi quy tắc lỗi, nút <b>Quét</b>, <b>Làm mới catalog</b> và <b>Làm mới lịch lễ</b> bị khoá, dòng chữ xám dưới nút nói lý do. Tải file Odoo và kiểm tra truy cập vẫn dùng được; báo lập trình viên và quét lại khi quy tắc đã sửa.",
+    "stRulesInvalid": "Khi quy tắc lỗi, nút <b>Quét</b>, <b>Làm mới sản phẩm trên site</b> và <b>Làm mới lịch lễ</b> bị khoá, dòng chữ xám dưới nút nói lý do. Tải file Odoo và kiểm tra truy cập vẫn dùng được; báo lập trình viên và quét lại khi quy tắc đã sửa.",
     "stBadHandle": "Ô quét không nhận ra collection: gõ đúng handle hoặc dán đúng link collection. Chữ đã gõ vẫn giữ trong ô để sửa.",
     "stPollLost": "Trang tạm mất kết nối khi đọc tiến độ và đang tự thử lại; job vẫn chạy bình thường.",
     "stLoadError": "Trang không đọc được dữ liệu, lý do hiện ngay dưới. Tải lại trang; vẫn lỗi thì gửi lý do cho lập trình viên.",
     "stOdooNone": "Chưa có file nào được nạp: tải file Odoo lên ở khung File Odoo rồi quay lại.",
     "stOdooNoMatch": "Bộ lọc loại hết các dòng: bỏ bớt bộ lọc hoặc đổi từ tìm.",
-    "stCatalogNone": "Chưa đọc catalog lần nào: bấm nút làm mới catalog rồi quay lại.",
+    "stCatalogNone": "Chưa đọc sản phẩm từ site lần nào: bấm nút làm mới sản phẩm trên site rồi quay lại.",
     "stCatalogNoMatch": "Bộ lọc loại hết các dòng: bỏ bớt bộ lọc hoặc đổi từ tìm."
   }
 }

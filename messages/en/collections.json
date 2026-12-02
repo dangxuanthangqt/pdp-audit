@@ -3,7 +3,7 @@
   "description": "Every collection on the site; the numbers fill in as they are scanned. Open a collection to scan it and see each product's problems.",
   "siteLinksError": "The last read of the home page failed",
   "scope": {
-    "unknown": "Showing every published collection because the list of collections linked from the lovepop.com home page has not been read yet. Press Refresh catalog on the Dashboard to read it.",
+    "unknown": "Showing every published collection because the list of collections linked from the lovepop.com home page has not been read yet. Press Refresh site products on the Dashboard to read it.",
     "all": "{n, plural, one {Showing the only published collection, including any not linked from the home page.} other {Showing all {shown} published collections, including those not linked from the home page.}}",
     "onSite": "Showing only the {onSiteN, plural, one {{onSite} collection} other {{onSite} collections}} on sale (linked from the lovepop.com home page, read at {at}). {hiddenN, plural, one {{hidden} other collection is hidden.} other {{hidden} other collections are hidden.}}",
     "counts": "Showing {rows}, scanned {scanned}."
@@ -39,7 +39,7 @@
     "emptyDescription": "Change the search or turn off the “Scanned collections only” filter.",
     "firstUse": {
       "title": "No collections yet.",
-      "description": "Press Refresh catalog in Data sources · Jobs to read the collection list from lovepop.com.",
+      "description": "Press Refresh site products in Data sources · Jobs to read the collection list from lovepop.com.",
       "action": "Open Data sources · Jobs"
     }
   }

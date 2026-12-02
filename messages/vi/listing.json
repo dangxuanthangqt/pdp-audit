@@ -90,7 +90,7 @@
     "noteLabel": "Ghi chú Done của {title}",
     "draftLabel": "Ghi chú khi Done cho {title}",
     "notePlaceholder": "Ghi chú Done",
-    "goneOne": "{title} không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.",
-    "goneMany": "{n, plural, other {{shown} sản phẩm không còn trong dữ liệu (đã rời catalog từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.}}"
+    "goneOne": "{title} không còn trong dữ liệu (đã rời danh sách sản phẩm trên site từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.",
+    "goneMany": "{n, plural, other {{shown} sản phẩm không còn trong dữ liệu (đã rời danh sách sản phẩm trên site từ lúc trang được mở), chưa đánh dấu Done. Tải lại trang.}}"
   }
 }

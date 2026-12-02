@@ -66,7 +66,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('Dịp chưa có ngày, cần kiểm tra:')).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Số liệu tổng' }).textContent).toContain('Sản phẩm đã kiểm tra');
     expect(screen.getByText(/price \$19 → \$24/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Làm mới catalog' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Làm mới sản phẩm trên site' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Làm mới lịch lễ' })).toBeTruthy();
     expect(screen.getByText('1,240')).toBeTruthy();
     await noViolations(view.container);
@@ -110,7 +110,7 @@ describe('Collections', () => {
     vi.mocked(loadDashboard).mockResolvedValue(ok({ ...dashboard(products), collections: [] }));
     const view = mounted(await CollectionsPage({ searchParams: search() }));
     expect(screen.getByText('Chưa có collection nào.')).toBeTruthy();
-    expect(screen.getByText('Bấm Làm mới catalog ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
+    expect(screen.getByText('Bấm Làm mới sản phẩm trên site ở Nguồn dữ liệu · Jobs để đọc danh sách collection từ lovepop.com.')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Mở Nguồn dữ liệu · Jobs' })).toHaveProperty('href', expect.stringMatching(/\/sources$/));
     expect(screen.queryByText('Không có collection nào khớp')).toBeNull();
     await noViolations(view.container);

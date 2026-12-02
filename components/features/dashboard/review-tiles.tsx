@@ -15,7 +15,7 @@ interface Tile {
 }
 
 /**
- * The four review / Done tiles beside "Sức khoẻ catalog" (mock .kpis). Same card as the shared StatTile (white, soft shadow,
+ * The four review / Done tiles beside "Tình trạng kiểm tra" (mock .kpis). Same card as the shared StatTile (white, soft shadow,
  * tone only in the pastel icon tile), kept local because the number counts up (StatTile renders a plain number; folding the
  * two together is a later fix(ui-shared) commit). The label reads above the number, but in the DOM the number <p> comes
  * right before the label <p>: tests/e2e/dashboard.spec.ts reads `preceding-sibling::p[1]` of each label.

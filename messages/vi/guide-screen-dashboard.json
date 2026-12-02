@@ -5,8 +5,8 @@
     "next": "Từ đây bấm vào con số hoặc ô collection để đi tới đúng chỗ cần làm: <b>Collections</b>, một collection, <b>Kiểm tra ảnh</b> hoặc một dịp ở <b>Season</b>."
   },
   "blocks": {
-    "dataAge": "Dải đầu trang: mỗi nguồn dữ liệu được cập nhật cách đây bao lâu, kèm nút <b>Làm mới catalog</b>. Nguồn nào cũ thì hiện thêm chữ \"(đã cũ)\" trên nền màu (xem mục Con số).",
-    "ageCatalog": "Lần cuối app đọc toàn bộ sản phẩm đang bán trên lovepop.com. Dòng \"Catalog: … sản phẩm\" bên cạnh là số sản phẩm đọc được lần đó. Bấm vào dòng đó để xem danh sách sản phẩm.",
+    "dataAge": "Dải đầu trang: mỗi nguồn dữ liệu được cập nhật cách đây bao lâu, kèm nút <b>Làm mới sản phẩm trên site</b>. Nguồn nào cũ thì hiện thêm chữ \"(đã cũ)\" trên nền màu (xem mục Con số).",
+    "ageCatalog": "Lần cuối app đọc toàn bộ sản phẩm đang bán trên lovepop.com. Nút \"Xem … sản phẩm\" bên cạnh cho biết số sản phẩm đọc được lần đó; bấm vào để xem danh sách sản phẩm.",
     "ageOdoo": "Tuổi của file Odoo đang dùng, trong ngoặc là tên file đó.",
     "ageLinks": "Lần cuối app đọc trang chủ lovepop.com để biết collection nào đang có link (menu, chân trang, thân trang). Collection có link mới được coi là \"đang bán\".",
     "ageHolidays": "Lần cuối app lấy ngày các dịp lễ từ lịch trên mạng.",
@@ -14,7 +14,7 @@
     "newOdooValues": "Băng vàng chỉ hiện khi lần nạp Odoo gặp giá trị mới mà quy tắc chưa biết (ví dụ một license mới). Hiện tối đa 3 câu, mỗi câu nói giá trị nào và bao nhiêu sản phẩm đang có.",
     "jobStrip": "Khi có job đang chạy, một thẻ mỏng hiện gần đầu trang với thanh tiến độ và dòng việc đang làm (tiếng Anh). Job xong thì trang tự tải lại số mới và thẻ biến mất.",
     "health": "Toàn cảnh mọi sản phẩm đã có kết quả kiểm tra: số lớn là tổng, thanh màu chia tổng đó thành 4 nhóm, vòng tròn bên phải là phần trăm không cần xử lý.",
-    "reviewTiles": "Bốn ô cạnh Sức khoẻ catalog đếm kết quả review và Done: <b>Ổn</b>, <b>Đã sửa</b>, <b>Cần sửa</b>, sản phẩm đã Done.",
+    "reviewTiles": "Bốn ô cạnh Tình trạng kiểm tra đếm kết quả review và Done: <b>Ổn</b>, <b>Đã sửa</b>, <b>Cần sửa</b>, sản phẩm đã Done.",
     "heatmap": "Tối đa 8 ô, mỗi ô một collection đang bán đã quét, xếp theo tỉ lệ sản phẩm có lỗi cao nhất trước. Màu càng đậm, tỉ lệ càng cao.",
     "todo": "Bốn việc còn phải xem, mỗi dòng một con số; bấm dòng để tới chỗ xử lý (xem mục Nút).",
     "reopened": "Danh sách sản phẩm đã Done nhưng sau đó nội dung đổi nên tự mở lại: tên sản phẩm, ngày mở lại và những gì đã đổi (tiếng Anh, ví dụ giá cũ → giá mới). Chỉ hiện khi có ít nhất một sản phẩm.",
@@ -44,20 +44,20 @@
     "seasonRefresh": "Nút của khối Ưu tiên mùa sắp tới; xem hướng dẫn Season."
   },
   "numbers": {
-    "stale": "Catalog và Link trang chủ cũ khi quá 24 giờ; Odoo khi quá 14 ngày; Lịch lễ khi quá 7 ngày (168 giờ). Chưa nạp lần nào thì sau tên nguồn ghi \"chưa có dữ liệu\".",
+    "stale": "Sản phẩm trên site và Link trang chủ cũ khi quá 24 giờ; Odoo khi quá 14 ngày; Lịch lễ khi quá 7 ngày (168 giờ). Chưa nạp lần nào thì sau tên nguồn ghi \"chưa có dữ liệu\".",
     "audited": "Số sản phẩm đã có ít nhất một kết quả kiểm tra, từ mọi lần quét và check, kể cả sản phẩm đã Done.",
     "buckets": "Mỗi sản phẩm rơi vào đúng một nhóm theo thứ tự: có dòng Lỗi → <b>Có lỗi</b>; không thì có dòng Kiểm thủ công → <b>Còn kiểm thủ công</b>; không thì có dòng Thiếu tham chiếu → <b>Chỉ thiếu tham chiếu</b>; còn lại là không cần xử lý. Sản phẩm đã Done luôn tính là không cần xử lý. Bốn nhóm cộng lại đúng bằng số lớn.",
     "ring": "Phần trăm = không cần xử lý chia cho sản phẩm đã kiểm tra, lấy một số lẻ. Còn sản phẩm cần xử lý thì không bao giờ làm tròn lên 100%.",
     "reviewRows": "Ba ô review đếm dòng check, không đếm sản phẩm: một sản phẩm có 3 dòng Cần sửa tính là 3. Đếm cả dòng của sản phẩm đã Done.",
     "doneTile": "Số sản phẩm đang Done (bị mở lại thì không tính) trong các sản phẩm đã kiểm tra.",
-    "todoCounts": "Bốn số trong Việc cần làm đếm sản phẩm chưa Done có ít nhất một dòng loại đó. Một sản phẩm có cả Lỗi lẫn Kiểm thủ công được đếm ở cả hai dòng, nên số ở đây có thể lớn hơn số cùng tên ở Sức khoẻ catalog.",
+    "todoCounts": "Bốn số trong Việc cần làm đếm sản phẩm chưa Done có ít nhất một dòng loại đó. Một sản phẩm có cả Lỗi lẫn Kiểm thủ công được đếm ở cả hai dòng, nên số ở đây có thể lớn hơn số cùng tên ở Tình trạng kiểm tra.",
     "pendingImages": "Sản phẩm chưa Done trong các collection đã quét mà chưa kiểm tra ảnh lần nào, hoặc ảnh hay chữ đã đổi từ lần kiểm tra trước. Cấu hình không kiểm tra thì không tính.",
     "heatRate": "Số lớn trong ô = sản phẩm chưa Done có dòng Lỗi chia cho mọi sản phẩm của collection. Màu chia 5 mức: dưới 2%, từ 2%, 4%, 10% và từ 20% trở lên (đậm nhất). Bằng tỉ lệ thì collection nhiều sản phẩm lỗi hơn đứng trước."
   },
   "states": {
-    "firstUse": "Lần đầu dùng: các nguồn báo chưa có dữ liệu, chưa có ô collection nào (chỉ còn nút xem Collections). Nạp file Odoo ở Nguồn dữ liệu · Jobs, bấm <b>Làm mới catalog</b>, rồi mở collection để quét.",
-    "staleData": "Odoo cũ: nạp file Odoo mới; Catalog hay Link trang chủ cũ: bấm <b>Làm mới catalog</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ</b>.",
-    "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới catalog</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Chép phần chi tiết lỗi gửi lập trình viên.",
+    "firstUse": "Lần đầu dùng: các nguồn báo chưa có dữ liệu, chưa có ô collection nào (chỉ còn nút xem Collections). Nạp file Odoo ở Nguồn dữ liệu · Jobs, bấm <b>Làm mới sản phẩm trên site</b>, rồi mở collection để quét.",
+    "staleData": "Odoo cũ: nạp file Odoo mới; Sản phẩm trên site hay Link trang chủ cũ: bấm <b>Làm mới sản phẩm trên site</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ</b>.",
+    "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới sản phẩm trên site</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Chép phần chi tiết lỗi gửi lập trình viên.",
     "emptyMissingRefs": "Bảng Thiếu giá tham chiếu không có dòng nào: không có việc gì ở đây.",
     "hiddenBlocks": "Băng giá trị Odoo mới, thẻ job đang chạy và Done bị mở lại vì dữ liệu đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
     "loadError": "Thay cho các khối chỉ còn một dòng lỗi đỏ kèm lý do. Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên.",

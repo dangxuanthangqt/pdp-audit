@@ -9,7 +9,7 @@
     "intro": "Đoạn chữ nhỏ dưới tiêu đề tóm tắt nút làm mới (đọc lại các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ); link đầu đoạn quay về danh sách các dịp.",
     "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection.",
     "partB": "Danh sách sản phẩm phần B, cùng kiểu bảng với một collection (lọc, review, Done). Chỉ khác ở các điểm ghi trong mục Cột.",
-    "notOnSite": "Dòng nhỏ trên bảng B: SKU Odoo có dịp này nhưng lần đọc catalog gần nhất không thấy trên site (ngừng bán, hoặc catalog đã cũ). Liệt kê tối đa 15 SKU."
+    "notOnSite": "Dòng nhỏ trên bảng B: SKU Odoo có dịp này nhưng lần đọc sản phẩm trên site gần nhất không thấy (ngừng bán, hoặc dữ liệu đã cũ). Liệt kê tối đa 15 SKU."
   },
   "columns": {
     "colCollection": "Tên collection (bấm để mở), dòng dưới là handle.",
@@ -23,7 +23,7 @@
     "gapRow": "Mỗi sản phẩm phần B có thêm dòng check \"Seasonal collection\" ở mức <b>Kiểm thủ công</b>, lý do \"Not yet in any … collection\": sản phẩm có dịp này trong Odoo nhưng chưa nằm trong collection theo mùa nào. Vì dòng này, mọi sản phẩm phần B đều được tính là có vấn đề."
   },
   "controls": {
-    "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu catalog. Không quét các collection phần A; sản phẩm đã Done không check lại.",
+    "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu sản phẩm trên site đã đọc. Không quét các collection phần A; sản phẩm đã Done không check lại.",
     "refreshPdp": "Trang sản phẩm trên lovepop.com chỉ được mở khi chưa rõ nhãn Flash Sale và kết quả giá đang là Lỗi hoặc Kiểm thủ công. lovepop.com chặn giữa chừng thì job dừng, phần đã đọc vẫn được giữ.",
     "export": "Tải Excel danh sách phần B, theo đúng bộ lọc đang chọn.",
     "filters": "Bộ lọc giống một collection; riêng <b>Nhóm check</b> có thêm \"Mùa vụ\" và <b>Check</b> có thêm \"Seasonal collection\".",

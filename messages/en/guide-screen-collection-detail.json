@@ -33,7 +33,7 @@
   },
   "controls": {
     "scanButton": "Reads the collection on lovepop.com again (product list, each product page), then checks every product not yet Done against the current rules, about 1 second per product. Before the first scan the button says <b>Scan collection</b>.",
-    "scanOffline": "For when lovepop.com is blocking: sends nothing to lovepop.com and takes the Constructor grid and product data from the last <b>Refresh catalog</b>. The Flash Sale label is not read again; products not yet in the catalog are left out.",
+    "scanOffline": "For when lovepop.com is blocking: sends nothing to lovepop.com and takes the Constructor grid and product data from the last <b>Refresh site products</b>. The Flash Sale label is not read again; products not read from the site yet are left out.",
     "jobProgress": "After you press scan, the progress shows under the button: <b>Queued</b>, <b>Running</b>, then <b>Done</b> or <b>Failed</b>; the page updates itself when it ends. While it runs the button is locked, so the same scan cannot start twice.",
     "exportButton": "Downloads an Excel file with exactly the products that match the current filters, on every page and not only the one you see, with all their check rows (passing rows included). Done products are in the file only when <b>Show Done products</b> is on.",
     "doneAllPass": "Marks Done in one go every product not yet Done that has no Fail, Manual check or No reference row and no Needs fix review; Pending rows do not stop it. It covers the whole collection, not the filters; the app asks first, press <b>Mark Done</b> to go ahead. The confirmation box reminds you it is the whole collection.",

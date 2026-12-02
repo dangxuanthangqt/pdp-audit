@@ -9,7 +9,7 @@
     "intro": "The small paragraph under the title sums up the refresh button (it reads again the seasonal collections never read or read over 24 hours ago); the link at its start goes back to the list of occasions.",
     "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle.",
     "partB": "The part B product list, the same kind of table as in a collection (filters, review, Done). Only the points under Columns differ.",
-    "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last catalog read did not find on the site (no longer on sale, or the catalog is old). Up to 15 SKUs are listed."
+    "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last read of the site products did not find (no longer on sale, or the data is old). Up to 15 SKUs are listed."
   },
   "columns": {
     "colCollection": "The collection's name (press it to open), with its handle below.",
@@ -23,7 +23,7 @@
     "gapRow": "Each part B product gets an extra \"Seasonal collection\" check row at <b>Manual check</b>, reason \"Not yet in any … collection\": the product has this occasion in Odoo but is in no seasonal collection yet. Because of this row, every part B product counts as having an issue."
   },
   "controls": {
-    "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the catalog data. It does not scan the part A collections; Done products are not checked again.",
+    "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the site product data already read. It does not scan the part A collections; Done products are not checked again.",
     "refreshPdp": "A product page on lovepop.com is opened only when the Flash Sale label is unknown and the price result is Fail or Manual check. If lovepop.com blocks it halfway, the job stops and what was read is kept.",
     "export": "Downloads the part B list as Excel, with the filters currently chosen.",
     "filters": "The same filters as in a collection; only <b>Check area</b> has an extra \"Season\" and <b>Check</b> an extra \"Seasonal collection\".",

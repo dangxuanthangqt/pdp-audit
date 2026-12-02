@@ -38,10 +38,10 @@
     "numFormat": "Số lớn dùng dấu phẩy ngăn hàng nghìn: 1,240 là một nghìn hai trăm bốn mươi."
   },
   "states": {
-    "firstUse": "App chưa đọc danh sách collection lần nào. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, rồi bấm <b>Làm mới catalog</b> ở đó.",
+    "firstUse": "App chưa đọc danh sách collection lần nào. Bấm <b>Mở Nguồn dữ liệu · Jobs</b>, rồi bấm <b>Làm mới sản phẩm trên site</b> ở đó.",
     "noMatch": "Từ khoá hoặc bộ lọc đang loại hết. Đổi từ khoá, bỏ tích <b>Chỉ collection đã quét</b>, hoặc bấm <b>Xóa bộ lọc</b>.",
-    "linksUnknown": "Dòng phạm vi báo app chưa đọc trang chủ lovepop.com: bảng đang hiện mọi collection đã publish. Bấm <b>Làm mới catalog</b> ở Dashboard để app đọc trang chủ và chỉ giữ collection đang bán.",
-    "siteLinksError": "Bấm <b>Làm mới catalog</b> để đọc lại trang chủ. Vẫn lỗi thì chép lời lỗi trong băng gửi lập trình viên.",
+    "linksUnknown": "Dòng phạm vi báo app chưa đọc trang chủ lovepop.com: bảng đang hiện mọi collection đã publish. Bấm <b>Làm mới sản phẩm trên site</b> ở Dashboard để app đọc trang chủ và chỉ giữ collection đang bán.",
+    "siteLinksError": "Bấm <b>Làm mới sản phẩm trên site</b> để đọc lại trang chủ. Vẫn lỗi thì chép lời lỗi trong băng gửi lập trình viên.",
     "notScanned": "Dòng ghi <b>Chưa quét</b> và các cột số để trống: mở collection rồi bấm <b>Quét collection</b>.",
     "staleScan": "Lần quét cuối có chữ \"cũ\": số liệu có thể đã lệch với site. Mở collection và bấm <b>Quét lại collection</b>.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
