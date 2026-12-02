@@ -2,7 +2,7 @@ import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messagefor
 import { describe, expect, it } from 'vitest';
 import vi from '@/messages/vi/index.ts';
 
-// A UI name written inside a guide sentence (`<b>Quét lại collection</b>` in guide.json or a guide-screen-*.json) must be
+// A UI name written inside a guide sentence (`<b>Quét lại collection</b>` in guide.json, a guide-screen-*.json or guide-rule-file.json) must be
 // a name the app really shows, character for character (plan 261201-2156 phase 06 §5): renaming a button in its own
 // catalog then fails here instead of leaving the guide behind. Names at the start of a guide row are rendered from the UI
 // key itself and need no check. What counts as a UI name:
@@ -19,7 +19,7 @@ const flatten = (tree: Tree, prefix: string): [string, string][] =>
   Object.entries(tree).flatMap(([k, v]): [string, string][] => (typeof v === 'string' ? [[`${prefix}.${k}`, v]] : flatten(v, `${prefix}.${k}`)));
 
 const catalog = vi as unknown as Record<string, Tree>;
-const isGuide = (ns: string) => ns === 'guide' || ns.startsWith('guideScreen');
+const isGuide = (ns: string) => ns === 'guide' || ns.startsWith('guideScreen') || ns === 'guideRuleFile';
 const guideTexts = Object.keys(catalog).filter(isGuide).flatMap((ns) => flatten(catalog[ns]!, ns));
 const uiTexts = Object.keys(catalog).filter((ns) => !ns.startsWith('guide')).flatMap((ns) => flatten(catalog[ns]!, ns));
 
@@ -94,8 +94,8 @@ const isUiName = (text: string): boolean =>
 const isStepTitle = (key: string, text: string) => /^guide\.workflow\.step\d$/.test(key) && /^Bước \d · /.test(text);
 
 describe('guide: names in bold are names the app shows', () => {
-  it('covers /guide and the 12 per-screen guide pages', () => {
-    expect(new Set(guideTexts.map(([key]) => key.split('.')[0])).size).toBe(13);
+  it('covers /guide, the 12 per-screen guide pages and the rules-file guide', () => {
+    expect(new Set(guideTexts.map(([key]) => key.split('.')[0])).size).toBe(14);
     expect(guideTexts.filter(([, text]) => text.includes('<b>')).length).toBeGreaterThan(200);
   });
 
