@@ -44,13 +44,15 @@ function SharedTable({ value, label }: { value: Extract<SharedValueView, { kind:
         <tbody>
           {value.rows.map((row) => (
             <tr key={row.path}>
-              <th scope="row" className={cn(TD, 'text-left font-medium')}>
-                <span className="wrap-anywhere">{row.key}</span>
+              {/* min-w + break-words: `wrap-anywhere` lets a table squeeze this column to a few letters (a nested table broke "religious-christmas-cards-decor" one character per line). break-words only splits a word that does not fit. */}
+              <th scope="row" className={cn(TD, 'min-w-40 text-left font-medium')}>
+                <span className="break-words">{row.key}</span>
                 <DecisionLabel decision={row.decision} className="mt-1 font-normal" />
                 <RuleIssueLines issues={row.issues} className="mt-1 font-normal" />
               </th>
               {value.columns.map((c) => (
-                <td key={c.key} className={CELL}><CellValue value={row.cells[c.key] ?? { kind: 'absent' }} label={`${label} ${row.key} ${c.key}`} /></td>
+                // A nested table takes the room it needs: capped at 28rem its last column was cut off.
+                <td key={c.key} className={row.cells[c.key]?.kind === 'table' ? `${TD} min-w-44` : CELL}><CellValue value={row.cells[c.key] ?? { kind: 'absent' }} label={`${label} ${row.key} ${c.key}`} /></td>
               ))}
             </tr>
           ))}

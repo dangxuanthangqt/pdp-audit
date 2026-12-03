@@ -56,10 +56,11 @@ export function ListRow({ rid, index, count, list, rowTemplate, reorder, compact
 
   if (summary !== undefined) {
     return (
-      <li {...base} className="flex min-w-0 items-start gap-2 rounded-xl border border-border p-3">
+      // The buttons sit in the top-right corner over the row (not in a column beside it), so what is inside the row, such as a nested list, uses the full width. The summary keeps clear of them (pr-36 = 3 buttons).
+      <li {...base} className="relative min-w-0 rounded-xl border border-border p-3">
         <RowScope rid={rid}>
-          <details open={open || hasIssue} onToggle={(e) => setOpen(e.currentTarget.open)} className="min-w-0 flex-1">
-            <summary className={cn(SUMMARY, 'min-h-8 w-full flex-wrap text-sm text-foreground')}>
+          <details open={open || hasIssue} onToggle={(e) => setOpen(e.currentTarget.open)} className="min-w-0">
+            <summary className={cn(SUMMARY, 'min-h-11 w-full flex-wrap pr-36 text-sm text-foreground md:min-h-10')}>
               <ChevronRight aria-hidden="true" className={SUMMARY_CHEVRON} />
               <span className="min-w-0 wrap-anywhere">{summary}</span>
             </summary>
@@ -68,7 +69,7 @@ export function ListRow({ rid, index, count, list, rowTemplate, reorder, compact
               {children}
             </div>
           </details>
-          {controls}
+          <div className="absolute top-3 right-3">{controls}</div>
         </RowScope>
       </li>
     );
@@ -81,7 +82,8 @@ export function ListRow({ rid, index, count, list, rowTemplate, reorder, compact
             {compact === 'lines' && rowIssues ? <RowIssues template={rowTemplate} rid={rid} /> : null}
             {children}
           </div>
-          {controls}
+          {/* `lines` rows have a label above their boxes: the buttons start below it (label 20px + gap 6px), level with the boxes, not with the labels. */}
+          <div className={compact === 'lines' ? 'mt-[26px]' : undefined}>{controls}</div>
         </RowScope>
       </li>
     );

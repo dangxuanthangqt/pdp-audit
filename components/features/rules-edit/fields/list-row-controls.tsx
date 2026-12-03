@@ -48,7 +48,10 @@ export function ListRowControls({ rid, list, n, count, reorder, removable = true
         <Button variant="ghost" size="icon" data-act="remove" title={t('remove')} aria-label={t('removeLabel', { n, list })} onClick={press('remove', false)}>
           <Trash2 aria-hidden="true" />
         </Button>
-      ) : null}
+      ) : (
+        // Same width as the Delete button, so the fields of this row line up with the rows that have one.
+        <span aria-hidden="true" className="size-11 shrink-0 md:size-10" />
+      )}
     </div>
   );
 }

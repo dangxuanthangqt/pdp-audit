@@ -94,12 +94,13 @@ export function RuleHistoryTable({ history }: { history: Pick<RuleHistoryView, '
               <tr className={cn('transition-colors', s.open ? 'bg-item-hover' : 'hover:bg-item-hover')}>
                 <th scope="row" className={cn(TD, 'num text-left font-normal')}>{s.id}</th>
                 <td className={cn(TD, 'num whitespace-nowrap')}>{formatTimestamp(s.at)}</td>
-                <td className={cn(TD, 'font-mono text-xs')} lang="en">{s.actor}</td>
-                <td className={TD}>
+                <td className={cn(TD, 'font-mono text-xs whitespace-nowrap')} lang="en">{s.actor}</td>
+                {/* min-w-44: the origin line (file name, sha) wraps anywhere, so without a floor the column shrinks to a few characters. */}
+                <td className={cn(TD, 'min-w-44')}>
                   {sourceLabel(s.source)}
                   <ChangeSetOrigin sourceRef={s.sourceRef} undoneBy={s.undoneBy} />
                 </td>
-                <td className={cn(TD, 'text-pretty')}>{s.reason ? <ChangeReason source={s.source} reason={s.reason} /> : '–'}</td>
+                <td className={cn(TD, 'min-w-56 text-pretty')}>{s.reason ? <ChangeReason source={s.source} reason={s.reason} /> : '–'}</td>
                 <td className={cn(TD, 'num text-right')}>{s.changeCount}</td>
                 <td className={TD}>
                   <Link href={s.open && history.openSet ? history.openSet.closeHref : s.openHref} scroll={false} aria-expanded={s.open} aria-label={t(s.open ? 'closeLabel' : 'openLabel', { id: String(s.id) })} className={LINK_CHIP}>

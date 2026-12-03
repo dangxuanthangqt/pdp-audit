@@ -36,6 +36,8 @@ export function TokenField({ template, label, value, onChange, amount = false }:
       {(c) => (
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
+            {/* The number boxes have a label above them, the kind select does not: an empty label of the same height keeps the boxes on one line, also against the other price of the pair (which may have no number). */}
+            <span aria-hidden="true" className="invisible text-xs">{' '}</span>
             <Select id={`${c.id}-kind`} aria-label={t('kindLabel', { name: label })} aria-invalid={hasNumbers ? undefined : c['aria-invalid']} aria-describedby={c['aria-describedby']} value={value.kind} onChange={(e) => set({ kind: e.target.value as TokenKind })}>
               {kinds.map((kind) => <option key={kind} value={kind}>{kindLabel(kind)}</option>)}
             </Select>
