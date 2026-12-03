@@ -20,7 +20,7 @@
     "products": "{n, plural, other {<num>{shown}</num> sản phẩm}}",
     "withIssues": "<num>{shown}</num> có vấn đề",
     "done": "<num>{shown}</num> đã Done",
-    "lastScanned": "kiểm tra lần cuối {at}",
+    "lastScanned": "kiểm tra lần cuối",
     "neverScanned": "chưa kiểm tra",
     "gridSource": "Danh sách sản phẩm = trang collection live ({gridN, plural, other {{grid} sản phẩm}}, từ Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, other {{shopify} sản phẩm}}",
     "gridOnly": "{n, plural, other {{shown} chỉ có trên trang live}}",

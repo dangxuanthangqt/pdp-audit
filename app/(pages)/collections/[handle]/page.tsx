@@ -49,6 +49,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const t = await getTranslations('collectionDetail');
   const rules = readRuleStatus();
   const activeJobId = activeJobFor(view.handle);
+  const now = new Date();
   // Never scanned: show the product list when it was read (or the button that reads it) instead of just "not scanned".
   const members = view.scanned ? null : await loadCollectionMembers(view.handle);
   const exportHref = `/api/export?collection=${encodeURIComponent(view.handle)}${filtersToQuery(filters, { page: 1 }) ? `&${filtersToQuery(filters, { page: 1 })}` : ''}`;
@@ -60,7 +61,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
         actions={<CollectionActions handle={view.handle} scanned={view.scanned} exportHref={exportHref} jobDisabledReason={jobDisabledReason(rules)} attachJobId={activeJobId} />}
       />
       <RuleProblemNotice status={rules} />
-      <CollectionSummary view={view}>
+      <CollectionSummary view={view} now={now}>
         <p>{t('actionsHint')}</p>
         <p>
           {t.rich('checkImagesHint', {
@@ -70,7 +71,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
           })}
         </p>
       </CollectionSummary>
-      <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={new Date()} />
+      <BubbleTable items={view.children} source={view.children_source} parentTitle={view.title} now={now} />
       {view.scanned ? (
         <ProductListing view={view} filters={filters} ruleLinks={view.ruleLinks} toolbarEnd={<DoneAllPassAction handle={view.handle} allPassCount={view.all_pass_keys.length} />} />
       ) : members?.state === 'ok' ? (

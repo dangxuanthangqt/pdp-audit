@@ -20,7 +20,7 @@
     "products": "{n, plural, one {<num>{shown}</num> product} other {<num>{shown}</num> products}}",
     "withIssues": "<num>{shown}</num> with issues",
     "done": "<num>{shown}</num> Done",
-    "lastScanned": "last checked {at}",
+    "lastScanned": "last checked",
     "neverScanned": "not checked",
     "gridSource": "Product list = live collection page ({gridN, plural, one {{grid} product} other {{grid} products}}, from Constructor <num>{constructorId}</num>) · Shopify: {shopifyN, plural, one {{shopify} product} other {{shopify} products}}",
     "gridOnly": "{n, plural, one {{shown} only on the live page} other {{shown} only on the live page}}",

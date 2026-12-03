@@ -105,12 +105,21 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
   const label = cancelled ? t('status.cancelled') : t(`status.${job.status}`);
   const text = determinate ? t('progressText', { status: label, current: formatInteger(current), total: formatInteger(total) }) : label;
 
+  // A finished job the user can close is a card of its own: status and close button on one row, the result below.
+  const dismissible = isTerminal(job.status) && onDismiss !== undefined;
   return (
-    <div className="flex flex-col gap-2 text-sm">
-      <p role="status" aria-atomic="true" className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ring-1 ring-foreground/5 ring-inset', view.tone)}>
-        <Icon aria-hidden="true" className={cn('size-4', job.status === 'running' && 'animate-spin motion-reduce:animate-none')} />
-        {text}
-      </p>
+    <div className={cn('flex flex-col gap-2 text-sm', dismissible && 'max-w-md rounded-card bg-surface p-3 shadow-card ring-1 ring-foreground/5')}>
+      <div className="flex items-center justify-between gap-2">
+        <p role="status" aria-atomic="true" className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ring-1 ring-foreground/5 ring-inset', view.tone)}>
+          <Icon aria-hidden="true" className={cn('size-4', job.status === 'running' && 'animate-spin motion-reduce:animate-none')} />
+          {text}
+        </p>
+        {dismissible ? (
+          <Button variant="ghost" size="icon" className="-my-1.5 -mr-1.5 md:size-8" onClick={onDismiss} aria-label={t('dismissLabel', { id: String(job.id) })} title={tAction('close')}>
+            <X aria-hidden="true" />
+          </Button>
+        ) : null}
+      </div>
       {!isTerminal(job.status) ? (
         <div
           role="progressbar"
@@ -133,12 +142,6 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
       {job.status === 'running' ? <JobDetailLine message={job.progress_message} /> : null}
       {job.status === 'failed' && job.error && !cancelled ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
-      {isTerminal(job.status) && onDismiss ? (
-        <Button variant="ghost" size="sm" className="w-fit" onClick={onDismiss} aria-label={t('dismissLabel', { id: String(job.id) })}>
-          <X aria-hidden="true" />
-          {tAction('close')}
-        </Button>
-      ) : null}
       {pollError ? (
         <p className="flex items-center gap-2 text-status-manual">
           <AlertTriangle aria-hidden="true" className="size-4" />

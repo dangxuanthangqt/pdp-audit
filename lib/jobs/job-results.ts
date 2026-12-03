@@ -29,15 +29,18 @@ export function checkRunSummary(run: CheckRun): CheckRunSummary {
   };
 }
 
-/** api_rescan: "N products scanned, M checked, K done (not re-checked), R re-opened because they changed". */
+/** ", K done (not re-checked)" only when some products were skipped: "0 done" next to a "Done" badge only confuses. */
+const skippedNote = (doneSkipped: number) => (doneSkipped > 0 ? `, ${doneSkipped} done (not re-checked)` : '');
+
+/** api_rescan: "N products scanned, M checked[, K done (not re-checked)][, R re-opened because they changed]". */
 export function rescanMessage(s: ScanSummary, run: CheckRun): string {
-  let msg = `${s.products} products scanned, ${run.checked} checked, ${run.doneSkipped} done (not re-checked)`;
+  let msg = `${s.products} products scanned, ${run.checked} checked${skippedNote(run.doneSkipped)}`;
   if (run.reopened.length) msg += `, ${run.reopened.length} re-opened because they changed`;
   return msg;
 }
 
 export function checkMessage(run: CheckRun): string {
-  let msg = `${run.checked} products checked, ${run.doneSkipped} done (not re-checked)`;
+  let msg = `${run.checked} products checked${skippedNote(run.doneSkipped)}`;
   if (run.reopened.length) msg += `, ${run.reopened.length} re-opened because they changed`;
   return msg;
 }
