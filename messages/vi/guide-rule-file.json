@@ -204,7 +204,34 @@
       "short": "Các mẫu tiêu đề được chấp nhận cho loại sản phẩm này.",
       "what": "Tiêu đề phải khớp ít nhất một mẫu. Dùng {tokenName} cho phần tên riêng, {tokenN} cho một con số, {tokenRecipient} cho người nhận (phải khớp Odoo), và [phần tuỳ chọn] cho phần có hay không đều được.",
       "example": "{tokenName} Sentiment Set[ for {tokenRecipient}] khớp \"Sunflower Sentiment Set\" và \"Sunflower Sentiment Set for Mom\", không khớp \"Sunflower Sentiment Card\".",
-      "ifWrong": "Gõ sai một chữ trong mẫu thì mọi sản phẩm của loại này ra FAIL tên. Mỗi dấu [ phải có dấu ] đi kèm."
+      "ifWrong": "Gõ sai một chữ trong mẫu thì mọi sản phẩm của loại này ra FAIL tên. Mỗi dấu [ phải có dấu ] đi kèm.",
+      "symbols": {
+        "title": "Ba ký hiệu trong mẫu",
+        "yesLabel": "Khớp",
+        "noLabel": "Không khớp",
+        "name": {
+          "symbol": "{tokenName}",
+          "means": "Phần tên riêng của sản phẩm, ít nhất một chữ, và phải đứng đúng chỗ.",
+          "pattern": "{tokenName} Advent Calendar",
+          "yes": "Holiday Advent Calendar",
+          "no": "Advent Calendar Holiday"
+        },
+        "number": {
+          "symbol": "{tokenN}",
+          "means": "Một con số. Chữ như \"Three\" không được.",
+          "pattern": "{tokenN}-Pack Set",
+          "yes": "3-Pack Set",
+          "no": "Three-Pack Set"
+        },
+        "optional": {
+          "symbol": "[ ]",
+          "means": "Phần trong ngoặc vuông có hay không đều được; đã có thì phải đủ cả phần.",
+          "pattern": "{tokenName} Sentiment Set[ for {tokenRecipient}]",
+          "yes": "Sunflower Sentiment Set for Mom",
+          "yesAlso": "Sunflower Sentiment Set",
+          "no": "Sunflower Sentiment Set for"
+        }
+      }
     },
     "patternSet": {
       "short": "Dùng một bộ mẫu tên đặt sẵn ở mục Đặt tên của Cấu hình chung.",

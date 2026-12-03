@@ -2,7 +2,7 @@
 // The ⓘ of a main field (plan 261202-2229 phase 06), as a person uses it: it is a button named after the field, a click or
 // Enter opens what the field is for with an example and what a wrong value does, Esc closes it and puts focus back on the
 // button, and a field without help has no button. The summary line sits under the box (not behind the ⓘ) when the field has no hint.
-import { screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement as h } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -71,6 +71,24 @@ describe('SettingHelp in a field', () => {
     renderUi(h(FieldShell, { template: 'old_sku_max', label: 'Mốc SKU cũ', localError: 'Số không hợp lệ', children: (c) => h('input', { ...c }) }));
     const ids = screen.getByRole('textbox').getAttribute('aria-describedby')!.split(' ');
     expect(ids.map((id) => document.getElementById(id)?.textContent)).toEqual([help.oldSkuMax!.short, 'Số không hợp lệ']);
+  });
+
+  it('the name patterns open with the table of the three symbols (a matching and a non-matching title each); other fields do not', async () => {
+    const user = userEvent.setup();
+    field('name.patterns', 'Các mẫu tên');
+    await user.click(button('Các mẫu tên'));
+    expect(await screen.findByText('Ba ký hiệu trong mẫu')).toBeTruthy();
+    expect(screen.getAllByText(/Holiday Advent Calendar/)).toHaveLength(1);
+    expect(screen.getAllByText(/Advent Calendar Holiday/).length).toBeGreaterThan(0);
+    expect(screen.getByText('{name} Advent Calendar')).toBeTruthy();
+    expect(screen.getAllByText(/Khớp:/).length).toBe(3); // read by a screen reader, with the mark ✓ / ✗ hidden
+    expect(screen.getAllByText(/Không khớp:/).length).toBe(3);
+    expect(await seriousViolations(document.body)).toEqual([]);
+    cleanup();
+    field('old_sku_max', 'Mốc SKU cũ');
+    await user.click(button('Mốc SKU cũ'));
+    await screen.findByText(help.oldSkuMax!.what!);
+    expect(screen.queryByText('Ba ký hiệu trong mẫu')).toBeNull();
   });
 
   it('a field without help has no button and no extra hint', () => {

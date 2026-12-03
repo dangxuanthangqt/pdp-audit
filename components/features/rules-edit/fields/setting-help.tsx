@@ -8,6 +8,7 @@ import { useId, type ReactNode } from 'react';
 import { HELP_TOKENS, helpKeyOf } from '@/components/features/guide-rule-file/field-meaning-keys';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { RULE_FILE_GUIDE_ROUTE } from '../rules-edit-routes';
+import { NamePatternSymbols } from './name-pattern-symbols';
 
 const PARTS = ['what', 'example', 'ifWrong'] as const;
 
@@ -59,6 +60,7 @@ function SettingHelpButton({ helpKey, name }: { helpKey: string; name?: string }
               <p className="text-pretty">{tHelp(`${helpKey}.${part}`, HELP_TOKENS)}</p>
             </div>
           ))}
+          {helpKey === 'patterns' ? <NamePatternSymbols /> : null}
           <Link href={RULE_FILE_GUIDE_ROUTE} target="_blank" className={`${LINK_CHIP} w-fit`}>{t('guide')}</Link>
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>

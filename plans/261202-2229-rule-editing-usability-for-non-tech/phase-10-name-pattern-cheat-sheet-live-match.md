@@ -7,7 +7,7 @@
 - Xem trước trên sản phẩm thật phase 03 (`app/api/rules/preview/route.ts`) đã cho thấy mẫu tên mới đổi kết quả sản phẩm nào
 
 ## Overview
-P3 · 2h · pending · chờ 06, 07. Chỉ thêm nội dung vào popover ⓘ của trường mẫu tên.
+P3 · 2h · **code xong trên nhánh `usability-phase-10` (03/12/2026)**; còn chủ dự án duyệt chữ, E2E, xem giao diện. Chỉ thêm nội dung vào popover ⓘ của trường mẫu tên.
 
 **Thu gọn 03/12/2026:** bỏ API `POST /api/rules/preview/name-pattern` và danh sách khớp ✓/✗ trực tiếp khi gõ. Lý do: xem trước của phase 03 đã chạy bộ kiểm thật trên sản phẩm thật khi sửa hồ sơ; một đường khớp thứ hai thêm route + rủi ro lệch kết quả mà lợi ích thêm nhỏ. Làm lại nếu chủ dự án thấy vẫn khó viết mẫu sau khi có bảng ký hiệu.
 
@@ -29,8 +29,10 @@ P3 · 2h · pending · chờ 06, 07. Chỉ thêm nội dung vào popover ⓘ c�
 2. Viết bảng vào messages; gắn vào popover.
 
 ## Todo List
-- [ ] Test ví dụ so bộ kiểm thật
-- [ ] Bảng ký hiệu vi + en trong popover
+- [x] Test ví dụ so bộ kiểm thật (`tests/unit/rules-meaning/name-pattern-examples.test.ts`, dùng `compilePattern` + `pyMatch` như `lib/checks/naming/index.ts`)
+- [x] Bảng ký hiệu vi + en trong popover (`fieldHelp.patterns.symbols` + `fields/name-pattern-symbols.tsx`, gắn trong `setting-help.tsx`; dùng chung cho mẫu tên của hồ sơ và của bộ mẫu chung vì cùng khoá `patterns`)
+- [x] Mục 2 (câu lỗi cú pháp): đã có sẵn (`NAME_PATTERN_INVALID` trong `validate-name-patterns.ts`) → bỏ
+- [ ] Chủ dự án duyệt chữ; xem giao diện popover bằng mắt; E2E
 
 ## Success Criteria
 Mọi ví dụ trong bảng khớp đúng như bộ kiểm tên; không route mới.

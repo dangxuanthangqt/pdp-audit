@@ -25,16 +25,16 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 02 | [Nút "Sửa quy tắc này" trên trang kết quả](phase-02-edit-this-rule-links-on-result-pages.md) (P1 · 6h; chờ 01) | code xong, đã vào `main` (`d38ca9f`); câu hỏi mở 1 làm theo đề xuất; còn chạy E2E |
 | 03 | [Xem trước trên 5–10 sản phẩm thật khi sửa hồ sơ](phase-03-live-sample-preview-for-profile-edit.md) (P1 · 10h) | code xong, đã vào `main` (`6ea2d6d`); còn chạy E2E + đo hiệu năng |
 | 04 | [Nút "Thử" cho dịp lễ, bubble nhập tay, cột Odoo](phase-04-try-it-for-seasons-children-odoo-columns.md) (P1 · 10h) | code xong, đã vào `main` (`396ac46`, `8d6d44a`); còn E2E + xem giao diện bằng mắt |
-| 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | code xong, `86eb381` + `7543e48` trên nhánh `usability-phase-05` (chưa vào `main`); còn E2E + xem giao diện bằng mắt |
-| 06 | [Nghĩa từng trường + nút ⓘ (dùng nguồn nghĩa của `/guide/rule-file`)](phase-06-field-meaning-single-source.md) (P2 · 8h; chờ 05) | code xong 14 trường chính trên nhánh `usability-phase-06`; còn chủ dự án duyệt chữ, "do ai quyết định", E2E, ui-ux |
-| 07 | [Nhãn dễ hiểu, "Nâng cao", mặc định "Một giá"](phase-07-plain-labels-advanced-section-defaults.md) ([đề xuất nhãn](phase-07-ui-gate-proposal.md)) (P2 · 8h) | code xong trên nhánh `usability-phase-07`; còn chủ dự án duyệt chữ (câu hỏi mở 2), E2E, ui-ux |
+| 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | code xong, đã vào `main` (`86eb381`, `7543e48`); còn E2E + xem giao diện bằng mắt |
+| 06 | [Nghĩa từng trường + nút ⓘ (dùng nguồn nghĩa của `/guide/rule-file`)](phase-06-field-meaning-single-source.md) (P2 · 8h; chờ 05) | code xong 14 trường chính, đã vào `main` (`9806001`, `0e53f6a`); còn chủ dự án duyệt chữ, "do ai quyết định", E2E, ui-ux |
+| 07 | [Nhãn dễ hiểu, "Nâng cao", mặc định "Một giá"](phase-07-plain-labels-advanced-section-defaults.md) ([đề xuất nhãn](phase-07-ui-gate-proposal.md)) (P2 · 8h) | code xong, đã vào `main` (`11017aa`, `e29a932`); còn chủ dự án duyệt chữ (câu hỏi mở 2), E2E, ui-ux |
 | 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (14h) | **hoãn** |
 | 09 | [Lối vào theo việc cần làm](phase-09-task-entry-points.md) (5h) | **hoãn** (theo 08) |
-| 10 | [Bảng ký hiệu mẫu tên (thu gọn)](phase-10-name-pattern-cheat-sheet-live-match.md) (P3 · 2h; chờ 06, 07) | pending |
+| 10 | [Bảng ký hiệu mẫu tên (thu gọn)](phase-10-name-pattern-cheat-sheet-live-match.md) (P3 · 2h; chờ 06, 07) | code xong trên nhánh `usability-phase-10`; còn chủ dự án duyệt chữ, E2E, xem giao diện |
 | 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | pending |
-| 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | code xong trên nhánh `usability-phase-12`; còn E2E (đã viết, chưa chạy) + xem giao diện |
+| 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | code xong, đã vào `main` (`33b86dc`); còn E2E (đã viết, chưa chạy) + xem giao diện |
 | 13 | [Tải từng phần + "Sao chép cho AI"](phase-13-per-part-download-and-copy-for-ai.md) (8h) | **hoãn** (câu hỏi mở 6) |
-| 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | code xong trên nhánh `usability-phase-14`; còn xem giao diện |
+| 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | code xong, đã vào `main` (`3031542`); còn xem giao diện |
 | 15 | [Hướng dẫn "Cách nhờ AI sửa quy tắc"](phase-15-guide-how-to-ask-ai-to-edit-rules.md) (4h) | **hoãn** (theo 13) |
 | 16 | [Tài liệu + quét E2E/axe](phase-16-docs-and-e2e-axe-sweep.md) (P3 · 4h; chờ các phase còn lại) | pending · cần bản golden hợp lệ |
 | 17 | [Khai báo một nơi cho mỗi cài đặt](phase-17-setting-registry-and-guard-tests.md) (12h) | **ra khỏi plan** → nợ kỹ thuật |

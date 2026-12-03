@@ -204,7 +204,34 @@
       "short": "The title patterns accepted for this product type.",
       "what": "A title must match at least one pattern. Use {tokenName} for the own name, {tokenN} for a number, {tokenRecipient} for the recipient (must match Odoo) and [optional part] for a part that may or may not be there.",
       "example": "{tokenName} Sentiment Set[ for {tokenRecipient}] matches \"Sunflower Sentiment Set\" and \"Sunflower Sentiment Set for Mom\", not \"Sunflower Sentiment Card\".",
-      "ifWrong": "One wrong letter in a pattern and every product of this type fails on name. Every [ needs its ]."
+      "ifWrong": "One wrong letter in a pattern and every product of this type fails on name. Every [ needs its ].",
+      "symbols": {
+        "title": "The three symbols in a pattern",
+        "yesLabel": "Matches",
+        "noLabel": "Does not match",
+        "name": {
+          "symbol": "{tokenName}",
+          "means": "The product's own name: at least one word, in the right place.",
+          "pattern": "{tokenName} Advent Calendar",
+          "yes": "Holiday Advent Calendar",
+          "no": "Advent Calendar Holiday"
+        },
+        "number": {
+          "symbol": "{tokenN}",
+          "means": "A number. A word such as \"Three\" does not count.",
+          "pattern": "{tokenN}-Pack Set",
+          "yes": "3-Pack Set",
+          "no": "Three-Pack Set"
+        },
+        "optional": {
+          "symbol": "[ ]",
+          "means": "The part in square brackets may be there or not; if it is there it must be whole.",
+          "pattern": "{tokenName} Sentiment Set[ for {tokenRecipient}]",
+          "yes": "Sunflower Sentiment Set for Mom",
+          "yesAlso": "Sunflower Sentiment Set",
+          "no": "Sunflower Sentiment Set for"
+        }
+      }
     },
     "patternSet": {
       "short": "Use a name pattern set defined in the Naming part of the shared settings.",
