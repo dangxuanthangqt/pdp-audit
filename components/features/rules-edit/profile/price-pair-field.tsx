@@ -36,8 +36,7 @@ export function TokenField({ template, label, value, onChange, amount = false }:
       {(c) => (
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${c.id}-kind`} className="text-xs text-muted-foreground">{t('kind')}</label>
-            <Select id={`${c.id}-kind`} aria-invalid={hasNumbers ? undefined : c['aria-invalid']} aria-describedby={c['aria-describedby']} value={value.kind} onChange={(e) => set({ kind: e.target.value as TokenKind })}>
+            <Select id={`${c.id}-kind`} aria-label={t('kindLabel', { name: label })} aria-invalid={hasNumbers ? undefined : c['aria-invalid']} aria-describedby={c['aria-describedby']} value={value.kind} onChange={(e) => set({ kind: e.target.value as TokenKind })}>
               {kinds.map((kind) => <option key={kind} value={kind}>{kindLabel(kind)}</option>)}
             </Select>
           </div>

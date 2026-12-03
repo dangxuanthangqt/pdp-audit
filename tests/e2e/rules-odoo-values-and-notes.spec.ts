@@ -109,7 +109,7 @@ test('create-profile: pick a template, the add page opens with the configuration
     await expect(page.getByText('Hồ sơ mới cho giá trị Odoo')).toBeVisible();
     await expect(page.locator('body')).toContainText('có 2 sản phẩm trong file Odoo đang nạp');
     await expect(page.getByLabel(/^Cấu hình/)).toHaveValue(CONFIGURATION);
-    await expect(page.getByText('Mã hồ sơ: e2e-giant-card')).toBeVisible();
+    await expect(page.getByText('Mã trong đường dẫn: e2e-giant-card')).toBeVisible();
     await expect(page.getByText(/^(Chưa thấy lỗi\.|\d+ cảnh báo, không chặn lưu\.)$/)).toBeVisible();
     // The point of the baseline: nothing was typed, and the review is open.
     await expect(page.getByRole('button', { name: 'Xem thay đổi' })).toBeEnabled();

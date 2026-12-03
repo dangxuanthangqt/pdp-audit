@@ -130,44 +130,44 @@
       "not-audited": "Not audited"
     },
     "priceMethod": {
-      "fixed": "Fixed price",
-      "variants": "By variant",
-      "wreath_age": "Wreath new / old",
-      "nesting": "Nested",
-      "peer_mode": "By similar products",
-      "by_pack_size": "By pack size",
-      "by_variant_keyword": "By variant keyword",
-      "pack": "By pack"
+      "fixed": "One price",
+      "variants": "Price per option",
+      "wreath_age": "Wreath: new / old design",
+      "nesting": "Nested card: a few accepted prices",
+      "peer_mode": "No price table: compare with similar products",
+      "by_pack_size": "Price by number in the pack",
+      "by_variant_keyword": "Price by words in the option name",
+      "pack": "Pack / gift set"
     },
     "coverInside": {
-      "auto": "Automatic",
-      "exempt": "Exempt",
-      "old_exempt": "Exempt for old SKUs",
-      "front": "Front only",
-      "required": "Required"
+      "auto": "Automatic (single cards need Cover / Inside)",
+      "exempt": "Cover / Inside not needed",
+      "old_exempt": "Not needed for old designs",
+      "front": "Only a Front line needed",
+      "required": "Cover / Inside always needed"
     },
     "nullPrice": {
       "not-sold": "Not sold in this version",
-      "unknown": "Not confirmed"
+      "unknown": "Price not confirmed"
     },
     "priceTable": {
       "prices": "Prices",
-      "variants": "Variants",
-      "wreath_age": "Wreath new / old",
-      "nesting": "Nested",
-      "by_pack_size": "By pack size",
-      "fixed_by_pack_size": "Fixed price by pack size",
-      "by_variant_keyword": "By variant keyword",
+      "variants": "Options",
+      "wreath_age": "Wreath: new / old design",
+      "nesting": "Nested card: a few accepted prices",
+      "by_pack_size": "Price by number in the pack",
+      "fixed_by_pack_size": "Fixed price by number in the pack",
+      "by_variant_keyword": "Price by words in the option name",
       "packs": "Packs",
       "card_bouquet_bundles": "Card + bouquet bundles",
       "title_variants": "Variants by title",
-      "colNonLicense": "Non-license",
-      "colLicense": "License",
+      "colNonLicense": "Plain version",
+      "colLicense": "Licensed version",
       "singleItem": "Single item"
     },
     "nameKind": {
-      "patterns": "Own patterns",
-      "pattern_set": "Shared pattern set",
+      "patterns": "Own name patterns",
+      "pattern_set": "Shared name patterns",
       "pass_all": "Name not checked"
     },
     "catalogArea": {

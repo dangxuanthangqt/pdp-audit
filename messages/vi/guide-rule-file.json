@@ -184,15 +184,15 @@
     },
     "method": {
       "short": "Cách app tính giá chuẩn của loại sản phẩm này.",
-      "what": "Mỗi cách có các ô giá riêng ở bên dưới. Giá cố định: một giá bản thường, một giá bản có bản quyền. Theo loại phụ: giá tuỳ loại phụ của sản phẩm. Wreath theo đời: giá wreath mới hoặc cũ theo số SKU. Theo cỡ pack: mỗi cỡ pack một giá. Theo từ khoá biến thể: giá theo từ trong tên biến thể. Các cách còn lại: nhiều giá chấp nhận, giá phổ biến của nhóm, pack hoặc bundle.",
-      "example": "Bookmark Card dùng giá cố định (bản thường 15). Pack 6 và Pack 12 dùng cách theo cỡ pack.",
+      "what": "Mỗi cách có các ô giá riêng ở bên dưới. Một giá: một giá bản thường, một giá bản có bản quyền. Giá theo từng lựa chọn: giá tuỳ lựa chọn trên trang (ví dụ kích cỡ). Vòng hoa: giá mẫu mới hoặc mẫu cũ, chia theo số SKU. Giá theo số cái trong gói: mỗi cỡ gói một giá. Giá theo chữ trong tên lựa chọn: giá theo từ trong tên lựa chọn. Các cách còn lại: thiệp lồng, so với sản phẩm cùng loại, gói / bộ quà.",
+      "example": "Bookmark Card dùng Một giá (bản thường 15). Pack 6 và Pack 12 dùng Giá theo số cái trong gói.",
       "ifWrong": "Chọn sai cách thì giá đúng bị báo FAIL hàng loạt. Bấm \"Xem thay đổi\" sẽ thấy số sản phẩm đổi kết quả."
     },
     "nonLicense": {
       "short": "Giá bản thường, không phải sản phẩm hợp tác thương hiệu.",
-      "what": "Giá app so với giá trên web cho bản thường. Có thể điền một giá, hai giá (cũ và mới theo mốc SKU cũ), \"Không bán\" khi loại này không có bản đó, hoặc \"Chưa xác nhận\" khi chưa ai chốt giá.",
+      "what": "Giá app so với giá trên web cho bản thường. Có thể điền một giá, hai giá (cũ và mới theo mốc SKU cũ), \"Không bán bản này\" khi loại này không có bản đó, hoặc \"Chưa xác nhận giá\" khi chưa ai chốt giá.",
       "example": "Bookmark Card: bản thường 15.",
-      "ifWrong": "Gõ thừa hoặc thiếu một số 0 thì giá đúng bị báo FAIL. \"Chưa xác nhận\" làm sản phẩm ra Thiếu tham chiếu."
+      "ifWrong": "Gõ thừa hoặc thiếu một số 0 thì giá đúng bị báo FAIL. \"Chưa xác nhận giá\" làm sản phẩm ra Thiếu tham chiếu."
     },
     "license": {
       "short": "Giá bản có bản quyền, sản phẩm hợp tác thương hiệu như Disney hoặc Star Wars.",
@@ -214,9 +214,9 @@
     },
     "coverInside": {
       "short": "Mô tả có cần dòng \"Cover:\" và \"Inside:\" không.",
-      "what": "Tự xác định: thẻ đơn thì cần, loại khác thì bỏ qua (mặc định, đa số hồ sơ dùng). Không cần: loại này không bao giờ cần, mục ra Bỏ qua. Không cần với mẫu cũ: thẻ đơn có số SKU từ mốc SKU cũ trở xuống thì Bỏ qua, mẫu mới vẫn cần. Chỉ cần Front: cần một dòng \"Front:\" thay cho hai dòng kia. Bắt buộc: luôn cần, kể cả khi không phải thẻ đơn.",
-      "example": "Thẻ thường để Tự xác định. Thẻ chỉ có chữ ở mặt trước dùng Chỉ cần Front.",
-      "ifWrong": "Thiếu dòng cần có thì mô tả ra Kiểm thủ công, không phải FAIL. Chọn Không cần nhầm thì mô tả thiếu dòng vẫn qua."
+      "what": "Tự động: thẻ đơn thì cần, loại khác thì bỏ qua (mặc định, đa số hồ sơ dùng). Không cần Cover / Inside: loại này không bao giờ cần, mục ra Bỏ qua. Không cần với mẫu cũ: thẻ đơn có số SKU từ mốc SKU cũ trở xuống thì Bỏ qua, mẫu mới vẫn cần. Chỉ cần dòng Front: cần một dòng \"Front:\" thay cho hai dòng kia. Luôn cần Cover / Inside: luôn cần, kể cả khi không phải thẻ đơn.",
+      "example": "Thẻ thường để Tự động. Thẻ chỉ có chữ ở mặt trước dùng Chỉ cần dòng Front.",
+      "ifWrong": "Thiếu dòng cần có thì mô tả ra Kiểm thủ công, không phải FAIL. Chọn Không cần Cover / Inside nhầm thì mô tả thiếu dòng vẫn qua."
     },
     "oldSkuMax": {
       "short": "SKU có số nhỏ hơn hoặc bằng mốc này được coi là mẫu cũ.",

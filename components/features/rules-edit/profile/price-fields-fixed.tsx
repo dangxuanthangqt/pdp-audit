@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { AdvancedDetails } from '../fields/advanced-details';
 import { BoolToggle } from '../fields/bool-toggle';
 import { PartIssues } from '../fields/field-error';
 import { EnumSelect } from '../fields/enum-select';
@@ -31,6 +32,7 @@ export function PriceFieldsFixed({ price, onChange }: PriceFieldsProps) {
         template="price.single_item" label={tTable('singleItem')} hint={t('price.singleItemHint')} emptyLabel={t('pair.kindNone')}
         value={price.singleItem === 'unset' ? '' : price.singleItem} onChange={(v) => onChange({ singleItem: v === 'yes' || v === 'no' ? v : 'unset' })}
       />
+      <AdvancedDetails title={t('advanced.title')} hint={t('advanced.fixed')} startOpen={price.titleVariants.length > 0 || price.manualPrices.length > 0} issuePrefixes={['price.title_variants', 'price.manual_prices']}>
       <ListEditor
         template="price.title_variants" label={tTable('title_variants')} rows={price.titleVariants} onChange={(titleVariants) => onChange({ titleVariants })}
         makeRow={(): TitleVariantForm => ({ rid: newRid(), keyword: '', name: '', prices: emptyPair(), decision: emptyDecision() })}
@@ -63,6 +65,7 @@ export function PriceFieldsFixed({ price, onChange }: PriceFieldsProps) {
           </div>
         )}
       </ListEditor>
+      </AdvancedDetails>
     </div>
   );
 }

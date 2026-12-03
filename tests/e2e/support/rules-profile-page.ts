@@ -12,8 +12,8 @@ export const editPath = (slug: string): string => `/rules/product-types/${slug}/
 /** The sentence the server's price-token rule gets in Vietnamese (read from the catalog, so a rewording does not break the spec). */
 export const PRICE_TOKEN_SENTENCE = (JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../../messages/vi/rule-issues.json'), 'utf8')) as { field: { priceToken: string } }).field.priceToken;
 
-/** The first Non-license price of the page: the profile's own (rows of title variants come after it). */
-export const ownNonLicense = (page: Page): Locator => page.getByRole('group', { name: /^Non-license/ }).first().getByLabel('Số tiền');
+/** The first plain-version price of the page: the profile's own (rows of title variants come after it). */
+export const ownNonLicense = (page: Page): Locator => page.getByRole('group', { name: /^Bản thường/ }).first().getByLabel('Số tiền');
 
 /** Open the edit page of a profile and wait until it has been checked once ("nothing changed yet"). */
 export async function openEdit(page: Page, slug: string): Promise<void> {

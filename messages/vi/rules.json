@@ -130,44 +130,44 @@
       "not-audited": "Không audit"
     },
     "priceMethod": {
-      "fixed": "Giá cố định",
-      "variants": "Theo biến thể",
-      "wreath_age": "Wreath mới / cũ",
-      "nesting": "Lồng nhau",
-      "peer_mode": "Theo sản phẩm cùng loại",
-      "by_pack_size": "Theo cỡ pack",
-      "by_variant_keyword": "Theo từ khoá biến thể",
-      "pack": "Theo pack"
+      "fixed": "Một giá",
+      "variants": "Giá theo từng lựa chọn",
+      "wreath_age": "Vòng hoa: mẫu mới / mẫu cũ",
+      "nesting": "Thiệp lồng: vài giá được chấp nhận",
+      "peer_mode": "Không có bảng giá: so với sản phẩm cùng loại",
+      "by_pack_size": "Giá theo số cái trong gói",
+      "by_variant_keyword": "Giá theo chữ trong tên lựa chọn",
+      "pack": "Gói / bộ quà"
     },
     "coverInside": {
-      "auto": "Tự xác định",
-      "exempt": "Miễn",
-      "old_exempt": "Miễn với SKU cũ",
-      "front": "Chỉ mặt trước",
-      "required": "Bắt buộc"
+      "auto": "Tự động (thẻ đơn cần Cover / Inside)",
+      "exempt": "Không cần Cover / Inside",
+      "old_exempt": "Không cần với mẫu cũ",
+      "front": "Chỉ cần dòng Front",
+      "required": "Luôn cần Cover / Inside"
     },
     "nullPrice": {
       "not-sold": "Không bán bản này",
-      "unknown": "Chưa xác nhận"
+      "unknown": "Chưa xác nhận giá"
     },
     "priceTable": {
       "prices": "Giá",
-      "variants": "Biến thể",
-      "wreath_age": "Wreath mới / cũ",
-      "nesting": "Lồng nhau",
-      "by_pack_size": "Theo cỡ pack",
-      "fixed_by_pack_size": "Giá cố định theo cỡ pack",
-      "by_variant_keyword": "Theo từ khoá biến thể",
-      "packs": "Các pack",
-      "card_bouquet_bundles": "Bundle thiệp + hoa",
+      "variants": "Các lựa chọn",
+      "wreath_age": "Vòng hoa: mẫu mới / mẫu cũ",
+      "nesting": "Thiệp lồng: vài giá được chấp nhận",
+      "by_pack_size": "Giá theo số cái trong gói",
+      "fixed_by_pack_size": "Giá cố định theo số cái trong gói",
+      "by_variant_keyword": "Giá theo chữ trong tên lựa chọn",
+      "packs": "Các gói",
+      "card_bouquet_bundles": "Bộ thiệp + hoa",
       "title_variants": "Biến thể theo tên",
-      "colNonLicense": "Non-license",
-      "colLicense": "License",
+      "colNonLicense": "Bản thường",
+      "colLicense": "Bản có bản quyền",
       "singleItem": "Bán một món"
     },
     "nameKind": {
-      "patterns": "Mẫu riêng",
-      "pattern_set": "Bộ mẫu chung",
+      "patterns": "Mẫu tên riêng",
+      "pattern_set": "Dùng mẫu tên chung",
       "pass_all": "Không kiểm tên"
     },
     "catalogArea": {

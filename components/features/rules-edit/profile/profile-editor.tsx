@@ -17,14 +17,13 @@ import { rowIndexOf } from './issue-field-map';
 import { ProfileActionsBar, type BarState } from './profile-actions-bar';
 import { ProfileConflictBanner } from './profile-conflict-banner';
 import { ProfileDeleteSection } from './profile-delete-section';
-import { ProfileDescriptionSection } from './profile-description-section';
+import { ProfileAdvancedSection } from './profile-advanced-section';
 import { ProfileDoneBlock } from './profile-done-block';
 import { isDirty } from './profile-dirty';
 import { knownTemplates, requiredTemplates, type FieldInfo } from './profile-field-info';
 import { blankForm, toForm, toValue, type ProfileForm } from './profile-form-model';
 import { ProfileGeneralSection } from './profile-general-section';
 import { ProfileNameSection } from './profile-name-section';
-import { ProfileNotesSection } from './profile-notes-section';
 import { ProfilePriceSection } from './profile-price-section';
 import { ProfileReviewSteps } from './profile-review-steps';
 import { slugState, unitToSend, type ExistingProfile, type SlugState } from './profile-slug-guard';
@@ -62,7 +61,8 @@ export function ProfileEditor(props: ProfileEditorProps) {
   const [start] = useState(() => {
     const form = initialValue ? toForm(initialValue) : blankForm();
     const from = baseline === undefined ? form : baseline ? toForm(baseline) : blankForm();
-    return { form, value: toValue(from), method: form.price.method };
+    const shown = toValue(form);
+    return { form, value: toValue(from), method: form.price.method, advancedOpen: 'description' in shown || 'notes' in shown };
   });
   const [form, setForm] = useState<ProfileForm>(start.form);
   const [revealed, setRevealed] = useState(mode === 'edit');
@@ -135,8 +135,10 @@ export function ProfileEditor(props: ProfileEditorProps) {
           <ProfileGeneralSection form={form} onChange={patch} info={info} mode={mode} slug={slug} />
           {form.audited ? <ProfilePriceSection price={form.price} onChange={(p) => patch({ price: { ...form.price, ...p } })} info={info} startMethod={start.method} /> : null}
           {form.audited ? <ProfileNameSection name={form.name} onChange={(n) => patch({ name: { ...form.name, ...n } })} patternSets={patternSets} /> : null}
-          <ProfileDescriptionSection description={form.description} onChange={(description) => patch({ description })} info={info} />
-          <ProfileNotesSection notes={form.notes} onChange={(notes) => patch({ notes })} />
+          <ProfileAdvancedSection
+            description={form.description} notes={form.notes} onDescription={(description) => patch({ description })} onNotes={(notes) => patch({ notes })}
+            info={info} startOpen={start.advancedOpen}
+          />
         </form>
         {folded ? null : <LiveSamplePreview unit={saveUnit} value={value} baseVersion={baseVersion} />}
         {folded ? <p className="rounded-card bg-surface p-4 text-sm text-muted-foreground shadow-card">{t('review.folded')}</p> : null}

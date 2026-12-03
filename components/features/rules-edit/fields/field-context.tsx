@@ -54,3 +54,16 @@ export function useRowHasIssue(rid: string): boolean {
   }
   return false;
 }
+
+/**
+ * Does any field whose template starts with one of `prefixes` have an issue (a part or a row of a list included)? A folded
+ * "Advanced" block opens when it does, so an error is never hidden behind it.
+ */
+export function useHasIssueUnder(prefixes: readonly string[]): boolean {
+  const issues = useContext(IssuesContext);
+  for (const address of issues.keys()) {
+    const template = address.split('#')[0]!;
+    if (prefixes.some((p) => template === p || template.startsWith(`${p}.`) || template.startsWith(`${p}[`))) return true;
+  }
+  return false;
+}

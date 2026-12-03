@@ -32,8 +32,8 @@
   "general": {
     "configuration": "Configuration",
     "configurationHint": "Exactly as in Odoo.",
-    "slug": "Code: {slug}",
-    "slugSame": "Code unchanged: {slug}",
+    "slug": "Code in the address: {slug}",
+    "slugSame": "Code in the address unchanged: {slug}",
     "group": "Group",
     "groupChoose": "Choose a group",
     "audit": "Audit",
@@ -47,7 +47,7 @@
     "patterns": "Name patterns",
     "patternsHint": "Use {tokenName} for the name, {tokenN} for a number, {tokenRecipient} for the recipient, [optional part] for a part that may or may not be there. Each [ needs a matching ].",
     "pattern": "Pattern",
-    "set": "Shared pattern set",
+    "set": "Shared name patterns",
     "setChoose": "Choose a set",
     "passAll": "No name check: any title passes.",
     "note": "Note on the name part"
@@ -65,14 +65,14 @@
     "methodNoneNote": "An audited profile with no price rule gives its products No reference.",
     "switched": "The price method changed. When you save, the part of the old method ({old}) is dropped; switch back and what you entered returns.",
     "hint": {
-      "fixed": "One price for non-license and one for license. You may add prices by a word in the title, and prices above the rule that can still be right.",
-      "variants": "The price depends on the product sub-type, for example standard or removable. Each row is one sub-type.",
-      "wreath_age": "A price for new and for old wreaths, told apart by the SKU number against the new-wreath threshold in the shared settings.",
-      "nesting": "The non-license prices that are accepted and one license price.",
-      "peer_mode": "No fixed price: the most common price of products of the same type. You may add fixed prices by pack size and packs.",
-      "by_pack_size": "One price for each pack size.",
-      "by_variant_keyword": "A price by the variant keyword. Each row is one keyword.",
-      "pack": "When a pack or bundle matches, its fixed price is used; otherwise the most common price of products of the same type."
+      "fixed": "One price for the plain version and one for the licensed version. You may add prices by a word in the title, and prices above the rule that can still be right.",
+      "variants": "The price depends on the option chosen on the page, for example standard or removable. Each row is one option.",
+      "wreath_age": "A price for new-design and old-design wreaths, told apart by the SKU number against the new-wreath threshold in the shared settings.",
+      "nesting": "The prices of the plain version that are accepted, and one price for the licensed version.",
+      "peer_mode": "No price table: the most common price of products of the same type. You may add fixed prices by number in the pack, and packs.",
+      "by_pack_size": "One price for each pack size (number in the pack).",
+      "by_variant_keyword": "A price by a word in the option name. Each row is one word.",
+      "pack": "When a pack or gift set matches, its fixed price is used; otherwise the most common price of products of the same type."
     },
     "singleItem": "Sold as one item",
     "singleItemHint": "An Odoo unit count above 1 makes the product a special pack, shown as Manual check."
@@ -82,15 +82,15 @@
     "no": "No"
   },
   "pair": {
-    "kind": "Price type",
     "kindNone": "Not given",
-    "kindNumber": "One price",
+    "kindNumber": "Has a price",
     "kindOldNew": "By SKU age (old / new)",
     "amount": "Amount",
     "old": "Old price",
     "new": "New price",
     "hint": "Type a number, for example 12.99.",
-    "oldNewHint": "Old SKUs (by the threshold in the shared settings) use the old price."
+    "oldNewHint": "Old SKUs (by the threshold in the shared settings) use the old price.",
+    "kindLabel": "How to enter the price: {name}"
   },
   "row": {
     "name": "Name",
@@ -232,5 +232,12 @@
     "title": "New profile for an Odoo value",
     "body": "{n, plural, one {The configuration ''<en>{value}</en>'' has <num>{shown}</num> product in the loaded Odoo file. Review each part, then review the changes.} other {The configuration ''<en>{value}</en>'' has <num>{shown}</num> products in the loaded Odoo file. Review each part, then review the changes.}}",
     "bodyNoCount": "The configuration ''<en>{value}</en>'' comes from an Odoo value. Review each part, then review the changes."
+  },
+  "advanced": {
+    "title": "Advanced",
+    "profile": "Cover / Inside and notes",
+    "fixed": "prices by a word in the title, manual prices",
+    "sized": "fixed prices by number in the pack",
+    "bundles": "card + bouquet bundles"
   }
 }

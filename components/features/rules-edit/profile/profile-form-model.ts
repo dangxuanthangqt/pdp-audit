@@ -57,9 +57,9 @@ export function toForm(value: ProductType): ProfileForm {
   };
 }
 
-/** A new profile: audited, no group, nothing else. */
+/** A new profile: audited, no group, "one price" (the method 36 of 66 profiles with a price use), nothing else. */
 export const blankForm = (): ProfileForm => ({
-  configuration: '', group: '', audited: true, decision: emptyDecision(), price: emptyPrice(),
+  configuration: '', group: '', audited: true, decision: emptyDecision(), price: { ...emptyPrice(), method: 'fixed' },
   name: { kind: 'none', patterns: [], setName: '', note: '', decision: emptyDecision() },
   description: { coverInside: 'auto', decision: emptyDecision() }, notes: [],
 });

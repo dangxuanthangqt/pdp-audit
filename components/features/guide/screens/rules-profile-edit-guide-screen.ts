@@ -14,7 +14,7 @@ export const RULES_PROFILE_EDIT_GUIDE_PART: GuidePart = {
       { id: 'peEntry', to: '/rules' },
       { id: 'peGeneral', label: { key: 'rulesProfileEdit.section.general' } },
       { id: 'pePrice', label: { key: 'rulesProfileEdit.price.method' } },
-      { id: 'pePair', label: { key: 'rulesProfileEdit.pair.kind' } },
+      { id: 'pePair', label: { key: 'rules.labels.priceTable.colNonLicense' } },
       { id: 'peLists' },
       { id: 'peName', label: { key: 'rules.productTypes.detail.name' } },
       { id: 'peReview', label: { key: 'rulesProfileEdit.review.open' } },

@@ -32,8 +32,8 @@
   "general": {
     "configuration": "Cấu hình",
     "configurationHint": "Đúng như trong Odoo.",
-    "slug": "Mã hồ sơ: {slug}",
-    "slugSame": "Mã hồ sơ giữ nguyên: {slug}",
+    "slug": "Mã trong đường dẫn: {slug}",
+    "slugSame": "Mã trong đường dẫn giữ nguyên: {slug}",
     "group": "Nhóm",
     "groupChoose": "Chọn nhóm",
     "audit": "Audit",
@@ -47,7 +47,7 @@
     "patterns": "Mẫu tên",
     "patternsHint": "Dùng {tokenName} cho phần tên, {tokenN} cho một số, {tokenRecipient} cho người nhận, [phần tùy chọn] cho phần có hay không đều được. Mỗi dấu [ phải có dấu ] đi kèm.",
     "pattern": "Mẫu",
-    "set": "Bộ mẫu chung",
+    "set": "Mẫu tên chung",
     "setChoose": "Chọn bộ mẫu",
     "passAll": "Không kiểm tên: mọi tên đều được.",
     "note": "Ghi chú của phần tên"
@@ -65,14 +65,14 @@
     "methodNoneNote": "Hồ sơ có audit mà chưa có quy tắc giá thì sản phẩm của nó ra Thiếu tham chiếu.",
     "switched": "Đã đổi cách tính giá. Khi lưu, phần giá của cách cũ ({old}) bị bỏ; đổi lại thì phần đã nhập quay về.",
     "hint": {
-      "fixed": "Một giá cho non-license và một giá cho license. Có thể thêm giá theo từ trong tên và giá cao hơn quy tắc nhưng vẫn hợp lệ.",
-      "variants": "Giá phụ thuộc loại phụ của sản phẩm, ví dụ standard hay removable. Mỗi dòng là một loại phụ.",
-      "wreath_age": "Giá cho wreath mới và wreath cũ, chia theo số SKU so với ngưỡng wreath mới ở Cấu hình chung.",
-      "nesting": "Các giá non-license được chấp nhận và một giá license.",
-      "peer_mode": "Không có giá cố định: lấy giá phổ biến nhất của các sản phẩm cùng loại. Có thể thêm giá cố định theo cỡ pack và các pack.",
-      "by_pack_size": "Mỗi cỡ pack một giá.",
-      "by_variant_keyword": "Giá theo từ khóa của biến thể. Mỗi dòng là một từ khóa.",
-      "pack": "Có pack hoặc bundle khớp thì dùng giá cố định của nó; không khớp thì lấy giá phổ biến nhất của các sản phẩm cùng loại."
+      "fixed": "Một giá cho bản thường và một giá cho bản có bản quyền. Có thể thêm giá theo chữ trong tên và giá cao hơn quy tắc nhưng vẫn hợp lệ.",
+      "variants": "Giá tuỳ lựa chọn của sản phẩm trên trang, ví dụ standard hay removable. Mỗi dòng là một lựa chọn.",
+      "wreath_age": "Giá cho vòng hoa mẫu mới và mẫu cũ, chia theo số SKU so với ngưỡng wreath mới ở Cấu hình chung.",
+      "nesting": "Các giá bản thường được chấp nhận và một giá bản có bản quyền.",
+      "peer_mode": "Không có bảng giá: lấy giá phổ biến nhất của các sản phẩm cùng loại. Có thể thêm giá cố định theo số cái trong gói và các gói.",
+      "by_pack_size": "Mỗi cỡ gói (số cái trong gói) một giá.",
+      "by_variant_keyword": "Giá theo chữ trong tên lựa chọn. Mỗi dòng là một chữ.",
+      "pack": "Có gói hoặc bộ quà khớp thì dùng giá cố định của nó; không khớp thì lấy giá phổ biến nhất của các sản phẩm cùng loại."
     },
     "singleItem": "Bán một món",
     "singleItemHint": "Số lượng đơn vị trong Odoo lớn hơn 1 thì sản phẩm là pack đặc biệt và ra Kiểm thủ công."
@@ -82,15 +82,15 @@
     "no": "Không"
   },
   "pair": {
-    "kind": "Kiểu giá",
     "kindNone": "Không khai",
-    "kindNumber": "Một giá",
+    "kindNumber": "Có giá",
     "kindOldNew": "Theo tuổi SKU (cũ / mới)",
     "amount": "Số tiền",
     "old": "Giá cũ",
     "new": "Giá mới",
     "hint": "Gõ số, ví dụ 12.99.",
-    "oldNewHint": "SKU cũ (theo ngưỡng ở Cấu hình chung) dùng giá cũ."
+    "oldNewHint": "SKU cũ (theo ngưỡng ở Cấu hình chung) dùng giá cũ.",
+    "kindLabel": "Cách nhập giá: {name}"
   },
   "row": {
     "name": "Tên",
@@ -232,5 +232,12 @@
     "title": "Hồ sơ mới cho giá trị Odoo",
     "body": "{n, plural, other {Cấu hình ''<en>{value}</en>'' có <num>{shown}</num> sản phẩm trong file Odoo đang nạp. Xem lại từng phần rồi xem thay đổi.}}",
     "bodyNoCount": "Cấu hình ''<en>{value}</en>'' lấy từ giá trị Odoo. Xem lại từng phần rồi xem thay đổi."
+  },
+  "advanced": {
+    "title": "Nâng cao",
+    "profile": "Cover / Inside và ghi chú",
+    "fixed": "giá theo chữ trong tên, giá nhập tay",
+    "sized": "giá cố định theo số cái trong gói",
+    "bundles": "bộ thiệp + hoa"
   }
 }

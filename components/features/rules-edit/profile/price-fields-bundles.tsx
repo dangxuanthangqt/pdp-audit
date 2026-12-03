@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { AdvancedDetails } from '../fields/advanced-details';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { emptyPair, newRid } from './form-primitives';
@@ -32,10 +33,13 @@ function BundleList({ price, onChange }: PriceFieldsProps) {
 
 /** Method `pack`: the packs, then the bundles. A pack or bundle that matches gives the fixed price. */
 export function PriceFieldsPack({ price, onChange }: PriceFieldsProps) {
+  const t = useTranslations('rulesProfileEdit.advanced');
   return (
     <div className="flex flex-col gap-5">
       <PackList price={price} onChange={onChange} />
-      <BundleList price={price} onChange={onChange} />
+      <AdvancedDetails title={t('title')} hint={t('bundles')} startOpen={price.bundles.length > 0} issuePrefixes={['price.card_bouquet_bundles']}>
+        <BundleList price={price} onChange={onChange} />
+      </AdvancedDetails>
     </div>
   );
 }

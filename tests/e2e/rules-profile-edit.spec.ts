@@ -126,7 +126,7 @@ test('duplicate: copies the values (the form shows no decision box); a code that
     await expect(page.getByRole('button', { name: 'Xem thay đổi' })).toBeDisabled();
 
     await configuration.fill('E2E Bouquet Copy');
-    await expect(page.getByText('Mã hồ sơ: e2e-bouquet-copy')).toBeVisible();
+    await expect(page.getByText('Mã trong đường dẫn: e2e-bouquet-copy')).toBeVisible();
     await expect(page.getByText(/^(Chưa thấy lỗi\.|\d+ cảnh báo, không chặn lưu\.)$/)).toBeVisible();
     await page.getByRole('button', { name: 'Xem thay đổi' }).click();
 

@@ -19,7 +19,7 @@
       "ptGroupRow": "The row of group buttons just under the four tabs: all, then each group (<b>Cards</b>, <b>Floral</b>, <b>Pack / bundle</b>…); the number in brackets is the number of product types.",
       "ptTable": "Every product type, one row per type, in the order of the original rules. When you filter a group, the table title becomes the group's name.",
       "ptOpenRow": "Press a configuration name to open its row, press again to close. The price table is on the left; on the right are the name, description, notes, the rules that apply and the latest changes.",
-      "ptName": "How the title is checked (<b>Own patterns</b>, <b>Shared pattern set</b> or <b>Name not checked</b>) and the patterns. The button with a shared set's name opens that set in <b>Shared settings</b>.",
+      "ptName": "How the title is checked (<b>Own name patterns</b>, <b>Shared name patterns</b> or <b>Name not checked</b>) and the patterns. The button with a shared set's name opens that set in <b>Shared settings</b>.",
       "ptDesc": "How the Cover and Inside lines are checked for this type; what each value means is under the <b>Cover / Inside</b> column.",
       "ptNotes": "English notes that come with the product type, if any.",
       "ptCatalog": "The codes of the active rules that apply to this type. Hover a code to see its name, press it to open the rule in <b>Rule catalog</b>.",
@@ -31,11 +31,11 @@
       "colGroup": "The product type's group. This column is hidden while you view one group.",
       "colPriceMethod": "How the reference price is found (see the figures section below). A dash means the product type has no price part.",
       "colNamePattern": "The shared pattern set's name (such as pack), or the first own pattern with \"+N\" when N more follow. A dash means no pattern.",
-      "colCoverInside": "<b>Automatic</b>: the app decides, single cards (e.g. Lovepop Card) need Cover and Inside lines; <b>Required</b>: always needed; <b>Exempt</b>: not checked; <b>Exempt for old SKUs</b>: cards with a SKU number of 5000 or below are not checked; <b>Front only</b>: a Front line is needed instead of Cover/Inside. A missing line gives <b>Manual check</b>, never <b>Fail</b>.",
+      "colCoverInside": "<b>Automatic (single cards need Cover / Inside)</b>: the app decides, single cards (e.g. Lovepop Card) need Cover and Inside lines; <b>Cover / Inside always needed</b>: always needed; <b>Cover / Inside not needed</b>: not checked; <b>Not needed for old designs</b>: cards with a SKU number of 5000 or below are not checked; <b>Only a Front line needed</b>: a Front line is needed instead of Cover/Inside. A missing line gives <b>Manual check</b>, never <b>Fail</b>.",
       "colWarnings": "Errors plus warnings of the product type; an empty cell means none. Open the row to read each one.",
       "colPriceRow": "The first column carries the table's name (<b>Prices</b>, <b>Packs</b>, <b>Variants by title</b>…); each row is a variant, pack or size, sometimes with small text such as \"size: 3\".",
-      "colNonLicense": "Non-license column: the price for products without a license.",
-      "colLicense": "License column: the price for licensed products. \"old $26 · new $24\" is a price by SKU age: SKU numbers of 5000 or below use the old price."
+      "colNonLicense": "Plain version column: the price for products without a license.",
+      "colLicense": "Licensed version column: the price for licensed products. \"old $26 · new $24\" is a price by SKU age: SKU numbers of 5000 or below use the old price."
     },
     "controls": {
       "ctlGroup": "Press a group to see only that group; press <b>All</b> to see every group again. A group with no product type has no button.",
@@ -46,8 +46,8 @@
     "numbers": {
       "numCounts": "The number in brackets on the group row counts every product type of the group, whatever the <b>Audit</b> box or the search. The number next to the table title is the rows shown after every filter.",
       "numCompare": "A site price equal to the reference price gives <b>Pass</b>, a higher one <b>Fail</b>. Lower: an old SKU (SKU number of 5000 or below) gives <b>Pass</b>, a new SKU, or one whose age cannot be told, <b>Manual check</b>. No reference price for the product's license type gives <b>No reference</b>.",
-      "numMethods": "The <b>Price method</b> column has eight ways to find the reference price, from <b>Fixed price</b> (one non-license price, one license price) to <b>By similar products</b> (the most common selling price among similar products on the site), and the result of each is in the matching PRICE-REF rule in <b>Rule catalog</b>.",
-      "numNullPrice": "<b>Not confirmed</b>: nobody has settled this price; <b>Not sold in this version</b>: this type is not sold in that version. Both mean there is no price to compare, so products of that type give <b>No reference</b> for the price.",
+      "numMethods": "The <b>Price method</b> column has eight ways to find the reference price, from <b>One price</b> (one plain-version price, one licensed-version price) to <b>No price table: compare with similar products</b> (the most common selling price among similar products on the site), and the result of each is in the matching PRICE-REF rule in <b>Rule catalog</b>.",
+      "numNullPrice": "<b>Price not confirmed</b>: nobody has settled this price; <b>Not sold in this version</b>: this type is not sold in that version. Both mean there is no price to compare, so products of that type give <b>No reference</b> for the price.",
       "numExtraPrice": "A row labelled <b>Manual check</b> under the price table is an extra allowed price: a site price exactly equal to it gives <b>Manual check</b> instead of <b>Fail</b> (e.g. Bouquet & Sentiment Card $26). In the <b>Variants by title</b> table, a title with a keyword such as Grand Bouquet uses that keyword's own price.",
       "numSingleItem": "The <b>Single item</b> label above a price table: the profile marks a product sold one piece at a time; a product sold as a pack of several pieces is not compared on price and gives <b>Manual check</b>."
     },
@@ -144,7 +144,7 @@
       "peEntry": "Open a product type row on the Product types tab and press <b>Edit</b>. <b>Duplicate</b> opens the add page with the values copied from it and an empty configuration name. <b>Add product type</b> above the table opens an empty page.",
       "peGeneral": "The configuration name must match Odoo; the code follows from the name and cannot be edited alone. The group decides where the profile sits in the table. Turn audit off and the profile has no price or name part.",
       "pePrice": "Choose one of eight price methods; each has its own fields. If you change the method, the part of the old one is dropped when you save, and returns if you change back.",
-      "pePair": "Each price can be left out, be a number, be an old/new pair by SKU age, <b>Not sold in this version</b> or <b>Not confirmed yet</b>.",
+      "pePair": "Each price can be left out, be a number, be an old/new pair by SKU age, <b>Not sold in this version</b> or <b>Price not confirmed</b>.",
       "peLists": "Each row of a list has <b>Up</b>, <b>Down</b> and <b>Delete</b> buttons; <b>Add row</b> sits at the end. Row order is kept as you arrange it, and changing it is recorded in the History too.",
       "peName": "A name follows one of three kinds: own patterns, a shared set or no name check. Each [ in a pattern needs a matching ].",
       "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part.",

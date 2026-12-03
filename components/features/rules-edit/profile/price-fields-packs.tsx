@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { AdvancedDetails } from '../fields/advanced-details';
 import { ListEditor } from '../fields/keyed-list-table';
 import { NumberField } from '../fields/number-field';
 import { TextField } from '../fields/text-field';
@@ -62,9 +63,12 @@ export function PackList({ price, onChange }: PriceFieldsProps) {
 /** Method `peer_mode`: no fixed price; prices by pack size and packs may still be given. */
 export function PriceFieldsPeer({ price, onChange }: PriceFieldsProps) {
   const t = useTranslations('rules.labels.priceTable');
+  const tAdvanced = useTranslations('rulesProfileEdit.advanced');
   return (
     <div className="flex flex-col gap-5">
-      <SizedList template="price.fixed_by_pack_size" label={t('fixed_by_pack_size')} rows={price.fixedBySize} onChange={(fixedBySize) => onChange({ fixedBySize })} />
+      <AdvancedDetails title={tAdvanced('title')} hint={tAdvanced('sized')} startOpen={price.fixedBySize.length > 0} issuePrefixes={['price.fixed_by_pack_size']}>
+        <SizedList template="price.fixed_by_pack_size" label={t('fixed_by_pack_size')} rows={price.fixedBySize} onChange={(fixedBySize) => onChange({ fixedBySize })} />
+      </AdvancedDetails>
       <PackList price={price} onChange={onChange} />
     </div>
   );

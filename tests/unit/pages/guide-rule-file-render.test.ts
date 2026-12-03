@@ -69,7 +69,7 @@ describe('/guide/rule-file', () => {
     for (const value of PRICE_METHODS) expect(cell('price.method')).toContain(value);
     for (const value of COVER_INSIDE) expect(cell('description.cover_inside')).toContain(value);
     expect(cell('group')).toContain('"card" (Thiệp');
-    expect(cell('price.method')).toContain('"fixed" (Giá cố định)');
+    expect(cell('price.method')).toContain('"fixed" (Một giá)');
   }, 60_000);
 
   it('says "required when price is there" for price.method and tells license apart at prices and at packs', async () => {

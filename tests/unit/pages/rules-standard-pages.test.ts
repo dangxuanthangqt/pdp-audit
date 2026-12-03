@@ -64,7 +64,7 @@ describe('Rules pages', () => {
     expect(pack.getByText('Pop-Up Card 3-Pack')).toBeTruthy();
     expect(pack.getAllByText('$34').length).toBeGreaterThan(0);
     expect(pack.getAllByText('$41').length).toBeGreaterThan(0);
-    expect(pack.getAllByText('Chưa xác nhận').length).toBeGreaterThan(0);
+    expect(pack.getAllByText('Chưa xác nhận giá').length).toBeGreaterThan(0);
     expect(pack.getByText(/Vi · 2026-11-12/)).toBeTruthy();
     expect(pack.getByRole('link', { name: 'PRICE-REF-PACK' }).getAttribute('href')).toBe('/rules/catalog#PRICE-REF-PACK');
     expect(pack.getByRole('link', { name: 'pack' }).getAttribute('href')).toBe('/rules/shared#shared-naming--pattern_sets');

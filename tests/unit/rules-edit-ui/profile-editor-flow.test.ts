@@ -23,7 +23,7 @@ const SENTENCE = viMessages.ruleIssues.field.priceToken;
 const group = (name: RegExp) => screen.getAllByRole('group', { name })[0]!;
 /** The form's check line (the live preview block has a status line of its own). */
 const status = () => screen.getAllByRole('status').find((s) => s.getAttribute('aria-live') === 'polite' && s.textContent && !s.classList.contains('sr-only') && !s.closest('#live-sample-preview'));
-const nonLicenseAmount = () => within(group(/^Non-license/)).getByLabelText('Số tiền') as HTMLInputElement;
+const nonLicenseAmount = () => within(group(/^Bản thường/)).getByLabelText('Số tiền') as HTMLInputElement;
 
 describe('checking while typing', () => {
   it('a text typed as a price: after a pause the sentence of the server sits under that box, the box is invalid and described by it, the status line counts it', async () => {
@@ -37,7 +37,7 @@ describe('checking while typing', () => {
     const box = nonLicenseAmount();
     expect(box.getAttribute('aria-invalid')).toBe('true');
     expect(document.getElementById(box.getAttribute('aria-describedby')!.split(' ').at(-1)!)?.textContent).toContain(SENTENCE);
-    expect(within(group(/^License/)).getByLabelText('Kiểu giá').getAttribute('aria-invalid')).toBeNull();
+    expect(within(group(/^Bản có bản quyền/)).getByRole('combobox', { name: /Cách nhập giá/ }).getAttribute('aria-invalid')).toBeNull();
     expect(status()?.textContent).toBe('Có 1 lỗi cần sửa.');
     expect(checks().at(-1)?.body).toMatchObject({ unit: UNIT, baseVersion: 3, check: true });
     expect((checks().at(-1)?.body?.value as { price: { prices: Record<string, unknown> } }).price.prices.non_license).toBe('abc');
@@ -124,7 +124,7 @@ describe('the code of the profile', () => {
     const user = userEvent.setup();
     showEditor(propsFor(null));
     await user.type(screen.getByLabelText(/^Cấu hình/), 'Bouquet Plus');
-    expect(screen.getByText('Mã hồ sơ: bouquet-plus')).toBeTruthy();
+    expect(screen.getByText('Mã trong đường dẫn: bouquet-plus')).toBeTruthy();
     await vi.waitFor(() => expect(checks().at(-1)?.body?.unit).toBe('product-types/bouquet-plus'), { timeout: 3000 });
   });
 
@@ -150,7 +150,7 @@ describe('the code of the profile', () => {
     await user.clear(box);
     await user.type(box, 'BOUQUET');
     expect(screen.queryByText('Đổi tên hồ sơ')).toBeNull();
-    expect(screen.getByText('Mã hồ sơ giữ nguyên: bouquet')).toBeTruthy();
+    expect(screen.getByText('Mã trong đường dẫn giữ nguyên: bouquet')).toBeTruthy();
   });
 });
 
