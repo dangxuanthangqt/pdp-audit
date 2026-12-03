@@ -1,0 +1,36 @@
+{
+  "again": "Try again",
+  "notSaved": "Only tried, not saved.",
+  "offline": "Could not try right now. Press Try again.",
+  "stale": "You changed the form after this try. Press Try again to see the new result.",
+  "noCollections": "No collection has been scanned yet, so there is nothing to compare with.",
+  "collectionsAt": "The list of collections is from the scan of {at}.",
+  "seasons": {
+    "button": "Try this occasion",
+    "none": "No collection belongs to this occasion. The keywords match no collection name.",
+    "some": "{n, plural, one {This occasion claims {shown} collection:} other {This occasion claims {shown} collections:}}",
+    "listLabel": "Collections of this occasion",
+    "alsoIn": "also in: {names}",
+    "capped": "Showing the first {shown} of {total} collections.",
+    "broad": "A broad keyword claims many collections. If that is not what you mean, add an exclude keyword or use a more specific word."
+  },
+  "children": {
+    "button": "Try the bubbles",
+    "ok": "{n, plural, one {The {shown} handle is a real collection.} other {All {shown} handles are real collections.}}",
+    "problems": "Some handles match no scanned collection:",
+    "unknownParents": "Parent collections that do not exist:",
+    "unknownHandles": "Handles that do not exist:",
+    "handleUnder": "{handle} (under {parent})"
+  },
+  "odoo": {
+    "button": "Try the columns",
+    "noFile": "No Odoo file has been loaded yet.",
+    "file": "Newest file: {name} (last changed {when}).",
+    "unreadable": "The header row of this file could not be read.",
+    "ok": "The file can be read and every column is in its header row.",
+    "problems": "Some columns cannot be used:",
+    "missingRequired": "Required columns missing: {fields}.",
+    "notFound": "{field}: the file has no column named \"{header}\".",
+    "emptyHeader": "{field}: no column name typed yet."
+  }
+}

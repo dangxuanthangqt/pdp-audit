@@ -139,7 +139,7 @@
     "handle": "Handle",
     "label": "Nhãn"
   },
-  "impactNote": "Con số bên dưới chỉ đếm sản phẩm đổi kết quả kiểm. Nhóm này không nằm trong các phép kiểm, nên 0 không có nghĩa là không ảnh hưởng gì.",
+  "impactNote": "Con số bên dưới chỉ đếm sản phẩm đổi kết quả kiểm. Nhóm này không nằm trong các phép kiểm, nên 0 không có nghĩa là không ảnh hưởng gì. Bấm Thử trong form để xem nhóm này thực sự làm gì với những gì bạn gõ.",
   "review": {
     "folded": "Đang xem thay đổi của nhóm này."
   },

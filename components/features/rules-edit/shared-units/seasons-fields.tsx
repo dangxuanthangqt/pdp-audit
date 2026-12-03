@@ -35,7 +35,7 @@ export function SeasonsFields({ form, onChange }: UnitFormProps<SeasonsForm>) {
           template="occasions" label={t('occasions')} rows={form.occasions} onChange={(occasions) => onChange({ occasions })} makeRow={() => emptyOccasion(newRid())} hint={`${t('occasionsHint')} ${tList('orderKept')}`}
           search={(row) => row.occasion} summary={(row) => `${row.occasion === '' ? t('unnamed') : row.occasion} · ${dateSummary(row, t('noDate'))}`}
         >
-          {(row, update) => <OccasionRowFields row={row} update={update} />}
+          {(row, update) => <OccasionRowFields row={row} update={update} all={form.occasions} />}
         </ListEditor>
       </Panel>
       <Panel title={t('excludedTitle')} id="shared-edit-excluded">

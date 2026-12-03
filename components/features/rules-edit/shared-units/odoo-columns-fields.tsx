@@ -10,6 +10,7 @@ import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { WordListEditor } from '../fields/word-list-editor';
 import { newRid } from '../profile/form-primitives';
+import { OdooTryResult } from '../try-it/odoo-try-result';
 import { AddOdooColumn } from './add-odoo-column';
 import { emptyOdooColumn, type OdooColumnRow, type OdooColumnsForm } from './odoo-columns-model';
 import { ReadOnlyField } from './read-only-field';
@@ -42,6 +43,7 @@ export function OdooColumnsFields({ form, onChange, odoo }: UnitFormProps<OdooCo
             </div>
           )}
         </ListEditor>
+        <OdooTryResult columns={form.columns} />
       </Panel>
       <Panel title={t('notesTitle')} id="shared-edit-odoo-notes">
         <details>

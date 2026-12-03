@@ -7,6 +7,7 @@ import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
+import { ChildrenTryResult } from '../try-it/children-try-result';
 import { emptyChild, emptyParent, type ChildRow, type CollectionChildrenForm, type ParentRow } from './collection-children-model';
 import type { UnitFormProps } from './unit-form-types';
 
@@ -49,6 +50,7 @@ export function CollectionChildrenFields({ form, onChange }: UnitFormProps<Colle
           </div>
         )}
       </ListEditor>
+      <ChildrenTryResult parents={form.parents} />
     </Panel>
   );
 }

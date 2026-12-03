@@ -139,7 +139,7 @@
     "handle": "Handle",
     "label": "Label"
   },
-  "impactNote": "The number below only counts products whose check result changes. This group is not part of the checks, so 0 does not mean no effect.",
+  "impactNote": "The number below only counts products whose check result changes. This group is not part of the checks, so 0 does not mean no effect. Press Try in the form to see what this group really does with what you typed.",
   "review": {
     "folded": "Reviewing the changes to this group."
   },

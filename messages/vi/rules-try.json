@@ -1,0 +1,36 @@
+{
+  "again": "Thử lại",
+  "notSaved": "Chỉ thử, chưa lưu.",
+  "offline": "Không thử được lúc này. Bấm Thử lại.",
+  "stale": "Bạn đã sửa form sau lần thử này. Bấm Thử lại để xem kết quả mới.",
+  "noCollections": "Chưa quét collection nào, nên chưa có gì để đối chiếu.",
+  "collectionsAt": "Danh sách collection lấy từ lần quét ngày {at}.",
+  "seasons": {
+    "button": "Thử dịp này",
+    "none": "Chưa có collection nào thuộc dịp này. Từ khoá chưa khớp tên collection nào.",
+    "some": "{n, plural, other {Dịp này gán {shown} collection:}}",
+    "listLabel": "Collection thuộc dịp này",
+    "alsoIn": "cũng thuộc: {names}",
+    "capped": "Chỉ hiện {shown} đầu trong {total} collection.",
+    "broad": "Từ khoá rộng gán rất nhiều collection. Nếu không đúng ý, thêm từ khoá loại trừ hoặc dùng từ cụ thể hơn."
+  },
+  "children": {
+    "button": "Thử các bubble",
+    "ok": "{n, plural, other {Cả {shown} handle đều là collection có thật.}}",
+    "problems": "Có handle không khớp collection nào đã quét:",
+    "unknownParents": "Collection cha không có thật:",
+    "unknownHandles": "Handle không có thật:",
+    "handleUnder": "{handle} (trong {parent})"
+  },
+  "odoo": {
+    "button": "Thử các cột",
+    "noFile": "Chưa có tệp Odoo nào được nạp.",
+    "file": "Tệp mới nhất: {name} (đổi lần cuối {when}).",
+    "unreadable": "Không đọc được dòng tiêu đề của tệp này.",
+    "ok": "Đọc được tệp, mọi cột đều có trong dòng tiêu đề.",
+    "problems": "Có cột chưa dùng được:",
+    "missingRequired": "Thiếu cột bắt buộc: {fields}.",
+    "notFound": "{field}: tệp không có cột tên \"{header}\".",
+    "emptyHeader": "{field}: chưa nhập tên cột."
+  }
+}
