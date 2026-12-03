@@ -1,6 +1,6 @@
 # Phase 06 — Tải Odoo thật, docs, chạy xác nhận
 
-Priority P2 · Status pending · Effort 2.5h · Phụ thuộc: phase 01-05
+Priority P2 · Status done · Effort 2.5h · Phụ thuộc: phase 01-05
 
 ## Context links
 - `tests/e2e/odoo-upload.spec.ts`, `tests/e2e/support/odoo-export-files.ts`
@@ -32,12 +32,12 @@ Spec cuối: tải file Odoo thật qua trang Nguồn dữ liệu (chạy cuối
 6. Cập nhật status plan + phase.
 
 ## Todo
-- [ ] Spec tải Odoo thật (2 kết cục hợp lệ)
-- [ ] Docs dev-setup
-- [ ] Cổng: typecheck, lint, build mặc định, E2E offline
-- [ ] E2E thật × 2, app cổng 3000 không bị ảnh hưởng
-- [ ] Thử chốt an toàn
-- [ ] Cập nhật plan
+- [x] Spec tải Odoo thật (2 kết cục hợp lệ)
+- [x] Docs dev-setup
+- [x] Cổng: typecheck, lint, build mặc định (E2E offline: không chạy được, xem ghi chú)
+- [x] E2E thật × 2, app cổng 3000 không bị ảnh hưởng
+- [x] Thử chốt an toàn
+- [x] Cập nhật plan
 
 ## Success criteria
 - Toàn bộ `tests/e2e-real` xanh hai lần liên tiếp (hoặc spec `@network` skip với lý do 429 rõ); tổng thời gian < 15 phút khi bỏ build.
@@ -55,3 +55,12 @@ File Odoo gốc chỉ đọc; bản chép nằm trong `test-results-real/` (giti
 
 ## Next steps
 Sau khi xong: cân nhắc chạy định kỳ thủ công trước mỗi đợt cutover; không đưa vào CI.
+
+## Ghi chú khi làm xong
+- Làm: `06-odoo-upload-real-export.spec.ts`, `support/real-odoo-export-file.ts`, mục "E2E on real data" trong `docs/dev-setup.md` (kèm dòng `npm run test:e2e:real` ở bảng lệnh).
+- Spec 06: tải bản chép của file Odoo thật mới nhất (hoặc `E2E_REAL_ODOO_XLSX`). Đọc code thì app KHÔNG có kết cục "giống bản hiện tại": upload luôn nạp lại (`force: true`), nên chỉ có nạp xong hoặc từ chối; từ chối file thật là đỏ, kèm lý do của app. Số sản phẩm nạp == số dòng có SKU đếm độc lập bằng exceljs theo tiêu đề cột lấy từ quy tắc `shared/odoo-columns` của bản sao; `odoo_imports` +1, `valid`, có `loaded_at`; trang Nguồn dữ liệu và dashboard hiện lần nạp mới. Chạy ~16 giây.
+- Chạy thật: full suite 10/10 xanh hai lần liên tiếp (lần 1 build lại từ đầu 97 giây, tổng 4.6 phút; lần 2 bỏ build, 3.0 phút), app của người dùng vẫn ở cổng 3000. Hai lượt gửi khoảng 100 request mỗi lượt tới lovepop.com.
+- Chốt an toàn thử tay: thư mục tạm nằm trong thư mục dữ liệu → từ chối "overlaps the live data folder"; nguồn không tồn tại → từ chối kèm gợi ý `E2E_REAL_SOURCE_DB`; cả hai không để lại `pdp-e2e-real-*`. Thử trên bản chép DB ở thư mục tạm, không đụng thư mục dữ liệu thật.
+- Cổng: `npm run typecheck` và `npm run lint` sạch; `npm run build` (không env) thành công; `git diff tests/e2e` rỗng.
+- Chưa làm được: `npm run test:e2e` (offline) cần snapshot vàng `E2E_PYTHON_DB`, máy này không có (`tests/fixtures/golden/large` không tồn tại). Không kiểm được `.next/BUILD_ID` của app người dùng (hook của phiên chặn đọc đường dẫn `.next`); cách ly dựa vào build riêng `.next-e2e-real` (thấy trong log build của lượt 1).
+- Docs: danh sách file trong thư mục chạy được sửa theo thực tế (`egress-blocked.log` và `storefront-blocked.json` chỉ có khi bị từ chối / bị chặn).

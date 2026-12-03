@@ -1,7 +1,7 @@
 ---
 title: "Bộ E2E Playwright chạy trên dữ liệu thật (bản sao CSDL + lovepop.com thật)"
 description: "Bộ Playwright riêng, chỉ chạy khi gọi tay: chép CSDL thật vào thư mục tạm, quét 1-2 collection nhỏ trên lovepop.com thật, kiểm bất biến của quy tắc, quét, review/Done, xuất Excel, tải Odoo, dashboard."
-status: in-progress
+status: completed
 priority: P2
 effort: 17.5h
 branch: test/real-data-e2e
@@ -34,7 +34,7 @@ App `pdp-audit/` (git root, `main`). Bộ `tests/e2e` hiện có chạy OFFLINE 
 | 3 | [Dashboard + quét](phase-03-dashboard-and-scan-specs.md) | dashboard == read model; quét thật, bất biến kết quả | 3h | done |
 | 4 | [Review, Done, xuất Excel](phase-04-review-done-export-specs.md) | OK/Cần sửa/Đã sửa, bulk, Done/mở lại, Excel == read model | 2.5h | done |
 | 5 | [Quy tắc](phase-05-rules-edit-recheck-undo-spec.md) | sửa quy tắc → ảnh hưởng → check lại đổi kết quả → hoàn tác trả lại | 3h | done |
-| 6 | [Odoo thật, docs, chạy xác nhận](phase-06-odoo-upload-docs-and-verification.md) | tải file Odoo thật, `docs/dev-setup.md`, 2 lần chạy xanh | 2.5h | pending |
+| 6 | [Odoo thật, docs, chạy xác nhận](phase-06-odoo-upload-docs-and-verification.md) | tải file Odoo thật, `docs/dev-setup.md`, 2 lần chạy xanh | 2.5h | done |
 
 ## Phụ thuộc
 Tuần tự 1 → 2 → 3 → (4, 5) → 6. Phase 4 và 5 không chung file nhưng chung CSDL lúc chạy (1 worker, chạy theo tên file `NN-*.spec.ts`), nên vẫn làm lần lượt để dễ gỡ lỗi. Không file nào hai phase cùng sửa.

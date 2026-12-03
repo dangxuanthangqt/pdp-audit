@@ -33,6 +33,7 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
 | `npm run test:e2e` | Playwright E2E (`tests/e2e`, no network) |
+| `npm run test:e2e:real` | Playwright E2E on a copy of your real database and the real lovepop.com (`tests/e2e-real`, about 100 requests to the site; never in CI), see [E2E on real data](#e2e-on-real-data) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
 | `npm run db:backup [-- --keep <n>]` | Back up the app database, see [Backup and restore](#backup-and-restore) |
@@ -353,6 +354,35 @@ CI does not run it on every push (its setup needs the golden database): the nigh
 
 - **Server side**: 0 egress. The egress guard refused no connection (no `egress-blocked.log`), and 0 requests reached `lovepop.com`; every storefront and Constructor.io call goes to the local stub.
 - **Browser side**: the product pictures (`<img>` pointing at `cdn.shopify.com`) and Google Fonts are requested by the pages, but the test's browser route aborts them (`tolerated` in `tests/e2e/support/e2e-test.ts`) before any network I/O, so nothing leaves the machine. Measured on 2026-12-01 (identical in two runs): 438 aborted `cdn.shopify.com` requests per run, all tolerated, none failed a test. Seeing that count in `stub-summary.json` is not a leak; a request to any other outside host fails the test.
+
+### E2E on real data
+
+`npm run test:e2e:real` (= `playwright test --config playwright.real.config.ts`, specs in `tests/e2e-real`) re-tests the important flows on what you really have: a **copy** of your live database (`data/pdp-audit.db`) and the real lovepop.com, limited to one or two small collections. Run it by hand before a cutover or a big rules change. It talks to the real site, so **never run it in CI**.
+
+```
+E2E_REAL_SOURCE_DB=<path to the data\pdp-audit.db you use> npm run test:e2e:real
+```
+
+What it does, in file order, on one shared copy: the dashboard equals its read model; a real scan of the target collections, with invariants on what the scan left (every member has a fresh result, the page equals the read model); a review, a bulk review, Done and "Hoàn tác Done"; the Excel export equals the page; a rule change that flips a real product to FAIL, a check, and the History undo that brings it back; and last, an upload of your newest real Odoo export (it replaces every Odoo product of the copy, which is why it runs last). The rule spec needs a scanned product, so it depends on the scan specs of the same run (it skips with the reason when it finds none).
+
+| Variable | Meaning |
+|---|---|
+| `E2E_REAL_SOURCE_DB` | The live database to copy. Needed from a git worktree (it has no `data/` of its own); otherwise `PDP_DATA_DIR` of `.env.local`, else `./data/pdp-audit.db`. Only read |
+| `E2E_REAL_COLLECTIONS` | Comma list of collection handles to scan, instead of the automatic choice. The automatic choice takes the on-site collections with the smallest stored size, asks the site once for each one's real size (`products.json`; stored sizes are often stale) and keeps the first two with 3 up to `E2E_REAL_MAX_PRODUCTS` products |
+| `E2E_REAL_MAX_PRODUCTS` | Largest collection the automatic choice accepts (default 12, at least 3). A scan that turns out to read more than 80 products is cancelled by the spec |
+| `E2E_REAL_STRICT` | `1`: a block by lovepop.com fails the `@network` specs, and the "recent 429" refusal is not applied. Default: those specs are skipped with the reason |
+| `E2E_REAL_ODOO_XLSX` | The Odoo export the last spec uploads. Default: the newest file of `<live data>/odoo/uploads`. A copy is uploaded, the original is never touched. None found: the spec skips |
+| `E2E_REAL_ALLOWED_HOSTS` | Extra hosts the run may reach, besides this machine, `www.lovepop.com`, `lovepop.com`, `ac.cnstrc.com` and `cdn.shopify.com` |
+| `E2E_REAL_PREFLIGHT_URL` | Manual tests of the block handling only: a loopback server answering 429 instead of the storefront |
+| `E2E_SKIP_BUILD=1` | Reuse the existing `.next-e2e-real` build (the first run needs a build, which needs network for `next/font`) |
+| `E2E_KEEP_RUN_DIR=1` | Keep the run folder `pdp-e2e-real-*` of the OS temp dir (`data/` with the database copy, `next-build.log`, `next-start.log`, `worker.log`; `egress-blocked.log` and `storefront-blocked.json` appear only when a connection was refused or the site blocked the run) |
+| `PDP_NEXT_DIST_DIR` | Build folder of the app (default `.next`). The run sets `.next-e2e-real`, so it never overwrites the `.next` that your running app serves |
+
+Safety, all checked before anything starts (`tests/e2e-real/support/live-data-safety-guard.ts`): the run folder must be under the OS temp folder and must not overlap your data folder. The run refuses to start while your app runs a `catalog`, `scan`, `check`, `season`, `members` or `holidays` job (two tools must not scan the site at once) and, without `E2E_REAL_STRICT=1`, when `data/logs/rate_limits.log` shows an HTTP 429 in the last 15 minutes. Then one read-only GET of a collection page (same User-Agent and Cloudflare header as the app, never retried) tells whether the site answers or blocks; a block marks every `@network` spec for skipping (failing in strict mode). The copy is a `VACUUM INTO` snapshot of the live file taken on a read-only connection, with its queued and running jobs cancelled and its worker lock cleared. The app and the worker start on a free port of 127.0.0.1, never on 3000, and both preload an egress guard that refuses every connection to a host outside the list above; a refused connection fails the test that caused it. The browser may reach this machine, lovepop.com, the Shopify CDN and Google Fonts only.
+
+Load on lovepop.com, at the app's own pace (2 requests a second): one preflight, one `products.json` per candidate collection (a dozen at most), then per scanned collection one grid read, one `products.json` and one request per product page. Measured on 2026-12-03 with the automatic choice (collections of 64 and 3 products): about 100 requests and 2 minutes for the scan specs, 2.6 minutes for the whole suite without the build. On an HTTP 429 the app waits and retries once, then gives up: the spec is skipped (failed in strict mode) and no later spec talks to the site.
+
+Where the sensitive data is: the copy holds Odoo prices and internal data. It lives only in `pdp-e2e-real-*` under the OS temp folder, deleted at the end of the run (also when the setup fails) unless `E2E_KEEP_RUN_DIR=1`. The reports (`playwright-report-real/`, `test-results-real/`, which also holds the copy of the Odoo export) are git-ignored; delete them when you are done. The Cloudflare header value is read from `.env.local`, sent over https only and never printed.
 
 ## Measurements in a real browser
 
