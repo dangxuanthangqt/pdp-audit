@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { EnumSelect } from '../fields/enum-select';
+import { ALIGNED_FIELD_ROWS } from '../fields/aligned-field-rows';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -23,7 +24,7 @@ export function TitleKeywordsFields({ form, onChange, info }: UnitFormProps<Titl
       >
         {(row, update) => (
           <div className="flex flex-col gap-3">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className={`grid gap-3 sm:grid-cols-2 ${ALIGNED_FIELD_ROWS}`}>
               <TextField template="title_edge_cases[].keyword" label={t('keyword')} value={row.keyword} onChange={(keyword) => update({ keyword })} />
               <EnumSelect template="title_edge_cases[].status" label={t('status')} value={row.status} onChange={(status) => update({ status })} choices={statuses} empty={t('statusNone')} />
             </div>

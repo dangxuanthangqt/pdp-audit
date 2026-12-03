@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { NumberField } from '../fields/number-field';
+import { ALIGNED_FIELD_ROWS } from '../fields/aligned-field-rows';
 import { ListEditor } from '../fields/keyed-list-table';
 import { newRid } from '../profile/form-primitives';
 import { OccasionRowFields } from './occasion-row-fields';
@@ -24,7 +25,7 @@ export function SeasonsFields({ form, onChange }: UnitFormProps<SeasonsForm>) {
   return (
     <>
       <Panel title={t('numbersTitle')} id="shared-edit-season-numbers">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${ALIGNED_FIELD_ROWS}`}>
           <NumberField integer template="lookahead_days" label={t('lookaheadDays')} hint={t('lookaheadDaysHint')} value={form.lookaheadDays} onChange={(lookaheadDays) => onChange({ lookaheadDays })} />
           <NumberField template="membership_max_age_hours" label={t('membershipMaxAgeHours')} hint={t('membershipMaxAgeHoursHint')} value={form.membershipMaxAgeHours} onChange={(membershipMaxAgeHours) => onChange({ membershipMaxAgeHours })} />
           <NumberField template="calendar_max_age_days" label={t('calendarMaxAgeDays')} hint={t('calendarMaxAgeDaysHint')} value={form.calendarMaxAgeDays} onChange={(calendarMaxAgeDays) => onChange({ calendarMaxAgeDays })} />

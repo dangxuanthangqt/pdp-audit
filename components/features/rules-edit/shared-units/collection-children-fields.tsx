@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { formatInteger } from '@/i18n/format-integer';
+import { ALIGNED_FIELD_ROWS } from '../fields/aligned-field-rows';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -20,7 +21,7 @@ function ChildrenList({ parent, update }: { parent: ParentRow; update: (patch: P
     >
       {(row, change) => (
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className={`grid gap-3 sm:grid-cols-2 ${ALIGNED_FIELD_ROWS}`}>
             <TextField template="parents[].children[].handle" label={t('handle')} value={row.handle} onChange={(handle) => change({ handle })} />
             <TextField template="parents[].children[].label" label={t('label')} value={row.label} onChange={(label) => change({ label })} />
           </div>

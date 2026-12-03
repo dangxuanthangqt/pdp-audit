@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
+import { ALIGNED_FIELD_ROWS } from '../fields/aligned-field-rows';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -26,7 +27,7 @@ export function NamingFields({ form, onChange }: UnitFormProps<NamingForm>) {
         >
           {(row, update) => (
             <div className="flex flex-col gap-3">
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className={`grid gap-3 sm:grid-cols-2 ${ALIGNED_FIELD_ROWS}`}>
                 <TextField template="trademarks[].word" label={t('word')} value={row.word} onChange={(word) => update({ word })} />
                 <TextField template="trademarks[].form" label={t('form')} value={row.form} onChange={(next) => update({ form: next })} />
               </div>
