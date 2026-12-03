@@ -31,6 +31,8 @@ Bản cho người dùng cuối: `README.md`. Bản cho dev (clone, test, E2E): 
 
 ## 2. Lấy code và cài
 
+**Windows: clone vào đường dẫn ngắn** (ví dụ `C:\pdp-audit`, không đặt trong thư mục lồng sâu). Repo có file fixture tên rất dài, nên ở đường dẫn sâu `git clone` báo `Filename too long`. Nếu đã gặp: xoá bản clone hỏng, chạy `git config --global core.longpaths true` (cách này chưa được thử trực tiếp; cách chắc chắn là clone vào đường dẫn ngắn), rồi clone lại. Chỉ truyền `-c core.longpaths=true` lúc clone thì chưa đủ: clone qua được nhưng các lệnh `git` sau đó vẫn không đọc được 8 file đó, `git status` báo chúng bị sửa. Đó chỉ là fixture test, không ảnh hưởng chạy production.
+
 ```bash
 git clone https://github.com/dangxuanthangqt/pdp-audit.git
 cd pdp-audit            # mọi lệnh sau chạy trong thư mục này
@@ -141,7 +143,7 @@ curl -s http://127.0.0.1:3000/api/health
 # kỳ vọng: {"ok":true,"db":{"journalMode":"wal"},"jobs":{"queued":0,"running":0}}
 ```
 
-(Đổi 3000 nếu có `PDP_PORT`.) Trong log của `start:all`, kỳ vọng thấy theo thứ tự: `Database ready (migrations applied): ...`, một dòng `Rules: ...` (như mục 4.2), `worker| ... rules present in the database`, `web   | ✓ Ready`, `start | PDP Audit is ready at http://127.0.0.1:<cổng>`. Nếu thấy `Another worker is already running`: một cửa sổ khác còn mở; nếu chắc chắn không còn, chạy `npm run worker:unlock` (thêm `-- --force` chỉ khi chắc chắn). Launcher thấy app đang chạy sẵn trên cổng đó thì không chạy lần hai, chỉ báo `already running`.
+(Đổi 3000 nếu có `PDP_PORT`.) Trong log của `start:all`, kỳ vọng thấy `Database ready (migrations applied): ...` rồi một dòng `Rules: ...` (như mục 4.2) **trước tiên**; sau đó cả bốn dòng `web   | ✓ Ready`, `worker| ... starting, database ...`, `worker| ... rules present in the database` và `start | PDP Audit is ready at http://127.0.0.1:<cổng>`. Bốn dòng sau xen kẽ nhau, thứ tự giữa chúng không cố định: chỉ cần đủ cả bốn. Nếu thấy `Another worker is already running`: một cửa sổ khác còn mở; nếu chắc chắn không còn, chạy `npm run worker:unlock` (thêm `-- --force` chỉ khi chắc chắn). Launcher thấy app đang chạy sẵn trên cổng đó thì không chạy lần hai, chỉ báo `already running`.
 
 Nếu `/api/health` không `ok` trong 60 giây: đọc log `web`, kiểm tra cổng bận (đặt `PDP_PORT`), kiểm tra `data/` có ghi được không.
 
@@ -172,4 +174,16 @@ Sau khi `start.ts` tự chạy `db:migrate --require-rules` (cùng ngày, nhánh
 | `start.ts` với seed hỏng, DB mới | `The database is not ready (exit code 1): nothing was started`, exit 1, không tiến trình nào được mở |
 | `start.ts` với seed tốt, DB mới | dòng `Rules: empty database filled ...` hiện **trước** khi worker và web được spawn; worker chỉ còn báo `rules present in the database` |
 
-**Chưa kiểm chứng**: `npm ci` và `npm run build` từ đầu trên máy sạch (chạy trên `node_modules` và `.next` sẵn có; lần thử cuối của `start.ts` dùng `BUILD_ID` giả nên web không lên, chỉ kiểm thứ tự seed), test `db:migrate --require-rules` với seed hỏng trong `rules-at-process-start.test.ts` (cần symlink, Windows máy này không cho: chỉ chạy được trên CI hoặc máy bật Developer Mode; hành vi đã kiểm tay như bảng trên), macOS và Linux, chạy qua trình quản lý tiến trình, scan online thật (cần header Cloudflare).
+Chạy cả runbook trên bản clone sạch (cùng ngày, `main` ở `fa33ff4`, Windows 11, Node v24.23.0, clone vào đường dẫn ngắn, `data/` chưa tồn tại, `PDP_PORT=3197`):
+
+| Việc | Kết quả |
+|---|---|
+| `git status --short rules`, đọc seed | không in gì; `pdp-audit-rules full 80` |
+| `npm ci` | 642 gói, khoảng 2 phút, exit 0 |
+| `db:migrate` | `Rules: empty database filled from rules/rules-seed.json (80 change(s), rules version 1).` |
+| `rules:export` rồi so với seed | exit 0; `80 80 true` |
+| `npm run build` | exit 0, khoảng 35 giây |
+| `npm run start:all -- --no-browser` | `/api/health` ok sau khoảng 2 giây; `/`, `/rules`, `/rules/catalog`, `/collections`, `/sources` đều trả 200; worker báo `rules present in the database`; tắt web thì worker dừng êm |
+| Clone vào đường dẫn sâu (thư mục lồng sâu) | `Filename too long` (xem mục 2) |
+
+**Chưa kiểm chứng**: test `db:migrate --require-rules` với seed hỏng trong `rules-at-process-start.test.ts` (cần symlink, Windows máy này không cho: chỉ chạy được trên CI hoặc máy bật Developer Mode; hành vi đã kiểm tay như bảng trên), macOS và Linux, chạy qua trình quản lý tiến trình, scan online thật (cần header Cloudflare).
