@@ -44,7 +44,7 @@
   "CONFIGURATION_WITHOUT_PROFILE": "Cấu hình Odoo này chưa có hồ sơ sản phẩm.",
   "SEMANTIC_PRICE_JUMP": "Giá này khác giá cũ hơn một nửa, hoặc bằng 0. Kiểm lại xem có gõ thừa hay thiếu số 0 không.",
   "SEMANTIC_THRESHOLD_JUMP": "Mức này đổi hơn một nửa so với mức cũ, nên nhiều sản phẩm có thể đổi kết quả. Kiểm lại xem có đúng ý không.",
-  "SEMANTIC_KEYWORD_SHORT": "Từ khoá này rất ngắn (3 chữ trở xuống) nên dễ khớp nhầm nhiều sản phẩm. Kiểm lại xem có khớp nhầm không.",
+  "SEMANTIC_KEYWORD_SHORT": "Từ khoá này rất ngắn (3 ký tự trở xuống) nên dễ khớp nhầm nhiều sản phẩm. Kiểm lại xem có khớp nhầm không.",
   "RULE_FILE_FORMAT_TOO_NEW": "Tệp này do bản app mới hơn tạo ra. Cập nhật app rồi nhập lại.",
   "RULE_FILE_INVALID": "Tệp không đúng dạng tệp quy tắc, hoặc có mục bị lặp hay mâu thuẫn.",
   "RULES_SEED_INVALID": "Bộ quy tắc gốc dùng để khởi tạo không đọc được.",

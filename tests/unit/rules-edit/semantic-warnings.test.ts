@@ -79,6 +79,52 @@ describe('SEMANTIC_KEYWORD_SHORT', () => {
   });
 });
 
+describe('what the review found: shapes of the real difference', () => {
+  const seasons = (leaves: UnitDiff['leaves']) => diff('shared/seasons', leaves, 'seasons');
+  const EASTER = 'occasions[occasion=Easter]';
+  const decided = { value: 'ab', decision: { decided_by: 'Vi', source: 's', decided_on: '2026-12-03' } };
+
+  it('a keyword written with its decision ({ value, decision }) counts like a plain one; moving words between the two forms adds none', () => {
+    expect(codes(semanticWarnings(seasons([{ path: `${EASTER}.keywords[=ab]`, old: undefined, new: decided }])))).toHaveLength(1);
+    expect(semanticWarnings(seasons([{ path: `${EASTER}.keywords`, old: ['ab', 'eggs'], new: [decided, 'eggs'] }]))).toEqual([]);
+    expect(codes(semanticWarnings(seasons([{ path: `${EASTER}.keywords`, old: [decided], new: ['ab', 'cd'] }])))).toHaveLength(1); // only "cd" is new
+  });
+
+  it('a note on the decision of a keyword is not read as a keyword', () => {
+    expect(semanticWarnings(seasons([{ path: `${EASTER}.keywords[=ab].decision.note`, old: undefined, new: 'ok' }]))).toEqual([]);
+  });
+
+  it('an element whose key was edited (removed + added) does not re-flag the short keywords it already had', () => {
+    const before = { occasion: 'Eid', keywords: ['eid', 'feast'] };
+    const after = { occasion: 'Eid al-Fitr', keywords: ['eid', 'feast'] };
+    expect(semanticWarnings(seasons([
+      { path: 'occasions[occasion=Eid]', old: before, new: undefined },
+      { path: 'occasions[occasion=Eid al-Fitr]', old: undefined, new: after },
+    ]))).toEqual([]);
+    // a short keyword that is really new in the renamed element is still said
+    expect(codes(semanticWarnings(seasons([
+      { path: 'occasions[occasion=Eid]', old: before, new: undefined },
+      { path: 'occasions[occasion=Eid al-Fitr]', old: undefined, new: { ...after, keywords: ['eid', 'feast', 'id'] } },
+    ])))).toHaveLength(1);
+  });
+
+  it('a price element that is added (a new pack, a re-keyed one) is judged for 0, and only for 0', () => {
+    const pack = (price: number) => diff(CARD, [{ path: 'price.packs[size=6]', old: undefined, new: { name: 'Six', size: 6, non_license: price, license: 20 } }]);
+    expect(codes(semanticWarnings(pack(0)))).toEqual([`${SEMANTIC_PRICE_JUMP} ${CARD} › price.packs[size=6]`]);
+    expect(semanticWarnings(pack(40))).toEqual([]);
+    const variant = (price: number) => diff(CARD, [{ path: 'price.title_variants[keyword=Disney]', old: undefined, new: { keyword: 'Disney', name: 'Disney', prices: { non_license: price } } }]);
+    expect(codes(semanticWarnings(variant(0)))).toHaveLength(1);
+    expect(semanticWarnings(variant(17))).toEqual([]);
+  });
+
+  it('a price made 0 from "unknown" is said; a number turned into an old / new pair is compared part by part', () => {
+    expect(codes(semanticWarnings(diff(CARD, [{ path: 'price.prices.license', old: 'unknown', new: 0 }])))).toHaveLength(1);
+    expect(semanticWarnings(diff(CARD, [{ path: 'price.prices.license', old: 'not-sold', new: 17 }]))).toEqual([]);
+    expect(codes(semanticWarnings(diff(CARD, [{ path: 'price.prices.non_license', old: 15, new: { old: 15, new: 500 } }])))).toHaveLength(1);
+    expect(semanticWarnings(diff(CARD, [{ path: 'price.prices.non_license', old: 15, new: { old: 15, new: 16 } }]))).toEqual([]);
+  });
+});
+
 describe('through prepareRuleChange', () => {
   const unit = (key: string, value: unknown) => prepareRuleChange(realRuleSet(), { kind: 'unit', unit: key, value });
   const card = () => {
@@ -121,7 +167,17 @@ describe('through prepareRuleChange', () => {
 
   it('importing the real rules file as it is adds no semantic warning (nothing in it changed)', () => {
     const res = prepareRuleChange(realRuleSet(), { kind: 'file', text: realFileText(), fileName: 'rules.json' });
+    expect(res.diff).toEqual([]); // nothing changed, so nothing is judged: the claim holds because of the difference, not the rules
     expect(semantic(res.warnings)).toEqual([]);
     expect(res.canApply).toBe(true);
+  });
+
+  it('renaming an occasion that carries short keywords of its own (the real rules have eid, mom, dad) says nothing about them', () => {
+    const edited = structuredClone(realModel().shared.seasons);
+    const occasion = edited.occasions.find((o) => o.keywords?.some((w) => (typeof w === 'string' ? w : w.value).length <= 3))!;
+    occasion.occasion = `${occasion.occasion} (renamed)`;
+    const res = unit('shared/seasons', edited);
+    expect(res.diff[0]!.leaves.length).toBeGreaterThan(1); // removed + added, not a plain edit
+    expect(semantic(res.warnings)).toEqual([]);
   });
 });

@@ -45,6 +45,9 @@ Cảnh báo (vi/en qua `ruleIssues.*`):
 - Giá: lá có đuôi `non_license` / `license` / `old` / `new` dưới `price.`; giá mới là số, hoặc cặp `{old,new}` so từng phần. Giá thành `not-sold` / `unknown` hay bị xoá thì không cảnh báo (người dùng chủ ý).
 - Từ khoá: chỉ từ **mới thêm** vào `occasions[].keywords` / `exclude_keywords`, `title_edge_cases[].keyword`, `price.title_variants[].keyword`.
 - Chuyển lại giá cũ bằng "Hoàn tác" cũng có thể ra cảnh báo nếu đổi > 50 % (chấp nhận).
+- Phần tử đổi khoá (gói đổi cỡ, dịp lễ đổi tên) trong khác biệt là "một phần tử bị xoá + một phần tử mới": từ khoá cũ của nó không bị coi là mới; giá của phần tử mới chỉ bị xét "= 0" (không so với giá cũ của phần tử đã xoá).
+- Từ khoá viết dạng `{ value, decision }` được tính như chữ thường.
+- **Khoảng trống đã biết** (chấp nhận, không chặn gì): khi cả danh sách đổi thứ tự hoặc có khoá lặp, khác biệt chỉ có MỘT lá cho cả danh sách nên từ khoá mới thêm cùng lúc có thể bị sót; `old_sku_max` đổi về 0 và ngưỡng mới thêm chưa có giá trị cũ thì không cảnh báo; câu cảnh báo không nêu số/chữ cụ thể (dòng kỹ thuật bên dưới có).
 
 ## Success Criteria
 3 cảnh báo đúng; nhập `rules-seed.json` nguyên trạng ra 0 cảnh báo mới (không ồn); parity xanh.

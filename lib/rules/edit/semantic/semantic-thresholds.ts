@@ -4,7 +4,7 @@
 /** A price or a shared number that moved by MORE than this share of its old value is worth a second look (0.5 = half). */
 export const JUMP_RATIO = 0.5;
 
-/** A keyword of this many characters or fewer (trimmed) matches too much to be added without a second look. */
+/** A keyword of this many characters or fewer (trimmed) matches too much to be added without a second look. The sentence of SEMANTIC_KEYWORD_SHORT (messages/{vi,en}/rule-issues.json) says "3": change both together. */
 export const SHORT_KEYWORD_MAX_LENGTH = 3;
 
 /** The numbers of shared/thresholds the jump warning looks at (the other fields of the unit are not numbers of this kind). */
