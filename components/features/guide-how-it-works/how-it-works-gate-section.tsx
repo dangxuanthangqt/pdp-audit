@@ -1,5 +1,6 @@
 import { TEXT } from '@/components/features/guide-rule-file/rule-file-guide-layout';
 import { Panel } from '@/components/features/shared/panel';
+import { HowItWorksGateDiagram } from './how-it-works-gate-diagram';
 import { howItWorksText } from './how-it-works-guide-text';
 import { HowItWorksTable } from './how-it-works-table';
 
@@ -12,6 +13,7 @@ export async function HowItWorksGateSection() {
   return (
     <Panel id="gate" title={t.text('parts.gate')}>
       <p className={TEXT}>{t.rich('gate.intro')}</p>
+      <HowItWorksGateDiagram />
       <HowItWorksTable
         caption={t.text('gate.caption')}
         head={[t.text('gate.head.question'), t.text('gate.head.result')]}

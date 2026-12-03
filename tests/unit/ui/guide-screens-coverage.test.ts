@@ -70,7 +70,8 @@ const anchorsOf = (spec: GuideScreenSpec) => new Set(guideAnchorIds(spec));
 
 describe('per-screen guide coverage', () => {
   it('every page of the app is explained by one guide page, and every listed route exists', () => {
-    const routes = pageFiles(PAGES_DIR).filter((f) => !routeOf(f).startsWith('/guide') && !isRedirectOnly(f)).map((f) => routeOf(f).replace(/^\/$/, '/'));
+    // /how-it-works is documentation like /guide (how checks work), not a screen to explain.
+    const routes = pageFiles(PAGES_DIR).filter((f) => !routeOf(f).startsWith('/guide') && routeOf(f) !== '/how-it-works' && !isRedirectOnly(f)).map((f) => routeOf(f).replace(/^\/$/, '/'));
     const listed = Object.values(GUIDE_SCREEN_PAGES).flatMap((p) => p.routes);
     expect(routes.filter((r) => !listed.includes(r)), 'pages without a guide page').toEqual([]);
     expect(listed.filter((r) => !routes.includes(r)), 'routes in the registry that are not pages').toEqual([]);

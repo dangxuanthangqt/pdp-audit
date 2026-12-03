@@ -199,10 +199,147 @@
     "lifecycle": {
       "label": "Vòng đời một sản phẩm",
       "unchecked": "Chưa kiểm tra",
-      "checked": "Kiểm tra",
-      "reviewed": "Review",
+      "checked": "Đã kiểm tra",
+      "reviewed": "Đã review",
       "done": "Done",
       "reopened": "Nội dung đổi: mở lại, kiểm tra lại"
+    }
+  },
+  "diagrams": {
+    "yes": "Có",
+    "no": "Không",
+    "overview": {
+      "label": "Từ dữ liệu đến kết quả của một sản phẩm",
+      "note": "Web và Odoo ghép theo SKU. Quy tắc không ghép mà được tra theo loại sản phẩm (lấy từ Odoo). Ảnh được Claude Code chấm riêng rồi vào cùng bảng kết quả.",
+      "aria": "Từ ba nguồn dữ liệu đến trạng thái của một sản phẩm: ghép theo SKU, ba câu hỏi đầu, chấm giá, tên, mô tả, trạng thái từng mục, trạng thái sản phẩm, review và Done",
+      "web": "Giá, tên, mô tả, ảnh",
+      "odoo": "Loại, giá bán, bản quyền",
+      "rules": "Giá chuẩn, mẫu tên",
+      "match": "Ghép web và Odoo theo SKU, khớp từng ký tự",
+      "gate": {
+        "title": "Ba câu hỏi đầu",
+        "l1": "Không audit?",
+        "l2": "Flash Sale?",
+        "l3": "Thiếu Odoo?"
+      },
+      "checks": {
+        "title": "Chấm lần lượt",
+        "l1": "Giá → Tên → Mô tả",
+        "l2": "theo quy tắc của loại"
+      },
+      "rows": {
+        "title": "Trạng thái từng mục",
+        "l1": "Mỗi mục một trong",
+        "l2": "sáu trạng thái"
+      },
+      "product": {
+        "title": "Trạng thái sản phẩm",
+        "l1": "Lấy mục nặng nhất",
+        "l2": "trong các mục"
+      },
+      "review": {
+        "title": "Review và Done",
+        "l1": "Người xem rồi",
+        "l2": "chốt kết quả"
+      },
+      "stop": "Trúng thì dừng",
+      "stopArrow": "nếu trúng",
+      "rulesArrow": "tra đáp án theo loại",
+      "image": {
+        "title": "Ảnh",
+        "sub": "Claude Code chấm riêng"
+      },
+      "imageArrow": "vào cùng bảng"
+    },
+    "gate": {
+      "label": "Ba câu hỏi, theo thứ tự",
+      "note": "Câu nào trúng thì dừng ngay với kết quả của câu đó, không xét câu sau. Không câu nào trúng mới đến bước so sánh.",
+      "aria": "Ba câu hỏi trước khi so sánh, theo thứ tự: loại không audit, Flash Sale, SKU không có trong Odoo. Câu nào trúng thì dừng với kết quả riêng.",
+      "q1": {
+        "l1": "Loại sản phẩm nằm trong",
+        "l2": "danh sách không audit?",
+        "sub": "Subscription Pack, Service-Other, Unassigned…"
+      },
+      "q2": {
+        "l1": "Trang sản phẩm có",
+        "l2": "huy hiệu Flash Sale?",
+        "sub": "Giá khuyến mãi không có quy tắc"
+      },
+      "q3": {
+        "l1": "SKU không có trong",
+        "l2": "file Odoo?",
+        "sub": "Chưa biết SKU thuộc loại nào"
+      },
+      "r1": "Mọi mục giá, tên, mô tả và ảnh",
+      "r2": "Năm mục giá",
+      "r2note": "Tên và mô tả vẫn được kiểm tra",
+      "r3b": "Các mục khác cần Odoo",
+      "r3note": "Phần không cần Odoo vẫn chạy",
+      "afterTitle": "Không câu nào trúng",
+      "afterBody": "So giá, tên, mô tả như bình thường"
+    },
+    "price": {
+      "label": "Các bước so giá",
+      "note": "Ba lý do khiến giá không so được, rồi bốn kết quả khi so được. SKU cũ là SKU có phần số không vượt ngưỡng SKU cũ ở Cấu hình chung.",
+      "aria": "Cách so giá: ba lý do dừng (nhiều biến thể, không đọc được giá, thiếu hồ sơ), rồi so giá trên web với giá chuẩn: bằng thì đạt, cao hơn thì lỗi, thấp hơn thì tùy tuổi SKU",
+      "q1": {
+        "l1": "Sản phẩm có hơn",
+        "l2": "một biến thể?",
+        "note": "Người xem tự quyết"
+      },
+      "q2": {
+        "l1": "Không đọc được giá",
+        "l2": "bán trên web?",
+        "note": "Người xem tự quyết"
+      },
+      "q3": {
+        "l1": "Loại chưa có hồ sơ, hoặc",
+        "l2": "hồ sơ chưa có giá?",
+        "note": "Thêm hồ sơ ở trang Quy tắc, rồi kiểm tra lại"
+      },
+      "compare": {
+        "l1": "So giá bán trên web",
+        "l2": "với giá chuẩn của loại",
+        "sub": "Giá chuẩn lấy từ hồ sơ; so đến từng cent"
+      },
+      "b1": {
+        "label": "Bằng giá chuẩn"
+      },
+      "b2": {
+        "label": "Cao hơn giá chuẩn",
+        "sub": "Ví dụ: chuẩn $13, web hiện $15"
+      },
+      "b3": {
+        "label": "Thấp hơn, SKU cũ",
+        "sub": "Cũ: số SKU không quá ngưỡng ở Cấu hình chung"
+      },
+      "b4": {
+        "label": "Thấp hơn, SKU mới / chưa rõ tuổi",
+        "sub": "Người xem: có trong danh sách giảm giá?"
+      }
+    },
+    "rollup": {
+      "label": "Trạng thái sản phẩm là trạng thái nặng nhất của các mục",
+      "note": "Hàng được viền là mục quyết định trạng thái chung. Thứ tự dưới cùng là thứ tự app dùng để chọn mục nặng nhất.",
+      "aria": "Trạng thái của sản phẩm là trạng thái nặng nhất trong các mục. Hai ví dụ: ảnh chưa kiểm tra thì sản phẩm Chờ xử lý, tên sai mẫu thì sản phẩm Lỗi",
+      "caseA": "Đạt ba mục, ảnh chưa kiểm tra",
+      "caseB": "Tên sai mẫu, ảnh chưa kiểm tra",
+      "rows": {
+        "price": "Giá",
+        "name": "Tên",
+        "description": "Mô tả",
+        "image": "Ảnh"
+      },
+      "worst": "nặng nhất thắng",
+      "product": "Sản phẩm",
+      "order": "Thứ tự mức nặng, từ nặng nhất đến nhẹ nhất"
+    },
+    "lifecycle": {
+      "note": "Review độc lập với trạng thái kiểm tra. Done chụp lại nội dung; nội dung đổi thì sản phẩm tự mở lại.",
+      "aria": "Vòng đời một sản phẩm: chưa kiểm tra, đã kiểm tra, đã review, Done; khi nội dung đổi thì Done tự mở lại và quay về kiểm tra",
+      "check": "Kiểm tra",
+      "review": "Người xem",
+      "done": "Bấm Done"
     }
   }
 }

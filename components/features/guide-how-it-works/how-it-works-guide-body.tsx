@@ -14,15 +14,15 @@ import { HowItWorksStatusesSection } from './how-it-works-statuses-section';
 export const HOW_IT_WORKS_GUIDE_PARTS = ['sources', 'run', 'gate', 'price', 'name', 'description', 'statuses', 'review'] as const;
 
 /**
- * /guide/how-it-works: how the app compares a product and grades it, for the people who read the results. A reading page
- * like /guide/rule-file (same column, same contents rail). Fixed text, no database; the business rules it summarises are
+ * /how-it-works: how the app compares a product and grades it, for the people who read the results. A reading page
+ * like /guide/rule-file (same column, same contents rail), but a menu item of its own. Fixed text, no database; the business rules it summarises are
  * specified in docs/spec, which stays the reference when the two disagree.
  */
 export async function HowItWorksGuideBody() {
   const t = await getTranslations('guideHowItWorks');
   const sections = await getTranslations('shell.sections');
   const toc = HOW_IT_WORKS_GUIDE_PARTS.map((part) => ({ id: part, label: t(`parts.${part}`) }));
-  const crumbs = [{ label: sections('dashboard'), href: '/' }, { label: sections('guide'), href: '/guide' }, { label: t('title') }];
+  const crumbs = [{ label: sections('dashboard'), href: '/' }, { label: t('title') }];
   return (
     <div className={GUIDE_PAGE_COLUMNS}>
       <div className="flex min-w-0 flex-col gap-4">

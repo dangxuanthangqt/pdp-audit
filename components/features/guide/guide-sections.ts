@@ -22,8 +22,8 @@ const ODOO_UPLOAD: GuideTarget = { href: '/sources#odoo-upload', section: 'sourc
 const COLLECTIONS: GuideTarget = { href: '/collections', section: 'collections' };
 const RULES_HISTORY: GuideTarget = { href: '/rules/history', section: 'rules', tab: 'history' };
 
-/** /guide/how-it-works: how the app compares a product and grades it. */
-export const HOW_IT_WORKS_GUIDE_ROUTE = '/guide/how-it-works';
+/** /how-it-works: how the app compares a product and grades it (a menu page of its own, linked from /guide). */
+export const HOW_IT_WORKS_GUIDE_ROUTE = '/how-it-works';
 
 /** The four parts of the page, in order; the id is both the anchor and the key under `guide.toc`. */
 export const GUIDE_PARTS = ['workflow', 'screens', 'glossary', 'troubleshooting'] as const;

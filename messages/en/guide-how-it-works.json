@@ -204,5 +204,142 @@
       "done": "Done",
       "reopened": "Content changed: reopened and checked again"
     }
+  },
+  "diagrams": {
+    "yes": "Yes",
+    "no": "No",
+    "overview": {
+      "label": "From data to the result of one product",
+      "note": "The site and Odoo are matched by SKU. Rules are not matched but looked up by product type (taken from Odoo). Images are graded separately by Claude Code and land in the same results.",
+      "aria": "From three data sources to the status of one product: match by SKU, the first three questions, grade price, name and description, a status per row, the product status, review and Done",
+      "web": "Price, name, description, images",
+      "odoo": "Type, selling price, license",
+      "rules": "Reference price, name pattern",
+      "match": "Match the site and Odoo by SKU, character for character",
+      "gate": {
+        "title": "Pre-checks",
+        "l1": "Not audited?",
+        "l2": "Flash Sale?",
+        "l3": "Not in Odoo?"
+      },
+      "checks": {
+        "title": "Grade in turn",
+        "l1": "Price, name, description",
+        "l2": "by the type's rules"
+      },
+      "rows": {
+        "title": "A status per row",
+        "l1": "Each row gets one",
+        "l2": "of six statuses"
+      },
+      "product": {
+        "title": "Product status",
+        "l1": "The worst row",
+        "l2": "wins"
+      },
+      "review": {
+        "title": "Review and Done",
+        "l1": "A person reads",
+        "l2": "and signs off"
+      },
+      "stop": "A hit stops",
+      "stopArrow": "if it hits",
+      "rulesArrow": "look up the answer by type",
+      "image": {
+        "title": "Images",
+        "sub": "Graded by Claude Code"
+      },
+      "imageArrow": "same results"
+    },
+    "gate": {
+      "label": "Three questions, in order",
+      "note": "The first question that matches stops there with its own result; the later ones are not asked. Only when none matches does the comparison start.",
+      "aria": "Three questions before any comparison, in order: a type that is not audited, Flash Sale, an SKU missing from Odoo. The first one that matches stops with its own result.",
+      "q1": {
+        "l1": "Is the product type on the",
+        "l2": "not-audited list?",
+        "sub": "Subscription Pack, Service-Other, Unassigned…"
+      },
+      "q2": {
+        "l1": "Does the product page",
+        "l2": "show a Flash Sale badge?",
+        "sub": "A sale price has no rule"
+      },
+      "q3": {
+        "l1": "Is the SKU missing from",
+        "l2": "the Odoo file?",
+        "sub": "The product type is unknown"
+      },
+      "r1": "All price, name, description, image rows",
+      "r2": "The five price rows",
+      "r2note": "Name and description are still checked",
+      "r3b": "The other rows that need Odoo",
+      "r3note": "Rows that do not need Odoo still run",
+      "afterTitle": "None of them matches",
+      "afterBody": "Price, name and description are compared as usual"
+    },
+    "price": {
+      "label": "The steps of the price check",
+      "note": "Three reasons the price cannot be compared, then four results when it can. An old SKU is one whose number is within the old-SKU threshold in Shared settings.",
+      "aria": "How the price is checked: three reasons to stop (several variants, no readable price, no profile), then the site price against the reference: equal passes, higher fails, lower depends on the age of the SKU",
+      "q1": {
+        "l1": "Does the product have",
+        "l2": "more than one variant?",
+        "note": "A person decides"
+      },
+      "q2": {
+        "l1": "Could the selling price",
+        "l2": "not be read from the site?",
+        "note": "A person decides"
+      },
+      "q3": {
+        "l1": "Is there no profile for the",
+        "l2": "type, or no price in it?",
+        "note": "Add a profile on the Rules page, then check again"
+      },
+      "compare": {
+        "l1": "Compare the site price",
+        "l2": "with the reference price",
+        "sub": "The reference comes from the profile; compared to the cent"
+      },
+      "b1": {
+        "label": "Equal to the reference"
+      },
+      "b2": {
+        "label": "Higher than the reference",
+        "sub": "Example: expected $13, site shows $15"
+      },
+      "b3": {
+        "label": "Lower, old SKU",
+        "sub": "Old: SKU number within the limit in Shared settings"
+      },
+      "b4": {
+        "label": "Lower, new or unknown-age SKU",
+        "sub": "A person: is it on the discount list?"
+      }
+    },
+    "rollup": {
+      "label": "The status of a product is the worst status among its rows",
+      "note": "The outlined row decides the product's status. The order at the bottom is the one the app uses to pick the worst row.",
+      "aria": "The status of a product is the worst status among its rows. Two examples: with the image not checked the product is Pending, with a name that breaks the pattern it is Fail",
+      "caseA": "Three rows pass, image not checked yet",
+      "caseB": "Name breaks the pattern, image not checked yet",
+      "rows": {
+        "price": "Price",
+        "name": "Name",
+        "description": "Description",
+        "image": "Image"
+      },
+      "worst": "worst wins",
+      "product": "Product",
+      "order": "Severity order, worst first"
+    },
+    "lifecycle": {
+      "note": "Review is separate from the check status. Done takes a snapshot of the content; when it changes, the product reopens.",
+      "aria": "The life of a product: not checked, checked, reviewed, Done; when the content changes a Done product reopens and goes back to checked",
+      "check": "Check",
+      "review": "Review",
+      "done": "Press Done"
+    }
   }
 }

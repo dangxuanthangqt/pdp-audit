@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-// /guide/how-it-works in English: the same page, every sentence from messages/en/guide-how-it-works.json (a missing key
+// /how-it-works in English: the same page, every sentence from messages/en/guide-how-it-works.json (a missing key
 // throws), row keys and Odoo columns unchanged because they are data.
 import { cleanup, render, screen } from '@testing-library/react';
 import { createElement as h } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import HowItWorksGuidePage from '@/app/(pages)/guide/how-it-works/page';
+import HowItWorksGuidePage from '@/app/(pages)/how-it-works/page';
 import { resolveAsyncComponents } from './resolve-server-components';
 
 vi.mock('next-intl/server', async () => {
@@ -18,7 +18,7 @@ vi.mock('next-intl/server', async () => {
 
 afterEach(cleanup);
 
-describe('/guide/how-it-works (English)', () => {
+describe('/how-it-works (English)', () => {
   it('has the English title and parts, and keeps the data names as they are', async () => {
     render(h('div', null, await resolveAsyncComponents(await HowItWorksGuidePage())));
     expect(screen.getAllByRole('heading', { level: 1 }).map((e) => e.textContent)).toEqual(['How the app compares and grades']);

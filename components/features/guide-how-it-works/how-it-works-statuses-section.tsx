@@ -3,6 +3,7 @@ import { Panel } from '@/components/features/shared/panel';
 import { StatusBadge } from '@/components/status/status-badge';
 import { STATUSES } from '@/lib/checks/model';
 import { howItWorksText } from './how-it-works-guide-text';
+import { HowItWorksRollupDiagram } from './how-it-works-rollup-diagram';
 
 /**
  * §7: the six statuses in the app's own severity order (`STATUSES`, most serious first: the product's status is the worst of
@@ -22,6 +23,7 @@ export async function HowItWorksStatusesSection() {
         ))}
       </ol>
       <p className={TEXT}>{t.rich('statuses.worst')}</p>
+      <HowItWorksRollupDiagram />
       <Block title={t.text('statuses.row.title')}>
         <p className={TEXT}>{t.rich('statuses.row.body')}</p>
       </Block>

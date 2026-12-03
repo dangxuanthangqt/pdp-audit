@@ -2,6 +2,7 @@ import { Block, TEXT } from '@/components/features/guide-rule-file/rule-file-gui
 import { codeName } from '@/components/features/guide-rule-file/rule-file-guide-text';
 import { Panel } from '@/components/features/shared/panel';
 import { howItWorksText } from './how-it-works-guide-text';
+import { HowItWorksPriceDiagram } from './how-it-works-price-diagram';
 import { HowItWorksTable } from './how-it-works-table';
 
 /** Why `price` cannot compare, in the order the check stops (docs/spec/02 §4). */
@@ -22,6 +23,7 @@ export async function HowItWorksPriceSection() {
   return (
     <Panel id="price" title={t.text('parts.price')}>
       <p className={TEXT}>{t.rich('price.intro')}</p>
+      <HowItWorksPriceDiagram />
       <Block title={t.text('price.reference.title')}>
         <p className={TEXT}>{t.rich('price.reference.body')}</p>
       </Block>

@@ -24,7 +24,7 @@
       "mismatches": "<b>Sản phẩm lệch nguồn</b>: sản phẩm chỉ có trên trang live, chỉ có trong Shopify, không có trong Odoo, hoặc trùng tên. Bấm tên để mở sản phẩm.",
       "reports": "<b>Báo cáo</b>: tải Excel theo phạm vi (mọi collection đã kiểm tra, một collection, một mùa) và bộ lọc; xem các dòng bị báo <b>Quy tắc sai</b>.",
       "rules": "<b>Quy tắc</b>: xem 4 thẻ <b>Hồ sơ sản phẩm</b>, <b>Danh mục quy tắc</b>, <b>Cấu hình chung</b>, <b>Lịch sử</b>; nút <b>Nhập tệp quy tắc</b> đổi nhiều quy tắc một lần, <b>Sửa</b> và <b>Nhân bản</b> đổi từng hồ sơ; <b>Sửa</b> ở thẻ <b>Cấu hình chung</b> đổi từng nhóm cấu hình.",
-      "howItWorks": "<b>Cách app so sánh và đánh giá</b>: app lấy dữ liệu từ đâu, so giá, tên, mô tả với cái gì, mỗi trạng thái nghĩa là gì, và review, Done ảnh hưởng thế nào tới lần kiểm tra sau.",
+      "howItWorks": "<b>Cách hoạt động</b> (mục riêng ở thanh menu): app lấy dữ liệu từ đâu, so giá, tên, mô tả với cái gì, mỗi trạng thái nghĩa là gì, và review, Done ảnh hưởng thế nào tới lần kiểm tra sau.",
       "ruleFile": "<b>Cách viết tệp</b>: tệp quy tắc gồm những phần nào, tệp mẫu để tải và các lỗi thường gặp.",
       "backup": "<b>Cài đặt</b>: bấm <b>Sao lưu database ngay</b>; app giữ các bản mới nhất. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
     }

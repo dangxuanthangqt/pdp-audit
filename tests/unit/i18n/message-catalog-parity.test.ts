@@ -87,7 +87,7 @@ describe('shapeOf (the checker itself)', () => {
   });
 });
 
-describe('guide catalogs (plan 261201-2156): /guide, the per-screen guide pages, /guide/rule-file and /guide/how-it-works', () => {
+describe('guide catalogs (plan 261201-2156): /guide, the per-screen guide pages, /guide/rule-file and /how-it-works', () => {
   // User decision 02/12: the app will move to a server, so the guide never says how it is started on one PC. And no
   // user-visible text names the old tool or the "1:1" port promise. The reader does not type commands either (phase 06 §4):
   // no command, no localhost, no source file name.
