@@ -18,6 +18,8 @@ describe('import flow: review and apply', () => {
     expect(screen.getByText('Đang chờ tới lượt tính…')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Áp dụng thay đổi…' }).hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('Chờ tính xong ảnh hưởng rồi áp dụng.')).toBeTruthy();
+    // the plain summary sits above the detail and counts the same unit
+    expect(screen.getByRole('heading', { name: 'Tóm tắt' }).nextElementSibling!.textContent).toBe('Sửa 1 hồ sơ sản phẩm');
   });
 
   it('without a reason it says so and sends nothing; with one it applies, then shows Done (no toast, no undo promise) with the way to the History row', async () => {

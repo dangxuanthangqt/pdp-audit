@@ -12,6 +12,7 @@ import { useImpactPoll } from '../review/use-impact-poll';
 import { Button } from '@/components/ui/button';
 import { formatInteger } from '@/i18n/format-integer';
 import type { FlowState } from './import-flow-state';
+import { ImportPlainSummary } from './import-plain-summary';
 import { ImportStepPanel } from './import-step-panel';
 
 interface ImportReviewStepsProps {
@@ -44,6 +45,7 @@ export function ImportReviewSteps({ state, check, focusRef, discarding, discardF
     <>
       <ImportStepPanel step={3} title={t('step.review')} state={t('state.units', { n: summary.total, shown: formatInteger(summary.total) })}>
         <div className="flex flex-col gap-6">
+          <ImportPlainSummary diff={check.diff} />
           <DiffSummary result={check} focusRef={focusRef} onDiscard={onDiscard} discarding={discarding} discardFailed={discardFailed} />
           <ImpactPanel impact={poll.impact} retrying={poll.retrying} onRecheck={onRecheck} rechecking={false} />
         </div>

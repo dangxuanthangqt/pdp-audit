@@ -6,7 +6,7 @@
 - Cảnh báo xoá **đã có**: `import-review-steps.tsx:40` (`removing` khi `scope: full`), `review/confirm-change-dialog.tsx:99-117` (khối "Tệp là bộ đầy đủ: N hồ sơ sẽ bị xóa" + tên, nút xác nhận đỏ "…xóa N"), khoá `rulesEdit.diff.fullRemoves.*`
 
 ## Overview
-P3 · 2h · pending · chạy được ngay. Lib RED trước + một khối trên màn nhập.
+P3 · 2h · code xong (nhánh `usability-phase-14`), còn cổng `evon:ui-ux` · chạy được ngay. Lib RED trước + một khối trên màn nhập.
 
 **Thu gọn 03/12/2026:** cảnh báo xoá khi tệp `full` thiếu hồ sơ đã có sẵn (plan 0025): khối đỏ liệt kê tên + nút xác nhận đỏ có số hồ sơ. Bỏ yêu cầu khối cảnh báo thứ hai và ô tick "Tôi hiểu sẽ xoá N loại". Chỉ còn dòng tóm tắt dễ hiểu.
 
@@ -28,8 +28,10 @@ P3 · 2h · pending · chạy được ngay. Lib RED trước + một khối tr�
 2. Khối tóm tắt; cổng skill ngắn.
 
 ## Todo List
-- [ ] Lib tóm tắt + test
-- [ ] Khối tóm tắt + §9
+- [x] Lib tóm tắt + test (`review/plain-summary-view-model.ts`; đặt cạnh `diff-view-model.ts` vì dùng chung kiểu `UnitDiff`)
+- [x] Khối tóm tắt (`import/import-plain-summary.tsx`, đặt trên `DiffSummary`) + §9 (`imDiff`)
+- [ ] Dòng "M cảnh báo cần xem": chờ phase 11 (chưa có cảnh báo theo nghĩa)
+- [ ] Cổng `evon:ui-ux` + E2E nhập tệp (chưa chạy, thiếu golden DB)
 
 ## Success Criteria
 Tóm tắt khớp số trong khác biệt chi tiết (test); E2E nhập tệp cũ vẫn xanh.

@@ -108,6 +108,15 @@
     "discard": "Bỏ tệp này",
     "discardFailed": "Chưa bỏ được tệp này. Kiểm tra app còn chạy rồi thử lại."
   },
+  "plain": {
+    "heading": "Tóm tắt",
+    "profile": {
+      "added": "{n, plural, other {Thêm {shown} hồ sơ sản phẩm}}",
+      "changed": "{n, plural, other {Sửa {shown} hồ sơ sản phẩm}}",
+      "removed": "{n, plural, other {Xóa {shown} hồ sơ sản phẩm}}"
+    },
+    "shared": "{verb}: {unit} ({n, plural, other {{shown} chỗ đổi}})"
+  },
   "impact": {
     "heading": "Ảnh hưởng tới sản phẩm",
     "basis": "Số này so bộ quy tắc mới với bộ quy tắc đang dùng, không so với kết quả đang lưu. Kết quả trên các màn hình chỉ đổi theo sau khi kiểm tra lại.",

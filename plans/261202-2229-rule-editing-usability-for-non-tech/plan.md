@@ -34,7 +34,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | pending |
 | 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | code xong trên nhánh `usability-phase-12`; còn E2E (đã viết, chưa chạy) + xem giao diện |
 | 13 | [Tải từng phần + "Sao chép cho AI"](phase-13-per-part-download-and-copy-for-ai.md) (8h) | **hoãn** (câu hỏi mở 6) |
-| 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | pending |
+| 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | code xong trên nhánh `usability-phase-14`; còn xem giao diện |
 | 15 | [Hướng dẫn "Cách nhờ AI sửa quy tắc"](phase-15-guide-how-to-ask-ai-to-edit-rules.md) (4h) | **hoãn** (theo 13) |
 | 16 | [Tài liệu + quét E2E/axe](phase-16-docs-and-e2e-axe-sweep.md) (P3 · 4h; chờ các phase còn lại) | pending · cần bản golden hợp lệ |
 | 17 | [Khai báo một nơi cho mỗi cài đặt](phase-17-setting-registry-and-guard-tests.md) (12h) | **ra khỏi plan** → nợ kỹ thuật |

@@ -108,6 +108,15 @@
     "discard": "Discard this file",
     "discardFailed": "The file could not be discarded yet. Check the app is still running and try again."
   },
+  "plain": {
+    "heading": "In short",
+    "profile": {
+      "added": "{n, plural, one {Added {shown} product profile} other {Added {shown} product profiles}}",
+      "changed": "{n, plural, one {Changed {shown} product profile} other {Changed {shown} product profiles}}",
+      "removed": "{n, plural, one {Deleted {shown} product profile} other {Deleted {shown} product profiles}}"
+    },
+    "shared": "{verb}: {unit} ({n, plural, one {{shown} place} other {{shown} places}})"
+  },
   "impact": {
     "heading": "Effect on products",
     "basis": "This compares the new rules with the rules in use now, not with the results currently stored. Results on the screens only follow after a new check.",
