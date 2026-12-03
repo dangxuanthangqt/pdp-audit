@@ -1,7 +1,9 @@
 {
   "entry": {
     "edit": "Sửa",
-    "editLabel": "Sửa {name}"
+    "editLabel": "Sửa {name}",
+    "settings": "Cài đặt",
+    "settingsLabel": "Cài đặt {name}"
   },
   "page": {
     "title": "Sửa cấu hình chung",

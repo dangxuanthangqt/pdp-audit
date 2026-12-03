@@ -1,7 +1,9 @@
 {
   "entry": {
     "edit": "Edit",
-    "editLabel": "Edit {name}"
+    "editLabel": "Edit {name}",
+    "settings": "Settings",
+    "settingsLabel": "Settings: {name}"
   },
   "page": {
     "title": "Edit shared settings",

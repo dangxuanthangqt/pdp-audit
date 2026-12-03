@@ -28,7 +28,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | code xong, đã vào `main` (`86eb381`, `7543e48`); còn E2E + xem giao diện bằng mắt |
 | 06 | [Nghĩa từng trường + nút ⓘ (dùng nguồn nghĩa của `/guide/rule-file`)](phase-06-field-meaning-single-source.md) (P2 · 8h; chờ 05) | code xong 14 trường chính, đã vào `main` (`9806001`, `0e53f6a`); còn chủ dự án duyệt chữ, "do ai quyết định", E2E, ui-ux |
 | 07 | [Nhãn dễ hiểu, "Nâng cao", mặc định "Một giá"](phase-07-plain-labels-advanced-section-defaults.md) ([đề xuất nhãn](phase-07-ui-gate-proposal.md)) (P2 · 8h) | code xong, đã vào `main` (`11017aa`, `e29a932`); còn chủ dự án duyệt chữ (câu hỏi mở 2), E2E, ui-ux |
-| 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (14h) | **hoãn** |
+| 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (14h) | **hoãn** (bản nhỏ 1h: nút "Cài đặt" trên `/season`, `/collections` đã làm trên nhánh `usability-phase-08-small`) |
 | 09 | [Lối vào theo việc cần làm](phase-09-task-entry-points.md) (5h) | **hoãn** (theo 08) |
 | 10 | [Bảng ký hiệu mẫu tên (thu gọn)](phase-10-name-pattern-cheat-sheet-live-match.md) (P3 · 2h; chờ 06, 07) | code xong trên nhánh `usability-phase-10`; còn chủ dự án duyệt chữ, E2E, xem giao diện |
 | 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | code xong trên nhánh `usability-phase-11`; còn chủ dự án trả lời câu hỏi mở 5, xem giao diện, E2E |

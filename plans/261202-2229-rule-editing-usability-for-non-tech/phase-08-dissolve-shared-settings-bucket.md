@@ -1,6 +1,8 @@
 # Phase 08 — Tách "Cấu hình chung" về đúng chỗ
 
-> **HOÃN (03/12/2026).** To (14h), nhiều rủi ro (đổi route, chuyển hướng, hướng dẫn), câu hỏi mở 4 chưa trả lời; giá trị cho người dùng chưa rõ bằng 06/07. Nếu cần sớm: phương án nhỏ ~1h — thêm nút "Cài đặt" trên `/season` và `/collections` dẫn tới form nhóm có sẵn (`/rules/shared/<tên>/edit`), không đổi route. Nội dung dưới đây giữ để tham khảo khi mở lại.
+> **HOÃN (03/12/2026).** To (14h), nhiều rủi ro (đổi route, chuyển hướng, hướng dẫn), câu hỏi mở 4 chưa trả lời; giá trị cho người dùng chưa rõ bằng 06/07. Nội dung dưới đây giữ để tham khảo khi mở lại.
+>
+> **Bản nhỏ đã làm trên nhánh `usability-phase-08-small` (03/12/2026):** nút "Cài đặt" ở đầu `/season` (→ `/rules/shared/seasons/edit`) và `/collections` (→ `/rules/shared/collection-children/edit`), không đổi route, không chuyển hướng. Code: `components/features/rules-edit/shared-settings-link.tsx`, khoá `rulesSharedEdit.entry.settings*`, test `tests/unit/rules-edit-ui/shared-settings-link.test.ts`. Chưa làm: trang theo vùng `/rules/checks/*`, `keys` lọc, chuyển hướng 308, nút trên `/settings` cho cột Odoo. Nút Thử (04) chưa đi theo. E2E và xem giao diện bằng mắt: chưa.
 
 ## Context Links
 - Trang xem + sửa hiện tại: `app/(pages)/rules/shared/page.tsx`, `app/(pages)/rules/shared/[unit]/edit/page.tsx`, `components/features/rules-edit/shared-units/{shared-unit-editor,shared-unit-kits,load-shared-unit-edit}.ts|tsx`, `components/features/rules-reports/shared-unit-section.tsx`

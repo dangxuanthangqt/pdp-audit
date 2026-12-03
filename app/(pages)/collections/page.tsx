@@ -6,6 +6,7 @@ import { CollectionsToolbar } from '@/components/features/collections/collection
 import { filterCollections, parseCollectionFilters } from '@/components/features/collections/collections-filters';
 import { loadDashboard } from '@/components/features/dashboard/load-dashboard';
 import type { SearchParamsInput } from '@/components/features/listing/listing-filters';
+import { SharedSettingsLink } from '@/components/features/rules-edit/shared-settings-link';
 import { LoadProblem } from '@/components/features/shared/load-problem';
 import { formatTimestamp } from '@/components/features/shared/format';
 import { Banner } from '@/components/shell/banner';
@@ -24,7 +25,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
   const filters = parseCollectionFilters(await searchParams);
   const loaded = await loadDashboard({ showAll: filters.showAll });
   const t = await getTranslations('collections');
-  const header = <PageHeader title={t('title')} description={t('description')} />;
+  const header = <PageHeader title={t('title')} description={t('description')} actions={<SharedSettingsLink unit="collection-children" />} />;
   if (loaded.state !== 'ok') return <>{header}<LoadProblem problem={loaded} /></>;
 
   const d = loaded.data;
