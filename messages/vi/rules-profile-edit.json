@@ -95,8 +95,8 @@
   "row": {
     "name": "Tên",
     "keyword": "Từ khóa",
-    "size": "Cỡ pack",
-    "subtype": "Loại phụ",
+    "size": "Số cái trong gói",
+    "subtype": "Lựa chọn",
     "card": "Thiệp",
     "bouquet": "Bó hoa",
     "licenseKind": "Áp dụng cho",
@@ -104,17 +104,17 @@
     "note": "Ghi chú"
   },
   "map": {
-    "variantKey": "Loại phụ",
+    "variantKey": "Lựa chọn",
     "keywordKey": "Từ khóa",
     "duplicateKey": "Khóa này đã có ở dòng khác. Mỗi khóa chỉ một dòng.",
     "hint": "Thứ tự các dòng không ảnh hưởng kết quả."
   },
   "wreath": {
-    "new": "Wreath mới",
-    "old": "Wreath cũ"
+    "new": "Vòng hoa mẫu mới",
+    "old": "Vòng hoa mẫu cũ"
   },
   "nesting": {
-    "allowed": "Giá non-license được chấp nhận",
+    "allowed": "Giá bản thường được chấp nhận",
     "value": "Giá",
     "license": "Giá license"
   },

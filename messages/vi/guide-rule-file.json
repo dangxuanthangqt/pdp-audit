@@ -252,7 +252,7 @@
   "price": {
     "intro": "Hồ sơ có kiểm thì chọn một cách tính giá ở <code>price.method</code>. Mỗi cách có các trường riêng nên bảng chia theo cách. Một giá là số (ví dụ <code>12.99</code>, không đặt trong dấu nháy), cặp <code>old</code> và <code>new</code>, hoặc chữ có dấu nháy: <code>\"not-sold\"</code> (không bán bản này) hay <code>\"unknown\"</code> (chưa xác nhận). Hai chữ này đều cho kết quả Thiếu tham chiếu; khác nhau ở chỗ <code>\"unknown\"</code> được đếm là việc còn phải làm.",
     "caption": "Các trường khi cách tính giá là {method}",
-    "fixed": "Giá cố định cho mỗi bản. Có thể kèm giá theo từ trong tên, giá cao hơn quy tắc nhưng vẫn hợp lệ, và đánh dấu bán một món.",
+    "fixed": "Một giá cho mỗi bản. Có thể kèm giá theo từ trong tên, giá cao hơn quy tắc nhưng vẫn hợp lệ, và đánh dấu bán một món.",
     "variants": "Giá phụ thuộc loại phụ của sản phẩm, ví dụ standard hay removable.",
     "wreath_age": "Vòng hoa: giá cho wreath mới và wreath cũ, chia theo số CP so với ngưỡng <code>wreath_new_min</code>.",
     "nesting": "Nesting Card: các giá không bản quyền được chấp nhận và một giá có bản quyền.",

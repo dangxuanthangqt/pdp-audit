@@ -54,11 +54,17 @@ describe('the profile\'s own "Nâng cao" (Cover / Inside and notes)', () => {
     expect(profileBlock().open).toBe(true);
   });
 
-  it('opens when an error lands inside it, and is not shut again by the next answer', async () => {
+  it('opens when an error lands inside it, and a click on its title cannot shut it while the error is there', async () => {
     serve({ check: () => answer({ blocking: [issue(UNIT, 'description.cover_inside')] }) });
+    const user = userEvent.setup();
     showEditor(propsFor(plain()));
     expect(profileBlock().open).toBe(false);
     await waitFor(() => expect(profileBlock().open).toBe(true), { timeout: 3000 });
+    await user.click(profileBlock().querySelector('summary')!);
+    await act(async () => {
+      profileBlock().dispatchEvent(new Event('toggle'));
+    });
+    expect(profileBlock().open).toBe(true);
   });
 
   it('a link to a field inside (?field=) opens it and puts the focus there', () => {
@@ -69,7 +75,7 @@ describe('the profile\'s own "Nâng cao" (Cover / Inside and notes)', () => {
     expect(profileBlock().contains(document.activeElement)).toBe(true);
   });
 
-  it('what the person opens by hand and then shuts stays shut', async () => {
+  it('with no error inside, what the person opens by hand and then shuts stays shut', async () => {
     serve();
     const user = userEvent.setup();
     showEditor(propsFor(plain()));
@@ -117,5 +123,14 @@ describe('a new profile', () => {
     const method = screen.getByRole('combobox', { name: /^Cách tính giá/ }) as HTMLSelectElement;
     expect(method.value).toBe('fixed');
     expect(method.selectedOptions[0]!.textContent).toBe('Một giá');
+  });
+
+  it('choosing another method on it does not say a method was dropped (there was none)', async () => {
+    serve();
+    const user = userEvent.setup();
+    showEditor(propsFor(null));
+    const method = screen.getByRole('combobox', { name: /^Cách tính giá/ });
+    await user.selectOptions(method, 'peer_mode');
+    expect(screen.queryByText(/Đã đổi cách tính giá/)).toBeNull();
   });
 });

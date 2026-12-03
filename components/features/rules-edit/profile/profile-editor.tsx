@@ -62,7 +62,7 @@ export function ProfileEditor(props: ProfileEditorProps) {
     const form = initialValue ? toForm(initialValue) : blankForm();
     const from = baseline === undefined ? form : baseline ? toForm(baseline) : blankForm();
     const shown = toValue(form);
-    return { form, value: toValue(from), method: form.price.method, advancedOpen: 'description' in shown || 'notes' in shown };
+    return { form, value: toValue(from), method: initialValue ? form.price.method : '', advancedOpen: 'description' in shown || 'notes' in shown };
   });
   const [form, setForm] = useState<ProfileForm>(start.form);
   const [revealed, setRevealed] = useState(mode === 'edit');

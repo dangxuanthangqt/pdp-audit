@@ -16,22 +16,17 @@ interface Props {
 }
 
 /**
- * A folded block for the settings that are rarely touched. It starts open when a value inside is not the default, and opens
- * (and stays open) when an issue lands inside it, so nothing wrong is hidden. A link to a field inside (`?field=`) opens it too
- * (use-focus-field-from-url.ts); the person closing it by hand is kept.
+ * A folded block for the settings that are rarely touched. It starts open when a value inside is not the default, and stays
+ * open while an issue (error or warning) is inside it, so nothing wrong is hidden. A link to a field inside (`?field=`) opens it
+ * too (use-focus-field-from-url.ts); with no issue inside, the person closing it by hand is kept.
  */
 export function AdvancedDetails({ title, hint, startOpen, issuePrefixes, children }: Props) {
   const [open, setOpen] = useState(startOpen);
   const hasIssue = useHasIssueUnder(issuePrefixes);
-  // An issue that lands inside opens the block (each time the block goes from none to some); set while rendering, not in an effect.
-  const [hadIssue, setHadIssue] = useState(hasIssue);
-  if (hasIssue !== hadIssue) {
-    setHadIssue(hasIssue);
-    if (hasIssue) setOpen(true);
-  }
+  // Derived, like the other folded parts of the form: while an issue (error or warning) sits inside, the block cannot be shut.
   return (
-    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="group flex flex-col gap-3">
-      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full py-1 pr-2 text-sm font-medium text-heading focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-hidden [&::-webkit-details-marker]:hidden">
+    <details open={open || hasIssue} onToggle={(e) => setOpen(e.currentTarget.open)} className="group flex flex-col gap-3">
+      <summary onClick={(e) => (hasIssue ? e.preventDefault() : undefined)} className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full py-1 pr-2 text-sm font-medium text-heading focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-hidden [&::-webkit-details-marker]:hidden">
         <ChevronRight aria-hidden="true" className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
         {title}
         {hint ? <span className="font-normal text-muted-foreground">{hint}</span> : null}

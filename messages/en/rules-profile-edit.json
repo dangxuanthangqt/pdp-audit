@@ -96,7 +96,7 @@
     "name": "Name",
     "keyword": "Keyword",
     "size": "Pack size",
-    "subtype": "Sub-type",
+    "subtype": "Option",
     "card": "Card",
     "bouquet": "Bouquet",
     "licenseKind": "Applies to",
@@ -104,7 +104,7 @@
     "note": "Note"
   },
   "map": {
-    "variantKey": "Sub-type",
+    "variantKey": "Option",
     "keywordKey": "Keyword",
     "duplicateKey": "This key is already used in another row. Each key has one row.",
     "hint": "The order of the rows does not matter."
@@ -114,7 +114,7 @@
     "old": "Old wreath"
   },
   "nesting": {
-    "allowed": "Accepted non-license prices",
+    "allowed": "Accepted plain-version prices",
     "value": "Price",
     "license": "License price"
   },

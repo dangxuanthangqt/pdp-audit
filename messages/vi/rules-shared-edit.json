@@ -13,7 +13,7 @@
     "intro": "Ba con số mà nhiều quy tắc cùng đọc. Để trống thì khóa đó không có trong quy tắc; bỏ trống số mà quy tắc danh mục đang đọc thì có cảnh báo, không chặn lưu.",
     "oldSkuMax": "SKU cũ tối đa",
     "oldSkuMaxHint": "SKU có số từ mức này trở xuống được tính là cũ.",
-    "wreathNewMin": "Wreath mới từ số",
+    "wreathNewMin": "Vòng hoa mẫu mới từ số",
     "wreathNewMinHint": "Wreath có số CP từ mức này trở lên dùng giá của wreath mới.",
     "minParagraphWords": "Số từ tối thiểu của đoạn mô tả",
     "minParagraphWordsHint": "Một đoạn mô tả cần ít nhất ngần này từ. Phải lớn hơn 0."
