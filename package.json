@@ -23,6 +23,7 @@
     "check:port-map": "tsx scripts/check-port-map.ts",
     "test:parity": "vitest run --config vitest.config.ts tests/parity",
     "test:e2e": "playwright test",
+    "test:e2e:real": "playwright test --config playwright.real.config.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx lib/db/migrate-cli.ts",
     "db:backup": "tsx scripts/backup.ts",
