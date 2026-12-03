@@ -22,6 +22,9 @@ const ODOO_UPLOAD: GuideTarget = { href: '/sources#odoo-upload', section: 'sourc
 const COLLECTIONS: GuideTarget = { href: '/collections', section: 'collections' };
 const RULES_HISTORY: GuideTarget = { href: '/rules/history', section: 'rules', tab: 'history' };
 
+/** /guide/how-it-works: how the app compares a product and grades it. */
+export const HOW_IT_WORKS_GUIDE_ROUTE = '/guide/how-it-works';
+
 /** The four parts of the page, in order; the id is both the anchor and the key under `guide.toc`. */
 export const GUIDE_PARTS = ['workflow', 'screens', 'glossary', 'troubleshooting'] as const;
 
@@ -43,19 +46,21 @@ export const GUIDE_STEPS: readonly {
 ];
 
 /**
- * Side flows (`guide.workflow.side.<id>`), each with the page it happens on. The rules-file guide is not a page of the app
- * but a guide page: its link is worded as the button that leads there from /rules/import (`rulesEdit.entry.ruleFile`).
+ * Side flows (`guide.workflow.side.<id>`), each with the page it happens on. Two are guide pages, not pages of the app; their
+ * link text is a message key of any namespace (`linkLabel`): the rules-file guide is worded as the button that leads there
+ * from /rules/import, the how-it-works guide by its own title.
  */
 export const GUIDE_SIDE_FLOWS: readonly (
   | { id: 'season' | 'imageCheck' | 'mismatches' | 'reports' | 'rules' | 'backup'; to: GuideTarget }
-  | { id: 'ruleFile'; guidePage: string }
+  | { id: 'howItWorks' | 'ruleFile'; guidePage: string; linkLabel: 'guideHowItWorks.title' | 'rulesEdit.entry.ruleFile' }
 )[] = [
+  { id: 'howItWorks', guidePage: HOW_IT_WORKS_GUIDE_ROUTE, linkLabel: 'guideHowItWorks.title' },
   { id: 'season', to: { href: '/season', section: 'season' } },
   { id: 'imageCheck', to: { href: '/image-check', section: 'imageCheck' } },
   { id: 'mismatches', to: { href: '/mismatches', section: 'mismatches' } },
   { id: 'reports', to: { href: '/reports', section: 'reports' } },
   { id: 'rules', to: { href: '/rules', section: 'rules' } },
-  { id: 'ruleFile', guidePage: RULE_FILE_GUIDE_ROUTE },
+  { id: 'ruleFile', guidePage: RULE_FILE_GUIDE_ROUTE, linkLabel: 'rulesEdit.entry.ruleFile' },
   { id: 'backup', to: { href: '/settings#settings-backup', section: 'settings' } },
 ];
 

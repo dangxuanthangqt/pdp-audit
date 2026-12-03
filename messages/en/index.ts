@@ -26,6 +26,7 @@ import rulesPreview from './rules-preview.json';
 import rulesTry from './rules-try.json';
 import ruleLinks from './rule-links.json';
 import guideRuleFile from './guide-rule-file.json';
+import guideHowItWorks from './guide-how-it-works.json';
 import guideScreenDashboard from './guide-screen-dashboard.json';
 import guideScreenCollections from './guide-screen-collections.json';
 import guideScreenCollectionDetail from './guide-screen-collection-detail.json';
@@ -68,6 +69,7 @@ const messages = {
   rulesTry,
   ruleLinks,
   guideRuleFile,
+  guideHowItWorks,
   guideScreenDashboard,
   guideScreenCollections,
   guideScreenCollectionDetail,

@@ -1,0 +1,208 @@
+{
+  "title": "Cách app so sánh và đánh giá",
+  "description": "App lấy dữ liệu từ đâu, so với cái gì, khi nào ra Lỗi hay Kiểm thủ công, và chuyện gì xảy ra sau khi review.",
+  "parts": {
+    "sources": "Ba nguồn dữ liệu",
+    "run": "Một lần kiểm tra chạy thế nào",
+    "gate": "Ba câu hỏi đầu tiên",
+    "price": "So giá",
+    "name": "So tên",
+    "description": "Mô tả và ảnh",
+    "statuses": "Đọc kết quả",
+    "review": "Review và Done"
+  },
+  "sources": {
+    "intro": "App không tự biết giá hay tên nào là đúng. Nó lấy giá trị đang có trên web, hỏi Odoo xem sản phẩm thuộc loại nào, rồi tra quy tắc của loại đó để biết giá trị đúng phải là gì.",
+    "web": {
+      "title": "Web lovepop.com",
+      "role": "Cái khách đang thấy",
+      "body": "Tên, giá bán, giá gạch ngang, mô tả, ảnh và huy hiệu Flash Sale của từng sản phẩm; danh sách collection. App chỉ đọc, không ghi gì lên web."
+    },
+    "odoo": {
+      "title": "File Odoo",
+      "role": "Căn cước của sản phẩm",
+      "body": "Loại sản phẩm (Product Configuration), bản quyền, giá bán, giá gốc, số đơn vị trong gói, người nhận, dịp, thành phần bundle. Mỗi lần tải file mới là thay toàn bộ dữ liệu Odoo cũ."
+    },
+    "rules": {
+      "title": "Quy tắc",
+      "role": "Đáp án theo loại sản phẩm",
+      "body": "Mỗi loại sản phẩm có một hồ sơ: giá chuẩn, mẫu tên, yêu cầu Cover/Inside. Thêm cấu hình chung: ngưỡng SKU cũ, danh sách từ, người nhận, mùa vụ. Quy tắc nằm trong database của app; lần đổi nào cũng có lịch sử."
+    },
+    "match": {
+      "title": "Ghép theo SKU",
+      "body": "Web và Odoo được ghép theo SKU, khớp đúng từng ký tự. Sản phẩm trên web không có SKU, hoặc SKU không có trong file Odoo, vẫn được kiểm tra phần không cần Odoo (định dạng và chính tả tên, mô tả); phần cần Odoo thì ra <b>Bỏ qua</b> hoặc <b>Kiểm thủ công</b>."
+    },
+    "typeFromOdoo": {
+      "title": "Loại sản phẩm luôn lấy từ Odoo",
+      "body": "App không bao giờ đoán loại sản phẩm từ tên trên web. Nếu đoán theo tên, một sản phẩm đặt tên sai sẽ bị xếp nhầm loại, bị chấm theo quy tắc của loại sai, và lỗi không bao giờ lộ ra."
+    }
+  },
+  "run": {
+    "intro": "Kiểm tra chạy khi bạn bấm <b>Kiểm tra collection</b> hoặc <b>Kiểm tra lại collection</b>, và khi làm mới một dịp ở <b>Season</b>. Việc chạy ở nền, các lần chạy xếp hàng lần lượt; trang tự cập nhật khi xong.",
+    "step1": "<b>Nạp Odoo nếu có file mới.</b> Có file Odoo mới hơn lần nạp trước thì app nạp trước. Thiếu file, thiếu cột hoặc file hỏng thì lần chạy dừng với dòng <code>ODOO PROBLEM</code>.",
+    "step2": "<b>Kiểm tra quy tắc.</b> Quy tắc có lỗi chặn thì lần chạy bị từ chối, để không chấm theo quy tắc cũ hay thiếu.",
+    "step3": "<b>Đọc web.</b> Đọc danh sách sản phẩm của collection và trang từng sản phẩm, khoảng 1 giây mỗi sản phẩm. App cố ý đọc chậm (tối đa 2 yêu cầu mỗi giây) để lovepop.com không chặn. Bị chặn (HTTP 429) thì lần chạy dừng và giữ phần đã đọc; chờ ít nhất 30 phút rồi mới thử lại.",
+    "step4": "<b>Chấm điểm.</b> Mỗi sản phẩm chưa Done được chấm theo thứ tự: giá, tên, mô tả. Sản phẩm Done mà nội dung đã đổi thì được mở lại và chấm luôn trong lần này.",
+    "step5": "<b>Lưu kết quả.</b> Kết quả mới thay kết quả cũ của chính các mục đó. Review và ghi chú bạn đã ghi không bao giờ bị xóa.",
+    "notAuto": {
+      "title": "Những việc không tự chấm lại",
+      "body": "Tải file Odoo mới, bấm <b>Làm mới sản phẩm trên site</b> hay sửa quy tắc đều không đổi kết quả đã có. Kết quả chỉ đổi ở lần kiểm tra kế tiếp, nên sau các việc đó hãy kiểm tra lại collection."
+    }
+  },
+  "gate": {
+    "intro": "Trước khi so bất cứ thứ gì, app hỏi ba câu theo đúng thứ tự dưới đây. Câu nào trả lời trúng thì dừng ở đó, không xét câu sau.",
+    "caption": "Ba câu hỏi trước khi so sánh",
+    "head": {
+      "question": "Câu hỏi",
+      "result": "Nếu trúng"
+    },
+    "notAudited": {
+      "question": "Loại sản phẩm có nằm trong danh sách không audit không? (<code>Subscription Pack</code>, <code>Service-Other</code>, <code>Unassigned</code>…)",
+      "result": "Mọi mục giá, tên, mô tả và ảnh là <b>Bỏ qua</b>."
+    },
+    "flashSale": {
+      "question": "Trang sản phẩm có huy hiệu Flash Sale không?",
+      "result": "Năm mục giá là <b>Bỏ qua</b>, vì giá khuyến mãi không có quy tắc. Tên và mô tả vẫn được kiểm tra."
+    },
+    "notInOdoo": {
+      "question": "SKU không có trong file Odoo?",
+      "result": "<code>price</code> và <code>name_pattern</code> là <b>Kiểm thủ công</b>; các mục khác cần Odoo là <b>Bỏ qua</b>. Phần không cần Odoo vẫn chạy."
+    },
+    "flashUnknown": "Huy hiệu Flash Sale chỉ biết được khi app đã mở trang sản phẩm. Chưa mở mà giá web lại khác giá bán trong Odoo (có thể là giá khuyến mãi) thì các kết quả giá xấu được hạ xuống <b>Kiểm thủ công</b>, lý do có thêm <code>Flash Sale status unknown</code>."
+  },
+  "price": {
+    "intro": "Mục <code>price</code> tìm <b>giá chuẩn</b> của sản phẩm rồi so với giá bán trên web: giá khách thực trả, không phải giá gạch ngang.",
+    "reference": {
+      "title": "Giá chuẩn lấy từ đâu",
+      "body": "Từ hồ sơ của loại sản phẩm, theo cách tính ghi trong hồ sơ. Đa số loại có giá cố định, tách theo có bản quyền hay không; bản quyền chỉ lấy từ cột <code>x_taxonomy_license</code> của Odoo. Có loại tính theo cỡ gói, theo kiểu con (ví dụ Plushpop có nhựa tháo rời) hay theo tuổi SKU (vòng hoa). Tiêu đề có từ khóa riêng (ví dụ <code>Gilded Gold</code>) thì dùng giá riêng của từ khóa, hoặc chuyển cho người xem."
+    },
+    "cannot": {
+      "title": "Khi không so được",
+      "multiVariant": "Sản phẩm có hơn một biến thể: <b>Kiểm thủ công</b>.",
+      "noPrice": "Không đọc được giá bán trên web: <b>Kiểm thủ công</b>.",
+      "noProfile": "Loại sản phẩm chưa có hồ sơ hoặc hồ sơ chưa có giá: <b>Thiếu tham chiếu</b>, lý do <code>New configuration … price not on file</code>. Thêm hồ sơ ở trang Quy tắc rồi kiểm tra lại."
+    },
+    "compare": {
+      "title": "Quy tắc so sánh",
+      "caption": "Kết quả khi so giá bán trên web với giá chuẩn",
+      "head": {
+        "case": "Giá bán trên web",
+        "result": "Kết quả"
+      },
+      "equal": {
+        "case": "Bằng giá chuẩn (so đến từng cent)",
+        "result": "<b>Đạt</b>"
+      },
+      "higher": {
+        "case": "Cao hơn giá chuẩn",
+        "result": "<b>Lỗi</b>, ví dụ <code>Expected $13 (Lovepop Card · non-license = $13), site shows $15</code>"
+      },
+      "lowerOld": {
+        "case": "Thấp hơn, SKU cũ",
+        "result": "<b>Đạt</b>: SKU cũ thường nằm trong danh sách giảm giá thường trực"
+      },
+      "lowerNew": {
+        "case": "Thấp hơn, SKU mới hoặc không rõ tuổi",
+        "result": "<b>Kiểm thủ công</b>: người xem sản phẩm có trong danh sách giảm giá hay không"
+      },
+      "age": "SKU cũ là SKU có phần số không vượt ngưỡng SKU cũ ở <b>Cấu hình chung</b> (lúc viết là 5000; ví dụ <code>LP2637</code> là cũ). Set và gói (<code>VB</code>, <code>PA</code>) tính tuổi theo các SKU thành phần trong Odoo."
+    },
+    "peer": {
+      "title": "So với nhóm cùng loại",
+      "body": "Vài loại không có giá cố định (Centerpiece, Little Blooms, một số gói và bundle). App gom mọi sản phẩm đang bán trên web cùng loại, cùng cỡ gói, cùng có hoặc không có bản quyền, rồi lấy <b>giá phổ biến nhất</b> của nhóm làm giá chuẩn. Sản phẩm đang Flash Sale, nhiều biến thể, hay có giá web khác giá Odoo không được tính vào nhóm.",
+      "needsCatalog": "Cần bấm <b>Làm mới sản phẩm trên site</b> ít nhất một lần, nếu không kết quả là <b>Kiểm thủ công</b>. Nhóm từ 3 sản phẩm mà hai giá nhiều nhất bằng số lần nhau thì cũng là <b>Kiểm thủ công</b>."
+    },
+    "odoo": {
+      "title": "Đối chiếu thẳng web với Odoo",
+      "intro": "Bốn mục giá còn lại bắt lỗi lệch giữa hai hệ thống. Chúng chạy cả khi mục <code>price</code> không so được.",
+      "caption": "Bốn mục đối chiếu web với Odoo",
+      "head": {
+        "item": "Mục",
+        "compares": "So gì với gì",
+        "result": "Khi lệch"
+      },
+      "signals": {
+        "compares": "Các dấu hiệu phụ: cờ bản quyền trên trang sản phẩm, tên bản quyền có ™ trong tiêu đề, nhựa tháo rời của Plushpop Card, so với Odoo",
+        "result": "<b>Kiểm thủ công</b>"
+      },
+      "msrp": {
+        "compares": "Giá gốc trong Odoo (<code>x_original_msrp_price</code>) với giá chuẩn. Gói và bundle được bỏ qua vì giá gốc của gói là tổng các món",
+        "result": "<b>Lỗi</b>; Odoo thiếu giá gốc thì <b>Kiểm thủ công</b>"
+      },
+      "retail": {
+        "compares": "Giá bán trên web với <code>retail_price</code> trong Odoo",
+        "result": "<b>Lỗi</b>, lý do <code>Site $19, Odoo $24 – sync issue?</code>"
+      },
+      "compareAt": {
+        "compares": "Giá gạch ngang trên web với <code>x_compare_at_price</code>; trống và 0 coi như không có",
+        "result": "<b>Kiểm thủ công</b>, không bao giờ <b>Lỗi</b>"
+      }
+    },
+    "example": {
+      "title": "Ví dụ",
+      "body": "<code>LP2637</code> là Lovepop Card không bản quyền, giá web $9, giá gốc Odoo $15. Giá chuẩn là $13. 9 thấp hơn 13 nhưng 2637 là SKU cũ, nên <code>price</code> <b>Đạt</b>. Giá gốc Odoo $15 khác $13, nên <code>odoo_msrp</code> <b>Lỗi</b>. Nếu cùng sản phẩm đó mà SKU là <code>LP5001</code> (SKU mới) thì <code>price</code> thành <b>Kiểm thủ công</b>."
+    }
+  },
+  "name": {
+    "intro": "Tiêu đề trên web được kiểm qua chín mục, mã N1 đến N9. Với các mục cần Odoo, Odoo cho biết tên phải có hình dạng nào; app đem tiêu đề ra so.",
+    "caption": "Chín mục kiểm tra tên",
+    "head": {
+      "item": "Mục",
+      "question": "Kiểm tra gì",
+      "odoo": "Cần Odoo"
+    },
+    "yes": "Có",
+    "no": "Không",
+    "catalog": "Không, cần danh sách sản phẩm trên site",
+    "pattern": "Tiêu đề có đúng mẫu tên của loại sản phẩm không, ví dụ Plushpop Card phải kết thúc bằng <code>Plushpop Card</code>",
+    "packHyphen": "Có viết <code>3-Pack</code> (có gạch nối) không",
+    "trademark": "Từ thương hiệu có đúng ký hiệu ™ hoặc ® không",
+    "format": "Khoảng trắng, dấu câu, ngoặc và chữ hoa đầu từ",
+    "spelling": "Từ nghi sai chính tả, bỏ qua danh sách từ cho phép",
+    "recipient": "Người nhận trong tên bộ Sentiment (<code>… for Dad</code>) có khớp người nhận trong Odoo không",
+    "license": "Tên bản quyền, thương hiệu, nhân vật trong tiêu đề có đúng với Odoo không",
+    "duplicate": "Có trùng tiêu đề với sản phẩm khác đang bán không",
+    "odooName": "Tiêu đề trên web có bằng tên front-end trong Odoo không"
+  },
+  "descriptionChecks": {
+    "intro": "Ba mục mô tả đọc chữ trên trang sản phẩm. Odoo chỉ cho biết loại sản phẩm và SKU cũ hay mới.",
+    "present": "<code>desc_present</code>: mô tả phải có một đoạn giới thiệu sản phẩm thật sự, ít nhất 12 từ, không tính các dòng Size, Quantity, Cover, Inside.",
+    "coverInside": "<code>desc_cover_inside</code>: thiệp đơn phải có dòng <code>Cover:</code> và <code>Inside:</code>; thiếu thì <b>Kiểm thủ công</b>. Một số loại được miễn (Ornament Card, Nesting Card…), Lovepop Card SKU cũ được miễn, Loooooong Card dùng dòng <code>Front:</code>.",
+    "spelling": "<code>desc_spelling</code>: từ nghi sai chính tả trong mô tả, bỏ qua danh sách từ cho phép.",
+    "image": {
+      "title": "Kiểm tra ảnh",
+      "body": "Mục <code>image_desc</code> xem ảnh có khớp tiêu đề, mô tả và loại sản phẩm không. App không gọi dịch vụ AI trả phí: ở trang <b>Kiểm tra ảnh</b>, bấm <b>Chuẩn bị</b>, chạy lệnh trên trang trong Claude Code, rồi bấm <b>Nhập kết quả</b>. Ảnh, tiêu đề hay mô tả đổi sau đó thì kết quả cũ quay về <b>Chờ xử lý</b>."
+    }
+  },
+  "statuses": {
+    "intro": "Mỗi mục của mỗi sản phẩm ra một trong sáu trạng thái. Trạng thái của cả sản phẩm là trạng thái nặng nhất trong các mục, theo thứ tự từ trên xuống dưới đây.",
+    "listLabel": "Sáu trạng thái, nặng nhất trước",
+    "FAIL": "Vi phạm một quy tắc rõ ràng: giá cao hơn chuẩn, tên sai mẫu, trùng tên… Cần sửa trên web hoặc trong Odoo.",
+    "MANUAL": "Máy không kết luận được hoặc thấy dấu hiệu lạ: không có trong Odoo, nhiều biến thể, giá thấp hơn chuẩn ở SKU mới… Người cần xem.",
+    "NO_REFERENCE": "Chưa có quy tắc hay giá chuẩn cho trường hợp này. Cần bổ sung hồ sơ loại sản phẩm hoặc cấu hình chung.",
+    "PENDING": "Chưa có kết quả, hoặc kết quả ảnh đã cũ. Bộ kiểm tra không bao giờ tự ra trạng thái này.",
+    "PASS": "Đúng quy tắc.",
+    "SKIPPED": "Không áp dụng: loại không audit, đang Flash Sale, mục cần Odoo mà sản phẩm không có trong Odoo.",
+    "worst": "Ví dụ: sản phẩm đạt mọi mục nhưng chưa kiểm tra ảnh thì trạng thái chung là <b>Chờ xử lý</b>. <b>Lỗi</b>, <b>Kiểm thủ công</b> và <b>Thiếu tham chiếu</b> được tính là có vấn đề.",
+    "row": {
+      "title": "Mỗi dòng kết quả có gì",
+      "body": "Ngoài trạng thái, mỗi dòng có lý do (câu tiếng Anh), giá trị đang có trên web và quy tắc áp dụng. Bấm <b>Chi tiết</b> ở trang sản phẩm để xem căn cứ: bản quyền lấy từ đâu, tuổi SKU, nhóm so sánh và phân bố giá. Dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu có thêm nút <b>Sửa quy tắc này</b>, mở thẳng ô quy tắc đã dùng."
+    }
+  },
+  "review": {
+    "intro": "Trạng thái là kết luận của máy; review là kết luận của bạn. Hai thứ độc lập: review không đổi trạng thái, và kiểm tra lại không xóa review.",
+    "mark": "<b>Review</b> từng dòng: <b>Ổn</b>, <b>Cần sửa</b> hoặc <b>Đã sửa</b>, kèm ghi chú. Review gắn với sản phẩm theo SKU, nên hiện ở mọi collection có sản phẩm đó.",
+    "changed": "Trạng thái tự động đổi sau khi bạn review thì dòng hiện nhãn <b>Kết quả đã đổi từ lúc review</b>.",
+    "ruleWrong": "Quy tắc sai chứ không phải sản phẩm sai: tích <b>Quy tắc sai</b> để người giữ quy tắc xem lại.",
+    "done": "<b>Done</b>: app chụp lại nội dung sản phẩm lúc đó (giá, tiêu đề, mô tả, ảnh, các trường Odoo liên quan). Sản phẩm Done không bị chấm lại và không tính vào số lỗi.",
+    "reopen": "Lần kiểm tra sau mà nội dung đã khác lúc Done thì sản phẩm tự mở lại, được chấm luôn và ghi rõ cái gì đổi, ví dụ <code>price $19 → $24</code>.",
+    "lifecycle": {
+      "label": "Vòng đời một sản phẩm",
+      "unchecked": "Chưa kiểm tra",
+      "checked": "Kiểm tra",
+      "reviewed": "Review",
+      "done": "Done",
+      "reopened": "Nội dung đổi: mở lại, kiểm tra lại"
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "title": "How the app compares and grades",
+  "description": "Where the app gets its data, what it compares against, when a row becomes Fail or Manual check, and what happens after review.",
+  "parts": {
+    "sources": "Three data sources",
+    "run": "What one check does",
+    "gate": "The first three questions",
+    "price": "Checking the price",
+    "name": "Checking the name",
+    "description": "Description and images",
+    "statuses": "Reading the results",
+    "review": "Review and Done"
+  },
+  "sources": {
+    "intro": "The app does not know by itself which price or name is right. It takes the value shown on the site, asks Odoo which product type the product is, then looks up that type's rules to know what the right value should be.",
+    "web": {
+      "title": "lovepop.com",
+      "role": "What the customer sees",
+      "body": "Each product's title, selling price, compare-at price, description, images and Flash Sale badge; the list of collections. The app only reads the site and never writes to it."
+    },
+    "odoo": {
+      "title": "Odoo file",
+      "role": "The product's identity",
+      "body": "Product type (Product Configuration), license, selling price, original price, units in a pack, recipient, occasion, bundle components. Each new file replaces all the old Odoo data."
+    },
+    "rules": {
+      "title": "Rules",
+      "role": "The answer for each product type",
+      "body": "Each product type has a profile: reference price, name pattern, Cover/Inside requirement. Plus shared settings: the old-SKU threshold, word lists, recipients, seasons. Rules live in the app's database; every change is kept in History."
+    },
+    "match": {
+      "title": "Matched by SKU",
+      "body": "The site and Odoo are matched by SKU, character for character. A site product without a SKU, or whose SKU is not in the Odoo file, is still checked on everything that does not need Odoo (title format and spelling, description); the rows that need Odoo become <b>Skipped</b> or <b>Manual check</b>."
+    },
+    "typeFromOdoo": {
+      "title": "The product type always comes from Odoo",
+      "body": "The app never guesses the product type from the title on the site. If it did, a badly named product would land in the wrong type, be graded by the wrong type's rules, and the mistake would never show."
+    }
+  },
+  "run": {
+    "intro": "A check runs when you press <b>Check collection</b> or <b>Check collection again</b>, and when you refresh an occasion in <b>Season</b>. It runs in the background, one task after another; the page updates itself when it ends.",
+    "step1": "<b>Load Odoo if there is a new file.</b> If an Odoo file is newer than the last one loaded, the app loads it first. A missing file, a missing column or a broken file stops the task with an <code>ODOO PROBLEM</code> line.",
+    "step2": "<b>Check the rules.</b> If the rules have a blocking error, the task is refused, so nothing is graded by old or incomplete rules.",
+    "step3": "<b>Read the site.</b> It reads the collection's product list and each product page, about 1 second per product. The app reads slowly on purpose (at most 2 requests a second) so lovepop.com does not block it. If it is blocked (HTTP 429), the task stops and keeps what it already read; wait at least 30 minutes before trying again.",
+    "step4": "<b>Grade.</b> Each product that is not Done is graded in order: price, then name, then description. A Done product whose content has changed is reopened and graded in the same task.",
+    "step5": "<b>Save the results.</b> New results replace the old results of those same rows. Your reviews and notes are never deleted.",
+    "notAuto": {
+      "title": "What does not regrade by itself",
+      "body": "Uploading a new Odoo file, pressing <b>Refresh site products</b> or editing a rule does not change the results you already have. Results change only at the next check, so check the collection again after any of these."
+    }
+  },
+  "gate": {
+    "intro": "Before comparing anything, the app asks three questions in the order below. The first one that matches decides; the later ones are not asked.",
+    "caption": "Three questions before comparing",
+    "head": {
+      "question": "Question",
+      "result": "If it matches"
+    },
+    "notAudited": {
+      "question": "Is the product type on the not-audited list? (<code>Subscription Pack</code>, <code>Service-Other</code>, <code>Unassigned</code>…)",
+      "result": "Every price, name, description and image row is <b>Skipped</b>."
+    },
+    "flashSale": {
+      "question": "Does the product page show a Flash Sale badge?",
+      "result": "The five price rows are <b>Skipped</b>, because sale prices have no rule. Name and description are still checked."
+    },
+    "notInOdoo": {
+      "question": "Is the SKU missing from the Odoo file?",
+      "result": "<code>price</code> and <code>name_pattern</code> are <b>Manual check</b>; the other rows that need Odoo are <b>Skipped</b>. Everything that does not need Odoo still runs."
+    },
+    "flashUnknown": "The Flash Sale badge is only known once the app has opened the product page. If it has not, and the site price differs from Odoo's selling price (it may be a sale price), the bad price results are lowered to <b>Manual check</b> and the reason gets <code>Flash Sale status unknown</code>."
+  },
+  "price": {
+    "intro": "The <code>price</code> row finds the product's <b>reference price</b> and compares it with the selling price on the site: what the customer actually pays, not the compare-at price.",
+    "reference": {
+      "title": "Where the reference price comes from",
+      "body": "From the product type's profile, using the method the profile names. Most types have a fixed price, split by licensed or not; the license comes only from Odoo's <code>x_taxonomy_license</code> column. Some types price by pack size, by sub-type (for example a Plushpop with a removable plush) or by SKU age (wreaths). A title with a special keyword (for example <code>Gilded Gold</code>) uses that keyword's own price, or goes to a person."
+    },
+    "cannot": {
+      "title": "When there is nothing to compare",
+      "multiVariant": "The product has more than one variant: <b>Manual check</b>.",
+      "noPrice": "No selling price could be read on the site: <b>Manual check</b>.",
+      "noProfile": "The product type has no profile, or its profile has no price: <b>No reference</b>, reason <code>New configuration … price not on file</code>. Add the profile on the Rules page, then check again."
+    },
+    "compare": {
+      "title": "The comparison rule",
+      "caption": "Results of comparing the site's selling price with the reference price",
+      "head": {
+        "case": "Selling price on the site",
+        "result": "Result"
+      },
+      "equal": {
+        "case": "Equal to the reference (to the cent)",
+        "result": "<b>Pass</b>"
+      },
+      "higher": {
+        "case": "Higher than the reference",
+        "result": "<b>Fail</b>, for example <code>Expected $13 (Lovepop Card · non-license = $13), site shows $15</code>"
+      },
+      "lowerOld": {
+        "case": "Lower, old SKU",
+        "result": "<b>Pass</b>: old SKUs are usually on the permanent sale list"
+      },
+      "lowerNew": {
+        "case": "Lower, new SKU or unknown age",
+        "result": "<b>Manual check</b>: a person checks whether it is on the sale list"
+      },
+      "age": "An old SKU is one whose number does not go over the old-SKU threshold in <b>Shared settings</b> (5000 at the time of writing; <code>LP2637</code> is old). Sets and packs (<code>VB</code>, <code>PA</code>) take their age from their component SKUs in Odoo."
+    },
+    "peer": {
+      "title": "Compared with the peer group",
+      "body": "A few types have no fixed price (Centerpiece, Little Blooms, some packs and bundles). The app gathers every product on sale on the site with the same type, the same pack size and the same license state, and uses the group's <b>most common price</b> as the reference. Products on Flash Sale, with several variants, or whose site price differs from Odoo are left out of the group.",
+      "needsCatalog": "<b>Refresh site products</b> must have been pressed at least once, otherwise the result is <b>Manual check</b>. A group of 3 or more where the two most common prices tie is also <b>Manual check</b>."
+    },
+    "odoo": {
+      "title": "Comparing the site with Odoo directly",
+      "intro": "The other four price rows catch differences between the two systems. They run even when the <code>price</code> row cannot compare.",
+      "caption": "Four rows comparing the site with Odoo",
+      "head": {
+        "item": "Row",
+        "compares": "Compares",
+        "result": "When they differ"
+      },
+      "signals": {
+        "compares": "Secondary signals: the license flag on the product page, a license name with ™ in the title, the removable plush of a Plushpop Card, against Odoo",
+        "result": "<b>Manual check</b>"
+      },
+      "msrp": {
+        "compares": "Odoo's original price (<code>x_original_msrp_price</code>) with the reference price. Packs and bundles are skipped because a pack's original price is the sum of its items",
+        "result": "<b>Fail</b>; a missing original price in Odoo is <b>Manual check</b>"
+      },
+      "retail": {
+        "compares": "The selling price on the site with Odoo's <code>retail_price</code>",
+        "result": "<b>Fail</b>, reason <code>Site $19, Odoo $24 – sync issue?</code>"
+      },
+      "compareAt": {
+        "compares": "The compare-at price on the site with <code>x_compare_at_price</code>; empty and 0 both mean none",
+        "result": "<b>Manual check</b>, never <b>Fail</b>"
+      }
+    },
+    "example": {
+      "title": "Example",
+      "body": "<code>LP2637</code> is a non-licensed Lovepop Card, site price $9, Odoo original price $15. The reference is $13. 9 is below 13 but 2637 is an old SKU, so <code>price</code> is <b>Pass</b>. Odoo's original price $15 is not $13, so <code>odoo_msrp</code> is <b>Fail</b>. The same product with SKU <code>LP5001</code> (a new SKU) would make <code>price</code> <b>Manual check</b>."
+    }
+  },
+  "name": {
+    "intro": "The title on the site goes through nine rows, N1 to N9. For the rows that need Odoo, Odoo says what shape the name must have; the app compares the title with it.",
+    "caption": "Nine name checks",
+    "head": {
+      "item": "Row",
+      "question": "What it checks",
+      "odoo": "Needs Odoo"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "catalog": "No, needs the list of site products",
+    "pattern": "Does the title follow the product type's name pattern, for example a Plushpop Card must end with <code>Plushpop Card</code>",
+    "packHyphen": "Is it written <code>3-Pack</code> (with a hyphen)",
+    "trademark": "Do brand words carry the right ™ or ® mark",
+    "format": "Spaces, punctuation, brackets and capital letters",
+    "spelling": "Words that look misspelled, ignoring the allowed word list",
+    "recipient": "Does the recipient in a Sentiment set title (<code>… for Dad</code>) match the recipient in Odoo",
+    "license": "Are the license, brand and character names in the title right according to Odoo",
+    "duplicate": "Does another product on sale have the same title",
+    "odooName": "Is the title on the site the same as the front-end name in Odoo"
+  },
+  "descriptionChecks": {
+    "intro": "The three description rows read the text on the product page. Odoo only tells the product type and whether the SKU is old or new.",
+    "present": "<code>desc_present</code>: the description must have a real paragraph about the product, at least 12 words, not counting the Size, Quantity, Cover and Inside lines.",
+    "coverInside": "<code>desc_cover_inside</code>: a single card must have a <code>Cover:</code> and an <code>Inside:</code> line; a missing one is <b>Manual check</b>. Some types are exempt (Ornament Card, Nesting Card…), old-SKU Lovepop Cards are exempt, and Loooooong Card uses a <code>Front:</code> line.",
+    "spelling": "<code>desc_spelling</code>: words in the description that look misspelled, ignoring the allowed word list.",
+    "image": {
+      "title": "Image check",
+      "body": "The <code>image_desc</code> row checks whether the images match the title, the description and the product type. The app calls no paid AI service: on the <b>Image check</b> page, press <b>Prepare</b>, run the command shown on the page in Claude Code, then press <b>Import results</b>. If the images, title or description change afterwards, the old result goes back to <b>Pending</b>."
+    }
+  },
+  "statuses": {
+    "intro": "Each row of each product gets one of six statuses. The product's own status is the most serious status among its rows, in the order shown below, top first.",
+    "listLabel": "The six statuses, most serious first",
+    "FAIL": "A clear rule is broken: price above the reference, title off its pattern, duplicate name… Fix it on the site or in Odoo.",
+    "MANUAL": "The app cannot decide, or sees something odd: not in Odoo, several variants, a price below the reference on a new SKU… A person must look.",
+    "NO_REFERENCE": "There is no rule or reference price for this case yet. Add it to a product type profile or to the shared settings.",
+    "PENDING": "No result yet, or the image result is out of date. The checks never produce this status themselves.",
+    "PASS": "The rule is met.",
+    "SKIPPED": "Does not apply: a not-audited type, a Flash Sale, or a row that needs Odoo for a product that is not in Odoo.",
+    "worst": "For example, a product that passes every row but has no image check yet is <b>Pending</b> overall. <b>Fail</b>, <b>Manual check</b> and <b>No reference</b> count as issues.",
+    "row": {
+      "title": "What each result row holds",
+      "body": "Besides the status, each row has a reason (an English sentence), the value on the site and the rule that applied. Press <b>Details</b> on the product page to see the basis: where the license came from, the SKU age, the peer group and its prices. A Fail, Manual check or No reference row also has an <b>Edit this rule</b> button that opens the exact rule used."
+    }
+  },
+  "review": {
+    "intro": "The status is the app's conclusion; the review is yours. They are independent: a review does not change the status, and checking again does not delete the review.",
+    "mark": "<b>Review</b> each row: <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b>, with a note. A review belongs to the product (by SKU), so it shows in every collection that holds the product.",
+    "changed": "If the automatic status changes after your review, the row shows <b>Result changed since the review</b>.",
+    "ruleWrong": "If the rule is wrong rather than the product, tick <b>Wrong rule</b> so the rules owner looks at it.",
+    "done": "<b>Done</b>: the app takes a snapshot of the product at that moment (prices, title, description, images, the Odoo fields used). A Done product is not graded again and does not count as an issue.",
+    "reopen": "If a later check finds the content different from the snapshot, the product reopens by itself, is graded at once and lists what changed, for example <code>price $19 → $24</code>.",
+    "lifecycle": {
+      "label": "The life of a product",
+      "unchecked": "Not checked",
+      "checked": "Checked",
+      "reviewed": "Reviewed",
+      "done": "Done",
+      "reopened": "Content changed: reopened and checked again"
+    }
+  }
+}

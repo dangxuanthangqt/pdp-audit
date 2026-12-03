@@ -87,15 +87,15 @@ describe('shapeOf (the checker itself)', () => {
   });
 });
 
-describe('guide catalogs (plan 261201-2156): /guide, the per-screen guide pages and /guide/rule-file', () => {
+describe('guide catalogs (plan 261201-2156): /guide, the per-screen guide pages, /guide/rule-file and /guide/how-it-works', () => {
   // User decision 02/12: the app will move to a server, so the guide never says how it is started on one PC. And no
   // user-visible text names the old tool or the "1:1" port promise. The reader does not type commands either (phase 06 §4):
   // no command, no localhost, no source file name.
   const FORBIDDEN = /\.bat\b|cửa sổ đen|black window|python|1:1|\bnpm\b|\bnpx\b|\/check-images|localhost|\.tsx?\b|\.json\b/i;
-  const guideNamespaces = (catalog: typeof vi | typeof en) => Object.keys(catalog).filter((ns) => ns === 'guide' || ns.startsWith('guideScreen') || ns === 'guideRuleFile');
+  const guideNamespaces = (catalog: typeof vi | typeof en) => Object.keys(catalog).filter((ns) => ns === 'guide' || ns.startsWith('guideScreen') || ns === 'guideRuleFile' || ns === 'guideHowItWorks');
 
-  it('cover /guide, the 12 guide pages and the rules-file guide in both languages', () => {
-    expect(guideNamespaces(vi)).toHaveLength(14);
+  it('cover /guide, the 12 guide pages, the rules-file guide and the how-it-works guide in both languages', () => {
+    expect(guideNamespaces(vi)).toHaveLength(15);
     expect(guideNamespaces(en)).toEqual(guideNamespaces(vi));
   });
 

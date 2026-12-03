@@ -24,6 +24,7 @@
       "mismatches": "<b>Source mismatches</b>: products only on the live page, only in Shopify, missing from Odoo, or with a duplicate name. Press a name to open the product.",
       "reports": "<b>Reports</b>: download Excel by scope (every checked collection, one collection, one season) and filters; see the rows reported as <b>Wrong rule</b>.",
       "rules": "<b>Rules</b>: browse the 4 tabs <b>Product types</b>, <b>Rule catalog</b>, <b>Shared settings</b>, <b>History</b>; the <b>Import rules file</b> button changes many rules at once, <b>Edit</b> and <b>Duplicate</b> change one product type; <b>Edit</b> on the <b>Shared settings</b> tab changes one settings group.",
+      "howItWorks": "<b>How the app compares and grades</b>: where the data comes from, what price, name and description are compared with, what each status means, and how review and Done affect the next check.",
       "ruleFile": "<b>How to write the file</b>: what a rules file holds, example files to download and common mistakes.",
       "backup": "<b>Settings</b>: press <b>Back up database now</b>; the app keeps the latest backups. From time to time, ask the person in charge to copy the backups somewhere else."
     }

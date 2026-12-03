@@ -26,7 +26,7 @@ const TEXT = 'max-w-[72ch] text-sm/6 text-pretty';
 /** (a) Daily workflow: an ordered list of steps 1–5, then the side flows. */
 export async function GuideWorkflowSteps() {
   const t = await getTranslations('guide');
-  const entry = await getTranslations('rulesEdit.entry');
+  const root = await getTranslations();
   return (
     <Panel id="workflow" title={t('toc.workflow')}>
       <ol className="flex flex-col gap-6">
@@ -45,7 +45,7 @@ export async function GuideWorkflowSteps() {
         {GUIDE_SIDE_FLOWS.map((flow) => (
           <li key={flow.id} className={ITEM}>
             <p className={TEXT}>{t.rich(`workflow.side.${flow.id}`, { b: boldName })}</p>
-            {'guidePage' in flow ? <GuideLink href={flow.guidePage} label={entry('ruleFile')} /> : <GuideTargetLink to={flow.to} />}
+            {'guidePage' in flow ? <GuideLink href={flow.guidePage} label={root(flow.linkLabel)} /> : <GuideTargetLink to={flow.to} />}
           </li>
         ))}
       </ul>
