@@ -64,7 +64,7 @@ export function CancelJobButton<T extends CancellableJob>({ job, onCancelled, cl
   return (
     <>
       <Button
-        variant="ghost"
+        variant="warning"
         size="sm"
         className={className}
         loading={busy && !confirming}

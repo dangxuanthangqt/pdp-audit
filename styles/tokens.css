@@ -202,6 +202,15 @@
   --warning: #bb4d00;                      /* amber-700, 4.9:1 */
   --neutral-bg: #f4f4f5;                   /* zinc-100: chờ, nháp, trung lập */
   --neutral: #52525c;                      /* zinc-600, 7.0:1 */
+
+  /* Nút cảnh báo (Huỷ lần chạy) và nút nhấn nhẹ (việc chính của một khối nhưng không phải nút chính xanh đặc):
+     nền đặc hơn badge để nổi trên nền mint, chữ -800 / --heading cùng sắc, trên 7:1. */
+  --warning-button-bg: #fef3c6;            /* amber-100 */
+  --warning-button-bg-hover: #fee685;      /* amber-200 */
+  --warning-button-border: #fe9a00;        /* amber-500: viền, không dùng cho chữ */
+  --warning-button-fg: #973c00;            /* amber-800 trên amber-100 */
+  --emphasis-bg: #d0fae5;                  /* emerald-100: nền nút nhấn nhẹ, chữ --heading */
+  --emphasis-bg-hover: #a4f4cf;            /* emerald-200 */
   /* ======================================================================= */
 
   /* ===== TRẠNG THÁI KIỂM TRA (dự án): tên giữ nguyên vì lib/ui/status-meta.ts và test đọc chúng,
@@ -264,6 +273,12 @@
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
   --color-button-hover: var(--button-hover);
+  --color-warning-button: var(--warning-button-bg);
+  --color-warning-button-hover: var(--warning-button-bg-hover);
+  --color-warning-button-border: var(--warning-button-border);
+  --color-warning-button-fg: var(--warning-button-fg);
+  --color-emphasis: var(--emphasis-bg);
+  --color-emphasis-hover: var(--emphasis-bg-hover);
   --color-tab-selected: var(--tab-selected);
 
   /* `border-focus` và `ring-focus` là hai màu khác nhau (viền đặc, ring 10%). Một

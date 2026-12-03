@@ -36,7 +36,9 @@ export function JobDetailLine({ message, speed = null }: JobDetailLineProps) {
       ].filter(Boolean).join(' · ')
     : '';
   return (
-    <div className="flex min-h-10 min-w-0 flex-col text-sm/5 text-muted-foreground">
+    // w-0 + min-w-full: the line takes the width of its container and never its text's length, so a new product name each
+    // poll cannot resize the button above it (the column was sized to the longest text before).
+    <div className="flex min-h-10 w-0 min-w-full flex-col text-sm/5 text-muted-foreground">
       <p className="truncate" title={first}>
         {first}
       </p>

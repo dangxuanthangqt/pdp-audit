@@ -13,7 +13,7 @@ const VARIANTS: Record<BannerVariant, { icon: LucideIcon; frame: string; tone: s
   error: { icon: XCircle, frame: 'border-status-fail/25 bg-status-fail-bg', tone: 'text-status-fail', role: 'alert' },
 };
 
-interface BannerProps {
+export interface BannerProps {
   variant?: BannerVariant;
   /** Short headline, e.g. "lovepop.com đang chặn (429)". */
   title: string;

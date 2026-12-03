@@ -51,7 +51,7 @@ export function DoneAllPassAction({ handle, allPassCount }: DoneAllPassActionPro
   const count = (n: number) => ({ n, shown: formatInteger(n) });
   return (
     <>
-      <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(true)}>
+      <Button variant="emphasis" size="sm" onClick={() => setConfirmOpen(true)}>
         <CheckCheck aria-hidden="true" />
         {t('doneAllPass', { shown: formatInteger(allPassCount) })}
       </Button>

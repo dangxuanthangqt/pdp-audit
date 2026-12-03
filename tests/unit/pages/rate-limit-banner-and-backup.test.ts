@@ -12,6 +12,11 @@ import { mockFetch } from './fetch-mock';
 import { renderPageUi, setupVirtualViewport } from './render-helpers';
 
 vi.mock('next/server', () => ({ connection: async () => {} }));
+// The dismissal cookie the request carries: tests set `requestCookies.dismissed`.
+const requestCookies: { dismissed?: string } = {};
+vi.mock('next/headers', () => ({
+  cookies: async () => ({ get: (name: string) => (name === 'rate-limit-dismissed' && requestCookies.dismissed ? { name, value: requestCookies.dismissed } : undefined) }),
+}));
 vi.mock('next/navigation', async (orig) => (await import('./navigation-mock')).navigationMock(await orig<object>()));
 
 setupVirtualViewport();
@@ -23,6 +28,7 @@ beforeEach(() => {
   process.env.PDP_DATA_DIR = dataDir;
 });
 afterEach(() => {
+  delete requestCookies.dismissed;
   fs.rmSync(dataDir, { recursive: true, force: true });
   process.env = { ...saved };
 });
@@ -48,6 +54,22 @@ describe('rateLimitBanner (layout banners slot)', () => {
     renderPageUi((await rateLimitBanner())!);
     expect(screen.getByRole('alert').textContent).toContain('lovepop.com đang chặn công cụ (HTTP 429)');
     expect(screen.getByRole('link', { name: 'Xem log' }).getAttribute('href')).toBe('/sources#rate-limits');
+  });
+
+  it('closes with the ✕ and remembers the block in a cookie', async () => {
+    writeLog(5);
+    renderPageUi((await rateLimitBanner())!);
+    await userEvent.click(screen.getByRole('button', { name: /^(Đóng|Dismiss)/ }));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(document.cookie).toContain('rate-limit-dismissed=');
+  });
+
+  it('stays hidden for a block the user closed, and returns for a newer one', async () => {
+    writeLog(5);
+    requestCookies.dismissed = String(Date.now()); // closed after the block
+    expect(await rateLimitBanner()).toBeNull();
+    requestCookies.dismissed = String(Date.now() - 60 * 60_000); // closed before this block
+    expect(await rateLimitBanner()).not.toBeNull();
   });
 
   it('stays quiet for an old 429 (the evidence remains on the Sources page)', async () => {

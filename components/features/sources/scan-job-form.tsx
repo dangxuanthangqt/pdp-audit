@@ -61,7 +61,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
         </div>
         {/* The controls sit level with the input (label height + gap above them from sm). */}
         <div className="flex items-center gap-3 sm:mt-[1.625rem]">
-          <Button type="submit" variant="secondary" loading={pending} disabled={running || reason !== undefined} title={reason}>
+          <Button type="submit" variant="emphasis" loading={pending} disabled={running || reason !== undefined} title={reason}>
             {pending ? null : <ScanSearch aria-hidden="true" />}
             {t('submit')}
           </Button>

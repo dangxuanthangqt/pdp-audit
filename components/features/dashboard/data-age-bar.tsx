@@ -36,7 +36,7 @@ export function DataAgeBar({ status, linksRefreshedAt, holidaysFetchedAt, now, j
         {rulesModified ? <p className="py-1 text-sm">{t.rich('rulesModified', { at: rulesModified.slice(0, 16).replace('T', ' '), num })}</p> : null}
       </div>
       <div className="shrink-0 sm:max-w-64">
-        <JobLauncher type="catalog" label={t('refreshCatalog')} hint={t('refreshHint')} icon="catalog" variant="secondary" disabledReason={jobDisabledReason} />
+        <JobLauncher type="catalog" label={t('refreshCatalog')} hint={t('refreshHint')} icon="catalog" variant="emphasis" disabledReason={jobDisabledReason} />
       </div>
     </section>
   );
