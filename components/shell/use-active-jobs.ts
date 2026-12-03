@@ -14,7 +14,7 @@ export const POLL_IDLE_MS = 10_000;
 /** Consecutive failed reads after which the strip hides instead of showing a stale run (it keeps polling, so it comes back). */
 const MAX_FAILURES = 5;
 /** How long a cancelled running job keeps its "Đang dừng…" row: the worker notices at its next progress report or heartbeat (10 s) and stops. */
-export const STOP_GRACE_MS = 75_000;
+export const STOP_GRACE_MS = 15_000;
 
 /** What the strip reads of a job. */
 export const StripJob = Job.pick({ id: true, type: true, status: true, payload: true, progress_current: true, progress_total: true, progress_message: true, started_at: true });

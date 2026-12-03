@@ -29,7 +29,7 @@ Handlers write in short transactions, so a stop leaves no half-written data: a s
 
 ## Known limits
 
-- A stop takes effect at the next progress report. It can therefore take longer than a few seconds: during a 429 back-off (15 to 60 s wait inside the HTTP client) and during the final check step of `scan`, `season` and `check` (`checkCollection` is synchronous and reports no progress). The check step still saves its results after the row reads "Đã huỷ"; the next queued job starts only when it has ended. The UI says "stops when the current step ends" and keeps the "Đang dừng…" row for up to `STOP_GRACE_MS` (75 s) so it does not look finished while the worker is still busy.
+- A stop takes effect at the next progress report. It can therefore take longer than a few seconds: during a 429 back-off (15 to 60 s wait inside the HTTP client) and during the final check step of `scan`, `season` and `check` (`checkCollection` is synchronous and reports no progress). The check step still saves its results after the row reads "Đã huỷ"; the next queued job starts only when it has ended. The UI says "stops when the current step ends" and keeps the "Đang dừng…" row for up to `STOP_GRACE_MS` (15 s) so it does not look finished while the worker is still busy.
 - Making the HTTP wait and the check step stoppable (pass `ctx.signal` into the sleep and between areas) is a possible follow-up, not done here.
 
 ## Left out on purpose
