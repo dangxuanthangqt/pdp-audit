@@ -26,7 +26,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 03 | [Xem trước trên 5–10 sản phẩm thật khi sửa hồ sơ](phase-03-live-sample-preview-for-profile-edit.md) (P1 · 10h) | code xong, đã vào `main` (`6ea2d6d`); còn chạy E2E + đo hiệu năng |
 | 04 | [Nút "Thử" cho dịp lễ, bubble nhập tay, cột Odoo](phase-04-try-it-for-seasons-children-odoo-columns.md) (P1 · 10h) | code xong, đã vào `main` (`396ac46`, `8d6d44a`); còn E2E + xem giao diện bằng mắt |
 | 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | code xong, `86eb381` + `7543e48` trên nhánh `usability-phase-05` (chưa vào `main`); còn E2E + xem giao diện bằng mắt |
-| 06 | [Nghĩa từng trường + nút ⓘ (dùng nguồn nghĩa của `/guide/rule-file`)](phase-06-field-meaning-single-source.md) (P2 · 8h; chờ 05) | pending · nháp vi đã có, còn 3 chỗ ⚠️ + chủ dự án duyệt |
+| 06 | [Nghĩa từng trường + nút ⓘ (dùng nguồn nghĩa của `/guide/rule-file`)](phase-06-field-meaning-single-source.md) (P2 · 8h; chờ 05) | code xong 14 trường chính trên nhánh `usability-phase-06`; còn chủ dự án duyệt chữ, "do ai quyết định", E2E, ui-ux |
 | 07 | [Nhãn dễ hiểu, "Nâng cao", mặc định "Một giá"](phase-07-plain-labels-advanced-section-defaults.md) ([đề xuất nhãn](phase-07-ui-gate-proposal.md)) (P2 · 8h) | pending · chờ duyệt nhãn (câu hỏi mở 2) |
 | 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (14h) | **hoãn** |
 | 09 | [Lối vào theo việc cần làm](phase-09-task-entry-points.md) (5h) | **hoãn** (theo 08) |

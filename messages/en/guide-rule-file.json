@@ -163,6 +163,92 @@
     "handle": "The handle of the child collection.",
     "label": "The label shown on the bubble."
   },
+  "fieldHelp": {
+    "configuration": {
+      "short": "The product type name, copied exactly from \"Product Configuration\" in Odoo.",
+      "what": "The app links this profile to products by this exact name. The profile code is also taken from it.",
+      "example": "Lovepop Card",
+      "ifWrong": "One character off and the profile applies to no product; those products show as Missing reference."
+    },
+    "group": {
+      "short": "The group the profile is listed under on the Rules page.",
+      "what": "Only for ordering and display. It does not change any check result.",
+      "example": "Pick the nearest group for the product type, for example the card group or the bundle group.",
+      "ifWrong": "A wrong group only puts the profile in the wrong place on the page; check results stay the same."
+    },
+    "audited": {
+      "short": "When off, the app skips this product type and every check shows Skipped.",
+      "what": "On: the app checks price and name for this type. Off: nothing is checked, and the profile has no price or name part.",
+      "example": "Off for a type not sold at retail on the web, or one you do not want checked yet.",
+      "ifWrong": "Turned off by mistake, products of this type are no longer checked and price and name errors go unseen."
+    },
+    "method": {
+      "short": "How the app works out the standard price of this product type.",
+      "what": "Each way has its own price boxes below. Fixed price: one non-license price, one license price. By subtype: the price depends on the product subtype. Wreath by generation: new or old wreath price by SKU number. By pack size: one price per pack size. By variant keyword: price by a word in the variant name. The others: several accepted prices, the common price of the group, pack or bundle.",
+      "example": "Bookmark Card uses a fixed price (non-license 15). 6-Pack and 12-Pack use by pack size.",
+      "ifWrong": "The wrong way turns correct prices into FAIL in bulk. \"Review the change\" shows how many products change result."
+    },
+    "nonLicense": {
+      "short": "The price of the plain version, not a brand partnership product.",
+      "what": "The price the app compares with the web price for the plain version. It can be one price, two prices (old and new by the old SKU limit), \"Not sold\" when this type has no such version, or \"Unconfirmed\" when nobody has settled the price.",
+      "example": "Bookmark Card: plain version 15.",
+      "ifWrong": "An extra or missing zero turns correct prices into FAIL. \"Unconfirmed\" makes products show as Missing reference."
+    },
+    "license": {
+      "short": "The price of the licensed version, a brand partnership product such as Disney or Star Wars.",
+      "what": "A licensed version often costs differently from the plain one. Fill it in the same way as the plain price.",
+      "example": "Disney version 17, plain version 15.",
+      "ifWrong": "A wrong value makes partnership products fail on price, or pass when they should not."
+    },
+    "patterns": {
+      "short": "The title patterns accepted for this product type.",
+      "what": "A title must match at least one pattern. Use {tokenName} for the own name, {tokenN} for a number, {tokenRecipient} for the recipient (must match Odoo) and [optional part] for a part that may or may not be there.",
+      "example": "{tokenName} Sentiment Set[ for {tokenRecipient}] matches \"Sunflower Sentiment Set\" and \"Sunflower Sentiment Set for Mom\", not \"Sunflower Sentiment Card\".",
+      "ifWrong": "One wrong letter in a pattern and every product of this type fails on name. Every [ needs its ]."
+    },
+    "patternSet": {
+      "short": "Use a name pattern set defined in the Naming part of the shared settings.",
+      "what": "Instead of copying the same pattern into dozens of profiles, the pattern is defined once as a named set. Edit the set and every profile using it follows.",
+      "example": "Type sentiment to use the Sentiment Set pattern set.",
+      "ifWrong": "A set name that does not exist makes the app report an error and refuse to save."
+    },
+    "coverInside": {
+      "short": "Whether the description needs \"Cover:\" and \"Inside:\" lines.",
+      "what": "Automatic: single cards need them, other types are skipped (the default, most profiles use it). Not needed: this type never needs them, the check shows Skipped. Not needed for old designs: a single card whose SKU number is at or under the old SKU limit is skipped, newer ones still need them. Front only: needs one \"Front:\" line instead of the other two. Required: always needed, even if it is not a single card.",
+      "example": "A regular card stays Automatic. A card with text only on the front uses Front only.",
+      "ifWrong": "A missing line shows as Manual check, not FAIL. Choosing Not needed by mistake lets descriptions pass without the lines."
+    },
+    "oldSkuMax": {
+      "short": "SKUs with a number at or below this limit count as old designs.",
+      "what": "Many types have two prices, for old and new designs. The app reads the number in the SKU to tell which one a product is and compares against the right price. This limit also decides which old designs skip the Cover/Inside lines.",
+      "example": "Limit 5000: SKU LP4321 is an old design, LP6100 is a new one.",
+      "ifWrong": "Too high and almost every product counts as old and is compared with the wrong price, many FAIL. Too low does the opposite."
+    },
+    "wreathNewMin": {
+      "short": "Wreaths with a SKU number at or above this limit use the new wreath price.",
+      "what": "Only for the \"Wreath by generation\" price type. The limit splits wreaths into new and old generations, each with its own price.",
+      "example": "Limit 5000: wreath 5200 uses the new price, wreath 3100 the old one.",
+      "ifWrong": "Wreaths are compared with the wrong generation and price shows FAIL in bulk. Only wreaths are affected."
+    },
+    "minParagraphWords": {
+      "short": "A description needs at least one paragraph this many words long.",
+      "what": "The description check catches pages with only a few words or only a list of specs.",
+      "example": "Limit 12: \"Pop-up card with a sunflower.\" (5 words) is too short. A 15-word paragraph describing the product passes.",
+      "ifWrong": "Too high and even good descriptions are flagged. Too low and thin descriptions still pass."
+    },
+    "keywords": {
+      "short": "A collection with this word in its path or name belongs to this occasion.",
+      "what": "The app matches whole words and accepts a plural with \"s\". That is how it knows which web collection belongs to this occasion.",
+      "example": "The word \"christmas\" matches funny-christmas-cards, not christmastime.",
+      "ifWrong": "A word that is too general (for example \"card\") makes every collection part of this occasion. Use the \"Try\" button to see which collections a keyword matches before saving."
+    },
+    "excludeKeywords": {
+      "short": "A collection with this word does not belong to the occasion, even if it matches the keywords above.",
+      "what": "Used to keep collections that are easily mistaken for another occasion out.",
+      "example": "The word \"christmas-in-july\" keeps the July Christmas collection out of Christmas.",
+      "ifWrong": "A word that is too general drops collections that do belong."
+    }
+  },
   "price": {
     "intro": "A checked profile picks one price method in <code>price.method</code>. Each method has its own fields, so the tables are split by method. A price is a number (for example <code>12.99</code>, not in quotes), a pair <code>old</code> and <code>new</code>, or a word in quotes: <code>\"not-sold\"</code> (this version is not sold) or <code>\"unknown\"</code> (not confirmed yet). Both words give No reference; they differ in that <code>\"unknown\"</code> is counted as work still to do.",
     "caption": "Fields when the price method is {method}",

@@ -36,7 +36,7 @@ describe('checking while typing', () => {
     expect(await screen.findByText(SENTENCE, {}, { timeout: 3000 })).toBeTruthy();
     const box = nonLicenseAmount();
     expect(box.getAttribute('aria-invalid')).toBe('true');
-    expect(document.getElementById(box.getAttribute('aria-describedby')!)?.textContent).toContain(SENTENCE);
+    expect(document.getElementById(box.getAttribute('aria-describedby')!.split(' ').at(-1)!)?.textContent).toContain(SENTENCE);
     expect(within(group(/^License/)).getByLabelText('Kiểu giá').getAttribute('aria-invalid')).toBeNull();
     expect(status()?.textContent).toBe('Có 1 lỗi cần sửa.');
     expect(checks().at(-1)?.body).toMatchObject({ unit: UNIT, baseVersion: 3, check: true });
@@ -167,7 +167,7 @@ describe('a renamed profile', () => {
     await user.type(screen.getByLabelText(/^Cấu hình/), ' Plus');
     expect(await screen.findByText(SENTENCE, {}, { timeout: 3000 })).toBeTruthy();
     expect(nonLicenseAmount().getAttribute('aria-invalid')).toBe('true');
-    expect(document.getElementById(nonLicenseAmount().getAttribute('aria-describedby')!)?.textContent).toContain(SENTENCE);
+    expect(document.getElementById(nonLicenseAmount().getAttribute('aria-describedby')!.split(' ').at(-1)!)?.textContent).toContain(SENTENCE);
     expect((screen.getByLabelText(/^Nhóm/) as HTMLSelectElement).getAttribute('aria-invalid')).toBe('true');
     expect(screen.queryByText('Liên quan tới hồ sơ khác')).toBeNull();
     expect(screen.queryByText('Lỗi chưa gắn được vào một ô')).toBeNull();

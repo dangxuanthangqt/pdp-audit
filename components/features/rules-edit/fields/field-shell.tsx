@@ -2,9 +2,11 @@
 
 import { useTranslations } from 'next-intl';
 import { useId, type ReactNode } from 'react';
+import { helpKeyOf } from '@/components/features/guide-rule-file/field-meaning-keys';
 import { cn } from '@/lib/ui/cn';
 import { FieldError } from './field-error';
 import { useFieldIssues, useIsRequired } from './field-context';
+import { SettingHelp } from './setting-help';
 
 /** What a control inside a field needs: its id (for the label), `aria-invalid` and `aria-describedby`. */
 export interface ControlProps {
@@ -33,11 +35,15 @@ interface FieldShellProps {
  */
 export function FieldShell({ template, label, hint, localError, group = false, className, children }: FieldShellProps) {
   const t = useTranslations('rulesProfileEdit.field');
+  const tHelp = useTranslations('guideRuleFile.fieldHelp') as unknown as (key: string) => string; // keys come from HELP_KEYS; the content test proves them
   const id = useId();
   const issues = useFieldIssues(template);
   const required = useIsRequired(template);
   const invalid = localError !== undefined || issues.some((i) => i.severity === 'error');
-  const hintId = hint ? `${id}-hint` : undefined;
+  // A main field with no hint of its own shows the one-line summary of its help under the box (always visible, not behind the ⓘ).
+  const helpKey = helpKeyOf(template);
+  const shownHint = hint ?? (helpKey ? tHelp(`${helpKey}.short`) : undefined);
+  const hintId = shownHint ? `${id}-hint` : undefined;
   const errorId = issues.length || localError ? `${id}-error` : undefined;
   const control: ControlProps = { id, 'aria-invalid': invalid || undefined, 'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined };
   const name = (
@@ -48,14 +54,21 @@ export function FieldShell({ template, label, hint, localError, group = false, c
   );
   const below = (
     <div className="flex min-h-4 flex-col gap-1">
-      {hint ? <p id={hintId} className="text-xs text-pretty text-muted-foreground">{hint}</p> : null}
+      {shownHint ? <p id={hintId} className="text-xs text-pretty text-muted-foreground">{shownHint}</p> : null}
       {localError ? <p id={errorId} className="text-xs text-status-fail">{localError}</p> : <FieldError issues={issues} id={`${id}-error`} />}
     </div>
   );
   const Wrapper = group ? 'fieldset' : 'div';
   return (
     <Wrapper data-field={template} className={cn('flex min-w-0 flex-col gap-1.5 border-0 p-0', className)}>
-      {group ? <legend className="mb-1.5 p-0 text-sm font-medium text-foreground">{name}</legend> : <label htmlFor={id} className="text-sm font-medium text-foreground">{name}</label>}
+      {group ? (
+        <legend className="mb-1.5 p-0 text-sm font-medium text-foreground">{name}<SettingHelp template={template} name={label} /></legend>
+      ) : (
+        <div className="flex items-center">
+          <label htmlFor={id} className="text-sm font-medium text-foreground">{name}</label>
+          <SettingHelp template={template} name={label} />
+        </div>
+      )}
       {children(control)}
       {below}
     </Wrapper>

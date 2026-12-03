@@ -21,6 +21,14 @@
     "required": "(required)",
     "technical": "Technical line"
   },
+  "help": {
+    "button": "Explain: {name}",
+    "buttonNoName": "Explain this field",
+    "what": "What it is for",
+    "example": "Example",
+    "ifWrong": "If it is wrong",
+    "guide": "See the full guide"
+  },
   "general": {
     "configuration": "Configuration",
     "configurationHint": "Exactly as in Odoo.",

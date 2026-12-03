@@ -52,7 +52,7 @@ describe('a field with an issue', () => {
     const input = screen.getByLabelText(/^Nhóm/);
     expect(screen.getByText('(bắt buộc)')).toBeTruthy();
     expect(input.getAttribute('aria-invalid')).toBe('true');
-    expect(document.getElementById(input.getAttribute('aria-describedby')!)?.textContent).toContain('Thiếu trường bắt buộc này.');
+    expect(document.getElementById(input.getAttribute('aria-describedby')!.split(' ').at(-1)!)?.textContent).toContain('Thiếu trường bắt buộc này.');
     expect(screen.queryByRole('alert')).toBeNull();
   });
 

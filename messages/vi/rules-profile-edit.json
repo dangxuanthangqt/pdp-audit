@@ -21,6 +21,14 @@
     "required": "(bắt buộc)",
     "technical": "Dòng kỹ thuật"
   },
+  "help": {
+    "button": "Giải thích: {name}",
+    "buttonNoName": "Giải thích ô này",
+    "what": "Dùng để làm gì",
+    "example": "Ví dụ",
+    "ifWrong": "Nhập sai thì sao",
+    "guide": "Xem hướng dẫn đầy đủ"
+  },
   "general": {
     "configuration": "Cấu hình",
     "configurationHint": "Đúng như trong Odoo.",

@@ -9,6 +9,7 @@ import { cn } from '@/lib/ui/cn';
 import { FieldError } from './field-error';
 import { useFieldIssues } from './field-context';
 import { ListRow } from './list-row';
+import { SettingHelp } from './setting-help';
 import type { RowAction } from './list-row-controls';
 import { useListAnnouncer } from './use-list-announcer';
 import type { Row } from '../profile/form-primitives';
@@ -117,7 +118,10 @@ export function ListEditor<R extends Row>({ template, label, rows, onChange, mak
   );
   return (
     <div ref={boxRef} data-field={template} role="group" aria-labelledby={headingId} className="flex min-w-0 flex-col gap-2">
-      <h3 id={headingId} className="text-sm font-medium text-heading">{label}</h3>
+      <div className="flex items-center">
+        <h3 id={headingId} className="text-sm font-medium text-heading">{label}</h3>
+        <SettingHelp template={template} name={label} />
+      </div>
       {hint ? <p className="text-xs text-pretty text-muted-foreground">{hint}</p> : null}
       <FieldError issues={listIssues} id={`${headingId}-error`} anchor />
       {addFirst ? addButton : null}

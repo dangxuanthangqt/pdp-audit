@@ -7,7 +7,7 @@
 - Phase 05 `lib/views/rule-last-change.ts`; form `components/features/rules-edit/{fields,profile,shared-units}/**`
 
 ## Overview
-P2 · 8h · pending · chờ 05 (code xong). Phase trang (cổng skill). Yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
+P2 · 8h · code xong cho 14 trường chính (nhánh `usability-phase-06`); còn các việc ở mục "Chưa làm" · chờ 05 (code xong). Phase trang (cổng skill). Yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
 
 **Thu gọn 03/12/2026:** bản trước định tạo namespace `ruleSettingHelp` + `setting-help-keys.ts` riêng → hai nguồn nghĩa cho cùng một trường (trang `/guide/rule-file` của plan 0025 phase 09 đã có bảng nghĩa + test gác). Nay mở rộng nguồn đang có. Gói AI (13) và hướng dẫn nhờ AI (15) đã hoãn → không cần hàm chữ trơn `settingHelpText` ở phase này. Làm trước cho các trường chính; các trường còn lại vào sau theo cùng khung.
 
@@ -50,11 +50,18 @@ decision (giá trị form, chỉ đọc) + lastChangeOf() (05) ─► phần "do
 5. Commit dáng; commit chữ (§8, §9).
 
 ## Todo List
-- [ ] Trả lời 3 chỗ ⚠️ + chủ dự án duyệt nháp
-- [ ] Nội dung vi → messages (trường chính); en
-- [ ] Mở rộng test gác
-- [ ] Nút ⓘ + popover (bàn phím, Esc, chạm) + gợi ý dưới ô
-- [ ] E2E + axe (popover mở) — cần bản golden hợp lệ
+- [x] Trả lời ⚠️ từ code: "Chỉ cần Front" = cần dòng `Front:` (thiếu → Kiểm thủ công); "Không cần với mẫu cũ" = thẻ đơn có SKU ≤ mốc SKU cũ thì Bỏ qua, mẫu mới vẫn cần; "Không cần" = mục ra Bỏ qua; "Bắt buộc" = coi như thẻ đơn. Thứ tự dòng dịp lễ: chưa kiểm, dòng đó không đưa vào nội dung. **Chủ dự án chưa duyệt chữ** (câu hỏi mở 2/7).
+- [x] Nội dung vi + en vào `guide-rule-file.json` → `fieldHelp.<khoá>.{short,what,example,ifWrong}` cho 14 khoá: configuration, group, audited, method, nonLicense, license, patterns, patternSet, coverInside, oldSkuMax, wreathNewMin, minParagraphWords, keywords, excludeKeywords. Lệch plan: thêm phần `what` (lời thường, từ bản nháp) thay vì dùng câu `field.<khoá>` — câu đó viết cho người sửa tệp (có `<code>`, "auto", "old_exempt"), không hợp với người không rành kỹ thuật. Cùng namespace, cùng khoá nên vẫn một nguồn.
+- [x] Test gác `setting-help-content.test.ts` (đủ 4 phần vi+en, không chữ cấm, khoá khớp `MEANING_KEYS`, không dư) + `HELP_KEYS`/`helpKeyOf` trong `field-meaning-keys.ts`
+- [x] Nút ⓘ + popover Radix (`fields/setting-help.tsx`, gắn trong `FieldShell` và nhãn `ListEditor`); Enter/chạm mở, Esc đóng + trả focus, axe sạch (jsdom, popover mở); gợi ý `short` luôn hiện dưới ô khi trường chưa có gợi ý riêng
+- [ ] E2E + axe thật (popover mở, 375 + 1280) — cần bản golden hợp lệ
+
+**Chưa làm (cố ý, ghi để làm sau):**
+- Phần "Giá trị hiện tại do ai quyết định" trong popover: `FieldShell` không có giá trị `decision`; cần đưa nó qua context từng form (hồ sơ + 8 nhóm) — nên tách một phase nhỏ.
+- Dòng `short` khi rê chuột: không vẽ tooltip (không dùng được trên cảm ứng/bàn phím); `short` là mô tả của nút cho trình đọc màn hình và là gợi ý cố định dưới ô.
+- Link "Xem hướng dẫn đầy đủ" mở `/guide/rule-file` (tab mới), chưa tới đúng dòng của trường (bảng chưa có anchor).
+- Các trường ngoài 14 khoá (từ khoá ngoại lệ, từ thương hiệu, người nhận, Odoo column…): thêm khoá vào `HELP_KEYS` + nội dung.
+- Cổng `evon:ui-ux` (vị trí ⓘ, cỡ popover, 375/1280).
 
 ## Success Criteria
 Không có nguồn nghĩa thứ hai (grep: câu giải thích chỉ ở `guide-rule-file.json`); test gác xanh cho trường chính vi+en; axe 0 serious/critical với popover mở; E2E: chạm/Enter mở, Esc đóng.

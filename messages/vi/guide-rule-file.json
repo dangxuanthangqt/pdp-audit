@@ -163,6 +163,92 @@
     "handle": "Handle của collection con.",
     "label": "Nhãn hiện trên bubble."
   },
+  "fieldHelp": {
+    "configuration": {
+      "short": "Tên loại sản phẩm, chép y nguyên giá trị \"Product Configuration\" trong Odoo.",
+      "what": "App nối hồ sơ này với sản phẩm bằng đúng tên này. Mã của hồ sơ cũng lấy từ tên.",
+      "example": "Lovepop Card",
+      "ifWrong": "Lệch một ký tự là hồ sơ không áp dụng cho sản phẩm nào, và các sản phẩm đó ra Thiếu tham chiếu."
+    },
+    "group": {
+      "short": "Nhóm để xếp hồ sơ ở trang Quy tắc.",
+      "what": "Chỉ để sắp xếp và hiển thị. Không ảnh hưởng kết quả kiểm.",
+      "example": "Chọn nhóm gần nhất với loại sản phẩm, ví dụ nhóm thẻ hoặc nhóm bundle.",
+      "ifWrong": "Chọn nhầm nhóm chỉ làm hồ sơ nằm sai chỗ trên trang, kết quả kiểm không đổi."
+    },
+    "audited": {
+      "short": "Tắt thì app bỏ qua loại sản phẩm này, mọi mục ra Bỏ qua.",
+      "what": "Bật: app kiểm giá và tên của loại này. Tắt: không kiểm gì, và hồ sơ không có phần giá và phần tên.",
+      "example": "Tắt cho loại không bán lẻ trên web, hoặc loại chưa muốn kiểm.",
+      "ifWrong": "Tắt nhầm thì sản phẩm loại này không còn bị kiểm nữa, lỗi giá và lỗi tên không ai thấy."
+    },
+    "method": {
+      "short": "Cách app tính giá chuẩn của loại sản phẩm này.",
+      "what": "Mỗi cách có các ô giá riêng ở bên dưới. Giá cố định: một giá bản thường, một giá bản có bản quyền. Theo loại phụ: giá tuỳ loại phụ của sản phẩm. Wreath theo đời: giá wreath mới hoặc cũ theo số SKU. Theo cỡ pack: mỗi cỡ pack một giá. Theo từ khoá biến thể: giá theo từ trong tên biến thể. Các cách còn lại: nhiều giá chấp nhận, giá phổ biến của nhóm, pack hoặc bundle.",
+      "example": "Bookmark Card dùng giá cố định (bản thường 15). Pack 6 và Pack 12 dùng cách theo cỡ pack.",
+      "ifWrong": "Chọn sai cách thì giá đúng bị báo FAIL hàng loạt. Bấm \"Xem thay đổi\" sẽ thấy số sản phẩm đổi kết quả."
+    },
+    "nonLicense": {
+      "short": "Giá bản thường, không phải sản phẩm hợp tác thương hiệu.",
+      "what": "Giá app so với giá trên web cho bản thường. Có thể điền một giá, hai giá (cũ và mới theo mốc SKU cũ), \"Không bán\" khi loại này không có bản đó, hoặc \"Chưa xác nhận\" khi chưa ai chốt giá.",
+      "example": "Bookmark Card: bản thường 15.",
+      "ifWrong": "Gõ thừa hoặc thiếu một số 0 thì giá đúng bị báo FAIL. \"Chưa xác nhận\" làm sản phẩm ra Thiếu tham chiếu."
+    },
+    "license": {
+      "short": "Giá bản có bản quyền, sản phẩm hợp tác thương hiệu như Disney hoặc Star Wars.",
+      "what": "Bản có bản quyền thường có giá khác bản thường. Cách điền giống ô giá bản thường.",
+      "example": "Bản Disney giá 17, bản thường 15.",
+      "ifWrong": "Gõ sai thì sản phẩm hợp tác bị báo FAIL giá, hoặc bị coi là đúng khi sai."
+    },
+    "patterns": {
+      "short": "Các mẫu tiêu đề được chấp nhận cho loại sản phẩm này.",
+      "what": "Tiêu đề phải khớp ít nhất một mẫu. Dùng {tokenName} cho phần tên riêng, {tokenN} cho một con số, {tokenRecipient} cho người nhận (phải khớp Odoo), và [phần tuỳ chọn] cho phần có hay không đều được.",
+      "example": "{tokenName} Sentiment Set[ for {tokenRecipient}] khớp \"Sunflower Sentiment Set\" và \"Sunflower Sentiment Set for Mom\", không khớp \"Sunflower Sentiment Card\".",
+      "ifWrong": "Gõ sai một chữ trong mẫu thì mọi sản phẩm của loại này ra FAIL tên. Mỗi dấu [ phải có dấu ] đi kèm."
+    },
+    "patternSet": {
+      "short": "Dùng một bộ mẫu tên đặt sẵn ở mục Đặt tên của Cấu hình chung.",
+      "what": "Thay vì chép cùng một mẫu vào hàng chục hồ sơ, mẫu được đặt một lần thành một bộ có tên. Sửa bộ thì mọi hồ sơ dùng nó đổi theo.",
+      "example": "Gõ sentiment để dùng bộ mẫu Sentiment Set.",
+      "ifWrong": "Gõ tên bộ không có thì app báo lỗi và không cho lưu."
+    },
+    "coverInside": {
+      "short": "Mô tả có cần dòng \"Cover:\" và \"Inside:\" không.",
+      "what": "Tự xác định: thẻ đơn thì cần, loại khác thì bỏ qua (mặc định, đa số hồ sơ dùng). Không cần: loại này không bao giờ cần, mục ra Bỏ qua. Không cần với mẫu cũ: thẻ đơn có số SKU từ mốc SKU cũ trở xuống thì Bỏ qua, mẫu mới vẫn cần. Chỉ cần Front: cần một dòng \"Front:\" thay cho hai dòng kia. Bắt buộc: luôn cần, kể cả khi không phải thẻ đơn.",
+      "example": "Thẻ thường để Tự xác định. Thẻ chỉ có chữ ở mặt trước dùng Chỉ cần Front.",
+      "ifWrong": "Thiếu dòng cần có thì mô tả ra Kiểm thủ công, không phải FAIL. Chọn Không cần nhầm thì mô tả thiếu dòng vẫn qua."
+    },
+    "oldSkuMax": {
+      "short": "SKU có số nhỏ hơn hoặc bằng mốc này được coi là mẫu cũ.",
+      "what": "Nhiều loại có hai mức giá, cho mẫu cũ và mẫu mới. App nhìn số trong SKU để biết sản phẩm thuộc loại nào rồi so đúng mức giá. Mốc này cũng quyết định mẫu cũ nào được miễn dòng Cover/Inside.",
+      "example": "Mốc 5000: SKU LP4321 là mẫu cũ, LP6100 là mẫu mới.",
+      "ifWrong": "Mốc quá cao thì gần như mọi sản phẩm bị coi là cũ và so nhầm giá, hàng loạt ra FAIL. Mốc quá thấp thì ngược lại."
+    },
+    "wreathNewMin": {
+      "short": "Wreath có số SKU từ mốc này trở lên dùng giá wreath mới.",
+      "what": "Chỉ áp dụng cho loại tính giá \"Wreath theo đời\". Mốc chia wreath thành đời mới và đời cũ, mỗi đời một giá.",
+      "example": "Mốc 5000: wreath số 5200 dùng giá mới, wreath số 3100 dùng giá cũ.",
+      "ifWrong": "Wreath bị so nhầm đời, giá ra FAIL hàng loạt. Chỉ ảnh hưởng wreath."
+    },
+    "minParagraphWords": {
+      "short": "Mô tả phải có ít nhất một đoạn dài từng này từ.",
+      "what": "Phép kiểm mô tả bắt những trang chỉ có vài chữ hoặc chỉ có danh sách thông số.",
+      "example": "Mốc 12: \"Pop-up card with a sunflower.\" (5 từ) là chưa đủ. Một đoạn 15 từ giới thiệu sản phẩm là đạt.",
+      "ifWrong": "Quá cao thì cả mô tả tốt cũng bị báo. Quá thấp thì mô tả sơ sài vẫn qua."
+    },
+    "keywords": {
+      "short": "Collection có từ này trong đường dẫn hoặc tên thì thuộc dịp lễ này.",
+      "what": "App so nguyên từ và chấp nhận số nhiều có \"s\". Từ đó app biết collection nào là của dịp này trên web.",
+      "example": "Từ \"christmas\" khớp funny-christmas-cards, không khớp christmastime.",
+      "ifWrong": "Từ quá chung (ví dụ \"card\") thì mọi collection bị coi là của dịp này. Dùng nút \"Thử\" để xem từ khoá khớp collection nào trước khi lưu."
+    },
+    "excludeKeywords": {
+      "short": "Collection có từ này thì không thuộc dịp lễ, kể cả khi khớp từ khoá ở trên.",
+      "what": "Dùng để gạt những collection dễ nhầm sang dịp khác.",
+      "example": "Từ \"christmas-in-july\" giữ collection Giáng sinh tháng 7 khỏi dịp Giáng sinh.",
+      "ifWrong": "Từ quá chung thì collection đúng bị gạt mất."
+    }
+  },
   "price": {
     "intro": "Hồ sơ có kiểm thì chọn một cách tính giá ở <code>price.method</code>. Mỗi cách có các trường riêng nên bảng chia theo cách. Một giá là số (ví dụ <code>12.99</code>, không đặt trong dấu nháy), cặp <code>old</code> và <code>new</code>, hoặc chữ có dấu nháy: <code>\"not-sold\"</code> (không bán bản này) hay <code>\"unknown\"</code> (chưa xác nhận). Hai chữ này đều cho kết quả Thiếu tham chiếu; khác nhau ở chỗ <code>\"unknown\"</code> được đếm là việc còn phải làm.",
     "caption": "Các trường khi cách tính giá là {method}",

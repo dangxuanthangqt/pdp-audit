@@ -68,3 +68,18 @@ export function fieldMeaningKey(path: string, method?: string): string | null {
 
 /** The keys this module can answer with: the test proves each has a sentence and a field. */
 export const MEANING_KEYS: readonly string[] = [...new Set([...Object.values(BY_NAME), ...Object.values(BY_PATH)])];
+
+/**
+ * The fields that carry an ⓘ button in the edit forms (plan 261202-2229 phase 06): the main ones first, the rest follow the same
+ * way. Each has `fieldHelp.<key>.{short,what,example,ifWrong}` in guide-rule-file.json, next to its `field.<key>` sentence of the guide.
+ */
+export const HELP_KEYS = [
+  'configuration', 'group', 'audited', 'method', 'nonLicense', 'license', 'patterns', 'patternSet', 'coverInside',
+  'oldSkuMax', 'wreathNewMin', 'minParagraphWords', 'keywords', 'excludeKeywords',
+] as const;
+
+/** The help key of a form field (its schema path), or null when the field has no ⓘ. */
+export function helpKeyOf(template: string): (typeof HELP_KEYS)[number] | null {
+  const key = fieldMeaningKey(template);
+  return (HELP_KEYS as readonly string[]).includes(key ?? '') ? (key as (typeof HELP_KEYS)[number]) : null;
+}
