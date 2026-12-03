@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_LOCALE, isLocale, localeToStore, resolveLocale } from '@/i18n/locale-config';
 
 describe('resolveLocale', () => {
-  it.each([[undefined], [''], ['fr'], ['EN'], [' en']])('falls back to Vietnamese for %j', (value) => {
-    expect(resolveLocale(value)).toBe('vi');
+  it.each([[undefined], [''], ['fr'], ['EN'], [' en']])('falls back to English for %j', (value) => {
+    expect(resolveLocale(value)).toBe('en');
   });
 
   it('keeps a supported locale', () => {
     expect(resolveLocale('en')).toBe('en');
     expect(resolveLocale('vi')).toBe('vi');
-    expect(DEFAULT_LOCALE).toBe('vi');
+    expect(DEFAULT_LOCALE).toBe('en');
   });
 });
 

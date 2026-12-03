@@ -114,6 +114,12 @@
   --cat-4: #c026d3;  /* fuchsia-600 293°, 4.1:1 */
   --cat-5: #0284c7;  /* sky-600 200°: lệch blue 21°, KHÔNG vào ô icon */
   --cat-6: #4f46e5;  /* indigo-600 243°: lệch blue 22°, KHÔNG vào ô icon */
+  /* Màu quốc kỳ ở nút chuyển ngôn ngữ (components/shell/locale-flag.tsx): màu cố định của lá cờ, không đổi theo theme. */
+  --flag-vn-red: #da251d;
+  --flag-vn-star: #ffff00;
+  --flag-uk-blue: #012169;
+  --flag-uk-red: #c8102e;
+  --flag-uk-white: #ffffff;
   /* Điểm cuối gradient nhấn, CHỈ Vivid: `bg-linear-to-r from-primary to-accent-to`. Lấy đúng bảng
      "Gradient nhấn" của brand-tokens.md theo --primary; hai đầu đều đạt từ 5:1 với chữ trắng. */
   --accent-to: #0f766e;  /* cặp của Xanh lá #15803d (bảng "Gradient nhấn" của brand-tokens.md): Xanh ngọc, lệch 33°, chữ trắng 5.47:1 */

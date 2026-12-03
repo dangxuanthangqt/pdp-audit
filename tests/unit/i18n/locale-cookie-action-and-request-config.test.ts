@@ -33,19 +33,19 @@ describe('setLocaleAction', () => {
 });
 
 describe('i18n/request.ts', () => {
-  it('no cookie → Vietnamese catalog and a time zone', async () => {
-    const config = await requestConfig();
-    expect(config.locale).toBe('vi');
-    expect(config.messages.shell).toEqual((await import('@/messages/vi/index.ts')).default.shell);
-    expect(config.timeZone).toBeTruthy();
-  });
-
-  it('cookie en → English catalog; an unknown cookie → Vietnamese', async () => {
-    jar.set('NEXT_LOCALE', 'en');
+  it('no cookie → English catalog and a time zone', async () => {
     const config = await requestConfig();
     expect(config.locale).toBe('en');
     expect(config.messages.shell).toEqual((await import('@/messages/en/index.ts')).default.shell);
+    expect(config.timeZone).toBeTruthy();
+  });
+
+  it('cookie vi → Vietnamese catalog; an unknown cookie → English', async () => {
+    jar.set('NEXT_LOCALE', 'vi');
+    const config = await requestConfig();
+    expect(config.locale).toBe('vi');
+    expect(config.messages.shell).toEqual((await import('@/messages/vi/index.ts')).default.shell);
     jar.set('NEXT_LOCALE', 'fr');
-    expect((await requestConfig()).locale).toBe('vi');
+    expect((await requestConfig()).locale).toBe('en');
   });
 });

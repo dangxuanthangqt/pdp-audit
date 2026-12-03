@@ -30,9 +30,18 @@ function outsideUrl(request: Request): URL | null {
 }
 
 // The fixture callback is named `provide`, not Playwright's usual `use`: eslint's React rules read `use(...)` as a hook.
-export const test = base.extend<{ run: RunInfo; networkGuard: void }>({
+export const test = base.extend<{ run: RunInfo; networkGuard: void; vietnameseUi: void }>({
   baseURL: async ({}, provide) => provide(runInfo().baseUrl),
   run: async ({}, provide) => provide(runInfo()),
+  // The app's default language is English; the specs assert the Vietnamese text, so every test starts with the `vi` cookie.
+  // A spec that wants English adds its own `en` cookie afterwards (same name and url: it replaces this one).
+  vietnameseUi: [
+    async ({ context, run }, provide) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'vi', url: run.baseUrl }]);
+      await provide();
+    },
+    { auto: true },
+  ],
   networkGuard: [
     async ({ context, run }, provide, testInfo) => {
       const blocked: string[] = [];

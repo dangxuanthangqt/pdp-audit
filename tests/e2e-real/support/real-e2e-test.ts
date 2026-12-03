@@ -20,9 +20,17 @@ const ALLOWED = new Set([
 const egressLines = (file: string): string[] => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : []);
 
 // The fixture callback is named `provide`, not Playwright's usual `use`: eslint's React rules read `use(...)` as a hook.
-export const test = base.extend<{ run: RunInfo; targets: TargetCollection[]; networkGate: void; networkGuard: void }>({
+export const test = base.extend<{ run: RunInfo; targets: TargetCollection[]; networkGate: void; networkGuard: void; vietnameseUi: void }>({
   baseURL: async ({}, provide) => provide(runInfo().baseUrl),
   run: async ({}, provide) => provide(runInfo()),
+  // The app's default language is English; the specs assert the Vietnamese text, so every test starts with the `vi` cookie.
+  vietnameseUi: [
+    async ({ context, run }, provide) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'vi', url: run.baseUrl }]);
+      await provide();
+    },
+    { auto: true },
+  ],
   targets: async ({}, provide) => provide(readTargets()),
   networkGate: [
     async ({ run }, provide, testInfo) => {

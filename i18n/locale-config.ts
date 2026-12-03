@@ -1,7 +1,7 @@
 // Locales of the UI (docs/i18n.md). No locale routing: URLs stay the same, the choice lives in one cookie.
-export const LOCALES = ['vi', 'en'] as const;
+export const LOCALES = ['en', 'vi'] as const;
 export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = 'vi';
+export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 /** One year, in seconds. */
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -10,7 +10,7 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
 }
 
-/** Cookie value → locale. Missing or unknown (case counts: 'EN' is unknown) → Vietnamese; Accept-Language is ignored. */
+/** Cookie value → locale. Missing or unknown (case counts: 'EN' is unknown) → English; Accept-Language is ignored. */
 export function resolveLocale(cookieValue: string | undefined): Locale {
   return isLocale(cookieValue) ? cookieValue : DEFAULT_LOCALE;
 }
