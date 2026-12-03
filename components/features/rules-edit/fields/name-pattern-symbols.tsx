@@ -19,11 +19,11 @@ export function NamePatternSymbols() {
       <p className="text-xs font-medium text-muted-foreground">{t('title')}</p>
       <ul className="flex flex-col gap-2.5">
         {SYMBOLS.map((symbol) => (
-          <li key={symbol} className="flex flex-col gap-1 rounded-lg bg-surface-muted p-2.5">
+          <li key={symbol} className="flex flex-col gap-1 rounded-lg bg-muted p-2.5">
             <p className="text-pretty">
-              <code className="rounded bg-surface px-1 font-mono text-xs">{t(`${symbol}.symbol`, HELP_TOKENS)}</code> {t(`${symbol}.means`)}
+              <code className="rounded bg-white px-1 font-mono text-xs">{t(`${symbol}.symbol`, HELP_TOKENS)}</code> {t(`${symbol}.means`)}
             </p>
-            <code className="font-mono text-xs break-words">{t(`${symbol}.pattern`, HELP_TOKENS)}</code>
+            <code className="font-mono text-xs wrap-break-word">{t(`${symbol}.pattern`, HELP_TOKENS)}</code>
             <Example ok label={t('yesLabel')} titles={symbol === 'optional' ? [t(`${symbol}.yes`), t(`${symbol}.yesAlso`)] : [t(`${symbol}.yes`)]} />
             <Example ok={false} label={t('noLabel')} titles={[t(`${symbol}.no`)]} />
           </li>
@@ -37,12 +37,12 @@ function Example({ ok, label, titles }: { ok: boolean; label: string; titles: st
   const Icon = ok ? Check : X;
   return (
     <p className="flex items-start gap-1.5 text-xs">
-      <Icon aria-hidden="true" className={`mt-0.5 size-3.5 shrink-0 ${ok ? 'text-success' : 'text-danger'}`} />
+      <Icon aria-hidden="true" className={`mt-0.5 size-3.5 shrink-0 ${ok ? 'text-status-pass' : 'text-status-fail'}`} />
       <span>
         <span className="sr-only">{label}: </span>
         {titles.map((title, i) => (
           <span key={title}>
-            {i > 0 ? ' · ' : ''}
+            {i > 0 ? ', ' : ''}
             &quot;{title}&quot;
           </span>
         ))}

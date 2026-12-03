@@ -6,7 +6,7 @@
 - Form: `components/features/rules-edit/profile/{price-method-fields,profile-price-section,profile-general-section,profile-name-section,profile-description-section,price-pair-field}.tsx`
 
 ## Overview
-P2 · 8h · **code xong trên nhánh `usability-phase-07` (03/12/2026)** · còn chủ dự án duyệt chữ (câu hỏi mở 2), E2E, ui-ux.
+P2 · 8h · **code xong, đã vào `main` (03/12/2026)** · còn chủ dự án duyệt chữ (câu hỏi mở 2), E2E, ui-ux.
 
 Đánh giá 03/12/2026: giữ nguyên phạm vi. Không thật sự phụ thuộc 06 (chỉ đổi chữ + khối "Nâng cao").
 

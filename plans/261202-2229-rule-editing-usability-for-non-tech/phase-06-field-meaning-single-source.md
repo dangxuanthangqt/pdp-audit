@@ -7,7 +7,7 @@
 - Phase 05 `lib/views/rule-last-change.ts`; form `components/features/rules-edit/{fields,profile,shared-units}/**`
 
 ## Overview
-P2 · 8h · code xong cho 14 trường chính (nhánh `usability-phase-06`); còn các việc ở mục "Chưa làm" · chờ 05 (code xong). Phase trang (cổng skill). Yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
+P2 · 8h · code xong cho 14 trường chính (đã vào `main`); còn các việc ở mục "Chưa làm" · chờ 05 (code xong). Phase trang (cổng skill). Yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
 
 **Thu gọn 03/12/2026:** bản trước định tạo namespace `ruleSettingHelp` + `setting-help-keys.ts` riêng → hai nguồn nghĩa cho cùng một trường (trang `/guide/rule-file` của plan 0025 phase 09 đã có bảng nghĩa + test gác). Nay mở rộng nguồn đang có. Gói AI (13) và hướng dẫn nhờ AI (15) đã hoãn → không cần hàm chữ trơn `settingHelpText` ở phase này. Làm trước cho các trường chính; các trường còn lại vào sau theo cùng khung.
 
@@ -55,7 +55,7 @@ decision (giá trị form, chỉ đọc) + lastChangeOf() (05) ─► phần "do
 - [x] Test gác `setting-help-content.test.ts` (đủ 4 phần vi+en, không chữ cấm, khoá khớp `MEANING_KEYS`, không dư) + `HELP_KEYS`/`helpKeyOf` trong `field-meaning-keys.ts`
 - [x] Nút ⓘ + popover Radix (`fields/setting-help.tsx`, gắn trong `FieldShell` và nhãn `ListEditor`); Enter/chạm mở, Esc đóng + trả focus, axe sạch (jsdom, popover mở); gợi ý `short` luôn hiện dưới ô khi trường chưa có gợi ý riêng
 - [ ] E2E + axe thật (popover mở, 375 + 1280) — cần bản golden hợp lệ
-- [x] Sửa sau review (nhánh `usability-phase-06-fixes`): ô giá lặp trong dòng bảng (`packs[]`, `*.non_license`…) không có ⓘ nữa; nhóm (fieldset) đặt tên bằng chữ, không kèm nút ⓘ; dòng tóm tắt ẩn cho trình đọc (`aria-hidden`) để không đọc hai lần; test: dòng giá không có ⓘ, tên nhóm, `aria-describedby` = [gợi ý, lỗi], mọi chuỗi qua ICU + cùng placeholder vi/en.
+- [x] Sửa sau review (đã vào `main`): ô giá lặp trong dòng bảng (`packs[]`, `*.non_license`…) không có ⓘ nữa; nhóm (fieldset) đặt tên bằng chữ, không kèm nút ⓘ; dòng tóm tắt ẩn cho trình đọc (`aria-hidden`) để không đọc hai lần; test: dòng giá không có ⓘ, tên nhóm, `aria-describedby` = [gợi ý, lỗi], mọi chuỗi qua ICU + cùng placeholder vi/en.
 - Còn mở từ review (gợi ý, chưa làm): gộp ép kiểu `useTranslations` vào một hook; gộp `TOKENS` còn lặp ở 3 file khác; báo "mở tab mới" cho link; test Tab trong popover và ⓘ của `ListEditor`.
 
 **Chưa làm (cố ý, ghi để làm sau):**

@@ -6,7 +6,7 @@
 - Xác nhận có lý do: `review/{confirm-change-dialog,reason-field}.tsx`; lịch sử: `lib/views/rule-history-read-model.ts`
 
 ## Overview
-P2 · 6h · code xong trên nhánh `usability-phase-05` (`86eb381` + commit điền quyết định ở `apply`), còn E2E + xem giao diện (03/12/2026) · chờ 03, 04 (đã xong) (cùng đụng `profile-editor.tsx`, form nhóm chung). Phase trang (cổng skill ngắn: chỉ bỏ khối). **Câu hỏi mở 3.**
+P2 · 6h · code xong, đã vào `main` (`86eb381` + commit điền quyết định ở `apply`), còn E2E + xem giao diện (03/12/2026) · chờ 03, 04 (đã xong) (cùng đụng `profile-editor.tsx`, form nhóm chung). Phase trang (cổng skill ngắn: chỉ bỏ khối). **Câu hỏi mở 3.**
 
 ## Key Insights
 - Lý do đã hỏi ở bước xác nhận; người + ngày đã ghi ở bộ thay đổi → ô "Quyết định" lặp lại và làm form dài gấp đôi.

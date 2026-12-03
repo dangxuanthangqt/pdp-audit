@@ -207,8 +207,8 @@
       "ifWrong": "One wrong letter in a pattern and every product of this type fails on name. Every [ needs its ].",
       "symbols": {
         "title": "The three symbols in a pattern",
-        "yesLabel": "Matches",
-        "noLabel": "Does not match",
+        "yesLabel": "Matches the pattern",
+        "noLabel": "Does not match the pattern",
         "name": {
           "symbol": "{tokenName}",
           "means": "The product's own name: at least one word, in the right place.",
@@ -225,7 +225,7 @@
         },
         "optional": {
           "symbol": "[ ]",
-          "means": "The part in square brackets may be there or not; if it is there it must be whole.",
+          "means": "The part in square brackets may be there or not; if it is there it must be whole. Put the space that belongs to the part inside the brackets.",
           "pattern": "{tokenName} Sentiment Set[ for {tokenRecipient}]",
           "yes": "Sunflower Sentiment Set for Mom",
           "yesAlso": "Sunflower Sentiment Set",

@@ -5,7 +5,7 @@
 - Hoàn tác có sẵn: `components/features/rules-edit/history/{undo-flow,undo-change-set-link,undo-refusal}.tsx|ts`, `lib/rules/edit/undo-draft.ts`, route `/rules/history/[id]/undo`
 
 ## Overview
-P3 · 3h · code xong trên nhánh `usability-phase-12` (03/12/2026), còn E2E + xem giao diện · chờ 05 (đã xong). Phase trang nhỏ.
+P3 · 3h · code xong, đã vào `main` (03/12/2026), còn E2E + xem giao diện · chờ 05 (đã xong). Phase trang nhỏ.
 
 ## Key Insights
 - Hoàn tác đúng đường cũ: tạo nháp hoàn tác → duyệt → xác nhận. Nút mới chỉ là **lối tắt** tới `/rules/history/<id>/undo` với lý do điền sẵn "Hoàn tác ngay sau khi lưu" — không tạo đường ghi thứ hai.

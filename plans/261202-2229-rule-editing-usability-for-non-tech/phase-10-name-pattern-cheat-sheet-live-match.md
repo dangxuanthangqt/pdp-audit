@@ -29,7 +29,7 @@ P3 · 2h · **code xong trên nhánh `usability-phase-10` (03/12/2026)**; còn c
 2. Viết bảng vào messages; gắn vào popover.
 
 ## Todo List
-- [x] Test ví dụ so bộ kiểm thật (`tests/unit/rules-meaning/name-pattern-examples.test.ts`, dùng `compilePattern` + `pyMatch` như `lib/checks/naming/index.ts`)
+- [x] Test ví dụ so bộ kiểm thật (`tests/unit/rules-meaning/name-pattern-examples.test.ts`, dùng `pyStrip` + `compilePattern` + `pyMatch` như đường N1 của `lib/checks/naming/index.ts`)
 - [x] Bảng ký hiệu vi + en trong popover (`fieldHelp.patterns.symbols` + `fields/name-pattern-symbols.tsx`, gắn trong `setting-help.tsx`; dùng chung cho mẫu tên của hồ sơ và của bộ mẫu chung vì cùng khoá `patterns`)
 - [x] Mục 2 (câu lỗi cú pháp): đã có sẵn (`NAME_PATTERN_INVALID` trong `validate-name-patterns.ts`) → bỏ
 - [ ] Chủ dự án duyệt chữ; xem giao diện popover bằng mắt; E2E

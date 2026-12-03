@@ -207,8 +207,8 @@
       "ifWrong": "Gõ sai một chữ trong mẫu thì mọi sản phẩm của loại này ra FAIL tên. Mỗi dấu [ phải có dấu ] đi kèm.",
       "symbols": {
         "title": "Ba ký hiệu trong mẫu",
-        "yesLabel": "Khớp",
-        "noLabel": "Không khớp",
+        "yesLabel": "Khớp mẫu",
+        "noLabel": "Không khớp mẫu",
         "name": {
           "symbol": "{tokenName}",
           "means": "Phần tên riêng của sản phẩm, ít nhất một chữ, và phải đứng đúng chỗ.",
@@ -225,7 +225,7 @@
         },
         "optional": {
           "symbol": "[ ]",
-          "means": "Phần trong ngoặc vuông có hay không đều được; đã có thì phải đủ cả phần.",
+          "means": "Phần trong ngoặc vuông có hay không đều được; đã có thì phải đủ cả phần. Khoảng trắng đi kèm phần đó phải nằm trong ngoặc.",
           "pattern": "{tokenName} Sentiment Set[ for {tokenRecipient}]",
           "yes": "Sunflower Sentiment Set for Mom",
           "yesAlso": "Sunflower Sentiment Set",

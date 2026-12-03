@@ -81,8 +81,8 @@ describe('SettingHelp in a field', () => {
     expect(screen.getAllByText(/Holiday Advent Calendar/)).toHaveLength(1);
     expect(screen.getAllByText(/Advent Calendar Holiday/).length).toBeGreaterThan(0);
     expect(screen.getByText('{name} Advent Calendar')).toBeTruthy();
-    expect(screen.getAllByText(/Khớp:/).length).toBe(3); // read by a screen reader, with the mark ✓ / ✗ hidden
-    expect(screen.getAllByText(/Không khớp:/).length).toBe(3);
+    expect(screen.getAllByText(/^Khớp mẫu:/).length).toBe(3); // read by a screen reader, with the mark ✓ / ✗ hidden
+    expect(screen.getAllByText(/^Không khớp mẫu:/).length).toBe(3);
     expect(await seriousViolations(document.body)).toEqual([]);
     cleanup();
     field('old_sku_max', 'Mốc SKU cũ');
