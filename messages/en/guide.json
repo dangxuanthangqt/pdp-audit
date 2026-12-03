@@ -11,9 +11,9 @@
   "workflow": {
     "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Tasks</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
     "step1b": "If the Dashboard shows <b>Site products: no data yet</b> (first use) or <b>Site products: … (stale)</b>, press <b>Refresh site products</b>, on the Data sources · Tasks page or next to it on the Dashboard.",
-    "step2": "<b>Step 2 · Check a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Check collection</b> or <b>Check collection again</b>. Each product takes about 1 second; the page updates itself when the check ends.",
+    "step2": "<b>Step 2 · Check a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Check collection</b> or <b>Check collection again</b>. Each product takes about 1 second; the page updates itself when the check ends. If another task is already running, the app asks before queueing yours (tasks run one at a time); to stop one, press <b>Cancel task</b> in the task card at the top of the page.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
-    "step3b": "Turn on <b>Products with issues only</b> to see less. If the rule is wrong rather than the product, open the product page and tick <b>Wrong rule</b> on that row.",
+    "step3b": "Turn on <b>Products with issues only</b> to see less. If the rule is wrong rather than the product, open the product page and tick <b>Wrong rule</b> on that row. A Fail, Manual check or No reference row also has an <b>Edit this rule</b> button: it opens that exact rule for editing; after saving you can see the change in History and undo it (see the Rules guide).",
     "step4": "<b>Step 4 · Done.</b> When a product is finished, press <b>Done</b>; it leaves the list and is not checked again. Pressed by mistake? Turn on <b>Show Done products</b> and press <b>Undo Done</b>. <b>Done all Pass products</b> marks at once every product with no issues and no <b>Needs fix</b> row.",
     "step4b": "If the site or Odoo changes after Done, the next check reopens the product and shows <b>Changed since Done on …</b> with the change.",
     "step5": "<b>Step 5 · Export Excel.</b> <b>Export Excel</b> in a collection downloads exactly the rows the filters show. For every checked collection, press <b>Export Excel of every checked collection</b> on the Dashboard; for other scopes, go to <b>Reports</b>.",
@@ -42,7 +42,7 @@
     "rulesCatalog": "<b>Rules › Rule catalog</b> — every rule by group: Price, Title, Description, Season, Image…",
     "rulesShared": "<b>Rules › Shared settings</b> — settings used everywhere, such as thresholds, spelling, recipients, Odoo columns; edit each group.",
     "rulesHistory": "<b>Rules › History</b> — current rule errors, new Odoo values, and who changed which rule when.",
-    "sources": "<b>Data sources · Tasks</b> — load the Odoo file, run tasks, see the task history and the 429 block log. Go here at the start of the day and when a task fails.",
+    "sources": "<b>Data sources · Tasks</b> — load the Odoo file, run tasks, see the task history and the 429 block log. Go here at the start of the day and when a task fails. Two view-only pages open from here too: the Odoo products that were loaded (open a SKU to see all its fields) and the products read from lovepop.com.",
     "settings": "<b>Settings</b> — the configuration in use (read only) and backups."
   },
   "glossary": {
@@ -50,7 +50,7 @@
       "PASS": "follows the rules.",
       "FAIL": "breaks a clear rule. Fix it on the site or in Odoo, or report <b>Wrong rule</b>.",
       "MANUAL": "the app cannot decide on its own; a person has to look.",
-      "NO_REFERENCE": "there is no reference price or rule for this case yet. Load a new Odoo file; if it is still missing, tell the developer.",
+      "NO_REFERENCE": "there is no reference price or rule for this case yet. Load a new Odoo file; if it is still missing, press <b>Edit this rule</b> or <b>Add a rule for this type</b> on that row; if you cannot fix it yourself, tell the developer.",
       "SKIPPED": "does not apply (configuration not audited, Flash Sale, not in Odoo…).",
       "PENDING": "no result yet, or the result is out of date: check again, or run Image check. Not counted as an issue."
     },
@@ -69,7 +69,8 @@
     "freshnessMissing": "<b>…: no data yet</b> — that source has never been loaded.",
     "freshnessStale": "<b>… (stale)</b> — Site products and Home page links older than 24 hours, Odoo older than 14 days, Holiday calendar older than 7 days.",
     "scanAge": "<b>Not checked</b> / <b>… · stale</b> in the <b>Last check</b> column — never checked, or the last check is more than 24 hours old.",
-    "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> — the state of a task.",
+    "jobStatus": "<b>Queued</b> · <b>Running</b> · <b>Done</b> · <b>Failed</b> · <b>Cancelled</b> — the state of a task.",
+    "jobStrip": "The task card at the top of every page — shows the tasks that are running or waiting; press a row to open its collection. The <b>Cancel task</b> button: a waiting task can always be cancelled; a running one only for Refresh site products, Check collection, Refresh season and Prepare image check, and the app asks you to confirm first; after that the row shows <b>Stopping…</b> for a while and then goes away. Pressing a check while another task is already running asks first; press <b>Add to queue</b> and yours runs after it.",
     "english": "Reasons, rule text and error details stay in English."
   },
   "problems": {
@@ -77,11 +78,11 @@
     "action": "Do this",
     "blocked": {
       "seen": "the banner <b>lovepop.com is blocking the tool (HTTP 429)</b> at the top of the page (the last block was less than 1 hour ago).",
-      "action": "checks will fail for now; wait and try again, and do not check from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
+      "action": "checks will fail for now; wait and try again, and do not check from another tool at the same time. If the block lasts, press <b>View log</b> (in the banner, or in the 429 block log of Data sources if you closed the banner), then <b>Download log for IT</b>."
     },
     "jobQueued": {
       "seen": "a task stays at <b>Queued</b>.",
-      "action": "the background task runner is not running; ask the person in charge to restart the app."
+      "action": "look at the task card at the top of the page: if another task is running, wait or cancel it (queued tasks run one after the other); if nothing is running, the background task runner is off, ask the person in charge to restart the app."
     },
     "offline": {
       "seen": "<b>Could not reach the server…</b>",
@@ -105,11 +106,11 @@
     },
     "odooNewValues": {
       "seen": "<b>Odoo has … values the rules do not name yet</b>.",
-      "action": "press <b>See all in Rules › History</b>, then ask the developer to add them to the rules."
+      "action": "press <b>See all in Rules › History</b>, then on each row press <b>Seen</b> if no rule is needed, or add it to the rules right there."
     },
     "staleData": {
-      "seen": "Odoo <b>(stale)</b> or <b>no data yet</b>, or <b>Holiday calendar is out of date</b>.",
-      "action": "load a new Odoo file; for the holiday calendar, press <b>Refresh holiday calendar</b>."
+      "seen": "Odoo <b>(stale)</b> or <b>no data yet</b>, or <b>Holiday calendar is out of date</b>, or the site products or the home page links marked as old or missing.",
+      "action": "load a new Odoo file; for the holiday calendar, press <b>Refresh holiday calendar</b>; for the site products and the home page links, press <b>Refresh site products</b>."
     },
     "imageImportRefused": {
       "seen": "<b>Import failed: the whole file was rejected…</b>",

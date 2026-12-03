@@ -29,7 +29,7 @@ describe('/guide/rule-file (English)', () => {
     ]);
     expect(screen.getByRole('heading', { level: 4, name: 'A misspelled field name' })).toBeTruthy();
     expect([...new Set([...document.querySelectorAll('strong')].map((e) => e.textContent))].sort()).toEqual(
-      ['Apply changes…', 'Check file', 'Download current rules', 'Download schema', 'Import rules file', 'Undo this change'].sort(),
+      ['Apply changes…', 'Check file', 'Discard this file', 'Download current rules', 'Download error report', 'Download schema', 'Import rules file', 'In short', 'Undo this change'].sort(),
     );
     expect(screen.getAllByRole('link').filter((a) => a.hasAttribute('download') && !a.getAttribute('href')!.includes('/errors/')).map((a) => a.textContent)).toEqual([
       'Download the minimal example', 'Download the example with every kind', 'Download current rules', 'Download schema',

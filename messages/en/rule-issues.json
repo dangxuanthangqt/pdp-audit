@@ -68,7 +68,7 @@
     "configurationNeedsLetterOrDigit": "The configuration needs at least one letter or digit.",
     "notAuditedNoPrice": "A product type that is not audited has no price. Remove price, or set audited to true.",
     "notAuditedNoName": "A product type that is not audited has no name. Remove name, or set audited to true.",
-    "mapKeyNotNumber": "A key may not be only digits. Add a letter, for example size-3.",
+    "mapKeyNotNumber": "A key may not be a plain number (like 3 or 12). Add a letter, for example size-3.",
     "mapKeyNotEmpty": "A key may not be empty.",
     "priceToken": "A price is a number (for example 12.99), an old/new pair, \"not-sold\" or \"unknown\".",
     "amountToken": "A price is a number (for example 12.99), \"not-sold\" or \"unknown\".",

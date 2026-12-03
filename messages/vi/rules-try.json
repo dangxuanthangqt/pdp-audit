@@ -3,8 +3,8 @@
   "notSaved": "Chỉ thử, chưa lưu.",
   "offline": "Không thử được lúc này. Bấm Thử lại.",
   "stale": "Bạn đã sửa form sau lần thử này. Bấm Thử lại để xem kết quả mới.",
-  "noCollections": "Chưa quét collection nào, nên chưa có gì để đối chiếu.",
-  "collectionsAt": "Danh sách collection lấy từ lần quét ngày {at}.",
+  "noCollections": "Chưa làm mới sản phẩm trên site lần nào, nên chưa có collection nào để đối chiếu.",
+  "collectionsAt": "Danh sách collection lấy từ lần làm mới ngày {at}.",
   "seasons": {
     "button": "Thử dịp này",
     "none": "Chưa có collection nào thuộc dịp này. Từ khoá chưa khớp tên collection nào.",
@@ -17,7 +17,7 @@
   "children": {
     "button": "Thử các bubble",
     "ok": "{n, plural, other {Cả {shown} handle đều là collection có thật.}}",
-    "problems": "Có handle không khớp collection nào đã quét:",
+    "problems": "Có handle không khớp collection nào đã đọc:",
     "unknownParents": "Collection cha không có thật:",
     "unknownHandles": "Handle không có thật:",
     "handleUnder": "{handle} (trong {parent})"

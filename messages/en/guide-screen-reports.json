@@ -29,7 +29,7 @@
   "numbers": {
     "numRuleWrong": "The number of rows in the <b>Wrong rule</b> list.",
     "numFilterLogic": "Filters pick products: a matching product brings all its rows in the chosen check area, <b>Pass</b> rows included. With <b>One collection</b> and <b>One season</b>, Done products are left out of the file.",
-    "numSheets": "The summary sheet has one row per collection (or occasion): products, Done, products not Done with errors, needing a manual check, missing a reference, images waiting and the last check count the whole collection, not the filters; only rows exported follows the filters. This holds for the all-collections file and for a single-collection file; each check area has its own sheet with one line per check row, column names in English."
+    "numSheets": "The summary sheet has one row per collection (or occasion): products, Done, products not Done with errors, needing a manual check, missing a reference, images waiting and the last check count the whole collection, not the filters; only rows exported follows the filters. This holds for both the all-collections file and a single-collection file. The first sheet is called Summary; the other sheets are one per check area, with one line per check row. Sheet and column names are in English."
   },
   "states": {
     "stNoRuleWrong": "No row has been reported yet. To report one, open the product page and tick the <b>Wrong rule</b> column on that check row; untick it and the row leaves the list.",

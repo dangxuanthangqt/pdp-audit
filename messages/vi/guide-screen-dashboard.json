@@ -12,7 +12,7 @@
     "ageHolidays": "Lần cuối app lấy ngày các dịp lễ từ lịch trên mạng.",
     "rulesModified": "Lần gần nhất quy tắc được thay đổi.",
     "newOdooValues": "Băng vàng chỉ hiện khi lần nạp Odoo gặp giá trị mới mà quy tắc chưa biết (ví dụ một license mới). Hiện tối đa 3 câu, mỗi câu nói giá trị nào và bao nhiêu sản phẩm đang có.",
-    "jobStrip": "Khi có lần chạy đang chạy hoặc đang chờ, một thẻ hiện ở đầu nội dung của mọi trang, không riêng Dashboard: loại lần chạy, collection, số đã xong trên tổng, thời gian đã chạy và còn lại, dòng sản phẩm đang xử lý cùng bộ đếm. Tải lại trang vẫn thấy. Lần chạy xong thì trang tự tải lại số mới và thẻ biến mất. Mỗi dòng có nút <b>Huỷ lần chạy</b> khi lần chạy đó huỷ được.",
+    "jobStrip": "Khi có lần chạy đang chạy hoặc đang chờ, một thẻ hiện ở đầu nội dung của mọi trang, không riêng Dashboard: loại lần chạy, collection, số đã xong trên tổng, thời gian đã chạy và còn lại, dòng sản phẩm đang xử lý cùng bộ đếm. Tải lại trang vẫn thấy. Lần chạy xong thì trang tự tải lại số mới và thẻ biến mất. Thẻ hiện tối đa 3 dòng, phần còn lại gộp thành \"+N lần chạy nữa đang chờ\"; bấm một dòng thì mở collection của nó (không có collection thì mở Nguồn dữ liệu). Mỗi dòng có nút <b>Huỷ lần chạy</b> khi lần chạy đó huỷ được: lần đang chờ thì luôn huỷ được; lần đang chạy chỉ huỷ được với Làm mới sản phẩm trên site, Kiểm tra collection, Làm mới mùa và Chuẩn bị kiểm tra ảnh, và app hỏi xác nhận trước. Huỷ xong, dòng hiện Đang dừng… một lúc rồi biến mất; dữ liệu đã đọc vẫn được giữ.",
     "health": "Toàn cảnh mọi sản phẩm đã có kết quả kiểm tra: số lớn là tổng, thanh màu chia tổng đó thành 4 nhóm, vòng tròn bên phải là phần trăm không cần xử lý.",
     "reviewTiles": "Bốn ô cạnh Tình trạng kiểm tra đếm kết quả review và Done: <b>Ổn</b>, <b>Đã sửa</b>, <b>Cần sửa</b>, sản phẩm đã Done.",
     "heatmap": "Tối đa 8 ô, mỗi ô một collection đang bán đã kiểm tra, xếp theo tỉ lệ sản phẩm có lỗi cao nhất trước. Màu càng đậm, tỉ lệ càng cao.",
@@ -30,7 +30,7 @@
   },
   "controls": {
     "exportAll": "Tải một file Excel gồm mọi dòng check của mọi collection đã kiểm tra, không lọc. Xong thì báo Đã tải kèm tên file; cần lọc hay phạm vi khác thì dùng <b>Báo cáo</b>.",
-    "refreshCatalog": "Đọc lại danh sách collection, link trên trang chủ và toàn bộ sản phẩm đang bán trên lovepop.com. Tiến độ hiện ngay dưới nút; xong thì trang tự cập nhật.",
+    "refreshCatalog": "Đọc lại danh sách collection, link trên trang chủ và toàn bộ sản phẩm đang bán trên lovepop.com. Tiến độ hiện ngay dưới nút; xong thì trang tự cập nhật. Đang có lần chạy khác thì app hỏi trước khi xếp hàng.",
     "jobAttached": "Bấm nút khi đã có lần chạy cùng loại và cùng tham số đang chạy thì app không tạo lần chạy mới mà theo dõi lần chạy đó.",
     "healthLegend": "Mỗi mục chú thích dưới thanh màu là một link: <b>Có lỗi</b> và <b>Còn kiểm thủ công</b> mở Collections chỉ hiện collection đã kiểm tra; <b>Chỉ thiếu tham chiếu</b> cuộn xuống bảng Thiếu giá tham chiếu. Mục có số 0 không bấm được.",
     "heatCell": "Bấm một ô collection để mở collection đó, đã lọc sẵn <b>Kết quả</b> = <b>Lỗi</b>.",
@@ -40,12 +40,12 @@
     "todoNoRef": "Cuộn xuống bảng Thiếu giá tham chiếu cuối trang. Bảng nói rõ nhóm check nào thiếu giá hay quy tắc gì.",
     "todoImages": "Mở màn Kiểm tra ảnh.",
     "reopenedLink": "Bấm tên sản phẩm trong Done bị mở lại vì dữ liệu đổi để mở trang sản phẩm đó, xem lại rồi bấm <b>Done</b> lần nữa; sản phẩm rời danh sách này.",
-    "odooValuesLink": "Mở danh sách đủ ở trang Quy tắc. Sau đó báo lập trình viên bổ sung quy tắc cho giá trị mới.",
+    "odooValuesLink": "Mở danh sách đủ ở trang Quy tắc. Ở đó mỗi giá trị mới có nút để đánh dấu đã xem hoặc thêm vào quy tắc.",
     "seasonRefresh": "Nút của khối Ưu tiên mùa sắp tới; xem hướng dẫn Season."
   },
   "numbers": {
     "stale": "Sản phẩm trên site và Link trang chủ cũ khi quá 24 giờ; Odoo khi quá 14 ngày; Lịch lễ khi quá 7 ngày (168 giờ). Chưa nạp lần nào thì sau tên nguồn ghi \"chưa có dữ liệu\".",
-    "audited": "Số sản phẩm đã có ít nhất một kết quả kiểm tra, từ mọi lần kiểm tra và check, kể cả sản phẩm đã Done.",
+    "audited": "Số sản phẩm đã có ít nhất một kết quả kiểm tra, từ mọi lần kiểm tra, kể cả sản phẩm đã Done.",
     "buckets": "Mỗi sản phẩm rơi vào đúng một nhóm theo thứ tự: có dòng Lỗi → <b>Có lỗi</b>; không thì có dòng Kiểm thủ công → <b>Còn kiểm thủ công</b>; không thì có dòng Thiếu tham chiếu → <b>Chỉ thiếu tham chiếu</b>; còn lại là không cần xử lý. Sản phẩm đã Done luôn tính là không cần xử lý. Bốn nhóm cộng lại đúng bằng số lớn.",
     "ring": "Phần trăm = không cần xử lý chia cho sản phẩm đã kiểm tra, lấy một số lẻ. Còn sản phẩm cần xử lý thì không bao giờ làm tròn lên 100%.",
     "reviewRows": "Ba ô review đếm dòng check, không đếm sản phẩm: một sản phẩm có 3 dòng Cần sửa tính là 3. Đếm cả dòng của sản phẩm đã Done.",

@@ -12,7 +12,7 @@
     "fixedBanner": "Lists the checks you set to <b>Fixed</b> that still give <b>Fail</b> on a later check: fix them again on the site or in Odoo, or change the review.",
     "donePanel": "The <b>Status</b> box: the product's overall result, the <b>Done</b> button (or <b>Undo Done</b>) and the Done note box, as on the product's first row in a collection. The difference: after Done the product stays on the page.",
     "checksPanel": "A table of every check row of the product, passing rows not folded; the number next to the title is the number of rows.",
-    "imagePanel": "The image check result compared with the product's description, and where you grade whether Claude Code was right or wrong. When the images have not been checked, the box has only the Pending label and a sentence pointing to the Image check screen.",
+    "imagePanel": "The image check result compared with the product's description, and where you grade whether Claude Code was right or wrong. When the images have not been checked, the box has only the Pending label and a sentence pointing to the Image check screen. The same label shows when the product's images or text changed since the last image check: the sentence says so and asks you to check again on the Image check screen.",
     "imagesPanel": "Every image of the product on the site; press one to see it large.",
     "sitePanel": "The data the app uses: name, SKU, handle, price, compare-at price, stock, Flash Sale, Cover, Inside, description. Only Configuration and License come from Odoo, so their names end with (Odoo).",
     "odooPanel": "Every field of the product in the loaded Odoo file, with the field names in English, sorted A→Z; long values scroll inside their box.",
@@ -21,7 +21,7 @@
   "columns": {
     "colCheck": "The check's name, as in the collection table.",
     "colSite": "Same as the column of the same name in a collection.",
-    "colRule": "Same as the column of the same name in a collection, with <b>Details</b>. A row with the status Fail, Manual check or No reference also has an <b>Edit this rule</b> button that opens that rule's own box in the edit screen; when the rule can be edited in several places the most specific one comes first and the others sit in the list that opens below it. A rule fixed in the app shows only a small line of text, no button.",
+    "colRule": "Same as the column of the same name in a collection, with <b>Details</b>. A row with the status Fail, Manual check or No reference also has an <b>Edit this rule</b> button that opens that rule's own box in the edit screen; when the rule can be edited in several places the most specific one comes first and the others sit in the list that opens below it. The list that opens is named <b>Other places</b>. A product type with no rule profile of its own gets the button <b>Add a rule for this type</b>. A rule fixed in the app shows only a small line of text, no button; a No reference row with nowhere to edit shows nothing.",
     "colResult": "Same as the column of the same name in a collection.",
     "colReview": "Choose a review, saved at once; exactly as in a collection, and shown in every collection that has this product.",
     "colNote": "A note for the row, saved automatically as in a collection.",
@@ -56,7 +56,7 @@
     "feedbackReadFailed": "The saved verdicts could not be read; press <b>Retry</b> right next to it.",
     "noImages": "The site has no image for this product yet.",
     "ruleWrongFailed": "The <b>Wrong rule</b> box goes back to how it was; tick it again to retry.",
-    "notFound": "The page shows a 404 (in English) when the address has a handle the app has not stored. Open the product again from its collection, or check the collection that holds it first.",
+    "notFound": "The page shows <b>Page not found</b> when the handle is not in the app's data. Open the product again from its collection, or press <b>Refresh site products</b> on the Dashboard so the app reads the product list again.",
     "loadError": "The reason is right below. Reload the page; if it still fails, see When something goes wrong."
   }
 }

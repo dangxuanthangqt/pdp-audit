@@ -8,7 +8,7 @@
     "import": "To change many rules at once, press <b>Import rules file</b> at the top of the <b>Product types</b> tab; how it works is in the <b>Import rules file</b> part below.",
     "english": "Rule text, reasons and error details stay in English as in the original rules; tab, column and button names follow the app language.",
     "origin": "The rules live in the app's own database, and that is the only place they are stored. The first fill of an empty database writes a <b>Seed data</b> row in the <b>History</b> tab; that tab also shows which change was undone.",
-    "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again."
+    "decision": "The small line with a tick next to a value says who settled it, on which day and from which source. <b>Original rules</b> · <b>Original rules file</b> means it is kept as in the original rules and nobody has settled it again. When you edit by hand in the app, the app writes this line for what you changed: the person is the user name configured for the app or server (not each person), today's date, the source \"Sửa trong app\" and your reason as the note; the forms no longer have a Decision box. When you import a file the app does not write it: fill in <code>decision</code> for what you changed."
   },
   "productTypes": {
     "tables": {
@@ -106,7 +106,7 @@
       "colActions": "What can be done with the row: <b>Mark as seen</b> for a new value, <b>Create profile</b> for a configuration, <b>Add to Recipients</b> or <b>Add to Occasions</b> for those two fields. A row that only lacks a product type (not a new value) has no <b>Mark as seen</b>.",
       "colId": "The change set's number.",
       "colAt": "When the change was recorded.",
-      "colActor": "Who made the change. An automatic fill or upgrade shows the system's name instead of a person.",
+      "colActor": "Who made the change. An automatic fill or upgrade shows the system's name instead of a person. A hand edit in the app shows the user name configured for the app or server, not each person.",
       "colSource": "<b>Edited on screen</b>: an edit made on screen; <b>Imported from a file</b>: a file import; <b>Undo</b>: an undo. Three sources are written by the app itself: <b>Seed data</b> is the first fill of an empty database, <b>Upgrade</b> is when the app moved the stored rules to a newer format, <b>Synced from the original files</b> are older imports, from before the app became the only place the rules are stored. The small line below names the file imported (with the first characters of its code), or the change an undo puts back, or the change that undid this one; press it to open that change.",
       "colReason": "Why it changed. Reasons the app writes itself follow the app language; reasons typed by a person stay as typed.",
       "colChangeCount": "How many places changed in that set.",
@@ -148,7 +148,7 @@
       "peLists": "Each row of a list has <b>Up</b>, <b>Down</b> and <b>Delete</b> buttons; <b>Add row</b> sits at the end. Row order is kept as you arrange it, and changing it is recorded in the History too.",
       "peName": "A name follows one of three kinds: own patterns, a shared set or no name check. Each [ in a pattern needs a matching ].",
       "peReview": "<b>Review the changes</b> shows each change and how many products change result, then asks for a reason. It reads like the Import rules file part.",
-      "pePreview": "The block under the form, above <b>Review the changes</b>: check results of a few real products of this type, products that <b>Fail</b> or need a <b>Manual check</b> first. The <b>Now</b> column follows the current rules, the <b>After the change</b> column what you are typing; a row whose result changes is tinted and marked <b>Changed</b>. The table updates shortly after you stop typing and saves nothing. A type with no product in the last check says so. A product signed off as Done carries <b>Done, will not change by itself</b>: its results do not follow the change by themselves."
+      "pePreview": "The block under the form, above <b>Review the changes</b>: check results of a few real products of this type, products that <b>Fail</b> or need a <b>Manual check</b> first. The <b>Now</b> column follows the current rules, the <b>After the change</b> column what you are typing; a row whose result changes is tinted and marked <b>Changed</b>. The table updates shortly after you stop typing and saves nothing. A type with no product in the last check says so. A product signed off as Done carries <b>Done, will not change by itself</b>: its results do not follow the change by themselves. Rows that do not change are folded into one line like \"N checks pass or are skipped, unchanged\". When the preview cannot be loaded there is a <b>Try again</b> button."
     },
     "controls": {
       "ctlEdit": "Opens the edit page of the profile.",
@@ -165,7 +165,7 @@
       "peConflict": "Someone changed the rules after you opened the page. Press <b>Open the new version</b>; what you typed is not kept.",
       "peTaken": "This code already has a profile. Press <b>Open that profile</b> to edit it instead of adding a new one.",
       "peRename": "Renaming the configuration changes the code: the old profile is deleted and a new one added; the next step shows how many products are affected.",
-      "peDone": "<b>See it in the History</b> shows the change just recorded, with its reason.",
+      "peDone": "The <b>Product type saved</b> block has these buttons: <b>See it in the History</b> shows the change just recorded, with its reason; <b>Undo</b> opens the undo page with the reason filled in (you still review and confirm); <b>Back to the product types</b>; <b>Edit again</b> to keep editing. The <b>Settings saved</b> block of the shared settings is the same, and its way back is <b>Back to shared settings</b>.",
       "peFromOdoo": "An add page opened from an Odoo value shows the banner <b>New profile for an Odoo value</b>: the configuration is filled in; review each part, then press <b>Review the changes</b>."
     }
   },
@@ -175,7 +175,7 @@
       "seEntry": "On the Shared settings tab, each panel has an <b>Edit</b> button next to its title. Press it to open the form of that group.",
       "seLists": "Long lists (spelling, recipients, seasons) have a <b>Search the list</b> box; rows that do not match are only hidden, not deleted. When the order has a meaning, each row has <b>Up</b>, <b>Down</b> and <b>Delete</b>; a word in a word list has only <b>Delete</b>.",
       "seOdoo": "In <b>Odoo columns</b> the field name is a fixed code; only the column name in the Excel file and the note can be changed. A required field is marked <b>Required</b> and has no delete button; <b>Add column</b> only offers fields that have no column yet.",
-      "seTry": "The three groups that no check reads have a Try button inside the form, and the result shows right under it; nothing is saved. In <b>Seasons</b>, each occasion has <b>Try this occasion</b>: it lists the collections the occasion's keywords claim, with the other occasions that claim the same ones. In <b>Hand-entered bubbles</b>, <b>Try the bubbles</b> points out handles that are not real collections. In <b>Odoo columns</b>, <b>Try the columns</b> reads the header row of the newest Odoo file that was uploaded and points out columns it cannot find or a required column that is missing. Seasons and Bubbles compare with the list of collections from the latest scan, and the scan date is written under the result. If you change the form after trying, the old result is marked, press <b>Try again</b> to see the new one.",
+      "seTry": "The three groups that no check reads have a Try button inside the form, and the result shows right under it; nothing is saved. In <b>Seasons</b>, each occasion has <b>Try this occasion</b>: it lists the collections the occasion's keywords claim, with the other occasions that claim the same ones. In <b>Hand-entered bubbles</b>, <b>Try the bubbles</b> points out handles that are not real collections. In <b>Odoo columns</b>, <b>Try the columns</b> reads the header row of the newest Odoo file that was uploaded and points out columns it cannot find or a required column that is missing. Seasons and Bubbles compare with the list of collections from the latest <b>Refresh site products</b>, and its date is written under the result. If you change the form after trying, the old result is marked, press <b>Try again</b> to see the new one.",
       "seImpact": "At the review step, the groups <b>Odoo columns</b>, <b>Seasons</b> and <b>Hand-entered bubbles</b> are not part of the checks, so the number of products that change result is always 0 and does not mean nothing is affected. To see what such a group does with the values you typed, use the Try button in the form."
     },
     "controls": {
@@ -189,7 +189,7 @@
   "import": {
     "blocks": {
       "imFlow": "Importing takes four steps: choose the file, check it, review the changes, confirm. The rules change only at the last step; if you close the page before that, nothing changes.",
-      "imPicker": "Drag a file in or press the button to choose one JSON file, up to 2 MB. A valid file is a <b>Download current rules</b> file you edited. A wrong extension, an empty file or a file that is too large is reported at once and not sent; the file goes up only when you press <b>Check file</b>. To write or edit a file yourself, press <b>How to write the file</b>: that page says what a file holds, has example files to download and lists common mistakes.",
+      "imPicker": "Drag a file in or press the button to choose one JSON file, up to 2 MB. A valid file is a <b>Download current rules</b> file you edited. A wrong extension, an empty file or a file that is too large is reported at once and not sent; the file goes up only when you press <b>Check file</b>. Under the file picker there are also two buttons: <b>Download schema</b> (a JSON schema so an editor can check the file) and <b>Read the guide</b> (opens the import part of this guide). To write or edit a file yourself, press <b>How to write the file</b>: that page says what a file holds, has example files to download and lists common mistakes.",
       "imErrors": "Import is all or nothing: one error and the whole file is refused, nothing is imported. Each error has a sentence, its place and a <b>Copy</b> button for the technical line to send to the developer. <b>Download error report</b> saves every error to a text file on your computer.",
       "imDiff": "The <b>In short</b> part at the top says the change in a few plain lines, counted from the units below. The three cards <b>Added</b>, <b>Changed</b>, <b>Removed</b> count units (one product type or one shared setting). Open a unit to see the old and new values. If the file is a full set, product types missing from it are deleted: the <b>Removed</b> card shows how many and a warning lists their names.",
       "imImpact": "The app tries the new rules on the checked products and counts those whose result changes compared with the rules in use, per check (for example from Pass to Fail). Results on the screens only follow after a new check. Press a product name to open it. Products already Done are counted too and carry their own tag.",
@@ -212,9 +212,9 @@
       "imNothing": "The file is identical to the rules in use, so there is nothing to import. Choose another file.",
       "imStale": "Someone changed the rules after you checked the file, so the old result can no longer be used. Press <b>Check the file again</b>.",
       "imFailed": "You can still apply it, but you will not know the effect. Press <b>Check the file again</b> to work it out again.",
-      "imDone": "Press <b>See it in the History</b> to see the change just recorded, with its reason and file name.",
+      "imDone": "Press <b>See it in the History</b> to see the change just recorded, with its reason and file name. The block also has <b>Import another file</b> and a line saying the app backed up the data before importing; there is no Undo button here, to undo go to the History.",
       "imNotMeasured": "The effect was not worked out for this file. This is not an error: press <b>Check the file again</b> to work it out, or apply if you accept not knowing the effect.",
-      "imSlow": "Working out the effect is taking longer than usual (over a minute and a half). Wait a little more or press <b>Check the file again</b>; Apply opens only once it is done."
+      "imSlow": "Working out the effect is taking longer than usual (over a minute and a half). This work shares the queue with other tasks, so another task may be running first: look at the task card at the top of the page. Wait a little more or press <b>Check the file again</b>; Apply opens only once it is done."
     }
   },
   "states": {
@@ -222,7 +222,7 @@
     "stEmpty": "The app has no rules: the tables are empty and checks cannot run. Tell the developer right away.",
     "stInvalid": "Part of the rules has a blocking error, so check and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can check again.",
     "stLoadError": "The page could not read its data; the line below gives the reason. Reload the page; if it still fails, send the reason to the developer.",
-    "stRuleWrong": "If a rule looks wrong and this page cannot edit it: on the product page, tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
+    "stRuleWrong": "If a rule looks wrong: press <b>Edit this rule</b> on that check row to open the exact rule. On a row without that button (a rule fixed in the app), on the product page tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
   },
   "undo": {
     "blocks": {

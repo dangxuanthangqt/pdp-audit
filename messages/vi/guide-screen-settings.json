@@ -2,7 +2,7 @@
   "description": "Xem cấu hình app đang dùng và sao lưu dữ liệu.",
   "purpose": {
     "what": "Màn này cho biết app kiểm tra trang nào, gọi nhanh tới đâu, đọc file Odoo theo cột nào và dùng ngưỡng nào. Mọi giá trị chỉ để xem; việc duy nhất làm được là sao lưu.",
-    "when": "Vào để sao lưu, hoặc khi lập trình viên hỏi cấu hình. Muốn đổi giá trị thì báo lập trình viên; cột Odoo và ngưỡng thì xem ở <b>Quy tắc</b>."
+    "when": "Vào để sao lưu, hoặc khi lập trình viên hỏi cấu hình. Giá trị ở đây chỉ để xem. Ngưỡng và cột Odoo đổi ở <b>Quy tắc</b> › Cấu hình chung (nhóm Ngưỡng, nhóm Cột Odoo, nút Sửa); giá trị khác thì báo lập trình viên."
   },
   "blocks": {
     "connection": "Địa chỉ cửa hàng, tốc độ gọi, thời gian giữ trang sản phẩm đã tải, và khoá riêng để qua Cloudflare.",
@@ -13,7 +13,7 @@
     "ruleErrors": "Khi quy tắc lỗi, cuối trang có khung chữ tiếng Anh liệt kê từng lỗi; gửi khung này cho lập trình viên."
   },
   "controls": {
-    "backupButton": "Tạo ngay một bản sao toàn bộ dữ liệu app, kiểm tra bản sao có lành không, rồi xóa bớt bản cũ, chỉ giữ các bản mới nhất. Bấm được cả khi đang có lần chạy khác diễn ra.",
+    "backupButton": "Tạo ngay một bản sao toàn bộ dữ liệu app, kiểm tra bản sao có lành không, rồi xóa bớt bản cũ, chỉ giữ các bản mới nhất (mặc định 10 bản). Bấm được cả khi đang có lần chạy khác diễn ra. App cũng tự sao lưu trước khi nhập tệp quy tắc hoặc hoàn tác một thay đổi quy tắc; sửa tay một hồ sơ trong app thì không sao lưu.",
     "backupResult": "Xong thì dưới nút hiện tên bản sao, dung lượng và kết quả kiểm tra; \"ok\" là bản sao lành. Thỉnh thoảng nhờ người phụ trách chép bản sao lưu ra nơi khác."
   },
   "numbers": {

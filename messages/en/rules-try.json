@@ -3,8 +3,8 @@
   "notSaved": "Only tried, not saved.",
   "offline": "Could not try right now. Press Try again.",
   "stale": "You changed the form after this try. Press Try again to see the new result.",
-  "noCollections": "No collection has been scanned yet, so there is nothing to compare with.",
-  "collectionsAt": "The list of collections is from the scan of {at}.",
+  "noCollections": "The site products have not been refreshed yet, so there is no collection to compare with.",
+  "collectionsAt": "The list of collections is from the refresh of {at}.",
   "seasons": {
     "button": "Try this occasion",
     "none": "No collection belongs to this occasion. The keywords match no collection name.",
@@ -17,7 +17,7 @@
   "children": {
     "button": "Try the bubbles",
     "ok": "{n, plural, one {The {shown} handle is a real collection.} other {All {shown} handles are real collections.}}",
-    "problems": "Some handles match no scanned collection:",
+    "problems": "Some handles match no collection that was read:",
     "unknownParents": "Parent collections that do not exist:",
     "unknownHandles": "Handles that do not exist:",
     "handleUnder": "{handle} (under {parent})"

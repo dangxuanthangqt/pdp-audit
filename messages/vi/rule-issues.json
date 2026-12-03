@@ -68,7 +68,7 @@
     "configurationNeedsLetterOrDigit": "Tên cấu hình cần ít nhất một chữ cái hoặc chữ số.",
     "notAuditedNoPrice": "Hồ sơ không kiểm thì không có phần giá. Xóa price, hoặc đặt audited là true.",
     "notAuditedNoName": "Hồ sơ không kiểm thì không có phần tên. Xóa name, hoặc đặt audited là true.",
-    "mapKeyNotNumber": "Tên khoá không được chỉ có chữ số. Thêm chữ vào, ví dụ size-3.",
+    "mapKeyNotNumber": "Tên khoá không được là số thuần (như 3, 12). Thêm chữ vào, ví dụ size-3.",
     "mapKeyNotEmpty": "Tên khoá không được để trống.",
     "priceToken": "Giá phải là số (ví dụ 12.99), cặp giá old/new, \"not-sold\" hoặc \"unknown\".",
     "amountToken": "Giá phải là số (ví dụ 12.99), \"not-sold\" hoặc \"unknown\".",

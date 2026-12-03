@@ -8,7 +8,7 @@
     "import": "Muốn đổi nhiều quy tắc một lần: bấm <b>Nhập tệp quy tắc</b> ở đầu thẻ <b>Hồ sơ sản phẩm</b>; cách làm ở phần <b>Nhập tệp quy tắc</b> bên dưới.",
     "english": "Văn bản quy tắc, lý do và chi tiết lỗi giữ tiếng Anh như quy tắc gốc; tên thẻ, cột, nút là tiếng Việt.",
     "origin": "Quy tắc nằm trong cơ sở dữ liệu của app, và đây là nơi duy nhất lưu chúng. Lần nạp đầu khi cơ sở dữ liệu còn trống ghi một dòng <b>Dữ liệu gốc</b> ở thẻ <b>Lịch sử</b>; thẻ đó cũng cho biết lần nào đã bị hoàn tác.",
-    "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại."
+    "decision": "Dòng nhỏ có dấu tích cạnh một giá trị cho biết ai chốt giá trị đó, ngày nào, theo nguồn nào. <b>Quy tắc gốc</b> · <b>File quy tắc gốc</b> nghĩa là giữ nguyên như quy tắc gốc, chưa ai chốt lại. Khi bạn sửa tay trong app, app tự ghi dòng này cho mục bạn đổi: người đổi là tên người dùng được cấu hình cho app hoặc máy chủ (không phải từng người), ngày hôm nay, nguồn \"Sửa trong app\" và ghi chú là lý do bạn nhập; form không còn ô Quyết định. Khi nhập tệp thì app không tự ghi: nên điền <code>decision</code> cho mục bạn đổi."
   },
   "productTypes": {
     "tables": {
@@ -106,7 +106,7 @@
       "colActions": "Việc có thể làm với dòng: <b>Đã xem</b> cho giá trị mới, <b>Tạo hồ sơ</b> cho cấu hình, <b>Thêm vào Người nhận</b> hoặc <b>Thêm vào Dịp</b> cho hai trường đó. Dòng chỉ thiếu hồ sơ (không phải giá trị mới) không có <b>Đã xem</b>.",
       "colId": "Số thứ tự lần thay đổi.",
       "colAt": "Lúc ghi lần thay đổi.",
-      "colActor": "Ai đổi. Lần nạp hoặc nâng cấp tự động ghi tên hệ thống thay cho tên người.",
+      "colActor": "Ai đổi. Lần nạp hoặc nâng cấp tự động ghi tên hệ thống thay cho tên người. Sửa tay trong app ghi tên người dùng được cấu hình cho app hoặc máy chủ, không phải từng người.",
       "colSource": "<b>Sửa tay</b>: một lần sửa trên màn hình; <b>Nhập từ file</b>: nhập tệp; <b>Hoàn tác</b>: một lần hoàn tác. Ba nguồn app tự ghi: <b>Dữ liệu gốc</b> là lần nạp đầu khi cơ sở dữ liệu còn trống, <b>Nâng cấp</b> là lúc app đổi cách lưu quy tắc sang dạng mới, <b>Đồng bộ từ file gốc</b> là các lần nhập cũ, từ trước khi app là nơi lưu duy nhất. Dòng nhỏ bên dưới nói tên tệp đã nhập (kèm vài ký tự đầu của mã tệp), hoặc lần mà một lần hoàn tác đưa lại, hoặc lần đã hoàn tác lần này; bấm vào để mở lần đó.",
       "colReason": "Vì sao đổi. Lý do app tự ghi được dịch sang tiếng Việt; lý do người gõ giữ nguyên.",
       "colChangeCount": "Số chỗ bị đổi trong lần đó.",
@@ -148,7 +148,7 @@
       "peLists": "Mỗi dòng của danh sách có nút <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; <b>Thêm dòng</b> ở cuối. Thứ tự dòng được giữ như bạn xếp và đổi thứ tự cũng ghi vào Lịch sử.",
       "peName": "Tên theo một trong ba kiểu: mẫu riêng, bộ mẫu chung hoặc không kiểm tên. Mỗi dấu [ trong mẫu phải có dấu ] đi kèm.",
       "peReview": "<b>Xem thay đổi</b> cho thấy từng chỗ đổi, số sản phẩm đổi kết quả, rồi xin lý do. Cách đọc giống phần Nhập tệp quy tắc.",
-      "pePreview": "Khối dưới form, trên nút <b>Xem thay đổi</b>: kết quả kiểm tra của vài sản phẩm thật thuộc loại này, sản phẩm đang <b>Lỗi</b> hoặc <b>Kiểm thủ công</b> đứng trước. Cột <b>Hiện tại</b> theo quy tắc đang dùng, cột <b>Sau khi đổi</b> theo những gì bạn đang gõ; dòng đổi kết quả được tô nhạt và có nhãn <b>Đổi</b>. Bảng cập nhật khi bạn ngừng gõ một chút và chưa lưu gì. Loại chưa có sản phẩm nào trong lần kiểm gần nhất thì khối nói vậy. Sản phẩm đã ký Done có dòng nhỏ <b>Done, không tự đổi</b>: kết quả của nó không tự theo thay đổi."
+      "pePreview": "Khối dưới form, trên nút <b>Xem thay đổi</b>: kết quả kiểm tra của vài sản phẩm thật thuộc loại này, sản phẩm đang <b>Lỗi</b> hoặc <b>Kiểm thủ công</b> đứng trước. Cột <b>Hiện tại</b> theo quy tắc đang dùng, cột <b>Sau khi đổi</b> theo những gì bạn đang gõ; dòng đổi kết quả được tô nhạt và có nhãn <b>Đổi</b>. Bảng cập nhật khi bạn ngừng gõ một chút và chưa lưu gì. Loại chưa có sản phẩm nào trong lần kiểm gần nhất thì khối nói vậy. Sản phẩm đã ký Done có dòng nhỏ <b>Done, không tự đổi</b>: kết quả của nó không tự theo thay đổi. Các dòng không đổi được gộp thành một dòng kiểu \"N mục đạt hoặc bỏ qua, không đổi\". Không tải được bản xem trước thì có nút <b>Thử lại</b>."
     },
     "controls": {
       "ctlEdit": "Mở trang sửa của hồ sơ.",
@@ -165,7 +165,7 @@
       "peConflict": "Có người sửa quy tắc sau lúc bạn mở trang. Bấm <b>Mở lại bản mới</b>; phần bạn đã gõ không được giữ.",
       "peTaken": "Mã này đã có hồ sơ. Bấm <b>Mở hồ sơ đó</b> để sửa hồ sơ ấy thay vì thêm mới.",
       "peRename": "Đổi tên cấu hình đổi cả mã: hồ sơ cũ bị xóa, hồ sơ mới được thêm; xem số sản phẩm bị ảnh hưởng ở bước sau.",
-      "peDone": "<b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do.",
+      "peDone": "Khối <b>Đã lưu hồ sơ</b> có các nút: <b>Xem trong Lịch sử</b> cho thấy lần thay đổi vừa ghi, kèm lý do; <b>Hoàn tác</b> mở trang hoàn tác với lý do điền sẵn (vẫn phải xem lại và xác nhận); <b>Về danh sách hồ sơ</b>; <b>Sửa tiếp</b> để sửa thêm. Khối <b>Đã lưu cấu hình</b> của cấu hình chung cũng vậy, nút quay về là <b>Về cấu hình chung</b>.",
       "peFromOdoo": "Trang thêm mở từ một giá trị Odoo có banner <b>Hồ sơ mới cho giá trị Odoo</b>: cấu hình đã điền sẵn, xem lại từng phần rồi bấm <b>Xem thay đổi</b>."
     }
   },
@@ -175,7 +175,7 @@
       "seEntry": "Ở thẻ Cấu hình chung, mỗi khung có nút <b>Sửa</b> cạnh tiêu đề. Bấm vào để mở form của đúng nhóm đó.",
       "seLists": "Danh sách dài (chính tả, người nhận, mùa vụ) có ô <b>Tìm trong danh sách</b>; dòng không khớp chỉ bị ẩn, không bị xóa. Khi thứ tự có nghĩa, mỗi dòng có <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; từ trong danh sách từ chỉ có <b>Xóa</b>.",
       "seOdoo": "Ở <b>Cột Odoo</b> tên trường là mã cố định, chỉ sửa được tên cột trong file Excel và ghi chú. Trường bắt buộc ghi <b>Bắt buộc</b> và không có nút xóa; <b>Thêm cột</b> chỉ cho chọn trường chưa có cột.",
-      "seTry": "Ba nhóm không nằm trong các phép kiểm có nút Thử ngay trong form, và kết quả hiện ngay dưới nút; chưa lưu gì. Ở <b>Mùa vụ</b>, mỗi dịp có nút <b>Thử dịp này</b>: liệt kê collection mà từ khoá của dịp gán vào, kèm dịp khác cũng gán collection đó. Ở <b>Bubble nhập tay</b>, nút <b>Thử các bubble</b> chỉ ra handle không phải collection thật. Ở <b>Cột Odoo</b>, nút <b>Thử các cột</b> đọc dòng tiêu đề của tệp Odoo mới nhất đã tải lên và chỉ ra cột không thấy hoặc thiếu cột bắt buộc. Mùa vụ và Bubble đối chiếu với danh sách collection ở lần quét gần nhất, ngày quét ghi dưới kết quả. Sửa form sau khi thử thì kết quả cũ được đánh dấu, bấm <b>Thử lại</b> để xem kết quả mới.",
+      "seTry": "Ba nhóm không nằm trong các phép kiểm có nút Thử ngay trong form, và kết quả hiện ngay dưới nút; chưa lưu gì. Ở <b>Mùa vụ</b>, mỗi dịp có nút <b>Thử dịp này</b>: liệt kê collection mà từ khoá của dịp gán vào, kèm dịp khác cũng gán collection đó. Ở <b>Bubble nhập tay</b>, nút <b>Thử các bubble</b> chỉ ra handle không phải collection thật. Ở <b>Cột Odoo</b>, nút <b>Thử các cột</b> đọc dòng tiêu đề của tệp Odoo mới nhất đã tải lên và chỉ ra cột không thấy hoặc thiếu cột bắt buộc. Mùa vụ và Bubble đối chiếu với danh sách collection ở lần <b>Làm mới sản phẩm trên site</b> gần nhất, ngày làm mới ghi dưới kết quả. Sửa form sau khi thử thì kết quả cũ được đánh dấu, bấm <b>Thử lại</b> để xem kết quả mới.",
       "seImpact": "Ở bước xem thay đổi, nhóm <b>Cột Odoo</b>, <b>Mùa vụ</b> và <b>Bubble nhập tay</b> không nằm trong các phép kiểm, nên số sản phẩm đổi kết quả luôn là 0 và không có nghĩa là không ảnh hưởng gì. Muốn biết nhóm đó làm gì với giá trị bạn gõ thì dùng nút Thử trong form."
     },
     "controls": {
@@ -189,7 +189,7 @@
   "import": {
     "blocks": {
       "imFlow": "Nhập tệp đi bốn bước: chọn tệp, kiểm tra, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước cuối; đóng trang trước đó thì không có gì thay đổi.",
-      "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>. Muốn tự viết hoặc sửa tệp thì bấm <b>Cách viết tệp</b>: trang đó nói tệp gồm những phần nào, có tệp mẫu để tải và các lỗi thường gặp.",
+      "imPicker": "Kéo thả hoặc bấm nút để chọn một tệp JSON, tối đa 2 MB. Tệp đúng dạng là bản <b>Tải bộ quy tắc hiện tại</b> đã sửa. Sai đuôi, tệp trống hay quá lớn thì báo ngay và chưa gửi đi; tệp chỉ lên máy chủ khi bấm <b>Kiểm tra tệp</b>. Dưới ô chọn tệp còn có hai nút: <b>Tải lược đồ</b> (lược đồ JSON để trình soạn thảo tự kiểm tệp) và <b>Xem hướng dẫn</b> (mở phần nhập tệp của trang hướng dẫn này). Muốn tự viết hoặc sửa tệp thì bấm <b>Cách viết tệp</b>: trang đó nói tệp gồm những phần nào, có tệp mẫu để tải và các lỗi thường gặp.",
       "imErrors": "Nhập là tất cả hoặc không: một lỗi thì cả tệp bị từ chối và chưa nhập gì. Mỗi lỗi có câu giải thích, chỗ lỗi và nút <b>Sao chép</b> dòng kỹ thuật để gửi cho lập trình viên. <b>Tải báo cáo lỗi</b> lưu mọi lỗi vào một tệp văn bản trên máy bạn.",
       "imDiff": "Phần <b>Tóm tắt</b> ở trên cùng nói thay đổi bằng vài dòng dễ đọc, đếm từ chính các đơn vị bên dưới. Ba thẻ <b>Thêm</b>, <b>Sửa</b>, <b>Xóa</b> đếm số đơn vị (một hồ sơ hoặc một phần cấu hình chung). Mở từng đơn vị để xem giá trị cũ và mới. Tệp là bộ đầy đủ thì hồ sơ không có trong tệp bị xóa: thẻ <b>Xóa</b> báo số đó và có khung cảnh báo ghi tên.",
       "imImpact": "App thử bộ quy tắc mới trên các sản phẩm đã kiểm và đếm sản phẩm đổi kết quả so với bộ quy tắc đang dùng, theo từng mục kiểm (ví dụ từ Đạt sang Lỗi). Kết quả trên các màn hình chỉ đổi theo sau khi kiểm tra lại. Bấm tên sản phẩm để mở. Sản phẩm đã Done vẫn được đếm và có nhãn riêng.",
@@ -212,9 +212,9 @@
       "imNothing": "Tệp giống hệt quy tắc đang dùng nên không có gì để nhập. Chọn tệp khác.",
       "imStale": "Có người sửa quy tắc sau khi bạn kiểm tệp, nên kết quả cũ không dùng được nữa. Bấm <b>Kiểm lại tệp</b>.",
       "imFailed": "Bạn vẫn áp dụng được, nhưng chưa biết ảnh hưởng. Bấm <b>Kiểm lại tệp</b> để tính lại.",
-      "imDone": "Bấm <b>Xem trong Lịch sử</b> để thấy lần thay đổi vừa ghi, kèm lý do và tên tệp.",
+      "imDone": "Bấm <b>Xem trong Lịch sử</b> để thấy lần thay đổi vừa ghi, kèm lý do và tên tệp. Khối này còn có <b>Nhập tệp khác</b> và dòng báo app đã sao lưu dữ liệu trước khi nhập; không có nút Hoàn tác ở đây, muốn hoàn tác thì vào Lịch sử.",
       "imNotMeasured": "Ảnh hưởng chưa được tính cho tệp này. Đây không phải lỗi: bấm <b>Kiểm lại tệp</b> để tính, hoặc áp dụng khi bạn chấp nhận chưa biết ảnh hưởng.",
-      "imSlow": "Việc tính lâu hơn thường lệ (hơn một phút rưỡi). Chờ thêm hoặc bấm <b>Kiểm lại tệp</b>; nút áp dụng chỉ mở khi tính xong."
+      "imSlow": "Việc tính lâu hơn thường lệ (hơn một phút rưỡi). Việc tính này xếp chung hàng với các lần chạy khác nên có thể có lần chạy khác đang chạy trước: nhìn thẻ lần chạy ở đầu trang. Chờ thêm hoặc bấm <b>Kiểm lại tệp</b>; nút áp dụng chỉ mở khi tính xong."
     }
   },
   "states": {
@@ -222,7 +222,7 @@
     "stEmpty": "App chưa có quy tắc nào: các bảng trống và không kiểm tra được. Báo lập trình viên ngay.",
     "stInvalid": "Một phần quy tắc có lỗi chặn, nút kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là kiểm tra lại được.",
     "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại trang, vẫn lỗi thì gửi lý do cho lập trình viên.",
-    "stRuleWrong": "Thấy quy tắc sai mà trang không cho sửa: ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
+    "stRuleWrong": "Thấy quy tắc sai: bấm <b>Sửa quy tắc này</b> ở dòng check đó để mở đúng ô quy tắc. Dòng nào không có nút đó (quy tắc cố định trong app) thì ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
   },
   "undo": {
     "blocks": {

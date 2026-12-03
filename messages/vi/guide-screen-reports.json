@@ -29,7 +29,7 @@
   "numbers": {
     "numRuleWrong": "Số dòng trong danh sách <b>Quy tắc sai</b>.",
     "numFilterLogic": "Bộ lọc chọn theo sản phẩm: sản phẩm khớp thì file có mọi dòng của nó trong nhóm check đã chọn, kể cả dòng <b>Đạt</b>. Với <b>Một collection</b> và <b>Một mùa</b>, sản phẩm đã Done không có trong file.",
-    "numSheets": "Sheet tổng có mỗi collection (hoặc dịp) một dòng: số sản phẩm, số đã Done, số sản phẩm chưa Done có lỗi, cần kiểm thủ công, thiếu tham chiếu, ảnh chờ chấm và lần kiểm tra cuối tính trên cả collection, không theo bộ lọc; riêng số dòng đã xuất theo bộ lọc. Như vậy ở cả file mọi collection lẫn file một collection; mỗi nhóm check một sheet, mỗi dòng check một hàng, tên cột tiếng Anh."
+    "numSheets": "Sheet tổng có mỗi collection (hoặc dịp) một dòng: số sản phẩm, số đã Done, số sản phẩm chưa Done có lỗi, cần kiểm thủ công, thiếu tham chiếu, ảnh chờ chấm và lần kiểm tra cuối tính trên cả collection, không theo bộ lọc; riêng số dòng đã xuất theo bộ lọc. File mọi collection và file một collection đều như vậy. Sheet đầu tên Summary; các sheet còn lại mỗi nhóm check một sheet, mỗi dòng check một hàng. Tên sheet và tên cột bằng tiếng Anh."
   },
   "states": {
     "stNoRuleWrong": "Chưa có dòng nào bị báo. Muốn báo: mở trang sản phẩm, tích ô cột <b>Quy tắc sai</b> ở dòng check đó; bỏ tích thì dòng rời danh sách.",

@@ -20,12 +20,12 @@
     "units": {
       "title": "Các đơn vị",
       "body": "<code>units</code> là danh sách các đơn vị. Mỗi đơn vị là một hồ sơ sản phẩm hoặc một nhóm cấu hình chung, gồm <code>unit</code> (tên), <code>kind</code> (loại), <code>schema_version</code> (phiên bản cấu trúc, lấy đúng số trong bộ quy tắc xuất ra) và <code>value</code> (nội dung).",
-      "names": "Hồ sơ: <code>unit</code> là <code>product-types/</code> cộng mã hồ sơ (tên cấu hình viết thường, nối bằng gạch ngang, ví dụ <code>\"Example Card\"</code> thành <code>product-types/example-card</code>) và <code>kind</code> là <code>\"product-type\"</code>. Nhóm chung: <code>unit</code> là <code>shared/</code> cộng tên nhóm và <code>kind</code> là chính tên nhóm, ví dụ <code>shared/seasons</code> đi với <code>\"seasons\"</code>."
+      "names": "Hồ sơ: <code>unit</code> là <code>product-types/</code> cộng mã hồ sơ (tên cấu hình viết thường, bỏ dấu, dấu & thành \"and\", các cụm ký hiệu khác thành gạch ngang, ví dụ <code>\"Example Card\"</code> thành <code>product-types/example-card</code> và <code>\"Other (Do Not Use)\"</code> thành <code>product-types/other-do-not-use</code>; <code>unit</code> không khớp với <code>configuration</code> thì tệp bị từ chối) và <code>kind</code> là <code>\"product-type\"</code>. Nhóm chung: <code>unit</code> là <code>shared/</code> cộng tên nhóm và <code>kind</code> là chính tên nhóm, ví dụ <code>shared/seasons</code> đi với <code>\"seasons\"</code>."
     },
     "scope": {
       "title": "Phạm vi của tệp",
       "intro": "<code>scope</code> nói tệp thay những gì.",
-      "partial": "<code>\"partial\"</code>: chỉ đổi các đơn vị có trong tệp, đơn vị vắng giữ nguyên. Đơn vị nào có mặt thì được thay cả cục, không trộn từng trường: viết lại một hồ sơ thì phải viết đủ hồ sơ đó.",
+      "partial": "<code>\"partial\"</code>: chỉ đổi các đơn vị có trong tệp, đơn vị vắng giữ nguyên. Đơn vị nào có mặt thì được thay cả cục, không trộn từng trường: viết lại một hồ sơ thì phải viết đủ hồ sơ đó. Vì vậy tệp một phần không xoá được hồ sơ nào; muốn bỏ hồ sơ thì dùng tệp <code>\"full\"</code> không có hồ sơ đó.",
       "full": "<code>\"full\"</code>: tệp là cả bộ quy tắc. Hồ sơ không có trong tệp sẽ bị xóa, và tệp phải có đủ {shared} nhóm chung, thiếu nhóm nào là tệp bị từ chối.",
       "advice": "Muốn thêm hay sửa vài hồ sơ thì dùng <code>\"partial\"</code>. Muốn sửa một nhóm chung thì tải bộ quy tắc hiện tại về rồi sửa đúng đoạn cần sửa. Hai tệp mẫu ở trang này chỉ có hồ sơ “Example …” và không có nhóm chung, để nhập mẫu không bao giờ đè lên mùa vụ hay cột Odoo thật."
     },
@@ -36,7 +36,7 @@
     },
     "decision": {
       "title": "Phần decision",
-      "body": "Nhiều phần có thể kèm <code>decision</code>: ai quyết định giá trị đó (<code>decided_by</code>, bắt buộc), ngày (<code>decided_on</code>, dạng <code>\"2026-12-02\"</code>, có thể bỏ), nguồn (<code>source</code>, bắt buộc) và ghi chú (<code>note</code>, có thể bỏ). <code>decision</code> luôn tùy chọn, nhưng đã viết thì phải có người quyết định và nguồn. Các bảng dưới đây không lặp lại phần này."
+      "body": "Nhiều phần có thể kèm <code>decision</code>: ai quyết định giá trị đó (<code>decided_by</code>, bắt buộc), ngày (<code>decided_on</code>, dạng <code>\"2026-12-02\"</code>, có thể bỏ), nguồn (<code>source</code>, bắt buộc) và ghi chú (<code>note</code>, có thể bỏ). <code>decision</code> luôn tùy chọn, nhưng đã viết thì phải có người quyết định và nguồn. Nhập tệp thì app không tự ghi phần này: mục bạn đổi mà thiếu <code>decision</code> sẽ hiện cảnh báo ở trang Quy tắc, nên điền. Sửa tay trong app thì app tự ghi (người đổi, nguồn \"Sửa trong app\", lý do làm ghi chú) và form không có ô Quyết định. Các bảng dưới đây không lặp lại phần này."
     },
     "warning": {
       "title": "Nhập tệp mẫu thêm hồ sơ thật",
@@ -78,14 +78,14 @@
   },
   "field": {
     "configuration": "Tên loại sản phẩm, đúng từng chữ như giá trị Product Configuration trong Odoo. Mã hồ sơ (tên đơn vị) được lấy từ tên này.",
-    "group": "Nhóm để xếp hồ sơ ở trang Quy tắc. Chỉ để hiển thị, các phép kiểm không đọc trường này.",
+    "group": "Nhóm để xếp hồ sơ ở trang Quy tắc. Chỉ để hiển thị, các phép kiểm không đọc trường này. Để <code>\"ungrouped\"</code> thì app cảnh báo hồ sơ chưa có nhóm.",
     "audited": "<code>true</code>: hồ sơ được kiểm giá và tên. <code>false</code>: loại này không kiểm, mọi mục ra Bỏ qua, và hồ sơ không được có <code>price</code> hay <code>name</code>.",
     "price": "Cách tính giá và các giá của cách đó. Hồ sơ có kiểm mà thiếu phần này thì sản phẩm ra Thiếu tham chiếu. Các trường của từng cách nằm ở phần Cách tính giá.",
     "method": "Cách tính giá, chọn một trong {methods}. Mỗi cách có các trường riêng, ghi ở phần Cách tính giá.",
-    "name": "Mẫu tên sản phẩm được chấp nhận. Cần đúng một trong ba: <code>patterns</code>, <code>pattern_set</code> hoặc <code>rule</code>.",
+    "name": "Mẫu tên sản phẩm được chấp nhận. Cần đúng một trong ba: <code>patterns</code>, <code>pattern_set</code> hoặc <code>rule</code>. Bỏ trống cả ba thì kiểm mẫu tên ra Thiếu tham chiếu và app cảnh báo hồ sơ chưa có quy tắc tên.",
     "patterns": "Các mẫu tên được chấp nhận. Dùng {tokenName} cho phần tên, {tokenN} cho một số, {tokenRecipient} cho người nhận, [phần tùy chọn] cho phần có hay không đều được. Mỗi dấu [ phải có dấu ] đi kèm; tối đa 3 chỗ trống cho phần tên và người nhận.",
     "patternSet": "Tên một bộ mẫu dùng chung trong nhóm <code>naming</code>, ví dụ <code>\"sentiment\"</code>. Bộ phải có sẵn ở đó.",
-    "rule": "Chỉ có một giá trị: <code>\"pass_all\"</code>, nghĩa là không kiểm tên, tên nào cũng đạt.",
+    "rule": "Chỉ có một giá trị: <code>\"pass_all\"</code>, nghĩa là không kiểm mẫu tên: tên nào cũng đạt phần này. Các phép kiểm tên khác (gạch nối, thương hiệu, định dạng, chính tả, trùng tên, người nhận, bản quyền, tên trong Odoo) vẫn chạy.",
     "note": "Ghi chú tự do cho người đọc. App không đọc.",
     "description": "Yêu cầu về dòng Cover và Inside trong mô tả sản phẩm. Bỏ qua thì coi như <code>\"auto\"</code>.",
     "coverInside": "<code>\"auto\"</code>: app tự xác định, thẻ đơn thì cần. <code>\"exempt\"</code>: không bao giờ cần. <code>\"old_exempt\"</code>: SKU cũ được miễn. <code>\"front\"</code>: cần một dòng <code>\"Front:\"</code> thay cho Cover và Inside. <code>\"required\"</code>: luôn cần.",
@@ -98,11 +98,11 @@
     "titleVariantKeyword": "Từ cần tìm trong tên sản phẩm.",
     "titleVariantName": "Tên của biến thể này, để người đọc nhận ra.",
     "titleVariantPrices": "Giá của biến thể này.",
-    "manualPrices": "Giá cao hơn quy tắc nhưng vẫn có thể hợp lệ: sản phẩm có giá này ra Kiểm thủ công thay vì Lỗi.",
+    "manualPrices": "Giá khác quy tắc (đáng ra là Lỗi) nhưng vẫn có thể hợp lệ: sản phẩm có giá này ra Kiểm thủ công thay vì Lỗi.",
     "manualLicense": "Giá này áp dụng cho bản nào.",
     "manualPrice": "Mức giá được chấp nhận, số nguyên.",
     "manualNote": "Vì sao giá này được chấp nhận.",
-    "variants": "Giá theo loại phụ của sản phẩm (ví dụ <code>\"standard\"</code>, <code>\"removable\"</code>). Mỗi dòng là một loại phụ, tên loại là khóa; khóa không được để trống và không được chỉ có chữ số. Thứ tự các dòng không ảnh hưởng kết quả.",
+    "variants": "Giá theo loại phụ của sản phẩm (ví dụ <code>\"standard\"</code>, <code>\"removable\"</code>). Mỗi dòng là một loại phụ, tên loại là khóa; khóa không được để trống và không được là số thuần (như 3, 12). App chỉ nhận ra loại phụ của vài loại sản phẩm: Plushpop Card và Plushpop & Sentiment Card (<code>standard</code>, <code>removable</code>), Light & Music Card và Light & Music & Sentiment Card (<code>light_up</code>, <code>music_lights</code>), Ornament Card (<code>metal</code>, <code>slicegami</code>, <code>classic</code>). Loại sản phẩm khác không có loại phụ, nên ra Kiểm thủ công. Thứ tự các dòng không ảnh hưởng kết quả.",
     "wreathVariants": "Giá của wreath mới và wreath cũ.",
     "wreathNew": "Wreath có số CP từ mức <code>wreath_new_min</code> (nhóm <code>thresholds</code>) trở lên.",
     "wreathOld": "Wreath còn lại.",
@@ -111,25 +111,25 @@
     "allowedLicense": "Giá bản có bản quyền.",
     "fixedBySize": "Giá cố định cho vài cỡ pack. Cỡ không có ở đây thì so với giá phổ biến nhất của các sản phẩm cùng loại.",
     "size": "Cỡ pack, số món trong pack.",
-    "packs": "Các pack hoặc bundle có giá cố định. Pack nào khớp trước từ trên xuống thì được dùng, nên xếp pack cụ thể lên trên. Không khớp pack nào thì lấy giá phổ biến nhất của các sản phẩm cùng loại.",
+    "packs": "Các pack hoặc bundle có giá cố định. Pack nào khớp trước từ trên xuống thì được dùng, nên xếp pack cụ thể lên trên. Pack đứng sau bị pack đứng trên che hết (cùng cỡ, không có loại phụ) thì tệp bị từ chối. Không khớp pack nào thì so với giá phổ biến nhất của các sản phẩm cùng loại và ra Thiếu tham chiếu.",
     "packsUnused": "Cách này không đọc pack: khai pack ở đây không có tác dụng và app cảnh báo. Cần pack thì dùng cách <code>\"pack\"</code>.",
     "packName": "Tên pack, như người đọc gọi nó.",
-    "packSubtype": "Kiểu con của pack (ví dụ <code>\"light_up\"</code>). Cùng cỡ mà khác kiểu con là hai dòng khác nhau.",
+    "packSubtype": "Kiểu con của pack (ví dụ <code>\"light_up\"</code>). Cùng cỡ mà khác kiểu con là hai dòng khác nhau. Chỉ được đọc với Ornament Pack (<code>metal</code>, <code>slicegami</code>, <code>classic</code>) và Light & Music Card Pack (<code>light_up</code>, <code>music_lights</code>); loại pack khác thì kiểu con không bao giờ khớp.",
     "packSize": "Cỡ pack, số món trong pack.",
     "bySize": "Mỗi cỡ pack một giá.",
-    "byKeyword": "Giá theo từ khóa của biến thể trong tên sản phẩm (ví dụ <code>\"12-day\"</code>). Mỗi dòng là một từ khóa và từ khóa là khóa của dòng; khóa không được để trống và không được chỉ có chữ số. Thứ tự các dòng không ảnh hưởng kết quả.",
-    "bundles": "Giá cố định của một cặp thẻ và bó hoa.",
+    "byKeyword": "Giá theo từ khóa của biến thể trong tên sản phẩm Khóa của dòng chỉ nhận một trong <code>\"12_day\"</code>, <code>\"24_day\"</code>, <code>\"suncatcher\"</code>: app tự nhận ra loại này từ tên sản phẩm (12 Day, 24 Day, Suncatcher). Khóa khác không bao giờ khớp. Thứ tự các dòng không ảnh hưởng kết quả.",
+    "bundles": "Giá cố định của một cặp thẻ và bó hoa. Chỉ dùng cho cấu hình Bouquet & Card Bundle. Mỗi cặp thẻ và bó hoa chỉ được định giá một lần: cặp có hai dòng thì tệp bị từ chối.",
     "bundleName": "Tên của bundle.",
     "bundleCard": "Tên thẻ trong cặp.",
     "bundleBouquet": "Tên bó hoa trong cặp.",
-    "oldSkuMax": "Số SKU từ mức này trở xuống được tính là SKU cũ. Giá theo tuổi SKU (cặp <code>old</code> và <code>new</code>) và việc miễn Cover/Inside cho SKU cũ đọc số này.",
-    "wreathNewMin": "Wreath có số CP từ mức này trở lên dùng giá của wreath mới.",
-    "minParagraphWords": "Số từ tối thiểu của một đoạn mô tả sản phẩm.",
+    "oldSkuMax": "Số SKU từ mức này trở xuống được tính là SKU cũ. Giá theo tuổi SKU (cặp <code>old</code> và <code>new</code>) và việc miễn Cover/Inside cho SKU cũ đọc số này. Bỏ qua thì app dùng 5000.",
+    "wreathNewMin": "Wreath có số CP từ mức này trở lên dùng giá của wreath mới. Bỏ qua thì app dùng 5500.",
+    "minParagraphWords": "Số từ tối thiểu của một đoạn mô tả sản phẩm. Bỏ qua thì app dùng 12.",
     "titleEdgeCases": "Từ trong tên sản phẩm biến sản phẩm thành trường hợp biên, ở mọi hồ sơ. Tên có nhiều từ khóa thì dòng ở trên được dùng; từ khóa của <code>title_variants</code> trong hồ sơ được xét trước.",
     "edgeKeyword": "Từ cần tìm trong tên sản phẩm.",
     "edgeStatus": "Kết quả giá của sản phẩm có từ này: <code>\"MANUAL\"</code> là Kiểm thủ công, <code>\"NO_REFERENCE\"</code> là Thiếu tham chiếu.",
     "edgeReason": "Lý do, hiện cho người xem kết quả.",
-    "patternSets": "Các bộ mẫu tên dùng chung. Mỗi bộ có một tên, là khóa của dòng; hồ sơ gọi bộ bằng tên đó ở <code>name.pattern_set</code>. Khóa không được để trống và không được chỉ có chữ số.",
+    "patternSets": "Các bộ mẫu tên dùng chung. Mỗi bộ có một tên, là khóa của dòng; hồ sơ gọi bộ bằng tên đó ở <code>name.pattern_set</code>. Khóa không được để trống và không được là số thuần (như 3, 12).",
     "trademarks": "Từ thương hiệu phải viết kèm ký hiệu ™ hoặc ®.",
     "trademarkWord": "Từ thương hiệu, như đứng trong tên.",
     "trademarkForm": "Dạng đúng: từ kèm ký hiệu, ví dụ <code>\"Petal Pressed™\"</code>.",
@@ -140,12 +140,12 @@
     "recipients": "Nhãn người nhận trong Odoo và các từ được chấp nhận sau “Sentiment Set for …”.",
     "recipient": "Nhãn người nhận, đúng như trong Odoo.",
     "recipientWords": "Các từ được chấp nhận sau “Sentiment Set for …”.",
-    "columns": "Tên cột của từng trường Odoo trong tệp Excel xuất từ Odoo. Tên cột phải khớp từng chữ, nếu không lần nạp Odoo kế tiếp bị từ chối. Phải có cột cho <code>record_id</code>, <code>bundle_component_sku</code> và <code>bundle_component_qty</code>.",
+    "columns": "Tên cột của từng trường Odoo trong tệp Excel xuất từ Odoo. Tên cột phải khớp từng chữ, nếu không lần nạp Odoo kế tiếp bị từ chối. Phải có cột cho <code>record_id</code>, <code>bundle_component_sku</code> và <code>bundle_component_qty</code>. Mỗi trường chỉ được có một dòng và mỗi tiêu đề cột chỉ được đọc cho một trường; trùng thì tệp bị từ chối.",
     "columnField": "Mã trường của app, giữ như trong bộ quy tắc xuất ra.",
     "columnHeader": "Tên cột trong tệp Excel xuất từ Odoo, đúng từng chữ.",
-    "lookaheadDays": "Trang Mùa vụ nhìn trước ngần ấy ngày. Bỏ qua thì app dùng mức mặc định.",
-    "membershipMaxAgeHours": "Tuổi tối đa của danh sách collection, tính bằng giờ. Bỏ qua thì app dùng mức mặc định.",
-    "calendarMaxAgeDays": "Tuổi tối đa của lịch ngày lễ, tính bằng ngày. Bỏ qua thì app dùng mức mặc định.",
+    "lookaheadDays": "Trang Mùa vụ nhìn trước ngần ấy ngày. Bỏ qua thì app dùng 90 ngày.",
+    "membershipMaxAgeHours": "Tuổi tối đa của danh sách collection, tính bằng giờ. Bỏ qua thì app dùng 24 giờ.",
+    "calendarMaxAgeDays": "Tuổi tối đa của lịch ngày lễ, tính bằng ngày. Bỏ qua thì app dùng 7 ngày.",
     "occasions": "Các dịp, thứ tự các dịp quyết định kết quả mùa. Mỗi dịp dùng ô đầu tiên có giá trị trong <code>fixed</code>, <code>range</code> và <code>rule</code> để tính ngày.",
     "occasion": "Tên dịp, đúng như giá trị dịp trong Odoo.",
     "google": "Tên dịp này trong Google Calendar.",
@@ -286,7 +286,7 @@
     "peer_mode": "Không có giá cố định: lấy giá phổ biến nhất của các sản phẩm cùng loại. Có thể thêm giá cố định cho vài cỡ pack.",
     "by_pack_size": "Mỗi cỡ pack một giá.",
     "by_variant_keyword": "Giá theo từ khóa của biến thể trong tên sản phẩm.",
-    "pack": "Pack hoặc bundle: có pack hoặc bundle khớp thì dùng giá cố định của nó, không khớp thì lấy giá phổ biến nhất của các sản phẩm cùng loại."
+    "pack": "Pack hoặc bundle: có pack hoặc bundle khớp thì dùng giá cố định của nó, không khớp thì so với giá phổ biến nhất của các sản phẩm cùng loại và ra Thiếu tham chiếu."
   },
   "profile": {
     "intro": "Mỗi hồ sơ nói giá, tên và mô tả đúng của một loại sản phẩm, tức một giá trị Product Configuration trong Odoo. Cột Bắt buộc tính cả phần chứa trường: <code>price.method</code> là bắt buộc, nhưng chỉ khi hồ sơ có <code>price</code>.",
@@ -374,8 +374,8 @@
         "fix": "<code>method</code> phải là một trong {methods} cách ở phần Cách tính giá; câu báo liệt kê cả {methods}. Ở đây ghi <code>\"flat\"</code>."
       },
       "number-only-map-key": {
-        "name": "Khóa chỉ có chữ số",
-        "fix": "Tên khóa của một bảng (loại phụ, từ khóa, tên bộ mẫu) không được chỉ có chữ số, vì JSON đưa khóa số lên đầu và làm lệch thứ tự. Thêm chữ vào, ví dụ <code>\"size-3\"</code> thay cho <code>\"3\"</code>."
+        "name": "Khóa là số thuần",
+        "fix": "Tên khóa của một bảng (loại phụ, từ khóa, tên bộ mẫu) không được là số thuần (như 3, 12), vì JSON đưa khóa số lên đầu và làm lệch thứ tự. Thêm chữ vào, ví dụ <code>\"size-3\"</code> thay cho <code>\"3\"</code>."
       },
       "two-name-sources": {
         "name": "Phần tên khai hai nguồn",
@@ -417,10 +417,10 @@
     "intro": "Từ lúc có tệp đến lúc quy tắc đổi, từng bước:",
     "step1": "Bấm <b>Tải bộ quy tắc hiện tại</b> để có tệp đầy đủ. Muốn thêm hồ sơ mới thì có thể bắt đầu từ một tệp mẫu.",
     "step2": "Sửa tệp bằng một trình soạn thảo chữ: giữ nguyên tệp đầy đủ và chỉ đổi chỗ cần, hoặc viết một tệp <code>\"partial\"</code> nhỏ chỉ có các đơn vị cần đổi.",
-    "step3": "Mở <b>Nhập tệp quy tắc</b> và chọn tệp.",
-    "step4": "Bấm <b>Kiểm tra tệp</b>. Có lỗi thì cả tệp bị từ chối và chưa nhập gì: sửa theo câu báo (xem Lỗi thường gặp) rồi chọn lại.",
-    "step5": "Xem các thay đổi và số sản phẩm đổi kết quả nếu áp dụng.",
+    "step3": "Mở <b>Nhập tệp quy tắc</b> và chọn tệp: kéo thả vào khung hoặc bấm “Chọn tệp”. Chỉ nhận một tệp JSON, tối đa 2 MB, lưu dạng UTF-8; thả nhiều tệp thì app lấy tệp đầu tiên.",
+    "step4": "Bấm <b>Kiểm tra tệp</b>. Có lỗi thì cả tệp bị từ chối và chưa nhập gì: sửa theo câu báo (xem Lỗi thường gặp) rồi chọn lại. Cảnh báo thì không chặn nhập. <b>Tải báo cáo lỗi</b> lưu danh sách lỗi, <b>Bỏ tệp này</b> để chọn tệp khác.",
+    "step5": "Đọc phần <b>Tóm tắt</b> ở đầu, rồi từng đơn vị đổi và số sản phẩm đổi kết quả nếu áp dụng. Nút áp dụng chỉ mở khi app tính xong ảnh hưởng; nếu quy tắc đã đổi trong lúc đó thì phải kiểm lại tệp trước.",
     "step6": "Bấm <b>Áp dụng thay đổi…</b> và ghi lý do. App sao lưu dữ liệu trước khi ghi.",
-    "step7": "Nếu nhầm, mở Lịch sử và bấm <b>Hoàn tác lần này</b>."
+    "step7": "Nếu nhầm, mở Lịch sử và bấm <b>Hoàn tác lần này</b>. Hoàn tác từ lần mới nhất trở về trước: nếu một lần thay đổi sau đó đã đụng cùng đơn vị thì app từ chối hoàn tác lần này."
   }
 }

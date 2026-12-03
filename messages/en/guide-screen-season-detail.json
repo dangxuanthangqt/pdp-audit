@@ -7,7 +7,7 @@
   },
   "blocks": {
     "intro": "The small paragraph under the title sums up the refresh button (it reads again the seasonal collections never read or read over 24 hours ago); the link at its start goes back to the list of occasions.",
-    "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle.",
+    "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle. The child collections (bubbles) of a matching collection are in the table too, even when their name does not match.",
     "partB": "The part B product list, the same kind of table as in a collection (filters, review, Done). Only the points under Columns differ.",
     "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last read of the site products did not find (no longer on sale, or the data is old). Up to 15 SKUs are listed."
   },
@@ -19,11 +19,11 @@
     "colDone": "A progress bar: products Done out of all products. Shown only once the product list has been read.",
     "colLastScan": "The last check of the collection; past 24 hours it adds \"stale\", never checked shows <b>Not checked</b>.",
     "colList": "The collection's product list: <b>Not loaded</b>, <b>Older than 24 hours</b> or <b>Fresh</b>. A stale or missing list can make part B miss products or have extra ones.",
-    "sameTable": "The Check, On site, Rule, Automatic result, Review and Note columns are the same as in a collection's table.",
+    "sameTable": "The Check, On site, Rule, Automatic result, Review and Note columns are the same as in a collection's table, except that the Rule column has no <b>Edit this rule</b> button; to edit a rule, open the product page.",
     "gapRow": "Each part B product gets an extra \"Seasonal collection\" check row at <b>Manual check</b>, reason \"Not yet in any … collection\": the product has this occasion in Odoo but is in no seasonal collection yet. Because of this row, every part B product counts as having an issue."
   },
   "controls": {
-    "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the site product data already read. It does not check the part A collections; Done products are not checked again.",
+    "refresh": "Reads again the product lists of the part A collections older than 24 hours, then checks every part B product with the site product data already read. If the list of collections or the home page links are missing or older than 24 hours, it reads them again first; the first time this can take about 1 minute to build the product index. It does not check the part A collections. Done products are not checked again, unless their content changed, in which case they are reopened. This is a task (<b>Refresh season</b>): its progress shows in the task card at the top of the page, it can be cancelled there, and if another task is already running the app asks before queueing it.",
     "refreshPdp": "A product page on lovepop.com is opened only when the Flash Sale label is unknown and the price result is Fail or Manual check. If lovepop.com blocks it halfway, the task stops and what was read is kept.",
     "export": "Downloads the part B list as Excel, with the filters currently chosen.",
     "filters": "The same filters as in a collection; only <b>Check area</b> has an extra \"Season\" and <b>Check</b> an extra \"Seasonal collection\".",
@@ -31,13 +31,13 @@
     "back": "The \"‹ All occasions\" link or the Season item in the path at the top takes you back."
   },
   "numbers": {
-    "shown": "The number of part B products shown with the current filters, out of the total.",
+    "shown": "The number of part B products shown with the current filters, out of the total. The total counts Done products too; the table hides them by default, turn on <b>Show Done products</b> to see them all.",
     "lastChecked": "\"last checked\" is the latest check among the part B products, not the last check of a part A collection."
   },
   "states": {
     "incomplete": "A part A collection's list is not loaded or older than 24 hours: part B may miss products or have extra ones. Press <b>Refresh lists and check</b>.",
-    "noPartA": "No collection matches the occasion's keywords: every Odoo product of the occasion is in part B.",
-    "emptyB": "When part B has no products and no filter is set, the table shows <b>Part B has no products</b>; when a filter leaves no product, the table says <b>No product matches the filters</b>.",
+    "noPartA": "No collection matches the occasion's keywords: every product of the occasion that is on sale on the site is in part B.",
+    "emptyB": "When part B has no products and no filter is set, the table shows <b>Part B has no products</b>; when a filter leaves no product, the table says <b>No product matches the filters</b>. It shows too when every part B product is Done, because the table hides Done products: turn on <b>Show Done products</b> to see them.",
     "rulesInvalid": "The <b>Refresh lists and check</b> button is locked until the rules are valid.",
     "unknownSlug": "An address that is not an occasion's name shows a not-found page; open the occasion from Season.",
     "loadError": "Reload the page; if it still fails, send the error to the developer."

@@ -80,7 +80,7 @@
               "non_license": 20,
               "license": 25
             },
-            "light-up": {
+            "removable": {
               "non_license": 30,
               "license": "unknown"
             }
@@ -217,7 +217,7 @@
         "price": {
           "method": "by_variant_keyword",
           "by_variant_keyword": {
-            "12-day": {
+            "12_day": {
               "non_license": 34,
               "license": 39
             },

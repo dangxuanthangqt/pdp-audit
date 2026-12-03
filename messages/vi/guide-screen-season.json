@@ -2,7 +2,7 @@
   "description": "Bảng các dịp lễ sắp tới: mỗi cột, mỗi con số nghĩa là gì và khi lịch lễ cũ thì làm gì.",
   "purpose": {
     "what": "Season liệt kê các dịp lễ trong 90 ngày tới, dịp gần nhất trước, để biết nên kiểm tra sản phẩm của mùa nào trước. Bảng này giống hệt khối <b>Ưu tiên mùa sắp tới</b> trên Dashboard.",
-    "twoParts": "Mỗi dịp có hai phần: A là các collection đang bán có tên khớp từ khoá của dịp; B là sản phẩm Odoo có dịp này, đang bán trên site, nhưng không nằm trong collection nào của phần A. Một sản phẩm chỉ nằm ở một phần, collection được ưu tiên.",
+    "twoParts": "Mỗi dịp có hai phần: A là các collection đang bán có tên hoặc handle khớp từ khoá của dịp (trừ từ khoá loại trừ), cộng cả collection con (bubble) của collection khớp, tên gì cũng được; B là sản phẩm Odoo có dịp này, đang bán trên site, nhưng không nằm trong collection nào của phần A. Một sản phẩm chỉ nằm ở một phần, collection được ưu tiên.",
     "next": "Bấm tên dịp để mở trang của dịp đó, kiểm tra các collection phần A và check phần B."
   },
   "blocks": {
@@ -25,7 +25,7 @@
     "window": "Dịp hiện trong bảng nếu có ít nhất một ngày nằm trong khoảng hôm nay tới 90 ngày sau; dịp đang diễn ra vẫn hiện, dịp đã qua thì không.",
     "pdp": "PDP là số sản phẩm khác nhau trong mọi collection phần A (một sản phẩm ở hai collection chỉ tính một). \"lỗi\" đếm sản phẩm chưa Done có dòng Lỗi; phần trăm Done = sản phẩm đã Done chia PDP.",
     "notLoaded": "Số collection phần A chưa đọc danh sách sản phẩm lần nào.",
-    "partB": "Đếm sản phẩm Odoo đang bật bán online, có dịp này, có trong lần đọc sản phẩm trên site gần nhất và không nằm trong collection phần A nào. Cấu hình không kiểm tra thì không tính.",
+    "partB": "Đếm sản phẩm Odoo đang bật bán online, có dịp này, có trong lần đọc sản phẩm trên site gần nhất và không nằm trong collection phần A nào. Cấu hình không kiểm tra thì không tính. Con số tính cả sản phẩm đã Done, còn bảng ở trang dịp ẩn chúng mặc định, nên số này có thể nhiều hơn số dòng bảng hiện.",
     "approx": "Hiện khi có collection phần A chưa đọc danh sách hoặc danh sách cũ hơn 24 giờ: số phần B có thể chưa đúng. Mở trang dịp, bấm <b>Làm mới danh sách và check</b>."
   },
   "states": {

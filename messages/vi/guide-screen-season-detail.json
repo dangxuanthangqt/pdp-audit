@@ -7,7 +7,7 @@
   },
   "blocks": {
     "intro": "Đoạn chữ nhỏ dưới tiêu đề tóm tắt nút làm mới (đọc lại các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ); link đầu đoạn quay về danh sách các dịp.",
-    "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection.",
+    "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection. Collection con (bubble) của collection khớp cũng nằm trong bảng dù tên không khớp.",
     "partB": "Danh sách sản phẩm phần B, cùng kiểu bảng với một collection (lọc, review, Done). Chỉ khác ở các điểm ghi trong mục Cột.",
     "notOnSite": "Dòng nhỏ trên bảng B: SKU Odoo có dịp này nhưng lần đọc sản phẩm trên site gần nhất không thấy (ngừng bán, hoặc dữ liệu đã cũ). Liệt kê tối đa 15 SKU."
   },
@@ -19,11 +19,11 @@
     "colDone": "Thanh tiến độ: số sản phẩm đã Done trên tổng sản phẩm. Chỉ hiện khi đã đọc danh sách sản phẩm.",
     "colLastScan": "Lần kiểm tra collection gần nhất; hơn 24 giờ thì thêm chữ \"cũ\", chưa kiểm tra thì ghi <b>Chưa kiểm tra</b>.",
     "colList": "Danh sách sản phẩm của collection: <b>Chưa tải</b>, <b>Cũ hơn 24 giờ</b> hoặc <b>Mới</b>. Danh sách cũ hay chưa tải làm phần B có thể thiếu hoặc thừa sản phẩm.",
-    "sameTable": "Các cột Check, Trên site, Quy tắc, Kết quả tự động, Review, Ghi chú giống hệt bảng của một collection.",
+    "sameTable": "Các cột Check, Trên site, Quy tắc, Kết quả tự động, Review, Ghi chú giống bảng của một collection. Khác một điểm: cột Quy tắc không có nút <b>Sửa quy tắc này</b>; muốn sửa quy tắc thì mở trang sản phẩm.",
     "gapRow": "Mỗi sản phẩm phần B có thêm dòng check \"Seasonal collection\" ở mức <b>Kiểm thủ công</b>, lý do \"Not yet in any … collection\": sản phẩm có dịp này trong Odoo nhưng chưa nằm trong collection theo mùa nào. Vì dòng này, mọi sản phẩm phần B đều được tính là có vấn đề."
   },
   "controls": {
-    "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu sản phẩm trên site đã đọc. Không kiểm tra các collection phần A; sản phẩm đã Done không check lại.",
+    "refresh": "Đọc lại danh sách sản phẩm của các collection phần A cũ hơn 24 giờ, rồi check mọi sản phẩm phần B bằng dữ liệu sản phẩm trên site đã đọc. Nếu chưa có danh sách collection hay link trang chủ, hoặc chúng cũ hơn 24 giờ thì đọc lại trước; lần đầu có thể mất khoảng 1 phút để dựng chỉ mục sản phẩm. Không kiểm tra các collection phần A. Sản phẩm đã Done không bị check lại, trừ khi nội dung của nó đã đổi thì được mở lại. Việc này là một lần chạy (<b>Làm mới mùa</b>): tiến độ hiện ở thẻ lần chạy đầu trang, huỷ được ở đó, và nếu đã có lần khác chạy trước thì app hỏi trước khi xếp hàng.",
     "refreshPdp": "Trang sản phẩm trên lovepop.com chỉ được mở khi chưa rõ nhãn Flash Sale và kết quả giá đang là Lỗi hoặc Kiểm thủ công. lovepop.com chặn giữa chừng thì lần chạy dừng, phần đã đọc vẫn được giữ.",
     "export": "Tải Excel danh sách phần B, theo đúng bộ lọc đang chọn.",
     "filters": "Bộ lọc giống một collection; riêng <b>Nhóm check</b> có thêm \"Mùa vụ\" và <b>Check</b> có thêm \"Seasonal collection\".",
@@ -31,13 +31,13 @@
     "back": "Link \"‹ Tất cả các dịp\" hoặc mục Season trên đường dẫn đầu trang để quay lại."
   },
   "numbers": {
-    "shown": "Số sản phẩm phần B đang hiện theo bộ lọc trên tổng số.",
+    "shown": "Số sản phẩm phần B đang hiện theo bộ lọc trên tổng số. Tổng số tính cả sản phẩm đã Done; bảng ẩn chúng mặc định, bật <b>Hiện sản phẩm đã Done</b> để thấy hết.",
     "lastChecked": "\"check lần cuối\" là lần check mới nhất trong các sản phẩm phần B, không phải lần kiểm tra collection phần A."
   },
   "states": {
     "incomplete": "Có collection phần A chưa tải hoặc cũ hơn 24 giờ: phần B có thể thiếu hoặc thừa. Bấm <b>Làm mới danh sách và check</b>.",
-    "noPartA": "Không collection nào khớp từ khoá của dịp: mọi sản phẩm Odoo của dịp đều nằm ở phần B.",
-    "emptyB": "Phần B không có sản phẩm nào và chưa đặt bộ lọc nào thì bảng hiện câu <b>Phần B chưa có sản phẩm nào</b>; đặt bộ lọc mà không còn sản phẩm thì bảng báo <b>Không có sản phẩm nào khớp bộ lọc</b>.",
+    "noPartA": "Không collection nào khớp từ khoá của dịp: mọi sản phẩm của dịp đang bán trên site đều nằm ở phần B.",
+    "emptyB": "Phần B không có sản phẩm nào và chưa đặt bộ lọc nào thì bảng hiện câu <b>Phần B chưa có sản phẩm nào</b>; đặt bộ lọc mà không còn sản phẩm thì bảng báo <b>Không có sản phẩm nào khớp bộ lọc</b>. Câu cũng hiện khi mọi sản phẩm phần B đã Done, vì bảng ẩn sản phẩm đã Done: bật <b>Hiện sản phẩm đã Done</b> để xem.",
     "rulesInvalid": "Nút <b>Làm mới danh sách và check</b> bị khoá cho tới khi quy tắc hợp lệ.",
     "unknownSlug": "Địa chỉ không phải tên một dịp thì trang báo không tìm thấy; mở dịp từ Season.",
     "loadError": "Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên."

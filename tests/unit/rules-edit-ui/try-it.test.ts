@@ -86,7 +86,7 @@ describe('SeasonTryResult', () => {
     const { unmount } = renderUi(h(SeasonTryResult, { row: a, all: [a] }));
     await userEvent.click(screen.getByRole('button', { name: 'Thử dịp này' }));
     expect(await screen.findByText(/Từ khoá chưa khớp tên collection nào/)).toBeTruthy();
-    expect(screen.getByText('Chưa quét collection nào, nên chưa có gì để đối chiếu.')).toBeTruthy();
+    expect(screen.getByText('Chưa làm mới sản phẩm trên site lần nào, nên chưa có collection nào để đối chiếu.')).toBeTruthy();
     unmount();
     serve({ matched: [{ handle: 'a', title: 'A' }], total: 120, alsoClaimedBy: {}, collectionsRefreshedAt: null });
     renderUi(h(SeasonTryResult, { row: a, all: [a] }));
@@ -111,7 +111,7 @@ describe('ChildrenTryResult', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Thử các bubble' }));
     expect(await screen.findByText('treee (trong cards)')).toBeTruthy();
     expect(screen.getByText('crads')).toBeTruthy();
-    expect(screen.getByText('Có handle không khớp collection nào đã quét:')).toBeTruthy();
+    expect(screen.getByText('Có handle không khớp collection nào đã đọc:')).toBeTruthy();
   });
   it('all real: says how many were looked up', async () => {
     serve({ unknownHandles: [], unknownParents: [], checked: 3, ok: true, collectionsRefreshedAt: null });

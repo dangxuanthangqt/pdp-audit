@@ -12,14 +12,14 @@
     "step3": "Bước 3/3: app đọc các file kết quả Claude Code ghi ra, kiểm tra từng file rồi lưu. Chỉ một lỗi ở bất kỳ file nào là không lưu gì.",
     "batchSummary": "Chuẩn bị xong, dưới bước 1 có dòng giờ chuẩn bị và bốn con số của lô ảnh (xem mục con số).",
     "progress": "Bao nhiêu sản phẩm của collection đang chọn và các bubble của nó đã có kết quả ảnh, bao nhiêu còn chờ.",
-    "accuracy": "Claude Code chấm đúng bao nhiêu phần trăm, theo từng phiên bản cách chấm, tính từ các lần bấm <b>Đúng</b>/<b>Sai</b> ở trang sản phẩm."
+    "accuracy": "Claude Code chấm đúng bao nhiêu phần trăm, theo từng phiên bản prompt (bộ hướng dẫn chấm), tính từ các lần bấm <b>Đúng</b>/<b>Sai</b> ở trang sản phẩm."
   },
   "columns": {
     "colCollection": "Dòng <b>Trang chính</b> là collection đang chọn; các dòng sau là bubble của nó, ghi tên bubble và handle.",
     "colProducts": "Số sản phẩm của collection đó theo lần kiểm tra gần nhất.",
     "colPending": "Sản phẩm chưa có kết quả ảnh, hoặc có rồi nhưng tên, mô tả, chữ, ảnh hay cấu hình đã đổi từ lần chấm đó.",
     "colChecked": "Thanh và số \"đã check trên tổng\" của collection đó.",
-    "colVersion": "Phiên bản bộ hướng dẫn chấm mà Claude Code dùng; cách chấm đổi thì phiên bản đổi. <b>Không có phiên bản</b>: kết quả nhập không kèm phiên bản, thường là lô cũ.",
+    "colVersion": "Phiên bản prompt (bộ hướng dẫn chấm) mà Claude Code dùng; cách chấm đổi thì phiên bản đổi. <b>Không có phiên bản</b>: kết quả nhập không kèm phiên bản, thường là lô cũ.",
     "colJudged": "Tổng số đánh giá Đúng hoặc Sai đang có cho các kết quả chấm bằng phiên bản đó.",
     "colCorrect": "Số lần bấm Đúng.",
     "colIncorrect": "Số lần bấm Sai; lớn hơn 0 thì chữ đỏ.",
@@ -32,10 +32,10 @@
     "limit": "Chỉ lấy N sản phẩm đầu tiên theo thứ tự trên trang, sau khi đã bỏ sản phẩm không cần chấm; để trống là lấy hết. Nhận số nguyên từ 1 đến 10,000.",
     "onlyChanged": "Mặc định được tích: bỏ qua sản phẩm đã chấm mà nội dung chưa đổi. Bỏ tích để chấm lại cả những sản phẩm đó.",
     "bubbles": "Tích để gộp sản phẩm của các bubble vào cùng lô; sản phẩm có ở nhiều nơi chỉ lấy một lần.",
-    "prepareButton": "Bắt đầu chuẩn bị: nạp file Odoo mới nếu có, tải ảnh, soạn danh sách cho Claude Code. Chuẩn bị lại thì các file kết quả cũ bị cất đi, nên nhập kết quả lô trước rồi mới chuẩn bị lô mới.",
+    "prepareButton": "Bắt đầu chuẩn bị: nạp file Odoo mới nếu có, tải ảnh, soạn danh sách cho Claude Code. Chuẩn bị lại thì các file kết quả cũ bị cất đi, nên nhập kết quả lô trước rồi mới chuẩn bị lô mới. Bấm là xếp một lần chạy: tiến độ hiện dưới nút (xong thì có nút Đóng) và ở thẻ lần chạy đầu trang; đã có lần chuẩn bị cùng loại thì app theo dõi lần đó. Huỷ được bất cứ lúc nào.",
     "copyButton": "Chép câu lệnh trong ô xám để dán vào Claude Code.",
     "resultFile": "Chỉ hiện khi có hơn một file kết quả: chọn nhập tất cả hay chỉ một file. Một sản phẩm có trong hai file thì lấy kết quả ở file sau.",
-    "importButton": "Lưu kết quả vào app; kết quả mới thay kết quả ảnh cũ của sản phẩm đó. Nút mờ khi chưa có file kết quả hoặc đang nhập.",
+    "importButton": "Lưu kết quả vào app; kết quả mới thay kết quả ảnh cũ của sản phẩm đó. Nút mờ khi chưa có file kết quả hoặc đang nhập. Bấm là xếp một lần chạy, tiến độ hiện như nút Chuẩn bị; chỉ huỷ được khi lần chạy còn đang chờ.",
     "verdicts": "Hai nút này nằm ở trang sản phẩm, không ở màn này; xem hướng dẫn trang sản phẩm.",
     "retry": "Hiện khi không đọc được tiến độ: bấm để đọc lại."
   },
@@ -45,7 +45,7 @@
     "nChecked": "Sản phẩm có kết quả ảnh còn khớp nội dung hiện tại. Sản phẩm có cấu hình không cần kiểm tra (gói đăng ký, dịch vụ…) cũng được tính vào đây dù không chấm.",
     "nPending": "Sản phẩm chưa chấm hoặc nội dung đã đổi, tách thành sentiment và loại khác. Số này có thể không về 0: sản phẩm đã Done hoặc không có ảnh vẫn đếm ở đây nhưng bước Chuẩn bị bỏ qua chúng.",
     "nBatchFacts": "Số sản phẩm và số ảnh trong lô. <b>Ảnh khác nhau</b> đếm ảnh giống hệt nhau một lần; Claude Code chỉ cần xem mỗi ảnh như vậy một lần. Ảnh được tải ở bề ngang 600 điểm ảnh.",
-    "nParts": "Lô từ 15 sản phẩm trở xuống thì <b>Không chia</b>; nhiều hơn thì chia mỗi phần khoảng 25 sản phẩm để Claude Code chấm song song.",
+    "nParts": "Lô từ 15 sản phẩm trở xuống thì <b>Không chia</b>; nhiều hơn thì chia thành các part, mỗi part khoảng 25 sản phẩm và mỗi part một sub-agent để Claude Code chấm song song.",
     "nSkipped": "Chuẩn bị xong, dòng kết quả kể số sản phẩm bị bỏ qua và vì sao: đã Done, cấu hình không kiểm tra, đã check mà chưa đổi, hoặc không có ảnh.",
     "nImageErrors": "Số ảnh không tải được; Claude Code sẽ không thấy những ảnh này. Bấm Chuẩn bị lần nữa để thử tải lại.",
     "nImported": "Nhập xong: số sản phẩm vừa lưu, rồi bao nhiêu <b>Đạt</b>, <b>Lỗi</b>, <b>Kiểm thủ công</b>. Bên dưới là tối đa 20 sản phẩm không đạt, bấm tên để mở.",

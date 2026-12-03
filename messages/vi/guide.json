@@ -11,9 +11,9 @@
   "workflow": {
     "step1": "<b>Bước 1 · Nạp file Odoo mới nhất.</b> Ở <b>Nguồn dữ liệu · Lần chạy</b>, kéo file Odoo .xlsx vào khung <b>File Odoo</b>, bấm <b>Tải lên và kiểm tra</b> rồi chờ <b>Hoàn tất</b>. File mới thay toàn bộ dữ liệu Odoo cũ, nên luôn dùng bản xuất đầy đủ.",
     "step1b": "Dashboard báo <b>Sản phẩm trên site: chưa có dữ liệu</b> (lần đầu dùng) hoặc <b>Sản phẩm trên site: … (đã cũ)</b> thì bấm <b>Làm mới sản phẩm trên site</b>, ở trang Nguồn dữ liệu · Lần chạy hoặc ngay cạnh đó trên Dashboard.",
-    "step2": "<b>Bước 2 · Kiểm tra collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Kiểm tra collection</b> hoặc <b>Kiểm tra lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong.",
+    "step2": "<b>Bước 2 · Kiểm tra collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Kiểm tra collection</b> hoặc <b>Kiểm tra lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong. Đang có lần chạy khác thì app hỏi trước khi xếp hàng (các lần chạy chạy lần lượt); cần dừng thì bấm <b>Huỷ lần chạy</b> ở thẻ lần chạy đầu trang.",
     "step3": "<b>Bước 3 · Review.</b> Ở mỗi dòng check, chọn <b>Ổn</b>, <b>Cần sửa</b> hoặc <b>Đã sửa</b> ở cột <b>Review</b>, ghi chú nếu cần (tự lưu). Review nhiều dòng: tích ô đầu dòng rồi bấm nút trên thanh hiện ra, ví dụ <b>Review: Ổn (5 dòng)</b>.",
-    "step3b": "Bật <b>Chỉ sản phẩm có vấn đề</b> để lọc bớt. Nếu quy tắc sai chứ không phải sản phẩm sai, mở trang sản phẩm và tích <b>Quy tắc sai</b> ở dòng đó.",
+    "step3b": "Bật <b>Chỉ sản phẩm có vấn đề</b> để lọc bớt. Nếu quy tắc sai chứ không phải sản phẩm sai, mở trang sản phẩm và tích <b>Quy tắc sai</b> ở dòng đó. Dòng Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu có thêm nút <b>Sửa quy tắc này</b>: bấm là mở thẳng ô quy tắc đó để sửa; sửa xong có thể xem lại lần đổi ở Lịch sử và hoàn tác (xem hướng dẫn Quy tắc).",
     "step4": "<b>Bước 4 · Done.</b> Xem xong sản phẩm thì bấm <b>Done</b>; sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại. Bấm nhầm thì bật <b>Hiện sản phẩm đã Done</b> rồi bấm <b>Hoàn tác Done</b>. <b>Done mọi sản phẩm PASS</b> đánh dấu một lần mọi sản phẩm không có vấn đề và không có dòng <b>Cần sửa</b>.",
     "step4b": "Site hoặc Odoo đổi sau khi Done thì lần kiểm tra sau tự mở lại sản phẩm, ghi <b>Đã đổi từ khi Done ngày …</b> kèm thay đổi.",
     "step5": "<b>Bước 5 · Xuất Excel.</b> <b>Xuất Excel</b> trong collection tải đúng các dòng đang hiện theo bộ lọc. Cần mọi collection đã kiểm tra: bấm <b>Xuất Excel mọi collection đã kiểm tra</b> trên Dashboard; phạm vi khác: vào <b>Báo cáo</b>.",
@@ -42,7 +42,7 @@
     "rulesCatalog": "<b>Quy tắc › Danh mục quy tắc</b> — mọi quy tắc theo nhóm: Giá, Tên, Mô tả, Mùa vụ, Ảnh…",
     "rulesShared": "<b>Quy tắc › Cấu hình chung</b> — thiết lập dùng chung như ngưỡng, chính tả, người nhận, cột Odoo; Sửa từng nhóm.",
     "rulesHistory": "<b>Quy tắc › Lịch sử</b> — lỗi quy tắc hiện tại, giá trị Odoo mới, ai đổi quy tắc gì và khi nào.",
-    "sources": "<b>Nguồn dữ liệu · Lần chạy</b> — nạp file Odoo, bắt đầu lần chạy, xem lịch sử lần chạy và log chặn 429. Vào đầu ngày và khi lần chạy lỗi.",
+    "sources": "<b>Nguồn dữ liệu · Lần chạy</b> — nạp file Odoo, bắt đầu lần chạy, xem lịch sử lần chạy và log chặn 429. Vào đầu ngày và khi lần chạy lỗi. Từ đây cũng mở được hai trang chỉ để xem: sản phẩm Odoo đã nạp (mở từng SKU để xem đủ các trường) và sản phẩm đã đọc từ lovepop.com.",
     "settings": "<b>Cài đặt</b> — cấu hình đang dùng (chỉ xem) và sao lưu."
   },
   "glossary": {
@@ -50,7 +50,7 @@
       "PASS": "đúng quy tắc.",
       "FAIL": "sai một quy tắc rõ ràng. Sửa trên site hoặc trong Odoo, hoặc báo <b>Quy tắc sai</b>.",
       "MANUAL": "app không tự kết luận được; người phải xem.",
-      "NO_REFERENCE": "chưa có giá chuẩn hay quy tắc cho trường hợp này. Nạp file Odoo mới; vẫn thiếu thì báo lập trình viên.",
+      "NO_REFERENCE": "chưa có giá chuẩn hay quy tắc cho trường hợp này. Nạp file Odoo mới; vẫn thiếu thì bấm <b>Sửa quy tắc này</b> hoặc <b>Thêm quy tắc cho loại này</b> ở dòng đó; không tự sửa được thì báo lập trình viên.",
       "SKIPPED": "không áp dụng (cấu hình không kiểm tra, đang Flash Sale, không có trong Odoo…).",
       "PENDING": "chưa có kết quả hoặc kết quả đã cũ: kiểm tra lại, hoặc chạy Kiểm tra ảnh. Không tính là có vấn đề."
     },
@@ -69,7 +69,8 @@
     "freshnessMissing": "<b>…: chưa có dữ liệu</b> — nguồn đó chưa nạp lần nào.",
     "freshnessStale": "<b>… (đã cũ)</b> — Sản phẩm trên site và Link trang chủ quá 24 giờ, Odoo quá 14 ngày, Lịch lễ quá 7 ngày.",
     "scanAge": "<b>Chưa kiểm tra</b> / <b>… · cũ</b> ở cột <b>Lần kiểm tra cuối</b> — chưa kiểm tra lần nào, hoặc lần kiểm tra gần nhất đã hơn 24 giờ.",
-    "jobStatus": "<b>Đang chờ</b> · <b>Đang chạy</b> · <b>Hoàn tất</b> · <b>Thất bại</b> — trạng thái của một lần chạy.",
+    "jobStatus": "<b>Đang chờ</b> · <b>Đang chạy</b> · <b>Hoàn tất</b> · <b>Thất bại</b> · <b>Đã huỷ</b> — trạng thái của một lần chạy.",
+    "jobStrip": "Thẻ lần chạy ở đầu mọi trang — hiện các lần chạy đang chạy hoặc đang chờ; bấm một dòng để mở collection của nó. Nút <b>Huỷ lần chạy</b>: lần đang chờ luôn huỷ được; lần đang chạy chỉ huỷ được với Làm mới sản phẩm trên site, Kiểm tra collection, Làm mới mùa và Chuẩn bị kiểm tra ảnh, và app hỏi xác nhận trước; huỷ xong dòng hiện <b>Đang dừng…</b> một lúc rồi biến mất. Bấm kiểm tra khi đã có lần khác chạy trước thì app hỏi trước; bấm <b>Xếp hàng</b> để lần chạy của bạn chạy sau đó.",
     "english": "Lý do, văn bản quy tắc và chi tiết lỗi giữ tiếng Anh."
   },
   "problems": {
@@ -77,11 +78,11 @@
     "action": "Làm",
     "blocked": {
       "seen": "băng <b>lovepop.com đang chặn công cụ (HTTP 429)</b> ở đầu trang (lần chặn gần nhất chưa quá 1 giờ).",
-      "action": "kiểm tra lúc này sẽ thất bại; đợi rồi thử lại, và đừng kiểm tra từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
+      "action": "kiểm tra lúc này sẽ thất bại; đợi rồi thử lại, và đừng kiểm tra từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b> (ở băng, hoặc ở phần log chặn 429 của Nguồn dữ liệu nếu đã đóng băng), rồi <b>Tải log để gửi IT</b>."
     },
     "jobQueued": {
       "seen": "lần chạy đứng mãi ở <b>Đang chờ</b>.",
-      "action": "phần chạy nền đang tắt; báo người phụ trách bật lại app."
+      "action": "nhìn thẻ lần chạy ở đầu trang: có lần khác đang chạy thì chờ hoặc huỷ lần đó (các lần chạy xếp hàng chạy lần lượt); không có lần nào đang chạy thì phần chạy nền đang tắt, báo người phụ trách bật lại app."
     },
     "offline": {
       "seen": "<b>Không kết nối được tới máy chủ…</b>",
@@ -105,11 +106,11 @@
     },
     "odooNewValues": {
       "seen": "<b>Odoo có … giá trị chưa có trong quy tắc</b>.",
-      "action": "bấm <b>Xem đủ ở Quy tắc › Lịch sử</b>, rồi báo lập trình viên bổ sung quy tắc."
+      "action": "bấm <b>Xem đủ ở Quy tắc › Lịch sử</b>, rồi ở mỗi dòng bấm <b>Đã xem</b> nếu không cần thêm quy tắc, hoặc thêm vào quy tắc ngay tại đó."
     },
     "staleData": {
-      "seen": "Odoo <b>(đã cũ)</b> hoặc <b>chưa có dữ liệu</b>, hoặc <b>Lịch lễ cũ</b>.",
-      "action": "nạp file Odoo mới; với lịch lễ, bấm <b>Làm mới lịch lễ</b>."
+      "seen": "Odoo <b>(đã cũ)</b> hoặc <b>chưa có dữ liệu</b>, hoặc <b>Lịch lễ cũ</b>, hoặc sản phẩm trên site hay link trang chủ báo đã cũ hoặc chưa có dữ liệu.",
+      "action": "nạp file Odoo mới; với lịch lễ, bấm <b>Làm mới lịch lễ</b>; với sản phẩm trên site và link trang chủ, bấm <b>Làm mới sản phẩm trên site</b>."
     },
     "imageImportRefused": {
       "seen": "<b>Nhập thất bại: file bị từ chối cả file…</b>",

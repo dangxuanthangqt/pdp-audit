@@ -12,7 +12,7 @@
     "fixedBanner": "Liệt kê các check bạn đã chọn <b>Đã sửa</b> mà lần check sau vẫn <b>Lỗi</b>: sửa lại trên site hoặc trong Odoo, hoặc đổi review.",
     "donePanel": "Khung <b>Tình trạng</b>: kết quả chung của sản phẩm, nút <b>Done</b> (hoặc <b>Hoàn tác Done</b>) và ô ghi chú Done, như ở dòng đầu sản phẩm trong collection. Khác ở chỗ Done xong sản phẩm vẫn nằm trên trang.",
     "checksPanel": "Bảng mọi dòng check của sản phẩm, không gom dòng đạt; số bên cạnh tiêu đề là số dòng.",
-    "imagePanel": "Kết quả kiểm tra ảnh so với mô tả của sản phẩm, và chỗ bạn chấm Claude Code đúng hay sai. Chưa kiểm tra ảnh thì khung chỉ có nhãn Chờ xử lý và một câu chỉ sang màn Kiểm tra ảnh.",
+    "imagePanel": "Kết quả kiểm tra ảnh so với mô tả của sản phẩm, và chỗ bạn chấm Claude Code đúng hay sai. Chưa kiểm tra ảnh thì khung chỉ có nhãn Chờ xử lý và một câu chỉ sang màn Kiểm tra ảnh. Cũng nhãn đó nếu ảnh hoặc chữ của sản phẩm đã đổi từ lần kiểm tra ảnh trước: câu ghi vậy và bảo kiểm tra lại ở màn Kiểm tra ảnh.",
     "imagesPanel": "Mọi ảnh của sản phẩm trên site; bấm một ảnh để xem lớn.",
     "sitePanel": "Dữ liệu app đang dùng: tên, SKU, handle, giá bán, giá gạch, tồn kho, Flash Sale, Cover, Inside, mô tả. Riêng Configuration và License lấy từ Odoo nên có chữ (Odoo) sau tên.",
     "odooPanel": "Mọi trường của sản phẩm trong file Odoo đang nạp, giữ tên trường tiếng Anh, xếp A→Z; giá trị dài thì cuộn trong ô.",
@@ -21,7 +21,7 @@
   "columns": {
     "colCheck": "Tên check, như ở bảng trong collection.",
     "colSite": "Như cột cùng tên trong collection.",
-    "colRule": "Như cột cùng tên trong collection, có <b>Chi tiết</b>. Dòng có trạng thái Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu có thêm nút <b>Sửa quy tắc này</b>, bấm là mở thẳng ô quy tắc đó trong màn sửa; nếu quy tắc có nhiều chỗ sửa thì chỗ cụ thể nhất hiện trước, các chỗ còn lại nằm trong mục xổ ra bên dưới. Quy tắc cố định trong app thì chỉ có dòng chữ nhỏ, không có nút.",
+    "colRule": "Như cột cùng tên trong collection, có <b>Chi tiết</b>. Dòng có trạng thái Lỗi, Kiểm thủ công hoặc Thiếu tham chiếu có thêm nút <b>Sửa quy tắc này</b>, bấm là mở thẳng ô quy tắc đó trong màn sửa; nếu quy tắc có nhiều chỗ sửa thì chỗ cụ thể nhất hiện trước, các chỗ còn lại nằm trong mục xổ ra bên dưới. Mục xổ ra tên <b>Chỗ khác</b>. Loại sản phẩm chưa có hồ sơ quy tắc riêng thì nút là <b>Thêm quy tắc cho loại này</b>. Quy tắc cố định trong app thì chỉ có dòng chữ nhỏ, không có nút; dòng Thiếu tham chiếu không có chỗ sửa nào thì không hiện gì.",
     "colResult": "Như cột cùng tên trong collection.",
     "colReview": "Chọn review, lưu ngay; giống hệt trong collection và hiện ở mọi collection có sản phẩm này.",
     "colNote": "Ghi chú dòng, tự lưu như trong collection.",
@@ -56,7 +56,7 @@
     "feedbackReadFailed": "Không đọc được đánh giá đã lưu; bấm <b>Thử lại</b> ngay cạnh.",
     "noImages": "Site chưa có ảnh nào cho sản phẩm này.",
     "ruleWrongFailed": "Ô <b>Quy tắc sai</b> quay về như cũ; tích lại để thử.",
-    "notFound": "Trang báo 404 (chữ tiếng Anh) khi địa chỉ có handle app chưa lưu. Mở lại sản phẩm từ collection, hoặc kiểm tra collection chứa nó trước.",
+    "notFound": "Trang báo <b>Không tìm thấy trang này</b> khi handle không có trong dữ liệu của app. Mở lại sản phẩm từ collection, hoặc bấm <b>Làm mới sản phẩm trên site</b> ở Dashboard để app đọc lại danh sách sản phẩm.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
   }
 }

@@ -88,9 +88,9 @@
     "attached": "Đang có lần chạy #{id} cùng loại, theo dõi lần chạy đó",
     "createFailed": "Không tạo được lần chạy: {label}",
     "type": {
-      "catalog": "Làm mới catalog",
-      "check": "Check lại collection",
-      "scan": "Quét collection",
+      "catalog": "Làm mới sản phẩm trên site",
+      "check": "Kiểm tra lại collection",
+      "scan": "Kiểm tra collection",
       "season": "Làm mới mùa",
       "holidays": "Làm mới lịch lễ",
       "checkAccess": "Kiểm tra truy cập",

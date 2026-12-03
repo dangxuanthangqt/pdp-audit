@@ -138,7 +138,7 @@ describe('/guide/rule-file', () => {
   it('names in bold are only names the app shows, never a field name (those are <code>)', async () => {
     await renderPage();
     const bold = [...new Set([...document.querySelectorAll('strong')].map((e) => e.textContent))].sort();
-    expect(bold).toEqual(['Áp dụng thay đổi…', 'Hoàn tác lần này', 'Kiểm tra tệp', 'Nhập tệp quy tắc', 'Tải bộ quy tắc hiện tại', 'Tải lược đồ'].sort());
+    expect(bold).toEqual(['Áp dụng thay đổi…', 'Bỏ tệp này', 'Hoàn tác lần này', 'Kiểm tra tệp', 'Nhập tệp quy tắc', 'Tải báo cáo lỗi', 'Tải bộ quy tắc hiện tại', 'Tải lược đồ', 'Tóm tắt'].sort());
   }, 60_000);
 
   it('has none of the words the app never says (the old tool, the port promise, a command, a host name)', async () => {

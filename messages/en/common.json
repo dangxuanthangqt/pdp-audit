@@ -88,9 +88,9 @@
     "attached": "Task #{id} of the same type is already running, following it",
     "createFailed": "Could not create the task: {label}",
     "type": {
-      "catalog": "Refresh catalog",
+      "catalog": "Refresh site products",
       "check": "Re-check collection",
-      "scan": "Scan collection",
+      "scan": "Check collection",
       "season": "Refresh season",
       "holidays": "Refresh holiday calendar",
       "checkAccess": "Check access",

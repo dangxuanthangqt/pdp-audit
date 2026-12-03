@@ -61,7 +61,7 @@ describe('GlobalJobStrip cancel', () => {
     renderUi(h(GlobalJobStrip));
     await poll(0);
     await click('Huỷ lần chạy #1');
-    expect(screen.getByRole('dialog').textContent).toContain('Quét collection valentines-day');
+    expect(screen.getByRole('dialog').textContent).toContain('Kiểm tra collection valentines-day');
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Giữ lại, cho chạy tiếp' }));
     await click('Giữ lại, cho chạy tiếp');
     expect(server.posts()).toEqual([]);
@@ -72,7 +72,7 @@ describe('GlobalJobStrip cancel', () => {
     expect(server.posts()).toEqual(['/api/jobs/1/cancel']);
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
-    expect(items[0]!.textContent).toBe('Quét collectionvalentines-dayĐang dừng…');
+    expect(items[0]!.textContent).toBe('Kiểm tra collectionvalentines-dayĐang dừng…');
     expect(screen.queryByRole('button', { name: 'Huỷ lần chạy #1' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Huỷ lần chạy #2' })).toBeTruthy();
 

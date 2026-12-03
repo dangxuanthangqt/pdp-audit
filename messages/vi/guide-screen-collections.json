@@ -13,7 +13,7 @@
   "columns": {
     "colTitle": "Tên collection, bấm để mở. Nếu collection là một nút tròn (bubble) trên trang của collection khác, dòng nhỏ bên dưới ghi tên bubble và collection cha.",
     "colHandle": "Phần cuối địa chỉ của collection trên lovepop.com, vd. advent-countdown-calendars. Dùng được để tìm hoặc dán vào ô <b>Mở collection theo URL hoặc handle</b>.",
-    "colProducts": "Số sản phẩm của collection. Chưa kiểm tra lần nào thì là số lovepop.com tự báo; kiểm tra rồi thì là số sản phẩm lần kiểm tra tìm thấy.",
+    "colProducts": "Số sản phẩm của collection. Chưa đọc danh sách sản phẩm của collection thì là số Shopify báo (có chữ <b>Shopify báo</b> ngay dưới số); đã đọc danh sách hoặc đã kiểm tra thì là số sản phẩm đọc được.",
     "colScanned": "Lần kiểm tra cuối, tính bằng thời gian đã trôi qua; rê chuột lên để xem ngày giờ chính xác. Chưa kiểm tra bao giờ thì ghi <b>Chưa kiểm tra</b>.",
     "colFail": "Số sản phẩm chưa Done có ít nhất một dòng <b>Lỗi</b>. Khác 0 thì nằm trong ô đỏ có biểu tượng; bằng 0 thì chữ mờ; chưa kiểm tra thì để trống.",
     "colManual": "Như cột Lỗi, nhưng đếm sản phẩm có dòng <b>Kiểm thủ công</b> (ô màu có hình con mắt).",
@@ -42,7 +42,7 @@
     "noMatch": "Từ khoá hoặc bộ lọc đang loại hết. Đổi từ khoá, bỏ tích <b>Chỉ collection đã kiểm tra</b>, hoặc bấm <b>Xóa bộ lọc</b>.",
     "linksUnknown": "Dòng phạm vi báo app chưa đọc trang chủ lovepop.com: bảng đang hiện mọi collection đã publish. Bấm <b>Làm mới sản phẩm trên site</b> ở Dashboard để app đọc trang chủ và chỉ giữ collection đang bán.",
     "siteLinksError": "Bấm <b>Làm mới sản phẩm trên site</b> để đọc lại trang chủ. Vẫn lỗi thì chép lời lỗi trong băng gửi lập trình viên.",
-    "notScanned": "Dòng ghi <b>Chưa kiểm tra</b> và các cột số để trống: mở collection rồi bấm <b>Kiểm tra collection</b>.",
+    "notScanned": "Dòng ghi <b>Chưa kiểm tra</b> và các cột Lỗi, Kiểm thủ công, Ảnh chờ, Tiến độ Done để trống: mở collection rồi bấm <b>Kiểm tra collection</b>.",
     "staleScan": "Lần kiểm tra cuối có chữ \"cũ\": số liệu có thể đã lệch với site. Mở collection và bấm <b>Kiểm tra lại collection</b>.",
     "loadError": "Câu lý do nằm ngay dưới. Tải lại trang; vẫn lỗi thì xem mục Khi gặp sự cố."
   }

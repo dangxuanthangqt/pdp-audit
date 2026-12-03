@@ -2,7 +2,7 @@
   "description": "The table of upcoming occasions: what each column and each figure means, and what to do when the holiday calendar is stale.",
   "purpose": {
     "what": "Season lists the occasions in the next 90 days, nearest first, so you know which season's products to check first. This table is the same as the <b>Priority – upcoming seasons</b> block on the Dashboard.",
-    "twoParts": "Each occasion has two parts: A is the collections on sale whose name matches the occasion's keywords; B is the Odoo products with this occasion, on sale on the site, but in none of the part A collections. A product sits in one part only, and the collection comes first.",
+    "twoParts": "Each occasion has two parts: A is the collections on sale whose name or handle matches the occasion's keywords (exclude keywords left out), plus the child collections (bubbles) of a matching collection whatever their name; B is the Odoo products with this occasion, on sale on the site, but in none of the part A collections. A product sits in one part only, and the collection comes first.",
     "next": "Press an occasion's name to open its page, check the part A collections and check part B."
   },
   "blocks": {
@@ -25,7 +25,7 @@
     "window": "An occasion is in the table if at least one of its days falls between today and 90 days from now; an occasion in progress still shows, a past one does not.",
     "pdp": "PDP is the number of different products across all part A collections (a product in two collections counts once). \"Fail\" counts products not yet Done with a Fail row; the Done percentage = products Done divided by PDP.",
     "notLoaded": "The number of part A collections whose product list was never read.",
-    "partB": "Counts Odoo products that are enabled for online sale, have this occasion, were in the last read of the site products and are in no part A collection. Configurations that are not checked are left out.",
+    "partB": "Counts Odoo products that are enabled for online sale, have this occasion, were in the last read of the site products and are in no part A collection. Configurations that are not checked are left out. The number counts Done products too, while the table on the occasion page hides them by default, so it can be larger than the rows shown.",
     "approx": "Shown when a part A collection's list was never read or is older than 24 hours: the part B count may be off. Open the occasion's page and press <b>Refresh lists and check</b>."
   },
   "states": {

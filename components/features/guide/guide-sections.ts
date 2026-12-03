@@ -100,7 +100,7 @@ export const GUIDE_REVIEWS: readonly ('none' | ReviewStatus)[] = ['none', 'OK', 
 
 /** Other labels the app shows (`guide.glossary.<id>`), after the review labels. */
 export const GUIDE_OTHER_LABELS: readonly {
-  id: 'resultChanged' | 'fixedStillFailing' | 'ruleWrong' | 'done' | 'reopened' | 'freshnessMissing' | 'freshnessStale' | 'scanAge' | 'jobStatus' | 'english';
+  id: 'resultChanged' | 'fixedStillFailing' | 'ruleWrong' | 'done' | 'reopened' | 'freshnessMissing' | 'freshnessStale' | 'scanAge' | 'jobStatus' | 'jobStrip' | 'english';
   to?: GuideTarget;
 }[] = [
   { id: 'resultChanged' },
@@ -112,6 +112,7 @@ export const GUIDE_OTHER_LABELS: readonly {
   { id: 'freshnessStale', to: { href: '/', section: 'dashboard' } },
   { id: 'scanAge' },
   { id: 'jobStatus', to: SOURCES },
+  { id: 'jobStrip', to: SOURCES },
   { id: 'english' },
 ];
 

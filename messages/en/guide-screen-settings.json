@@ -2,7 +2,7 @@
   "description": "See the configuration the app uses and back up its data.",
   "purpose": {
     "what": "This page shows which site the app checks, how fast it calls it, which columns it reads in the Odoo file and which thresholds it uses. Every value is read only; the one thing you can do here is a backup.",
-    "when": "Come here to make a backup, or when the developer asks about the configuration. To change a value, ask the developer; for Odoo columns and thresholds, see <b>Rules</b>."
+    "when": "Come here to make a backup, or when the developer asks about the configuration. The values here are for reading. Thresholds and Odoo columns are changed in <b>Rules</b> › Shared settings (the Thresholds group, the Odoo columns group, the Edit button); for any other value, ask the developer."
   },
   "blocks": {
     "connection": "The store address, the call rate, how long downloaded product pages are kept, and the private key that lets the tool through Cloudflare.",
@@ -13,7 +13,7 @@
     "ruleErrors": "While the rules have errors, the bottom of the page has a box in English listing each error; send that box to the developer."
   },
   "controls": {
-    "backupButton": "Makes a copy of all the app's data right away, checks the copy is sound, then deletes older copies and keeps only the newest ones. It works even while a task is running.",
+    "backupButton": "Makes a copy of all the app's data right away, checks the copy is sound, then deletes older copies and keeps only the newest ones (10 by default). It works even while a task is running. The app also backs up by itself before it imports a rules file or undoes a rule change; a hand edit of one profile in the app makes no backup.",
     "backupResult": "When it is done, the copy's name, size and check result show under the button; \"ok\" means the copy is sound. Now and then, ask the person in charge to copy the backups to another place."
   },
   "numbers": {

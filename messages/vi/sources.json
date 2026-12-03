@@ -76,7 +76,7 @@
   },
   "jobTypes": {
     "catalog": "Làm mới sản phẩm trên site",
-    "check": "Check lại collection",
+    "check": "Kiểm tra lại collection",
     "scan": "Kiểm tra collection",
     "season": "Làm mới mùa",
     "holidays": "Làm mới lịch lễ",
