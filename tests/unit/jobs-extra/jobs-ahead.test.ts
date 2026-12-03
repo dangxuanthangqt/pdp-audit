@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { jobsAhead, type ActiveJob } from '@/lib/ui/jobs-ahead';
 
 const job = (over: Partial<ActiveJob>): ActiveJob => ({
-  id: 1, type: 'scan', status: 'running', payload: { handle: 'a', offline: false, gridId: null, fetchPdp: true, only: null },
+  id: 1, type: 'scan', status: 'running', payload: { handle: 'a', fetchPdp: true, only: null },
   progress_current: 10, progress_total: 100, started_at: '2026-12-03T10:00:00', ...over,
 });
 
@@ -31,13 +31,18 @@ describe('jobsAhead', () => {
   });
 
   it('treats a key the request leaves out as equal only when the stored value is the default of that job type', () => {
-    const scanNoPdp = job({ id: 1, payload: { handle: 'a', offline: false, gridId: null, fetchPdp: false, only: null } });
-    const scanOffline = job({ id: 2, status: 'queued', payload: { handle: 'a', offline: true, gridId: null, fetchPdp: true, only: null } });
-    const scanOnly = job({ id: 3, status: 'queued', payload: { handle: 'a', offline: false, gridId: null, fetchPdp: true, only: 'price' } });
+    const scanNoPdp = job({ id: 1, payload: { handle: 'a', fetchPdp: false, only: null } });
+    const scanOnly = job({ id: 3, status: 'queued', payload: { handle: 'a', fetchPdp: true, only: 'price' } });
     expect(jobsAhead([scanNoPdp], 'scan', { handle: 'a' })).toEqual([scanNoPdp]);
-    expect(jobsAhead([scanOffline], 'scan', { handle: 'a' })).toEqual([scanOffline]);
     expect(jobsAhead([scanOnly], 'scan', { handle: 'a' })).toEqual([scanOnly]);
     expect(jobsAhead([job({ id: 4 })], 'scan', { handle: 'a' })).toEqual([]); // all defaults: the same job
+  });
+
+  it('still sees a scan queued before offline scans were removed as the same request', () => {
+    const legacy = job({ id: 1, payload: { handle: 'a', offline: false, gridId: null, fetchPdp: true, only: null } });
+    expect(jobsAhead([legacy], 'scan', { handle: 'a' })).toEqual([]);
+    const offlineLegacy = job({ id: 2, payload: { handle: 'a', offline: true, gridId: null, fetchPdp: true, only: null } });
+    expect(jobsAhead([offlineLegacy], 'scan', { handle: 'a' })).toEqual([offlineLegacy]);
   });
 
   it('knows the defaults of catalog, check and odoo-load too', () => {
@@ -57,9 +62,9 @@ describe('jobsAhead', () => {
   });
 
   it('keeps a job of the same type when a requested value differs, or of another type with the same payload', () => {
-    const offline = job({ id: 1 });
+    const scan = job({ id: 1 });
     const check = job({ id: 2, type: 'check', payload: { handle: 'a', only: null } });
-    expect(jobsAhead([offline, check], 'scan', { handle: 'a', offline: true }).map((j) => j.id)).toEqual([1, 2]);
+    expect(jobsAhead([scan, check], 'scan', { handle: 'a', fetchPdp: false }).map((j) => j.id)).toEqual([1, 2]);
   });
 
   it('ignores a job that is neither running nor queued', () => {

@@ -1,6 +1,6 @@
 # Deliberate deviations from the Python tool
 
-Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09); entries 14 and 15 added 2026-12-01 after its review; entries 16 and 17 with the rules cutover; entry 18 added 2026-12-02 with the UI-text fixes; entry 19 added 2026-12-03 with the job-visibility plan. Python is the authority for business behaviour; each entry below is a
+Status: entries 1 to 3 recorded 2026-11-30 (group D fix round); entries 4 to 9 added 2026-12-01 from the group C and D code, each checked against the port and the Python source; entries 10 to 13 added 2026-12-01 with the image check (phase 09); entries 14 and 15 added 2026-12-01 after its review; entries 16 and 17 with the rules cutover; entry 18 added 2026-12-02 with the UI-text fixes; entry 19 added 2026-12-03 with the job-visibility plan; entry 21 added 2026-12-03 with the job-cancel plan. Python is the authority for business behaviour; each entry below is a
 user decision to behave differently, with where it lives and how it is tested. Python quirks kept or dropped for parity
 are listed separately in `python-bugs-found.md`; changed ported test assertions in `_deviations` of `tests/port-map.json`.
 
@@ -171,6 +171,24 @@ are listed separately in `python-bugs-found.md`; changed ported test assertions 
 | | |
 |---|---|
 | Python | The scan reports each product as the text line `  [i/n] handle` (through `progress`); that text is what a job's `progress_message` holds and what `-v` prints |
-| Port | `scanCollection` has an optional `onItem` callback; the scan handler (`worker/jobs/scan.ts`) uses it to write, per PDP, JSON `{v:1, handle, sku?, title?, source: cache\|network, outcome, done, errors, flash_sale, not_in_odoo}` into the existing `jobs.progress_message` (no migration) together with the count and total. Without `onItem` the `[i/n]` line is still produced. Other job types keep plain strings. `lib/jobs/scan-progress-detail.ts` validates the JSON on read; the UI shows it (job strip, collection-page panel, Sources history as `handle · Xong N`), and `cli scan -v` rebuilds the old `  [done/total] handle` line from it (`verboseProgressLine`, `lib/jobs/cli-runner.ts`). An offline scan writes no per-product detail. A text message written after the first PDP repeats the PDP count instead of resetting the bar to 0 |
+| Port | `scanCollection` has an optional `onItem` callback; the scan handler (`worker/jobs/scan.ts`) uses it to write, per PDP, JSON `{v:1, handle, sku?, title?, source: cache\|network, outcome, done, errors, flash_sale, not_in_odoo}` into the existing `jobs.progress_message` (no migration) together with the count and total. Without `onItem` the `[i/n]` line is still produced. Other job types keep plain strings. `lib/jobs/scan-progress-detail.ts` validates the JSON on read; the UI shows it (job strip, collection-page panel, Sources history as `handle · Xong N`), and `cli scan -v` rebuilds the old `  [done/total] handle` line from it (`verboseProgressLine`, `lib/jobs/cli-runner.ts`). A text message written after the first PDP repeats the PDP count instead of resetting the bar to 0 |
 | Why | The UI needs the product being scanned and the running counters (see the job strip in `design-system.md`); parsing them out of a text line would break on any wording change. Scan results, the 2 requests/s limit and the one-job-at-a-time queue are unchanged |
 | Tests | `tests/unit/scan/scan-collection-on-item.test.ts`, `tests/unit/jobs-extra/{scan-progress-detail,scan-job-progress-detail,cli-verbose-progress-line}.test.ts`, `tests/unit/pages/job-result-panels.test.ts` |
+
+## 20. No offline scan (plan 261203-0231, 2026-12-03)
+
+| | |
+|---|---|
+| Python | `scan --offline [--grid-id]` lists a collection from the Constructor grid and takes the product data from the catalog index, with no lovepop.com request; used while Cloudflare blocks the tool |
+| Port | The `scan` job and the CLI have no `offline` / `gridId`: the check button, the "Offline" box on Data sources and the CLI flags are gone. A scan job queued before this change runs if it is online and fails with "Offline scans were removed" if it was offline (`withoutRemovedScanKeys`, `lib/jobs/job-types.ts`). The list-only `members` job (image check) keeps `membersOffline` |
+| Why | User decision: the feature is not wanted. While lovepop.com blocks the tool the answer is to wait (banner, guide) |
+| Tests | `tests/unit/jobs-extra/removed-offline-scan-payload.test.ts`; `scan-extra/offline-scan-parity.test.ts` removed; `tests/e2e/jobs-429.spec.ts`; `tests/e2e/done-reopen.spec.ts` re-checks through the `check` job |
+
+## 21. A job can be cancelled (plan 261203-0211, 2026-12-03)
+
+| | |
+|---|---|
+| Python | No cancel: a started scan or catalog read runs to the end (or until the process is killed) |
+| Port | A waiting job of any type, and a running `catalog`, `scan`, `check`, `season` or `image-prepare` job, can be cancelled from the job strip; it ends as `failed` with `error = 'cancelled'` and is shown as "Đã huỷ". An operations feature, not a business rule: no check, scan or catalog result changes. Reasons, the stop mechanism and the types that cannot be cancelled: `job-cancel.md` |
+| Why | One long job blocked the single-job queue and the only remedy was stopping the worker |
+| Tests | `tests/e2e/job-cancel.spec.ts`; unit tests listed in `job-cancel.md` |

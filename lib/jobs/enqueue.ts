@@ -7,7 +7,7 @@ import type { DbHandle } from '@/lib/db/client';
 import { jobs, type JobRow } from '@/lib/db/schema/jobs';
 import { nowIso } from '@/lib/db/time';
 import { loadAllRules, ruleErrorLines, type LoadRulesResult } from '@/lib/rules/load-all-rules';
-import { CHECKING_JOB_TYPES, WORKER_PAYLOADS } from './job-types';
+import { CHECKING_JOB_TYPES, stripRemovedScanKeys, WORKER_PAYLOADS } from './job-types';
 
 export type EnqueueResult =
   | { status: 'created'; job: JobRow }
@@ -26,7 +26,8 @@ export interface EnqueueOptions {
  */
 function normalisedPayload(type: string, payload: unknown): unknown {
   if (!Object.hasOwn(WORKER_PAYLOADS, type)) return payload ?? null;
-  const parsed = WORKER_PAYLOADS[type as keyof typeof WORKER_PAYLOADS].safeParse(payload ?? {});
+  const given = type === 'scan' ? stripRemovedScanKeys(payload ?? {}) : (payload ?? {}); // a scan queued before offline scans were removed
+  const parsed = WORKER_PAYLOADS[type as keyof typeof WORKER_PAYLOADS].safeParse(given);
   return parsed.success ? parsed.data : (payload ?? null);
 }
 

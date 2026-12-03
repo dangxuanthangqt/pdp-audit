@@ -129,7 +129,7 @@ export function collectionRows(h: DbHandle, handle: string): ProductRecord[] {
     .map((r) => ({ ...toRecord(r.p, (r.odoo as OdooProduct | null) ?? null), membership: asMembership(r.membership) }));
 }
 
-/** Whether a product row exists (members_offline: grid products missing from the local catalog are left out). */
+/** Whether a product row exists (the members read: grid products missing from the local catalog are left out). */
 export function hasProduct(h: DbHandle, handle: string): boolean {
   return h.db.select({ handle: products.handle }).from(products).where(eq(products.handle, handle)).get() !== undefined;
 }

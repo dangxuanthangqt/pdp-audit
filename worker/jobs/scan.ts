@@ -1,6 +1,6 @@
 // Jobs `scan` (Python web api_rescan / cli cmd_scan) and `check` (cli cmd_check). Both refuse to run while a rule file
-// is invalid (decision W4) and load a newer Odoo export first. A scan reads the collection online (live grid + Shopify
-// list + PDP pages) or offline (Constructor grid + the local catalog: no lovepop.com request at all), then checks it.
+// is invalid (decision W4) and load a newer Odoo export first. A scan reads the collection (live grid + Shopify
+// list + PDP pages), then checks it.
 // RateLimited fails the job with the Python message; everything read before it stays saved.
 
 import { count, eq } from 'drizzle-orm';
@@ -13,7 +13,6 @@ import { workerPayload } from '@/lib/jobs/job-types';
 import { JobStopped, jobNotifier } from '@/lib/jobs/progress';
 import { refreshCollections } from '@/lib/scan/catalog';
 import { checkCollection } from '@/lib/scan/check-collection';
-import { membersOffline } from '@/lib/scan/members-offline';
 import { ensureOdooLoaded, isOdooProblem } from '@/lib/scan/odoo-sources';
 import { scanCollection, type ScanOptions } from '@/lib/scan/scan-collection';
 import type { Handler, JobContext } from '../handler-registry';
@@ -56,19 +55,17 @@ export const makeScanJob = (deps: JobDeps = defaultJobDeps): Handler => async (c
   await ensureOdoo(h, notify, deps);
   const sf = deps.storefront();
   sf.client.notify = notify;
-  if (!p.offline && (h.db.select({ n: count() }).from(collections).get()?.n ?? 0) === 0) {
+  if ((h.db.select({ n: count() }).from(collections).get()?.n ?? 0) === 0) {
     notify('Loading the collection list …');
     await refreshCollections(h, sf);
   }
-  notify(`Scanning collection '${p.handle}'${p.offline ? ' (offline: no lovepop.com requests)' : ''} ...`);
-  const summary = p.offline
-    ? await membersOffline(h, sf, p.handle, p.gridId, notify)
-    : await scanCollection(h, sf, p.handle, { fetchPdp: p.fetchPdp, progress: notify, onItem });
+  notify(`Scanning collection '${p.handle}' ...`);
+  const summary = await scanCollection(h, sf, p.handle, { fetchPdp: p.fetchPdp, progress: notify, onItem });
   notify('Running checks …');
   const run = await checkCollection(h, p.handle, p.only ?? undefined);
   return {
-    message: rescanMessage(summary, run), summary, check: checkRunSummary(run), offline: p.offline,
-    fetch_pdp: p.offline ? false : p.fetchPdp, storefront_requests: sf.client.requestCount,
+    message: rescanMessage(summary, run), summary, check: checkRunSummary(run),
+    fetch_pdp: p.fetchPdp, storefront_requests: sf.client.requestCount,
   };
 };
 

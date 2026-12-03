@@ -1,5 +1,4 @@
-// A collection list without any lovepop.com request (Python `data.members_offline`), for when Cloudflare blocks the
-// tool (HTTP 429). The grid comes from Constructor (ac.cnstrc.com, not blocked): the given id, else the stored
+// A collection list without any lovepop.com request (Python `data.members_offline`), read by the `members` job (image check). The grid comes from Constructor (ac.cnstrc.com, not blocked): the given id, else the stored
 // constructor_id, else the collection handle. Product data comes from the local catalog index / product cache; grid
 // products missing from it are left out and listed in htmlErrors. Flash Sale badges are not re-read.
 

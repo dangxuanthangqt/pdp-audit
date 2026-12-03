@@ -39,7 +39,8 @@ describe('S3 one Odoo reload job whoever asks', () => {
     expect(enqueueUnique(h, 'odoo-load', { force: false, upload: null }).status).toBe('duplicate');
     expect(enqueueUnique(h, 'odoo-load', { force: true, upload: null }).status).toBe('created');
     expect(enqueueUnique(h, 'scan', { handle: 'x' }).status).toBe('created');
-    expect(enqueueUnique(h, 'scan', { handle: 'x', offline: false, gridId: null, fetchPdp: true, only: null }).status).toBe('duplicate');
+    expect(enqueueUnique(h, 'scan', { handle: 'x', fetchPdp: true, only: null }).status).toBe('duplicate');
+    expect(enqueueUnique(h, 'scan', { handle: 'x', offline: false, gridId: null, fetchPdp: true, only: null }).status).toBe('duplicate'); // queued before offline scans were removed
   });
 });
 

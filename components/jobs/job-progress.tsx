@@ -1,12 +1,13 @@
 'use client';
 
-import { AlertTriangle, CheckCircle2, Clock, Loader2, X, XCircle } from 'lucide-react';
+import { AlertTriangle, Ban, CheckCircle2, Clock, Loader2, X, XCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useErrorText } from '@/components/features/shared/use-error-text';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { formatInteger } from '@/i18n/format-integer';
+import { isCancelledJob } from '@/lib/jobs/cancellable';
 import { cn } from '@/lib/ui/cn';
 import { fetchJobSnapshot, isTerminal, type JobFetcher, type JobSnapshot, type JobStatus } from '@/lib/ui/job-snapshot';
 import { JobDetailLine } from './job-detail-line';
@@ -23,7 +24,8 @@ interface JobProgressProps {
   onDismiss?: () => void;
 }
 
-// Label: `common.job.status.<status>`.
+// Label: `common.job.status.<status>`. A cancelled job is `failed` with error 'cancelled' (isCancelledJob): neutral, not red.
+const CANCELLED_VIEW = { icon: Ban, tone: 'text-muted-foreground bg-muted' };
 const STATUS_VIEW: Record<JobStatus, { icon: typeof Clock; tone: string }> = {
   queued: { icon: Clock, tone: 'text-status-pending bg-status-pending-bg' },
   // Neutral: running, nobody has to act yet (M7). Amber means a person must look; green is kept for "done".
@@ -61,10 +63,11 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
         setPollError(null);
         if (isTerminal(snapshot.status)) {
           const failed = snapshot.status === 'failed';
+          const cancelled = isCancelledJob(snapshot);
           latest.current.toast({
-            title: failed ? latest.current.t('toastFailed') : latest.current.t('toastDone'),
-            description: failed ? (snapshot.error ?? undefined) : undefined,
-            variant: failed ? 'error' : 'success',
+            title: cancelled ? latest.current.t('toastCancelled') : failed ? latest.current.t('toastFailed') : latest.current.t('toastDone'),
+            description: failed && !cancelled ? (snapshot.error ?? undefined) : undefined,
+            variant: cancelled ? 'info' : failed ? 'error' : 'success',
           });
           latest.current.onFinish?.(snapshot);
           return;
@@ -92,13 +95,14 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
     );
   }
 
-  const view = STATUS_VIEW[job.status];
+  const cancelled = isCancelledJob(job);
+  const view = cancelled ? CANCELLED_VIEW : STATUS_VIEW[job.status];
   const Icon = view.icon;
   const total = job.progress_total;
   const current = job.progress_current;
   const determinate = total !== null && total > 0;
   const percent = determinate ? Math.min(100, Math.round((current / total) * 100)) : null;
-  const label = t(`status.${job.status}`);
+  const label = cancelled ? t('status.cancelled') : t(`status.${job.status}`);
   const text = determinate ? t('progressText', { status: label, current: formatInteger(current), total: formatInteger(total) }) : label;
 
   return (
@@ -127,7 +131,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
         </div>
       ) : null}
       {job.status === 'running' ? <JobDetailLine message={job.progress_message} /> : null}
-      {job.status === 'failed' && job.error ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
+      {job.status === 'failed' && job.error && !cancelled ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
       {isTerminal(job.status) && onDismiss ? (
         <Button variant="ghost" size="sm" className="w-fit" onClick={onDismiss} aria-label={t('dismissLabel', { id: String(job.id) })}>

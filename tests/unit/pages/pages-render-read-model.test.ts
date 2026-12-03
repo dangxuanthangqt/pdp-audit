@@ -142,7 +142,7 @@ describe('Collection detail', () => {
     expect(screen.getByRole('link', { name: 'mở màn Kiểm tra ảnh' }).getAttribute('href')).toBe('/image-check?collection=holiday-card-packs');
     expect(screen.getByRole('link', { name: /Collection trên lovepop.com/ })).toHaveProperty('href', 'https://www.lovepop.com/collections/holiday-card-packs');
     expect(screen.getByRole('button', { name: 'Kiểm tra lại collection' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Kiểm tra offline/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /offline/i })).toBeNull();
     expect(screen.getByRole('link', { name: 'Xuất Excel' }).getAttribute('href')).toBe('/api/export?collection=holiday-card-packs');
     expect(screen.getByRole('button', { name: /^Done mọi sản phẩm PASS \(\d+\)$/ })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Bubble của collection Holiday Card Packs' })).toBeTruthy();

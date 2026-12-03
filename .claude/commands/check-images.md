@@ -8,8 +8,7 @@ Run the image/description audit for collection: $ARGUMENTS
    open decisions) and follow `docs/image-check/IMAGE_DESC_CHECK.md` for the grading rules.
 2. `npm run cli -- image-status -c <handle>` to see what is left.
 3. `npm run cli -- image-batch -c <handle>` (600 px by default; add `--limit N`, `--only-sentiment` or `--no-sentiment`
-   as needed). If it says the collection has not been scanned, run `npm run cli -- scan -c <handle>` first
-   (`--offline` if lovepop.com is blocking the tool). If 0 products need a check, tell Vi and stop.
+   as needed). If it says the collection has not been scanned, run `npm run cli -- scan -c <handle>` first. If 0 products need a check, tell Vi and stop.
    If Vi already pressed "Chuẩn bị" on the web page for this collection today, `ai-queue/<handle>/manifest.json` is that
    batch: use it and skip this step (running it again starts a new results folder).
 4. Small batch (≤ 15 products): grade it yourself into `ai-queue/<handle>/results/results.json`. Larger: `image-batch`

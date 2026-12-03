@@ -135,7 +135,7 @@
       "button": "Cancel task",
       "buttonLabel": "Cancel task #{id}",
       "confirmTitle": "Cancel task #{id}?",
-      "confirmBody": "“{name}” will stop in a few seconds. What it has read so far is kept; run it again to get the full result.",
+      "confirmBody": "“{name}” will stop as soon as its current step ends (this can take a while if it is waiting on the store). What it has read so far is kept; run it again to get the full result.",
       "confirmYes": "Cancel task",
       "keep": "Keep it running",
       "failed": "Could not cancel task #{id}. Try again in a moment.",

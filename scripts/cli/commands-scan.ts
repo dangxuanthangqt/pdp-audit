@@ -1,5 +1,4 @@
-// CLI scan / check (Python cli.py cmd_scan, cmd_check, _run_checks). The scan runs as a job (online, or --offline:
-// no lovepop.com request); the report is printed like Python's: the summary, status counts per check, then the
+// CLI scan / check (Python cli.py cmd_scan, cmd_check, _run_checks). The scan runs as a job; the report is printed like Python's: the summary, status counts per check, then the
 // issues (first 40 unless --all).
 
 import { parseArgs } from 'node:util';
@@ -86,20 +85,19 @@ function printChecks(ctx: CliContext, run: CheckRunSummary, only: Only | null, s
 
 const scan: CliCommand = {
   name: 'scan',
-  help: 'scan -c <collection> [--offline] [--grid-id <id>] [--no-pdp] [--only price|name|desc] [--all] [-v]  Scan one collection, then check it',
+  help: 'scan -c <collection> [--no-pdp] [--only price|name|desc] [--all] [-v]  Scan one collection, then check it',
   async run(args, ctx) {
     const { values } = parseArgs({ args, options: {
-      collection: { type: 'string', short: 'c' }, offline: { type: 'boolean', default: false }, 'grid-id': { type: 'string' },
+      collection: { type: 'string', short: 'c' },
       'no-pdp': { type: 'boolean', default: false }, only: { type: 'string' }, all: { type: 'boolean', default: false },
       verbose: { type: 'boolean', short: 'v', default: false },
     } });
     if (!values.collection) throw new Error('scan needs --collection / -c');
     const handle = collectionHandleFrom(values.collection);
-    const gridId = values['grid-id'] ? collectionHandleFrom(values['grid-id']) : null;
     const only = onlyOf(values.only);
-    ctx.print(`Scanning collection '${handle}'${values.offline ? ' (offline: no lovepop.com requests)' : ''} ...`);
+    ctx.print(`Scanning collection '${handle}' ...`);
     const t0 = Date.now();
-    const job = await ctx.runJob('scan', { handle, offline: values.offline, gridId, fetchPdp: !values['no-pdp'], only }, { verbose: values.verbose });
+    const job = await ctx.runJob('scan', { handle, fetchPdp: !values['no-pdp'], only }, { verbose: values.verbose });
     const code = reportFailure(ctx, job, 'SCAN FAILED');
     if (code !== null) return code;
     const r = resultOf<{ summary: ScanSummary; check: CheckRunSummary; fetch_pdp: boolean }>(job!);

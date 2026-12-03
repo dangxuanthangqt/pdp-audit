@@ -32,15 +32,15 @@ describe('POST /api/jobs', () => {
   });
 
   it('queues a scan with a normalised payload (202), refuses the same job again (409 naming it)', async () => {
-    const res = await post({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
+    const res = await post({ type: 'scan', payload: { handle: 'holiday-card-packs', fetchPdp: false } });
     expect(res.status).toBe(202);
     const { job } = (await res.json()) as { job: Job };
     expect(Job.strict().parse(job)).toMatchObject({ type: 'scan', status: 'queued', progress_current: 0 });
-    expect(job.payload).toEqual({ handle: 'holiday-card-packs', offline: true, gridId: null, fetchPdp: true, only: null });
-    const again = await post({ type: 'scan', payload: { offline: true, handle: 'holiday-card-packs', fetchPdp: true } });
+    expect(job.payload).toEqual({ handle: 'holiday-card-packs', fetchPdp: false, only: null });
+    const again = await post({ type: 'scan', payload: { fetchPdp: false, handle: 'holiday-card-packs' } });
     expect(again.status).toBe(409);
     expect(((await again.json()) as { job: Job }).job.id).toBe(job.id);
-    expect((await post({ type: 'scan', payload: { handle: 'holiday-card-packs' } })).status).toBe(202); // online: other work
+    expect((await post({ type: 'scan', payload: { handle: 'holiday-card-packs' } })).status).toBe(202); // other payload: other work
     expect(jobCount()).toBe(2);
   });
 

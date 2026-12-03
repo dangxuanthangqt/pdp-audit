@@ -27,7 +27,6 @@
   },
   "scan": {
     "label": "Check a collection (handle or URL)",
-    "offline": "Offline (use data already read)",
     "submit": "Check",
     "invalidHandle": "Enter a collection handle (for example holiday-card-packs) or a collection URL on lovepop.com.",
     "queued": "Queued check task #{id}: {handle}",
@@ -120,7 +119,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com is blocking the tool (HTTP 429)",
     "viewLog": "View log",
-    "body": "Last blocked at <num>{at}</num>. Online checks will fail; use an offline check or wait and try again."
+    "body": "Last blocked at <num>{at}</num>. Checks will fail for now; wait and try again."
   },
   "odooData": {
     "title": "Imported Odoo data",

@@ -1,4 +1,4 @@
-// CONSTRUCTOR_URL (env) moves the Constructor.io origin, so an offline scan can be run end to end against a local stub
+// CONSTRUCTOR_URL (env) moves the Constructor.io origin, so a scan can be run end to end against a local stub
 // without network (tester item). It is read when lib/fetch/fetch-config.ts loads; the worker and the CLI therefore load
 // .env.local / .env before any other import (lib/db/load-local-env-on-import.ts).
 import fs from 'node:fs';

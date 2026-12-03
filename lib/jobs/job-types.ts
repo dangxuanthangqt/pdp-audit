@@ -16,10 +16,6 @@ const Only = z.enum(['price', 'name', 'desc']);
 export const CatalogPayload = z.strictObject({ collectionsOnly: z.boolean().default(false) });
 export const ScanPayload = z.strictObject({
   handle: Handle,
-  /** No lovepop.com request: grid from Constructor, products from the local catalog index (Python `scan --offline`). */
-  offline: z.boolean().default(false),
-  /** With offline: the Constructor collection id (default: the stored one, else the handle). */
-  gridId: Handle.nullable().default(null),
   /** Skip the PDP pages (no Flash Sale detection), Python `--no-pdp`. */
   fetchPdp: z.boolean().default(true),
   only: Only.nullable().default(null),
@@ -65,7 +61,29 @@ export const CHECKING_JOB_TYPES: ReadonlySet<string> = new Set(['scan', 'check',
 
 /** The payload of a job as the worker reads it back (a bad row fails the job with the validation message). */
 export function workerPayload<T extends Phase05JobType>(type: T, payload: unknown): z.output<(typeof WORKER_PAYLOADS)[T]> {
-  const r = WORKER_PAYLOADS[type].safeParse(payload ?? {});
+  const r = WORKER_PAYLOADS[type].safeParse(type === 'scan' ? withoutRemovedScanKeys(payload ?? {}) : payload ?? {});
   if (!r.success) throw new Error(`Invalid ${type} job payload: ${r.error.issues.map((i) => `${i.path.join('.') || '(payload)'}: ${i.message}`).join('; ')}`);
   return r.data as z.output<(typeof WORKER_PAYLOADS)[T]>;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** A scan payload queued before offline scans were removed, without the two keys at their old defaults (`offline: false`, `gridId: null`). */
+export function stripRemovedScanKeys(payload: unknown): unknown {
+  if (!isRecord(payload)) return payload;
+  const rest = { ...payload };
+  if (rest.offline === false) delete rest.offline;
+  if (rest.gridId === null) delete rest.gridId;
+  return rest;
+}
+
+/**
+ * What the worker reads of such a job: an online one runs as usual; an offline one fails here rather than run online while
+ * lovepop.com may be blocking the tool.
+ */
+function withoutRemovedScanKeys(payload: unknown): unknown {
+  if (isRecord(payload) && payload.offline === true) throw new Error('Offline scans were removed: run the check again.');
+  const rest = stripRemovedScanKeys(payload);
+  if (isRecord(rest)) delete rest.gridId;
+  return rest;
 }

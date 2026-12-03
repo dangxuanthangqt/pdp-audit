@@ -1,8 +1,8 @@
 // Requirement E2E 4 on beach-christmas-cards: Done hides the product; its price then changes in the test database (as
-// the catalog index would after a site change), an offline rescan re-opens it with the diff "price $19 → $24".
+// the catalog index would after a site change), a re-check re-opens it with the diff "price $19 → $24".
 
 import { expect, test } from './support/e2e-test';
-import { expectJobEnds, startJob } from './support/job-panel';
+import { JOB_TIMEOUT_MS } from './support/job-panel';
 import { apiWrite } from './support/listing-table';
 import { execute, queryOne } from './support/test-database';
 
@@ -11,7 +11,7 @@ const HANDLE = 'magic-of-christmas-santas-sleigh-light-up-pop-up-card-and-tropic
 const SKU = 'VB16361';
 const TITLE = "Magic of Christmas Santa's Sleigh Light-Up Pop-Up Card and Tropical Holiday Sentiment Set";
 
-test('Done hides the product; a price change found by an offline rescan re-opens it with the diff', async ({ page }) => {
+test('Done hides the product; a price change found by a re-check re-opens it with the diff', async ({ page, request }) => {
   expect(queryOne<{ price: number }>('SELECT price FROM products WHERE handle = ?', HANDLE)?.price).toBe(19);
   const titleLink = page.getByRole('link', { name: TITLE, exact: true });
   const productRow = page.getByRole('row').filter({ has: titleLink });
@@ -29,13 +29,22 @@ test('Done hides the product; a price change found by an offline rescan re-opens
   await page.goto(`/collections/${COLLECTION}?q=${SKU}&show_done=1`);
   await expect(productRow.getByText(/^Done lúc /)).toBeVisible();
 
-  // The site now sells it at $24; the offline rescan reads the product from the local catalog index.
+  // The site now sells it at $24 (as the catalog index would show it): a `check` job grades the stored products again and re-opens it.
+  // No button runs that job and the stub storefront serves no pages, so the job is queued the way the page does, from the page.
   expect(execute('UPDATE products SET price = 24.0 WHERE handle = ?', HANDLE)).toBe(1);
   await page.goto(`/collections/${COLLECTION}?q=${SKU}`);
-  const job = await startJob(page, 'Kiểm tra offline (dùng dữ liệu đã đọc)');
-  await expectJobEnds(job, 'Hoàn tất');
+  const queued = await page.evaluate(async (handle) => {
+    const res = await fetch('/api/jobs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'check', payload: { handle } }) });
+    return { status: res.status, body: (await res.json()) as { job: { id: number } } };
+  }, COLLECTION);
+  expect(queued.status).toBe(202);
+  await expect.poll(async () => {
+    const stored = (await (await request.get(`/api/jobs/${queued.body.job.id}`)).json()) as { status: string; error: string | null };
+    return stored.status === 'failed' ? `failed: ${stored.error}` : stored.status;
+  }, { timeout: JOB_TIMEOUT_MS }).toBe('done');
+  await page.reload();
 
-  await expect(titleLink).toBeVisible(); // the page refreshed: no longer Done, listed again
+  await expect(titleLink).toBeVisible(); // no longer Done, listed again
   await expect(productRow.getByText(/^Done lúc /)).toHaveCount(0);
   await expect(productRow).toContainText('price $19 → $24');
   expect(queryOne<{ reopened_at: string | null }>('SELECT reopened_at FROM signoffs WHERE sku = ?', SKU)?.reopened_at).toBeTruthy();

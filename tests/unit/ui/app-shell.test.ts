@@ -61,7 +61,7 @@ describe('AppShell', () => {
   });
 
   it('shows page-wide banners in an alert region with icon and text', () => {
-    renderUi(shell({ banners: h(Banner, { variant: 'warning', title: 'lovepop.com đang chặn (429)' }, 'Chuyển sang chế độ offline.') }));
+    renderUi(shell({ banners: h(Banner, { variant: 'warning', title: 'lovepop.com đang chặn (429)' }, 'Đợi rồi thử lại.') }));
     const alert = screen.getByRole('alert');
     expect(alert.textContent).toContain('lovepop.com đang chặn (429)');
     expect(alert.querySelector('svg[aria-hidden="true"]')).not.toBeNull();

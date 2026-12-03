@@ -12,7 +12,6 @@
     "step1": "<b>Step 1 · Load the latest Odoo file.</b> In <b>Data sources · Tasks</b>, drop the Odoo .xlsx file on <b>Odoo file</b>, press <b>Upload and check</b> and wait for <b>Done</b>. The new file replaces all the old Odoo data, so always use the full export.",
     "step1b": "If the Dashboard shows <b>Site products: no data yet</b> (first use) or <b>Site products: … (stale)</b>, press <b>Refresh site products</b>, on the Data sources · Tasks page or next to it on the Dashboard.",
     "step2": "<b>Step 2 · Check a collection.</b> Open a collection from <b>Collections</b> (or paste its link into <b>Open a collection by URL or handle</b> at the top), then press <b>Check collection</b> or <b>Check collection again</b>. Each product takes about 1 second; the page updates itself when the check ends.",
-    "step2b": "While lovepop.com is blocking the tool, use <b>Check offline (from data already read)</b>: it checks with the data already downloaded and does not open lovepop.com again.",
     "step3": "<b>Step 3 · Review.</b> On each check row, choose <b>OK</b>, <b>Needs fix</b> or <b>Fixed</b> in the <b>Review</b> column and add a note if needed (saved automatically). To review many rows, tick them, then press a button on the bar that appears, for example <b>Review: OK (5 rows)</b>.",
     "step3b": "Turn on <b>Products with issues only</b> to see less. If the rule is wrong rather than the product, open the product page and tick <b>Wrong rule</b> on that row.",
     "step4": "<b>Step 4 · Done.</b> When a product is finished, press <b>Done</b>; it leaves the list and is not checked again. Pressed by mistake? Turn on <b>Show Done products</b> and press <b>Undo Done</b>. <b>Done all Pass products</b> marks at once every product with no issues and no <b>Needs fix</b> row.",
@@ -78,7 +77,7 @@
     "action": "Do this",
     "blocked": {
       "seen": "the banner <b>lovepop.com is blocking the tool (HTTP 429)</b> at the top of the page (the last block was less than 1 hour ago).",
-      "action": "online checks will fail for now; check with the data already downloaded: tick <b>Offline (use data already read)</b> next to <b>Check</b> on Data sources · Tasks, or press <b>Check offline (from data already read)</b> inside a collection. Or wait and try again, and do not check online from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
+      "action": "checks will fail for now; wait and try again, and do not check from another tool at the same time. If the block lasts, press <b>View log</b>, then <b>Download log for IT</b>."
     },
     "jobQueued": {
       "seen": "a task stays at <b>Queued</b>.",

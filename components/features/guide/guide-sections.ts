@@ -32,11 +32,11 @@ export const GUIDE_PARTS = ['workflow', 'screens', 'glossary', 'troubleshooting'
  */
 export const GUIDE_STEPS: readonly {
   id: 'step1' | 'step2' | 'step3' | 'step4' | 'step5';
-  note?: 'step1b' | 'step2b' | 'step3b' | 'step4b';
+  note?: 'step1b' | 'step3b' | 'step4b';
   to: GuideTarget;
 }[] = [
   { id: 'step1', note: 'step1b', to: ODOO_UPLOAD },
-  { id: 'step2', note: 'step2b', to: COLLECTIONS },
+  { id: 'step2', to: COLLECTIONS },
   { id: 'step3', note: 'step3b', to: COLLECTIONS },
   { id: 'step4', note: 'step4b', to: COLLECTIONS },
   { id: 'step5', to: COLLECTIONS },

@@ -52,7 +52,7 @@ Your data (database, uploads, backups, exports) lives only in the `data` folder.
 | "The web app did not answer within 60 s" or "address already in use" | Another program uses port 3000. Create a file `.env.local` in this folder with the line `PDP_PORT=3100` (any number from 1024) and start again |
 | "Another worker is already running" | Usually a window of the app is still open: close it. If none is open (after a crash or a restart), run `npm run worker:unlock` in a terminal in this folder, then start again |
 | The browser does not open | Open http://127.0.0.1:3000 yourself |
-| A banner "lovepop.com đang chặn công cụ (HTTP 429)" | The site is blocking us for a while: online scans fail. Scan offline or wait and try later; never scan from the Python tool at the same time |
+| A banner "lovepop.com đang chặn công cụ (HTTP 429)" | The site is blocking us for a while: scans fail. Wait and try later; never scan from the Python tool at the same time |
 | "Database ... has an incompatible schema" | Do not delete anything. Keep the `data` folder and contact the maintainer |
 | The page says "connection refused" | The app is not running: double-click `Start PDP Audit.bat` |
 

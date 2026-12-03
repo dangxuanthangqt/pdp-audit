@@ -13,7 +13,7 @@ setupVirtualViewport();
 
 const JOB_DONE = { id: 7, status: 'done', progress_current: 3, progress_total: 3, progress_message: null, error: null };
 const activeJob = (over: Record<string, unknown>) => ({
-  id: 3, type: 'scan', status: 'running', payload: { handle: 'valentines-day', offline: false }, progress_current: 120, progress_total: 600,
+  id: 3, type: 'scan', status: 'running', payload: { handle: 'valentines-day' }, progress_current: 120, progress_total: 600,
   progress_message: null, created_at: '2026-12-03T10:00:00', started_at: '2026-12-03T10:00:00', heartbeat_at: null, finished_at: null, error: null, result: null, ...over,
 });
 const SCAN_B = { type: 'scan', payload: { handle: 'birthday' }, label: 'Quét collection' } as const;
@@ -62,7 +62,7 @@ describe('JobLauncher second-job warning', () => {
 
   it('asks nothing when the same request is already running, even with another job queued behind it', async () => {
     mockFetch({
-      'GET /api/jobs': { body: { jobs: [activeJob({ id: 9, status: 'queued', started_at: null, payload: { handle: 'later' } }), activeJob({ payload: { handle: 'birthday', offline: false, gridId: null, fetchPdp: true, only: null } })] } },
+      'GET /api/jobs': { body: { jobs: [activeJob({ id: 9, status: 'queued', started_at: null, payload: { handle: 'later' } }), activeJob({ payload: { handle: 'birthday', fetchPdp: true, only: null } })] } },
       'POST /api/jobs': { status: 409, body: { error: 'dup', job: { id: 3 } } },
       'GET /api/jobs/3': { body: JOB_DONE },
     });
@@ -105,7 +105,7 @@ describe('JobLauncher second-job warning', () => {
 
   it('the identical job already running gets no dialog: the 409 attaches to it as before', async () => {
     const api = mockFetch({
-      'GET /api/jobs': { body: { jobs: [activeJob({ id: 12, payload: { handle: 'birthday', offline: false } })] } },
+      'GET /api/jobs': { body: { jobs: [activeJob({ id: 12, payload: { handle: 'birthday' } })] } },
       'POST /api/jobs': { status: 409, body: { error: 'already running', job: { id: 12 } } },
       'GET /api/jobs/12': { body: { ...JOB_DONE, id: 12 } },
     });
