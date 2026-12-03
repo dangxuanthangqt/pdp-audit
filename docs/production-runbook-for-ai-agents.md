@@ -18,7 +18,7 @@ Bản cho người dùng cuối: `README.md`. Bản cho dev (clone, test, E2E): 
 
 1. Thứ tự bắt buộc: lấy code → cấu hình → cài → **cổng seed (mục 4)** → build → start → kiểm tra. Không start service khi cổng seed chưa qua.
 2. Không xoá hay ghi đè thư mục `data/` khi chưa biết trong đó có dữ liệu review thật hay không. Chỉ được xoá DB vừa tạo trên máy này, chưa ai dùng (mục 4, bảng lỗi).
-3. Không commit `.env.local`, `*.db`, `*.xlsx`, `data/`. Không in giá trị `CF_SECRET_HEADER_*` ra log.
+3. Không commit `.env.local`, `*.db`, `*.xlsx`, `data/`.
 4. Không đổi host khỏi `127.0.0.1`: app không có đăng nhập. Muốn truy cập từ xa thì dùng SSH tunnel hoặc remote desktop.
 5. Chỉ một worker trên một DB. Chỉ một công cụ scan lovepop.com tại một thời điểm (tool Python cũ đang chạy thì không scan online ở đây, site sẽ chặn HTTP 429).
 6. Chạy production **không cần** `npm test` hay `npm run test:e2e`. E2E cần DB golden ~392 MB không nằm trong git.
@@ -62,7 +62,6 @@ Mặc định chạy được ngay, không biến nào bắt buộc. Chỉ đi�
 |---|---|
 | `PDP_PORT` | Cổng 3000 đã bận (số từ 1024 đến 65535, sai thì launcher từ chối chạy) |
 | `PDP_NO_BROWSER=1` | Máy không có giao diện: không cố mở trình duyệt |
-| `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Chỉ khi scan online lovepop.com. Header do IT cấp, xin người dùng, không tự bịa |
 | `PDP_DATA_DIR` | Muốn đặt `data/` chỗ khác. **Dùng nhất quán cho mọi lệnh** ở các mục sau, kể cả khi service chạy bằng trình quản lý tiến trình |
 | `PDP_TIMEZONE` | Đừng đổi khi DB đã có dữ liệu (timestamp lưu theo giờ máy, dạng naive) |
 
