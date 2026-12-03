@@ -1,5 +1,7 @@
 # Phase 18 — Chuyển dần từng nhóm sang khai báo
 
+> **ĐƯA RA KHỎI PLAN (03/12/2026)** cùng phase 17 → nợ kỹ thuật.
+
 ## Context Links
 - Phase 17 (`defineSetting`, sổ, test gác); form nhóm `components/features/rules-edit/shared-units/**`, hồ sơ `profile/**`
 

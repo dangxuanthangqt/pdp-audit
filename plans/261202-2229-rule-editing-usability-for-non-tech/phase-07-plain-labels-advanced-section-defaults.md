@@ -6,7 +6,9 @@
 - Form: `components/features/rules-edit/profile/{price-method-fields,profile-price-section,profile-general-section,profile-name-section,profile-description-section,price-pair-field}.tsx`
 
 ## Overview
-P2 · 8h · pending · chờ 06. Phase trang. **Câu hỏi mở 2.**
+P2 · 8h · pending · chờ câu hỏi mở 2 (chủ dự án duyệt nhãn). Phase trang. **Câu hỏi mở 2.**
+
+Đánh giá 03/12/2026: giữ nguyên phạm vi. Không thật sự phụ thuộc 06 (chỉ đổi chữ + khối "Nâng cao"); làm song song với 06 được, nhưng cùng đụng form `profile/**` nên commit nối tiếp nhau (rebase).
 
 ## Key Insights
 - Nhãn là chữ trong messages (`rules.labels.*`) → đổi nhãn = đổi chữ, mã giá trị (`peer_mode`, `exempt`…) giữ nguyên trong dữ liệu/tệp.

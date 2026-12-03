@@ -1,5 +1,7 @@
 # Phase 08 — Tách "Cấu hình chung" về đúng chỗ
 
+> **HOÃN (03/12/2026).** To (14h), nhiều rủi ro (đổi route, chuyển hướng, hướng dẫn), câu hỏi mở 4 chưa trả lời; giá trị cho người dùng chưa rõ bằng 06/07. Nếu cần sớm: phương án nhỏ ~1h — thêm nút "Cài đặt" trên `/season` và `/collections` dẫn tới form nhóm có sẵn (`/rules/shared/<tên>/edit`), không đổi route. Nội dung dưới đây giữ để tham khảo khi mở lại.
+
 ## Context Links
 - Trang xem + sửa hiện tại: `app/(pages)/rules/shared/page.tsx`, `app/(pages)/rules/shared/[unit]/edit/page.tsx`, `components/features/rules-edit/shared-units/{shared-unit-editor,shared-unit-kits,load-shared-unit-edit}.ts|tsx`, `components/features/rules-reports/shared-unit-section.tsx`
 - Đích mới: `app/(pages)/season/page.tsx`, `app/(pages)/collections/page.tsx`, `app/(pages)/settings/page.tsx` + `components/features/settings/settings-view.tsx`

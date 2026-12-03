@@ -1,5 +1,7 @@
 # Phase 17 — Khai báo một nơi cho mỗi cài đặt + test gác + thí điểm `thresholds`
 
+> **ĐƯA RA KHỎI PLAN (03/12/2026)** → nợ kỹ thuật. Refactor cho dev, người dùng không thấy gì; chỉ đáng làm khi việc thêm cài đặt mới trở nên thường xuyên. Nếu làm: tạo plan riêng; nguồn nghĩa là `guide-rule-file.json` + `field-meaning-keys.ts` (phase 06 không tạo `setting-help-keys.ts`), không có `setting-areas.ts` (08 hoãn).
+
 ## Context Links
 - Chỗ phải đụng khi thêm một khoá chung (~10 file + ~16 test): `lib/rules/standard/schemas-shared.ts` (`SHARED_UNIT_NAMES`, schema), lớp biên dịch cũ `lib/rules/standard/compile-*.ts`, `lib/checks/context.ts` (`CheckRules`), `components/features/rules-edit/shared-units/{shared-form-model,shared-unit-kits,*-model,*-fields}.ts|tsx`, `rules/catalog/*.yaml` `params`, seed/fixtures, `lib/rules/edit/rule-change-diff.ts`, `lib/rules/schema-upgrades/rule-schema-versions.ts` (`CURRENT_SCHEMA_VERSION`), messages
 - Phase 06 (`setting-help-keys`), 08 (`setting-areas`)

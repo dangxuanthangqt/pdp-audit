@@ -1,5 +1,7 @@
 # Phase 13 — Tải từng phần + "Sao chép cho AI"
 
+> **HOÃN (03/12/2026).** Chờ chủ dự án quyết có cần quy trình "nhờ AI sửa quy tắc" không, và có được gửi giá cho dịch vụ AI bên ngoài không (câu hỏi mở 6). Khi mở lại: nghĩa trường đọc từ nguồn chung của phase 06 (`guide-rule-file.json`), không còn `settingHelpText`/`setting-help-keys`.
+
 ## Context Links
 - Xuất: `app/api/rules/export/route.ts` (hiện chỉ `scope: full`), `lib/rules/rule-file/**`; nhập một phần: `lib/rules/edit/merge-rule-file.ts` (`scope: partial`)
 - Nghĩa trường phase 06: `lib/rules/meaning/{setting-help-keys,setting-help-text}.ts`, `messages/*/rule-setting-help.json`

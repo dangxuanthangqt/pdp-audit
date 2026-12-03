@@ -1,73 +1,76 @@
 # Phase 06 — Nghĩa từng trường: một nguồn dùng chung + nút ⓘ tại chỗ
 
 ## Context Links
-- **Nguồn nội dung:** `plans/261202-2229-rule-editing-usability-for-non-tech/setting-explanations-draft-vi.md` — chủ dự án tự viết bản tiếng Việt; **không tạo/ghi đè tệp này**. Chủ dự án duyệt câu chữ trước khi đưa vào messages.
-- Dữ liệu ẩn có sẵn: `decision.note`, ví dụ trong spec `pdp-audit-web/docs/spec/06-mo-rong-quy-tac.md` §4–5, `purpose` trong `rules/catalog/*.yaml`
+- **Nguồn nội dung:** `plans/261202-2229-rule-editing-usability-for-non-tech/setting-explanations-draft-vi.md` — chủ dự án tự viết bản tiếng Việt; **không tạo/ghi đè tệp này**. Đã viết đủ 9 nhóm (03/12/2026); còn 3 chỗ ⚠️ chờ dev xác nhận (thứ tự dòng dịp lễ, "Chỉ cần Front", "Không cần với mẫu cũ").
+- **Nguồn nghĩa đã có trong code (dùng lại, không tạo nguồn thứ hai):** `components/features/guide-rule-file/field-meaning-keys.ts` (tên trường/đường dẫn → khoá), `field-rows.ts`, `messages/{vi,en}/guide-rule-file.json` (`field.<khoá>`, một câu mỗi trường), test gác `tests/unit/rules-edit/guide-field-rows.test.ts` (trường trong schema thiếu câu → đỏ).
 - Popover có sẵn trong dự án: `@radix-ui/react-popover` (dùng bởi `components/ui/combobox*.tsx`)
 - Phase 05 `lib/views/rule-last-change.ts`; form `components/features/rules-edit/{fields,profile,shared-units}/**`
 
 ## Overview
-P2 · 10h · pending · chờ 05. Phase trang (cổng skill). Thêm yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
+P2 · 8h · pending · chờ 05 (code xong). Phase trang (cổng skill). Yêu cầu của chủ dự án 02/12: nút ⓘ cạnh nhãn mọi cài đặt.
+
+**Thu gọn 03/12/2026:** bản trước định tạo namespace `ruleSettingHelp` + `setting-help-keys.ts` riêng → hai nguồn nghĩa cho cùng một trường (trang `/guide/rule-file` của plan 0025 phase 09 đã có bảng nghĩa + test gác). Nay mở rộng nguồn đang có. Gói AI (13) và hướng dẫn nhờ AI (15) đã hoãn → không cần hàm chữ trơn `settingHelpText` ở phase này. Làm trước cho các trường chính; các trường còn lại vào sau theo cùng khung.
 
 ## Key Insights
-- **Một nguồn** cho 3 nơi dùng: form (ⓘ + gợi ý dưới ô), hướng dẫn (`/guide/rule-file`, phase 15), gói "Sao chép cho AI" (phase 13). Nguồn = messages, một nhóm khoá mỗi cài đặt; danh sách cài đặt có nghĩa = một file TS liệt kê mã cài đặt → test gác. Phase 17 sẽ nhập danh sách này vào khai báo cài đặt (không viết lại).
-- Mã cài đặt = mẫu trường của form (`price`, `name.patterns`, `thresholds.old_sku_max`, `seasons.occasions[].keywords`…) — cùng mã `data-field` của phase 01.
+- **Một nguồn**: khoá của `field-meaning-keys.ts` là mã nghĩa của trường. Câu hiện có `field.<khoá>` = phần "Dùng để làm gì". Thêm các phần còn thiếu cạnh nó: `fieldHelp.<khoá>.short` · `.example` · `.ifWrong` (cùng tệp `guide-rule-file.json` hoặc tệp anh em do `index.ts` gộp; chốt khi làm, ghi vào đây). Trang hướng dẫn và nút ⓘ đọc cùng khoá.
+- Đường dẫn trường của form (mã `data-field` phase 01) → khoá qua cùng hàm tra của `field-meaning-keys.ts` (cần export hàm tra nếu chưa có).
 - Bấm là đường chính (di chuột không dùng được trên máy cảm ứng và với bàn phím); di chuột/focus chỉ hiện một dòng.
-- "Do ai quyết định" lấy dữ liệu thật: `decision` đã lưu (người, nguồn, `note`) + lần sửa cuối từ lịch sử; không có → "Chưa ghi ai quyết định".
+- "Do ai quyết định" lấy dữ liệu thật: `decision` đã lưu (người, nguồn, `note`; từ phase 05 mỗi lần sửa trong app đều tự ghi) + lần sửa cuối từ lịch sử (`lastChangeOf`); không có → "Chưa ghi ai quyết định".
+- Bảng ký hiệu mẫu tên (`{name}`, `{n}`, `[…]`, phase 10 thu gọn) là phần "Ví dụ" của trường mẫu tên.
 
 ## Requirements
-1. Nhóm khoá messages mỗi cài đặt, namespace `ruleSettingHelp` (`messages/{vi,en}/rule-setting-help.json`): `<mã>.short` (một dòng), `.purpose` ("Dùng để làm gì"), `.example` ("Ví dụ", giá trị thật), `.ifWrong` ("Nhập sai thì sao"), `.hint` (gợi ý dưới ô, tuỳ chọn = `short`). Tiếng Việt lấy từ tệp nháp của chủ dự án sau khi duyệt; tiếng Anh viết cùng commit.
-2. `lib/rules/meaning/setting-help-keys.ts`: danh sách mã cài đặt có nghĩa (mọi khoá của 8 nhóm chung + trường chính của hồ sơ: giá, cách tính giá, mẫu tên, `cover_inside`, `audited`, nhóm). Hàm thuần `settingHelpText(t, mã)` → 4 phần dạng chữ trơn (dùng cho gói AI + hướng dẫn).
-3. `SettingHelpButton` (cạnh nhãn, trong `FieldShell` khi có mã):
+1. Mở rộng nguồn nghĩa có sẵn: thêm `short` / `example` / `ifWrong` cho **trường chính trước**: giá + cách tính giá, mẫu tên (`patterns`, `pattern_set`), `cover_inside`, `audited`, nhóm, 3 khoá `thresholds`, từ khoá dịp lễ. Tiếng Việt lấy từ tệp nháp sau khi duyệt; tiếng Anh viết cùng commit.
+2. Test gác mở rộng: mỗi khoá trong danh sách "trường chính" có đủ `short/example/ifWrong` ở vi và en, không chữ cấm. Trường ngoài danh sách chưa bắt buộc (nút ⓘ chỉ hiện câu "Dùng để làm gì" có sẵn).
+3. `SettingHelpButton` (cạnh nhãn, trong `FieldShell` khi có mã trường):
    - Nút ⓘ có tên truy cập "Giải thích: {nhãn}"; di chuột/focus → một dòng `short` (gắn `aria-describedby`).
-   - Bấm / Enter / Space / chạm → popover 4 phần: "Dùng để làm gì" · "Ví dụ" · "Nhập sai thì sao" · "Giá trị hiện tại do ai quyết định" (từ `decision` + lần sửa cuối) + link "Xem hướng dẫn đầy đủ" (`/guide/rule-file#<mã>` khi trang có; trước đó `/guide/rules`).
+   - Bấm / Enter / Space / chạm → popover: "Dùng để làm gì" · "Ví dụ" · "Nhập sai thì sao" · "Giá trị hiện tại do ai quyết định" + link "Xem hướng dẫn đầy đủ" (`/guide/rule-file` tới đúng dòng của trường nếu bảng có anchor).
    - Esc đóng và trả focus về nút; Tab đi trong popover; axe sạch; không che ô đang nhập trên màn 375.
-4. Gợi ý một dòng dưới ô **luôn hiện** (không ẩn sau ⓘ).
-5. Đầu mỗi nhóm/phần: một đoạn "Nhóm này dùng cho…" (khoá `group.<tên>`).
+4. Gợi ý một dòng dưới ô **luôn hiện** cho trường chính (không ẩn sau ⓘ).
+5. ~~Đoạn "Nhóm này dùng cho…" đầu mỗi nhóm~~ — bỏ khỏi phase này (làm sau nếu chủ dự án thấy thiếu).
 
 ## Architecture / Data flow
 ```
-setting-explanations-draft-vi.md (chủ dự án) ─duyệt─► messages/{vi,en}/rule-setting-help.json
-setting-help-keys.ts (danh sách mã) ─┬─► FieldShell(code) ─► SettingHelpButton ─► Radix Popover
-                                     ├─► settingHelpText() ─► gói AI (13), hướng dẫn (15)
-                                     └─► test gác: mỗi mã có đủ khoá vi+en; mỗi mã có ô thật trong form
+setting-explanations-draft-vi.md ─duyệt─► messages/{vi,en}/guide-rule-file.json (field.* có sẵn + fieldHelp.* mới)
+field-meaning-keys.ts (tra đường dẫn → khoá) ─┬─► bảng nghĩa /guide/rule-file (như cũ)
+                                              ├─► FieldShell(code) ─► SettingHelpButton ─► Radix Popover
+                                              └─► test gác: schema ↔ khoá ↔ câu vi+en
 decision (giá trị form, chỉ đọc) + lastChangeOf() (05) ─► phần "do ai quyết định"
 ```
 
 ## Related Code Files
-- Tạo: `lib/rules/meaning/{setting-help-keys,setting-help-text}.ts`, `components/features/rules-edit/fields/{setting-help-button,setting-help-popover,field-hint}.tsx`, `messages/{vi,en}/rule-setting-help.json`, `tests/unit/rules-meaning/{setting-help-coverage,setting-help-text}.test.ts`, `tests/unit/rules-edit-ui/setting-help-button.test.ts`, `tests/e2e/rules-setting-help.spec.ts`
-- Sửa: `fields/field-shell.tsx` (nhận `code`), các section hồ sơ + form nhóm chung (truyền `code`, đoạn đầu nhóm), `messages/*/index.ts`, `tests/e2e/accessibility.spec.ts` (+ trạng thái popover mở)
+- Tạo: `components/features/rules-edit/fields/{setting-help-button,setting-help-popover,field-hint}.tsx`, `tests/unit/rules-edit-ui/setting-help-button.test.ts`, `tests/e2e/rules-setting-help.spec.ts`
+- Sửa: `components/features/guide-rule-file/field-meaning-keys.ts` (export hàm tra nếu cần), `messages/{vi,en}/guide-rule-file.json`, test gác `guide-field-rows.test.ts` (thêm kiểm phần mới), `fields/field-shell.tsx` (nhận `code`), section hồ sơ + form nhóm chung có trường chính (truyền `code`), `tests/e2e/accessibility.spec.ts` (+ trạng thái popover mở)
 - Không đụng: `components/ui/**` (popover dựng trong `rules-edit/fields`, dùng Radix trực tiếp như combobox), tệp nháp của chủ dự án
 
 ## Implementation Steps
-1. Chờ chủ dự án xong + duyệt tệp nháp; đối chiếu từng câu với code (câu "nhập sai thì sao" phải đúng hành vi thật — ghi chỗ lệch vào đề xuất cổng).
-2. RED test gác: mỗi mã trong `setting-help-keys` có `short/purpose/example/ifWrong` ở vi và en, không chữ cấm; mỗi mã khớp một mẫu trường trong `formFieldDescriptors` (không mã mồ côi).
-3. RED jsdom: Enter mở, Esc đóng + focus về nút, `aria-expanded` đúng; phần "do ai quyết định" hiện `decision.note` khi có.
-4. Cổng skill (đề xuất: vị trí ⓘ, cỡ popover, gợi ý dưới ô) → dựng → probe 375/1280 vi+en.
+1. Dev trả lời 3 chỗ ⚠️ trong tệp nháp (đọc code: thứ tự dịp lễ, `front`, `old_exempt`) → gửi chủ dự án; chủ dự án duyệt câu chữ.
+2. Đối chiếu từng câu "Nhập sai thì sao" với hành vi thật; ghi chỗ lệch vào đề xuất cổng.
+3. RED test gác (phần mới cho trường chính, vi+en); RED jsdom: Enter mở, Esc đóng + focus về nút, `aria-expanded` đúng; phần "do ai quyết định" hiện `decision.note` khi có.
+4. Cổng skill (vị trí ⓘ, cỡ popover, gợi ý dưới ô) → dựng → probe 375/1280 vi+en.
 5. Commit dáng; commit chữ (§8, §9).
 
 ## Todo List
-- [ ] Nội dung vi duyệt từ tệp nháp → messages; en
-- [ ] Danh sách mã + hàm chữ trơn + test gác
+- [ ] Trả lời 3 chỗ ⚠️ + chủ dự án duyệt nháp
+- [ ] Nội dung vi → messages (trường chính); en
+- [ ] Mở rộng test gác
 - [ ] Nút ⓘ + popover (bàn phím, Esc, chạm) + gợi ý dưới ô
-- [ ] Đoạn đầu nhóm
-- [ ] E2E + axe (popover mở)
+- [ ] E2E + axe (popover mở) — cần bản golden hợp lệ
 
 ## Success Criteria
-Test gác xanh (100 % mã có 4 phần vi+en); axe 0 serious/critical với popover mở; E2E: chạm/Enter mở, Esc đóng; gói AI và hướng dẫn chỉ đọc qua `settingHelpText` (grep không thấy chép câu).
+Không có nguồn nghĩa thứ hai (grep: câu giải thích chỉ ở `guide-rule-file.json`); test gác xanh cho trường chính vi+en; axe 0 serious/critical với popover mở; E2E: chạm/Enter mở, Esc đóng.
 
 ## Test matrix
 | Lớp | Gì |
 |---|---|
-| Unit | phủ khoá vi/en, chữ cấm, khớp mẫu trường, chữ trơn |
+| Unit | phủ khoá vi/en của trường chính, chữ cấm, tra đường dẫn → khoá |
 | jsdom | bàn phím, Esc, focus, `decision` |
 | E2E + axe | mở bằng chuột/bàn phím, 375 + 1280 |
 
 ## Risk Assessment
 | Rủi ro | K | A | Đối sách |
 |---|---|---|---|
-| Câu giải thích sai so với hành vi thật | M | H | Bước 1 đối chiếu code; chủ dự án duyệt |
-| Tệp nháp chưa xong làm chậm phase | M | M | Dựng khung + test gác với vài mã trước; nội dung vào commit chữ |
+| Câu giải thích sai so với hành vi thật | M | H | Bước 2 đối chiếu code; chủ dự án duyệt |
+| Câu ở trang hướng dẫn và ở ⓘ lệch nhau | L | M | Cùng khoá messages, không chép |
 | Popover che ô trên màn nhỏ | M | L | Radix `collisionPadding`, probe 375 |
 
 ## Rollback
@@ -77,4 +80,4 @@ Test gác xanh (100 % mã có 4 phần vi+en); axe 0 serious/critical với popo
 Nội dung tĩnh từ messages; `decision.note` hiện dạng chữ (React escape).
 
 ## Next Steps
-07, 13 (gói AI), 15 (hướng dẫn), 17 (khai báo nhập danh sách mã).
+07, 10 (bảng ký hiệu vào popover mẫu tên).

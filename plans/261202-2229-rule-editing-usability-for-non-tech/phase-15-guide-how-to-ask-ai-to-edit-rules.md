@@ -1,5 +1,7 @@
 # Phase 15 — Hướng dẫn "Cách nhờ AI sửa quy tắc"
 
+> **HOÃN (03/12/2026)** theo phase 13. Chặn cũ "0025 phase 09" đã gỡ: `/guide/rule-file` đã vào `main`.
+
 ## Context Links
 - **Chờ:** plan `261202-0025-rule-import-and-editing` phase 09 (trang `/guide/rule-file`, đang làm ở worktree `pdp-audit-web-rule-edit-09`) — **không sửa nội dung phase 09 của plan đó**; chỉ thêm mục sau khi nó merge.
 - Phase 13 (`build-ai-edit-bundle`, lời dặn), phase 06 (`settingHelpText`)

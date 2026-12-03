@@ -1,5 +1,7 @@
 # Phase 09 — Lối vào theo việc cần làm
 
+> **HOÃN (03/12/2026).** Phụ thuộc đường mới của 08 (đã hoãn). Phase 02 đã có đường chính từ kết quả kiểm tới đúng quy tắc. Mở lại khi 08 được làm hoặc chủ dự án thấy thiếu lối vào.
+
 ## Context Links
 - `app/(pages)/rules/page.tsx`, `components/features/rules-edit/rules-entry-actions.tsx`
 - Phase 01 (`ruleTargetHref`, `?field=`), phase 08 (đường mới), `components/ui/combobox.tsx` (danh sách dài — quyết định Combobox)

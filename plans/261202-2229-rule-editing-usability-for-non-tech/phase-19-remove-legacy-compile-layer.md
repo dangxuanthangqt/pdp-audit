@@ -1,5 +1,7 @@
 # Phase 19 — Gỡ lớp biên dịch cũ (BỊ CHẶN)
 
+> **ĐƯA RA KHỎI PLAN (03/12/2026)** → nợ kỹ thuật. Vẫn bị chặn: plan "Gỡ bỏ Python" chưa tạo, repo `lovepop-pdp-audit` và test parity còn dùng.
+
 ## Context Links
 - Lớp biên dịch cũ: `lib/rules/standard/compile-{standard-rules,price-rules,naming-rules,description-and-shared,keyed-entries,legacy-file-result}.ts`, schema cũ `lib/rules/schemas-{config,price,naming,description}.ts`
 - **Chặn bởi:** plan "Gỡ bỏ Python" (chưa tạo; xem quyết định "Remove Python after cutover": tạo sau phase 09 của plan quy tắc, giữ golden JSON, lưu trữ tài liệu cũ)
