@@ -2,8 +2,10 @@
   "entry": {
     "edit": "Edit",
     "editLabel": "Edit {name}",
-    "settings": "Settings",
-    "settingsLabel": "Settings: {name}"
+    "screenSettings": {
+      "seasons": "Edit seasons",
+      "collection-children": "Edit hand-entered bubbles"
+    }
   },
   "page": {
     "title": "Edit shared settings",

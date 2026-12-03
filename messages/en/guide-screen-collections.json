@@ -27,7 +27,8 @@
     "showAll": "Also shows published collections that are not linked from the lovepop.com home page. By default only collections on sale on the home page are shown.",
     "clearFilters": "Appears while a filter is on; press it to remove them all. Filters live in the page address, so reloading, going back or sending the link to someone keeps them.",
     "sort": "Press a column name with an arrow to sort by that column, press again to reverse; the Live column cannot be sorted. The order is lost when the page reloads.",
-    "openBar": "The box at the top of every page: paste a lovepop.com collection link or a handle and press <b>Open</b> to go straight to that collection. A link the app cannot read takes you to the Dashboard."
+    "editBubbles": "Opens the form for the hand-entered bubble list, used when the app cannot read the bubbles from the site. It does not change the list of collections in this table. The app checks as you type and saves only when you confirm.",
+    "openBar":"The box at the top of every page: paste a lovepop.com collection link or a handle and press <b>Open</b> to go straight to that collection. A link the app cannot read takes you to the Dashboard."
   },
   "numbers": {
     "numFailManual": "<b>Fail</b> and <b>Manual check</b> count products, not rows: a product with 3 Fail rows counts once. Only the automatic checks on price, title and description count; the image check is not part of these two columns. Done products are not counted.",

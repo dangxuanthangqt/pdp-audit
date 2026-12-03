@@ -27,6 +27,7 @@
     "showAll": "Hiện thêm các collection đã publish nhưng không được link từ trang chủ lovepop.com. Mặc định chỉ hiện collection đang bán trên trang chủ.",
     "clearFilters": "Hiện khi có bộ lọc đang bật; bấm để bỏ hết. Bộ lọc nằm trong địa chỉ trang, nên tải lại, bấm Quay lại hay gửi link cho người khác đều giữ nguyên.",
     "sort": "Bấm tên cột có mũi tên để xếp theo cột đó, bấm lần nữa để đổi chiều; cột Live không xếp được. Thứ tự xếp mất khi tải lại trang.",
+    "editBubbles": "Mở form sửa danh sách bubble gõ tay, dùng khi app chưa đọc được bubble từ trang. Không ảnh hưởng danh sách collection trong bảng này. App kiểm khi bạn gõ và chỉ ghi khi bạn xác nhận.",
     "openBar": "Ô ở đầu mọi trang: dán link collection trên lovepop.com hoặc handle rồi bấm <b>Mở</b> để vào thẳng collection đó. Link không đọc được thì app đưa về Dashboard."
   },
   "numbers": {

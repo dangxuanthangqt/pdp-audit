@@ -18,6 +18,7 @@
     "colPartB": "The number of part B products of the occasion; press it to open the occasion's page."
   },
   "controls": {
+    "editSeasons": "Opens the form for the list of occasions: dates, keywords and the settings of each occasion. The app checks as you type and saves only when you confirm. This is an edit button, unlike Settings in the sidebar (view only).",
     "refreshHolidays": "Fetches the holiday dates again for last year, this year and next year; a source that fails keeps the dates it gave last time. When the calendar is stale, the button moves into the warning banner.",
     "expandCollections": "Press the cell in the Seasonal collections column to open or close the list; press a collection's name to open it."
   },

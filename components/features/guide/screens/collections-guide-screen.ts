@@ -36,6 +36,7 @@ export const COLLECTIONS_GUIDE_SCREEN: GuideScreenSpec = {
     { id: 'clearFilters', label: { key: 'common.filter.clear' } },
     { id: 'sort' },
     { id: 'openBar', label: { key: 'shell.openCollection.label' } },
+    { id: 'editBubbles', label: { key: 'rulesSharedEdit.entry.screenSettings.collection-children' } },
   ],
   numbers: [
     { id: 'numFailManual' },

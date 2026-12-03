@@ -8,17 +8,17 @@ import { sharedUnitEditHref } from './rules-edit-routes';
 export type ScreenSettingsUnit = 'seasons' | 'collection-children';
 
 /**
- * "Settings" button for a screen whose data comes from one shared settings group: goes straight to that group's edit form
- * (/rules/shared/<name>/edit), so the person does not have to find it among the 8 groups of the rules page. The visible word
- * is the same on every screen; the accessible name adds which group it opens (it still contains the visible word).
+ * Button for a screen whose data comes from one shared settings group: goes straight to that group's edit form
+ * (/rules/shared/<name>/edit), so the person does not have to find it among the 8 groups of the rules page. The text names
+ * what it edits on that screen ("Sửa mùa vụ", "Sửa bubble nhập tay"), not a bare "Settings": that word is already the sidebar
+ * item of a different, read-only page.
  */
 export function SharedSettingsLink({ unit }: { unit: ScreenSettingsUnit }) {
-  const t = useTranslations('rulesSharedEdit.entry');
-  const tLabels = useTranslations('rules.labels.sharedUnit');
+  const t = useTranslations('rulesSharedEdit.entry.screenSettings');
   return (
-    <Link href={sharedUnitEditHref(unit)} className={buttonVariants({ variant: 'secondary' })} aria-label={t('settingsLabel', { name: tLabels(unit) })}>
+    <Link href={sharedUnitEditHref(unit)} className={buttonVariants({ variant: 'secondary' })}>
       <Settings aria-hidden="true" />
-      {t('settings')}
+      {t(unit)}
     </Link>
   );
 }

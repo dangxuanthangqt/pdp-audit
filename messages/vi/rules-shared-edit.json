@@ -2,8 +2,10 @@
   "entry": {
     "edit": "Sửa",
     "editLabel": "Sửa {name}",
-    "settings": "Cài đặt",
-    "settingsLabel": "Cài đặt {name}"
+    "screenSettings": {
+      "seasons": "Sửa mùa vụ",
+      "collection-children": "Sửa bubble nhập tay"
+    }
   },
   "page": {
     "title": "Sửa cấu hình chung",

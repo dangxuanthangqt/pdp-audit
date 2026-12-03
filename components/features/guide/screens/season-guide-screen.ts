@@ -26,6 +26,7 @@ export const SEASON_GUIDE_SCREEN: GuideScreenSpec = {
     },
   ],
   controls: [
+    { id: 'editSeasons', label: { key: 'rulesSharedEdit.entry.screenSettings.seasons' } },
     { id: 'refreshHolidays', label: { key: 'season.panel.refresh' } },
     { id: 'expandCollections', label: { key: 'season.panel.collections', values: { n: 27, shown: '27' } } },
   ],

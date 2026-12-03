@@ -18,6 +18,7 @@
     "colPartB": "Số sản phẩm phần B của dịp; bấm số để mở trang dịp."
   },
   "controls": {
+    "editSeasons": "Mở form sửa danh sách dịp lễ: ngày, từ khoá và các thiết lập của từng dịp. App kiểm khi bạn gõ và chỉ ghi khi bạn xác nhận. Đây là nút sửa, khác mục Cài đặt ở thanh bên (mục đó chỉ xem).",
     "refreshHolidays": "Lấy lại ngày các dịp lễ cho năm trước, năm nay và năm sau; nguồn nào lỗi thì giữ ngày đã lấy lần trước của nguồn đó. Khi lịch lễ cũ, nút chuyển vào băng cảnh báo.",
     "expandCollections": "Bấm vào ô ở cột Collection theo mùa để mở hoặc gập danh sách; bấm tên collection để mở collection đó."
   },
