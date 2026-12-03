@@ -38,23 +38,30 @@ export function GlobalJobRow({ job, nowMs, stopping, onCancelled }: GlobalJobRow
 
   return (
     <li className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-x-3 gap-y-1">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
         <Link
           href={handle ? `/collections/${encodeURIComponent(handle)}` : '/sources'}
-          className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="col-start-1 row-start-1 flex min-w-0 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <span className="flex min-w-0 items-center gap-2 font-medium text-heading">
             <span aria-hidden="true" className={`size-2 shrink-0 rounded-full bg-primary ${running ? 'dash-job-dot' : 'opacity-40'}`} />
             <span>{key ? t(`type.${key}`) : job.type}</span>
             {handle ? <span className="font-normal wrap-anywhere text-muted-foreground">{handle}</span> : null}
           </span>
-          <span className="num text-sm text-heading">{text}</span>
-          {elapsed !== null ? <span className="num text-sm text-muted-foreground">{t('strip.elapsed', { duration: duration(elapsed) })}</span> : null}
-          {eta !== null ? <span className="num text-sm text-muted-foreground">{t('strip.eta', { duration: duration(eta) })}</span> : null}
         </Link>
-        {stopping ? null : <CancelJobButton job={job} onCancelled={onCancelled} className="shrink-0" />}
+        {/* Count, run time and time left have their own line across the whole row, outside the link: next to the name and the cancel
+            button they wrapped and unwrapped as the digits grew, and the strip changed height with them. Each item stays on one line;
+            from sm all three fit one line, under sm three lines are reserved (each item on its own line at worst). */}
+        <span className="num col-span-2 row-start-2 flex min-h-15 flex-wrap content-start gap-x-4 text-sm whitespace-nowrap sm:min-h-5 sm:flex-nowrap">
+          <span className="text-heading">{text}</span>
+          {elapsed !== null ? <span className="text-muted-foreground">{t('strip.elapsed', { duration: duration(elapsed) })}</span> : null}
+          {eta !== null ? <span className="text-muted-foreground">{t('strip.eta', { duration: duration(eta) })}</span> : null}
+        </span>
+        {stopping ? null : <CancelJobButton job={job} onCancelled={onCancelled} className="col-start-2 row-start-1 shrink-0" />}
       </div>
-      {running ? <JobDetailLine message={job.progress_message} speed={speedPerMin(job, nowMs)} /> : null}
+      {/* Every row has the same two blocks whatever its state (queued, stopping, running with or without a total): the strip sat above
+          the page and grew 60 → 108 → 124 px as the job went on, pushing the whole page down in steps. */}
+      {running ? <JobDetailLine message={job.progress_message} speed={speedPerMin(job, nowMs)} /> : <div aria-hidden="true" className="min-h-10" />}
       {determinate ? (
         <div
           role="progressbar"
@@ -70,7 +77,9 @@ export function GlobalJobRow({ job, nowMs, stopping, onCancelled }: GlobalJobRow
             style={{ width: `${Math.min(100, Math.round((job.progress_current / total) * 100))}%` }}
           />
         </div>
-      ) : null}
+      ) : (
+        <div aria-hidden="true" className="h-2 rounded-full bg-item-hover" />
+      )}
     </li>
   );
 }

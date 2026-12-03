@@ -97,7 +97,9 @@ export function JobLauncher({ type, payload, label, icon, variant, size, hint, d
       </Button>
       {hint ? <p className="max-w-prose text-xs text-pretty text-muted-foreground">{hint}</p> : null}
       {reason ? <p className="text-xs text-muted-foreground">{reason}</p> : null}
-      {panel}
+      {/* While the job runs the panel takes the width of the column (w-0 + min-w-full) and never sets it: the queued hint used to make
+          the column as wide as its text, so the page header wrapped its buttons under the title, and back again at the next poll. */}
+      {panel ? <div className={running ? 'w-0 min-w-full' : undefined}>{panel}</div> : null}
       {warning ? (
         <QueueWarningDialog
           open

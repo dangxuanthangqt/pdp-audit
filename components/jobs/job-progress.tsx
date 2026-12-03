@@ -111,7 +111,7 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
   return (
     <div className={cn('flex flex-col gap-2 text-sm', dismissible && 'max-w-md rounded-card bg-surface p-3 shadow-card ring-1 ring-foreground/5')}>
       <div className="flex items-center justify-between gap-2">
-        <p role="status" aria-atomic="true" className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ring-1 ring-foreground/5 ring-inset', view.tone)}>
+        <p role="status" aria-atomic="true" className={cn('inline-flex w-fit max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ring-1 ring-foreground/5 ring-inset', view.tone)}>
           <Icon aria-hidden="true" className={cn('size-4', job.status === 'running' && 'animate-spin motion-reduce:animate-none')} />
           {text}
         </p>
@@ -140,7 +140,8 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           )}
         </div>
       ) : null}
-      {job.status === 'queued' ? <p className="text-sm text-pretty text-muted-foreground">{t('queuedHint')}</p> : null}
+      {/* Two lines high like JobDetailLine, which replaces it when the job starts: the panel keeps its height. The full text is the tooltip. */}
+      {job.status === 'queued' ? <p title={t('queuedHint')} className="line-clamp-2 min-h-10 text-sm/5 text-muted-foreground">{t('queuedHint')}</p> : null}
       {job.status === 'running' ? <JobDetailLine message={job.progress_message} /> : null}
       {job.status === 'failed' && job.error && !cancelled ? (
         <div className="flex flex-col gap-2">
