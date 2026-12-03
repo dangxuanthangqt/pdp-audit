@@ -177,7 +177,8 @@
       "seLists": "Danh sách dài (chính tả, người nhận, mùa vụ) có ô <b>Tìm trong danh sách</b>; dòng không khớp chỉ bị ẩn, không bị xóa. Khi thứ tự có nghĩa, mỗi dòng có <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; từ trong danh sách từ chỉ có <b>Xóa</b>.",
       "seDecision": "Mỗi nhóm có mục <b>Quyết định của nhóm</b> ở cuối; nhiều dòng (nhãn hiệu, người nhận, cột, dịp…) có mục <b>Quyết định</b> riêng. Từ trong danh sách từ chỉ giữ quyết định đã có.",
       "seOdoo": "Ở <b>Cột Odoo</b> tên trường là mã cố định, chỉ sửa được tên cột trong file Excel và ghi chú. Trường bắt buộc ghi <b>Bắt buộc</b> và không có nút xóa; <b>Thêm cột</b> chỉ cho chọn trường chưa có cột.",
-      "seImpact": "Ở bước xem thay đổi, nhóm <b>Cột Odoo</b>, <b>Mùa vụ</b> và <b>Bubble nhập tay</b> không nằm trong các phép kiểm, nên số sản phẩm đổi kết quả luôn là 0 và không có nghĩa là không ảnh hưởng gì."
+      "seTry": "Ba nhóm không nằm trong các phép kiểm có nút Thử ngay trong form, và kết quả hiện ngay dưới nút; chưa lưu gì. Ở <b>Mùa vụ</b>, mỗi dịp có nút <b>Thử dịp này</b>: liệt kê collection mà từ khoá của dịp gán vào, kèm dịp khác cũng gán collection đó. Ở <b>Bubble nhập tay</b>, nút <b>Thử các bubble</b> chỉ ra handle không phải collection thật. Ở <b>Cột Odoo</b>, nút <b>Thử các cột</b> đọc dòng tiêu đề của tệp Odoo mới nhất đã tải lên và chỉ ra cột không thấy hoặc thiếu cột bắt buộc. Mùa vụ và Bubble đối chiếu với danh sách collection ở lần quét gần nhất, ngày quét ghi dưới kết quả. Sửa form sau khi thử thì kết quả cũ được đánh dấu, bấm <b>Thử lại</b> để xem kết quả mới.",
+      "seImpact": "Ở bước xem thay đổi, nhóm <b>Cột Odoo</b>, <b>Mùa vụ</b> và <b>Bubble nhập tay</b> không nằm trong các phép kiểm, nên số sản phẩm đổi kết quả luôn là 0 và không có nghĩa là không ảnh hưởng gì. Muốn biết nhóm đó làm gì với giá trị bạn gõ thì dùng nút Thử trong form."
     },
     "controls": {
       "ctlSharedEdit": "Mở form sửa của nhóm cấu hình đó."

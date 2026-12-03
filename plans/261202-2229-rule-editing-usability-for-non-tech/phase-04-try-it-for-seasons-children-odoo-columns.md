@@ -7,7 +7,7 @@
 - Form: `shared-units/{seasons-fields,occasion-row-fields,collection-children-fields,odoo-columns-fields,odoo-columns-warning}.tsx`
 
 ## Overview
-P1 · 10h · pending · chạy được ngay. Lib + API + nút trong 3 form (phase trang, cổng skill).
+P1 · 10h · code xong, còn E2E (03/12/2026) · chạy được ngay. Lib + API + nút trong 3 form (phase trang, cổng skill).
 
 ## Key Insights
 - Ba nhóm này không đi qua kiểm tra → "0 sản phẩm đổi" là mù. Cần câu trả lời theo đúng việc nhóm làm: dịp lễ → **collection nào bị gán**; bubble con → **handle nào không có thật**; cột Odoo → **tệp Odoo mới nhất có đọc được không**.
@@ -41,10 +41,17 @@ form ─► POST /api/rules/try/<unit> ─► lib/rules/try/<unit>.ts (thuần, 
 3. Cổng skill → nút + kết quả → E2E 3 kịch bản trên bản chép dữ liệu.
 
 ## Todo List
-- [ ] 3 hàm thử + test RED
-- [ ] Route + hợp đồng
-- [ ] UI 3 form + đổi ghi chú tác động
-- [ ] E2E + axe + §9
+- [x] 3 hàm thử + test RED (`2bce74b`)
+- [x] Route + hợp đồng (`2bce74b`)
+- [x] UI 3 form + đổi ghi chú tác động (`components/features/rules-edit/try-it/**`; test `tests/unit/rules-edit-ui/try-it.test.ts`, 13 ca, gồm axe)
+- [x] §9: khối `seTry` + câu `seImpact` trong `guide-screen-rules.json` (vi/en), `rules-shared-edit-guide-screen.ts`
+- [ ] E2E 3 kịch bản + axe trang thật: **chưa chạy**. Máy dev không có bản golden `audit-golden-snapshot.db` (`lovepop-pdp-audit/data/audit.db` có sha256 khác `MANIFEST.json`, bộ E2E từ chối). Chạy trên máy có bản golden và viết `tests/e2e/rules-try-it.spec.ts`.
+- [ ] Cổng `evon:ui-ux` không chạy (skill không có trong phiên); dùng lại `Button`, `Panel`, token sẵn có. Cần người xem bằng mắt trên trang thật.
+
+### Lệch kế hoạch
+- Nút Thử bấm tay, không tự chạy khi gõ (khác phase 03): ba nhóm đọc bảng collection / tệp Excel, không cần theo từng phím.
+- Kết quả cũ được đánh dấu "đã sửa form sau lần thử" thay vì xoá (`use-try-it.ts`).
+- Kết quả thêm ngày quét danh sách collection (Risk Assessment dòng 2).
 
 ## Success Criteria
 Kết quả Thử dịp lễ trùng danh sách trang `/season/<slug>` sau khi áp dụng (test so `seasonalCollections`); E2E 3 kịch bản xanh.
