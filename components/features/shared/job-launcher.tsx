@@ -90,7 +90,8 @@ export function JobLauncher({ type, payload, label, icon, variant, size, hint, d
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Button variant={variant} size={size} loading={requesting} disabled={running || reason !== undefined} onClick={() => void start()} title={reason}>
+      {/* From `sm` the button keeps its own width: in a flex column it would stretch to the progress panel / hint under it and jump when they appear or go. Under `sm` it fills the column (full-width buttons). */}
+      <Button className="sm:self-start" variant={variant} size={size} loading={requesting} disabled={running || reason !== undefined} onClick={() => void start()} title={reason}>
         {Icon && !requesting ? <Icon aria-hidden="true" /> : null}
         {label}
       </Button>
