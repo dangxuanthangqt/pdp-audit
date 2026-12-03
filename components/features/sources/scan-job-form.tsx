@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 import { useFollowedJob } from '@/components/jobs/use-followed-job';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
 import { createJob } from '@/components/features/shared/api-client';
@@ -13,10 +12,10 @@ import { RULES_INVALID_REASON } from '@/components/features/shared/rules-invalid
 import { useErrorText } from '@/components/features/shared/use-error-text';
 import { isHandle } from './handle';
 
-/** One label style for the fields and the checkbox (as the image-check form): text-sm medium, only as wide as its text. */
+/** One label style for the field (as the image-check form): text-sm medium, only as wide as its text. */
 const FIELD_LABEL = 'w-fit cursor-pointer text-sm font-medium text-foreground';
 
-/** Scan one collection by handle (or the live URL), online or offline. The typed handle stays in the box when the API fails. */
+/** Scan one collection by handle (or the live URL). The typed handle stays in the box when the API fails. */
 export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
   const t = useTranslations('sources.scan');
   const tJob = useTranslations('common.job');
@@ -26,7 +25,6 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
   // The rules-invalid reason arrives in the default locale (a page passes a plain string): show it in the UI language.
   const reason = disabledReason === RULES_INVALID_REASON ? tRules('invalidReason') : disabledReason;
   const [ref, setRef] = useState('');
-  const [offline, setOffline] = useState(false);
   const [invalid, setInvalid] = useState(false);
   const [pending, setPending] = useState(false);
   const { running, follow, panel } = useFollowedJob();
@@ -41,7 +39,7 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
     setInvalid(false);
     setPending(true);
     try {
-      const ticket = await createJob('scan', { handle, offline });
+      const ticket = await createJob('scan', { handle });
       follow(ticket.id);
       const id = String(ticket.id);
       toast({ title: ticket.existing ? tJob('attached', { id }) : t('queued', { id, handle }), variant: 'info' });
@@ -63,10 +61,6 @@ export function ScanJobForm({ disabledReason }: { disabledReason?: string }) {
         </div>
         {/* The controls sit level with the input (label height + gap above them from sm). */}
         <div className="flex items-center gap-3 sm:mt-[1.625rem]">
-          <div className="-ml-3 flex items-center md:h-10">
-            <Checkbox id="scan-offline" aria-label={t('offline')} checked={offline} onChange={(e) => setOffline(e.target.checked)} />
-            <label htmlFor="scan-offline" className={FIELD_LABEL}>{t('offline')}</label>
-          </div>
           <Button type="submit" variant="secondary" loading={pending} disabled={running || reason !== undefined} title={reason}>
             {pending ? null : <ScanSearch aria-hidden="true" />}
             {t('submit')}

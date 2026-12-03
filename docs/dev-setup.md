@@ -32,7 +32,7 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 | `npm run test:ported` | Every suite under `tests/unit` and `tests/parity`, including the ported Python tests. All of them pass since phase 09 (the last red ones were the 8 image-check tests); anything red is a regression |
 | `npm run check:port-map` | Proves each of the 249 pytest node ids in `tests/fixtures/golden/pytest-ids.txt` has exactly one ported Vitest test and that `tests/port-map.json` matches (exit 1 on missing, extra, duplicated or stale entries). Runs the ported files, so their red results are expected; only the mapping sets the exit code. CI runs it before `npm test` |
 | `npm run test:parity` | `tests/parity` only: the TypeScript checks against the Python golden results, see [Parity with Python](#parity-with-python) |
-| `npm run test:e2e` | Playwright E2E (`tests/e2e`, offline) |
+| `npm run test:e2e` | Playwright E2E (`tests/e2e`, no network) |
 | `npm run db:generate` | `drizzle-kit generate` after a schema change |
 | `npm run db:migrate` | Create / migrate the database file |
 | `npm run db:backup [-- --keep <n>]` | Back up the app database, see [Backup and restore](#backup-and-restore) |
@@ -164,7 +164,7 @@ Copy `.env.example` to `.env.local` (git-ignored). Next.js reads it itself; the 
 | `LOVEPOP_BASE_URL` (default `https://www.lovepop.com`) | Storefront origin for `lib/fetch` (staging or a local fake); read in `lib/fetch/fetch-config.ts` |
 | `CF_SECRET_HEADER_NAME`, `CF_SECRET_HEADER_VALUE` | Cloudflare bypass header issued by IT. Read by `PoliteClient` and sent only to the `LOVEPOP_BASE_URL` origin (https; plain http only to localhost). Either one empty = no header. Set but malformed (name not an HTTP token, value not printable ASCII / over 1024 characters) = `SecretHeaderConfigError` when the client is created, naming the variable and never echoing the value. Keep the value only in the git-ignored local env file; never commit or log it |
 | `CONSTRUCTOR_KEY` | Optional override of the Constructor.io fallback key, used only when a page shows none (`lib/fetch/fetch-config.ts`; Python `CONSTRUCTOR_KEY`) |
-| `CONSTRUCTOR_URL` | Optional: Constructor.io origin (default `https://ac.cnstrc.com`), e.g. a local stub to run an offline scan end to end without network. Read when `lib/fetch/fetch-config.ts` loads; the worker and the CLI load the local env files first (`lib/db/load-local-env-on-import.ts`). The Cloudflare secret header is never sent there |
+| `CONSTRUCTOR_URL` | Optional: Constructor.io origin (default `https://ac.cnstrc.com`), e.g. a local stub to run a scan or the E2E specs without network. Read when `lib/fetch/fetch-config.ts` loads; the worker and the CLI load the local env files first (`lib/db/load-local-env-on-import.ts`). The Cloudflare secret header is never sent there |
 | `PDP_BACKUP_KEEP` | Optional: how many backups of one kind to keep when a backup is written (default 10). Must be a whole number >= 1, else the backup fails (`lib/migrate/backup.ts`). `db:backup -- --keep <n>` overrides it for one run |
 | `PDP_COLLECTION_CHILDREN_FILE` | Retired: the manual bubble lists are the rule unit `shared/collection-children` in the database. If still set, it only causes a warning (logged once at start by the web app and the worker, and a notice on the data status) and is otherwise ignored; remove it from the local env file (`lib/rules/retired-children-env.ts`) |
 | `PDP_HOLIDAYS_OFFLINE` | Set to `1` to read only the built-in rule provider for the holiday calendar and skip Google, Hebcal and Nager.Date, so the `holidays` job runs with no network (`defaultProviders` in `lib/season/holiday-providers.ts`). Any other value means all four sources |
@@ -213,8 +213,8 @@ The Odoo upload is multipart, not JSON: it requires `Content-Length` (411) and a
 - Recovery happens once, at startup, after the lock is held: every job still `running` belonged to a dead worker and is failed (`worker restarted`). The poll loop never recovers anything, so a live job with a starved heartbeat timer is never failed.
 - Heartbeat every 10 s while a handler runs; `progress()` also writes `heartbeat_at`. If a heartbeat or progress update touches 0 rows (job failed externally), or the heartbeat fails 3 times in a row, the handler's `AbortSignal` fires (a single transient `SQLITE_BUSY` is logged and retried), `progress()` throws, and a result that cannot be saved is logged ("no longer running"), not dropped silently.
 - Stop signals: SIGINT, SIGTERM, SIGHUP and (Windows) SIGBREAK mark the running job `failed` ("stopped"), fire the handler's `AbortSignal`, release the lock and close the DB. A second signal exits immediately. The launcher asks for the same stop with an IPC message (`{type:'shutdown'}`, `worker/shutdown-message.ts`; logged "shutdown requested by the launcher, stopping"); the message never counts as a second signal, so a Windows Ctrl+C that reaches the worker both ways stops it once.
-- Job list API: `GET /api/jobs?status=<list>&limit=N` (1 to 200, default 50) answers `{jobs, server_now}`, newest first. `status` is one job status or a comma list (`running,queued`, which the job strip polls); an unknown value is a 400. There is no cancel endpoint: a running job ends by finishing, failing, or stopping the worker.
-- Scan progress: `scanCollection` takes an optional `onItem(detail, total)`; the scan handler (`worker/jobs/scan.ts`) calls `progress(done, total, JSON)` per PDP, so `jobs.progress_message` of a running **scan** is JSON `{v:1, handle, sku?, title?, source: cache|network, outcome: ok|html_error|flash_sale, done, errors, flash_sale, not_in_odoo}` (no migration: the column is plain text). Other job types keep plain strings; `lib/jobs/scan-progress-detail.ts` parses (and validates) the JSON, anything else is plain text. An offline scan (`--offline`) writes no per-product detail. Text messages written after the first PDP ("Running checks ...") repeat the PDP count instead of resetting the bar.
+- Job list API: `GET /api/jobs?status=<list>&limit=N` (1 to 200, default 50) answers `{jobs, server_now}`, newest first. `status` is one job status or a comma list (`running,queued`, which the job strip polls); an unknown value is a 400. `POST /api/jobs/:id/cancel` cancels a waiting job, or a running `catalog`/`scan`/`check`/`season`/`image-prepare` job (it stops at its next progress report): 200 `{job}`, 404 unknown id, 409 finished or not cancellable. Other running jobs end by finishing or failing (see `docs/decisions/job-cancel.md`).
+- Scan progress: `scanCollection` takes an optional `onItem(detail, total)`; the scan handler (`worker/jobs/scan.ts`) calls `progress(done, total, JSON)` per PDP, so `jobs.progress_message` of a running **scan** is JSON `{v:1, handle, sku?, title?, source: cache|network, outcome: ok|html_error|flash_sale, done, errors, flash_sale, not_in_odoo}` (no migration: the column is plain text). Other job types keep plain strings; `lib/jobs/scan-progress-detail.ts` parses (and validates) the JSON, anything else is plain text. Text messages written after the first PDP ("Running checks ...") repeat the PDP count instead of resetting the bar.
 - Add a job type: extend `JOB_TYPES` and register a handler in `worker/handler-registry.ts`.
 
 ## Command line
@@ -227,7 +227,6 @@ npm run cli -- status                                   # data freshness and sca
 npm run cli -- collections                              # refresh the collection list and home-page links
 npm run cli -- refresh-catalog -v                       # collection list + catalog index (all products, JSON only)
 npm run cli -- odoo                                     # load the current Odoo export, show counts
-npm run cli -- scan -c holiday-cards --offline          # scan one collection without any lovepop.com request
 npm run cli -- check -c holiday-cards --only price      # re-run the checks, no fetching
 npm run cli -- export -c holiday-cards -o out.xlsx      # Excel of one collection (no -c: all scanned collections)
 ```
@@ -239,7 +238,7 @@ npm run cli -- export -c holiday-cards -o out.xlsx      # Excel of one collectio
 | `refresh-catalog` | `-v` |
 | `status` | none |
 | `export` | `-c <collection>`, `-o <file>` (default `pdp-audit-<collection>.xlsx` or `pdp-audit-all.xlsx`) |
-| `scan` | `-c <collection>`, `--offline`, `--grid-id <id>`, `--no-pdp`, `--only price\|name\|desc`, `--all`, `-v` |
+| `scan` | `-c <collection>`, `--no-pdp`, `--only price\|name\|desc`, `--all`, `-v` |
 | `check` | `-c <collection>`, `--only price\|name\|desc`, `--all` (needs a scanned collection) |
 | `season` | `-o <occasion or slug>`, `-v` |
 | `image-status` | `-c <collection>`, `--no-bubbles` (reads only) |

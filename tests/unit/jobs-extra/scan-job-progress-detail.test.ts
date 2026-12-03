@@ -10,7 +10,7 @@ import { testJobDeps } from '../scan-extra/migrated-db-fixture';
 import { db, storefront } from '../scan/on-item-fixtures';
 import { exec } from '../../helpers/memory-db';
 
-const PAYLOAD = { handle: 'c', offline: false, gridId: null, fetchPdp: true, only: null };
+const PAYLOAD = { handle: 'c', fetchPdp: true, only: null };
 type Write = { current: number; total: number | null | undefined; message: string | null | undefined };
 
 /** `abortAtPdp`: the worker's signal fires while that PDP is being fetched. */

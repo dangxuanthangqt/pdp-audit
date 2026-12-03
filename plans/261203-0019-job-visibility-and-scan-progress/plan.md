@@ -29,7 +29,7 @@ App `pdp-audit-web/` (git root, `main`). Quét bộ sưu tập lớn (vd 7.703 s
 - Kiểm tay trên DB tạm, không gọi lovepop.com. Còn mở, kiểm tay sau này: quét live một bộ sưu tập lớn (7.703 sản phẩm). Hiện bị cấm vì sự cố Cloudflare 429. Chủ: user, khi được phép.
 - Lệch kế hoạch (chi tiết trong từng phase): poll limit 200, `server_now`, hook tách file, dialog biến thể queue-only, title 120/300.
 - Còn mở, chờ quyết định: `/sources` hiện cả thanh toàn cục lẫn ActiveJobs cho cùng job. Chủ: user (quyết định sản phẩm).
-- Còn mở, thiết kế: `membersOffline` không có chi tiết từng sản phẩm; không có API hủy (ngoài phạm vi).
+- Còn mở, thiết kế: `membersOffline` không có chi tiết từng sản phẩm; hủy job: xem plan `261203-0211-cancel-background-jobs`.
 - Còn mở, tùy chọn từ reviewer chưa làm: cờ dirty khi wake-up giữa lượt đọc, giới hạn sku, mặc định payload phía client, router trong ref, giả định PDP_TIMEZONE cùng host. Chủ: dev, làm khi đụng lại file.
 - Follow-up: `JobSnapshot` thêm `started_at` để panel trang bộ sưu tập có tốc độ/ETA. Chủ: dev.
 - Tester chưa có báo cáo bằng văn bản trong `plans/reports/` (chỉ có ảnh `tester-261203-job-visibility-*.png`). Chủ: tester, ghi báo cáo để lưu vết.
@@ -40,7 +40,7 @@ App `pdp-audit-web/` (git root, `main`). Quét bộ sưu tập lớn (vd 7.703 s
 - Không có file nào hai phase cùng sửa song song (làm tuần tự).
 
 ## Ngoài phạm vi
-Chạy job song song, đổi giới hạn 2 req/s, hủy job đang chạy, hủy job đang chờ (hiện chỉ có `GET /api/jobs/[id]`, không có API hủy), tùy chọn bỏ qua PDP, trang mới.
+Chạy job song song, đổi giới hạn 2 req/s, tùy chọn bỏ qua PDP, trang mới. Hủy job (đang chờ hoặc đang chạy) không làm ở plan này: xem plan `261203-0211-cancel-background-jobs`.
 
 ## Ghi chú giao nhau
 Sửa `components/shell/app-shell.tsx` (thêm 1 chỗ gắn) và thêm khóa vào `messages/{vi,en}/common.json` (`common.job.*`). Cả hai chỉ cộng thêm, không cần thứ tự với plan 261201-1558 (redesign) hay 261201-1739 (i18n); nếu redesign đang viết lại AppShell thì gắn thanh vào chỗ tương đương. Văn bản UI không có chữ "Python"/"1:1", không nhắc .bat hay "cửa sổ đen".

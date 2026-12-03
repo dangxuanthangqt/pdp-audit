@@ -135,7 +135,7 @@
       "button": "Huỷ lần chạy",
       "buttonLabel": "Huỷ lần chạy #{id}",
       "confirmTitle": "Huỷ lần chạy #{id}?",
-      "confirmBody": "“{name}” sẽ dừng sau vài giây. Dữ liệu đã đọc tới giờ vẫn được giữ; muốn có đủ kết quả thì phải chạy lại.",
+      "confirmBody": "“{name}” sẽ dừng ngay khi bước đang làm xong (có thể lâu hơn nếu đang chờ cửa hàng phản hồi). Dữ liệu đã đọc tới giờ vẫn được giữ; muốn có đủ kết quả thì phải chạy lại.",
       "confirmYes": "Huỷ lần chạy",
       "keep": "Giữ lại, cho chạy tiếp",
       "failed": "Không huỷ được lần chạy #{id}. Thử lại sau ít phút.",

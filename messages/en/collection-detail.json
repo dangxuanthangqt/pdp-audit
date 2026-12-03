@@ -7,7 +7,6 @@
   "actions": {
     "rescan": "Check collection again",
     "scan": "Check collection",
-    "scanOffline": "Check offline (from data already read)",
     "export": "Export Excel",
     "doneAllPass": "Done all Pass products ({shown})",
     "doneAllPassTitle": "{n, plural, one {Mark {shown} product in the whole collection Done?} other {Mark {shown} products in the whole collection Done?}}",
@@ -61,5 +60,5 @@
       "body": "{n, plural, one {{shown} product, read {at}. Press Check collection above to run the checks on each product.} other {{shown} products, read {at}. Press Check collection above to run the checks on each product.}}"
     }
   },
-  "actionsHint": "Check collection reads the collection's product list and each product page from lovepop.com, then grades the products against the rules. Check offline does the same without calling lovepop.com, using data already read."
+  "actionsHint": "Check collection reads the collection's product list and each product page from lovepop.com, then grades the products against the rules."
 }

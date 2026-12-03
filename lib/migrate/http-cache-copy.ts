@@ -1,5 +1,5 @@
 // Copies the Python tool's HTTP cache (`data/cache/http/<sha1[:2]>/<sha1>.gz`, same layout as lib/fetch/http-cache)
-// so offline scans of migrated collections do not ask lovepop.com again. Existing files are never overwritten. The
+// so scans of migrated collections do not ask lovepop.com again. Existing files are never overwritten. The
 // cache age is the file mtime, so the copy keeps it: a copied page must not look freshly fetched.
 
 import fs from 'node:fs';

@@ -27,7 +27,6 @@
   },
   "scan": {
     "label": "Kiểm tra collection (handle hoặc URL)",
-    "offline": "Offline (dùng dữ liệu đã đọc)",
     "submit": "Kiểm tra",
     "invalidHandle": "Nhập handle collection (ví dụ holiday-card-packs) hoặc URL collection trên lovepop.com.",
     "queued": "Đã xếp lần chạy kiểm tra #{id}: {handle}",
@@ -120,7 +119,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com đang chặn công cụ (HTTP 429)",
     "viewLog": "Xem log",
-    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra online sẽ thất bại; dùng kiểm tra offline hoặc đợi rồi thử lại."
+    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra lúc này sẽ thất bại; đợi rồi thử lại."
   },
   "odooData": {
     "title": "Dữ liệu Odoo đã nạp",

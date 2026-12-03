@@ -63,10 +63,10 @@ describe('JobLauncher', () => {
   it('queues the job, shows its progress, and refreshes the page when it ends', async () => {
     const polls = [JOB_RUNNING, JOB_DONE];
     const api = mockFetch({ 'POST /api/jobs': { body: { id: 7 } }, 'GET /api/jobs/7': () => ({ body: polls.shift() ?? JOB_DONE }) });
-    renderPageUi(h(JobLauncher, { type: 'scan', payload: { handle: 'holiday-card-packs', offline: true }, label: 'Kiểm tra collection' }));
+    renderPageUi(h(JobLauncher, { type: 'scan', payload: { handle: 'holiday-card-packs' }, label: 'Kiểm tra collection' }));
     const button = screen.getByRole('button', { name: 'Kiểm tra collection' });
     await userEvent.click(button);
-    expect(api.callsTo('POST', '/api/jobs')[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
+    expect(api.callsTo('POST', '/api/jobs')[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs' } });
     expect(await screen.findByText(/Đã xếp lần chạy #7/)).toBeTruthy();
     expect(button).toHaveProperty('disabled', true); // no second job while this one runs
     await waitFor(() => expect(router.refresh).toHaveBeenCalled(), { timeout: 5000 });
@@ -144,15 +144,14 @@ describe('Odoo upload form', () => {
 });
 
 describe('Scan form', () => {
-  it('accepts a handle or a collection URL, queues a scan with the offline flag, and keeps the input on failure', async () => {
+  it('accepts a handle or a collection URL, queues a scan, and keeps the input on failure', async () => {
     const api = mockFetch({ 'POST /api/jobs': { status: 500, body: { error: 'no worker' } } });
     renderPageUi(h(ScanJobForm));
     const input = screen.getByRole('textbox', { name: /Kiểm tra collection/ });
     await userEvent.type(input, 'https://www.lovepop.com/collections/holiday-card-packs?page=2');
-    await userEvent.click(screen.getByRole('checkbox', { name: /Offline/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     expect(await screen.findByText('no worker')).toBeTruthy();
-    expect(api.calls[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs', offline: true } });
+    expect(api.calls[0]!.body).toEqual({ type: 'scan', payload: { handle: 'holiday-card-packs' } });
     expect((input as HTMLInputElement).value).toContain('holiday-card-packs');
   });
 

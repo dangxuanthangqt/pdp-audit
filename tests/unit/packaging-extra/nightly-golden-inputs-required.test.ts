@@ -1,7 +1,7 @@
 // The golden-data suites skip when their inputs are absent (CI, fresh clones): right for `npm test`, wrong for the
 // nightly job, whose only purpose is to run them. With PDP_REQUIRE_LARGE=1 (set by .github/workflows/nightly.yml) this
 // suite FAILS and lists every missing input, so a nightly run can never turn green by skipping everything.
-// Inputs = what each skipping suite checks: tests/parity/{parity-full,spelling-unknown}, scan-extra/offline-scan-parity,
+// Inputs = what each skipping suite checks: tests/parity/{parity-full,spelling-unknown},
 // fetch-extra/html-golden-parity, sources-extra/odoo-golden-parity and the PARITY_PYTHON_DB suites (excel-shape,
 // listing-golden-parity, python-db-fingerprints, migrate-golden-db, packaging-extra/compare-with-python).
 import fs from 'node:fs';

@@ -15,7 +15,7 @@ export const MAX_REQUESTS_PER_SECOND = 2.0;
 /**
  * Collection pages render their product grid from Constructor.io. The page HTML names the collection and the public
  * browser key; the key below is only the fallback when a page shows none (same value as Python `CONSTRUCTOR_KEY`).
- * Env CONSTRUCTOR_URL moves the origin (a local stub for an offline scan); it is read when this module loads.
+ * Env CONSTRUCTOR_URL moves the origin (a local stub for a scan or an E2E run without network); it is read when this module loads.
  */
 export const CONSTRUCTOR_URL = process.env.CONSTRUCTOR_URL?.trim() || 'https://ac.cnstrc.com';
 export const constructorKeyFallback = (): string => process.env.CONSTRUCTOR_KEY?.trim() || 'key_D53keJMnb9agdOxE';

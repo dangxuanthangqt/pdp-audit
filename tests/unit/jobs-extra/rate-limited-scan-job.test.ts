@@ -37,7 +37,7 @@ function site() {
 }
 
 async function scanJob(h: DbHandle, storefront: () => Storefront) {
-  const id = enqueueJob(h.db, { type: 'scan', payload: { handle: 'c', offline: false, gridId: null, fetchPdp: true, only: null } });
+  const id = enqueueJob(h.db, { type: 'scan', payload: { handle: 'c', fetchPdp: true, only: null } });
   await createWorker({ handle: h, handlers: { scan: makeScanJob(testJobDeps(storefront)) }, pollMs: 5, heartbeatMs: 60_000, log: () => undefined }).tick();
   return getJob(h.db, id)!;
 }

@@ -45,8 +45,8 @@ describe('GlobalJobStrip', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/jobs?status=running,queued&limit=200', expect.anything());
     const items = screen.getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toEqual([
-      'Quét collectionvalentines-dayĐang chạy · 120/600Đã chạy 10 phútCòn khoảng 40 phút',
-      'Check lại collectionlaterĐang chờ',
+      'Quét collectionvalentines-dayĐang chạy · 120/600Đã chạy 10 phútCòn khoảng 40 phútHuỷ lần chạy',
+      'Check lại collectionlaterĐang chờHuỷ lần chạy',
     ]);
     expect(screen.getByRole('link', { name: /valentines-day/ }).getAttribute('href')).toBe('/collections/valentines-day');
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('120');
@@ -112,7 +112,7 @@ describe('GlobalJobStrip clock and polling', () => {
     vi.stubGlobal('fetch', fetchMock);
     renderUi(h(GlobalJobStrip));
     await poll(0);
-    expect(screen.getByRole('listitem').textContent).toBe('Quét collectionvalentines-dayĐang chạy · 120/600Đã chạy 10 phútCòn khoảng 40 phút');
+    expect(screen.getByRole('listitem').textContent).toBe('Quét collectionvalentines-dayĐang chạy · 120/600Đã chạy 10 phútCòn khoảng 40 phútHuỷ lần chạy');
   });
 
   it('reads every 2 s while a job is unfinished and every 10 s while there is none', async () => {

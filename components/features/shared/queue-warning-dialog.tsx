@@ -1,6 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { CancelJobButton } from '@/components/shell/cancel-job-button';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPrimitive, DialogTitle, useRestoreFocus } from '@/components/ui/dialog';
 import { dialogDescriptionClasses, dialogFooterClasses, dialogPanelClasses, dialogPositionClasses, dialogTitleClasses } from '@/components/ui/dialog-classes';
@@ -23,13 +25,18 @@ interface QueueWarningDialogProps {
   onConfirm: () => void;
 }
 
-/** Shown before a job is created while others are unfinished: the running job (count, ETA) and how many wait, then Hủy / Xếp hàng. */
+/**
+ * Shown before a job is created while others are unfinished: the running job (count, ETA) with a button to cancel it, and how many
+ * wait, then Hủy / Xếp hàng. A cancelled running job shows "Đang dừng…" in place of the button (the list here is a snapshot).
+ */
 export function QueueWarningDialog({ open, onOpenChange, ahead, label, nowMs, onConfirm }: QueueWarningDialogProps) {
   const t = useTranslations('common.job');
   const tActions = useTranslations('common.actions');
   const tDuration = useTranslations('sources.duration');
   const restoreFocus = useRestoreFocus();
+  const [cancelledIds, setCancelledIds] = useState<readonly number[]>([]);
   const running = ahead.find((job) => job.status === 'running');
+  const stopping = running !== undefined && cancelledIds.includes(running.id);
   const queued = ahead.length - (running ? 1 : 0);
   const duration = (seconds: number) => {
     const { unit, values } = durationParts(seconds);
@@ -49,21 +56,26 @@ export function QueueWarningDialog({ open, onOpenChange, ahead, label, nowMs, on
           <DialogTitle className={dialogTitleClasses}>{t('queueWarning.title')}</DialogTitle>
           <DialogDescription className={dialogDescriptionClasses}>{running ? t('queueWarning.intro') : t('queueWarning.introQueued')}</DialogDescription>
           {running ? (
-            <div className="mt-3 flex flex-col gap-1 rounded-md bg-item-hover px-3 py-2.5 text-sm">
-              <p className="flex flex-wrap items-baseline gap-x-2 font-medium text-heading">
-                <span className="num text-muted-foreground">#{running.id}</span>
-                <span>{key ? t(`type.${key}`) : running.type}</span>
-                {handle ? <span className="font-normal wrap-anywhere text-muted-foreground">{handle}</span> : null}
-              </p>
-              <p className="num flex flex-wrap gap-x-3 text-muted-foreground">
-                <span>
-                  {total !== null && total > 0
-                    ? t('progressText', { status: t('status.running'), current: formatInteger(running.progress_current), total: formatInteger(total) })
-                    : t('status.running')}
-                </span>
-                {elapsed !== null ? <span>{t('strip.elapsed', { duration: duration(elapsed) })}</span> : null}
-                {eta !== null ? <span>{t('strip.eta', { duration: duration(eta) })}</span> : null}
-              </p>
+            <div className="mt-3 flex items-start justify-between gap-3 rounded-md bg-item-hover px-3 py-2.5 text-sm">
+              <div className="flex min-w-0 flex-col gap-1">
+                <p className="flex flex-wrap items-baseline gap-x-2 font-medium text-heading">
+                  <span className="num text-muted-foreground">#{running.id}</span>
+                  <span>{key ? t(`type.${key}`) : running.type}</span>
+                  {handle ? <span className="font-normal wrap-anywhere text-muted-foreground">{handle}</span> : null}
+                </p>
+                <p className="num flex flex-wrap gap-x-3 text-muted-foreground">
+                  <span>
+                    {stopping
+                      ? t('stopping')
+                      : total !== null && total > 0
+                        ? t('progressText', { status: t('status.running'), current: formatInteger(running.progress_current), total: formatInteger(total) })
+                        : t('status.running')}
+                  </span>
+                  {elapsed !== null && !stopping ? <span>{t('strip.elapsed', { duration: duration(elapsed) })}</span> : null}
+                  {eta !== null && !stopping ? <span>{t('strip.eta', { duration: duration(eta) })}</span> : null}
+                </p>
+              </div>
+              {stopping ? null : <CancelJobButton job={running} onCancelled={(job) => setCancelledIds((ids) => [...ids, job.id])} className="shrink-0" />}
             </div>
           ) : null}
           {queued > 0 ? <p className="mt-3 text-sm/6 text-muted-foreground">{t(running ? 'queueWarning.queuedAhead' : 'queueWarning.queuedOnly', { n: queued, shown: formatInteger(queued) })}</p> : null}

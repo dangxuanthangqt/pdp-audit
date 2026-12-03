@@ -2,18 +2,18 @@
 // queue refuses a second job with the same payload), cancelled when the draft is discarded. The job type is not in
 // POST /api/jobs and is not a checking job (it runs the CANDIDATE rules, not the stored ones), so nothing else queues it.
 
-import { and, eq, inArray } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import type { AppDb, DbHandle } from '@/lib/db/client';
-import { jobs } from '@/lib/db/schema/jobs';
 import { ruleDrafts } from '@/lib/db/schema/rule-drafts';
-import { nowIso } from '@/lib/db/time';
+import { JOB_CANCELLED } from '@/lib/jobs/cancellable';
+import { cancelJobRow } from '@/lib/jobs/cancel-job';
 import { enqueueUnique } from '@/lib/jobs/enqueue';
 import { IMPACT_CODES, type ImpactView } from './impact-state';
 import type { RuleDraft } from './rule-drafts-store';
 
 
 export const IMPACT_JOB_TYPE = 'rules-impact';
-export const IMPACT_CANCELLED = 'cancelled';
+export const IMPACT_CANCELLED = JOB_CANCELLED;
 
 /** Queue the impact job of an open draft and remember it on the draft; returns the job id. */
 export function queueImpactJob(h: DbHandle, draftId: number, createdBy: string | null = 'web'): number {
@@ -68,9 +68,5 @@ export function requeueUnmeasured(h: DbHandle, draft: Pick<RuleDraft, 'id' | 'st
 export function cancelImpactJob(db: Pick<AppDb, 'select' | 'update'>, draftId: number): void {
   const row = db.select({ jobId: ruleDrafts.impactJobId }).from(ruleDrafts).where(eq(ruleDrafts.id, draftId)).get();
   if (row?.jobId == null) return;
-  db
-    .update(jobs)
-    .set({ status: 'failed', finishedAt: nowIso(), error: IMPACT_CANCELLED })
-    .where(and(eq(jobs.id, row.jobId), inArray(jobs.status, ['queued', 'running'])))
-    .run();
+  cancelJobRow(db, row.jobId, [IMPACT_JOB_TYPE]);
 }

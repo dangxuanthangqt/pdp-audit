@@ -6,6 +6,7 @@ import { ScrollFadeRegion } from '@/components/features/image-check/scroll-fade-
 import { TABLE_TH } from '@/components/features/image-check/image-check-table-classes';
 import { JobStatusBadge } from './job-status-badge';
 import { formatInteger } from '@/i18n/format-integer';
+import { isCancelledJob } from '@/lib/jobs/cancellable';
 import { parseProgressDetail } from '@/lib/jobs/scan-progress-detail';
 import type { JobItem } from './load-sources';
 
@@ -76,7 +77,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
                 <tr key={j.id} className="border-b border-border align-top last:border-b-0">
                   <td className={PIN_TD}>{j.id}</td>
                   <td className={TD}>{typeName(j.type)}</td>
-                  <td className={TD}><JobStatusBadge status={j.status} /></td>
+                  <td className={TD}><JobStatusBadge status={j.status} error={j.error} /></td>
                   <td className={`${TD} min-w-32 text-xs`}>
                     {j.progress_total ? <span className="num whitespace-nowrap">{n(j.progress_current)}/{n(j.progress_total)}</span> : null}
                     {j.progress_message ? progressMessage(j.progress_message) : null}
@@ -84,7 +85,7 @@ export function JobHistory({ jobs }: { jobs: readonly JobItem[] }) {
                   <td className={`num ${TD} text-xs whitespace-nowrap`}>{formatTimestamp(j.created_at)}</td>
                   <td className={`${TD} text-xs whitespace-nowrap`}>{runTime(j)}</td>
                   <td className={`${TD} max-w-xs min-w-44 text-xs`}><JobResultBlock result={j.result} collapsed /></td>
-                  <td lang="en" className={`${TD} max-w-xs min-w-36 text-xs wrap-anywhere text-status-fail`}>{j.error ?? ''}</td>
+                  <td lang="en" className={`${TD} max-w-xs min-w-36 text-xs wrap-anywhere text-status-fail`}>{isCancelledJob(j) ? '' : (j.error ?? '')}</td>
                 </tr>
               ))}
             </tbody>

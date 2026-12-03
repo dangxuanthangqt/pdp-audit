@@ -17,11 +17,14 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> => type
  * import: it carries the handle check). A key counts as "the same" only when the stored value is this default.
  */
 const DEFAULTS: Record<string, Record<string, unknown>> = {
-  scan: { offline: false, gridId: null, fetchPdp: true, only: null },
+  scan: { fetchPdp: true, only: null },
   check: { only: null },
   catalog: { collectionsOnly: false },
   'odoo-load': { force: false, upload: null },
 };
+
+/** Keys a scan job queued before offline scans were removed may still carry, at the value they had by default. */
+const REMOVED_SCAN_KEYS: Record<string, unknown> = { offline: false, gridId: null };
 
 /**
  * True when the server would answer the request with 409 and attach to `job` instead of queueing a new one: same type, and
@@ -33,7 +36,10 @@ function isSameRequest(job: ActiveJob, type: string, payload: Record<string, unk
   const defaults = DEFAULTS[type] ?? {};
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   const keys = new Set([...Object.keys(stored), ...Object.keys(payload)]);
-  return [...keys].every((key) => same(stored[key], key in payload ? payload[key] : defaults[key]));
+  return [...keys].every((key) => {
+    if (type === 'scan' && key in REMOVED_SCAN_KEYS && !(key in payload) && same(stored[key], REMOVED_SCAN_KEYS[key])) return true;
+    return same(stored[key], key in payload ? payload[key] : defaults[key]);
+  });
 }
 
 /**

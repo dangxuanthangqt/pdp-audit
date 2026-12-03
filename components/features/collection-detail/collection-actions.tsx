@@ -22,15 +22,14 @@ interface CollectionActionsProps {
 }
 
 /**
- * Header actions: rescan (online / offline with the cache) and the Excel export. Under `sm` each button takes the full
+ * Header actions: rescan and the Excel export. Under `sm` each button takes the full
  * width (no lone wrapped button; PageHeader gives its action slot the full width under sm); from `sm` they sit on one row. "Done mọi sản phẩm PASS" lives in the listing tool row.
  */
 export function CollectionActions({ handle, scanned, exportHref, jobDisabledReason, attachJobId }: CollectionActionsProps) {
   const t = useTranslations('collectionDetail.actions');
   return (
     <div className="grid w-full grid-cols-1 items-start gap-2 sm:flex sm:w-auto sm:flex-nowrap">
-      <JobLauncher type="scan" payload={{ handle, offline: false }} label={scanned ? t('rescan') : t('scan')} icon="refresh" disabledReason={jobDisabledReason} attachJobId={attachJobId} />
-      <JobLauncher type="scan" payload={{ handle, offline: true }} label={t('scanOffline')} icon="offline" variant="secondary" disabledReason={jobDisabledReason} />
+      <JobLauncher type="scan" payload={{ handle }} label={scanned ? t('rescan') : t('scan')} icon="refresh" disabledReason={jobDisabledReason} attachJobId={attachJobId} />
       <ExcelDownloadLink href={exportHref} label={t('export')} />
     </div>
   );

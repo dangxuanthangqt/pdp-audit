@@ -12,7 +12,6 @@
     "step1": "<b>Bước 1 · Nạp file Odoo mới nhất.</b> Ở <b>Nguồn dữ liệu · Lần chạy</b>, kéo file Odoo .xlsx vào khung <b>File Odoo</b>, bấm <b>Tải lên và kiểm tra</b> rồi chờ <b>Hoàn tất</b>. File mới thay toàn bộ dữ liệu Odoo cũ, nên luôn dùng bản xuất đầy đủ.",
     "step1b": "Dashboard báo <b>Sản phẩm trên site: chưa có dữ liệu</b> (lần đầu dùng) hoặc <b>Sản phẩm trên site: … (đã cũ)</b> thì bấm <b>Làm mới sản phẩm trên site</b>, ở trang Nguồn dữ liệu · Lần chạy hoặc ngay cạnh đó trên Dashboard.",
     "step2": "<b>Bước 2 · Kiểm tra collection.</b> Mở collection từ <b>Collections</b> (hoặc dán link vào ô <b>Mở collection theo URL hoặc handle</b> ở đầu trang), bấm <b>Kiểm tra collection</b> hoặc <b>Kiểm tra lại collection</b>. Mỗi sản phẩm mất khoảng 1 giây; trang tự cập nhật khi xong.",
-    "step2b": "Khi lovepop.com đang chặn, dùng <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b>: kiểm tra bằng dữ liệu đã tải, không mở lại trang trên lovepop.com.",
     "step3": "<b>Bước 3 · Review.</b> Ở mỗi dòng check, chọn <b>Ổn</b>, <b>Cần sửa</b> hoặc <b>Đã sửa</b> ở cột <b>Review</b>, ghi chú nếu cần (tự lưu). Review nhiều dòng: tích ô đầu dòng rồi bấm nút trên thanh hiện ra, ví dụ <b>Review: Ổn (5 dòng)</b>.",
     "step3b": "Bật <b>Chỉ sản phẩm có vấn đề</b> để lọc bớt. Nếu quy tắc sai chứ không phải sản phẩm sai, mở trang sản phẩm và tích <b>Quy tắc sai</b> ở dòng đó.",
     "step4": "<b>Bước 4 · Done.</b> Xem xong sản phẩm thì bấm <b>Done</b>; sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại. Bấm nhầm thì bật <b>Hiện sản phẩm đã Done</b> rồi bấm <b>Hoàn tác Done</b>. <b>Done mọi sản phẩm PASS</b> đánh dấu một lần mọi sản phẩm không có vấn đề và không có dòng <b>Cần sửa</b>.",
@@ -78,7 +77,7 @@
     "action": "Làm",
     "blocked": {
       "seen": "băng <b>lovepop.com đang chặn công cụ (HTTP 429)</b> ở đầu trang (lần chặn gần nhất chưa quá 1 giờ).",
-      "action": "kiểm tra online lúc này sẽ thất bại; kiểm tra bằng dữ liệu đã tải: tích ô <b>Offline (dùng dữ liệu đã đọc)</b> cạnh nút <b>Kiểm tra</b> ở Nguồn dữ liệu · Lần chạy, hoặc bấm <b>Kiểm tra offline (dùng dữ liệu đã đọc)</b> trong một collection. Hoặc đợi rồi thử lại, và đừng kiểm tra online từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
+      "action": "kiểm tra lúc này sẽ thất bại; đợi rồi thử lại, và đừng kiểm tra từ công cụ khác cùng lúc. Chặn kéo dài thì bấm <b>Xem log</b>, rồi <b>Tải log để gửi IT</b>."
     },
     "jobQueued": {
       "seen": "lần chạy đứng mãi ở <b>Đang chờ</b>.",

@@ -12,7 +12,7 @@
     "ageHolidays": "Lần cuối app lấy ngày các dịp lễ từ lịch trên mạng.",
     "rulesModified": "Lần gần nhất quy tắc được thay đổi.",
     "newOdooValues": "Băng vàng chỉ hiện khi lần nạp Odoo gặp giá trị mới mà quy tắc chưa biết (ví dụ một license mới). Hiện tối đa 3 câu, mỗi câu nói giá trị nào và bao nhiêu sản phẩm đang có.",
-    "jobStrip": "Khi có lần chạy đang chạy hoặc đang chờ, một thẻ hiện ở đầu nội dung của mọi trang, không riêng Dashboard: loại lần chạy, collection, số đã xong trên tổng, thời gian đã chạy và còn lại, dòng sản phẩm đang xử lý cùng bộ đếm. Tải lại trang vẫn thấy. Lần chạy xong thì trang tự tải lại số mới và thẻ biến mất.",
+    "jobStrip": "Khi có lần chạy đang chạy hoặc đang chờ, một thẻ hiện ở đầu nội dung của mọi trang, không riêng Dashboard: loại lần chạy, collection, số đã xong trên tổng, thời gian đã chạy và còn lại, dòng sản phẩm đang xử lý cùng bộ đếm. Tải lại trang vẫn thấy. Lần chạy xong thì trang tự tải lại số mới và thẻ biến mất. Mỗi dòng có nút <b>Huỷ lần chạy</b> khi lần chạy đó huỷ được.",
     "health": "Toàn cảnh mọi sản phẩm đã có kết quả kiểm tra: số lớn là tổng, thanh màu chia tổng đó thành 4 nhóm, vòng tròn bên phải là phần trăm không cần xử lý.",
     "reviewTiles": "Bốn ô cạnh Tình trạng kiểm tra đếm kết quả review và Done: <b>Ổn</b>, <b>Đã sửa</b>, <b>Cần sửa</b>, sản phẩm đã Done.",
     "heatmap": "Tối đa 8 ô, mỗi ô một collection đang bán đã kiểm tra, xếp theo tỉ lệ sản phẩm có lỗi cao nhất trước. Màu càng đậm, tỉ lệ càng cao.",

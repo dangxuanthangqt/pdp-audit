@@ -45,7 +45,7 @@ describe('a rescan after Done', () => {
     const list = [{ ...asStored(penguin, '24.00'), title: 'Holiday Penguin Plushpop Card (new)' }, asStored(moose, '30.00'), shopProduct('tree', 'LP16003')];
     markDone(h, penguin);
     const run = async () => {
-      const id = enqueueJob(h.db, { type: 'scan', payload: { handle: 'xmas', offline: false, gridId: null, fetchPdp: true, only: null } });
+      const id = enqueueJob(h.db, { type: 'scan', payload: { handle: 'xmas', fetchPdp: true, only: null } });
       await createWorker({ handle: h, handlers: { scan: makeScanJob(testJobDeps(storefront(list))) }, pollMs: 5, heartbeatMs: 60_000, log: () => undefined }).tick();
       return getJob(h.db, id)!;
     };

@@ -48,7 +48,6 @@ export const COLLECTION_DETAIL_GUIDE_SCREEN: GuideScreenSpec = {
   controls: [
     { id: 'readMembers', label: { key: 'collectionDetail.members.read' } },
     { id: 'scanButton', label: { key: 'collectionDetail.actions.rescan' } },
-    { id: 'scanOffline', label: { key: 'collectionDetail.actions.scanOffline' } },
     { id: 'jobProgress' },
     { id: 'queueWarning' },
     { id: 'exportButton', label: { key: 'collectionDetail.actions.export' } },

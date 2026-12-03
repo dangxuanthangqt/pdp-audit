@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarSync, Database, RefreshCw, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
+import { CalendarSync, Database, RefreshCw, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useFollowedJob } from '@/components/jobs/use-followed-job';
@@ -17,7 +17,7 @@ import { useErrorText } from './use-error-text';
  * Icons are chosen by name: a Server Component page cannot pass a component (a function) to this Client Component,
  * only plain values cross the server/client boundary.
  */
-const ICONS = { refresh: RefreshCw, offline: WifiOff, catalog: Database, calendar: CalendarSync, access: ShieldCheck } satisfies Record<string, LucideIcon>;
+const ICONS = { refresh: RefreshCw, catalog: Database, calendar: CalendarSync, access: ShieldCheck } satisfies Record<string, LucideIcon>;
 export type JobIconName = keyof typeof ICONS;
 
 interface JobLauncherProps {

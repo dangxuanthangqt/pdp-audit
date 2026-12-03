@@ -7,7 +7,6 @@
   "actions": {
     "rescan": "Kiểm tra lại collection",
     "scan": "Kiểm tra collection",
-    "scanOffline": "Kiểm tra offline (dùng dữ liệu đã đọc)",
     "export": "Xuất Excel",
     "doneAllPass": "Done mọi sản phẩm PASS ({shown})",
     "doneAllPassTitle": "{n, plural, other {Đánh dấu Done {shown} sản phẩm của cả collection?}}",
@@ -61,5 +60,5 @@
       "body": "{n, plural, other {{shown} sản phẩm, đọc lúc {at}. Bấm Kiểm tra collection ở trên để chấm điểm từng sản phẩm.}}"
     }
   },
-  "actionsHint": "Kiểm tra collection: đọc danh sách và từng trang sản phẩm của collection từ lovepop.com rồi chấm điểm theo quy tắc. Kiểm tra offline: làm như vậy nhưng không gọi lovepop.com, dùng dữ liệu đã đọc."
+  "actionsHint": "Kiểm tra collection: đọc danh sách và từng trang sản phẩm của collection từ lovepop.com rồi chấm điểm theo quy tắc."
 }

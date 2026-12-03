@@ -16,7 +16,8 @@ import { ensureOdooLoaded } from '@/lib/scan/odoo-sources';
 import { uploadsDir } from '@/lib/scan/odoo-upload-paths';
 import { createWorker } from '@/worker/index';
 import { makeOdooLoadJob } from '@/worker/jobs/odoo-load';
-import { makeScanJob } from '@/worker/jobs/scan';
+import { makeMembersJob } from '@/worker/jobs/members';
+import { makeCheckJob } from '@/worker/jobs/scan';
 import { GOLDEN_DIR } from '../../helpers/golden-fixtures';
 import { FakeOdoo } from '../../helpers/builders';
 import { all, openMemoryDb, tmpPathFixture } from '../../helpers/memory-db';
@@ -105,10 +106,13 @@ it('odoo_products, every other table and the check results are identical with th
     await loadOdoo(h, recordsSource(records.slice(0, 20), 'first.xlsx'), { recordValues: hook() }); // baseline
     await loadOdoo(h, recordsSource(records, 'second.xlsx'), { recordValues: hook() }); // new values recorded
     h.db.transaction((tx) => inputs.forEach((r) => insertPythonProduct(tx, r.product)));
-    const id = enqueueJob(h.db, { type: 'scan', payload: { handle: 'holiday-card-packs', offline: true, gridId: null, fetchPdp: true, only: null } });
-    const scan = makeScanJob(testJobDeps(() => countingStorefront(inputs.map((r) => r.handle)).sf));
-    await createWorker({ handle: h, handlers: { scan }, pollMs: 5, heartbeatMs: 60_000, log: () => undefined }).tick();
-    expect(getJob(h.db, id)).toMatchObject({ status: 'done', error: null });
+    const jobDeps = testJobDeps(() => countingStorefront(inputs.map((r) => r.handle)).sf);
+    const worker = createWorker({ handle: h, handlers: { members: makeMembersJob(jobDeps), check: makeCheckJob(jobDeps) }, pollMs: 5, heartbeatMs: 60_000, log: () => undefined });
+    for (const type of ['members', 'check'] as const) { // the list from the grid, then the checks over it
+      const id = enqueueJob(h.db, { type, payload: { handle: 'holiday-card-packs' } });
+      await worker.tick();
+      expect(getJob(h.db, id)).toMatchObject({ status: 'done', error: null });
+    }
     return h;
   };
   const on = await build(true);

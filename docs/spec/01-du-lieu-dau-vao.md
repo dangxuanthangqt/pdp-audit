@@ -41,46 +41,9 @@ app.
 **Sản phẩm của một bộ sưu tập** là danh sách khách thấy trên trang bộ sưu tập (lưới sản phẩm theo đúng thứ tự trên trang),
 cộng thêm các sản phẩm có trong bộ sưu tập Shopify mà không hiện trên lưới. Không đọc được lưới thì dùng danh sách Shopify.
 Mỗi sản phẩm được ghi nhận nguồn: có ở cả hai, chỉ trên lưới, hoặc chỉ trong bộ sưu tập Shopify (hai trường hợp sau được
-báo là lệch). Bộ sưu tập có thể **quét offline** khi lovepop.com đang chặn: danh sách lấy từ lưới, dữ liệu sản phẩm lấy
-từ danh sách toàn bộ sản phẩm đã có, không gửi request nào tới lovepop.com; sản phẩm trên lưới mà chưa có trong danh sách
-bị bỏ và báo `<handle>: on the live grid but not in the local catalog index`; huy hiệu Flash Sale không được đọc lại.
-
-### 2.2 Trường dữ liệu của một sản phẩm và cách xác định
-
-Mỗi sản phẩm có thể có nhiều variant; **chỉ variant đầu tiên** được dùng cho SKU và giá.
-
-| Trường | Cách xác định | Dùng ở |
-|---|---|---|
-| SKU | SKU của variant đầu, bỏ khoảng trắng hai đầu; rỗng nghĩa là không có SKU | ghép Odoo; tuổi SKU |
-| Tiêu đề | tiêu đề trên web | mọi mục tên; giá (tên bản quyền kèm ™/®, từ khóa biến thể, cỡ pack) |
-| Giá bán trên web | giá variant đầu; **bằng 0 hoặc trống nghĩa là không có giá** | mục giá, so nhóm cùng loại |
-| Giá gạch ngang (compare-at) | như trên; trống khi không giảm giá | `odoo_compare_at` |
-| Số variant | số variant của sản phẩm | `price`: nhiều hơn 1 là `MANUAL` `Unexpected multiple variants` |
-| Mô tả | nội dung mô tả bỏ định dạng, mỗi đoạn một dòng, bỏ dòng trống | giá (câu về Plushpop tháo rời, từ khóa Light-Up / Music and Lights), D1, D2, D3 |
-| `Cover` / `Inside` | phần sau dấu `:` của dòng **đầu tiên** bắt đầu bằng `Cover:` / `Inside:` (không phân biệt hoa thường); không có dòng đó là thiếu. Dòng có nhãn mà nội dung trống cũng tính là thiếu | D2 |
-| Ảnh | danh sách ảnh của sản phẩm | kiểm tra ảnh |
-| Metafield `license_property` | khai báo bản quyền trên trang sản phẩm | `price_signals` |
-| Flash Sale | xem 2.3 | các mục giá |
-
-Giá lấy ở dạng thập phân; chỉ giá lớn hơn 0 được tính. Một sản phẩm trên web có định dạng dữ liệu lạ bị bỏ qua và báo,
-không làm hỏng cả lần quét.
-
-### 2.3 Flash Sale
-
-Sản phẩm **đang Flash Sale** khi trang sản phẩm hiện huy hiệu Flash Sale ở khu vực sản phẩm chính (huy hiệu của sản phẩm
-gợi ý bên dưới không tính). Tag "Q4 Seasonal Flash Sale" không đáng tin (có sản phẩm gắn tag mà không có huy hiệu và
-ngược lại), nên không dùng. Giá Flash Sale không có quy tắc (Vi, 2026-11-12) và không có trong Odoo.
-
-Flash Sale có ba trạng thái:
-
-| Trạng thái | Nghĩa | Hệ quả |
-|---|---|---|
-| Có | đã đọc trang sản phẩm và thấy huy hiệu | cả 5 mục giá `SKIPPED` với `Flash Sale – price not checked`; sản phẩm không được tính vào nhóm cùng loại. Thứ tự ưu tiên: "không audit" trước, rồi Flash Sale, rồi "không có trong Odoo" |
-| Không | đã đọc trang sản phẩm, không có huy hiệu | kiểm tra giá bình thường |
-| Chưa biết | chưa đọc trang sản phẩm | nếu giá trên web khác `retail_price` của Odoo, các mục `price`, `odoo_retail`, `odoo_compare_at` đang `FAIL` hoặc `MANUAL` được chuyển thành `MANUAL` và `reason` nối thêm ` (Flash Sale status unknown – PDP page not fetched)`. Giá khớp Odoo thì giữ nguyên |
-
+báo là lệch).
 "Chưa biết" chỉ xảy ra với sản phẩm chưa từng được đọc trang sản phẩm: sản phẩm mới chỉ có trong danh sách toàn bộ sản
-phẩm, hoặc lần quét chọn bỏ qua trang sản phẩm. Lần quét offline và lần đọc trang bị lỗi không làm mất giá trị đã đọc
+phẩm, hoặc lần quét chọn bỏ qua trang sản phẩm. Lần đọc trang bị lỗi không làm mất giá trị đã đọc
 trước đó: sản phẩm từng được đọc thì giữ nguyên "Có" hoặc "Không". Khi làm mới mùa vụ, trang sản phẩm chỉ được mở cho
 sản phẩm còn "chưa biết" mà có ít nhất một trong năm mục giá đang `FAIL` hoặc `MANUAL` (kể cả `price_signals` hoặc
 `odoo_msrp`, những mục không bị đổi theo Flash Sale), để tránh bị chặn.
