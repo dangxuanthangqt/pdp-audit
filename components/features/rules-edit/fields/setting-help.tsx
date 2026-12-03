@@ -5,12 +5,9 @@ import { Info } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useId, type ReactNode } from 'react';
-import { helpKeyOf } from '@/components/features/guide-rule-file/field-meaning-keys';
+import { HELP_TOKENS, helpKeyOf } from '@/components/features/guide-rule-file/field-meaning-keys';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { RULE_FILE_GUIDE_ROUTE } from '../rules-edit-routes';
-
-/** Same stand-ins as the guide: the messages carry no literal braces for the characters of a name pattern. */
-const TOKENS = { tokenName: '{name}', tokenN: '{n}', tokenRecipient: '{recipient}' };
 
 const PARTS = ['what', 'example', 'ifWrong'] as const;
 
@@ -45,7 +42,8 @@ function SettingHelpButton({ helpKey, name }: { helpKey: string; name?: string }
           <Info aria-hidden="true" className="size-4" />
         </button>
       </PopoverPrimitive.Trigger>
-      <span id={summaryId} className="sr-only">{tHelp(`${helpKey}.short`)}</span>
+      {/* aria-hidden: read as the button's description on focus, not a second time as text in browse mode */}
+      <span id={summaryId} aria-hidden="true" className="sr-only">{tHelp(`${helpKey}.short`)}</span>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           align="start"
@@ -58,7 +56,7 @@ function SettingHelpButton({ helpKey, name }: { helpKey: string; name?: string }
           {PARTS.map((part) => (
             <div key={part} className="flex flex-col gap-0.5">
               <p className="text-xs font-medium text-muted-foreground">{t(part)}</p>
-              <p className="text-pretty">{tHelp(`${helpKey}.${part}`, TOKENS)}</p>
+              <p className="text-pretty">{tHelp(`${helpKey}.${part}`, HELP_TOKENS)}</p>
             </div>
           ))}
           <Link href={RULE_FILE_GUIDE_ROUTE} target="_blank" className={`${LINK_CHIP} w-fit`}>{t('guide')}</Link>

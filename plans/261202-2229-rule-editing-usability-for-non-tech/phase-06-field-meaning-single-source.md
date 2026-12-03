@@ -55,6 +55,8 @@ decision (giá trị form, chỉ đọc) + lastChangeOf() (05) ─► phần "do
 - [x] Test gác `setting-help-content.test.ts` (đủ 4 phần vi+en, không chữ cấm, khoá khớp `MEANING_KEYS`, không dư) + `HELP_KEYS`/`helpKeyOf` trong `field-meaning-keys.ts`
 - [x] Nút ⓘ + popover Radix (`fields/setting-help.tsx`, gắn trong `FieldShell` và nhãn `ListEditor`); Enter/chạm mở, Esc đóng + trả focus, axe sạch (jsdom, popover mở); gợi ý `short` luôn hiện dưới ô khi trường chưa có gợi ý riêng
 - [ ] E2E + axe thật (popover mở, 375 + 1280) — cần bản golden hợp lệ
+- [x] Sửa sau review (nhánh `usability-phase-06-fixes`): ô giá lặp trong dòng bảng (`packs[]`, `*.non_license`…) không có ⓘ nữa; nhóm (fieldset) đặt tên bằng chữ, không kèm nút ⓘ; dòng tóm tắt ẩn cho trình đọc (`aria-hidden`) để không đọc hai lần; test: dòng giá không có ⓘ, tên nhóm, `aria-describedby` = [gợi ý, lỗi], mọi chuỗi qua ICU + cùng placeholder vi/en.
+- Còn mở từ review (gợi ý, chưa làm): gộp ép kiểu `useTranslations` vào một hook; gộp `TOKENS` còn lặp ở 3 file khác; báo "mở tab mới" cho link; test Tab trong popover và ⓘ của `ListEditor`.
 
 **Chưa làm (cố ý, ghi để làm sau):**
 - Phần "Giá trị hiện tại do ai quyết định" trong popover: `FieldShell` không có giá trị `decision`; cần đưa nó qua context từng form (hồ sơ + 8 nhóm) — nên tách một phase nhỏ.

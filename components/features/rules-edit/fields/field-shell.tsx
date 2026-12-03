@@ -37,6 +37,7 @@ export function FieldShell({ template, label, hint, localError, group = false, c
   const t = useTranslations('rulesProfileEdit.field');
   const tHelp = useTranslations('guideRuleFile.fieldHelp') as unknown as (key: string) => string; // keys come from HELP_KEYS; the content test proves them
   const id = useId();
+  const nameId = `${id}-name`;
   const issues = useFieldIssues(template);
   const required = useIsRequired(template);
   const invalid = localError !== undefined || issues.some((i) => i.severity === 'error');
@@ -60,9 +61,10 @@ export function FieldShell({ template, label, hint, localError, group = false, c
   );
   const Wrapper = group ? 'fieldset' : 'div';
   return (
-    <Wrapper data-field={template} className={cn('flex min-w-0 flex-col gap-1.5 border-0 p-0', className)}>
+    <Wrapper data-field={template} aria-labelledby={group ? nameId : undefined} className={cn('flex min-w-0 flex-col gap-1.5 border-0 p-0', className)}>
       {group ? (
-        <legend className="mb-1.5 p-0 text-sm font-medium text-foreground">{name}<SettingHelp template={template} name={label} /></legend>
+        // the group is named by the words only: the ⓘ button inside the legend would otherwise be part of the name
+        <legend className="mb-1.5 p-0 text-sm font-medium text-foreground"><span id={nameId}>{name}</span><SettingHelp template={template} name={label} /></legend>
       ) : (
         <div className="flex items-center">
           <label htmlFor={id} className="text-sm font-medium text-foreground">{name}</label>

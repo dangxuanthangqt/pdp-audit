@@ -50,7 +50,7 @@ describe('SettingHelp in a field', () => {
     expect(await screen.findByText(help.coverInside!.what!)).toBeTruthy();
   });
 
-  it('the summary shows under the box when the field has no hint of its own, and the field own hint wins when it has one', () => {
+  it('the summary shows under the box when the field has no hint of its own', () => {
     field('old_sku_max', 'Mốc SKU cũ');
     expect(screen.getAllByText(help.oldSkuMax!.short!).filter((e) => !e.className.includes('sr-only'))).toHaveLength(1);
   });
@@ -59,6 +59,18 @@ describe('SettingHelp in a field', () => {
     field('old_sku_max', 'Mốc SKU cũ', 'Gợi ý riêng');
     expect(screen.getByText('Gợi ý riêng')).toBeTruthy();
     expect(screen.queryAllByText(help.oldSkuMax!.short!).filter((e) => !e.className.includes('sr-only'))).toHaveLength(0);
+  });
+
+  it('a group is named by its words only, not by the ⓘ button inside its legend', () => {
+    renderUi(h(FieldShell, { template: 'price.prices.non_license', label: 'Giá bản thường', group: true, children: (c) => h('input', { ...c }) }));
+    expect(screen.getByRole('group', { name: 'Giá bản thường' })).toBeTruthy(); // exact string: "…Giải thích: …" would not match
+    expect(button('Giá bản thường')).toBeTruthy();
+  });
+
+  it('the control is described by the hint first and then the error, both by id', () => {
+    renderUi(h(FieldShell, { template: 'old_sku_max', label: 'Mốc SKU cũ', localError: 'Số không hợp lệ', children: (c) => h('input', { ...c }) }));
+    const ids = screen.getByRole('textbox').getAttribute('aria-describedby')!.split(' ');
+    expect(ids.map((id) => document.getElementById(id)?.textContent)).toEqual([help.oldSkuMax!.short, 'Số không hợp lệ']);
   });
 
   it('a field without help has no button and no extra hint', () => {

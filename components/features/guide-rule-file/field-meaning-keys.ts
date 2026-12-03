@@ -78,8 +78,19 @@ export const HELP_KEYS = [
   'oldSkuMax', 'wreathNewMin', 'minParagraphWords', 'keywords', 'excludeKeywords',
 ] as const;
 
-/** The help key of a form field (its schema path), or null when the field has no ⓘ. */
-export function helpKeyOf(template: string): (typeof HELP_KEYS)[number] | null {
+/** The stand-ins for the characters of a name pattern: the messages carry no literal braces. */
+export const HELP_TOKENS = { tokenName: '{name}', tokenN: '{n}', tokenRecipient: '{recipient}' };
+
+export type HelpKey = (typeof HELP_KEYS)[number];
+const isHelpKey = (key: string | null): key is HelpKey => (HELP_KEYS as readonly string[]).includes(key ?? '');
+
+/**
+ * The help key of a form field (its schema path), or null when the field has no ⓘ. A price cell repeated in a table row
+ * (`price.packs[].non_license`, a map's `*.license`) gets none: it would put the same ⓘ and hint under every row.
+ */
+export function helpKeyOf(template: string): HelpKey | null {
   const key = fieldMeaningKey(template);
-  return (HELP_KEYS as readonly string[]).includes(key ?? '') ? (key as (typeof HELP_KEYS)[number]) : null;
+  if (!isHelpKey(key)) return null;
+  if ((key === 'nonLicense' || key === 'license') && /\[\]|\.\*\./.test(template)) return null;
+  return key;
 }

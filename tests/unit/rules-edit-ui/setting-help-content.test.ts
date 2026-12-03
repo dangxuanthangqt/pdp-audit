@@ -2,7 +2,8 @@
 // is a real field of the schema and has `short` / `what` / `example` / `ifWrong` in both languages, free of forbidden words.
 // Fields outside the main list have no ⓘ (the guide still explains them).
 import { describe, expect, it } from 'vitest';
-import { fieldMeaningKey, HELP_KEYS, helpKeyOf, MEANING_KEYS } from '@/components/features/guide-rule-file/field-meaning-keys';
+import { createTranslator } from 'next-intl';
+import { fieldMeaningKey, HELP_KEYS, HELP_TOKENS, helpKeyOf, MEANING_KEYS } from '@/components/features/guide-rule-file/field-meaning-keys';
 import en from '@/messages/en/index.ts';
 import vi from '@/messages/vi/index.ts';
 
@@ -40,5 +41,27 @@ describe('setting help content', () => {
     expect(helpKeyOf('price.decision.note')).toBeNull();
     expect(fieldMeaningKey('occasions[].google')).not.toBeNull();
     expect(helpKeyOf('occasions[].google')).toBeNull();
+  });
+
+  it('a price cell repeated in a table row has no ⓘ (no copy of it under every pack, bundle or variant row)', () => {
+    expect(helpKeyOf('price.packs[].non_license')).toBeNull();
+    expect(helpKeyOf('price.card_bouquet_bundles[].license')).toBeNull();
+    expect(helpKeyOf('price.title_variants[].prices.license')).toBeNull();
+    expect(helpKeyOf('price.some_map.*.non_license')).toBeNull();
+    expect(helpKeyOf('price.variants.new.license')).toBe('license'); // two fixed cells, not a repeating row
+  });
+
+  it('every part formats through next-intl with the stand-ins in vi and en, and both languages use the same placeholders', () => {
+    const holes = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    for (const [locale, catalog] of [['vi', vi], ['en', en]] as const) {
+      const t = createTranslator({ locale, messages: catalog, namespace: 'guideRuleFile.fieldHelp' } as never) as unknown as (key: string, values?: Record<string, string>) => string;
+      for (const key of HELP_KEYS) {
+        for (const part of PARTS) expect(() => t(`${key}.${part}`, HELP_TOKENS), `${locale} ${key}.${part}`).not.toThrow();
+        expect(holes(helpOf(catalog)[key]!.short!), `${locale} ${key}.short has no placeholder (it is shown without values)`).toEqual([]);
+      }
+    }
+    for (const key of HELP_KEYS) {
+      for (const part of PARTS) expect(holes(helpOf(vi)[key]![part]!), key + '.' + part).toEqual(holes(helpOf(en)[key]![part]!));
+    }
   });
 });
