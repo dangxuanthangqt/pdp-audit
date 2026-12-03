@@ -13,7 +13,6 @@ export const RULES_SHARED_EDIT_GUIDE_PART: GuidePart = {
       { id: 'seFlow' },
       { id: 'seEntry', to: '/rules/shared' },
       { id: 'seLists', label: { key: 'rulesProfileEdit.list.search' } },
-      { id: 'seDecision', label: { key: 'rulesSharedEdit.section.decision' } },
       { id: 'seOdoo', label: { key: 'rules.labels.sharedUnit.odoo-columns' } },
       { id: 'seTry', label: { key: 'rulesTry.seasons.button' } },
       { id: 'seImpact' },

@@ -7,7 +7,6 @@ import { Panel } from '@/components/features/shared/panel';
 import { Banner } from '@/components/shell/banner';
 import { LINK_CHIP } from '@/components/ui/link-chip-classes';
 import { BoolToggle } from '../fields/bool-toggle';
-import { DecisionFields } from '../fields/decision-fields';
 import { EnumSelect } from '../fields/enum-select';
 import { TextField } from '../fields/text-field';
 import { useFieldIssues } from '../fields/field-context';
@@ -21,8 +20,6 @@ interface Props {
   info: readonly FieldInfo[];
   mode: 'edit' | 'new';
   slug: SlugState;
-  /** The profile's decision changed? (the reminder under it). */
-  changedHint: boolean;
 }
 
 /** The code line under the configuration box, and the way out when the code is taken. */
@@ -34,7 +31,7 @@ function CodeLine({ slug }: { slug: SlugState }) {
 }
 
 /** Configuration (and the code it gives), group, audit, and the profile's own decision. Turning audit off hides price and name; what was entered waits. */
-export function ProfileGeneralSection({ form, onChange, info, mode, slug, changedHint }: Props) {
+export function ProfileGeneralSection({ form, onChange, info, mode, slug }: Props) {
   const t = useTranslations('rulesProfileEdit');
   const tAudit = useTranslations('rules.labels.auditFilter');
   const groups = useChoices(info, 'group', 'productTypeGroup');
@@ -71,7 +68,6 @@ export function ProfileGeneralSection({ form, onChange, info, mode, slug, change
         />
       </div>
       {form.audited ? null : <p role="status" className="text-sm text-pretty text-muted-foreground">{t('general.auditOffNote')}</p>}
-      <DecisionFields template="decision" value={form.decision} onChange={(decision) => onChange({ decision })} changedHint={changedHint} />
     </Panel>
   );
 }

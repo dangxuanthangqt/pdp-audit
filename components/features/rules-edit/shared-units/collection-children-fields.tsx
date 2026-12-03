@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { formatInteger } from '@/i18n/format-integer';
-import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -25,7 +24,6 @@ function ChildrenList({ parent, update }: { parent: ParentRow; update: (patch: P
             <TextField template="parents[].children[].handle" label={t('handle')} value={row.handle} onChange={(handle) => change({ handle })} />
             <TextField template="parents[].children[].label" label={t('label')} value={row.label} onChange={(label) => change({ label })} />
           </div>
-          <DecisionFields template="parents[].children[].decision" value={row.decision} onChange={(decision) => change({ decision })} />
         </div>
       )}
     </ListEditor>
@@ -46,7 +44,6 @@ export function CollectionChildrenFields({ form, onChange }: UnitFormProps<Colle
           <div className="flex min-w-0 flex-col gap-4">
             <TextField template="parents[].parent" label={t('parent')} value={row.parent} onChange={(parent) => update({ parent })} className="max-w-md" />
             <ChildrenList parent={row} update={update} />
-            <DecisionFields template="parents[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
           </div>
         )}
       </ListEditor>

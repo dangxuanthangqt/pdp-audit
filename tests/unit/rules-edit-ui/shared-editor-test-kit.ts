@@ -20,6 +20,6 @@ export const seedUnit = (name: SharedUnitName): unknown => {
 export const infoOf = (name: SharedUnitName) => formFieldDescriptors(name).map(({ path, required, enum: values }) => ({ path, required, ...(values && { enum: [...values] }) }));
 
 export function propsOf(unit: SharedUnitName, over: Partial<SharedUnitEditorProps> = {}): SharedUnitEditorProps {
-  return { unit, initialValue: seedUnit(unit), baseVersion: 3, info: infoOf(unit), odoo: { required: REQUIRED_ODOO_FIELDS, all: [...ODOO_RECORD_FIELDS, ...ODOO_COMPONENT_FIELDS] }, actor: 'dang', today: '2026-12-02', ...over };
+  return { unit, initialValue: seedUnit(unit), baseVersion: 3, info: infoOf(unit), odoo: { required: REQUIRED_ODOO_FIELDS, all: [...ODOO_RECORD_FIELDS, ...ODOO_COMPONENT_FIELDS] }, ...over };
 }
 export const showUnit = (unit: SharedUnitName, over: Partial<SharedUnitEditorProps> = {}) => renderUi(h(SharedUnitEditor, propsOf(unit, over)));

@@ -29,12 +29,15 @@ export const noWords = (): WordsForm => ({ rows: [], base: 'absent' });
 /** `parent` is the id of the row this list sits in (its rows are then `<parent>.<position>`). */
 export const wordsToForm = (list: readonly TextItem[] | null | undefined, parent?: string): WordsForm => ({
   base: presenceOf(list),
-  rows: rowsOf(list ?? undefined, (item) => (typeof item === 'string' ? { text: item } : { text: item.value, decision: decisionToForm(item.decision) }), parent),
+  rows: rowsOf(list ?? undefined, (item) => (typeof item === 'string' ? { text: item } : { text: item.value, decision: decisionToForm(item.decision), decisionFor: item.value }), parent),
 });
 
-/** A word with a decision is `{value, decision}`; with none (or one that was cleared) it is the plain word. */
+/**
+ * A word with a decision is `{value, decision}`; with none it is the plain word. The decision is about the word it came with: a
+ * word typed over is another value, so it goes out plain (typing the old word back gives its decision back).
+ */
 const wordItem = (row: TextRow): TextItem => {
-  const decision = row.decision ? decisionToValue(row.decision) : undefined;
+  const decision = row.decision && (row.decisionFor === undefined || row.decisionFor === row.text) ? decisionToValue(row.decision) : undefined;
   return decision ? { value: row.text, decision } : row.text;
 };
 export const wordsToValue = (f: WordsForm): TextItem[] | null | undefined => listOut(f.rows, f.base, wordItem);

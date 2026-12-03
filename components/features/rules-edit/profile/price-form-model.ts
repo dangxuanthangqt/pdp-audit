@@ -12,8 +12,10 @@ import {
 
 export interface TextRow extends Row {
   text: string;
-  /** A word of a word list that has a decision (`{value, decision}`); undefined for a plain word. Only kept, never added by the form. */
+  /** A word of a word list that has a decision (`{value, decision}`); undefined for a plain word. Only kept, never added or shown by the form. */
   decision?: DecisionForm;
+  /** The word the decision is about (the text the row came with): the decision goes out only while the row still says it. */
+  decisionFor?: string;
 }
 export interface TitleVariantForm extends Row {
   keyword: string;

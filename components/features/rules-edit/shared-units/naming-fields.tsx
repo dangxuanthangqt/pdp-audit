@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
-import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -31,7 +30,6 @@ export function NamingFields({ form, onChange }: UnitFormProps<NamingForm>) {
                 <TextField template="trademarks[].word" label={t('word')} value={row.word} onChange={(word) => update({ word })} />
                 <TextField template="trademarks[].form" label={t('form')} value={row.form} onChange={(next) => update({ form: next })} />
               </div>
-              <DecisionFields template="trademarks[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
             </div>
           )}
         </ListEditor>

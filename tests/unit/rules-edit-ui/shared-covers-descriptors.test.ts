@@ -15,14 +15,21 @@ afterEach(() => cleanup());
 /** Paths with no field of their own, and why. An error at one of them lands on the field above. */
 const NO_FIELD_OF_ITS_OWN: Record<string, string> = {};
 
+/** A decision is kept in the data and not shown: no form has a box for it (plan 261202-2229 phase 05; decision-pass-through.test.ts pins that it comes back unchanged). */
+const DECISION_PATH = /(^|\.)decision(\.|$)/;
+
 describe('the form has a field for every path of the schema', () => {
   it.each(SHARED_UNIT_NAMES)('%s: the real unit shows a field for every path of its schema (also the lists inside rows)', (name) => {
     serve();
     const { container, unmount } = showUnit(name);
     const present = new Set([...container.querySelectorAll('[data-field]')].map((el) => el.getAttribute('data-field')!));
     unmount();
-    const missing = formFieldDescriptors(name).map((d) => d.path).filter((p) => !present.has(p) && !(p in NO_FIELD_OF_ITS_OWN));
+    const missing = formFieldDescriptors(name).map((d) => d.path).filter((p) => !present.has(p) && !(p in NO_FIELD_OF_ITS_OWN) && !DECISION_PATH.test(p));
     expect(missing).toEqual([]);
+  });
+
+  it('the decision paths this test leaves out are still in the schemas (else the exemption is stale)', () => {
+    expect(SHARED_UNIT_NAMES.some((n) => formFieldDescriptors(n).some((d) => DECISION_PATH.test(d.path)))).toBe(true);
   });
 
   it('every exception is still a path of a schema (a stale reason is removed)', () => {

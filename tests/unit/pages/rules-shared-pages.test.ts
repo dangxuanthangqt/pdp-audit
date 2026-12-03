@@ -52,10 +52,10 @@ describe('the edit page', () => {
     expect(await seriousViolations(view.container)).toEqual([]);
   }, 60_000);
 
-  it.each(SHARED_UNIT_NAMES)('%s: the page renders its form and the decision of the group; no serious accessibility violation', async (unit) => {
+  it.each(SHARED_UNIT_NAMES)('%s: the page renders its form and no decision box; no serious accessibility violation', async (unit) => {
     const view = renderPageUi(h('div', null, await edit(unit)));
     expect(screen.getByRole('form', { name: 'Biểu mẫu cấu hình chung' })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: 'Quyết định của nhóm' })).toBeTruthy();
+    expect(screen.queryByText(/Quyết định/)).toBeNull();
     expect(await seriousViolations(view.container)).toEqual([]);
   }, 120_000);
 

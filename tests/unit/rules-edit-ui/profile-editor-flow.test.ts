@@ -186,10 +186,10 @@ describe('the add page before anything is typed', () => {
     expect(screen.getByText(viMessages.ruleIssues.field.configurationNeedsLetterOrDigit)).toBeTruthy();
   });
 
-  it('a duplicate starts from the copied values, with an empty configuration and the banner that says nothing about decisions was copied', () => {
+  it('a duplicate starts from the copied values, with an empty configuration and the banner that names the profile it came from', () => {
     serve();
     showEditor(propsFor(duplicateOf(profileOf('Bouquet')), { mode: 'new', duplicateOf: 'Bouquet' }));
-    expect(screen.getByText(/^Đang nhân bản từ Bouquet\. Nhập tên cấu hình mới; Quyết định không được chép\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Đang nhân bản từ Bouquet\. Nhập tên cấu hình mới\.$/)).toBeTruthy();
     expect((screen.getByLabelText(/^Cấu hình/) as HTMLInputElement).value).toBe('');
     expect((screen.getByLabelText(/^Nhóm/) as HTMLSelectElement).value).toBe('floral');
     expect(screen.queryByText(/Vi · /)).toBeNull();

@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DecisionFields } from '../fields/decision-fields';
 import { PartIssues } from '../fields/field-error';
 import { WordListEditor } from '../fields/word-list-editor';
 import type { PriceFieldsProps } from './price-fields-fixed';
@@ -15,7 +14,6 @@ export function PriceFieldsNesting({ price, onChange }: PriceFieldsProps) {
       <PartIssues template="price.allowed" />
       <WordListEditor numbers template="price.allowed.non_license" label={t('allowed')} itemLabel={t('value')} rows={price.nestingAllowed} onChange={(nestingAllowed) => onChange({ nestingAllowed })} />
       <TokenField amount template="price.allowed.license" label={t('license')} value={price.nestingLicense} onChange={(nestingLicense) => onChange({ nestingLicense })} />
-      <DecisionFields template="price.allowed.decision" value={price.nestingDecision} onChange={(nestingDecision) => onChange({ nestingDecision })} />
     </div>
   );
 }

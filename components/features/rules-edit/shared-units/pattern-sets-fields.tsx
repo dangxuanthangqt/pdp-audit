@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { WordListEditor } from '../fields/word-list-editor';
@@ -39,7 +38,6 @@ export function PatternSetsFields({ sets, onChange, repeatedNames }: Props) {
             template="pattern_sets.*.patterns" label={t('patterns')} itemLabel={tName('pattern')} rows={row.patterns} onChange={(patterns) => update({ patterns })}
             hint={tName('patternsHint', { tokenName: '{name}', tokenN: '{n}', tokenRecipient: '{recipient}' })} parentRid={row.rid}
           />
-          <DecisionFields template="pattern_sets.*.decision" value={row.decision} onChange={(decision) => update({ decision })} />
         </div>
       )}
     </ListEditor>

@@ -164,7 +164,7 @@
     "open": "Mở hồ sơ đó"
   },
   "duplicate": {
-    "banner": "Đang nhân bản từ {name}. Nhập tên cấu hình mới; Quyết định không được chép."
+    "banner": "Đang nhân bản từ {name}. Nhập tên cấu hình mới."
   },
   "rename": {
     "title": "Đổi tên hồ sơ",

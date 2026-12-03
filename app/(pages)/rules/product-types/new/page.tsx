@@ -48,7 +48,7 @@ export default async function NewProfilePage({ searchParams }: Props) {
       {data.fromOdoo ? <FromOdooValueBanner configuration={data.fromOdoo.configuration} products={data.fromOdoo.products} /> : null}
       <ProfileEditor
         key={`${data.version}-${from ?? ''}-${configuration ?? ''}`} mode="new" initialValue={data.value} baseline={data.baseline} originalSlug={null} duplicateOf={data.duplicateOf} baseVersion={data.version}
-        existing={data.existing} patternSets={data.patternSets} info={data.info} actor={data.actor} today={data.today}
+        existing={data.existing} patternSets={data.patternSets} info={data.info}
       />
     </>
   );

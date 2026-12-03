@@ -44,7 +44,7 @@ export default async function EditSharedUnitPage({ params }: Props) {
     <>
       <PageHeader title={t('page.title')} description={t('page.description')} crumbs={crumbs} />
       <RulesStateBanner state={data.state} />
-      <SharedUnitEditor key={data.version} unit={unit} initialValue={data.value} baseVersion={data.version} info={data.info} odoo={data.odoo} actor={data.actor} today={data.today} />
+      <SharedUnitEditor key={data.version} unit={unit} initialValue={data.value} baseVersion={data.version} info={data.info} odoo={data.odoo} />
     </>
   );
 }

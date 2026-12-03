@@ -68,11 +68,11 @@ describe('the add page', () => {
     expect(await seriousViolations(view.container)).toEqual([]);
   }, 60_000);
 
-  it('?from=<code>: values copied, configuration empty, the banner says so, no decision is filled', async () => {
+  it('?from=<code>: values copied, configuration empty, the banner says so, no decision box', async () => {
     renderPageUi(h('div', null, await add('bouquet')));
     expect(screen.getByText(/^Đang nhân bản từ Bouquet\./)).toBeTruthy();
     expect((screen.getByLabelText(/^Cấu hình/) as HTMLInputElement).value).toBe('');
-    expect(screen.getAllByText('Chưa ghi ai quyết định.').length).toBeGreaterThan(3);
+    expect(screen.queryAllByText('Chưa ghi ai quyết định.')).toHaveLength(0);
   }, 60_000);
 
   it('?from= a code that is no profile is the 404', async () => {

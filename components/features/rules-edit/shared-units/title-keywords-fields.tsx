@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
-import { DecisionFields } from '../fields/decision-fields';
 import { EnumSelect } from '../fields/enum-select';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
@@ -29,7 +28,6 @@ export function TitleKeywordsFields({ form, onChange, info }: UnitFormProps<Titl
               <EnumSelect template="title_edge_cases[].status" label={t('status')} value={row.status} onChange={(status) => update({ status })} choices={statuses} empty={t('statusNone')} />
             </div>
             <TextField template="title_edge_cases[].reason" label={t('reason')} value={row.reason} onChange={(reason) => update({ reason })} />
-            <DecisionFields template="title_edge_cases[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
           </div>
         )}
       </ListEditor>

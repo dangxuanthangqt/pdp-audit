@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DecisionFields } from '../fields/decision-fields';
 import { TextField } from '../fields/text-field';
 import { SeasonTryResult } from '../try-it/season-try-result';
 import { OccasionDateFields } from './occasion-date-fields';
@@ -32,7 +31,6 @@ export function OccasionRowFields({ row, update, all }: Props) {
       {list('keywords', 'keywords', t('keywords'), t('keyword'), t('keywordsHint'))}
       {list('exclude_keywords', 'excludeKeywords', t('excludeKeywords'), t('keyword'), t('excludeKeywordsHint'))}
       <SeasonTryResult row={row} all={all} />
-      <DecisionFields template="occasions[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
     </div>
   );
 }

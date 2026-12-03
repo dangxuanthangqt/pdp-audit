@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { BoolToggle } from '../fields/bool-toggle';
-import { DecisionFields } from '../fields/decision-fields';
 import { PartIssues } from '../fields/field-error';
 import { EnumSelect } from '../fields/enum-select';
 import { ListEditor } from '../fields/keyed-list-table';
@@ -44,7 +43,6 @@ export function PriceFieldsFixed({ price, onChange }: PriceFieldsProps) {
             </div>
             <PartIssues template="price.title_variants[].prices" />
             <PricePairField template="price.title_variants[].prices" value={row.prices} onChange={(prices) => update({ prices })} />
-            <DecisionFields template="price.title_variants[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
           </div>
         )}
       </ListEditor>
@@ -62,7 +60,6 @@ export function PriceFieldsFixed({ price, onChange }: PriceFieldsProps) {
               <NumberField integer template="price.manual_prices[].price" label={t('row.price')} value={row.price} onChange={(value) => update({ price: value })} />
               <TextField template="price.manual_prices[].note" label={t('row.note')} value={row.note} onChange={(note) => update({ note })} />
             </div>
-            <DecisionFields template="price.manual_prices[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
           </div>
         )}
       </ListEditor>

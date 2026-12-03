@@ -42,7 +42,7 @@ export default async function EditProfilePage({ params }: Props) {
       <RulesStateBanner state={data.state} />
       <ProfileEditor
         key={data.version} mode="edit" initialValue={data.value} originalSlug={data.originalSlug} duplicateOf={null} baseVersion={data.version}
-        existing={data.existing} patternSets={data.patternSets} info={data.info} actor={data.actor} today={data.today}
+        existing={data.existing} patternSets={data.patternSets} info={data.info}
       />
     </>
   );

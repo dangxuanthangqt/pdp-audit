@@ -164,7 +164,7 @@
     "open": "Open that profile"
   },
   "duplicate": {
-    "banner": "Duplicating {name}. Enter a new configuration name; the Decisions are not copied."
+    "banner": "Duplicating {name}. Enter a new configuration name."
   },
   "rename": {
     "title": "Renaming the product type",

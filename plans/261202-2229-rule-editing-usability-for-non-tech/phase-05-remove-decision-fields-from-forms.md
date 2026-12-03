@@ -6,7 +6,7 @@
 - Xác nhận có lý do: `review/{confirm-change-dialog,reason-field}.tsx`; lịch sử: `lib/views/rule-history-read-model.ts`
 
 ## Overview
-P2 · 6h · pending · chờ 03, 04 (cùng đụng `profile-editor.tsx`, form nhóm chung). Phase trang (cổng skill ngắn: chỉ bỏ khối). **Câu hỏi mở 3.**
+P2 · 6h · code xong, còn E2E + việc mở bên dưới (03/12/2026) · chờ 03, 04 (đã xong) (cùng đụng `profile-editor.tsx`, form nhóm chung). Phase trang (cổng skill ngắn: chỉ bỏ khối). **Câu hỏi mở 3.**
 
 ## Key Insights
 - Lý do đã hỏi ở bước xác nhận; người + ngày đã ghi ở bộ thay đổi → ô "Quyết định" lặp lại và làm form dài gấp đôi.
@@ -32,10 +32,17 @@ P2 · 6h · pending · chờ 03, 04 (cùng đụng `profile-editor.tsx`, form nh
 4. Cổng skill (ảnh trước/sau form ngắn lại) → E2E sửa hồ sơ/nhóm cũ vẫn xanh (sửa spec chỉ chỗ tìm ô quyết định).
 
 ## Todo List
-- [ ] Trả lời câu hỏi mở 3
-- [ ] Test RED pass-through + từ đổi
-- [ ] Bỏ `DecisionFields` ở ~18 chỗ
-- [ ] `rule-last-change`
+- [x] Câu hỏi mở 3: **chưa có câu trả lời của chủ dự án**; làm theo đề xuất (không tự ghi `decision`). Đổi ý = `git revert`, dữ liệu không đổi.
+- [x] Test pass-through + từ đổi (`tests/unit/rules-edit-ui/decision-pass-through.test.ts`: mọi đơn vị của seed khứ hồi giữ đủ `decision`)
+- [x] Bỏ `DecisionFields` ở 14 form (profile 6 file + `price-pair-field`, nhóm chung 7 file + panel "Quyết định của nhóm" + ô trong `compact-text-box`). Còn lại: `catalog-notes/*` (ghi chú của người dùng, có phần Quyết định riêng; không thuộc form sửa quy tắc) và chính `fields/decision-fields.tsx`.
+- [x] `lib/views/rule-last-change.ts` (`lastChangeOf(h, unit, path?)`) + test `tests/unit/views-extra/rule-last-change.test.ts`
+- [x] Gỡ mã chết: `changedHints`, `groupDecisionIsStale`, khối hướng dẫn `peDecision`/`seDecision`, khoá `rulesSharedEdit.section.decision`, props `actor`/`today` của hai editor
+- [ ] E2E sửa hồ sơ/nhóm: chỉ sửa `rules-profile-edit.spec.ts` (bản nhân bản không còn "Chưa ghi ai quyết định."), **chưa chạy** (không có bản golden)
+- [ ] Cổng `evon:ui-ux` (ảnh form trước/sau): chưa làm
+
+### Việc mở (phát hiện khi làm)
+- `lib/rules/history/decisions-changed-since-cutover.ts` nâng `RULE_WITHOUT_DECISION` thành cảnh báo cho mục sửa trong app mà chưa có quyết định. Form không còn ô Quyết định → sửa một mục chưa có `decision` sẽ sinh cảnh báo trên tab Hồ sơ mà người dùng không xử lý được từ form. Chưa đổi (ngoài phạm vi). Cần chọn: (a) bỏ nâng cảnh báo cho sửa trong app, hoặc (b) điền `decision` ở bước `apply` (phương án dự phòng của Risk Assessment dòng 2).
+- Còn dùng `rulesProfileEdit.decision.changedHint` + prop `changedHint` của `DecisionFields`: không còn nơi nào truyền; bỏ khi dọn catalog-notes.
 
 ## Success Criteria
 `grep -rl DecisionFields components` rỗng; vòng xuất → sửa giá → xuất: chỉ đổi giá, `decision` giữ; test cũ xanh.

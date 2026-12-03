@@ -50,10 +50,11 @@ describe('compact rows', () => {
     expect(screen.getAllByRole('textbox').map((b) => (b as HTMLInputElement).value)).toEqual(['word1', '']);
   });
 
-  it('a word that has a decision shows it in its row; a word without one gets none', () => {
+  it('a word that came with a decision shows no decision box (it is kept in the data, plan 261202-2229 phase 05); neither does a plain word', () => {
     const decision: DecisionForm = { by: 'Vi', on: '2026-11-13', source: 'recipient_aliases.yaml', note: '' };
     renderUi(h(Words, { start: [{ rid: 'i0', text: 'Spanish', decision }, { rid: 'i1', text: 'plain' }] }));
-    expect(within(item(1)).getByText(/Vi · 2026-11-13/)).toBeTruthy();
+    expect(within(item(1)).queryByText(/Vi · 2026-11-13/)).toBeNull();
+    expect(within(item(1)).queryByText('Quyết định')).toBeNull();
     expect(within(item(2)).queryByText('Quyết định')).toBeNull();
   });
 });

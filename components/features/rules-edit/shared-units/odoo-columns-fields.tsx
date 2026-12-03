@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { SUMMARY, SUMMARY_CHEVRON } from '@/components/features/listing/check-details';
 import { Panel } from '@/components/features/shared/panel';
 import { formatInteger } from '@/i18n/format-integer';
-import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { WordListEditor } from '../fields/word-list-editor';
@@ -39,7 +38,6 @@ export function OdooColumnsFields({ form, onChange, odoo }: UnitFormProps<OdooCo
                 <TextField template="columns[].header" label={t('header')} value={row.header} onChange={(header) => update({ header })} />
                 <TextField template="columns[].note" label={t('note')} value={row.note} onChange={(note) => update({ note })} />
               </div>
-              <DecisionFields template="columns[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
             </div>
           )}
         </ListEditor>

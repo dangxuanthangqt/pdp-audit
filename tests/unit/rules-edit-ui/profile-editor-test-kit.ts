@@ -24,7 +24,7 @@ export function propsFor(start: ProductType | null, over: Partial<ProfileEditorP
   const existing = seedProfiles().map((p) => ({ slug: productTypeSlug(p.configuration), configuration: p.configuration }));
   return {
     mode: start && !over.mode ? 'edit' : 'new', initialValue: start, originalSlug: start && !over.mode ? productTypeSlug(start.configuration) : null, duplicateOf: null,
-    baseVersion: 3, existing, patternSets: ['pack', 'sentiment', 'bundle'], info: INFO, actor: 'dang', today: '2026-12-02', ...over,
+    baseVersion: 3, existing, patternSets: ['pack', 'sentiment', 'bundle'], info: INFO, ...over,
   };
 }
 export const showEditor = (props: ProfileEditorProps) => renderUi(h(ProfileEditor, props));

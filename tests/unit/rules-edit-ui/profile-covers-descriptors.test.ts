@@ -16,6 +16,10 @@ const NO_FIELD_OF_ITS_OWN: Record<string, string> = {
   'name.rule': 'a single allowed value ("pass_all"): the name kind select "No name check" is the field',
 };
 
+
+/** A decision is kept in the data and not shown: no form has a box for it (plan 261202-2229 phase 05; decision-pass-through.test.ts pins that it comes back unchanged). */
+const DECISION_PATH = /(^|\.)decision(\.|$)/;
+
 /** One profile of each price method and each name kind that, together, have a row of every list. */
 const PROFILES = ['Bouquet', 'Ornament Card', 'Wreaths', 'Nesting Card', 'Little Blooms', 'Gift Tag', 'Advent Calendar', 'Bouquet & Card Bundle', 'Bouquet & Sentiment Card', 'Assorted Pack', 'Not Applicable', 'Lovepop Card', 'Adventure Boxes'];
 
@@ -31,8 +35,12 @@ describe('the form has a field for every path of the schema', () => {
   it('real profiles of every method and name kind, rows of every list', () => {
     const present = new Set<string>();
     for (const name of PROFILES) for (const f of fieldsOf(name)) present.add(f);
-    const missing = formFieldDescriptors('product-type').map((d) => d.path).filter((p) => !present.has(p) && !(p in NO_FIELD_OF_ITS_OWN));
+    const missing = formFieldDescriptors('product-type').map((d) => d.path).filter((p) => !present.has(p) && !(p in NO_FIELD_OF_ITS_OWN) && !DECISION_PATH.test(p));
     expect(missing).toEqual([]);
+  });
+
+  it('the decision paths this test leaves out are still in the schema (else the exemption is stale)', () => {
+    expect(formFieldDescriptors('product-type').some((d) => DECISION_PATH.test(d.path))).toBe(true);
   });
 
   it('every exception is still a path of the schema (a stale reason is removed)', () => {

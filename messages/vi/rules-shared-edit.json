@@ -8,9 +8,6 @@
     "description": "Đổi giá trị dùng chung cho nhiều quy tắc. App kiểm khi bạn gõ, chỉ ghi khi bạn xác nhận.",
     "formLabel": "Biểu mẫu cấu hình chung"
   },
-  "section": {
-    "decision": "Quyết định của nhóm"
-  },
   "thresholds": {
     "title": "Ngưỡng",
     "intro": "Ba con số mà nhiều quy tắc cùng đọc. Để trống thì khóa đó không có trong quy tắc; bỏ trống số mà quy tắc danh mục đang đọc thì có cảnh báo, không chặn lưu.",

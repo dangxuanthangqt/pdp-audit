@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { DecisionFields } from '../fields/decision-fields';
 import { FieldShell } from '../fields/field-shell';
 import type { PairForm, TokenForm, TokenKind } from './form-primitives';
 
@@ -72,12 +71,10 @@ interface PricePairFieldProps {
   value: PairForm;
   onChange: (value: PairForm) => void;
   amount?: boolean;
-  /** Hide the decision (a pair whose decision the row shows itself). */
-  withoutDecision?: boolean;
 }
 
-/** The two prices of a profile or of a row (non-license and license), side by side from `sm`, and their decision. */
-export function PricePairField({ template, value, onChange, amount = false, withoutDecision = false }: PricePairFieldProps) {
+/** The two prices of a profile or of a row (non-license and license), side by side from `sm`. */
+export function PricePairField({ template, value, onChange, amount = false }: PricePairFieldProps) {
   const t = useTranslations('rules.labels.priceTable');
   return (
     <div className="flex min-w-0 flex-col gap-2">
@@ -85,7 +82,6 @@ export function PricePairField({ template, value, onChange, amount = false, with
         <TokenField amount={amount} template={`${template}.non_license`} label={t('colNonLicense')} value={value.nonLicense} onChange={(nonLicense) => onChange({ ...value, nonLicense })} />
         <TokenField amount={amount} template={`${template}.license`} label={t('colLicense')} value={value.license} onChange={(license) => onChange({ ...value, license })} />
       </div>
-      {withoutDecision ? null : <DecisionFields template={`${template}.decision`} value={value.decision} onChange={(decision) => onChange({ ...value, decision })} />}
     </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
-import { DecisionFields } from '../fields/decision-fields';
 import { EnumSelect } from '../fields/enum-select';
 import { PartIssues } from '../fields/field-error';
 import type { PriceForm } from './price-form-model';
@@ -15,11 +14,10 @@ interface Props {
   info: readonly FieldInfo[];
   /** The method the profile had when the page opened ('' = none): a change of method is said under the box. */
   startMethod: PriceForm['method'];
-  changedHint: boolean;
 }
 
 /** Price method (8, or none), a sentence about the chosen one, the boxes of that method, the decision of the price. */
-export function ProfilePriceSection({ price, onChange, info, startMethod, changedHint }: Props) {
+export function ProfilePriceSection({ price, onChange, info, startMethod }: Props) {
   const t = useTranslations('rulesProfileEdit');
   const label = useLooseTranslations('rules.labels');
   const tHint = useTranslations('rulesProfileEdit.price.hint') as unknown as (key: string) => string;
@@ -33,7 +31,6 @@ export function ProfilePriceSection({ price, onChange, info, startMethod, change
       {switched ? <p role="status" className="text-sm text-pretty text-muted-foreground">{t('price.switched', { old: label(`priceMethod.${startMethod}`) })}</p> : null}
       <p className="text-xs text-pretty text-muted-foreground">{t('pair.hint')} {t('pair.oldNewHint')}</p>
       <PriceMethodFields price={price} onChange={onChange} />
-      <DecisionFields template="price.decision" value={price.decision} onChange={(decision) => onChange({ decision })} changedHint={changedHint} />
     </Panel>
   );
 }

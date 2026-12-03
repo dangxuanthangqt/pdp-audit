@@ -8,7 +8,6 @@ import { Panel } from '@/components/features/shared/panel';
 import { Banner } from '@/components/shell/banner';
 import { formatInteger } from '@/i18n/format-integer';
 import type { ProductType } from '@/lib/rules/standard/schemas-product-type';
-import { DecisionDefaults } from '../fields/decision-fields';
 import { FieldContext } from '../fields/field-context';
 import { LiveSamplePreview } from '../preview/live-sample-preview';
 import { useFocusFieldFromUrl } from '../fields/use-focus-field-from-url';
@@ -20,7 +19,7 @@ import { ProfileConflictBanner } from './profile-conflict-banner';
 import { ProfileDeleteSection } from './profile-delete-section';
 import { ProfileDescriptionSection } from './profile-description-section';
 import { ProfileDoneBlock } from './profile-done-block';
-import { changedHints, isDirty } from './profile-dirty';
+import { isDirty } from './profile-dirty';
 import { knownTemplates, requiredTemplates, type FieldInfo } from './profile-field-info';
 import { blankForm, toForm, toValue, type ProfileForm } from './profile-form-model';
 import { ProfileGeneralSection } from './profile-general-section';
@@ -48,8 +47,6 @@ export interface ProfileEditorProps {
   existing: readonly ExistingProfile[];
   patternSets: readonly string[];
   info: readonly FieldInfo[];
-  actor: string;
-  today: string;
 }
 
 /**
@@ -59,7 +56,7 @@ export interface ProfileEditorProps {
  * before the last confirm; leaving with unsaved edits asks first.
  */
 export function ProfileEditor(props: ProfileEditorProps) {
-  const { mode, initialValue, baseline, originalSlug, duplicateOf, baseVersion, existing, patternSets, info, actor, today } = props;
+  const { mode, initialValue, baseline, originalSlug, duplicateOf, baseVersion, existing, patternSets, info } = props;
   const t = useTranslations('rulesProfileEdit');
   const router = useRouter();
   const [start] = useState(() => {
@@ -97,7 +94,6 @@ export function ProfileEditor(props: ProfileEditorProps) {
   const finished = flow.phase === 'done';
   const guard = useProfileLeaveGuard({ dirty, draftId: flow.phase === 'review' ? flow.check.draftId : null, finished });
   const split = useMemo(() => (revealed ? check.split : visibleSplit(check.split, form)), [check.split, form, revealed]);
-  const hints = useMemo(() => changedHints(value, start.value), [value, start.value]);
   const folded = flow.phase === 'review';
   const taken = slug.kind === 'taken';
   const status = check.status === 'ok' || check.status === 'warnings' || check.status === 'errors' ? (split.errors > 0 ? 'errors' : split.warnings > 0 ? 'warnings' : 'ok') : check.status;
@@ -129,44 +125,42 @@ export function ProfileEditor(props: ProfileEditorProps) {
   if (flow.phase === 'done') return <ProfileDoneBlock done={flow.done} focusRef={done} />;
   return (
     <FieldContext issues={split.byAddress} required={required}>
-      <DecisionDefaults actor={actor} today={today}>
-        <div className="flex max-w-4xl flex-col gap-4">
-          {check.status === 'conflict' ? <ProfileConflictBanner onReopen={reopen} /> : null}
-          {duplicateOf ? <Banner variant="info" title={t('entry.duplicate')}>{t('duplicate.banner', { name: duplicateOf })}</Banner> : null}
-          {review.failure ? <Banner variant="error" title={review.failure} /> : null}
-          {orphans.length > 0 ? <IssueBlock title={t('issues.orphan')} issues={orphans} anchor /> : null}
-          {split.other.length > 0 ? <IssueBlock title={t('issues.related')} issues={split.other} anchor={split.other.some((i) => i.severity === 'error')} /> : null}
-          <form ref={formRef} aria-label={t('page.formLabel')} noValidate hidden={folded} inert={folded} onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4">
-            <ProfileGeneralSection form={form} onChange={patch} info={info} mode={mode} slug={slug} changedHint={hints.profile} />
-            {form.audited ? <ProfilePriceSection price={form.price} onChange={(p) => patch({ price: { ...form.price, ...p } })} info={info} startMethod={start.method} changedHint={hints.price} /> : null}
-            {form.audited ? <ProfileNameSection name={form.name} onChange={(n) => patch({ name: { ...form.name, ...n } })} patternSets={patternSets} changedHint={hints.name} /> : null}
-            <ProfileDescriptionSection description={form.description} onChange={(description) => patch({ description })} info={info} changedHint={hints.description} />
-            <ProfileNotesSection notes={form.notes} onChange={(notes) => patch({ notes })} />
-          </form>
-          {folded ? null : <LiveSamplePreview unit={saveUnit} value={value} baseVersion={baseVersion} />}
-          {folded ? <p className="rounded-card bg-surface p-4 text-sm text-muted-foreground shadow-card">{t('review.folded')}</p> : null}
-          {folded || flow.phase !== 'edit' ? null : (
-            <>
-              {review.nothing ? <p role="status" className="text-sm text-muted-foreground">{t('review.nothing')}</p> : null}
-              <ProfileActionsBar
-                state={barState} errors={split.errors} warnings={split.warnings} unchanged={!dirty} canReview={canReview} reviewing={review.busy === 'save'}
-                onReview={() => void startReview('save')} onRetry={check.retry} cancelHref={mode === 'edit' ? `/rules#${originalSlug}` : '/rules'}
-              />
-              <p role="status" aria-live="polite" className="sr-only">{announce}</p>
-              {mode === 'edit' ? (
-                <ProfileDeleteSection name={initialValue?.configuration ?? ''} deleting={review.busy === 'delete'} blocking={review.deleteBlocking} disabled={check.status === 'conflict'} onDelete={() => void startReview('delete')} />
-              ) : null}
-            </>
-          )}
-          {flow.phase === 'review' ? (
-            <ProfileReviewSteps key={flow.check.draftId} check={flow.check} onBack={review.back} onApplied={review.applied} onBlocked={review.blockedBack} onReopen={reopen} onRecheck={review.recheck} />
-          ) : null}
-          <ConfirmDialog
-            open={guard.pendingHref !== null} onOpenChange={(open) => !open && guard.stay()} title={t('leave.title')} description={t('leave.body')}
-            confirmLabel={t('leave.confirm')} onConfirm={async () => guard.leave()}
-          />
-        </div>
-      </DecisionDefaults>
+      <div className="flex max-w-4xl flex-col gap-4">
+        {check.status === 'conflict' ? <ProfileConflictBanner onReopen={reopen} /> : null}
+        {duplicateOf ? <Banner variant="info" title={t('entry.duplicate')}>{t('duplicate.banner', { name: duplicateOf })}</Banner> : null}
+        {review.failure ? <Banner variant="error" title={review.failure} /> : null}
+        {orphans.length > 0 ? <IssueBlock title={t('issues.orphan')} issues={orphans} anchor /> : null}
+        {split.other.length > 0 ? <IssueBlock title={t('issues.related')} issues={split.other} anchor={split.other.some((i) => i.severity === 'error')} /> : null}
+        <form ref={formRef} aria-label={t('page.formLabel')} noValidate hidden={folded} inert={folded} onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4">
+          <ProfileGeneralSection form={form} onChange={patch} info={info} mode={mode} slug={slug} />
+          {form.audited ? <ProfilePriceSection price={form.price} onChange={(p) => patch({ price: { ...form.price, ...p } })} info={info} startMethod={start.method} /> : null}
+          {form.audited ? <ProfileNameSection name={form.name} onChange={(n) => patch({ name: { ...form.name, ...n } })} patternSets={patternSets} /> : null}
+          <ProfileDescriptionSection description={form.description} onChange={(description) => patch({ description })} info={info} />
+          <ProfileNotesSection notes={form.notes} onChange={(notes) => patch({ notes })} />
+        </form>
+        {folded ? null : <LiveSamplePreview unit={saveUnit} value={value} baseVersion={baseVersion} />}
+        {folded ? <p className="rounded-card bg-surface p-4 text-sm text-muted-foreground shadow-card">{t('review.folded')}</p> : null}
+        {folded || flow.phase !== 'edit' ? null : (
+          <>
+            {review.nothing ? <p role="status" className="text-sm text-muted-foreground">{t('review.nothing')}</p> : null}
+            <ProfileActionsBar
+              state={barState} errors={split.errors} warnings={split.warnings} unchanged={!dirty} canReview={canReview} reviewing={review.busy === 'save'}
+              onReview={() => void startReview('save')} onRetry={check.retry} cancelHref={mode === 'edit' ? `/rules#${originalSlug}` : '/rules'}
+            />
+            <p role="status" aria-live="polite" className="sr-only">{announce}</p>
+            {mode === 'edit' ? (
+              <ProfileDeleteSection name={initialValue?.configuration ?? ''} deleting={review.busy === 'delete'} blocking={review.deleteBlocking} disabled={check.status === 'conflict'} onDelete={() => void startReview('delete')} />
+            ) : null}
+          </>
+        )}
+        {flow.phase === 'review' ? (
+          <ProfileReviewSteps key={flow.check.draftId} check={flow.check} onBack={review.back} onApplied={review.applied} onBlocked={review.blockedBack} onReopen={reopen} onRecheck={review.recheck} />
+        ) : null}
+        <ConfirmDialog
+          open={guard.pendingHref !== null} onOpenChange={(open) => !open && guard.stay()} title={t('leave.title')} description={t('leave.body')}
+          confirmLabel={t('leave.confirm')} onConfirm={async () => guard.leave()}
+        />
+      </div>
     </FieldContext>
   );
 }

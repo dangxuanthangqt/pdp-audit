@@ -37,7 +37,6 @@ export function WordListEditor({ template, label, itemLabel, rows, onChange, hin
         compact ? (
           <CompactTextBox
             template={`${template}[]`} label={`${itemLabel} ${index + 1}`} value={row.text} onChange={(text) => update({ text })} inputMode={numbers ? 'decimal' : undefined}
-            decision={row.decision} onDecisionChange={(decision) => update({ decision })}
           />
         ) : (
           <TextField template={`${template}[]`} label={`${itemLabel} ${index + 1}`} value={row.text} onChange={(text) => update({ text })} inputMode={numbers ? 'decimal' : undefined} />

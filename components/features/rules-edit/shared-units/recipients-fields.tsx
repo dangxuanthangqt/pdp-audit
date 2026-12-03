@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Panel } from '@/components/features/shared/panel';
 import { formatInteger } from '@/i18n/format-integer';
-import { DecisionFields } from '../fields/decision-fields';
 import { ListEditor } from '../fields/keyed-list-table';
 import { TextField } from '../fields/text-field';
 import { newRid } from '../profile/form-primitives';
@@ -32,7 +31,6 @@ export function RecipientsFields({ form, onChange }: UnitFormProps<RecipientsFor
             <div className="flex flex-col gap-3">
               <TextField template="recipients[].recipient" label={t('recipient')} value={row.recipient} onChange={(recipient) => update({ recipient })} className="max-w-md" />
               <WordsField template="recipients[].words" label={t('words')} itemLabel={t('word')} words={row.words} onChange={(words) => update({ words })} hint={t('wordsHint')} parentRid={row.rid} />
-              <DecisionFields template="recipients[].decision" value={row.decision} onChange={(decision) => update({ decision })} />
             </div>
           )}
         </ListEditor>

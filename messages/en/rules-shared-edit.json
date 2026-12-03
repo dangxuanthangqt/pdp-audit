@@ -8,9 +8,6 @@
     "description": "Change values shared by many rules. The app checks as you type and saves only when you confirm.",
     "formLabel": "Shared settings form"
   },
-  "section": {
-    "decision": "Decision for this group"
-  },
   "thresholds": {
     "title": "Thresholds",
     "intro": "Three numbers that many rules read. Leave one empty and its key is not in the rules; leaving empty a number that a catalog rule reads gives a warning, which does not block saving.",

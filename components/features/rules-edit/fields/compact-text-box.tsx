@@ -2,8 +2,6 @@
 
 import { useId } from 'react';
 import { Input } from '@/components/ui/input';
-import type { DecisionForm } from '../profile/form-primitives';
-import { DecisionFields } from './decision-fields';
 import { FieldError } from './field-error';
 import { useFieldIssues } from './field-context';
 
@@ -14,14 +12,11 @@ interface CompactTextBoxProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  /** A word that came with a decision keeps it, in its row. */
-  decision?: DecisionForm;
-  onDecisionChange?: (decision: DecisionForm) => void;
   inputMode?: 'decimal';
 }
 
-/** One word of a compact list: the box named for screen readers, its issues right under it, and the word's decision when it has one. */
-export function CompactTextBox({ template, label, value, onChange, decision, onDecisionChange, inputMode }: CompactTextBoxProps) {
+/** One word of a compact list: the box named for screen readers, its issues right under it. */
+export function CompactTextBox({ template, label, value, onChange, inputMode }: CompactTextBoxProps) {
   const id = useId();
   const issues = useFieldIssues(template);
   const errorId = issues.length ? `${id}-error` : undefined;
@@ -32,7 +27,6 @@ export function CompactTextBox({ template, label, value, onChange, decision, onD
         aria-invalid={issues.some((i) => i.severity === 'error') || undefined} aria-describedby={errorId}
       />
       <FieldError issues={issues} id={`${id}-error`} />
-      {decision && onDecisionChange ? <DecisionFields template={`${template}.decision`} value={decision} onChange={onDecisionChange} /> : null}
     </div>
   );
 }

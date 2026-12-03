@@ -141,13 +141,12 @@
   "profileEdit": {
     "blocks": {
       "peFlow": "Mỗi hồ sơ sửa ở một trang riêng: sửa, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước xác nhận; rời trang trước đó thì không có gì thay đổi.",
-      "peEntry": "Mở dòng của hồ sơ ở thẻ Hồ sơ sản phẩm rồi bấm <b>Sửa</b>. <b>Nhân bản</b> mở trang thêm với giá trị chép từ hồ sơ đó (không chép Quyết định) và tên cấu hình để trống. <b>Thêm hồ sơ</b> ở đầu bảng mở trang trống.",
+      "peEntry": "Mở dòng của hồ sơ ở thẻ Hồ sơ sản phẩm rồi bấm <b>Sửa</b>. <b>Nhân bản</b> mở trang thêm với giá trị chép từ hồ sơ đó và tên cấu hình để trống. <b>Thêm hồ sơ</b> ở đầu bảng mở trang trống.",
       "peGeneral": "Tên cấu hình phải đúng như trong Odoo; mã hồ sơ suy ra từ tên và không sửa riêng. Nhóm quyết định hồ sơ nằm ở thẻ nào của bảng. Tắt audit thì hồ sơ không có phần giá và tên.",
       "pePrice": "Chọn một trong tám cách tính giá; mỗi cách có các ô riêng. Đổi cách thì phần giá của cách cũ bị bỏ khi lưu, đổi lại thì quay về.",
       "pePair": "Mỗi giá có thể để trống, là một số, là cặp cũ/mới theo tuổi SKU, <b>Không bán bản này</b> hoặc <b>Chưa xác nhận</b>.",
       "peLists": "Mỗi dòng của danh sách có nút <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; <b>Thêm dòng</b> ở cuối. Thứ tự dòng được giữ như bạn xếp và đổi thứ tự cũng ghi vào Lịch sử.",
       "peName": "Tên theo một trong ba kiểu: mẫu riêng, bộ mẫu chung hoặc không kiểm tên. Mỗi dấu [ trong mẫu phải có dấu ] đi kèm.",
-      "peDecision": "Mục gập ghi ai chốt giá trị, ngày nào, theo nguồn nào. <b>Điền: tôi, hôm nay</b> điền nhanh. Dòng sửa mà chưa ghi quyết định sẽ hiện cảnh báo ở thẻ Hồ sơ sản phẩm.",
       "peReview": "<b>Xem thay đổi</b> cho thấy từng chỗ đổi, số sản phẩm đổi kết quả, rồi xin lý do. Cách đọc giống phần Nhập tệp quy tắc.",
       "pePreview": "Khối dưới form, trên nút <b>Xem thay đổi</b>: kết quả kiểm tra của vài sản phẩm thật thuộc loại này, sản phẩm đang <b>Lỗi</b> hoặc <b>Kiểm thủ công</b> đứng trước. Cột <b>Hiện tại</b> theo quy tắc đang dùng, cột <b>Sau khi đổi</b> theo những gì bạn đang gõ; dòng đổi kết quả được tô nhạt và có nhãn <b>Đổi</b>. Bảng cập nhật khi bạn ngừng gõ một chút và chưa lưu gì. Loại chưa có sản phẩm nào trong lần kiểm gần nhất thì khối nói vậy. Sản phẩm đã ký Done có dòng nhỏ <b>Done, không tự đổi</b>: kết quả của nó không tự theo thay đổi."
     },
@@ -175,7 +174,6 @@
       "seFlow": "Mỗi nhóm cấu hình chung sửa ở một trang riêng: sửa, xem thay đổi, xác nhận. Quy tắc chỉ đổi ở bước xác nhận; rời trang trước đó thì không có gì thay đổi. Không xóa được cả nhóm.",
       "seEntry": "Ở thẻ Cấu hình chung, mỗi khung có nút <b>Sửa</b> cạnh tiêu đề. Bấm vào để mở form của đúng nhóm đó.",
       "seLists": "Danh sách dài (chính tả, người nhận, mùa vụ) có ô <b>Tìm trong danh sách</b>; dòng không khớp chỉ bị ẩn, không bị xóa. Khi thứ tự có nghĩa, mỗi dòng có <b>Lên</b>, <b>Xuống</b> và <b>Xóa</b>; từ trong danh sách từ chỉ có <b>Xóa</b>.",
-      "seDecision": "Mỗi nhóm có mục <b>Quyết định của nhóm</b> ở cuối; nhiều dòng (nhãn hiệu, người nhận, cột, dịp…) có mục <b>Quyết định</b> riêng. Từ trong danh sách từ chỉ giữ quyết định đã có.",
       "seOdoo": "Ở <b>Cột Odoo</b> tên trường là mã cố định, chỉ sửa được tên cột trong file Excel và ghi chú. Trường bắt buộc ghi <b>Bắt buộc</b> và không có nút xóa; <b>Thêm cột</b> chỉ cho chọn trường chưa có cột.",
       "seTry": "Ba nhóm không nằm trong các phép kiểm có nút Thử ngay trong form, và kết quả hiện ngay dưới nút; chưa lưu gì. Ở <b>Mùa vụ</b>, mỗi dịp có nút <b>Thử dịp này</b>: liệt kê collection mà từ khoá của dịp gán vào, kèm dịp khác cũng gán collection đó. Ở <b>Bubble nhập tay</b>, nút <b>Thử các bubble</b> chỉ ra handle không phải collection thật. Ở <b>Cột Odoo</b>, nút <b>Thử các cột</b> đọc dòng tiêu đề của tệp Odoo mới nhất đã tải lên và chỉ ra cột không thấy hoặc thiếu cột bắt buộc. Mùa vụ và Bubble đối chiếu với danh sách collection ở lần quét gần nhất, ngày quét ghi dưới kết quả. Sửa form sau khi thử thì kết quả cũ được đánh dấu, bấm <b>Thử lại</b> để xem kết quả mới.",
       "seImpact": "Ở bước xem thay đổi, nhóm <b>Cột Odoo</b>, <b>Mùa vụ</b> và <b>Bubble nhập tay</b> không nằm trong các phép kiểm, nên số sản phẩm đổi kết quả luôn là 0 và không có nghĩa là không ảnh hưởng gì. Muốn biết nhóm đó làm gì với giá trị bạn gõ thì dùng nút Thử trong form."

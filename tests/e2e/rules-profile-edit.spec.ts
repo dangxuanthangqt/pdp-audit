@@ -108,7 +108,7 @@ test('conflict: the rules move under an open form; the banner names the set, Ope
   expect(await currentRulesText(request)).toBe(before);
 });
 
-test('duplicate: copies the values without decisions; a code that exists is refused; a free one is added and found in /rules', async ({ page, request }) => {
+test('duplicate: copies the values (the form shows no decision box); a code that exists is refused; a free one is added and found in /rules', async ({ page, request }) => {
   const before = await currentRulesText(request);
   const last = changeSets().at(-1)?.id ?? 0;
   try {
@@ -117,7 +117,7 @@ test('duplicate: copies the values without decisions; a code that exists is refu
     const configuration = page.getByLabel(/^Cấu hình/);
     await expect(configuration).toHaveValue('');
     await expect(page.getByText(/Vi · 20/)).toHaveCount(0);
-    await expect(page.getByText('Chưa ghi ai quyết định.').first()).toBeVisible();
+    await expect(page.getByText('Chưa ghi ai quyết định.')).toHaveCount(0); // no form shows a decision box (plan 261202-2229 phase 05)
     await expect(page.getByLabel(/^Nhóm/)).toHaveValue('floral');
 
     await configuration.fill('Bouquet');

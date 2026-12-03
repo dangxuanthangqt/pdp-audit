@@ -25,7 +25,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 02 | [Nút "Sửa quy tắc này" trên trang kết quả](phase-02-edit-this-rule-links-on-result-pages.md) (P1 · 6h; chờ 01) | pending |
 | 03 | [Xem trước trên 5–10 sản phẩm thật khi sửa hồ sơ](phase-03-live-sample-preview-for-profile-edit.md) (P1 · 10h) | pending |
 | 04 | [Nút "Thử" cho dịp lễ, bubble nhập tay, cột Odoo](phase-04-try-it-for-seasons-children-odoo-columns.md) (P1 · 10h) | code xong (chưa commit), còn E2E |
-| 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | pending |
+| 05 | [Bỏ ô "Quyết định" khỏi form (giữ dữ liệu)](phase-05-remove-decision-fields-from-forms.md) (P2 · 6h; chờ 03, 04) | code xong (chưa commit lên main), còn E2E + việc mở |
 | 06 | [Nghĩa từng trường: một nguồn dùng chung + nút ⓘ tại chỗ](phase-06-field-meaning-single-source.md) (P2 · 10h; chờ 05) | pending |
 | 07 | [Nhãn dễ hiểu, "Nâng cao", mặc định "Một giá"](phase-07-plain-labels-advanced-section-defaults.md) ([đề xuất nhãn](phase-07-ui-gate-proposal.md)) (P2 · 8h; chờ 06) | pending |
 | 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (P2 · 14h; chờ 07) | pending |
