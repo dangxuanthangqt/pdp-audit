@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { UndoRefusalNotice } from '@/components/features/rules-edit/history/undo-blocked-notice';
 import { UndoFlow } from '@/components/features/rules-edit/history/undo-flow';
 import { UndoIntro } from '@/components/features/rules-edit/history/undo-intro';
+import { REASON_MAX } from '@/components/features/rules-edit/review/reason-field';
 import { loadRuleUndo } from '@/components/features/rules-reports/load-rule-standard';
 import { historyFilterHref } from '@/components/features/rules-reports/rule-links';
 import { RulesStateBanner } from '@/components/features/rules-reports/rules-state-banner';
@@ -14,6 +15,7 @@ export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ reason?: string | string[] }>;
 }
 
 const SET_ID = /^[1-9]\d{0,8}$/;
@@ -30,8 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * A change set the app wrote itself, or one that was already undone, only gets its explanation (no draft is made); any other
  * makes the draft that reverses it as the page opens (UndoFlow) and reviews it like every change.
  */
-export default async function UndoChangeSetPage({ params }: Props) {
+export default async function UndoChangeSetPage({ params, searchParams }: Props) {
   const { id } = await params;
+  const { reason } = await searchParams;
+  // Only the first text of the reason box: a person can change it, and the apply checks it like any reason.
+  const initialReason = typeof reason === 'string' ? reason.slice(0, REASON_MAX) : undefined;
   if (!SET_ID.test(id)) notFound();
   const loaded = await loadRuleUndo(Number(id));
   if (loaded.state === 'not_found') notFound();
@@ -55,7 +60,7 @@ export default async function UndoChangeSetPage({ params }: Props) {
         <UndoIntro set={set} />
         {set.undoneBy !== null ? <UndoRefusalNotice id={set.id} refusal={{ kind: 'alreadyUndone', by: set.undoneBy }} autoFocus={false} /> : null}
         {set.undoneBy === null && !set.undoable ? <UndoRefusalNotice id={set.id} refusal={{ kind: 'notPossible' }} autoFocus={false} /> : null}
-        {set.undoable ? <UndoFlow key={set.id} id={set.id} /> : null}
+        {set.undoable ? <UndoFlow key={set.id} id={set.id} initialReason={initialReason} /> : null}
       </div>
     </>
   );

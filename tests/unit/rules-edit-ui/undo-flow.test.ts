@@ -20,9 +20,9 @@ afterEach(() => {
 });
 
 const undoCheck = (over = {}) => checked({ file: undefined, diff: [unit('product-types/lovepop-card', 'changed')], ...over });
-const open = async (route: Route = {}, strict = true) => {
+const open = async (route: Route = {}, strict = true, initialReason?: string) => {
   serve({ post: [201, undoCheck()], ...route });
-  const node = h(UndoFlow, { id: 12 });
+  const node = h(UndoFlow, { id: 12, initialReason });
   renderUi(strict ? h(StrictMode, null, node) : node);
 };
 const refused = (code: string, extra: object = {}): Route => ({ post: [409, { error: 'refused in English', code, ...extra }] });
@@ -64,6 +64,18 @@ describe('undo flow: the draft and its review', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(screen.getByText('Đã hoàn tác lần #12').closest('[tabindex="-1"]'));
     expect(sent('DELETE')).toHaveLength(0); // an applied draft is not dropped on the way out
+  });
+
+  it('the reason box opens with the text the shortcut after a save gave, and what is sent is that text unless the person changes it', async () => {
+    await open({ apply: [200, { changeSetId: 15, rulesVersion: 4, backup: null }] }, false, 'Hoàn tác ngay sau khi lưu');
+    const user = userEvent.setup();
+    await screen.findByText('Không sản phẩm nào đổi kết quả (đã thử trên 40 sản phẩm).');
+    await user.click(screen.getByRole('button', { name: 'Hoàn tác…' }));
+    const dialog = screen.getByRole('dialog', { name: 'Hoàn tác lần #12?' });
+    expect((within(dialog).getByRole('textbox', { name: 'Lý do hoàn tác' }) as HTMLTextAreaElement).value).toBe('Hoàn tác ngay sau khi lưu');
+    await user.click(within(dialog).getByRole('button', { name: 'Hoàn tác' }));
+    await screen.findByText('Đã hoàn tác lần #12');
+    expect(JSON.parse(String(sent('POST', '/apply')[0]!.body))).toEqual({ reason: 'Hoàn tác ngay sau khi lưu' });
   });
 
   it('an undo that deletes profiles says so in red words: "Hoàn tác và xóa 1 hồ sơ"', async () => {

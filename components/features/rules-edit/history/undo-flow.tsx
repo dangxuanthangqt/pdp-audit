@@ -47,7 +47,7 @@ function useUndoCopy(id: number): ReviewStepsCopy {
  * as any change (what changes, how many products change result, the reason, the confirm), then Done. A refusal of the server
  * is told in words by its code. Leaving the page drops a draft that was not applied. No toast: the result is on screen.
  */
-export function UndoFlow({ id }: { id: number }) {
+export function UndoFlow({ id, initialReason }: { id: number; initialReason?: string }) {
   const t = useTranslations('rulesUndo');
   const router = useRouter();
   const errorText = useErrorText();
@@ -121,6 +121,7 @@ export function UndoFlow({ id }: { id: number }) {
       key={check.draftId}
       check={check}
       copy={copy}
+      initialReason={initialReason}
       onBack={() => router.push(historyFilterHref({ set: id }))}
       onApplied={(changeSetId, backup) => setState({ phase: 'done', done: { changeSetId, units: check.diff.length, backup } })}
       onBlocked={(issues) => {

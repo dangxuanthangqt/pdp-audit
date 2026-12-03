@@ -32,7 +32,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 09 | [Lối vào theo việc cần làm](phase-09-task-entry-points.md) (5h) | **hoãn** (theo 08) |
 | 10 | [Bảng ký hiệu mẫu tên (thu gọn)](phase-10-name-pattern-cheat-sheet-live-match.md) (P3 · 2h; chờ 06, 07) | pending |
 | 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | pending |
-| 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | pending |
+| 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | code xong trên nhánh `usability-phase-12`; còn E2E (đã viết, chưa chạy) + xem giao diện |
 | 13 | [Tải từng phần + "Sao chép cho AI"](phase-13-per-part-download-and-copy-for-ai.md) (8h) | **hoãn** (câu hỏi mở 6) |
 | 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | pending |
 | 15 | [Hướng dẫn "Cách nhờ AI sửa quy tắc"](phase-15-guide-how-to-ask-ai-to-edit-rules.md) (4h) | **hoãn** (theo 13) |

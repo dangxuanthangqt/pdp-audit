@@ -186,6 +186,8 @@
     "detail": "Lần thay đổi #{id}: {n, plural, other {{shown} đơn vị đổi}}.",
     "backup": "App đã sao lưu dữ liệu trước khi nhập.",
     "history": "Xem trong Lịch sử",
+    "undo": "Hoàn tác",
+    "undoReason": "Hoàn tác ngay sau khi lưu",
     "another": "Nhập tệp khác"
   }
 }

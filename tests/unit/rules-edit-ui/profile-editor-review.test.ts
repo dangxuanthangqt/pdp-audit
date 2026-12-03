@@ -161,6 +161,7 @@ describe('Apply', () => {
     expect(sent('POST', '/apply')[0]!.body).toEqual({ reason: 'đổi nhóm' });
     expect(screen.getByText('Lần thay đổi #13: 1 đơn vị đổi.')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Xem trong Lịch sử/ }).getAttribute('href')).toBe('/rules/history?set=13');
+    expect(screen.getByRole('link', { name: 'Hoàn tác' }).getAttribute('href')).toBe('/rules/history/13/undo?reason=Ho%C3%A0n+t%C3%A1c+ngay+sau+khi+l%C6%B0u');
     expect(screen.getByRole('link', { name: /Về danh sách hồ sơ/ }).getAttribute('href')).toBe('/rules#bouquet');
     expect(screen.getByRole('link', { name: /Sửa tiếp/ }).getAttribute('href')).toBe('/rules/product-types/bouquet/edit');
     expect(screen.queryByRole('form')).toBeNull();

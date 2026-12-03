@@ -186,6 +186,8 @@
     "detail": "Change #{id}: {n, plural, one {{shown} unit changed} other {{shown} units changed}}.",
     "backup": "The app backed up the data before importing.",
     "history": "See it in the History",
+    "undo": "Undo",
+    "undoReason": "Undone right after saving",
     "another": "Import another file"
   }
 }

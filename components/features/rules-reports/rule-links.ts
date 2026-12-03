@@ -38,8 +38,11 @@ export function historyFilterHref(f: { unit?: string | null; source?: string | n
   return text ? `${RULES_ROUTES.history}?${text}` : RULES_ROUTES.history;
 }
 
-/** The screen that reviews and applies the undo of change set `id`. */
-export const undoHref = (id: number): string => `${RULES_ROUTES.history}/${id}/undo`;
+/** The screen that reviews and applies the undo of change set `id`; `reason` is only the first text of its reason box (the person can change it). */
+export function undoHref(id: number, opts: { reason?: string } = {}): string {
+  const base = `${RULES_ROUTES.history}/${id}/undo`;
+  return opts.reason ? `${base}?${new URLSearchParams({ reason: opts.reason }).toString()}` : base;
+}
 
 /**
  * Where a unit key is shown: a product type, a shared unit or a catalog rule. null for what has no page of its own:

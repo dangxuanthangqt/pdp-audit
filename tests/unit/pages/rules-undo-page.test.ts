@@ -21,7 +21,7 @@ setupVirtualViewport(1600);
 
 /** A paragraph by its whole text (some carry a nested span for a name or a number). */
 const para = (text: string) => screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === text);
-const open = async (id: string) => renderPageUi(h('div', null, await UndoChangeSetPage({ params: Promise.resolve({ id }) })));
+const open = async (id: string, reason?: string) => renderPageUi(h('div', null, await UndoChangeSetPage({ params: Promise.resolve({ id }), searchParams: Promise.resolve(reason === undefined ? {} : { reason }) })));
 
 let dataDir = '';
 const savedEnv = { ...process.env };

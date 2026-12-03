@@ -33,6 +33,8 @@ interface Props {
   onRecheck: () => Promise<void>;
   /** Other words (the History's undo screen speaks of an undo, not of a change to a profile); each one left out keeps the profile form's. */
   copy?: ReviewStepsCopy;
+  /** The first text of the reason box (the undo shortcut after a save fills it); the person can change it. */
+  initialReason?: string;
 }
 
 /** The words of the review blocks for "a change to this profile" (they were written for "a file"). */
@@ -63,7 +65,7 @@ function useProfileCopy(lastId: number | null): ReviewCopy {
  * every 2 s until final), then the confirm step. Apply opens only once the effect is known (or could not be worked out) and
  * is never open while it is stale. "Back to editing" drops the draft first, so no draft stays that the form no longer shows.
  */
-export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReopen, onRecheck, copy: words }: Props) {
+export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReopen, onRecheck, copy: words, initialReason = '' }: Props) {
   const t = useTranslations('rulesProfileEdit.review');
   const tApply = useTranslations('rulesEdit.apply');
   const errorText = useErrorText();
@@ -71,7 +73,7 @@ export function ProfileReviewSteps({ check, onBack, onApplied, onBlocked, onReop
   const lock = applyLockOf(poll.impact);
   const summary = summarizeDiff(check.diff);
   const [open, setOpen] = useState(false);
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useState(initialReason);
   const [pending, setPending] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [error, setError] = useState<ApplyProblem | null>(null);

@@ -5,7 +5,7 @@
 - Hoàn tác có sẵn: `components/features/rules-edit/history/{undo-flow,undo-change-set-link,undo-refusal}.tsx|ts`, `lib/rules/edit/undo-draft.ts`, route `/rules/history/[id]/undo`
 
 ## Overview
-P3 · 3h · pending · chờ 05. Phase trang nhỏ.
+P3 · 3h · code xong trên nhánh `usability-phase-12` (03/12/2026), còn E2E + xem giao diện · chờ 05 (đã xong). Phase trang nhỏ.
 
 ## Key Insights
 - Hoàn tác đúng đường cũ: tạo nháp hoàn tác → duyệt → xác nhận. Nút mới chỉ là **lối tắt** tới `/rules/history/<id>/undo` với lý do điền sẵn "Hoàn tác ngay sau khi lưu" — không tạo đường ghi thứ hai.
@@ -24,9 +24,10 @@ P3 · 3h · pending · chờ 05. Phase trang nhỏ.
 2. Dựng; cổng skill ngắn.
 
 ## Todo List
-- [ ] `undoHref` + lý do điền sẵn
-- [ ] Nút ở 2 khối xong + toast
-- [ ] E2E
+- [x] `undoHref(id, {reason})` + trang hoàn tác đọc `?reason=` (cắt tối đa `REASON_MAX`) → `UndoFlow.initialReason` → `ProfileReviewSteps.initialReason`; test `tests/unit/rules-edit-ui/{quick-undo-link,undo-flow}.test.ts`, `tests/unit/pages/rules-undo-page.test.ts`
+- [x] Nút "Hoàn tác" ở 2 khối xong (hồ sơ + nhóm chung); khoá `rulesEdit.done.{undo,undoReason}` vi/en. **Không làm toast**: khối xong là banner trạng thái lịch sự rồi, thêm toast sẽ đọc hai lần.
+- [ ] E2E `tests/e2e/rules-undo-quick.spec.ts` (đã viết, **chưa chạy**: không có bản golden). Đặt tên sau `rules-undo-history*` để thứ tự spec ghi không đổi (tên `rules-quick-undo` trong bản cũ sẽ xếp trước `rules-shared-edit`)
+- [ ] Cổng `evon:ui-ux` ngắn (ảnh khối xong có thêm nút): chưa làm
 
 ## Success Criteria
 E2E xanh; không route/API mới.

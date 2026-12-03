@@ -134,6 +134,7 @@ describe('Review the changes', () => {
     expect(await screen.findByText('Đã lưu cấu hình')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Về cấu hình chung/ }).getAttribute('href')).toBe('/rules/shared#shared-thresholds');
     expect(screen.getByRole('link', { name: /Sửa tiếp/ }).getAttribute('href')).toBe('/rules/shared/thresholds/edit');
+    expect(screen.getByRole('link', { name: 'Hoàn tác' }).getAttribute('href')).toBe('/rules/history/13/undo?reason=Ho%C3%A0n+t%C3%A1c+ngay+sau+khi+l%C6%B0u');
     expect(screen.getByRole('link', { name: /Xem trong Lịch sử/ }).getAttribute('href')).toBe('/rules/history?set=13');
   });
 });

@@ -1,10 +1,10 @@
 'use client';
 
-import { ArrowUpRight, List, Pencil } from 'lucide-react';
+import { ArrowUpRight, List, Pencil, Undo2 } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { Ref } from 'react';
-import { historyFilterHref, sharedUnitHref } from '@/components/features/rules-reports/rule-links';
+import { historyFilterHref, sharedUnitHref, undoHref } from '@/components/features/rules-reports/rule-links';
 import { Banner } from '@/components/shell/banner';
 import { buttonVariants } from '@/components/ui/button';
 import { formatInteger } from '@/i18n/format-integer';
@@ -30,6 +30,10 @@ export function SharedDoneBlock({ unit, changeSetId, units, focusRef }: Props) {
           <Link href={historyFilterHref({ set: changeSetId })} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
             {tDone('history')}
             <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link href={undoHref(changeSetId, { reason: tDone('undoReason') })} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+            <Undo2 aria-hidden="true" />
+            {tDone('undo')}
           </Link>
           <Link href={sharedUnitHref(unit)} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
             <List aria-hidden="true" />
