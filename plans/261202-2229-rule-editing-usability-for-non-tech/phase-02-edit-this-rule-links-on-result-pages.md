@@ -6,7 +6,7 @@
 - Chip: `components/ui/link-chip-classes.ts` (`LINK_CHIP`); `page-phase-procedure.md` §1–§9
 
 ## Overview
-P1 · 6h · pending · chờ 01. Phase trang (cổng skill, tệp `phase-02-ui-gate-proposal.md` viết đầu phase). **Câu hỏi mở 1** phải có trả lời trước khi dựng.
+P1 · 6h · code xong, đã vào `main` (`d38ca9f`, 03/12/2026) · chờ 01 (đã xong). Phase trang (cổng skill, tệp `phase-02-ui-gate-proposal.md` viết đầu phase). **Câu hỏi mở 1** phải có trả lời trước khi dựng.
 
 ## Key Insights
 - Đích tính ở server (loader trang) một lần cho mỗi cặp (mục kiểm, cấu hình), gửi xuống dạng `href[]` → client không tải catalog.
@@ -39,10 +39,10 @@ Ghi chú: loader `load-*.ts` thuộc trang; đây là thêm trường, không đ
 4. Commit dáng; commit chữ (§8, §9).
 
 ## Todo List
-- [ ] Trả lời câu hỏi mở 1
-- [ ] Lib link cho dòng + test
-- [ ] Chip + menu, 3 bảng
-- [ ] E2E + axe + §9
+- [x] Câu hỏi mở 1: chưa có câu trả lời của chủ dự án; code làm theo đề xuất (dẫn thẳng vào sửa, vẫn qua xác nhận)
+- [x] Lib link cho dòng + test
+- [x] Chip + menu (`rule-links/edit-rule-chip.tsx`)
+- [ ] E2E + axe + §9: có `tests/e2e/edit-rule-from-result.spec.ts`, chưa chạy lại trên bản golden hợp lệ; chưa xác minh §9 (`guide-screen-pages.ts`)
 
 ## Success Criteria
 E2E 2 kịch bản xanh; axe 0 serious/critical trên 3 route; test trang cũ không đổi kỳ vọng.

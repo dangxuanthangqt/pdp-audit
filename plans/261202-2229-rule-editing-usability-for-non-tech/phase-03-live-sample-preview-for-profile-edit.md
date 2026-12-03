@@ -6,7 +6,7 @@
 - Form: `components/features/rules-edit/profile/{profile-editor,use-profile-check}.tsx|ts`, `review/impact-panel.tsx`
 
 ## Overview
-P1 · 10h · pending · chạy được ngay. Lib + API + một khối trên form hồ sơ (phase trang nhỏ, có cổng skill).
+P1 · 10h · code xong, đã vào `main` (`6ea2d6d`, 03/12/2026) · chạy được ngay. Lib + API + một khối trên form hồ sơ (phase trang nhỏ, có cổng skill).
 
 ## Key Insights
 - Tác động đầy đủ chạy ở worker (cả bộ, chậm). Xem trước chỉ cần **mẫu nhỏ cùng cấu hình** → chạy đồng bộ trong route API, < 1,5 s.
@@ -43,10 +43,11 @@ form (debounce 600ms) ─► POST /api/rules/preview
 5. Cổng skill → khối UI → E2E: gõ giá → bảng mẫu hiện "Đổi".
 
 ## Todo List
-- [ ] Test RED chạy mẫu + chọn mẫu
-- [ ] Cache checker + route
-- [ ] Đo hiệu năng trên bản chép
-- [ ] Khối UI + E2E + axe
+- [x] Test RED chạy mẫu + chọn mẫu (`tests/unit/rules-preview/`)
+- [x] Cache checker + route (`lib/rules/preview/`, `app/api/rules/preview/route.ts`)
+- [ ] Đo hiệu năng trên bản chép (p95 < 1,5 s): chưa thấy số đo ghi lại
+- [x] Khối UI (`components/features/rules-edit/preview/`)
+- [ ] E2E + axe: có `tests/e2e/rules-live-preview.spec.ts`, chưa chạy lại trên bản golden hợp lệ
 
 ## Success Criteria
 Kết quả mẫu trùng kết quả của job tác động đầy đủ cho cùng sản phẩm (test); p95 < 1,5 s; E2E xanh.

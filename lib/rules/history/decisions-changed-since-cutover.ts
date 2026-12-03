@@ -33,7 +33,7 @@ const isAtOrAbove = (outer: string, inner: string): boolean =>
 /** A list entry keyed by a field (`[size=3]`), not a word of a word list (`[=word]`). */
 const NESTED_ENTRY = /\[(?!=)/;
 
-function covers(change: string, entry: string): boolean {
+export function covers(change: string, entry: string): boolean {
   if (isAtOrAbove(change, entry)) return true;
   return isAtOrAbove(entry, change) && !NESTED_ENTRY.test(change.slice(entry.length));
 }

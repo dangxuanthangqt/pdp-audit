@@ -7,7 +7,7 @@
 - Form: `components/features/rules-edit/fields/field-shell.tsx`, `profile/{profile-editor,issue-field-map}.tsx|ts`, `shared-units/shared-unit-editor.tsx`
 
 ## Overview
-P1 · 6h · pending · chạy được ngay. Phase lib + nối nhỏ trong form, không có trang mới (không cần cổng skill). Đầu ra cho phase 02, 09.
+P1 · 6h · code xong, đã vào `main` (`d78e478`, 03/12/2026); chưa kiểm lại E2E · chạy được ngay. Phase lib + nối nhỏ trong form, không có trang mới (không cần cổng skill). Đầu ra cho phase 02, 09.
 
 ## Key Insights
 - Catalog đã nói mỗi mục kiểm đọc tham số nào → không cần bảng tay. Một `check_item` có thể ứng với nhiều quy tắc (giá: một `PRICE-REF-*` mỗi cách tính giá) → lọc bằng `ruleAppliesTo(rule, hồ sơ)`.
@@ -41,10 +41,10 @@ editor: useSearchParams('field') ─► document.querySelector('[data-field="pri
 4. Hook + `data-field` + 2 dòng gọi.
 
 ## Todo List
-- [ ] Test RED bộ tìm đích (5 ca)
-- [ ] Lib tìm đích + ánh xạ tham số
-- [ ] `ruleTargetHref`
-- [ ] Hook focus theo URL + `data-field`
+- [x] Test RED bộ tìm đích (`tests/unit/rules-locate/resolve-rule-targets.test.ts`)
+- [x] Lib tìm đích + ánh xạ tham số (`lib/rules/locate/resolve-rule-targets.ts`)
+- [x] `ruleTargetHref` (`components/features/rules-edit/rules-edit-routes.ts`)
+- [x] Hook focus theo URL + `data-field` (`fields/use-focus-field-from-url.ts`)
 
 ## Success Criteria
 Test xanh; mọi `params` trong catalog thật ánh xạ được ra mẫu trường mà form có (test lặp catalog: không mẫu mồ côi).

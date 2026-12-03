@@ -5,17 +5,21 @@
 //   3. an import or an undo (many units at once) is backed up first (VACUUM INTO cannot run inside a transaction); a
 //      backup that fails refuses the change (BACKUP_FAILED). A hand edit is not backed up: the history and the undo
 //      are enough;
+//      A hand edit also records who decided what it touches that has no decision yet (stamp-missing-decisions.ts): the forms
+//      have no Decision box any more, so the confirmation (actor, today, the reason) is the decision.
 //   4. ONE BEGIN IMMEDIATE transaction: the images of the touched units before, applyRuleChangeSet with
 //      `expectedVersion` (the check is repeated inside its lock, so two writers cannot both win), the images after,
 //      the draft marked applied. Any error rolls all of it back.
 
 import path from 'node:path';
 import type { DbHandle } from '@/lib/db/client';
+import { nowIso } from '@/lib/db/time';
 import { backupDatabase } from '@/lib/migrate/backup';
 import { applyRuleChangeSet } from '../history/apply-rule-change-set';
 import { prepareRuleChange } from './prepare-rule-change';
 import { loadRulesBase, type EditDeps } from './read-rules-base';
 import { RuleDraftError, versionConflict } from './rule-draft-errors';
+import { stampMissingDecisions } from './stamp-missing-decisions';
 import { getDraft, markDraftApplied, type RuleDraft } from './rule-drafts-store';
 import { readUnitImages } from './touched-unit-images';
 
@@ -71,7 +75,10 @@ export function applyRuleDraft(h: Handle, draftId: number, reason: string, deps:
     throw new RuleDraftError('DRAFT_BLOCKED', 'the change cannot be applied: it has blocking issues', { blocking: prepared.blocking });
   }
   if (prepared.diff.length === 0) throw new RuleDraftError('NOTHING_TO_APPLY', 'the change no longer differs from the current rules');
-  const candidate = prepared.candidate;
+  const at = deps.at ?? nowIso();
+  const candidate = draft.kind === 'ui'
+    ? stampMissingDecisions(prepared.candidate, prepared.diff, { decided_by: draft.actor, decided_on: at.slice(0, 10), source: 'Sửa trong app', note: why })
+    : prepared.candidate;
   const units = prepared.diff.map((d) => d.unit);
   const backupFile = draft.kind === 'ui' ? null : backedUp(h, deps.backup ?? defaultBackup);
 
@@ -80,7 +87,7 @@ export function applyRuleDraft(h: Handle, draftId: number, reason: string, deps:
     const set = applyRuleChangeSet(
       h,
       candidate,
-      { actor: draft.actor, source: draft.kind, reason: why, sourceRef: sourceRefOf(draft), expectedVersion: draft.baseVersion, ...(deps.at && { at: deps.at }) },
+      { actor: draft.actor, source: draft.kind, reason: why, sourceRef: sourceRefOf(draft), expectedVersion: draft.baseVersion, at },
       deps.schema,
     );
     if (set.changeSetId === null) throw new RuleDraftError('NOTHING_TO_APPLY', 'the change no longer differs from the current rules');
