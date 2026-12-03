@@ -10,6 +10,8 @@
 //   (d) whole-set checks       validateRuleSet with the repo catalog, severities of the app as source of the rules
 //   (e) references + cross     inside (d): a file takes every issue; a screen change only those that concern its units
 //                              (validateUnitChange for one unit, the same rule for several)
+//   (f) warnings by meaning    from the difference, only when nothing blocks: a price that moved by more than half, a shared
+//                              number that did, a keyword of 3 characters or fewer (semantic/semantic-warnings.ts)
 //
 // All or nothing: one blocking issue and `canApply` is false; the candidate (when the units could be read) and the
 // difference still come back so the screen can show what the change would do. Warnings never block; info is dropped.
@@ -30,6 +32,7 @@ import type { FileUnitValue } from './issue-location';
 import { mergeRuleUnits, type MergeUnit } from './merge-rule-file';
 import { concernsChangedUnits, parseChangedUnit, type ChangedUnit } from './parse-changed-units';
 import { diffRuleModels, type UnitDiff } from './rule-change-diff';
+import { semanticWarnings } from './semantic/semantic-warnings';
 import { forbiddenKeysInFile, forbiddenKeysInUnit, GUARD_SENTENCES, repeatedUnits } from './uploaded-value-guards';
 
 export type RuleChange =
@@ -72,8 +75,10 @@ const withPlainDetail = (i: RuleIssue): RuleIssue => (i.detail && !Object.protot
 function result(base: StandardRuleData, candidate: StandardRuleData | null, issues: readonly RuleIssue[], file?: PreparedRuleFile): PreparedRuleChange {
   const shown = issues.map((i) => withSeverity(withPlainDetail(i), APP.sourceOfTruth));
   const blocking = shown.filter((i) => i.severity === 'error');
-  const warnings = shown.filter((i) => i.severity === 'warning');
   const diff = candidate ? diffRuleModels(base, candidate) : [];
+  // (f) warnings by meaning, on what changed, once nothing blocks (semantic-warnings.ts): a slip the structure checks cannot see.
+  const bySense = candidate && blocking.length === 0 ? semanticWarnings(diff) : [];
+  const warnings = [...shown.filter((i) => i.severity === 'warning'), ...bySense];
   return { candidate, blocking, warnings, diff, canApply: candidate !== null && blocking.length === 0, ...(file && { file }) };
 }
 

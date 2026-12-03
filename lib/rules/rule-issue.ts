@@ -179,5 +179,11 @@ export const PRICE_METHOD_RULE = 'PRICE_METHOD_RULE';
 export const NULL_PRICE_UNCONFIRMED = 'NULL_PRICE_UNCONFIRMED';
 /** Info: a unit, or an entry of one of its lists, without a `decision`. */
 export const RULE_WITHOUT_DECISION = 'RULE_WITHOUT_DECISION';
+/** Warning by meaning: a price that moved by more than half, or is zero (lib/rules/edit/semantic/semantic-warnings.ts). */
+export const SEMANTIC_PRICE_JUMP = 'SEMANTIC_PRICE_JUMP';
+/** Warning by meaning: a number of shared/thresholds that moved by more than half. */
+export const SEMANTIC_THRESHOLD_JUMP = 'SEMANTIC_THRESHOLD_JUMP';
+/** Warning by meaning: a keyword just added with 3 characters or fewer (it matches too much). */
+export const SEMANTIC_KEYWORD_SHORT = 'SEMANTIC_KEYWORD_SHORT';
 /** A configuration of the Odoo products without a product type (rules page only: it needs the database). */
 export const CONFIGURATION_WITHOUT_PROFILE = 'CONFIGURATION_WITHOUT_PROFILE';

@@ -31,7 +31,7 @@ App `pdp-audit-web/` (git root, `main`). Plan 0025 phase 01–08 đã merge (`53
 | 08 | [Tách "Cấu hình chung" về đúng chỗ](phase-08-dissolve-shared-settings-bucket.md) (14h) | **hoãn** |
 | 09 | [Lối vào theo việc cần làm](phase-09-task-entry-points.md) (5h) | **hoãn** (theo 08) |
 | 10 | [Bảng ký hiệu mẫu tên (thu gọn)](phase-10-name-pattern-cheat-sheet-live-match.md) (P3 · 2h; chờ 06, 07) | code xong trên nhánh `usability-phase-10`; còn chủ dự án duyệt chữ, E2E, xem giao diện |
-| 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | pending |
+| 11 | [Cảnh báo theo nghĩa: giá, ngưỡng, từ khoá ngắn (thu gọn)](phase-11-semantic-warnings.md) (P3 · 4h; chờ 07) | code xong trên nhánh `usability-phase-11`; còn chủ dự án trả lời câu hỏi mở 5, xem giao diện, E2E |
 | 12 | ["Đã lưu · Hoàn tác" ngay sau khi lưu](phase-12-quick-undo-after-save.md) (P3 · 3h; chờ 05) | code xong, đã vào `main` (`33b86dc`); còn E2E (đã viết, chưa chạy) + xem giao diện |
 | 13 | [Tải từng phần + "Sao chép cho AI"](phase-13-per-part-download-and-copy-for-ai.md) (8h) | **hoãn** (câu hỏi mở 6) |
 | 14 | [Nhập tệp: tóm tắt dễ hiểu (thu gọn; cảnh báo xoá đã có)](phase-14-import-plain-summary-and-removal-warning.md) (P3 · 2h) | code xong, đã vào `main` (`3031542`); còn xem giao diện |

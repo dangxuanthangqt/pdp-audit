@@ -5,7 +5,7 @@
 - Nút Thử dịp lễ phase 04 `lib/rules/try/try-season-occasion.ts`
 
 ## Overview
-P3 · 4h · pending · chờ 07 (nhãn giá). Lib RED trước + hiện trong khối lỗi có sẵn. **Câu hỏi mở 5** (ngưỡng; chưa trả lời thì dùng đề xuất, đặt thành hằng số có tên trong một file).
+P3 · 4h · **code xong trên nhánh `usability-phase-11` (03/12/2026)**; còn chủ dự án trả lời câu hỏi mở 5 (đang dùng đề xuất), xem giao diện, E2E. Lib RED trước + hiện trong khối lỗi có sẵn. **Câu hỏi mở 5** (ngưỡng; chưa trả lời thì dùng đề xuất, đặt thành hằng số có tên trong một file).
 
 **Thu gọn 03/12/2026:** giữ 3 cảnh báo rẻ, rõ ích (giá, ngưỡng, từ khoá quá ngắn). Bỏ:
 - `SEMANTIC_KEYWORD_BROAD` — nút Thử của phase 04 đã cho thấy từ khoá khớp những collection nào trước khi lưu.
@@ -34,9 +34,17 @@ Cảnh báo (vi/en qua `ruleIssues.*`):
 3. Viết hàm; nối vào cuối pipeline; câu vi/en.
 
 ## Todo List
-- [ ] Ngưỡng
-- [ ] 3 cảnh báo + test
-- [ ] Nối pipeline + câu vi/en
+- [x] Ngưỡng: đề xuất (giá và số trong `thresholds.*` đổi > 50 %; từ khoá ≤ 3 ký tự) đặt thành hằng số có tên ở `lib/rules/edit/semantic/semantic-thresholds.ts`
+- [x] 3 cảnh báo + test (`tests/unit/rules-edit/semantic-warnings.test.ts`: mỗi cảnh báo 1 ca có + 1 ca không; không chặn; nhập `rules-seed.json` nguyên trạng ra 0 cảnh báo mới)
+- [x] Nối pipeline (bước (f) cuối `prepare-rule-change.ts`, chỉ khi không có lỗi chặn) + câu vi/en (`ruleIssues.SEMANTIC_*`) + mức `warning` trong `ISSUE_SEVERITY`
+- [x] Giao diện: cảnh báo hiện bằng lời, không khoá nút "Xem thay đổi" (`tests/unit/rules-edit-ui/semantic-warning-shown.test.ts`)
+- [ ] Chủ dự án trả lời câu hỏi mở 5 (ngưỡng); xem giao diện bằng mắt; E2E
+
+## Cách làm (khác kế hoạch ở chỗ nào)
+- Hàm `semanticWarnings(diff)` chạy trên **khác biệt** (`diffRuleModels`), không trên toàn bộ quy tắc: chỉ giá trị đổi mới bị xét, nên quy tắc không ai sửa không bao giờ ra cảnh báo (đúng "chỉ cảnh báo trên giá trị thay đổi").
+- Giá: lá có đuôi `non_license` / `license` / `old` / `new` dưới `price.`; giá mới là số, hoặc cặp `{old,new}` so từng phần. Giá thành `not-sold` / `unknown` hay bị xoá thì không cảnh báo (người dùng chủ ý).
+- Từ khoá: chỉ từ **mới thêm** vào `occasions[].keywords` / `exclude_keywords`, `title_edge_cases[].keyword`, `price.title_variants[].keyword`.
+- Chuyển lại giá cũ bằng "Hoàn tác" cũng có thể ra cảnh báo nếu đổi > 50 % (chấp nhận).
 
 ## Success Criteria
 3 cảnh báo đúng; nhập `rules-seed.json` nguyên trạng ra 0 cảnh báo mới (không ồn); parity xanh.

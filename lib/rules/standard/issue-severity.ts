@@ -19,7 +19,7 @@ import {
   RULE_SCHEMA_TOO_NEW, RULE_SCHEMA_UNKNOWN, RULE_STORED_JSON_INVALID, RULE_WITHOUT_DECISION, RULES_EMPTY,
   RULES_NEED_UPGRADE, RULES_NO_PRODUCT_TYPES, RULES_STALE, RULES_VERSION_CONFLICT, SEASON_DATE_RULE_INVALID,
   SEASON_DUPLICATE_OCCASION, SEASON_OCCASION_ALSO_EXCLUDED, UNIT_SCHEMA_INVALID, UNKNOWN_PATTERN_SET,
-  UNUSED_PACKS, UNUSED_SHARED_PARAM,
+  SEMANTIC_KEYWORD_SHORT, SEMANTIC_PRICE_JUMP, SEMANTIC_THRESHOLD_JUMP, UNUSED_PACKS, UNUSED_SHARED_PARAM,
   type RuleIssue, type RuleIssueSeverity,
 } from '../rule-issue';
 
@@ -82,6 +82,10 @@ export const ISSUE_SEVERITY = {
   [NO_NAME_RULE]: always('warning'),
   [PRICE_METHOD_RULE]: always('warning'),
   [CONFIGURATION_WITHOUT_PROFILE]: always('warning'),
+  // By meaning: allowed values that are probably a slip; shown, never blocking (semantic-warnings.ts).
+  [SEMANTIC_PRICE_JUMP]: always('warning'),
+  [SEMANTIC_THRESHOLD_JUMP]: always('warning'),
+  [SEMANTIC_KEYWORD_SHORT]: always('warning'),
   // Counted only (RULE_WITHOUT_DECISION: a warning for entries changed in the app since RULES_CUTOVER_DATE, see above).
   [NULL_PRICE_UNCONFIRMED]: always('info'),
   [RULE_WITHOUT_DECISION]: always('info'),
