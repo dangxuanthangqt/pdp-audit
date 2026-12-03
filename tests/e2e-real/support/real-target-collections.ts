@@ -12,6 +12,8 @@ export interface TargetCollection {
 }
 
 const DEFAULT_MAX_PRODUCTS = 12;
+/** A scan that reads more product pages than this is cancelled (real-scan-job.ts), and no collection that big is ever named. */
+export const MAX_SCAN_PDPS = 80;
 const MIN_PRODUCTS = 3;
 const HOW_MANY = 2;
 /** Stored sizes are often stale, so the smallest few are asked of the site until HOW_MANY really fit (one request each). */
@@ -32,7 +34,9 @@ function maxProducts(): number {
   const raw = process.env[REAL_ENV.maxProducts]?.trim();
   if (!raw) return DEFAULT_MAX_PRODUCTS;
   const n = Number(raw);
-  if (!Number.isInteger(n) || n < MIN_PRODUCTS) throw new Error(`${REAL_ENV.maxProducts} must be a whole number >= ${MIN_PRODUCTS} (got "${raw}")`);
+  if (!Number.isInteger(n) || n < MIN_PRODUCTS || n > MAX_SCAN_PDPS) {
+    throw new Error(`${REAL_ENV.maxProducts} must be a whole number from ${MIN_PRODUCTS} to ${MAX_SCAN_PDPS} (got "${raw}")`);
+  }
   return n;
 }
 
@@ -46,7 +50,11 @@ async function fromEnv(db: Database.Database, list: string, probe: SizeProbe): P
     if (!isValidHandle(handle)) throw new Error(`${REAL_ENV.collections}: "${handle}" is not a valid handle (letters, digits, "_" and "-")`);
     const row = db.prepare('SELECT COALESCE(product_count, grid_count, reported_count) AS productCount FROM collections WHERE handle = ?').get(handle) as { productCount: number | null } | undefined;
     if (!row) throw new Error(`${REAL_ENV.collections}: the collection "${handle}" is not in the database copy (is the handle right? was the catalog refreshed?)`);
-    out.push({ handle, productCount: (await probe(handle)) ?? row.productCount ?? 0 });
+    const live = await probe(handle);
+    if (live !== null && live > MAX_SCAN_PDPS) {
+      throw new Error(`${REAL_ENV.collections}: "${handle}" lists ${live >= 250 ? '250 or more' : live} products on the site (more than ${MAX_SCAN_PDPS}): a real run scans little on purpose`);
+    }
+    out.push({ handle, productCount: live ?? row.productCount ?? 0 });
   }
   return out;
 }

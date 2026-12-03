@@ -8,6 +8,7 @@ import type { RunInfo } from '../../e2e/support/run-info';
 import { startJob } from '../../e2e/support/job-panel';
 import { isRateLimitError, isStrict, markBlocked } from './rate-limit-breaker';
 import { expect, test } from './real-e2e-test';
+import { MAX_SCAN_PDPS } from './real-target-collections';
 import { lastScannedAt } from './scan-result-invariants';
 
 /**
@@ -19,10 +20,22 @@ const STALL_MS = 90_000;
 const SCAN_CAP_MS = 600_000;
 /**
  * The scan reads the live grid, which can list far more products than the Shopify list the setup asked about (3 listed, 64 on
- * the grid). Past this many pages the job is cancelled: a real run must stay light on lovepop.com (about two requests each).
+ * the grid). Past MAX_SCAN_PDPS pages the job is cancelled: a real run must stay light on lovepop.com (about two requests each).
  */
-const MAX_SCAN_PDPS = 80;
 export const scanTimeoutMs = (): number => SCAN_CAP_MS + 60_000;
+
+/** Ask the worker to stop the job and wait until it has: no later spec may start while a big scan still reads the site. */
+async function cancelAndWait(request: APIRequestContext, id: number): Promise<void> {
+  const res = await request.post(`/api/jobs/${id}/cancel`);
+  if (!res.ok()) throw new Error(`the cancel of job #${id} was refused (HTTP ${res.status()}): stop the run and check the worker`);
+  const until = Date.now() + 60_000; // the worker stops at the end of the page in flight
+  while (Date.now() < until) {
+    const job = (await (await request.get(`/api/jobs/${id}`)).json()) as Job;
+    if (job.status === 'done' || job.status === 'failed') return;
+    await new Promise((r) => setTimeout(r, 1_000));
+  }
+  throw new Error(`job #${id} did not stop within 60 s of its cancel: stop the run and check the worker`);
+}
 
 async function waitForJobToEnd(request: APIRequestContext, id: number, handle: string): Promise<Job> {
   const begun = Date.now();
@@ -32,7 +45,7 @@ async function waitForJobToEnd(request: APIRequestContext, id: number, handle: s
     const job = (await (await request.get(`/api/jobs/${id}`)).json()) as Job;
     if (job.status === 'done' || job.status === 'failed') return job;
     if (job.progress_total !== null && job.progress_total > MAX_SCAN_PDPS) {
-      await request.post(`/api/jobs/${id}/cancel`);
+      await cancelAndWait(request, id);
       throw new Error(
         `the scan of ${handle} reads ${job.progress_total} products (more than ${MAX_SCAN_PDPS}); cancelled to spare lovepop.com. ` +
         'Name smaller collections with E2E_REAL_COLLECTIONS=handle1,handle2.',
@@ -47,6 +60,28 @@ async function waitForJobToEnd(request: APIRequestContext, id: number, handle: s
   }
 }
 
+/** Stop every later @network spec, then skip this test (E2E_REAL_STRICT=1: fail it). */
+function tripBreaker(run: RunInfo, handle: string, reason: string, detail: string): void {
+  markBlocked(run.runDir, reason, null);
+  if (isStrict()) throw new Error(`lovepop.com blocked us while scanning ${handle}: ${detail}`);
+  test.skip(true, `lovepop.com blocked us while scanning ${handle}: ${detail}`);
+}
+
+/**
+ * Only HTTP 429 makes the app fail a job. A 403 or a challenge page on every product page leaves a job that ends "done" with
+ * a product list full of read errors, so the summary is read: a read error naming HTTP 403 / 429, or errors on at least half of
+ * the products, means the site is blocking us. Null when the scan read the site normally.
+ */
+export function blockedScanReason(job: Job): string | null {
+  const summary = (job.result as { summary?: { htmlErrors?: unknown; products?: unknown } } | null)?.summary;
+  const errors = Array.isArray(summary?.htmlErrors) ? summary.htmlErrors.filter((e): e is string => typeof e === 'string') : [];
+  if (errors.length === 0) return null;
+  const products = typeof summary?.products === 'number' ? summary.products : 0;
+  if (errors.some((e) => /\b(?:403|429)\b/.test(e))) return `read product pages the site refused (${errors.length} read errors, e.g. "${errors[0]}")`;
+  if (errors.length * 2 >= Math.max(products, 1)) return `could not read ${errors.length} of ${products} product pages (e.g. "${errors[0]}")`;
+  return null;
+}
+
 export async function runScanJob(
   page: Page, request: APIRequestContext, run: RunInfo, handle: string,
 ): Promise<{ job: Job; panelText: string }> {
@@ -57,12 +92,10 @@ export async function runScanJob(
   const job = await waitForJobToEnd(request, started.id, handle);
   await expect(status).toHaveText(/^(Hoàn tất|Thất bại)/, { timeout: 60_000 }); // the page polls every 2 s; a long collection page renders slowly
   if (job.status === 'failed') {
-    if (isRateLimitError(job.error)) {
-      markBlocked(run.runDir, `a scan of ${handle} ended with the rate-limit message`, 429);
-      if (isStrict()) throw new Error(`lovepop.com blocked us while scanning ${handle}: ${job.error}`);
-      test.skip(true, `lovepop.com blocked us while scanning ${handle}: ${job.error}`);
-    }
+    if (isRateLimitError(job.error)) tripBreaker(run, handle, `a scan of ${handle} ended with the rate-limit message`, `${job.error}`);
     throw new Error(`the scan of ${handle} failed: ${job.error}`);
   }
+  const blocked = blockedScanReason(job);
+  if (blocked) tripBreaker(run, handle, `a scan of ${handle} ${blocked}`, `the scan ${blocked}`);
   return { job, panelText: (await status.textContent()) ?? '' };
 }

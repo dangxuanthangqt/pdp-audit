@@ -4,15 +4,20 @@
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validateSecretHeader } from '@/lib/fetch/fetch-config';
 import { REAL_BASE_URL, REAL_CONSTRUCTOR_URL, REAL_DIST_DIR, REAL_ENV, readLocalEnv, realRunPaths } from './real-run-paths';
 
-/** The Cloudflare header from the shell or the local env file, or null. The value is never printed. */
+/**
+ * The Cloudflare header from the shell or the local env file, or null. The value is never printed: it is checked here, with
+ * the app's own rules, so a malformed one (a line break would make undici echo it in an error) stops the run with a message
+ * that names only the setting.
+ */
 export function cloudflareHeader(): { name: string; value: string } | null {
   const local = readLocalEnv();
   const get = (key: string) => process.env[key]?.trim() || local[key]?.trim() || '';
   const name = get('CF_SECRET_HEADER_NAME');
   const value = get('CF_SECRET_HEADER_VALUE');
-  return name && value ? { name, value } : null;
+  return name && value ? validateSecretHeader({ name, value }) : null;
 }
 
 export function realAppEnvironment(runDir: string): NodeJS.ProcessEnv {
