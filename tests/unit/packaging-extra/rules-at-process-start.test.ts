@@ -1,7 +1,8 @@
 // Where an empty database gets its rules (rules/rules-seed.json, since the cutover), as real processes on temp data
 // folders: `npm run db:migrate` seeds it (setup.bat runs it after every update) and says so, then keeps the rules as
-// stored; three at once still make one change set; `db:backup` never writes rules; scripts/start.ts never reaches
-// lib/rules (it runs from any cwd; the web app and the worker seed). The CLI refuses a checking command with exit 2 and
+// stored; three at once still make one change set; `db:backup` never writes rules; scripts/start.ts never loads
+// lib/rules itself (it runs from any cwd): it runs `db:migrate --require-rules` as a child, which seeds first and fails
+// when the database ends up without rules, so nothing starts on one. The CLI refuses a checking command with exit 2 and
 // the rule lines: a stored product type that does not parse names its unit and field, empty tables with a seed that
 // does not read say RULES_EMPTY.
 import { spawn, spawnSync } from 'node:child_process';
@@ -103,8 +104,24 @@ describe('rules at process start', () => {
     expect(run('scripts/backup.ts', [], data).status).toBe(0);
     expect(query(data, 'select count(*) from rule_change_sets union all select count(*) from rule_shared')).toEqual([[0], [0]]);
     const graph = startImportGraph();
-    expect(graph).toContain('lib/db/client.ts');
+    expect(graph).toContain('lib/db/paths.ts'); // the walk reaches the lib it does import
     expect(graph.filter((f) => f.startsWith('lib/rules/'))).toEqual([]);
+  }, 60_000);
+
+  it('db:migrate --require-rules (what scripts/start.ts runs) seeds a fresh database and exits 0', () => {
+    const fresh = run('lib/db/migrate-cli.ts', ['--require-rules'], dataDir());
+    expect([fresh.status, fresh.stdout.trim().split('\n').at(-1)]).toEqual([0, 'Rules: empty database filled from rules/rules-seed.json (80 change(s), rules version 1).']);
+  }, 60_000);
+
+  it('db:migrate --require-rules exits 1 when the seed cannot fill the rules, where plain db:migrate still exits 0', () => {
+    const root = projectWithOwnSeed();
+    fs.writeFileSync(path.join(root, RULES_SEED_FILE), '{"format": "pdp-audit-rules", "format_version": 1,');
+    const broken = dataDir();
+    const required = run('lib/db/migrate-cli.ts', ['--require-rules'], broken, root);
+    expect(required.status).toBe(1);
+    expect(required.stderr).toContain('Rules: not brought up to date (failed)');
+    expect(query(broken, 'select count(*) from rule_shared')).toEqual([[0]]);
+    expect(run('lib/db/migrate-cli.ts', [], dataDir(), root).status).toBe(0); // setup.bat keeps its behaviour
   }, 60_000);
 
   it('cli check: a stored product type that does not parse → exit 2 naming the unit and the field', () => {

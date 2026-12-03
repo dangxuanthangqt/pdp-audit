@@ -1,5 +1,5 @@
-// Start PDP Audit (what `Start PDP Audit.bat` runs): migrate the database, build the app if there is no production
-// build, start the web app (next start on 127.0.0.1) and the worker as two child processes, open the browser once
+// Start PDP Audit (what `Start PDP Audit.bat` runs): migrate the database and seed the rules of an empty one (nothing
+// starts without rules), build the app if there is no production build, start the web app (next start on 127.0.0.1) and the worker as two child processes, open the browser once
 // /api/health answers. Closing the window or Ctrl+C stops both; when one of them dies the other is stopped too.
 //
 //   npm run start:all [-- --build] [-- --no-browser]       (= npx tsx scripts/start.ts)
@@ -11,9 +11,9 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { getDbFilePath, loadLocalEnv } from '../lib/db/paths';
+import { loadLocalEnv } from '../lib/db/paths';
 import { openBrowser, spawnSupervisedChild } from './start/spawn-supervised-child';
-import { APP_HOST, appPort, browserCommand, childSpecs, isHealthy, needsBuild, waitForHealthy } from './start/start-plan';
+import { APP_HOST, appPort, browserCommand, childSpecs, isHealthy, migrateSpec, needsBuild, waitForHealthy } from './start/start-plan';
 import { superviseChildren } from './start/supervise-children';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -23,16 +23,17 @@ const GRACE_MS = 10_000;
 const isWindows = process.platform === 'win32';
 const say = (line: string) => console.log(`start | ${line}`);
 
-async function migrate(): Promise<boolean> {
-  try {
-    const { closeHandle, openDatabase } = await import('../lib/db/client'); // relative: no tsconfig paths from another cwd
-    closeHandle(openDatabase(getDbFilePath()));
-    say(`Database ready: ${getDbFilePath()}`);
-    return true;
-  } catch (err) {
-    say(`The database could not be opened or migrated: ${err instanceof Error ? err.message : String(err)}`);
-    return false;
-  }
+/** Migrations, then the rules seed of an empty database (`db:migrate --require-rules`, see migrateSpec). */
+function migrate(): boolean {
+  const { command, args } = migrateSpec({ root: ROOT, execPath: process.execPath });
+  const res = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' });
+  if (res.status === 0) return true;
+  say(
+    res.error
+      ? `The database step could not run: ${res.error.message}`
+      : `The database is not ready (exit code ${res.status ?? res.signal}): nothing was started. Read the lines above; the rules are seeded from rules/rules-seed.json, or restore the latest backup.`,
+  );
+  return false;
 }
 
 async function main(argv: string[]): Promise<number> {
@@ -49,7 +50,7 @@ async function main(argv: string[]): Promise<number> {
     open();
     return 0;
   }
-  if (!(await migrate())) return 1;
+  if (!migrate()) return 1;
 
   const nextBin = createRequire(import.meta.url).resolve('next/dist/bin/next');
   if (needsBuild(ROOT, { force: argv.includes('--build'), exists: fs.existsSync })) {

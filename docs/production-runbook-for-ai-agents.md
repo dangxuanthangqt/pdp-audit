@@ -68,7 +68,7 @@ Dữ liệu ngoài git, người dùng phải tự đưa: bản backup DB (nếu
 
 ## 4. Cổng seed: bắt buộc trước khi start
 
-Vì sao cần cổng riêng: `start:all` chỉ mở DB và áp migration, **không** gọi seed trực tiếp. Seed chạy lười: worker seed khi giữ được lock, web seed ở lần đọc rule đầu tiên. Nếu seed hỏng, lỗi được ghi một lần vào `meta.rules_import_error` và không thử lại cho đến khi seed đổi (build mới), còn mọi chức năng kiểm tra thì dừng với `RULES_EMPTY`. Cổng này bắt lỗi đó trước khi có service nào chạy.
+Vì sao vẫn có cổng riêng: `npm run start:all` tự chạy `db:migrate --require-rules` trước khi mở web và worker, nên nó **không bao giờ start trên DB không có rule**: seed hỏng thì nó in `The database is not ready ... nothing was started` và thoát mã 1. Cổng này là cùng bước đó chạy riêng, để thấy lỗi sớm (trước cả `build`, vốn mất 1-2 phút) và có thêm `rules:export` kiểm rule đọc ra được. Nếu bỏ qua cổng mà chạy thẳng `start:all`, kết quả an toàn như nhau. Bản `start:all` cũ hơn (trước commit này) thì **không** làm vậy: chỉ mở DB và áp migration, để worker và web seed lười; seed hỏng bị ghi một lần vào `meta.rules_import_error`, không thử lại đến khi có build mới, còn app vẫn lên và mọi chức năng kiểm tra dừng với `RULES_EMPTY`. Với bản cũ cổng này là bắt buộc.
 
 ### 4.1. Chọn kịch bản dữ liệu
 
@@ -124,7 +124,7 @@ Cổng qua khi: `db:migrate` ra một trong hai dòng kỳ vọng **và** `rules
 
 ```bash
 npm run build                          # 1-2 phút, cần internet (font)
-npm run start:all -- --no-browser      # chạy web + worker, giữ cửa sổ này mở
+npm run start:all -- --no-browser      # seed rule nếu DB trống, rồi chạy web + worker, giữ cửa sổ này mở
 ```
 
 Lưu ý quan trọng:
@@ -141,7 +141,7 @@ curl -s http://127.0.0.1:3000/api/health
 # kỳ vọng: {"ok":true,"db":{"journalMode":"wal"},"jobs":{"queued":0,"running":0}}
 ```
 
-(Đổi 3000 nếu có `PDP_PORT`.) Trong log của `start:all`, kỳ vọng thấy theo thứ tự: `start | Database ready: ...`, `worker| ... rules present in the database`, `web   | ✓ Ready`, `start | PDP Audit is ready at http://127.0.0.1:<cổng>`. Nếu thấy `Another worker is already running`: một cửa sổ khác còn mở; nếu chắc chắn không còn, chạy `npm run worker:unlock` (thêm `-- --force` chỉ khi chắc chắn). Launcher thấy app đang chạy sẵn trên cổng đó thì không chạy lần hai, chỉ báo `already running`.
+(Đổi 3000 nếu có `PDP_PORT`.) Trong log của `start:all`, kỳ vọng thấy theo thứ tự: `Database ready (migrations applied): ...`, một dòng `Rules: ...` (như mục 4.2), `worker| ... rules present in the database`, `web   | ✓ Ready`, `start | PDP Audit is ready at http://127.0.0.1:<cổng>`. Nếu thấy `Another worker is already running`: một cửa sổ khác còn mở; nếu chắc chắn không còn, chạy `npm run worker:unlock` (thêm `-- --force` chỉ khi chắc chắn). Launcher thấy app đang chạy sẵn trên cổng đó thì không chạy lần hai, chỉ báo `already running`.
 
 Nếu `/api/health` không `ok` trong 60 giây: đọc log `web`, kiểm tra cổng bận (đặt `PDP_PORT`), kiểm tra `data/` có ghi được không.
 
@@ -162,6 +162,14 @@ Máy Windows 11, Node v24.23.0, thư mục làm việc ở nhánh `usability-pha
 | `db:migrate` lần hai | `Rules: kept as stored in the database.` (không ghi đè) |
 | `rules:export` trên DB mới seed | exit 0, 80 unit, giống hệt `rules/rules-seed.json` |
 | `rules:export` trên DB đã migrate nhưng **chưa seed** | exit 1, `there are no rules in the database` (cổng bắt được lỗi) |
-| `node --import tsx scripts/start.ts` với `PDP_PORT=3199`, `PDP_NO_BROWSER=1` | `/api/health` ok sau khoảng 8 giây; worker log `rules present in the database`; tắt web thì launcher dừng worker êm |
+| `node --import tsx scripts/start.ts` với `PDP_PORT=3199`, `PDP_NO_BROWSER=1` (bản `start.ts` cũ) | `/api/health` ok sau khoảng 8 giây; worker log `rules present in the database`; tắt web thì launcher dừng worker êm |
 
-**Chưa kiểm chứng**: `npm ci` và `npm run build` từ đầu trên máy sạch (chạy trên `node_modules` và `.next` sẵn có), macOS và Linux, chạy qua trình quản lý tiến trình, scan online thật (cần header Cloudflare).
+Sau khi `start.ts` tự chạy `db:migrate --require-rules` (cùng ngày, nhánh `fix/start-seeds-rules`):
+
+| Việc | Kết quả |
+|---|---|
+| `db:migrate --require-rules` với seed hỏng | exit 1, `Rules: not brought up to date (failed)`, DB không có rule. `db:migrate` thường với cùng seed hỏng vẫn exit 0 (`setup.bat` giữ nguyên hành vi) |
+| `start.ts` với seed hỏng, DB mới | `The database is not ready (exit code 1): nothing was started`, exit 1, không tiến trình nào được mở |
+| `start.ts` với seed tốt, DB mới | dòng `Rules: empty database filled ...` hiện **trước** khi worker và web được spawn; worker chỉ còn báo `rules present in the database` |
+
+**Chưa kiểm chứng**: `npm ci` và `npm run build` từ đầu trên máy sạch (chạy trên `node_modules` và `.next` sẵn có; lần thử cuối của `start.ts` dùng `BUILD_ID` giả nên web không lên, chỉ kiểm thứ tự seed), test `db:migrate --require-rules` với seed hỏng trong `rules-at-process-start.test.ts` (cần symlink, Windows máy này không cho: chỉ chạy được trên CI hoặc máy bật Developer Mode; hành vi đã kiểm tay như bảng trên), macOS và Linux, chạy qua trình quản lý tiến trình, scan online thật (cần header Cloudflare).

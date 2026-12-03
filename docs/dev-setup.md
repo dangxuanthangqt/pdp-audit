@@ -24,7 +24,7 @@ Jobs started from the web (scan, refresh, Odoo upload, holidays) wait in the que
 |---|---|
 | `npm run dev` / `start` | Next.js on 127.0.0.1:3000 |
 | `npm run worker` | Background worker (`worker/main.ts`; poll 2 s, heartbeat 10 s) |
-| `npm run start:all [-- --build] [-- --no-browser]` | The launcher (`scripts/start.ts`, what `Start PDP Audit.bat` runs): migrate, build if there is none, web + worker, browser. See [Launcher](#launcher-start-pdp-auditbat-and-npm-run-startall) |
+| `npm run start:all [-- --build] [-- --no-browser]` | The launcher (`scripts/start.ts`, what `Start PDP Audit.bat` runs): migrate and seed an empty database's rules (`db:migrate --require-rules`: no start without rules), build if there is none, web + worker, browser. See [Launcher](#launcher-start-pdp-auditbat-and-npm-run-startall) |
 | `npm run worker:unlock [-- --force]` | Clear a worker lock left by a crash or a reboot, see [Worker](#worker) |
 | `npm run build` | `next build`. Needs network: `next/font` downloads Inter from Google at build time (see `docs/design-system.md`) |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |

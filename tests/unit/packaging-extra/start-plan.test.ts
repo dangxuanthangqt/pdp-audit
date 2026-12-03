@@ -3,7 +3,7 @@
 import net from 'node:net';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { appPort, browserCommand, childSpecs, isHealthy, needsBuild, waitForHealthy } from '@/scripts/start/start-plan';
+import { appPort, browserCommand, childSpecs, isHealthy, migrateSpec, needsBuild, waitForHealthy } from '@/scripts/start/start-plan';
 
 const ROOT = path.join('C:', 'Users', 'Vi', 'Lovepop audit', 'pdp-audit-web'); // a folder with spaces
 
@@ -14,6 +14,15 @@ describe('childSpecs', () => {
       { name: 'web', command: '/node', args: [nextBin, 'start', '--hostname', '127.0.0.1', '--port', '3000'] },
       { name: 'worker', command: '/node', args: ['--import', 'tsx', path.join(ROOT, 'worker', 'main.ts')], ipc: true },
     ]);
+  });
+});
+
+describe('migrateSpec', () => {
+  it('runs db:migrate as its own node child from the project folder, and fails the start when the database has no rules', () => {
+    expect(migrateSpec({ root: ROOT, execPath: '/node' })).toStrictEqual({
+      command: '/node',
+      args: ['--import', 'tsx', path.join(ROOT, 'lib', 'db', 'migrate-cli.ts'), '--require-rules'],
+    });
   });
 });
 

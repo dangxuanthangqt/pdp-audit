@@ -26,6 +26,16 @@ export function childSpecs(opts: { root: string; execPath: string; nextBin: stri
   ];
 }
 
+/**
+ * What runs before the two children: `lib/db/migrate-cli.ts` (migrations, then the rules seed of an empty database)
+ * as a child process of its own, from the project folder. Not an import: this launcher runs from any cwd and loads no
+ * `@/` module (and no lib/rules), the way the worker is a child too. `--require-rules` makes it fail when the
+ * database has no rules, so nothing starts on one.
+ */
+export function migrateSpec(opts: { root: string; execPath: string }): { command: string; args: string[] } {
+  return { command: opts.execPath, args: ['--import', 'tsx', path.join(opts.root, 'lib', 'db', 'migrate-cli.ts'), '--require-rules'] };
+}
+
 /** KISS: rebuild only when there is no production build (`.next/BUILD_ID`) or `--build` asks for one. */
 export function needsBuild(root: string, opts: { force: boolean; exists: (file: string) => boolean }): boolean {
   return opts.force || !opts.exists(path.join(root, '.next', 'BUILD_ID'));
