@@ -19,7 +19,7 @@ export function CollectionMembers({ handle, members }: { handle: string; members
         <EmptyState
           title={t('none.title')}
           description={t('none.description')}
-          action={<JobLauncher type="members" payload={{ handle }} label={t('read')} icon="refresh" />}
+          action={<JobLauncher type="members" payload={{ handle }} label={t('read')} icon="refresh" variant="secondary" />}
         />
       </div>
     );

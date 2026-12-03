@@ -53,12 +53,12 @@
     "read": "Xem danh sách sản phẩm",
     "none": {
       "title": "Chưa đọc danh sách sản phẩm của collection này",
-      "description": "Bấm nút bên dưới để đọc danh sách sản phẩm của riêng collection này. Chỉ vài giây, không mở từng sản phẩm và chưa kiểm tra gì. Cần bấm Làm mới sản phẩm trên site trước nếu chưa bấm."
+      "description": "Nút này chỉ để xem trước: đọc danh sách sản phẩm của riêng collection này trong vài giây, không mở từng trang sản phẩm và không chấm điểm. Muốn có kết quả đúng/sai theo quy tắc, bấm Kiểm tra collection ở đầu trang. Cần bấm Làm mới sản phẩm trên site trước nếu chưa bấm."
     },
     "banner": {
       "title": "Danh sách sản phẩm chưa được kiểm tra",
       "body": "{n, plural, other {{shown} sản phẩm, đọc lúc {at}. Bấm Kiểm tra collection ở trên để chấm điểm từng sản phẩm.}}"
     }
   },
-  "actionsHint": "Kiểm tra collection: đọc danh sách và từng trang sản phẩm của collection từ lovepop.com rồi chấm điểm theo quy tắc."
+  "actionsHint": "Kiểm tra collection (nút chính): đọc danh sách và mở từng trang sản phẩm của collection trên lovepop.com (khoảng 1 giây mỗi sản phẩm) rồi chấm điểm theo quy tắc, cho ra lỗi, mục cần kiểm thủ công và sản phẩm PASS. Xem danh sách sản phẩm chỉ là xem trước tên sản phẩm, không chấm gì."
 }

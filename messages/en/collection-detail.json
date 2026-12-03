@@ -53,12 +53,12 @@
     "read": "View the product list",
     "none": {
       "title": "The product list of this collection has not been read yet",
-      "description": "Press the button below to read the products of this collection only. It takes a few seconds, opens no product page and checks nothing. Press Refresh site products first if you have not."
+      "description": "This button is only a preview: it reads the product list of this collection in a few seconds, opens no product page and grades nothing. For results against the rules, press Check collection at the top of the page. Press Refresh site products first if you have not."
     },
     "banner": {
       "title": "Products not checked yet",
       "body": "{n, plural, one {{shown} product, read {at}. Press Check collection above to run the checks on each product.} other {{shown} products, read {at}. Press Check collection above to run the checks on each product.}}"
     }
   },
-  "actionsHint": "Check collection reads the collection's product list and each product page from lovepop.com, then grades the products against the rules."
+  "actionsHint": "Check collection (the main action) reads the product list and opens each product page on lovepop.com (about 1 second per product), then grades them against the rules: failures, items for manual review and PASS products. View the product list is only a preview of the product names and grades nothing."
 }
