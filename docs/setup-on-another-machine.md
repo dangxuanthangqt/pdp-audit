@@ -2,6 +2,8 @@
 
 Hướng dẫn cho người clone repo về máy mới (macOS, Linux hoặc Windows). Bản cho người dùng cuối nằm ở `README.md`.
 
+Muốn dựng và chạy **production** (web + worker, đảm bảo rule seed có trước khi start), làm theo [production-runbook-for-ai-agents.md](production-runbook-for-ai-agents.md): viết sẵn cho AI agent, có các bước kiểm tra kỳ vọng.
+
 ## 1. Cần cài
 
 - **Node.js 24** (`node -v` phải ra `v24.x`; repo có `.nvmrc`, dùng `nvm use`).

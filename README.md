@@ -63,6 +63,9 @@ To open a terminal in this folder: in File Explorer, click the address bar, type
 Setup, scripts, architecture notes and tests: `docs/dev-setup.md`. Cutover from the Python tool:
 `docs/cutover-checklist.md`; daily comparison while both run: `docs/parallel-run-log.md`.
 
+Setting up and running the whole app (web + worker, with the rules seed checked first) on a new machine, written for an
+AI agent to follow step by step: `docs/production-runbook-for-ai-agents.md` (`CLAUDE.md` points to it).
+
 ---
 
 ## Hướng dẫn cho Vi (tiếng Việt)
