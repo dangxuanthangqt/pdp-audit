@@ -122,7 +122,8 @@ describe('Review the changes again', () => {
     expect(sent('DELETE', '/api/rules/drafts/9')).toHaveLength(1);
     expect(screen.queryByText('Đang xem thay đổi của hồ sơ này.')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Áp dụng thay đổi…' })).toBeNull();
-    expect(document.querySelector('[aria-invalid="true"]')).toBeTruthy();
+    // the issues reach their boxes a moment after the form is back: wait for them, as the test above does
+    await vi.waitFor(() => expect(document.querySelector('[aria-invalid="true"]')).toBeTruthy());
   });
 
   it('when it reaches a review again, the new draft is the one shown', async () => {

@@ -41,7 +41,12 @@ function projectWithOwnSeed(): string {
   const NM = ['node', 'modules'].join('_');
   for (const entry of ['lib', 'scripts', 'worker', 'components', 'tsconfig.json', 'package.json', NM, 'rules/catalog']) {
     const link = path.join(root, entry);
-    fs.symlinkSync(path.join(CHECKOUT, entry), link);
+    const target = path.join(CHECKOUT, entry);
+    // Windows refuses symlinks without admin / Developer Mode: a directory gets a junction (no privilege needed, and
+    // unlinkSync removes it without touching the target), a lone file is copied. Elsewhere `junction` is ignored.
+    if (fs.statSync(target).isDirectory()) fs.symlinkSync(target, link, 'junction');
+    else if (process.platform === 'win32') fs.copyFileSync(target, link);
+    else fs.symlinkSync(target, link);
     links.push(link);
   }
   return root;

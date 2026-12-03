@@ -35,7 +35,7 @@ describe('CONSTRUCTOR_URL', () => {
 
   it('the worker and the CLI load the env files before any other module', () => {
     for (const entry of ['worker/main.ts', 'scripts/cli.ts']) {
-      const firstImport = fs.readFileSync(path.join(process.cwd(), entry), 'utf8').split('\n').find((l) => l.startsWith('import '));
+      const firstImport = fs.readFileSync(path.join(process.cwd(), entry), 'utf8').split(/\r?\n/).find((l) => l.startsWith('import '));
       expect([entry, firstImport]).toEqual([entry, "import '@/lib/db/load-local-env-on-import';"]);
     }
   });
