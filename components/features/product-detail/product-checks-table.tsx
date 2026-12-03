@@ -6,7 +6,9 @@ import { CheckNoteCell, CheckResultCell, CheckReviewCell, CheckRuleCell, CheckSi
 import { useListing } from '@/components/features/listing/listing-context';
 import { Panel } from '@/components/features/shared/panel';
 import { useErrorText } from '@/components/features/shared/use-error-text';
+import { StatusLegendHelp } from '@/components/status/status-legend-help';
 import { Checkbox } from '@/components/ui/checkbox';
+import { richBold } from '@/components/ui/rich-bold';
 import { useToast } from '@/components/ui/toast';
 import { formatInteger } from '@/i18n/format-integer';
 import { cn } from '@/lib/ui/cn';
@@ -62,6 +64,7 @@ export function ProductChecksTable({ product }: { product: ProductDetail }) {
   const t = useTranslations('productDetail.checks');
   return (
     <Panel title={t('title')} hint={t('hint', { n: product.rows.length, shown: formatInteger(product.rows.length) })} id="product-checks">
+      <p className="max-w-[72ch] text-sm text-pretty text-muted-foreground">{t.rich('ruleWrongHint', { b: richBold })}</p>
       <ScrollableArea role="region" label={t('region')} className="relative overflow-x-auto">
         <table className="w-full min-w-[72rem] table-fixed border-collapse text-sm">
           <caption className="sr-only">{t('caption', { title: product.title })}</caption>
@@ -74,7 +77,14 @@ export function ProductChecksTable({ product }: { product: ProductDetail }) {
             <tr>
               {COLUMNS.map((c, i) => (
                 <th key={c.key} scope="col" className={cn(DETAIL_TH, i === 0 && 'sticky left-0 z-[2]')}>
-                  {t(`columns.${c.key}`)}
+                  {c.key === 'result' ? (
+                    <span className="inline-flex items-center gap-1">
+                      {t('columns.result')}
+                      <StatusLegendHelp />
+                    </span>
+                  ) : (
+                    t(`columns.${c.key}`)
+                  )}
                 </th>
               ))}
             </tr>

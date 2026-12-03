@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Suspense, type ReactNode } from 'react';
 import { RuleLinksProvider } from '@/components/features/rules-edit/rule-links/rule-links-context';
+import { richBold } from '@/components/ui/rich-bold';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { RuleLinkMap } from '@/lib/rules/locate/rule-links-for-rows';
 import type { CollectionView, Filters, SeasonView } from '@/lib/views/types';
@@ -24,6 +25,7 @@ interface ProductListingProps {
 export function ProductListing({ view, filters, toolbarEnd, ruleLinks }: ProductListingProps) {
   const t = useTranslations('listing');
   const tPartB = useTranslations('season.partB');
+  const tDone = useTranslations('listing.done');
   const seasonPage = view.kind === 'season';
   const counts = { n: view.total, shown: formatInteger(view.shown_count), total: formatInteger(view.total), page: formatInteger(view.page), pages: formatInteger(view.pages) };
   // Part B with nothing in it and no filter set: say it is really empty (the filter message would be untrue).
@@ -39,9 +41,12 @@ export function ProductListing({ view, filters, toolbarEnd, ruleLinks }: Product
           showDone={filters.show_done}
           label={t(seasonPage ? 'label.season' : 'label.collection', { title: view.title })}
           toolbarStart={
-            <p aria-live="polite" className="text-sm text-muted-foreground tabular-nums">
-              {t(view.pages > 1 ? 'shownCountPaged' : 'shownCount', counts)}
-            </p>
+            <div className="flex min-w-0 flex-col gap-1">
+              <p aria-live="polite" className="text-sm text-muted-foreground tabular-nums">
+                {t(view.pages > 1 ? 'shownCountPaged' : 'shownCount', counts)}
+              </p>
+              <p className="max-w-[72ch] text-sm text-pretty text-muted-foreground">{tDone.rich('explain', { b: richBold })}</p>
+            </div>
           }
           toolbarEnd={toolbarEnd}
           emptyWhenUnfiltered={emptyWhenUnfiltered}

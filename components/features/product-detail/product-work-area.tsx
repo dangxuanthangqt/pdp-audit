@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { ListingProvider } from '@/components/features/listing/listing-context';
 import { ProductDoneCell, ProductDoneNoteCell } from '@/components/features/listing/product-done-cells';
+import { richBold } from '@/components/ui/rich-bold';
 import { ProductStatusCell } from '@/components/features/listing/product-header-cells';
 import { useListingState } from '@/components/features/listing/use-listing-state';
 import { RuleLinksProvider } from '@/components/features/rules-edit/rule-links/rule-links-context';
@@ -35,6 +36,7 @@ export function ProductWorkArea({ product }: { product: WithRuleLinks<ProductDet
             <ProductDoneNoteCell product={product} />
           </div>
         </div>
+        <p className="max-w-[72ch] text-sm text-pretty text-muted-foreground">{t.rich('doneExplain', { b: richBold })}</p>
       </Panel>
       <RuleLinksProvider value={product.ruleLinks}>
         <ProductChecksTable product={product} />

@@ -83,6 +83,8 @@
     "unreadable": "Could not read the task status",
     "progressLabel": "Progress of task #{id}",
     "dismissLabel": "Close the result of task #{id}",
+    "queuedHint": "Tasks run one at a time, so this one waits for the running task to finish (checking a large collection can take about 1 hour). No need to press the button again.",
+    "failedHint": "Run it once more. If it still fails, copy the line above and send it to the developer.",
     "retrying": "Connection lost while reading progress, retrying: {error}",
     "queued": "Queued task #{id}: {label}",
     "attached": "Task #{id} of the same type is already running, following it",
@@ -141,6 +143,15 @@
       "failed": "Could not cancel task #{id}. Try again in a moment.",
       "alreadyEnded": "Task #{id} has already ended or can no longer be cancelled."
     }
+  },
+  "statusLegend": {
+    "label": "What the result labels mean",
+    "title": "What the result labels mean"
+  },
+  "copyText": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "failed": "Could not copy. Select the text and copy it by hand."
   },
   "jobResult": {
     "details": "Details ({n, plural, one {{shown} line} other {{shown} lines}})",

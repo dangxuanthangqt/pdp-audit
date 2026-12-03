@@ -23,7 +23,8 @@ export function SeasonPartA({ view, now }: { view: SeasonView; now: Date }) {
   return (
     <Panel id="season-part-a" title={<>{t('title')}<EnglishTerm>Seasonal collections</EnglishTerm></>}>
       {/* The keywords sat in the panel title and broke it over four lines at 375px: their own muted line now. */}
-      <p lang="en" className="-mt-1 text-xs text-pretty text-muted-foreground">title or handle matches: {view.keywords.join(', ')}</p>
+      <p className="-mt-1 text-sm text-pretty text-foreground">{t('intro')}</p>
+      <p lang="en" className="-mt-2 text-xs text-pretty text-muted-foreground">title or handle matches: {view.keywords.join(', ')}</p>
       {collections.length ? (
         <div role="region" aria-label={t('tableRegion')} tabIndex={0} className="relative @container overflow-x-auto">
           <table className="w-full border-collapse text-sm">

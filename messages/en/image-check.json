@@ -84,7 +84,7 @@
     "title": "Import results",
     "stateFiles": "{n, plural, one {{shown} result file} other {{shown} results files}}",
     "stateNone": "No results file",
-    "intro": "The app reads <code>ai-queue/{collection}/results/*.json</code>, checks each file, then stores them. One error in any file and nothing is stored.",
+    "intro": "The results Claude Code writes are in the <code>ai-queue/{collection}/results</code> folder. Importing reads and checks every file before storing anything: one error in any file and nothing is stored.",
     "file": "File to import",
     "allFiles": "{n, plural, one {All {shown} file} other {All {shown} files}}",
     "fileSearch": "Search files",

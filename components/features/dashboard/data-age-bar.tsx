@@ -24,9 +24,9 @@ export function DataAgeBar({ status, linksRefreshedAt, holidaysFetchedAt, now, j
       {/* Chips wrap among themselves; the refresh button keeps its own column so it never drops to a line alone (probe R3). */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
         <DataFreshness label={t('catalog')} timestamp={status.catalog_refreshed_at} now={now} />
-        <DataFreshness label={status.odoo_source ? t('odooWithSource', { source: status.odoo_source }) : t('odoo')} timestamp={status.odoo_source_date} staleAfterHours={24 * 14} now={now} />
+        <DataFreshness label={status.odoo_source ? t('odooWithSource', { source: status.odoo_source }) : t('odoo')} timestamp={status.odoo_source_date} staleAfterHours={24 * 14} now={now} fix={{ href: '/sources#odoo-upload', label: t('fixOdoo') }} />
         <DataFreshness label={t('homeLinks')} timestamp={linksRefreshedAt} now={now} />
-        <DataFreshness label={t('holidays')} timestamp={holidaysFetchedAt} staleAfterHours={24 * 7} now={now} />
+        <DataFreshness label={t('holidays')} timestamp={holidaysFetchedAt} staleAfterHours={24 * 7} now={now} fix={{ href: '/sources#job-actions', label: t('fixHolidays') }} />
         {status.catalog_count ? (
           // Opens the list of those products; a bordered button, because a plain underlined count read as ordinary text.
           <Link href="/sources/catalog" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>

@@ -5,6 +5,7 @@
   "reopened": "Changed since Done on {day}",
   "fixedStillFailing": "Some rows are marked Fixed, but the latest check still fails",
   "images": "Images",
+  "doneExplain": "<b>Done</b> = you have finished the whole product: it leaves the collection list and is not checked again. It is not the <b>Review</b> column below, which only records an opinion on one row. Pressed by mistake? Use <b>Undo Done</b>.",
   "done": "Status",
   "imageCheck": {
     "title": "Image verdicts",
@@ -25,6 +26,7 @@
       "note": "Note",
       "ruleWrong": "Wrong rule"
     },
+    "ruleWrongHint": "Tick <b>Wrong rule</b> when the rule itself is wrong, not the product. The automatic result does not change; the row is recorded and goes to the <b>Wrong rule</b> list in <b>Reports</b> for whoever keeps the rules. A row with an <b>Edit this rule</b> button: press it to edit the rule directly.",
     "ruleWrongLabel": "Wrong rule: {check}",
     "ruleWrongOn": "Rule reported as wrong",
     "ruleWrongOff": "Wrong-rule report removed",

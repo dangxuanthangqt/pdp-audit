@@ -5,7 +5,7 @@
     "next": "Từ đây bấm vào con số hoặc ô collection để đi tới đúng chỗ cần làm: <b>Collections</b>, một collection, <b>Kiểm tra ảnh</b> hoặc một dịp ở <b>Season</b>."
   },
   "blocks": {
-    "dataAge": "Dải đầu trang: mỗi nguồn dữ liệu được cập nhật cách đây bao lâu, kèm nút <b>Làm mới sản phẩm trên site</b>. Nguồn nào cũ thì hiện thêm chữ \"(đã cũ)\" trên nền màu (xem mục Con số).",
+    "dataAge": "Dải đầu trang: mỗi nguồn dữ liệu được cập nhật cách đây bao lâu, kèm nút <b>Làm mới sản phẩm trên site</b>. Odoo hoặc lịch lễ cũ (hay chưa có) thì cạnh đó hiện thêm nút đi tới chỗ xử lý: <b>Tải file Odoo mới</b>, <b>Làm mới lịch lễ (ở Nguồn dữ liệu)</b>. Nguồn nào cũ thì hiện thêm chữ \"(đã cũ)\" trên nền màu (xem mục Con số).",
     "ageCatalog": "Lần cuối app đọc toàn bộ sản phẩm đang bán trên lovepop.com. Nút \"Xem … sản phẩm\" bên cạnh cho biết số sản phẩm đọc được lần đó; bấm vào để xem danh sách sản phẩm.",
     "ageOdoo": "Tuổi của file Odoo đang dùng, trong ngoặc là tên file đó.",
     "ageLinks": "Lần cuối app đọc trang chủ lovepop.com để biết collection nào đang có link (menu, chân trang, thân trang). Collection có link mới được coi là \"đang bán\".",
@@ -56,8 +56,8 @@
   },
   "states": {
     "firstUse": "Lần đầu dùng: các nguồn báo chưa có dữ liệu, chưa có ô collection nào (chỉ còn nút xem Collections). Nạp file Odoo ở Nguồn dữ liệu · Lần chạy, bấm <b>Làm mới sản phẩm trên site</b>, rồi mở collection để kiểm tra.",
-    "staleData": "Odoo cũ: nạp file Odoo mới; Sản phẩm trên site hay Link trang chủ cũ: bấm <b>Làm mới sản phẩm trên site</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ</b>.",
-    "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới sản phẩm trên site</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Chép phần chi tiết lỗi gửi lập trình viên.",
+    "staleData": "Odoo cũ: bấm <b>Tải file Odoo mới</b> cạnh đó rồi nạp file; Sản phẩm trên site hay Link trang chủ cũ: bấm <b>Làm mới sản phẩm trên site</b>; Lịch lễ cũ: bấm <b>Làm mới lịch lễ (ở Nguồn dữ liệu)</b> cạnh đó, rồi bấm <b>Làm mới lịch lễ</b> ở trang đó.",
+    "rulesInvalid": "Băng đỏ ở đầu trang, nút <b>Làm mới sản phẩm trên site</b> và <b>Làm mới lịch lễ</b> bị khoá, dưới nút ghi lý do. Bấm <b>Sao chép</b> ở phần chi tiết lỗi rồi gửi lập trình viên.",
     "emptyMissingRefs": "Bảng Thiếu giá tham chiếu không có dòng nào: không có việc gì ở đây.",
     "hiddenBlocks": "Băng giá trị Odoo mới, thẻ lần chạy đang chạy và Done bị mở lại vì dữ liệu đổi chỉ hiện khi có nội dung; không thấy là bình thường.",
     "loadError": "Thay cho các khối chỉ còn một dòng lỗi đỏ kèm lý do. Tải lại trang; vẫn lỗi thì gửi câu lỗi cho lập trình viên.",

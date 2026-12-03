@@ -84,7 +84,7 @@
     "title": "Nhập kết quả",
     "stateFiles": "{n, plural, other {{shown} file kết quả}}",
     "stateNone": "Chưa có file kết quả",
-    "intro": "App đọc <code>ai-queue/{collection}/results/*.json</code>, kiểm tra từng file rồi lưu. Một lỗi trong bất kỳ file nào thì không lưu gì cả.",
+    "intro": "Kết quả Claude Code ghi ra nằm trong thư mục <code>ai-queue/{collection}/results</code>. Khi nhập, app đọc và kiểm tra từng file rồi mới lưu; chỉ cần một file lỗi là không lưu gì cả.",
     "file": "File nhập",
     "allFiles": "{n, plural, other {Tất cả {shown} file}}",
     "fileSearch": "Tìm file",

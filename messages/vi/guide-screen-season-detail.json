@@ -7,7 +7,7 @@
   },
   "blocks": {
     "intro": "Đoạn chữ nhỏ dưới tiêu đề tóm tắt nút làm mới (đọc lại các collection theo mùa chưa đọc hoặc đã đọc quá 24 giờ); link đầu đoạn quay về danh sách các dịp.",
-    "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection. Collection con (bubble) của collection khớp cũng nằm trong bảng dù tên không khớp.",
+    "partA": "Bảng collection theo mùa; dòng chữ nhỏ tiếng Anh dưới tiêu đề là các từ khoá dùng để khớp tên hoặc handle collection. Collection con (bubble) của collection khớp cũng nằm trong bảng dù tên không khớp. Một câu phía trên bảng nhắc mở từng collection để kiểm tra như bình thường.",
     "partB": "Danh sách sản phẩm phần B, cùng kiểu bảng với một collection (lọc, review, Done). Chỉ khác ở các điểm ghi trong mục Cột.",
     "notOnSite": "Dòng nhỏ trên bảng B: SKU Odoo có dịp này nhưng lần đọc sản phẩm trên site gần nhất không thấy (ngừng bán, hoặc dữ liệu đã cũ). Liệt kê tối đa 15 SKU."
   },

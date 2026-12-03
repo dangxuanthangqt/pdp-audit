@@ -83,6 +83,7 @@
     "button": "Done",
     "marked": "Marked Done: {title}",
     "markFailed": "Could not mark Done",
+    "explain": "<b>Done</b> = you have finished the whole product: it leaves the list and is not checked again. It is not the <b>Review</b> column, which only records an opinion on one row. Pressed by mistake? Use <b>Undo Done</b> (turn on <b>Show Done products</b> to see that button).",
     "undo": "Undo Done",
     "undoTitle": "Undo Done?",
     "undoDescription": "{title} will be checked again on the next check.",

@@ -47,6 +47,7 @@
   },
   "partA": {
     "title": "A. Seasonal collections",
+    "intro": "Open each collection in the table to check it as usual.",
     "tableRegion": "Seasonal collections table (scroll sideways if needed)",
     "caption": "Seasonal collections of {title}",
     "columns": {

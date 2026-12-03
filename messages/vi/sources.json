@@ -34,6 +34,7 @@
   },
   "upload": {
     "dropHint": "Kéo file Odoo .xlsx vào đây, hoặc chọn bằng nút bên dưới.",
+    "replaceNote": "Luôn tải file xuất Odoo đầy đủ. File hợp lệ thay toàn bộ dữ liệu Odoo cũ, nên file thiếu sẽ làm mất các sản phẩm không có trong file.",
     "choose": "Chọn file .xlsx",
     "fileLabel": "File Odoo .xlsx",
     "chosen": "Đã chọn: <num>{name}</num> ({size} KB)",
@@ -119,7 +120,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com đang chặn công cụ (HTTP 429)",
     "viewLog": "Xem log",
-    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra lúc này sẽ thất bại; đợi rồi thử lại."
+    "body": "Lần chặn gần nhất lúc <num>{at}</num>. Kiểm tra lúc này sẽ thất bại; đợi ít nhất 30 phút rồi thử lại."
   },
   "odooData": {
     "title": "Dữ liệu Odoo đã nạp",

@@ -220,7 +220,7 @@
   "states": {
     "stStale": "The latest rules import failed: the page still shows the last good rules, but checks are paused so nothing is graded against old rules; loading the Odoo file still works. Tell the developer and send the English text box in the banner.",
     "stEmpty": "The app has no rules: the tables are empty and checks cannot run. Tell the developer right away.",
-    "stInvalid": "Part of the rules has a blocking error, so check and check buttons are locked on every page. Copy the English text box right below (one error per line) to the developer; once the banner is gone you can check again.",
+    "stInvalid": "Part of the rules has a blocking error, so check and check buttons are locked on every page. Press <b>Copy</b> under the English text box (one error per line) and send it to the developer; once the banner is gone you can check again.",
     "stLoadError": "The page could not read its data; the line below gives the reason. Reload the page; if it still fails, send the reason to the developer.",
     "stRuleWrong": "If a rule looks wrong: press <b>Edit this rule</b> on that check row to open the exact rule. On a row without that button (a rule fixed in the app), on the product page tick <b>Wrong rule</b> on that check row (the row then appears in the list in <b>Reports</b>), then tell the developer."
   },

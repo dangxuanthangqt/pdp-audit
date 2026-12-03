@@ -5,6 +5,7 @@
   "reopened": "Đã đổi từ khi Done ngày {day}",
   "fixedStillFailing": "Có dòng đã đánh dấu Đã sửa nhưng lần check mới vẫn lỗi",
   "images": "Ảnh",
+  "doneExplain": "<b>Done</b> = đã xem xong cả sản phẩm: sản phẩm ẩn khỏi danh sách collection và không bị kiểm tra lại. Khác cột <b>Review</b> bên dưới, chỉ ghi ý kiến từng dòng. Bấm nhầm thì <b>Hoàn tác Done</b>.",
   "done": "Tình trạng",
   "imageCheck": {
     "title": "Đúng/Sai ảnh",
@@ -25,6 +26,7 @@
       "note": "Ghi chú",
       "ruleWrong": "Quy tắc sai"
     },
+    "ruleWrongHint": "Tích <b>Quy tắc sai</b> khi chính quy tắc sai chứ không phải sản phẩm. Kết quả tự động không đổi; dòng được ghi lại và vào danh sách <b>Quy tắc sai</b> ở <b>Báo cáo</b> cho người giữ quy tắc xem. Dòng có nút <b>Sửa quy tắc này</b> thì bấm nút đó để sửa thẳng quy tắc.",
     "ruleWrongLabel": "Quy tắc sai: {check}",
     "ruleWrongOn": "Đã báo quy tắc sai",
     "ruleWrongOff": "Đã bỏ báo quy tắc sai",

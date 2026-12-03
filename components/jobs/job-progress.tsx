@@ -4,6 +4,7 @@ import { AlertTriangle, Ban, CheckCircle2, Clock, Loader2, X, XCircle } from 'lu
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useErrorText } from '@/components/features/shared/use-error-text';
+import { CopyTextButton } from '@/components/shell/copy-text-button';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { formatInteger } from '@/i18n/format-integer';
@@ -139,8 +140,15 @@ export function JobProgress({ jobId, onFinish, pollMs = 2000, fetchJob = fetchJo
           )}
         </div>
       ) : null}
+      {job.status === 'queued' ? <p className="text-sm text-pretty text-muted-foreground">{t('queuedHint')}</p> : null}
       {job.status === 'running' ? <JobDetailLine message={job.progress_message} /> : null}
-      {job.status === 'failed' && job.error && !cancelled ? <p className="wrap-anywhere text-status-fail">{job.error}</p> : null}
+      {job.status === 'failed' && job.error && !cancelled ? (
+        <div className="flex flex-col gap-2">
+          <p className="wrap-anywhere text-status-fail">{job.error}</p>
+          <p className="text-sm text-pretty text-muted-foreground">{t('failedHint')}</p>
+          <CopyTextButton text={job.error} />
+        </div>
+      ) : null}
       {job.status === 'done' ? <JobResultBlock result={job.result} /> : null}
       {pollError ? (
         <p className="flex items-center gap-2 text-status-manual">

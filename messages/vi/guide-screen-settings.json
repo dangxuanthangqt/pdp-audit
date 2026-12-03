@@ -28,7 +28,7 @@
   "states": {
     "stBackupFailed": "Thông báo đỏ kèm lý do; chưa có bản sao mới. Bấm lại; vẫn lỗi thì gửi lý do cho lập trình viên.",
     "stColumnsUnreadable": "Bảng cột Odoo trong quy tắc đang lỗi, app không đọc được file Odoo mới. Báo lập trình viên; chi tiết ở trang Quy tắc.",
-    "stRulesInvalid": "Khối <b>Ngưỡng chung</b> biến mất và cuối trang có khung lỗi tiếng Anh: quy tắc đang lỗi. Báo lập trình viên.",
+    "stRulesInvalid": "Khối <b>Ngưỡng chung</b> biến mất và cuối trang có khung lỗi tiếng Anh kèm nút <b>Sao chép</b>: quy tắc đang lỗi. Sao chép rồi báo lập trình viên.",
     "stLoadError": "Trang không đọc được cấu hình, lý do hiện ngay dưới. Tải lại trang; vẫn lỗi thì gửi lý do cho lập trình viên."
   }
 }

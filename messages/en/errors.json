@@ -25,7 +25,8 @@
     "noticeTitle": "The rules have errors, checks are paused",
     "noticeBody": "Checks run again once the rules are valid. Details, per rule and key:",
     "invalidReason": "Cannot check because the rules have errors. See the Rules page for details.",
-    "detailsLabel": "Error details"
+    "detailsLabel": "Error details",
+    "sendHint": "Not caused by you. Copy these lines and send them to the developer; check again once the rules are fixed."
   },
   "client": {
     "unknown": "Unknown error",

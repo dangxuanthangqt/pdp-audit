@@ -83,6 +83,7 @@
     "button": "Done",
     "marked": "Đã đánh dấu Done: {title}",
     "markFailed": "Không đánh dấu Done được",
+    "explain": "<b>Done</b> = đã xem xong cả sản phẩm: sản phẩm ẩn khỏi danh sách và không bị kiểm tra lại. Khác cột <b>Review</b>, chỉ ghi ý kiến từng dòng. Bấm nhầm thì <b>Hoàn tác Done</b> (bật <b>Hiện sản phẩm đã Done</b> để thấy nút đó).",
     "undo": "Hoàn tác Done",
     "undoTitle": "Hoàn tác Done?",
     "undoDescription": "{title} sẽ được kiểm tra lại ở lần kiểm tra tiếp theo.",

@@ -5,7 +5,7 @@
     "next": "From here, press a figure or a collection tile to go straight to the work: <b>Collections</b>, a collection, <b>Image check</b> or an occasion in <b>Season</b>."
   },
   "blocks": {
-    "dataAge": "The strip at the top: how long ago each data source was updated, with the <b>Refresh site products</b> button. A stale source also shows \"(stale)\" on a coloured background (see Figures).",
+    "dataAge": "The strip at the top: how long ago each data source was updated, with the <b>Refresh site products</b> button. When Odoo or the holiday calendar is stale (or missing), a button beside it goes to where it is fixed: <b>Upload a new Odoo file</b>, <b>Refresh holiday calendar (in Data sources)</b>. A stale source also shows \"(stale)\" on a coloured background (see Figures).",
     "ageCatalog": "The last time the app read every product on sale on lovepop.com. The \"View … products\" button next to it shows the number of products read that time; click it to browse the products.",
     "ageOdoo": "The age of the Odoo file in use, with that file's name in brackets.",
     "ageLinks": "The last time the app read the lovepop.com home page to see which collections have a link (menu, footer, page body). Only a collection with a link counts as \"on sale\".",
@@ -56,8 +56,8 @@
   },
   "states": {
     "firstUse": "First use: the sources say no data yet and there is no collection tile (only the button to see Collections). Load the Odoo file in Data sources · Tasks, press <b>Refresh site products</b>, then open a collection to check.",
-    "staleData": "Odoo stale: load a new Odoo file; Site products or Home page links stale: press <b>Refresh site products</b>; Holiday calendar stale: press <b>Refresh holiday calendar</b>.",
-    "rulesInvalid": "A red banner at the top, the <b>Refresh site products</b> and <b>Refresh holiday calendar</b> buttons are locked, with the reason under them. Copy the error details to the developer.",
+    "staleData": "Odoo stale: press <b>Upload a new Odoo file</b> beside it and load the file; Site products or Home page links stale: press <b>Refresh site products</b>; Holiday calendar stale: press <b>Refresh holiday calendar (in Data sources)</b> beside it, then <b>Refresh holiday calendar</b> on that page.",
+    "rulesInvalid": "A red banner at the top, the <b>Refresh site products</b> and <b>Refresh holiday calendar</b> buttons are locked, with the reason under them. Press <b>Copy</b> on the error details and send them to the developer.",
     "emptyMissingRefs": "The Missing reference prices table has no rows: nothing to do here.",
     "hiddenBlocks": "The new Odoo values banner, the running task card and Done reopened because the data changed only show when they have something; not seeing them is normal.",
     "loadError": "The blocks are replaced by one red error line with the reason. Reload the page; if it still fails, send the error to the developer.",

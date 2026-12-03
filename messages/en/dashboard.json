@@ -12,6 +12,8 @@
     "holidays": "Holiday calendar",
     "catalogCount": "View {n, plural, one {<num>{count}</num> product} other {<num>{count}</num> products}}",
     "rulesModified": "Rules last changed: <num>{at}</num>",
+    "fixOdoo": "Upload a new Odoo file",
+    "fixHolidays": "Refresh holiday calendar (in Data sources)",
     "refreshCatalog": "Refresh site products",
     "refreshHint": "Reads again the collection list and every product on lovepop.com. It does not check any collection."
   },

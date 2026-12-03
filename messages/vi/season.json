@@ -47,6 +47,7 @@
   },
   "partA": {
     "title": "A. Collection theo mùa",
+    "intro": "Mở từng collection trong bảng để kiểm tra như bình thường.",
     "tableRegion": "Bảng collection theo mùa (cuộn ngang nếu thiếu chỗ)",
     "caption": "Collection theo mùa của {title}",
     "columns": {

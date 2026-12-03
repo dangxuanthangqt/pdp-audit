@@ -7,7 +7,7 @@
   },
   "blocks": {
     "intro": "The small paragraph under the title sums up the refresh button (it reads again the seasonal collections never read or read over 24 hours ago); the link at its start goes back to the list of occasions.",
-    "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle. The child collections (bubbles) of a matching collection are in the table too, even when their name does not match.",
+    "partA": "The table of seasonal collections; the small English line under the title gives the keywords used to match a collection's name or handle. The child collections (bubbles) of a matching collection are in the table too, even when their name does not match. One sentence above the table reminds you to open each collection to check it as usual.",
     "partB": "The part B product list, the same kind of table as in a collection (filters, review, Done). Only the points under Columns differ.",
     "notOnSite": "A small line above table B: Odoo SKUs with this occasion that the last read of the site products did not find (no longer on sale, or the data is old). Up to 15 SKUs are listed."
   },

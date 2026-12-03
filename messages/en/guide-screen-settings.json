@@ -28,7 +28,7 @@
   "states": {
     "stBackupFailed": "A red message with the reason; no new copy was made. Press again; if it still fails, send the reason to the developer.",
     "stColumnsUnreadable": "The Odoo column table in the rules has errors, so the app cannot read a new Odoo file. Tell the developer; details are on the Rules page.",
-    "stRulesInvalid": "The <b>Shared thresholds</b> block disappears and the bottom of the page has an error box in English: the rules have errors. Tell the developer.",
+    "stRulesInvalid": "The <b>Shared thresholds</b> block disappears and the bottom of the page has an error box in English: the rules have errors. Press <b>Copy</b> on that box and tell the developer.",
     "stLoadError": "The page could not read the configuration; the reason is right below. Reload the page; if it still fails, send the reason to the developer."
   }
 }

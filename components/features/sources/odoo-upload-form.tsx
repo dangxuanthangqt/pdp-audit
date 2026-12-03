@@ -92,6 +92,7 @@ export function OdooUploadForm() {
       >
         <FileSpreadsheet aria-hidden="true" className="size-6 text-muted-foreground" />
         <p className="text-sm font-medium text-pretty text-foreground">{t('dropHint')}</p>
+        <p className="max-w-prose text-sm text-pretty text-foreground">{t('replaceNote')}</p>
         {/* Not a tab stop: invisible, it would take focus with nothing on screen; the button below opens it. */}
         <input ref={input} id="odoo-file" type="file" tabIndex={-1} accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" onChange={(e) => choose(e.target.files?.[0] ?? null)} />
         <Button variant="secondary" onClick={() => input.current?.click()}>

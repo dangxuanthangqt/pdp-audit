@@ -34,6 +34,7 @@
   },
   "upload": {
     "dropHint": "Drop the Odoo .xlsx file here, or choose it with the button below.",
+    "replaceNote": "Always upload the full Odoo export. A valid file replaces all the old Odoo data, so a partial file would drop the products it leaves out.",
     "choose": "Choose .xlsx file",
     "fileLabel": "Odoo .xlsx file",
     "chosen": "Selected: <num>{name}</num> ({size} KB)",
@@ -119,7 +120,7 @@
   "rateLimitBanner": {
     "title": "lovepop.com is blocking the tool (HTTP 429)",
     "viewLog": "View log",
-    "body": "Last blocked at <num>{at}</num>. Checks will fail for now; wait and try again."
+    "body": "Last blocked at <num>{at}</num>. Checks will fail for now; wait at least 30 minutes and try again."
   },
   "odooData": {
     "title": "Imported Odoo data",

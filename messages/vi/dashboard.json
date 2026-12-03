@@ -12,6 +12,8 @@
     "holidays": "Lịch lễ",
     "catalogCount": "Xem {n, plural, other {<num>{count}</num> sản phẩm}}",
     "rulesModified": "Quy tắc đổi lần cuối: <num>{at}</num>",
+    "fixOdoo": "Tải file Odoo mới",
+    "fixHolidays": "Làm mới lịch lễ (ở Nguồn dữ liệu)",
     "refreshCatalog": "Làm mới sản phẩm trên site",
     "refreshHint": "Đọc lại danh sách collection và mọi sản phẩm trên lovepop.com. Chưa kiểm tra collection nào."
   },

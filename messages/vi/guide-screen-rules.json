@@ -220,7 +220,7 @@
   "states": {
     "stStale": "Lần nhập quy tắc mới bị lỗi: trang vẫn hiện bộ quy tắc tốt gần nhất, nhưng việc kiểm tra tạm dừng để không chấm theo quy tắc cũ; nạp file Odoo vẫn được. Báo lập trình viên, gửi kèm khung chữ tiếng Anh trong băng.",
     "stEmpty": "App chưa có quy tắc nào: các bảng trống và không kiểm tra được. Báo lập trình viên ngay.",
-    "stInvalid": "Một phần quy tắc có lỗi chặn, nút kiểm tra ở mọi trang bị khoá. Chép khung chữ tiếng Anh ngay dưới (mỗi dòng một lỗi) gửi lập trình viên; băng mất là kiểm tra lại được.",
+    "stInvalid": "Một phần quy tắc có lỗi chặn, nút kiểm tra ở mọi trang bị khoá. Bấm <b>Sao chép</b> dưới khung chữ tiếng Anh (mỗi dòng một lỗi) rồi gửi lập trình viên; băng mất là kiểm tra lại được.",
     "stLoadError": "Trang không đọc được dữ liệu; dòng dưới nói lý do. Tải lại trang, vẫn lỗi thì gửi lý do cho lập trình viên.",
     "stRuleWrong": "Thấy quy tắc sai: bấm <b>Sửa quy tắc này</b> ở dòng check đó để mở đúng ô quy tắc. Dòng nào không có nút đó (quy tắc cố định trong app) thì ở trang sản phẩm, tích ô <b>Quy tắc sai</b> trên dòng check đó (dòng sẽ vào danh sách ở <b>Báo cáo</b>), rồi báo lập trình viên."
   },

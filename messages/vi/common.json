@@ -83,6 +83,8 @@
     "unreadable": "Không đọc được trạng thái lần chạy",
     "progressLabel": "Tiến độ lần chạy #{id}",
     "dismissLabel": "Đóng kết quả lần chạy #{id}",
+    "queuedHint": "Các lần chạy làm lần lượt, nên lần này phải đợi lần đang chạy xong (kiểm tra một collection lớn có thể mất khoảng 1 giờ). Không cần bấm lại.",
+    "failedHint": "Chạy lại một lần nữa. Nếu vẫn lỗi, sao chép dòng lỗi ở trên rồi gửi cho lập trình viên.",
     "retrying": "Mất kết nối khi đọc tiến độ, đang thử lại: {error}",
     "queued": "Đã xếp lần chạy #{id}: {label}",
     "attached": "Đang có lần chạy #{id} cùng loại, theo dõi lần chạy đó",
@@ -141,6 +143,15 @@
       "failed": "Không huỷ được lần chạy #{id}. Thử lại sau ít phút.",
       "alreadyEnded": "Lần chạy #{id} đã kết thúc hoặc không huỷ được nữa."
     }
+  },
+  "statusLegend": {
+    "label": "Các nhãn kết quả nghĩa là gì",
+    "title": "Các nhãn kết quả nghĩa là gì"
+  },
+  "copyText": {
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "failed": "Không sao chép được. Hãy chọn đoạn chữ rồi copy tay."
   },
   "jobResult": {
     "details": "{n, plural, other {Chi tiết ({shown} dòng)}}",

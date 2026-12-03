@@ -58,6 +58,19 @@ describe('formatAge / DataFreshness', () => {
     expect(element.props).not.toHaveProperty('now');
   });
 
+  it('offers the fix link only when the source is stale or missing', () => {
+    const fix = { href: '/sources#odoo-upload', label: 'Tải file Odoo mới' };
+    const link = () => screen.queryByRole('link', { name: fix.label });
+    const { unmount } = renderUi(h(DataFreshness, { label: 'Odoo', timestamp: '2026-11-27T12:00:00', staleAfterHours: 24, now, fix }));
+    expect(link()?.getAttribute('href')).toBe(fix.href);
+    unmount();
+    const missing = renderUi(h(DataFreshness, { label: 'Odoo', timestamp: null, now, fix }));
+    expect(link()).not.toBeNull();
+    missing.unmount();
+    renderUi(h(DataFreshness, { label: 'Odoo', timestamp: '2026-11-30T10:00:00', now, fix }));
+    expect(link()).toBeNull();
+  });
+
   it('shows fresh data plainly', () => {
     const { container } = renderUi(h(DataFreshness, { label: 'Catalog', timestamp: '2026-11-30T10:00:00', now }));
     expect(container.textContent).toBe('Catalog: 2 giờ trước');
